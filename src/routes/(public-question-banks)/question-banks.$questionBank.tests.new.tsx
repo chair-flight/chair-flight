@@ -5,6 +5,7 @@ import { useState } from "react";
 import { z } from "zod/mini";
 import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
 import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
+import { startExam } from "../../libs/core/tests/start-exam";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
@@ -12,10 +13,11 @@ import { Public } from "../../libs/ui/components/containers/public";
 import { TestMaker } from "../../libs/ui/components/tests/test-maker";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
-import { useTests } from "../-hooks/use-tests";
+import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { useTypeRatingQuestionBankMetadata } from "../-hooks/use-type-rating-question-bank-metada";
 import { buildQuestionBankTest } from "../-server-functions/tests/build-question-bank-test";
 import type { ComponentProps, FC, ReactNode } from "react";
+import type { Test } from "../../libs/core/tests/test";
 import type { TestMakerConfig } from "../../libs/ui/components/tests/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });
@@ -135,9 +137,9 @@ const TypeRatingTestBuilder: FC<{
   }[];
   presetChapterId?: string;
   questionBank: "a320" | "b737";
-}> = ({ chapters, presetChapterId, questionBank }) => {
+  addNewTest: (test: Test) => void;
+}> = ({ chapters, presetChapterId, questionBank, addNewTest }) => {
   const navigate = useNavigate();
-  const { saveTest } = useTests();
   const presetChapter = chapters.find((item) => item.id === presetChapterId);
   const [mode, setMode] = useState<Mode | null>(presetChapter ? "study" : null);
   const [scope, setScope] = useState<Scope | null>(
@@ -181,7 +183,7 @@ const TypeRatingTestBuilder: FC<{
           numberOfQuestions,
         },
       });
-      saveTest(test);
+      addNewTest(startExam(test));
       await navigate({
         to: "/question-banks/$questionBank/tests/$testId",
         params: { questionBank, testId: test.id },
@@ -414,9 +416,9 @@ const EasaCreateTestPage: FC<{
   questionBank: "atpl_a" | "ppl_a";
   subjects: Extract<NewTestPageData, { kind: "easa" }>["subjects"];
   breadcrumbs: BreadcrumbItems;
-}> = ({ questionBank, subjects, breadcrumbs }) => {
+  addNewTest: (test: Test) => void;
+}> = ({ questionBank, subjects, breadcrumbs, addNewTest }) => {
   const navigate = Route.useNavigate();
-  const { saveTest } = useTests();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -425,7 +427,7 @@ const EasaCreateTestPage: FC<{
     setError("");
     try {
       const test = await startEasaTest({ data: { questionBank, ...config } });
-      saveTest(test);
+      addNewTest(startExam(test));
       await navigate({
         to: "/question-banks/$questionBank/tests/$testId",
         params: { questionBank, testId: test.id },
@@ -456,7 +458,8 @@ const TypeRatingCreateTestPage: FC<{
   questionBank: "a320" | "b737";
   metadata: Extract<NewTestPageData, { kind: "type-rating" }>["metadata"];
   breadcrumbs: BreadcrumbItems;
-}> = ({ questionBank, metadata, breadcrumbs }) => {
+  addNewTest: (test: Test) => void;
+}> = ({ questionBank, metadata, breadcrumbs, addNewTest }) => {
   const { chaptersWithQuestions: chapters } =
     useTypeRatingQuestionBankMetadata(metadata);
   const { chapter } = Route.useSearch();
@@ -468,6 +471,7 @@ const TypeRatingCreateTestPage: FC<{
         <TypeRatingTestBuilder
           key={chapter}
           chapters={chapters}
+          addNewTest={addNewTest}
           presetChapterId={chapter}
           questionBank={questionBank}
         />
@@ -477,11 +481,13 @@ const TypeRatingCreateTestPage: FC<{
 };
 
 const CreateTestPage: FC = () => {
+  const [, { addNewTest }] = usePublicUserLocalData();
   const data = Route.useLoaderData();
   if (data.kind === "type-rating")
     return (
       <TypeRatingCreateTestPage
         questionBank={data.questionBank}
+        addNewTest={addNewTest}
         metadata={data.metadata}
         breadcrumbs={data.breadcrumbs}
       />
@@ -489,6 +495,7 @@ const CreateTestPage: FC = () => {
   return (
     <EasaCreateTestPage
       questionBank={data.questionBank}
+      addNewTest={addNewTest}
       subjects={data.subjects}
       breadcrumbs={data.breadcrumbs}
     />

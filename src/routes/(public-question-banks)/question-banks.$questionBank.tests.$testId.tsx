@@ -1,64 +1,62 @@
 import {
   createFileRoute,
-  Navigate,
   notFound,
   Outlet,
-  useMatchRoute,
+  redirect,
 } from "@tanstack/react-router";
-import { useMemo } from "react";
 import { z } from "zod/mini";
 import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
-import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
-import { TestRouteContext } from "../-hooks/use-test-route";
-import { useTests } from "../-hooks/use-tests";
-import type { FC } from "react";
+import { IS_RUNNING_ON_SERVER } from "../../libs/ui/utils/where-are-we";
+import { getPublicUserLocalData } from "../-hooks/use-public-user-local-data";
 
 const paramsSchema = z.object({
   questionBank: questionBankNameSchema,
   testId: z.string().check(z.minLength(1)),
 });
 
-const TEST_ROUTES = {
-  exam: "/question-banks/$questionBank/tests/$testId/exam",
-  study: "/question-banks/$questionBank/tests/$testId/study",
-  review: "/question-banks/$questionBank/tests/$testId/review",
-} as const;
-
-const TestIdPage: FC = () => {
-  const params = Route.useParams();
-  const { tests, saveTest } = useTests();
-  const matchRoute = useMatchRoute();
-  const test = tests.find(
-    (item) =>
-      item.id === params.testId && item.questionBank === params.questionBank,
-  );
-  const context = useMemo(
-    () => (test ? { test, saveTest } : null),
-    [saveTest, test],
-  );
-
-  if (!test) return <TestNotFound />;
-
-  const to = TEST_ROUTES[test.status === "finished" ? "review" : test.mode];
-  if (!matchRoute({ to, params }))
-    return <Navigate to={to} params={params} replace />;
-
-  return (
-    <TestRouteContext key={test.id} value={context}>
-      <Outlet />
-    </TestRouteContext>
-  );
-};
-
 export const Route = createFileRoute(
   "/(public-question-banks)/question-banks/$questionBank/tests/$testId",
 )({
-  component: TestIdPage,
+  component: () => <Outlet />,
   ssr: false,
-  loader: ({ params }) => {
-    console.log("hi");
+  preload: false,
+  beforeLoad: ({ params, matches }) => {
     if (paramsSchema.safeParse(params).error) throw notFound();
+    if (IS_RUNNING_ON_SERVER) return;
+
+    const { tests } = getPublicUserLocalData();
+    const test = tests.find((t) => t.id === params.testId);
+    const matchedPath = matches.at(-1)?.fullPath;
+
+    if (!test) {
+      throw notFound();
+    }
+    if (test.questionBank !== params.questionBank) {
+      throw redirect({
+        to: "/question-banks/$questionBank/tests/$testId",
+        params: { questionBank: test.questionBank, testId: test.id },
+      });
+    }
+    if (test.status === "finished" && !matchedPath?.endsWith("/review")) {
+      throw redirect({
+        to: "/question-banks/$questionBank/tests/$testId/review",
+        params,
+      });
+    }
+    if (test.status === "finished") return;
+    if (test.mode === "study" && !matchedPath?.endsWith("/study")) {
+      throw redirect({
+        to: "/question-banks/$questionBank/tests/$testId/study",
+        params,
+      });
+    }
+    if (test.mode === "exam" && !matchedPath?.endsWith("/exam")) {
+      throw redirect({
+        to: "/question-banks/$questionBank/tests/$testId/exam",
+        params,
+      });
+    }
   },
   head: () => buildPageHead({ title: "Test · Chair Flight" }),
 });

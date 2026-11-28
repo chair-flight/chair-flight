@@ -1,8 +1,12 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
+import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
 import type { Test } from "../../libs/core/tests/test";
 
-export const useTestSession = (test: Test, saveTest: (test: Test) => void) => {
+export const useTestSession = (
+  test: Test,
+  persistTest: (test: Test) => void,
+) => {
   const studyStartedAt = useRef(Date.now());
   const examDeadline = test.mode === "exam" ? getExamDeadline(test) : undefined;
   const activeDeadline = test.status === "finished" ? undefined : examDeadline;
@@ -53,35 +57,18 @@ export const useTestSession = (test: Test, saveTest: (test: Test) => void) => {
         "questions" | "currentQuestionIndex" | "status"
       >,
     ) => {
-      if (test.status === "finished") return;
       const now = Date.now();
-      const finishing = changes.status === "finished";
-      if (examDeadline !== undefined && now >= examDeadline && !finishing)
-        return;
-
-      const startedAtEpochMs =
-        test.startedAtEpochMs ??
-        (examDeadline === undefined
-          ? studyStartedAt.current
-          : test.createdAtEpochMs);
-      const finishedAtEpochMs =
-        examDeadline === undefined ? now : Math.min(now, examDeadline);
-      const timeSpentInMs =
-        examDeadline === undefined
-          ? test.timeSpentInMs + Math.max(0, now - studyStartedAt.current)
-          : Math.max(0, finishedAtEpochMs - startedAtEpochMs);
-
-      saveTest({
-        ...test,
-        ...changes,
-        status: finishing ? "finished" : "started",
-        startedAtEpochMs,
-        finishedAtEpochMs: finishing ? finishedAtEpochMs : null,
-        timeSpentInMs,
-      });
+      const nextTest = updateTestProgress(
+        test,
+        changes,
+        studyStartedAt.current,
+        now,
+      );
+      if (nextTest === test) return;
+      persistTest(nextTest);
       studyStartedAt.current = now;
     },
-    [examDeadline, saveTest, test],
+    [persistTest, test],
   );
 
   const goToQuestion = useCallback(

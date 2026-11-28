@@ -44,9 +44,9 @@ export const NotFoundPage: FC = () => {
       <main
         className={cn(
           "mx-auto grid w-full max-w-6xl flex-1 content-center",
-          "justify-items-center gap-x-10 px-5 py-8 text-center",
+          "justify-items-center gap-x-10 gap-y-4 px-5 py-8 text-center",
           "md:grid-cols-2 md:grid-rows-[auto_auto] md:justify-items-start",
-          "md:px-10 md:text-left",
+          "md:gap-y-0 md:px-10 md:text-left",
         )}
       >
         <div className="flex flex-col items-center gap-3 md:items-start md:self-end">
@@ -73,14 +73,6 @@ export const NotFoundPage: FC = () => {
         </div>
         <div
           className={cn(
-            "w-full max-w-sm self-center",
-            "md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none",
-          )}
-        >
-          <GraphicLostFlightChart className="h-full w-full text-accent" />
-        </div>
-        <div
-          className={cn(
             "flex flex-wrap items-center justify-center gap-3",
             "md:mt-7 md:justify-start md:self-start",
           )}
@@ -92,6 +84,14 @@ export const NotFoundPage: FC = () => {
             Start studying
             <ChevronRightIcon />
           </ButtonLink>
+        </div>
+        <div
+          className={cn(
+            "w-full max-w-56 self-center",
+            "md:col-start-2 md:row-span-2 md:row-start-1 md:max-w-none",
+          )}
+        >
+          <GraphicLostFlightChart className="h-full w-full text-accent" />
         </div>
       </main>
     </div>

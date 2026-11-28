@@ -31,7 +31,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## Files
 
-- Use kebab-case filenames and one main export named after the file. Keep helpers private. Constants and props types may also be exported. Exceptions include definition-only files, repetitive utilities and `toaster.tsx`.
+- Use kebab-case filenames and one main export named after the file. Keep helpers private. Constants and props types may also be exported. Exceptions include definition-only files, and repetitive utilities.
 - Order definitions as imports, types, constants, helpers, subcomponents, then main export. Define before use.
 - Delete unused code.
 
@@ -67,6 +67,8 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Order `createFileRoute` options as `component`, one-line data options such as `validateSearch`, one-line functions, `loader`, then `head`.
 - Set complete page metadata with `buildPageHead`.
 - Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
+- Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).
+- Do not abstract code into hooks or lib code unless explicitely told to do so.
 
 ## Scripts
 

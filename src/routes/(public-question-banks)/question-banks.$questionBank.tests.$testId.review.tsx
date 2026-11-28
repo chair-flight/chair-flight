@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
 import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
@@ -6,12 +6,14 @@ import { Modal } from "../../libs/ui/components/base/modal";
 import { Public } from "../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { QuestionViewer } from "../../libs/ui/components/elements/question-viewer";
+import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
 import { TestReviewer } from "../../libs/ui/components/tests/test-reviewer";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
+import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { useTestAnnex } from "../-hooks/use-test-annex";
-import { useTestRoute } from "../-hooks/use-test-route";
 import { getTestsPageData } from "./question-banks.$questionBank.tests.index";
 import type { ComponentProps, FC } from "react";
+import type { Test } from "../../libs/core/tests/test";
 import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
 
 type ReviewNavigation = NonNullable<
@@ -20,9 +22,10 @@ type ReviewNavigation = NonNullable<
 
 const noop = () => undefined;
 
-const TestReviewPage: FC = () => {
-  const { test } = useTestRoute();
-  const { bankBreadcrumb } = Route.useLoaderData();
+const TestReview: FC<{
+  test: Test;
+  bankBreadcrumb: Breadcrumb;
+}> = ({ test, bankBreadcrumb }) => {
   const { annexModal, annexViewer, onAnnexClick } = useTestAnnex();
   const [questionIndex, setQuestionIndex] = useState<number>();
   const [tab, setTab] = useState<"question" | "explanation">("question");
@@ -135,13 +138,40 @@ const TestReviewPage: FC = () => {
   );
 };
 
+const TestReviewPage: FC = () => {
+  const params = Route.useParams();
+  const { bankBreadcrumb } = Route.useLoaderData();
+  const [{ tests }] = usePublicUserLocalData();
+  const test = tests.find((item) => item.id === params.testId);
+
+  if (!test) return <TestNotFound />;
+  if (test.questionBank !== params.questionBank || test.status !== "finished") {
+    return (
+      <Navigate
+        to="/question-banks/$questionBank/tests/$testId"
+        params={{ questionBank: test.questionBank, testId: test.id }}
+        replace
+      />
+    );
+  }
+
+  return (
+    <TestReview key={test.id} test={test} bankBreadcrumb={bankBreadcrumb} />
+  );
+};
+
 export const Route = createFileRoute(
   "/(public-question-banks)/question-banks/$questionBank/tests/$testId/review",
 )({
   component: TestReviewPage,
-  loader: ({ params }) =>
-    getTestsPageData({
-      data: { questionBank: questionBankNameSchema.parse(params.questionBank) },
-    }),
+  ssr: false,
+  notFoundComponent: TestNotFound,
+  loader: ({ params }) => {
+    const { data: questionBank } = questionBankNameSchema.safeParse(
+      params.questionBank,
+    );
+    if (!questionBank) throw notFound();
+    return getTestsPageData({ data: { questionBank } });
+  },
   head: () => buildPageHead({ title: "Test review · Chair Flight" }),
 });

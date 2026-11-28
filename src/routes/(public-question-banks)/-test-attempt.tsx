@@ -3,13 +3,15 @@ import { formatMillisecondsAsClock } from "../../libs/base/format-values";
 import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
 import { TestViewer } from "../../libs/ui/components/tests/test-viewer";
 import { useTestAnnex } from "../-hooks/use-test-annex";
-import { useTestRoute } from "../-hooks/use-test-route";
 import { useTestSession } from "../-hooks/use-test-session";
 import type { ComponentProps, FC } from "react";
+import type { Test } from "../../libs/core/tests/test";
 
-export const TestAttempt: FC = () => {
-  const { test, saveTest } = useTestRoute();
-  const session = useTestSession(test, saveTest);
+export const TestAttempt: FC<{
+  test: Test;
+  updateTest: (test: Test) => void;
+}> = ({ test, updateTest }) => {
+  const session = useTestSession(test, updateTest);
   const annex = useTestAnnex();
   const { goToQuestion, selectOption, secondsRemaining } = session;
   const { currentQuestionIndex, durationInMs, mode, questions } = test;

@@ -13,7 +13,7 @@ import { Button } from "../../libs/ui/components/base/button";
 import { ButtonCard } from "../../libs/ui/components/base/button-card";
 import { Public } from "../../libs/ui/components/containers/public";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
-import { useTests } from "../-hooks/use-tests";
+import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import type { FC } from "react";
 import type { Test } from "../../libs/core/tests/test";
 
@@ -63,7 +63,7 @@ const describeTest = (test: Test) => {
 const TestsPage: FC = () => {
   const { questionBank } = paramsSchema.parse(Route.useParams());
   const { bankBreadcrumb } = Route.useLoaderData();
-  const { tests } = useTests();
+  const [{ tests }] = usePublicUserLocalData();
   const bankTests = tests
     .filter((test) => test.questionBank === questionBank)
     .toReversed();

@@ -8,7 +8,7 @@ import { Modal } from "../../libs/ui/components/base/modal";
 import { ClockIcon } from "../../libs/ui/components/icons/clock-icon";
 import { EyeIcon } from "../../libs/ui/components/icons/eye-icon";
 import { ListIcon } from "../../libs/ui/components/icons/list-icon";
-import { useTests } from "../-hooks/use-tests";
+import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import type { FC } from "react";
 import type {
   QuestionBankAnnex,
@@ -33,7 +33,7 @@ export const ContentStudyDialog: FC<{
   const [studySubmitting, setStudySubmitting] = useState(false);
   const [studyError, setStudyError] = useState("");
   const navigate = useNavigate();
-  const { saveTest } = useTests();
+  const [, { addNewTest }] = usePublicUserLocalData();
 
   const closeStudy = useCallback(() => {
     if (!studySubmitting) onClose();
@@ -70,7 +70,7 @@ export const ContentStudyDialog: FC<{
           ),
         })),
       });
-      saveTest(test);
+      addNewTest(test);
       await navigate({
         to: "/question-banks/$questionBank/tests/$testId",
         params: { questionBank, testId: test.id },
@@ -82,7 +82,7 @@ export const ContentStudyDialog: FC<{
     } finally {
       setStudySubmitting(false);
     }
-  }, [contentId, loadQuestions, navigate, questionBank, saveTest]);
+  }, [contentId, loadQuestions, navigate, questionBank, addNewTest]);
 
   const studyIncluded = Math.min(questionCount, MAX_TEST_QUESTIONS);
 

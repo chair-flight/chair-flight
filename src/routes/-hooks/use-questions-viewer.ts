@@ -12,7 +12,6 @@ import { parseAnnexHref } from "../../libs/core/question-templates/parse-annotat
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
-import { useLocalStorage } from "../../libs/ui/hooks/use-local-storage";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
@@ -23,8 +22,6 @@ type Tab = "question" | "explanation";
 type Result = "correct" | "wrong" | null;
 type Answer = string | null;
 type DrawingsMap = Record<string, Annotation[]>;
-
-const OPTION_FOCUS_KEY = "chair-flight-question-option-focus";
 
 const initAnswers = (a: unknown[]) => Array.from(a, () => null);
 const initSeeds = (a: unknown[]) => Array.from(a, () => "K");
@@ -59,8 +56,6 @@ export const useQuestionsViewer = ({
   const [answers, setAnswers] = useState<Answer[]>(initAnswers(questions));
   const [results, setResults] = useState<Result[]>(initAnswers(questions));
   const [variants, setVariants] = useState<number[]>(initVariants(questions));
-  const { value: storedOptionFocus, update: saveOptionFocus } =
-    useLocalStorage<number>(OPTION_FOCUS_KEY);
 
   const bankQuestion = questions[questionIndex];
   const currentQuestionId = bankQuestion?.id;
@@ -88,14 +83,13 @@ export const useQuestionsViewer = ({
     });
   }, [bankQuestion, questionAnnexHrefs, seed, variant]);
 
-  const rememberedOptionFocus = localOptionFocus ?? storedOptionFocus;
-  const hasOptionFocus = rememberedOptionFocus !== null;
+  const hasOptionFocus = localOptionFocus !== null;
   const lastOptionIndex = (generatedQuestion?.options.length ?? 0) - 1;
   const optionNavigationEnabled = !selectedOptionId && lastOptionIndex >= 0;
   const focusedOption =
-    rememberedOptionFocus === null || lastOptionIndex < 0
+    localOptionFocus === null || lastOptionIndex < 0
       ? undefined
-      : Math.min(rememberedOptionFocus, lastOptionIndex);
+      : Math.min(localOptionFocus, lastOptionIndex);
 
   const showQuestionOnMobile = useCallback(() => {
     if (!isDesktop()) setTab("question");
@@ -200,9 +194,8 @@ export const useQuestionsViewer = ({
           ? 0
           : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
       setLocalOptionFocus(next);
-      saveOptionFocus(() => next);
     },
-    [focusedOption, lastOptionIndex, saveOptionFocus],
+    [focusedOption, lastOptionIndex],
   );
 
   const selectFocusedOption = useCallback(() => {
@@ -243,9 +236,8 @@ export const useQuestionsViewer = ({
     previousQuestionId.current = currentQuestionId;
     if (hasOptionFocus && currentQuestionId && previous !== currentQuestionId) {
       setLocalOptionFocus(0);
-      saveOptionFocus(() => 0);
     }
-  }, [currentQuestionId, hasOptionFocus, saveOptionFocus]);
+  }, [currentQuestionId, hasOptionFocus]);
 
   useKeyboardShortcuts(
     enabled && generatedQuestion
