@@ -1,4 +1,4 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useMemo } from "react";
 import { z } from "zod/mini";
@@ -25,6 +25,8 @@ const getContentLearningObjectives = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
     const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    if (!index.learningObjectivesMap.has(contentId)) throw notFound();
+
     const questionCounts = getLearningObjectiveQuestionCounts(
       index,
       index.learningObjectives,

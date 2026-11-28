@@ -57,6 +57,7 @@ const getContentPageData = createServerFn({ method: "GET" })
 
     return {
       label,
+      hasLearningObjectives: index.learningObjectivesMap.has(contentId),
       shortTitle: index.shortTitle,
       breadcrumbs: [
         {
@@ -79,7 +80,9 @@ const ContentLayoutPage: FC = () => {
   const hamburger = useDisclose();
   const { label } = data;
 
-  const entries = TABS.map((tab) => ({
+  const entries = TABS.filter(
+    (tab) => tab.id !== "learning-objectives" || data.hasLearningObjectives,
+  ).map((tab) => ({
     id: tab.id,
     label: tab.id === "home" ? label : tab.label,
     active: Boolean(
