@@ -58,6 +58,7 @@ const Ellipsis: FC<{ items: Breadcrumb[] }> = ({ items }) => {
             <li key={item.label}>
               {item.link ? (
                 <Link
+                  activeOptions={{ exact: true }}
                   {...item.link}
                   className={cn(
                     "block rounded px-3 py-2 text-sm text-ink no-underline",
@@ -121,6 +122,7 @@ export const Breadcrumbs: FC<{ items: Breadcrumb[] }> = ({ items }) => {
             )}
             {item.link ? (
               <Link
+                activeOptions={{ exact: true }}
                 {...item.link}
                 className={cn(
                   className,
@@ -133,7 +135,7 @@ export const Breadcrumbs: FC<{ items: Breadcrumb[] }> = ({ items }) => {
             ) : (
               <span
                 className={className}
-                aria-current={isLast ? "page" : undefined}
+                aria-current={index === items.length - 1 ? "page" : undefined}
               >
                 {item.label}
               </span>

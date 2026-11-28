@@ -27,13 +27,22 @@ export const getTestsPageData = createServerFn({ method: "GET" })
     const index = await getQuestionBankDb().getQuestionBank(questionBank);
 
     return {
-      bankBreadcrumb: {
-        label: index.shortTitle,
-        link: {
-          to: "/question-banks/$questionBank" as const,
-          params: { questionBank },
+      breadcrumbs: [
+        {
+          label: index.shortTitle,
+          link: {
+            to: "/question-banks/$questionBank" as const,
+            params: { questionBank },
+          },
         },
-      },
+        {
+          label: "Tests",
+          link: {
+            to: "/question-banks/$questionBank/tests" as const,
+            params: { questionBank },
+          },
+        },
+      ],
     };
   });
 
@@ -62,59 +71,52 @@ const describeTest = (test: Test) => {
 
 const TestsPage: FC = () => {
   const { questionBank } = paramsSchema.parse(Route.useParams());
-  const { bankBreadcrumb } = Route.useLoaderData();
   const [{ tests }] = usePublicUserLocalData();
   const bankTests = tests
     .filter((test) => test.questionBank === questionBank)
     .toReversed();
 
   return (
-    <Public>
-      <Public.Header
-        showThemeToggle
-        breadcrumbs={[bankBreadcrumb, { label: "Tests" }]}
-      />
-      <Public.Main>
-        <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 sm:p-8">
-          <div className="flex items-center justify-between gap-4">
-            <h1 className="m-0 text-2xl font-bold sm:text-3xl">Your tests</h1>
-            <ButtonLink
-              to="/question-banks/$questionBank/tests/new"
-              params={{ questionBank }}
-              variant="primary"
-            >
-              New test
-            </ButtonLink>
-          </div>
-          {bankTests.length === 0 ? (
-            <p className="m-0 text-sm text-muted">
-              No tests yet. Your last 10 tests are kept in this browser.
-            </p>
-          ) : (
-            <ul className="m-0 flex list-none flex-col p-0">
-              {bankTests.map((test) => (
-                <ButtonCard
-                  key={test.id}
-                  label={
-                    test.status === "finished"
-                      ? "Review"
-                      : test.mode === "exam"
-                        ? "Open exam"
-                        : "Continue"
-                  }
-                  title={test.title}
-                  subtitle={describeTest(test)}
-                  link={{
-                    to: "/question-banks/$questionBank/tests/$testId",
-                    params: { questionBank, testId: test.id },
-                  }}
-                />
-              ))}
-            </ul>
-          )}
+    <Public.Main>
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 sm:p-8">
+        <div className="flex items-center justify-between gap-4">
+          <h1 className="m-0 text-2xl font-bold sm:text-3xl">Your tests</h1>
+          <ButtonLink
+            to="/question-banks/$questionBank/tests/new"
+            params={{ questionBank }}
+            variant="primary"
+          >
+            New test
+          </ButtonLink>
         </div>
-      </Public.Main>
-    </Public>
+        {bankTests.length === 0 ? (
+          <p className="m-0 text-sm text-muted">
+            No tests yet. Your last 10 tests are kept in this browser.
+          </p>
+        ) : (
+          <ul className="m-0 flex list-none flex-col p-0">
+            {bankTests.map((test) => (
+              <ButtonCard
+                key={test.id}
+                label={
+                  test.status === "finished"
+                    ? "Review"
+                    : test.mode === "exam"
+                      ? "Open exam"
+                      : "Continue"
+                }
+                title={test.title}
+                subtitle={describeTest(test)}
+                link={{
+                  to: "/question-banks/$questionBank/tests/$testId",
+                  params: { questionBank, testId: test.id },
+                }}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+    </Public.Main>
   );
 };
 

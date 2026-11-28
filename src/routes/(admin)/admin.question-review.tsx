@@ -72,7 +72,7 @@ const AdminQuestionReviewPage: FC = () => {
   return (
     <Public>
       <Public.Header
-        showThemeToggle
+        showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Question review" }]}
       />
       <Public.Main className="overflow-y-hidden!">

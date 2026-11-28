@@ -13,6 +13,7 @@ import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { Public } from "../../libs/ui/components/containers/public";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
+import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC } from "react";
 
 const TABS = [
@@ -95,14 +96,17 @@ const ContentLayoutPage: FC = () => {
     hamburger.close();
   }, [pathname, hamburger.close]);
 
+  useEffect(() => {
+    window.addEventListener(GLOBAL_EVENTS.hamburguerMenuOpen, hamburger.open);
+    return () =>
+      window.removeEventListener(
+        GLOBAL_EVENTS.hamburguerMenuOpen,
+        hamburger.open,
+      );
+  }, [hamburger.open]);
+
   return (
-    <Public>
-      <Public.Header
-        showThemeToggle
-        showHamburgerMenu
-        onHamburgerToggle={hamburger.toggle}
-        breadcrumbs={data.breadcrumbs}
-      />
+    <>
       <Public.Main className="overflow-hidden">
         <div className="group/content flex min-h-0 flex-1">
           <Public.SidebarNav
@@ -119,7 +123,7 @@ const ContentLayoutPage: FC = () => {
         entries={entries}
         onClose={hamburger.close}
       />
-    </Public>
+    </>
   );
 };
 
@@ -127,6 +131,7 @@ export const Route = createFileRoute(
   "/(public-question-banks)/question-banks/$questionBank/content/$contentId",
 )({
   component: ContentLayoutPage,
+  staticData: { header: { showHamburgerMenu: true } },
   loader: ({ params }) =>
     getContentPageData({
       data: paramsSchema.parse(params),

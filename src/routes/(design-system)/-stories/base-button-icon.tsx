@@ -9,10 +9,18 @@ import type { FC } from "react";
 export const BaseButtonIcon: FC = () => (
   <StoryBlock title="Enabled and disabled">
     <div className="flex items-center gap-3">
-      <ButtonIcon icon={MenuIcon} label="Menu" />
-      <ButtonIcon icon={MoreIcon} label="More actions" variant="default" />
-      <ButtonIcon icon={RefreshIcon} label="Shuffle" />
-      <ButtonIcon icon={CloseIcon} label="Disabled" disabled />
+      <ButtonIcon label="Menu">
+        <MenuIcon />
+      </ButtonIcon>
+      <ButtonIcon label="More actions" variant="default">
+        <MoreIcon />
+      </ButtonIcon>
+      <ButtonIcon label="Shuffle">
+        <RefreshIcon />
+      </ButtonIcon>
+      <ButtonIcon label="Disabled" disabled>
+        <CloseIcon />
+      </ButtonIcon>
     </div>
   </StoryBlock>
 );

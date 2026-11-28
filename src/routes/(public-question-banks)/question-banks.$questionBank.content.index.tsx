@@ -45,29 +45,26 @@ const getQuestionBankContentPageData = createServerFn({ method: "GET" })
   });
 
 const QuestionBankContentPage: FC = () => {
-  const { questionBank, chapters, breadcrumbs } = Route.useLoaderData();
+  const { questionBank, chapters } = Route.useLoaderData();
 
   return (
-    <Public>
-      <Public.Header showThemeToggle breadcrumbs={breadcrumbs} />
-      <Public.Main>
-        <section className="flex min-h-full shrink-0 flex-col justify-center">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:gap-8 md:p-8">
-            <ChapterSelection
-              chapters={chapters}
-              getLink={(chapterId) => ({
-                to: "/question-banks/$questionBank/content/$contentId",
-                params: {
-                  questionBank,
+    <Public.Main>
+      <section className="flex min-h-full shrink-0 flex-col justify-center">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:gap-8 md:p-8">
+          <ChapterSelection
+            chapters={chapters}
+            getLink={(chapterId) => ({
+              to: "/question-banks/$questionBank/content/$contentId",
+              params: {
+                questionBank,
 
-                  contentId: chapterId,
-                },
-              })}
-            />
-          </div>
-        </section>
-      </Public.Main>
-    </Public>
+                contentId: chapterId,
+              },
+            })}
+          />
+        </div>
+      </section>
+    </Public.Main>
   );
 };
 

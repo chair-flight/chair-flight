@@ -4,5 +4,12 @@ export const dedent = (strings: TemplateStringsArray, ...values: unknown[]) => {
       result + string + (index < values.length ? String(values[index]) : "")
     );
   }, "");
-  return text.replace(/\s+/g, " ").trim();
+  const lines = text
+    .replace(/^(?:[^\S\n]*\n)+|(?:\n[^\S\n]*)+$/g, "")
+    .split("\n");
+  const indents = lines
+    .filter((line) => line.trim())
+    .map((line) => line.search(/\S/));
+  const indent = Math.min(...indents);
+  return lines.map((line) => line.slice(indent)).join("\n");
 };

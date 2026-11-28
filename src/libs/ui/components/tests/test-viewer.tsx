@@ -2,12 +2,12 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { useDisclose } from "../../hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../hooks/use-keyboard-shortcuts";
 import { cn } from "../../utils/cn";
+import { GLOBAL_EVENTS } from "../../utils/global-events";
 import { Button } from "../base/button";
 import { ButtonIcon } from "../base/button-icon";
 import { Dialog } from "../base/dialog";
 import { Markdown } from "../base/markdown";
 import { Modal } from "../base/modal";
-import { ThemeToggle } from "../base/theme-toggle";
 import { QuestionAnnexViewer } from "../elements/question-annex-viewer";
 import { QuestionMultipleChoice } from "../elements/question-multiple-choice";
 import { ChevronLeftIcon } from "../icons/chevron-left-icon";
@@ -15,7 +15,9 @@ import { ChevronRightIcon } from "../icons/chevron-right-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import { InfoModeIcon } from "../icons/info-mode-icon";
 import { LogOutIcon } from "../icons/log-out-icon";
+import { MoonIcon } from "../icons/moon-icon";
 import { NavModeIcon } from "../icons/nav-mode-icon";
+import { SunIcon } from "../icons/sun-icon";
 import type { ComponentProps, FC } from "react";
 
 type Panel = "information" | "navigation";
@@ -255,50 +257,63 @@ export const TestViewer: FC<{
             <div className="flex flex-none items-center">
               {showInformation && (
                 <ButtonIcon
-                  icon={InfoModeIcon}
                   label="Info Panel"
                   aria-pressed={openPanel === "information"}
                   className="aria-pressed:text-accent max-[359px]:size-7"
                   onClick={() => togglePanel("information")}
-                />
+                >
+                  <InfoModeIcon />
+                </ButtonIcon>
               )}
               <ButtonIcon
-                icon={FlagIcon}
                 label="Flag question"
                 aria-pressed={flagged}
                 className="aria-pressed:text-accent max-[359px]:size-7"
                 onClick={onToggleFlag}
-              />
-              <ThemeToggle className="max-[359px]:size-7" />
+              >
+                <FlagIcon />
+              </ButtonIcon>
               <ButtonIcon
-                icon={NavModeIcon}
+                label="Switch Light / Dark mode"
+                className="max-[359px]:size-7"
+                onClick={() => {
+                  window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
+                }}
+              >
+                <SunIcon className="in-data-[theme=dark]:hidden" />
+                <MoonIcon className="hidden in-data-[theme=dark]:block" />
+              </ButtonIcon>
+              <ButtonIcon
                 label="Question navigation"
                 aria-pressed={openPanel === "navigation"}
                 className="aria-pressed:text-accent max-[359px]:size-7"
                 onClick={() => togglePanel("navigation")}
-              />
+              >
+                <NavModeIcon />
+              </ButtonIcon>
             </div>
             <div className="flex flex-none items-center border-x border-rule">
               <ButtonIcon
-                icon={ChevronLeftIcon}
                 label="Previous question"
                 className="size-10 rounded-none"
                 disabled={currentQuestionIndex <= 0}
                 onClick={() => onNavigation("previous")}
-              />
+              >
+                <ChevronLeftIcon />
+              </ButtonIcon>
               <span className="font-mono text-[11px] font-semibold tabular-nums sm:text-xs">
                 {currentQuestionIndex + 1}/{total}
               </span>
               <ButtonIcon
-                icon={ChevronRightIcon}
                 label="Next question"
                 className="size-10 rounded-none"
                 disabled={currentQuestionIndex >= total - 1}
                 onClick={() => onNavigation("next")}
-              />
+              >
+                <ChevronRightIcon />
+              </ButtonIcon>
             </div>
             <ButtonIcon
-              icon={LogOutIcon}
               label="Exit"
               className={cn(
                 "size-10 rounded-none",
@@ -306,7 +321,9 @@ export const TestViewer: FC<{
                   "text-success! motion-safe:[&_svg]:animate-test-exit-pulse",
               )}
               onClick={exitModal.open}
-            />
+            >
+              <LogOutIcon />
+            </ButtonIcon>
           </div>
         </div>
         <div

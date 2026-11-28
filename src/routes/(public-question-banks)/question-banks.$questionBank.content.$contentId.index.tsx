@@ -12,8 +12,8 @@ import { ButtonStat } from "../../libs/ui/components/base/button-stat";
 import { PlayIcon } from "../../libs/ui/components/icons/play-icon";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
-import { ContentHeading } from "./-content-heading";
-import { ContentStudyDialog } from "./-content-study-dialog";
+import { ContentHeading } from "../-components/-content-heading";
+import { ContentStudyDialog } from "../-components/-content-study-dialog";
 import type { FC } from "react";
 
 const ButtonStatLink = createLink(ButtonStat);

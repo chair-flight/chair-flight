@@ -1,11 +1,7 @@
-import { dedent } from "../../base/dedent";
-
 const SITE_ORIGIN = "https://www.chair-flight.com";
 const DEFAULT_IMAGE = "/images/social/chair-flight.png";
-const DEFAULT_DESCRIPTION = dedent`
-  Chair Flight is a community driven aviation
-  question bank built by students for students.
-`;
+const DEFAULT_DESCRIPTION =
+  "Chair Flight is a community driven aviation question bank built by students for students.";
 
 export const buildPageHead = ({
   title,

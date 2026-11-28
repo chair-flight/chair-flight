@@ -99,11 +99,9 @@ export const ChapterSelection: FC<{
               )}
             >
               {index > 0 && (
-                <ButtonIcon
-                  label="Back"
-                  icon={ChevronLeftIcon}
-                  onClick={() => setDepth(index - 1)}
-                />
+                <ButtonIcon label="Back" onClick={() => setDepth(index - 1)}>
+                  <ChevronLeftIcon />
+                </ButtonIcon>
               )}
               <h2
                 className={cn(

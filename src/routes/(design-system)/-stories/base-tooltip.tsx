@@ -8,13 +8,19 @@ export const BaseTooltip: FC = () => (
   <StoryBlock title="Tooltip">
     <div className="flex flex-wrap items-center gap-6 p-6">
       <Tooltip label="Show answers" shortcut="a">
-        <ButtonIcon icon={EyeIcon} label="Show answers" />
+        <ButtonIcon label="Show answers">
+          <EyeIcon />
+        </ButtonIcon>
       </Tooltip>
       <Tooltip label="Info Panel" shortcut="i">
-        <ButtonIcon icon={EyeIcon} label="Info Panel" active />
+        <ButtonIcon label="Info Panel" active>
+          <EyeIcon />
+        </ButtonIcon>
       </Tooltip>
       <Tooltip label="Plain text, no shortcut">
-        <ButtonIcon icon={EyeIcon} label="Plain" />
+        <ButtonIcon label="Plain">
+          <EyeIcon />
+        </ButtonIcon>
       </Tooltip>
     </div>
   </StoryBlock>

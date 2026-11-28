@@ -21,6 +21,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## Style
 
+- Use separate `import type` statements for types.
 - Use arrow functions. Classes are reserved for providers.
 - Add comments or docs only when asked.
 - Omit control-flow braces when the statement fits in 80 chars (`if (!id) return null;`). Use braces for multiline bodies and explicit returns in multiline arrows.
@@ -28,16 +29,18 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Keep inputs immutable. Build values with `map`, `filter`, `reduce` or `Array.from`. Prefer `toSorted` and don't use `let` unless authorized.
 - Wrap non-trivial Tailwind classes in `cn` and split at 80 chars. Use design-system sizes such as `size-8.5`.
 - Import `{ z }` from `zod/mini` and type schemas with `satisfies z.ZodMiniType<T>`.
+- Do not mix type imports with code imports in the same line.
 
 ## Files
 
 - Use kebab-case filenames and one main export named after the file. Keep helpers private. Constants and props types may also be exported. Exceptions include definition-only files, and repetitive utilities.
 - Order definitions as imports, types, constants, helpers, subcomponents, then main export. Define before use.
+- Avoid hasty abstractions. Prefer declarative code, do not create intermediate functions (one funciton per file is the default), do not spread code across files.
 - Delete unused code.
 
 ## React components
 
-- Use one `useState` per concern. Store per-item state in arrays or by index.
+- Use separate `useState` calls for distinct values, even when updated together. Objects represent domain entities only; repeated items use arrays or indexes.
 - Wrap callbacks defined in hooks or components in `useCallback` and derived objects passed down in `useMemo`.
 - Use `FC` with inline props. Keep caller types private and inline single-use types. Put one object type member per line.
 - Boolean React props use names like `open` and `disabled`. Plain values and hook returns keep `is`, as in `isOpen`.
@@ -55,6 +58,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 - Default mobile gutters and content spacing to 8 px (`p-2`, `gap-2`).
 - Prefer domain props like `type="wallet"` over column lists or flags.
+- Text links should not be underlined. underline on hover.
 - Add a design-system story for each new UI component unless told otherwise.
 - Keep dialogs the same size across content and loading states. Scroll inside a fixed-height body.
 - Use `createLink` at page level. Use `Link` for text links.
@@ -81,3 +85,9 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - `tools/compile-question-banks.ts` validates YAML and references, selects the latest learning-objective version and writes `QuestionBankFile` to the ignored `generated/question-banks/<bank>/index.json`. Regenerate it from YAML.
 - `tools/vite-content-assets.ts` compiles at dev startup, on bank YAML changes and during builds. It serves annexes at `/content/annexes/<bank>/` in dev and copies them to `public/content/annexes/` for builds.
 - `getQuestionBankDb().getQuestionBank(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, resolves annexes and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
+
+## OmniSearch
+
+- Blog schemas live alongside question-bank schemas in `libs/core/content/blog-post.ts`.
+- `providers/content-search-index.ts` caches the shared index; `core/search/create-content-index.ts` and `search-content-index.ts` build and search it independently of routes and UI.
+- `OmniSearchDialog` is uncontrolled UI; `routes/-components/omni-search.tsx` owns modal state, shortcuts and navigation. Use the nearest route’s `loaderData.omniSearch` or `staticData.omniSearch` configuration directly, preferring loader data on the same route; never infer scope or filter the index from route context.

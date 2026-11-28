@@ -14,7 +14,6 @@ import { useTestAnnex } from "../-hooks/use-test-annex";
 import { getTestsPageData } from "./question-banks.$questionBank.tests.index";
 import type { ComponentProps, FC } from "react";
 import type { Test } from "../../libs/core/tests/test";
-import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
 
 type ReviewNavigation = NonNullable<
   ComponentProps<typeof QuestionViewer>["navigation"]
@@ -24,8 +23,7 @@ const noop = () => undefined;
 
 const TestReview: FC<{
   test: Test;
-  bankBreadcrumb: Breadcrumb;
-}> = ({ test, bankBreadcrumb }) => {
+}> = ({ test }) => {
   const { annexModal, annexViewer, onAnnexClick } = useTestAnnex();
   const [questionIndex, setQuestionIndex] = useState<number>();
   const [tab, setTab] = useState<"question" | "explanation">("question");
@@ -86,61 +84,42 @@ const TestReview: FC<{
     [current, onAnnexClick],
   );
 
-  const breadcrumbs = useMemo<Breadcrumb[]>(
-    () => [
-      bankBreadcrumb,
-      {
-        label: "Tests",
-        link: {
-          to: "/question-banks/$questionBank/tests",
-          params: { questionBank: test.questionBank },
-        },
-      },
-      { label: test.id, mono: true },
-    ],
-    [bankBreadcrumb, test.id, test.questionBank],
-  );
-
   return (
-    <Public>
-      <Public.Header showThemeToggle breadcrumbs={breadcrumbs} />
-      <Public.Main className="overflow-hidden">
-        <div
-          hidden={Boolean(current)}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
-        >
-          <TestReviewer
-            test={test}
-            result={result}
-            onAnnexClick={onAnnexClick}
-            onOpenQuestion={openQuestion}
-          />
-        </div>
-        {current ? (
-          <QuestionViewer
-            tab={tab}
-            onTabChange={setTab}
-            question={question}
-            navigation={navigation}
-            information={information}
-            annexModal={annexModal}
-            annexViewer={annexViewer}
-            onAnnexClick={onAnnexClick}
-            goBack={goBack}
-          />
-        ) : (
-          <Modal {...annexModal}>
-            <QuestionAnnexViewer {...annexViewer} />
-          </Modal>
-        )}
-      </Public.Main>
-    </Public>
+    <Public.Main className="overflow-hidden">
+      <div
+        hidden={Boolean(current)}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+      >
+        <TestReviewer
+          test={test}
+          result={result}
+          onAnnexClick={onAnnexClick}
+          onOpenQuestion={openQuestion}
+        />
+      </div>
+      {current ? (
+        <QuestionViewer
+          tab={tab}
+          onTabChange={setTab}
+          question={question}
+          navigation={navigation}
+          information={information}
+          annexModal={annexModal}
+          annexViewer={annexViewer}
+          onAnnexClick={onAnnexClick}
+          goBack={goBack}
+        />
+      ) : (
+        <Modal {...annexModal}>
+          <QuestionAnnexViewer {...annexViewer} />
+        </Modal>
+      )}
+    </Public.Main>
   );
 };
 
 const TestReviewPage: FC = () => {
   const params = Route.useParams();
-  const { bankBreadcrumb } = Route.useLoaderData();
   const [{ tests }] = usePublicUserLocalData();
   const test = tests.find((item) => item.id === params.testId);
 
@@ -155,9 +134,7 @@ const TestReviewPage: FC = () => {
     );
   }
 
-  return (
-    <TestReview key={test.id} test={test} bankBreadcrumb={bankBreadcrumb} />
-  );
+  return <TestReview key={test.id} test={test} />;
 };
 
 export const Route = createFileRoute(
@@ -166,12 +143,15 @@ export const Route = createFileRoute(
   component: TestReviewPage,
   ssr: false,
   notFoundComponent: TestNotFound,
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const { data: questionBank } = questionBankNameSchema.safeParse(
       params.questionBank,
     );
     if (!questionBank) throw notFound();
-    return getTestsPageData({ data: { questionBank } });
+    const { breadcrumbs } = await getTestsPageData({ data: { questionBank } });
+    return {
+      breadcrumbs: [...breadcrumbs, { label: params.testId, mono: true }],
+    };
   },
   head: () => buildPageHead({ title: "Test review · Chair Flight" }),
 });

@@ -68,7 +68,6 @@ const QuestionLinkActions: FC<{ link: LinkProps }> = ({ link }) => {
         <ExternalLinkIcon size={16} className="shrink-0" />
       </Link>
       <ButtonIcon
-        icon={LinkIcon}
         label="Copy link"
         onClick={copyLink}
         className={cn(
@@ -76,7 +75,9 @@ const QuestionLinkActions: FC<{ link: LinkProps }> = ({ link }) => {
           "[&_svg]:transition-transform [&_svg]:duration-300",
           copied && "text-accent [&_svg]:scale-125",
         )}
-      />
+      >
+        <LinkIcon />
+      </ButtonIcon>
     </>
   );
 };
@@ -191,8 +192,9 @@ export const QuestionViewer: FC<{
           "[&_svg]:transition-transform [&_svg]:duration-500",
         )}
         onClick={() => shuffle.onShuffle()}
-        icon={RefreshIcon}
-      />
+      >
+        <RefreshIcon />
+      </ButtonIcon>
     </Tooltip>
   );
 
@@ -201,10 +203,11 @@ export const QuestionViewer: FC<{
       <ButtonIcon
         label="Info Panel"
         aria-pressed={informationOpen}
-        icon={InfoModeIcon}
         className="aria-pressed:text-accent lg:size-7.5"
         onClick={toggleInformation}
-      />
+      >
+        <InfoModeIcon />
+      </ButtonIcon>
     </Tooltip>
   );
 
@@ -213,10 +216,11 @@ export const QuestionViewer: FC<{
       <ButtonIcon
         label="Question navigation"
         aria-pressed={gridOpen}
-        icon={NavModeIcon}
         className="aria-pressed:text-accent lg:size-7.5"
         onClick={toggleQuestionList}
-      />
+      >
+        <NavModeIcon />
+      </ButtonIcon>
     </Tooltip>
   );
 
@@ -234,11 +238,12 @@ export const QuestionViewer: FC<{
           {goBack && (
             <>
               <ButtonIcon
-                icon={LogOutIcon}
                 label={goBack.label ?? "Back to search"}
                 className="max-lg:w-7.75 [&_svg]:-scale-x-100"
                 onClick={goBack.onClick}
-              />
+              >
+                <LogOutIcon />
+              </ButtonIcon>
               <span
                 aria-hidden
                 className="h-4 w-px flex-none bg-rule-strong lg:mx-1"
@@ -252,9 +257,10 @@ export const QuestionViewer: FC<{
                   label="Previous question"
                   disabled={currentQuestionIndex <= 0}
                   onClick={() => navigation.onNavigation("previous")}
-                  icon={ChevronLeftIcon}
                   className="lg:size-7.5"
-                />
+                >
+                  <ChevronLeftIcon />
+                </ButtonIcon>
               </Tooltip>
               <span className={cn(COUNTER_CLASS, "max-[328px]:hidden")}>
                 {counter}
@@ -282,9 +288,10 @@ export const QuestionViewer: FC<{
                   label="Next question"
                   disabled={currentQuestionIndex >= totalQuestions - 1}
                   onClick={() => navigation.onNavigation("next")}
-                  icon={ChevronRightIcon}
                   className="lg:size-7.5"
-                />
+                >
+                  <ChevronRightIcon />
+                </ButtonIcon>
               </Tooltip>
             </>
           )}

@@ -1,0 +1,21 @@
+import { Kbd } from "../../../libs/ui/components/base/kbd";
+import { StoryBlock } from "./story-block";
+import type { FC } from "react";
+
+export const BaseKbd: FC = () => (
+  <StoryBlock title="Keyboard keys">
+    <div className="flex items-center gap-1">
+      <Kbd>↑</Kbd>
+      <Kbd>↓</Kbd>
+      <span className="mr-3 text-xs text-muted">Navigate</span>
+      <Kbd>↵</Kbd>
+      <span className="mr-3 text-xs text-muted">Open</span>
+      <Kbd>esc</Kbd>
+      <span className="text-xs text-muted">Close</span>
+    </div>
+    <div className="flex items-center gap-1">
+      <Kbd>⌘</Kbd>
+      <Kbd>K</Kbd>
+    </div>
+  </StoryBlock>
+);

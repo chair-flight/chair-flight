@@ -1,10 +1,13 @@
 import { createLink, Link } from "@tanstack/react-router";
 import { Button } from "../../libs/ui/components/base/button";
+import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Logo } from "../../libs/ui/components/base/logo";
-import { ThemeToggle } from "../../libs/ui/components/base/theme-toggle";
 import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
+import { MoonIcon } from "../../libs/ui/components/icons/moon-icon";
+import { SunIcon } from "../../libs/ui/components/icons/sun-icon";
 import { GraphicLostFlightChart } from "../../libs/ui/components/outlines/graphic-lost-flight-chart";
 import { cn } from "../../libs/ui/utils/cn";
+import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC } from "react";
 
 const BACKGROUND_GRADIENT = [
@@ -39,7 +42,15 @@ export const NotFoundPage: FC = () => {
           </span>
         </Link>
         <span className="flex-1" />
-        <ThemeToggle />
+        <ButtonIcon
+          label="Switch Light / Dark mode"
+          onClick={() => {
+            window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
+          }}
+        >
+          <SunIcon className="in-data-[theme=dark]:hidden" />
+          <MoonIcon className="hidden in-data-[theme=dark]:block" />
+        </ButtonIcon>
       </header>
       <main
         className={cn(

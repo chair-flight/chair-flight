@@ -8,7 +8,7 @@ import { getLearningObjectiveQuestionCounts } from "../../libs/core/question-ban
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { LearningObjectivesTable } from "../../libs/ui/components/elements/learning-objectives-table";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
-import { ContentHeading } from "./-content-heading";
+import { ContentHeading } from "../-components/-content-heading";
 import type { FC } from "react";
 
 const contentLayoutRoute = getRouteApi(

@@ -30,7 +30,9 @@ export const Dialog: FC<{
       )}
     >
       <h2 className="m-0 text-base font-bold">{title}</h2>
-      <ButtonIcon label="Close" onClick={onClose} icon={CloseIcon} />
+      <ButtonIcon label="Close" onClick={onClose}>
+        <CloseIcon />
+      </ButtonIcon>
     </div>
     <div className="min-h-0 flex-1 overflow-auto p-4">{children}</div>
     {footer && <div className="border-t border-rule px-4 py-3">{footer}</div>}

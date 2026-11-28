@@ -62,7 +62,7 @@ export const ContainersPublic: FC = () => (
               { label: "Post title" },
             ]}
             showGithubLink
-            showThemeToggle
+            showThemeButton
           />
           <Public.Main>
             <p className="m-0 flex-1 p-6 text-center text-sm text-muted">

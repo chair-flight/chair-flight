@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMediaQuery } from "../../hooks/use-media-query";
-import { useTheme } from "../../hooks/use-theme";
 import { cn } from "../../utils/cn";
+import { GLOBAL_EVENTS } from "../../utils/global-events";
 import { ButtonIcon } from "../base/button-icon";
 import { Logo } from "../base/logo";
 import { ChevronLeftIcon } from "../icons/chevron-left-icon";
@@ -34,7 +34,6 @@ export const App: FC<{
   const [open, setOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobile = useMediaQuery("(max-width: 639px)");
-  const { theme, toggleTheme } = useTheme();
   const expanded = mobile ? mobileOpen : open;
 
   return (
@@ -94,22 +93,15 @@ export const App: FC<{
           </Link>
         ))}
         <div className="flex-1" />
-        <button
-          type="button"
-          className={cn(
-            SIDEBAR_ITEM_CLASS_NAME,
-            SIDEBAR_ITEM_INACTIVE_CLASS_NAME,
-            "border-t",
-          )}
-          onClick={toggleTheme}
+        <ButtonIcon
+          label="Switch Light / Dark mode"
+          onClick={() => {
+            window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
+          }}
         >
-          {theme === "light" ? (
-            <SunIcon size={20} className="flex-none" />
-          ) : (
-            <MoonIcon size={20} className="flex-none" />
-          )}
-          <span>{theme === "light" ? "Light mode" : "Dark mode"}</span>
-        </button>
+          <SunIcon className="in-data-[theme=dark]:hidden" />
+          <MoonIcon className="hidden in-data-[theme=dark]:block" />
+        </ButtonIcon>
         <button
           type="button"
           aria-label={expanded ? "Collapse menu" : "Expand menu"}
@@ -139,11 +131,12 @@ export const App: FC<{
         {breadcrumbs}
         <div className="flex-1" />
         <ButtonIcon
-          icon={MenuIcon}
           label="Open menu"
           className="sm:hidden"
           onClick={() => setMobileOpen(true)}
-        />
+        >
+          <MenuIcon />
+        </ButtonIcon>
       </header>
       <main
         data-scroll-reset

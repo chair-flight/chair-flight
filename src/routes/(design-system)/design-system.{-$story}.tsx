@@ -1,11 +1,14 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Logo } from "../../libs/ui/components/base/logo";
-import { ThemeToggle } from "../../libs/ui/components/base/theme-toggle";
 import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
 import { CloseIcon } from "../../libs/ui/components/icons/close-icon";
 import { MenuIcon } from "../../libs/ui/components/icons/menu-icon";
+import { MoonIcon } from "../../libs/ui/components/icons/moon-icon";
+import { SunIcon } from "../../libs/ui/components/icons/sun-icon";
 import { cn } from "../../libs/ui/utils/cn";
+import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import { BackgroundsAirbus320 } from "./-stories/backgrounds-airbus-320";
 import { BackgroundsAtpl } from "./-stories/backgrounds-atpl";
 import { BackgroundsBoeing737 } from "./-stories/backgrounds-boeing-737";
@@ -18,14 +21,16 @@ import { BaseButtonCard } from "./-stories/base-button-card";
 import { BaseButtonIcon } from "./-stories/base-button-icon";
 import { BaseButtonSearchBar } from "./-stories/base-button-search-bar";
 import { BaseButtonStat } from "./-stories/base-button-stat";
+import { BaseCardWithOutline } from "./-stories/base-card-with-outline";
 import { BaseCheckbox } from "./-stories/base-checkbox";
 import { BaseHighlight } from "./-stories/base-highlight";
+import { BaseKbd } from "./-stories/base-kbd";
 import { BaseMarkdown } from "./-stories/base-markdown";
 import { BaseMarkdownImage } from "./-stories/base-markdown-image";
 import { BaseDialog, BaseModal } from "./-stories/base-modal";
 import { BaseNestedCheckboxSelect } from "./-stories/base-nested-checkbox-select";
+import { BaseOmniSearchDialog } from "./-stories/base-omni-search-dialog";
 import { BaseSliderWithInput } from "./-stories/base-slider-with-input";
-import { BaseThemeToggle } from "./-stories/base-theme-toggle";
 import { BaseToaster } from "./-stories/base-toaster";
 import { BaseTooltip } from "./-stories/base-tooltip";
 import { ContainersApp } from "./-stories/containers-app";
@@ -34,12 +39,10 @@ import { ContainersPublic } from "./-stories/containers-public";
 import { ElementsChapterSelection } from "./-stories/elements-chapter-selection";
 import { ElementsLearningObjectivesTable } from "./-stories/elements-learning-objectives-table";
 import { ElementsQuestionAnnexViewer } from "./-stories/elements-question-annex-viewer";
-import { ElementsQuestionBankPreviewCard } from "./-stories/elements-question-bank-preview-card";
 import { ElementsQuestionMultipleChoice } from "./-stories/elements-question-multiple-choice";
 import { ElementsQuestionPreviewCard } from "./-stories/elements-question-preview-card";
 import { ElementsQuestionViewer } from "./-stories/elements-question-viewer";
 import { ElementsQuestionsTable } from "./-stories/elements-questions-table";
-import { ElementsSearch } from "./-stories/elements-search";
 import { ElementsTitlePage } from "./-stories/elements-title-page";
 import { ElementsTypical } from "./-stories/elements-typical";
 import { FoundationsColors } from "./-stories/foundations-colors";
@@ -122,6 +125,13 @@ const GROUPS: {
         Story: BaseButtonStat,
       },
       {
+        id: "card-with-outline",
+        name: "Card with outline",
+        about:
+          "A linked card with a title, detail text and an outline illustration.",
+        Story: BaseCardWithOutline,
+      },
+      {
         id: "checkbox",
         name: "Checkbox",
         about: "A checkbox with checked, indeterminate and disabled states.",
@@ -138,6 +148,12 @@ const GROUPS: {
         name: "Highlight",
         about: "Text with the matching search words marked.",
         Story: BaseHighlight,
+      },
+      {
+        id: "kbd",
+        name: "Keyboard key",
+        about: "A key displayed in a keyboard shortcut.",
+        Story: BaseKbd,
       },
       {
         id: "markdown",
@@ -159,6 +175,12 @@ const GROUPS: {
         Story: BaseModal,
       },
       {
+        id: "omni-search-dialog",
+        name: "Omni search dialog",
+        about: "Search index, results and empty states without a modal.",
+        Story: BaseOmniSearchDialog,
+      },
+      {
         id: "nested-checkbox-select",
         name: "Nested checkbox select",
         about:
@@ -170,12 +192,6 @@ const GROUPS: {
         name: "Slider with input",
         about: "A number field and a range slider kept in sync.",
         Story: BaseSliderWithInput,
-      },
-      {
-        id: "theme-toggle",
-        name: "Theme toggle",
-        about: "The light and dark switch.",
-        Story: BaseThemeToggle,
       },
       {
         id: "toaster",
@@ -221,12 +237,6 @@ const GROUPS: {
         Story: ElementsQuestionAnnexViewer,
       },
       {
-        id: "question-bank-preview-card",
-        name: "Question bank preview card",
-        about: "A question bank as a link card with its outline.",
-        Story: ElementsQuestionBankPreviewCard,
-      },
-      {
         id: "question-multiple-choice",
         name: "Question multiple choice",
         about: "A question with options; pick one to see the result.",
@@ -243,12 +253,6 @@ const GROUPS: {
         name: "Question viewer",
         about: "A question with optional navigation, explanation and variants.",
         Story: ElementsQuestionViewer,
-      },
-      {
-        id: "search",
-        name: "Search",
-        about: "A search bar with a lead, and grouped result rows.",
-        Story: ElementsSearch,
       },
       {
         id: "title-page",
@@ -457,7 +461,15 @@ const DesignSystemPage: FC = () => {
             Design system
           </Link>
           <div className="flex items-center gap-1">
-            <ThemeToggle />
+            <ButtonIcon
+              label="Switch Light / Dark mode"
+              onClick={() => {
+                window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
+              }}
+            >
+              <SunIcon className="in-data-[theme=dark]:hidden" />
+              <MoonIcon className="hidden in-data-[theme=dark]:block" />
+            </ButtonIcon>
             <button
               type="button"
               aria-label="Menu"

@@ -1,6 +1,7 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import * as YAML from "yaml";
+import { blogPostSchema } from "../libs/core/content/blog-post";
 
 const COVER_MATCH = /^cover\.(jpg|png|webp)$/;
 const FRONT_MATTER_MATCH = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
@@ -23,7 +24,7 @@ export const compileBlog = async () => {
       const image = cover ? `/content/blog/${postFolder}/${cover}` : null;
       const match = FRONT_MATTER_MATCH.exec(pageText);
       const data = match ? YAML.parse(match[1]) : {};
-      return {
+      return blogPostSchema.parse({
         id: postFolder,
         title: String(data.title ?? postFolder),
         image: image,
@@ -31,18 +32,9 @@ export const compileBlog = async () => {
         tag: String(data.tag ?? ""),
         description: String(data.description ?? "").trim(),
         content: pageText.slice(match?.[0].length ?? 0).trim(),
-      };
+      });
     }),
   );
-
-  const errors = posts.flatMap((post) => [
-    ...(post.date ? [] : [`${post.id} has no date.`]),
-    ...(post.tag ? [] : [`${post.id} has no tag.`]),
-    ...(post.description ? [] : [`${post.id} has no description.`]),
-  ]);
-  if (errors.length > 0) {
-    throw new Error(`Invalid blog content:\n${errors.join("\n")}`);
-  }
 
   const index = posts
     .toSorted((a, b) => b.date.localeCompare(a.date))

@@ -1,4 +1,4 @@
-import { QuestionBankPreviewCard } from "../../../libs/ui/components/elements/question-bank-preview-card";
+import { CardWithOutline } from "../../../libs/ui/components/base/card-with-outline";
 import { AirplaneAirbus320 } from "../../../libs/ui/components/outlines/airplane-airbus-320";
 import { AirplaneBoeing737 } from "../../../libs/ui/components/outlines/airplane-boeing-737";
 import { AirplaneCessna172 } from "../../../libs/ui/components/outlines/airplane-cessna-172";
@@ -6,44 +6,44 @@ import { AirplaneTecnamP2006t } from "../../../libs/ui/components/outlines/airpl
 import { STORY_LINK, StoryBlock } from "./story-block";
 import type { FC } from "react";
 
-export const ElementsQuestionBankPreviewCard: FC = () => (
+export const BaseCardWithOutline: FC = () => (
   <div className="grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
     <StoryBlock title="Outline bottom right">
       <div className="flex flex-col gap-4">
-        <QuestionBankPreviewCard
+        <CardWithOutline
           kind="ATPL (A)"
           title="ECQB 2026"
-          Outline={AirplaneTecnamP2006t}
+          outline={AirplaneTecnamP2006t}
           outlinePosition="bottom-right"
-          numberOfQuestions={2437}
+          detail="2437 questions"
           link={STORY_LINK}
         />
-        <QuestionBankPreviewCard
+        <CardWithOutline
           kind="PPL (A)"
           title="ECQB 2020"
-          Outline={AirplaneCessna172}
+          outline={AirplaneCessna172}
           outlinePosition="bottom-right"
-          numberOfQuestions={1204}
+          detail="1204 questions"
           link={STORY_LINK}
         />
       </div>
     </StoryBlock>
     <StoryBlock title="Outline bottom">
       <div className="flex flex-col gap-4">
-        <QuestionBankPreviewCard
+        <CardWithOutline
           kind="Type rating"
           title="A320"
-          Outline={AirplaneAirbus320}
+          outline={AirplaneAirbus320}
           outlinePosition="bottom"
-          numberOfQuestions={845}
+          detail="845 questions"
           link={STORY_LINK}
         />
-        <QuestionBankPreviewCard
+        <CardWithOutline
           kind="Type rating"
           title="737"
-          Outline={AirplaneBoeing737}
+          outline={AirplaneBoeing737}
           outlinePosition="bottom"
-          numberOfQuestions={612}
+          detail="612 questions"
           link={STORY_LINK}
         />
       </div>

@@ -43,7 +43,7 @@ const TestExamPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/question-banks/$questionBank/tests/$testId/exam",
+  "/(public-tests)/question-banks/$questionBank/tests/$testId/exam",
 )({
   component: TestExamPage,
   ssr: false,

@@ -32,7 +32,7 @@ const AnnexPage: FC = () => {
   const [drawings, setDrawings] = useState<Annotation[]>([]);
 
   return (
-    <main className="grid h-dvh place-items-center bg-canvas">
+    <main className="grid min-h-0 flex-1 place-items-center bg-canvas">
       <QuestionAnnexViewer
         href={annex.href}
         editable={search.editable}

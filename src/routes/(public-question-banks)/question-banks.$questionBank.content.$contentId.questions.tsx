@@ -16,9 +16,9 @@ import { MoreIcon } from "../../libs/ui/components/icons/more-icon";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
+import { ContentHeading } from "../-components/-content-heading";
+import { ContentStudyDialog } from "../-components/-content-study-dialog";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
-import { ContentHeading } from "./-content-heading";
-import { ContentStudyDialog } from "./-content-study-dialog";
 import type { ChangeEvent, FC } from "react";
 
 const contentLayoutRoute = getRouteApi(
@@ -221,14 +221,15 @@ const ContentQuestionsPage: FC = () => {
           </div>
           <ButtonIcon
             ref={actionsButton}
-            icon={MoreIcon}
             label="Question actions"
             variant="default"
             className="md:hidden"
             aria-expanded={actions.isOpen}
             aria-controls="content-question-actions"
             onClick={actions.toggle}
-          />
+          >
+            <MoreIcon />
+          </ButtonIcon>
         </div>
         <div
           id="content-question-actions"

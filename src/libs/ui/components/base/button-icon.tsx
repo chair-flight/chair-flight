@@ -1,17 +1,16 @@
 import { cn } from "../../utils/cn";
 import { BUTTON_DEFAULT_VARIANT_CLASS } from "./button";
-import type { ComponentProps, FC } from "react";
-import type { IconProps } from "../icons/svg-icon";
+import type { ComponentProps, FC, ReactNode } from "react";
 
 export const ButtonIcon: FC<
   Omit<ComponentProps<"button">, "children" | "aria-label"> & {
-    icon: FC<IconProps>;
+    children: ReactNode;
     label: string;
     active?: boolean;
     variant?: "default" | "ghost";
   }
 > = ({
-  icon: Icon,
+  children,
   label,
   active,
   variant = "ghost",
@@ -25,7 +24,8 @@ export const ButtonIcon: FC<
     aria-pressed={active}
     className={cn(
       "inline-flex size-8 flex-none cursor-pointer items-center",
-      "justify-center rounded-md",
+      "justify-center rounded-md [&_svg]:size-4",
+      "focus-visible:outline-1 focus-visible:-outline-offset-2",
       variant === "default" ? "border" : "border-0",
       active
         ? "border-accent bg-accent text-white"
@@ -37,6 +37,6 @@ export const ButtonIcon: FC<
     )}
     {...props}
   >
-    <Icon size={16} />
+    {children}
   </button>
 );

@@ -16,13 +16,11 @@ import { cn } from "../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { useTypeRatingQuestionBankMetadata } from "../-hooks/use-type-rating-question-bank-metada";
 import { buildQuestionBankTest } from "../-server-functions/tests/build-question-bank-test";
-import type { ComponentProps, FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import type { Test } from "../../libs/core/tests/test";
 import type { TestMakerConfig } from "../../libs/ui/components/tests/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });
-
-type BreadcrumbItems = ComponentProps<typeof Public.Header>["breadcrumbs"];
 
 type Mode = "exam" | "study";
 type Scope = "all" | "pick";
@@ -415,9 +413,8 @@ type NewTestPageData = Awaited<ReturnType<typeof getNewTestPageData>>;
 const EasaCreateTestPage: FC<{
   questionBank: "atpl_a" | "ppl_a";
   subjects: Extract<NewTestPageData, { kind: "easa" }>["subjects"];
-  breadcrumbs: BreadcrumbItems;
   addNewTest: (test: Test) => void;
-}> = ({ questionBank, subjects, breadcrumbs, addNewTest }) => {
+}> = ({ questionBank, subjects, addNewTest }) => {
   const navigate = Route.useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -439,44 +436,37 @@ const EasaCreateTestPage: FC<{
   };
 
   return (
-    <Public>
-      <Public.Header showThemeToggle breadcrumbs={breadcrumbs} />
-      <Public.Main>
-        <TestMaker
-          subjects={subjects}
-          wide
-          submitting={submitting}
-          error={error}
-          onSubmit={createNewTest}
-        />
-      </Public.Main>
-    </Public>
+    <Public.Main>
+      <TestMaker
+        subjects={subjects}
+        wide
+        submitting={submitting}
+        error={error}
+        onSubmit={createNewTest}
+      />
+    </Public.Main>
   );
 };
 
 const TypeRatingCreateTestPage: FC<{
   questionBank: "a320" | "b737";
   metadata: Extract<NewTestPageData, { kind: "type-rating" }>["metadata"];
-  breadcrumbs: BreadcrumbItems;
   addNewTest: (test: Test) => void;
-}> = ({ questionBank, metadata, breadcrumbs, addNewTest }) => {
+}> = ({ questionBank, metadata, addNewTest }) => {
   const { chaptersWithQuestions: chapters } =
     useTypeRatingQuestionBankMetadata(metadata);
   const { chapter } = Route.useSearch();
 
   return (
-    <Public>
-      <Public.Header showThemeToggle breadcrumbs={breadcrumbs} />
-      <Public.Main>
-        <TypeRatingTestBuilder
-          key={chapter}
-          chapters={chapters}
-          addNewTest={addNewTest}
-          presetChapterId={chapter}
-          questionBank={questionBank}
-        />
-      </Public.Main>
-    </Public>
+    <Public.Main>
+      <TypeRatingTestBuilder
+        key={chapter}
+        chapters={chapters}
+        addNewTest={addNewTest}
+        presetChapterId={chapter}
+        questionBank={questionBank}
+      />
+    </Public.Main>
   );
 };
 
@@ -489,7 +479,6 @@ const CreateTestPage: FC = () => {
         questionBank={data.questionBank}
         addNewTest={addNewTest}
         metadata={data.metadata}
-        breadcrumbs={data.breadcrumbs}
       />
     );
   return (
@@ -497,7 +486,6 @@ const CreateTestPage: FC = () => {
       questionBank={data.questionBank}
       addNewTest={addNewTest}
       subjects={data.subjects}
-      breadcrumbs={data.breadcrumbs}
     />
   );
 };

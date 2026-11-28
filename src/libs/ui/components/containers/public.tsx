@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { cn } from "../../utils/cn";
+import { GLOBAL_EVENTS } from "../../utils/global-events";
 import { Breadcrumbs } from "../base/breadcrumbs";
 import { ButtonIcon } from "../base/button-icon";
 import { Logo } from "../base/logo";
-import { ThemeToggle } from "../base/theme-toggle";
 import { GithubIcon } from "../icons/github-icon";
 import { MenuIcon } from "../icons/menu-icon";
+import { MoonIcon } from "../icons/moon-icon";
+import { SearchIcon } from "../icons/search-icon";
+import { SunIcon } from "../icons/sun-icon";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC, ReactNode } from "react";
 import type { Breadcrumb } from "../base/breadcrumbs";
@@ -92,33 +95,31 @@ const NavList: FC<{
 );
 
 const Header: FC<{
-  leading?: ReactNode;
-  logoOnly?: boolean;
-  showHamburgerMenu?: boolean;
-  onHamburgerToggle?: () => void;
   showBlogLink?: boolean;
   breadcrumbs?: Breadcrumb[];
   showGithubLink?: boolean;
-  showThemeToggle?: boolean;
+  showHamburgerMenu?: boolean;
+  onHamburgerToggle?: () => void;
+  showOmniSearchButton?: boolean;
+  showThemeButton?: boolean;
 }> = ({
-  leading,
+  showBlogLink = false,
   breadcrumbs,
-  logoOnly = false,
+  showGithubLink = false,
   showHamburgerMenu = false,
   onHamburgerToggle,
-  showBlogLink = false,
-  showGithubLink = false,
-  showThemeToggle = false,
+  showOmniSearchButton = false,
+  showThemeButton = false,
 }) => {
   return (
     <header
       className={cn(
-        "relative z-20 flex min-h-8 flex-none items-center gap-3 border-b",
-        "border-rule bg-paper px-2 sm:gap-6 lg:h-10 lg:pr-4",
+        "relative z-20 flex min-h-10 flex-none items-center gap-3 border-b",
+        "border-rule bg-paper px-2 lg:px-4 sm:gap-6",
       )}
     >
-      {leading}
       <Link
+        aria-label="Chair Flight home"
         to="/"
         className={cn(
           "flex items-center gap-2 text-ink no-underline",
@@ -126,16 +127,14 @@ const Header: FC<{
         )}
       >
         <Logo />
-        {!logoOnly && (
-          <span
-            className={cn(
-              "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
-              breadcrumbs && "max-md:hidden",
-            )}
-          >
-            Chair Flight
-          </span>
-        )}
+        <span
+          className={cn(
+            "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
+            breadcrumbs && "max-md:hidden",
+          )}
+        >
+          Chair Flight
+        </span>
       </Link>
       {showBlogLink && (
         <Link
@@ -150,22 +149,59 @@ const Header: FC<{
       <div className="flex flex-none items-center lg:gap-1">
         {showGithubLink && (
           <a
+            aria-label="GitHub"
             href="https://github.com/chair-flight/chair-flight"
             target="_blank"
             rel="noreferrer"
+            className={cn(
+              "inline-flex size-8 flex-none items-center justify-center rounded-md",
+              "text-ink hover:text-accent [&_svg]:size-4",
+              "focus-visible:outline-1 focus-visible:-outline-offset-2",
+            )}
           >
-            <ButtonIcon icon={GithubIcon} label="GitHub" tabIndex={-1} />
+            <GithubIcon />
           </a>
         )}
         {showHamburgerMenu && (
           <ButtonIcon
-            icon={MenuIcon}
             label="Menu"
             className="md:hidden"
-            onClick={onHamburgerToggle}
-          />
+            onClick={
+              onHamburgerToggle ??
+              (() => {
+                window.dispatchEvent(
+                  new Event(GLOBAL_EVENTS.hamburguerMenuOpen),
+                );
+              })
+            }
+          >
+            <MenuIcon />
+          </ButtonIcon>
         )}
-        {showThemeToggle && <ThemeToggle />}
+        {showOmniSearchButton && (
+          <ButtonIcon
+            label="Search Chair Flight"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+            title="Search (⌘K / Ctrl+K)"
+            onClick={() => {
+              window.dispatchEvent(new Event(GLOBAL_EVENTS.omniSearchOpen));
+            }}
+          >
+            <SearchIcon />
+          </ButtonIcon>
+        )}
+        {showThemeButton && (
+          <ButtonIcon
+            label="Switch Light / Dark mode"
+            onClick={() => {
+              window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
+            }}
+          >
+            <SunIcon className="in-data-[theme=dark]:hidden" />
+            <MoonIcon className="hidden in-data-[theme=dark]:block" />
+          </ButtonIcon>
+        )}
       </div>
     </header>
   );

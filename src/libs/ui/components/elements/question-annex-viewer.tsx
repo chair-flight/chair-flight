@@ -275,14 +275,15 @@ export const QuestionAnnexViewer: FC<{
       >
         {editable && (
           <>
-            {TOOLS.map(({ tool: toolName, label, icon }) => (
+            {TOOLS.map(({ tool: toolName, label, icon: Icon }) => (
               <ButtonIcon
                 key={toolName}
                 label={label}
-                icon={icon}
                 active={tool === toolName}
                 onClick={() => setTool(toolName)}
-              />
+              >
+                <Icon />
+              </ButtonIcon>
             ))}
             <div className="mx-1 h-5 w-px flex-none bg-rule" />
             <div className="flex flex-none items-center gap-3 px-2">
@@ -306,44 +307,48 @@ export const QuestionAnnexViewer: FC<{
             <div className="mx-1 h-5 w-px flex-none bg-rule" />
             <ButtonIcon
               label="Undo last drawing"
-              icon={UndoIcon}
               disabled={drawings.length === 0}
               onClick={undoDrawing}
-            />
+            >
+              <UndoIcon />
+            </ButtonIcon>
             <ButtonIcon
               label="Clear drawings"
-              icon={TrashIcon}
               disabled={drawings.length === 0}
               onClick={clearDrawings}
-            />
+            >
+              <TrashIcon />
+            </ButtonIcon>
             <div className="mx-1 h-5 w-px flex-none bg-rule" />
           </>
         )}
         <ButtonIcon
           label="Zoom out"
-          icon={ZoomOutIcon}
           disabled={view.scale <= 1}
           onClick={() => zoomAtCenter(1 / 1.5)}
-        />
+        >
+          <ZoomOutIcon />
+        </ButtonIcon>
         <span className="w-10 flex-none text-center text-xs tabular-nums">
           {Math.round(view.scale * 100)}%
         </span>
         <ButtonIcon
           label="Zoom in"
-          icon={ZoomInIcon}
           disabled={view.scale >= MAX_SCALE}
           onClick={() => zoomAtCenter(1.5)}
-        />
+        >
+          <ZoomInIcon />
+        </ButtonIcon>
         <ButtonIcon
           label="Fit to screen"
-          icon={FitIcon}
           disabled={view.scale === 1}
           onClick={() => setView({ scale: 1, x: 0, y: 0 })}
-        />
+        >
+          <FitIcon />
+        </ButtonIcon>
         <div className="mx-1 h-5 w-px flex-none bg-rule" />
         <ButtonIcon
           label="Download"
-          icon={ArrowDownIcon}
           onClick={() =>
             downloadAnnex(
               contentRef.current?.querySelector("svg"),
@@ -351,26 +356,26 @@ export const QuestionAnnexViewer: FC<{
               annotations.length + drawings.length > 0,
             )
           }
-        />
+        >
+          <ArrowDownIcon />
+        </ButtonIcon>
         {onClose && (
           <ButtonIcon
             label="Open in new window"
-            icon={ExternalLinkIcon}
             onClick={() =>
               window.open(
                 `/question-banks/${questionBank}/annex/${annexId}${extractQuery ? `?${extractQuery}` : ""}`,
                 "_blank",
               )
             }
-          />
+          >
+            <ExternalLinkIcon />
+          </ButtonIcon>
         )}
         {onClose && (
-          <ButtonIcon
-            label="Close"
-            icon={CloseIcon}
-            className="ml-auto"
-            onClick={onClose}
-          />
+          <ButtonIcon label="Close" className="ml-auto" onClick={onClose}>
+            <CloseIcon />
+          </ButtonIcon>
         )}
       </div>
       <div

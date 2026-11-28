@@ -3,20 +3,14 @@ import { cn } from "../../utils/cn";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
 
-const OUTLINE_POSITIONS = {
-  "bottom-right":
-    "bottom-8 md:bottom-12 right-4 w-[67%] md:w-[84%] aspect-1020/410",
-  bottom: "bottom-4 left-[4%] w-[92%] aspect-326/118",
-};
-
-export const QuestionBankPreviewCard: FC<{
+export const CardWithOutline: FC<{
   kind: string;
   title: string;
-  numberOfQuestions: number;
-  Outline: FC<{ className?: string }>;
-  outlinePosition: keyof typeof OUTLINE_POSITIONS;
+  detail: string;
+  outline: FC<{ className?: string }>;
+  outlinePosition: "bottom" | "bottom-right";
   link: LinkProps;
-}> = ({ kind, title, numberOfQuestions, Outline, outlinePosition, link }) => {
+}> = ({ kind, title, detail, outline: Outline, outlinePosition, link }) => {
   return (
     <Link
       {...link}
@@ -37,13 +31,15 @@ export const QuestionBankPreviewCard: FC<{
         className={cn(
           "pointer-events-none absolute -z-1 text-brand opacity-50",
           "transition-opacity group-hover:opacity-80",
-          OUTLINE_POSITIONS[outlinePosition],
+          {
+            "bottom-right":
+              "bottom-8 md:bottom-12 right-4 w-[67%] md:w-[84%] aspect-1020/410",
+            bottom: "bottom-4 left-[4%] w-[92%] aspect-326/118",
+          }[outlinePosition],
         )}
       />
       <span className="mt-auto flex items-center justify-between">
-        <span className="text-sm text-muted">
-          {numberOfQuestions} questions
-        </span>
+        <span className="text-sm text-muted">{detail}</span>
         <span className="text-sm font-medium text-brand">Open →</span>
       </span>
     </Link>

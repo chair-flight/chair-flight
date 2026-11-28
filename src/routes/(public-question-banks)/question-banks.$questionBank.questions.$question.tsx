@@ -97,7 +97,7 @@ const getQuestionPageData = createServerFn({ method: "GET" })
         {
           label: "Questions",
           link: {
-            to: "/question-banks/$questionBank/search" as const,
+            to: "/question-banks/$questionBank/content" as const,
             params: { questionBank },
           },
         },
@@ -153,19 +153,16 @@ const QuestionPage: FC = () => {
   });
 
   return (
-    <Public>
-      <Public.Header showThemeToggle breadcrumbs={data.breadcrumbs} />
-      <Public.Main className="overflow-y-hidden!">
-        <QuestionViewer
-          {...viewer}
-          information={{
-            ...viewer.information,
-            links: data.informationLinks,
-            relatedQuestions: data.relatedQuestionLinks,
-          }}
-        />
-      </Public.Main>
-    </Public>
+    <Public.Main className="overflow-y-hidden!">
+      <QuestionViewer
+        {...viewer}
+        information={{
+          ...viewer.information,
+          links: data.informationLinks,
+          relatedQuestions: data.relatedQuestionLinks,
+        }}
+      />
+    </Public.Main>
   );
 };
 
