@@ -24,11 +24,10 @@ const getLearningObjectivesPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async ({ data }) => {
     const { questionBank } = data;
-    if (["atp_a", "ppl_a"].includes(questionBank)) throw notFound();
-
     const db = getQuestionBankDb();
     const qb = await db.getQuestionBank(questionBank);
     const { learningObjectives } = qb;
+    if (learningObjectives.length === 0) throw notFound();
     const questionCounts = getLearningObjectiveQuestionCounts(
       qb,
       learningObjectives,

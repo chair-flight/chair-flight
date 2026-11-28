@@ -25,8 +25,12 @@ const blogPostPages = readdirSync("content/blog")
 const questionBankPages = [
 	...["atpl_a", "ppl_a", "b737", "a320"].flatMap((bank) => [
 		{ path: `/question-banks/${bank}` },
+		{ path: `/question-banks/${bank}/content` },
 		{ path: `/question-banks/${bank}/tests/new` },
 	]),
+	...["atpl_a", "ppl_a"].map((bank) => ({
+		path: `/question-banks/${bank}/learning-objectives`,
+	})),
 ];
 
 export default defineConfig({
@@ -46,6 +50,7 @@ export default defineConfig({
 			prerender: {
 				enabled: true,
 				crawlLinks: false,
+				failOnError: true,
 				concurrency: 1,
 				filter: ({ path }) => !path.startsWith("/admin"),
 			},

@@ -71,6 +71,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Order `createFileRoute` options as `component`, one-line data options such as `validateSearch`, one-line functions, `loader`, then `head`.
 - Set complete page metadata with `buildPageHead`.
 - Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
+- Every route using `staticFunctionMiddleware` must be visited during prerendering for every supported parameter combination. Keep `vite.config.ts` pages in sync so production navigation can fetch the generated static server-function cache.
 - Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).
 - Do not abstract code into hooks or lib code unless explicitely told to do so.
 
