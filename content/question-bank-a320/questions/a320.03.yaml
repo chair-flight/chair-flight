@@ -8,7 +8,10 @@
   templates:
     - type: simple
       question: The Cockpit Voice recorder retains the last ____ hour(s) of data.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > Only the last 2 h of recording are retained.
       presets:
         - correctAnswers:
             - text: 2 hours
@@ -26,14 +29,17 @@
   templates:
     - type: simple
       question: "When STBY NAV has been selected by the use of NAV key:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-20
+
+        > It does not affect the selection of communication radios and their frequencies.
       presets:
         - correctAnswers:
             - text: NAV key has no effect on radio com frequency selection.
           wrongAnswers:
             - text: VHF function is lost on this ramp.
             - text: VHF is still available but only the last frequency selected can be used.
-            - text: ---
+            - text: VHF frequency changes are possible only on the opposite RMP.
 - id: QEANO
   subjectId: a320
   chapterId: "a320.03"
@@ -44,7 +50,18 @@
   templates:
     - type: simple
       question: During EMER ELEC CONF which COM SYS is still working?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-20
+
+        > are connected together so that each RMP is updated to the selections made on the other RMPs.
+
+        ### Airbus A320 FCOM, DSC-23-30-10
+
+        > Two identical VHF communication systems (third VHF system ) are installed. Each system has a transceiver in the avionics compartment, and an antenna on the fuselage. Only VHF1 functions in EMER ELEC CONFIG. Its range is from 118.0 to 136.975 MHz.
+
+        ### Airbus A320 FCOM, PRO-ABN-ELEC
+
+        > VHF 1 NORM NORM NORM […] RMP 1 NORM NORM NORM […] ACP (CAPT, F/O) NORM NORM NORM
       presets:
         - correctAnswers:
             - text: VHF 1 RMP 1 ACP 1&2
@@ -62,14 +79,17 @@
   templates:
     - type: simple
       question: Can the crew switch to the third ACP if ACP 1 and 2 fail?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-50
+
+        > The crew can switch to the third ACP if ACP1 or ACP2 fails.
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only after restarting both failed ACPs.
+            - text: Yes, but only through the VHF radio’s transfer key.
 - id: QGGNB
   subjectId: a320
   chapterId: "a320.03"
@@ -116,7 +136,10 @@
   templates:
     - type: simple
       question: Which statement about the communication system is true?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-COM
+
+        > For VHF 1(2)(3) EMITTING, the alert triggers when the transmitter emits more than 30 s or 60 s depending on aircraft configuration. […] L2 1. If any Push To Talk (PTT) transmission selector (sidestick PTT, hand mike PTT, or ACP PTT switch ) is jammed in the transmit position, try to release it in order to remove the caution.
       presets:
         - correctAnswers:
             - text: VHF has an alarm which indicates if the microphone is stuck
@@ -134,7 +157,10 @@
   templates:
     - type: simple
       question: "Which statement is correct? The audio management system includes:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-30
+
+        > The audio management system includes : […] An audio management unit (AMU). […] Three audio control panels (ACPs) (fourth and fifth optional). […] Sockets at each station:
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -170,7 +196,10 @@
   templates:
     - type: simple
       question: Which statement is true about the NAV pushbutton on the Radio Management Panel (RMP)?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-20
+
+        > The pilot presses this key to select navigation receivers and courses through the RMP.
       presets:
         - correctAnswers:
             - text: It enables the pilots to select navigation receivers and courses through the RMP
@@ -188,7 +217,10 @@
   templates:
     - type: simple
       question: When is the cockpit buzzer combined with the interphone call from the cabin inhibited?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-20-20
+
+        > A buzzer (inhibited during takeoff and landing) will sound.
       presets:
         - correctAnswers:
             - text: The buzzer is inhibited during take-off and landing
@@ -206,7 +238,10 @@
   templates:
     - type: simple
       question: Which statement about the cockpit voice recorder is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > Only the last 2 h of recording are retained.
       presets:
         - correctAnswers:
             - text: Only the last 2 hour recordings are retained
@@ -260,7 +295,10 @@
   templates:
     - type: simple
       question: "The SEL indicator on both RMPs comes on amber when a transceiver, normally associated with one RMP, is  tuned by another:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-20
+
+        > The SEL indicator on both RMPs comes on amber when a transceiver normally associated with one RMP is tuned by another: […] VHF 1 tuned by RMP 2 or RMP 3.
       presets:
         - correctAnswers:
             - text: VHF1, tuned by RMP2
@@ -278,7 +316,16 @@
   templates:
     - type: simple
       question: "The CVR System is energized automatically:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > It is energized automatically :
+        >
+        > on the ground during the first 5 min after the aircraft electrical network is energized
+        >
+        > on the ground with one engine running
+        >
+        > in flight
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -296,7 +343,10 @@
   templates:
     - type: simple
       question: "The ELT transmits on the following frequencies:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-40-30
+
+        > In the case of impact, the ELT transmits an emergency signal (on 121.5, 243 and 406.025 MHz).
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -350,7 +400,10 @@
   templates:
     - type: simple
       question: What happens with the ATT light on the ACP after a call from the cabin, if it is not reset?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-50
+
+        > The ATT light goes off after 60 s, if it is not reset.
       presets:
         - correctAnswers:
             - text: It stops flashing after 60 seconds
@@ -368,7 +421,10 @@
   templates:
     - type: simple
       question: "CVR: The last _____ of recording are retained."
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > Only the last 2 h of recording are retained.
       presets:
         - correctAnswers:
             - text: 2 hours
@@ -404,7 +460,10 @@
   templates:
     - type: simple
       question: What happens when the side stick radio selector is pressed/squeezed and the INT/RAD switch on the ACP  is on INT?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-50
+
+        > If RADIO is selected on the side stick when the INT/RAD switch is on INT, the radio function has priority over the interphone function.
       presets:
         - correctAnswers:
             - text: The radio function has priority over the interphone function
@@ -422,7 +481,10 @@
   templates:
     - type: simple
       question: What is the purpose of the AUDIO SWITCHING rotary switch?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-50
+
+        > The crew can switch to the third ACP if ACP1 or ACP2 fails. […] CAPT 3: The pilot uses his acoustic equipment and the third occupant's ACP.
       presets:
         - correctAnswers:
             - text: The crew can switch to the third ACP if ACP1 or ACP2 fails. On CAPT 3 position, the captain uses his acoustic  equipment and the third occupant's ACP
@@ -440,7 +502,14 @@
   templates:
     - type: simple
       question: Which statement is correct regarding the cockpit voice recorder?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > It is energized automatically :
+        >
+        > on the ground during the first 5 min after the aircraft electrical network is energized
+        >
+        > on the ground with one engine running
       presets:
         - correctAnswers:
             - text: It is automatically energized on the ground with one engine running or during the first 5 minutes after the  aircraft electrical network is energized
@@ -458,7 +527,10 @@
   templates:
     - type: simple
       question: How do you erase the CVR?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > When pressed for 2 s, the CVR ERASE function erases the CVR full recording, if: […] The aircraft is on the ground, and […] The parking brake is on.
       presets:
         - correctAnswers:
             - text: Press the CVR ERASE pb for 2 seconds when the aircraft is on the ground with the parking brake on
@@ -476,7 +548,10 @@
   templates:
     - type: simple
       question: On the ground, the CVR is stopped automatically _____ after the last engine shutdown.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > On the ground, it is stopped automatically 5 min after the last engine shutdown provided the CVR jack is not used.
       presets:
         - correctAnswers:
             - text: 5 minutes
@@ -530,7 +605,10 @@
   templates:
     - type: simple
       question: The cockpit voice recorder records announcements transmitted over the passenger address system, if  _______ is selected on the third audio control panel.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-10-40
+
+        > announcements transmitted over the passenger address system, if PA reception is selected on at least one audio control panel.
       presets:
         - correctAnswers:
             - text: PA reception
@@ -548,7 +626,10 @@
   templates:
     - type: simple
       question: "The range of the VHF system is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-30-10
+
+        > Its range is from 118.0 to 136.975 MHz.
       presets:
         - correctAnswers:
             - text: From 118.0 to 136.975 MHz
@@ -566,7 +647,10 @@
   templates:
     - type: simple
       question: "Upon receiving a call by the SELCAL system:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-23-30-10
+
+        > Upon receiving a call code corresponding to that of the aircraft, the SELCAL system aurally and visually advises the flight crew that a ground station is calling the aircraft. The aural warning is inhibited during takeoff and landing.
       presets:
         - correctAnswers:
             - text: The system advises the flight crew aurally and visually. (The aural warning is inhibited during takeoff and  landing)

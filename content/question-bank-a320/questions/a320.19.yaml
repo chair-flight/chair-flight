@@ -26,7 +26,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-35-50
+
+        > Otherwise the engine produces Maximum Continuous Thrust (MCT). Note: A change in FLEX TEMP during the takeoff has no effect on the thrust. ‐ After takeoff The pilot can change from FLX to MCT by moving the thrust lever to TOGA or CL, then back to MCT. After that, he cannot use the FLX rating. The pilot can always get MAX TO thrust by pushing the thrust lever all the way forward.
       statements:
         - text: When the pilot changes from FLX to MCT by moving the thrust lever to TOGA or CL, then back to MCT,  he/she cannot use the FLX rating.
           answer: true
@@ -39,15 +42,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: The maximum permissible N1 is the red arc, showing the prohibited or 'redline' area of operation. It  begins at _________.
-      explanation: ""
+      question: "What is the maximum permitted N1 on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-ENG
+
+        > Maximum N1 in normal operation […] 100 % Maximum N1 permitted […] 105 %
+        >
+        > Maximum N1 […] 100 %
+        >
+        > Maximum N1 […] 104 %
+
+        **Older A320 models.** The older A320ceo limits in this FCOM were 100% or 104%, depending on the engine. The PW1100G maximum N1 in normal operation is 100%.
       presets:
         - correctAnswers:
-            - text: 104%
+            - text: 105%
           wrongAnswers:
-            - text: 101%
+            - text: 100%
             - text: 102%
-            - text: 103%
+            - text: 104%
 - id: QSWHC
   subjectId: a320
   chapterId: "a320.19"
@@ -75,15 +87,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: On ground the engine start sequence is automatically aborted...
-      explanation: ""
+      question: "During an automatic ground start on the A320neo with PW1100G engines, below what N2 does the FADEC run the abort sequence if the start aborts?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > PROTECTION The FADEC : ‐ Detects a hot start, a hung start, a stall, or no light up ‐ Announces FAULT and identifies the fault in an ECAM message ‐ Runs an abort sequence if a start aborts on the ground when N2 < 55 % • Closes the HP valve • Closes the start valve • Turns off ignition • Cranks the engine crank after the start abort in order to clear out fuel vapors • Controls any additional start attempts.
+        >
+        > PROTECTION The FADEC : ‐ Detects a hot start, a hung start, a stall, or no light up ‐ Announces FAULT and identifies the fault in an ECAM message ‐ Runs an abort sequence if a start aborts on the ground • Closes the HP valve • Closes the start valve • Turns off ignition • Cranks the engine crank after the start abort in order to clear out fuel vapors
+
+        **Older A320 models.** On an older A320ceo engine standard, the FCOM describes a ground abort for the same faults without giving the 55% N2 condition in this description.
       presets:
         - correctAnswers:
-            - text: in case of hot start, hung start, stall or no light up
+            - text: 55% N2
           wrongAnswers:
-            - text: only in case of hot or hung start
-            - text: There is no automatic abort sequence
-            - text: only In case of tailpipe fire or hot start
+            - text: 43% N2
+            - text: 50% N2
+            - text: 60% N2
 - id: QQDHM
   subjectId: a320
   chapterId: "a320.19"
@@ -93,15 +112,20 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The FADEC system is:"
-      explanation: ""
+      question: "Above what N2 are both FADEC channels self-powered on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-ELEC
+
+        > Channels A and B are self powered above 10 % N2 for IAE or PW engines, 12 % N2 for CFM56 engines, or 8 % N2 for CFM LEAP-1A engines. If N2 is below these values, only Channel A is powered.
+
+        **Older A320 models.** The older CFM56-powered A320ceo uses 12% N2. The older IAE-powered A320ceo shares the 10% threshold. The LEAP-1A engine standard uses 8%.
       presets:
         - correctAnswers:
-            - text: Self powered above 12% N2 and with AC power when N2 is below 12%
+            - text: 10% N2
           wrongAnswers:
-            - text: Always self powered
-            - text: Self powered above 15% N1 and with AC power when N1 is below 15%
-            - text: Always powered by the aircraft AC electrical circuit
+            - text: 8% N2
+            - text: 12% N2
+            - text: 20% N2
 - id: QJJVG
   subjectId: a320
   chapterId: "a320.19"
@@ -112,7 +136,10 @@
   templates:
     - type: simple
       question: "In manual mode, when the thrust levers are between the climb detent and idle:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-30-40
+
+        > The pilot controls thrust by moving the thrust lever between the IDLE and TOGA positions. Each position of the thrust lever within these limits corresponds to an N1. When the thrust lever is in a detent, the corresponding N1 is equal to the N1 rating limit computed by the FADEC for that engine.
       presets:
         - correctAnswers:
             - text: Each position of the thrust levers corresponds to an N1
@@ -148,7 +175,10 @@
   templates:
     - type: simple
       question: "The thrust rating limit is computed by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-30-30
+
+        > The FADEC computes the thrust rating limit for each thrust lever position, as shown below.
       presets:
         - correctAnswers:
             - text: The FADEC according to the thrust lever position (TLA)
@@ -165,15 +195,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "During an automatic start on ground, the sequence is:"
-      explanation: ""
+      question: "During a ground automatic start on the A320neo with PW1100G engines, what follows the automatic dry crank sequence?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > ‐ After the automatic dry crank sequence (approx. 2 min): • The ignition starts • The HP fuel valve opens. ‐ When N2 > 55 %: • The engine start valve closes • The ignition stops
+        >
+        > ‐ The ignition starts: • On ground: when N2 > 16 % • In flight: Immediately. ‐ The HP fuel valve opens: • On ground: when N2 > 22 % • In flight: when N2 > 15 %. ‐ When N2 > 50 %: • The engine start valve closes • The ignition stops if on ground
+
+        **Older A320 models.** On one older A320ceo engine standard, ignition started above 16% N2, the HP fuel valve opened above 22% N2, and the start valve closed above 50% N2.
       presets:
         - correctAnswers:
-            - text: Ignition when N2 > 16%, HP fuel valve opening when N2 > 22%, start valve closure when N2 > 50%
+            - text: Ignition starts and the HP fuel valve opens. The start valve closes and ignition stops above 55% N2.
           wrongAnswers:
-            - text: Ignition and HP fuel valve opening when N2 > 22%, start valve closure when N2 > 50%
-            - text: Ignition and HP fuel valve opening when N2 > 16%, start valve closure when N2 > 50%
-            - text: Ignition when N2 > 16%, HP fuel valve opening when N2 > 22%, start valve closure when setting the mode  selector to NORM
+            - text: Ignition starts above 16% N2 and the HP fuel valve opens above 22% N2. The start valve closes above 50% N2.
+            - text: Ignition and fuel flow both begin above 55% N2.
+            - text: Ignition begins after the dry crank, and the start valve closes when the ENG MODE selector is set to NORM.
 - id: QWYYV
   subjectId: a320
   chapterId: "a320.19"
@@ -184,7 +221,10 @@
   templates:
     - type: simple
       question: "Engine cranking may be manually selected by setting:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > The flight crew can manually select cranking by setting the ENG MODE selector to CRANK and the ENG MAN START pb-sw to ON (ENG MASTER sw OFF).
       presets:
         - correctAnswers:
             - text: With master switch in OFF position the mode selector to CRANK and the MAN START pb to on
@@ -202,7 +242,10 @@
   templates:
     - type: simple
       question: Which component opens the start valve during manual start?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > Set the ENG MODE selector to IGN/START ‐ Set the ENG MAN START pb-sw to ON ‐ Set the ENG MASTER sw to ON. The FADEC:
       presets:
         - correctAnswers:
             - text: Automatic via the FADEC after ENG MAN START pb has been pushed
@@ -238,7 +281,10 @@
   templates:
     - type: simple
       question: During the automatic start sequence of ENG 2, you notice that only igniter B is powered. Is this normal?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-30
+
+        > The FADEC energizes alternate igniters during successive automatic start sequences.
       presets:
         - correctAnswers:
             - text: Yes, igniters are used alternately for engine start
@@ -291,15 +337,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: During a manual start, what function does the FADEC perform?
-      explanation: ""
+      question: "During a manual start on the A320neo with PW1100G engines, when does the FADEC close the start valve and cut off ignition?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > The FADEC : ‐ Opens the engine start valve when the flight crew : • Sets the ENG MODE selector to IGN/START • Sets the ENG MAN START pb-sw to ON ‐ Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER sw to ON ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 55 %.
+        >
+        > ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
+        >
+        > ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 50 %.
+
+        **Older A320 models.** Older A320ceo engine standards closed the start valve and cut off ignition at 43% or 50% N2, depending on the engine.
       presets:
         - correctAnswers:
-            - text: Passive monitoring of the engine and active control of start valve, HP fuel valve and ignition
+            - text: At 55% N2
           wrongAnswers:
-            - text: Active controlling of the engine and monitoring the start valve, the HP fuel valve and the ignition
-            - text: Active control of the entire start sequence and take corrective action only in case of major failures or  malfunctions
-            - text: It does not perform any function during a manual start and all actions have to be carried out by the pilots  (FADEC only on standby)
+            - text: At 43% N2
+            - text: At 50% N2
+            - text: At 60% N2
 - id: QFFQS
   subjectId: a320
   chapterId: "a320.19"
@@ -309,15 +364,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: During engine start sequence the gray background on N2 disappears at about 50%. What does this  indicate?
-      explanation: ""
+      question: "What does the disappearance of the grey background on N2 indicate at the end of a manual start on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SUP-ENG
+
+        >  When N2 reaches 55 %: IGNITERS A AND B (at 55 % N2) […] CHECK OFF START VALVE (slightly above 55 % N2) […] CHECK CROSS LINE MAIN ENG PARAMETERS […] CHECK NORMAL SECONDARY ENG PARAMETERS […] CHECK NORMAL The gray background on the N2 indication disappears.
+        >
+        > When N2 reaches 50 %:
+
+        **Older A320 models.** The older A320ceo standard shown here checks for the background to clear in the 50% N2 sequence. The PW1100G manual start checks occur at and just above 55% N2.
       presets:
         - correctAnswers:
-            - text: That the start sequence has finished and all engine parameters have stabilized.
+            - text: The start sequence has reached the engine-parameter checks after ignition cut-off and start valve closure.
           wrongAnswers:
-            - text: That the start valve air pressure has dropped.
-            - text: That there is a start fault and a dry crank is in progress.
-            - text: That the Igniters are no longer being powered.
+            - text: The start valve is opening.
+            - text: Ignition has just started.
+            - text: The manual start has automatically aborted.
 - id: QNZRF
   subjectId: a320
   chapterId: "a320.19"
@@ -327,15 +389,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: What is the starting EGT limit?
-      explanation: ""
+      question: "What is the starting EGT limit on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-ENG
+
+        > Starting On ground In flight 1 083 °C
+        >
+        > Starting On ground In flight 725 °C
+        >
+        > Starting On ground In flight 635 °C
+
+        **Older A320 models.** The older A320ceo starting EGT limits in this FCOM are 725 °C and 635 °C, depending on the engine.
       presets:
         - correctAnswers:
-            - text: 725&deg;C
+            - text: 1 083 °C
           wrongAnswers:
-            - text: 650&deg;C
-            - text: 850&deg;C
-            - text: 950&deg;C
+            - text: 635 °C
+            - text: 725 °C
+            - text: 950 °C
 - id: QHDFM
   subjectId: a320
   chapterId: "a320.19"
@@ -346,7 +417,10 @@
   templates:
     - type: simple
       question: "Moving the ENG MASTER switch to OFF directly commands the closing of :"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-40
+
+        > Moving the ENG1 (ENG2) MASTER switch to OFF directly commands the closing of the LP and HP fuel shut off valves for that engine's fuel system. It also closes the fuel return valve and opens the bypass valve.
       presets:
         - correctAnswers:
             - text: Both the LP and HP fuel shut off valves
@@ -382,7 +456,14 @@
   templates:
     - type: simple
       question: During landing, at which speed should the reversers be set to idle latest?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-19
+
+        > AT 70 KT
+        >
+        > BOTH THRUST LEVERS […]  REV IDLE
+        >
+        > It is better to reduce thrust when passing 70 kt. However, high levels of reverse thrust may be used in order to control aircraft speed in the case of an emergency.
       presets:
         - correctAnswers:
             - text: 70 knots
@@ -400,7 +481,10 @@
   templates:
     - type: simple
       question: "Manual engine start is recommended in the following cases:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SUP-ENG
+
+        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases: ‐ After aborting a start, because of: • Engine stall • Engine EGT overlimit • Low start air pressure • Hung start
       presets:
         - correctAnswers:
             - text: after aborting a start, because of engine EGT overlimit
@@ -417,15 +501,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The minimum oil temperature for takeoff is:"
-      explanation: ""
+      question: "What is the minimum oil temperature before takeoff on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-ENG
+
+        > Minimum temperature before takeoff […] 52 °C
+        >
+        > Minimum temperature before takeoff […] 50 °C
+        >
+        > Minimum temperature before takeoff […] -10 °C
+
+        **Older A320 models.** The FCOM gives −10 °C for one older A320ceo engine configuration and 50 °C for another.
       presets:
         - correctAnswers:
-            - text: "- 10 &deg;C"
+            - text: 52 °C
           wrongAnswers:
-            - text: "- 15 &deg;C"
-            - text: +10 &deg;C
-            - text: 0 &deg;C
+            - text: −10 °C
+            - text: 40 °C
+            - text: 50 °C
 - id: QYIKU
   subjectId: a320
   chapterId: "a320.19"
@@ -436,7 +529,12 @@
   templates:
     - type: simple
       question: "The minimum starting oil temperature is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-ENG
+
+        > OIL TEMPERATURE
+        >
+        > Minimum starting temperature […] -40 °C
       presets:
         - correctAnswers:
             - text: "- 40 &deg;C"
@@ -489,15 +587,30 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The IDLE CONTROL of the engine has three idle modes:"
-      explanation: ""
+      question: "What three idle modes are available on the A320neo with PW1100G engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-20
+
+        > The FADEC has the following three idle modes : Minimum idle
+        >
+        > Approach idle
+        >
+        > Reverse idle
+        >
+        > The FADEC has the following three idle modes : Modulated idle
+        >
+        > Approach idle
+        >
+        > Reverse idle
+
+        **Older A320 models.** The older A320ceo used the term modulated idle for the corresponding low forward idle mode. Its approach idle logic was tied to flap extension.
       presets:
         - correctAnswers:
-            - text: modulated idle, approach idle, reverse idle
+            - text: Minimum idle, approach idle and reverse idle
           wrongAnswers:
-            - text: regulated idle, ground idle, reverse idle
-            - text: bleed demand idle, regulated idle, reverse idle
-            - text: ground idle, inflight idle, approach idle
+            - text: Modulated idle, approach idle and reverse idle
+            - text: Minimum idle, approach idle and ground idle
+            - text: Minimum idle, flight idle and reverse idle
 - id: QWZQU
   subjectId: a320
   chapterId: "a320.19"
@@ -507,15 +620,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The following functions are provided by the FADEC during a manual engine start:"
-      explanation: ""
+      question: "On the A320neo with PW1100G engines, what can the FADEC command before a manual start, depending on engine thermal state?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-40
+
+        > Depending on the engine thermal state, the FADEC can command an automatic dry cranking before the start of the engine. A memo COOLING is displayed on the E/WD during dry cranking. Thy dry cranking is of approximately 2 min.
+        >
+        > To perform a manual start, the flight crew must : ‐ Set the ENG MODE selector to IGN/START ‐ Set the ENG MAN START pb-sw to ON ‐ Set the ENG MASTER sw to ON. The FADEC : ‐ Opens the engine start valve when the flight crew : • Sets the ENG MODE selector to IGN/START • Sets the ENG MAN START pb-sw to ON ‐ Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER switch to ON ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
+
+        **Older A320 models.** The older A320ceo manual start sequence cited here describes the start valve and ignition actions. The PW1100G procedure also describes temperature-dependent dry cranking with a COOLING memo.
       presets:
         - correctAnswers:
-            - text: Opening of the start valve when the ENG MODE selector is set to IGN/START and the MAN START pushbutton  switch is pressed. The FADEC makes a passive survey of the engine during the starting sequence.
+            - text: Automatic dry cranking for approximately two minutes.
           wrongAnswers:
-            - text: Positioning of the HP fuel valve and operation of both igniters when the engine master switch is turned on. The  FADEC has full authority over the start sequence.
-            - text: For an inflight start, the FADEC decides whether the engine is windmilling fast enough or needs assistance from  the starter in view of current engine parameters and flight environment.
-            - text: During a manual start, the FADEC never has the authority to abort the start sequence.
+            - text: Immediate ignition with the HP valve closed.
+            - text: A fixed 30-second ignition cycle.
+            - text: Automatic selection of reverse idle.
 - id: QAVUA
   subjectId: a320
   chapterId: "a320.19"
@@ -526,7 +646,10 @@
   templates:
     - type: simple
       question: Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-30-10
+
+        > The FADEC prevents the thrust from exceeding the limit for the thrust lever position in both manual and automatic modes.
       presets:
         - correctAnswers:
             - text: The FADEC prevents the thrust from exceeding the limit for the thrust lever position in both manual and  automatic modes.
@@ -567,7 +690,10 @@
   templates:
     - type: simple
       question: "Manual engine starting is recommended after aborting a start because of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SUP-ENG
+
+        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases: ‐ After aborting a start, because of: • Engine stall • Engine EGT overlimit • Low start air pressure • Hung start
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -585,14 +711,17 @@
   templates:
     - type: simple
       question: Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-40
+
+        > Moving the ENG1 (ENG2) MASTER switch to OFF directly commands the closing of the LP and HP fuel shut off valves for that engine's fuel system. It also closes the fuel return valve and opens the bypass valve.
       presets:
         - correctAnswers:
             - text: The ENG MASTER switch to OFF commands the closing of the LP and HP fuel shut off valves.
           wrongAnswers:
             - text: The ENG MASTER switch to OFF commands the closing of the LP fuel shut off valve only.
             - text: The FIRE HANDLE commands the closing of the LP and HP fuel shut off valves
-            - text: ---
+            - text: The ENG MASTER switch to OFF closes the HP fuel shutoff valve only.
 - id: QIFWF
   subjectId: a320
   chapterId: "a320.19"
@@ -602,15 +731,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Which idle mode does the FADEC select in the following situation: Inflight in descent through FL250?"
-      explanation: ""
+      question: "Which idle mode does the FADEC select on the A320neo with PW1100G engines in flight at idle thrust, with the landing gear retracted and flaps at 0?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-20
+
+        > The FADEC has the following three idle modes : Minimum idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the landing gear is retracted and not in CONF 3 or FULL. • On ground, provided reverse is not selected.
+        >
+        > The FADEC has the following three idle modes : Modulated idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the flaps are retracted (FLAPS lever at zero position) • On ground, provided reverse is not selected.
+
+        **Older A320 models.** The older A320ceo called the corresponding mode modulated idle.
       presets:
         - correctAnswers:
-            - text: Modulated idle
+            - text: Minimum idle
           wrongAnswers:
-            - text: Reverse idle
             - text: Approach idle
-            - text: Hard idle
+            - text: Reverse idle
+            - text: Ground idle
 - id: QQODS
   subjectId: a320
   chapterId: "a320.19"
@@ -621,7 +757,10 @@
   templates:
     - type: simple
       question: What happens if you select reverse inflight?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-ENG
+
+        > This alert triggers when the reverse thrust is selected in flight.
       presets:
         - correctAnswers:
             - text: You get an ECAM caution ENG REV SET
@@ -639,7 +778,10 @@
   templates:
     - type: simple
       question: You press the A/THR DISCONNNECT BUTTON at the thrust lever longer than 15 seconds. What will  happen?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > CAUTION If the flight crew pushes and holds one instinctive disconnect pb for more than 15 s, the A/THR system is disconnected for the remainder of the flight. All A/THR functions including ALPHA FLOOR are lost, and they can be recovered only at the next FMGC power-up (on ground).
       presets:
         - correctAnswers:
             - text: A/THR will be disconnected for the remainder of the flight. All A/THR functions are lost, and they can be  recovered only at the next FMGC power-up (on ground)
@@ -656,15 +798,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Which idle mode does the FADEC select in the following situation: REV are stowed after landing?"
-      explanation: ""
+      question: "Which idle mode does the FADEC select on the A320neo with PW1100G engines when reverse is deselected after landing and the thrust levers are at idle?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-20
+
+        > The FADEC has the following three idle modes : Minimum idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the landing gear is retracted and not in CONF 3 or FULL. • On ground, provided reverse is not selected.
+        >
+        > Reverse idle ‐ Is selected on ground, when the thrust lever is in REV IDLE position. ‐ Is slightly higher than forward idle thrust.
+        >
+        > The FADEC has the following three idle modes : Modulated idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the flaps are retracted (FLAPS lever at zero position) • On ground, provided reverse is not selected.
+
+        **Older A320 models.** The older A320ceo called the forward mode modulated idle. Reverse idle is slightly higher than forward idle on the A320neo.
       presets:
         - correctAnswers:
-            - text: It switches from reverse-idle to modulated-idle, resulting in a decrease of thrust
+            - text: Minimum idle
           wrongAnswers:
-            - text: It switches from reverse-idle to modulated-idle, resulting in an increase of thrust
-            - text: It switches from reverse-idle to ground-idle, resulting in a decrease of thrust
-            - text: It switches from reverse-idle to ground-idle, resulting in an increase of thrust
+            - text: Approach idle
+            - text: Reverse idle
+            - text: Maximum continuous thrust
 - id: QNQCV
   subjectId: a320
   chapterId: "a320.19"
@@ -674,15 +825,20 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: How is the FADEC electrical powered?
-      explanation: ""
+      question: "What is the FADEC self-power N2 threshold on an A320neo with LEAP-1A engines?"
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-ELEC
+
+        > Channels A and B are self powered above 10 % N2 for IAE or PW engines, 12 % N2 for CFM56 engines, or 8 % N2 for CFM LEAP-1A engines. If N2 is below these values, only Channel A is powered.
+
+        **Older A320 models.** The thresholds for older A320ceo engines were 12% N2 for the CFM56 and 10% N2 for the IAE. The PW1100G-powered A320neo uses 10% N2.
       presets:
         - correctAnswers:
-            - text: The FADEC is self-powered by a magnetic alternator above 12% N2 otherwise by A/C supply.
+            - text: 8% N2
           wrongAnswers:
-            - text: The FADEC is self-powered by an internal 28 V DC generator above 20% N2 otherwise by A/C supply.
-            - text: The FADEC is self-powered by an internal 28 V DC generator above 12% N2 otherwise by A/C supply.
-            - text: The FADEC is self-powered by a magnetic alternator above 20% N2 otherwise by A/C supply.
+            - text: 10% N2
+            - text: 12% N2
+            - text: 20% N2
 - id: QYDXO
   subjectId: a320
   chapterId: "a320.19"
@@ -693,7 +849,10 @@
   templates:
     - type: simple
       question: Which igniter channel will be used for automatic engine start?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-80-30
+
+        > The FADEC energizes alternate igniters during successive automatic start sequences.
       presets:
         - correctAnswers:
             - text: Igniter A or B are used alternately
@@ -711,7 +870,12 @@
   templates:
     - type: simple
       question: ECAM ADVISORY CONDITIONS. OIL PRESS is below 13 PSI (red indication) without the ENG OIL LO PR  ECAM warning. (More than one answer may be correct)
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-ABN-ADV
+
+        > If oil pressure is below 13 PSI (red indication) without the ENG OIL LO PR ECAM warning, continue normal engine operation (it can be assumed that the oil pressure transducer is faulty).
+        >
+        > In both cases, monitor other engine parameters especially oil temperature and oil quantity.
       presets:
         - correctAnswers:
             - text: a and c are correct answers

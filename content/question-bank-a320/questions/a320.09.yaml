@@ -8,14 +8,17 @@
   templates:
     - type: simple
       question: "Engine 2 powers:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A pump driven by engine 2 pressurizes the yellow system. […] A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa. The power transfer unit comes into action automatically when the differential pressure between the green and the yellow systems is greater than 500 PSI.
       presets:
         - correctAnswers:
             - text: The yellow system pump and the green system via the PTU should green system pump fail.
           wrongAnswers:
             - text: The blue system.
             - text: The green system.
-            - text: ---
+            - text: The yellow system pump and the blue system through the PTU.
 - id: QCBAP
   subjectId: a320
   chapterId: "a320.09"
@@ -26,14 +29,17 @@
   templates:
     - type: simple
       question: "The yellow system comprises:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A pump driven by engine 2 pressurizes the yellow system. An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped. Crew members can also use a hand pump to pressurize the yellow system in order to operate the cargo doors when no electrical power is available.
       presets:
         - correctAnswers:
             - text: One engine driven pump, one electric pump, one hand pump.
           wrongAnswers:
             - text: One engine driven pump, two electric pumps.
             - text: One engine driven pump, one hand pump and the RAT.
-            - text: ---
+            - text: One engine driven pump, one electric pump, one RAT-driven pump.
 - id: QQTKV
   subjectId: a320
   chapterId: "a320.09"
@@ -51,7 +57,7 @@
           wrongAnswers:
             - text: The yellow and blue powered spoilers.
             - text: The blue and green powered spoilers.
-            - text: ---
+            - text: The yellow and green powered elevators.
 - id: QYSWC
   subjectId: a320
   chapterId: "a320.09"
@@ -62,14 +68,17 @@
   templates:
     - type: simple
       question: "With PTU in AUTO, the PTU automatically runs:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The power transfer unit runs automatically when the differential pressure between the green and yellow systems is more than 500 PSI.
       presets:
         - correctAnswers:
             - text: When differential pressure between green and yellow system is more than 500 psi.
           wrongAnswers:
             - text: If the blue hydraulic system is lost.
             - text: As soon as a differential pressure between green and yellow system is detected.
-            - text: ---
+            - text: When the green and yellow system pressures are equal and both are normal.
 - id: QGUHO
   subjectId: a320
   chapterId: "a320.09"
@@ -86,8 +95,8 @@
             - text: Lost.
           wrongAnswers:
             - text: Available.
-            - text: ---
-            - text: ---
+            - text: Available through the blue hydraulic system.
+            - text: Available through electrical power to the trim handwheels.
 - id: QYRXJ
   subjectId: a320
   chapterId: "a320.09"
@@ -105,7 +114,7 @@
           wrongAnswers:
             - text: Lost.
             - text: Alternate
-            - text: ---
+            - text: Available only in RTO mode.
 - id: QYFAC
   subjectId: a320
   chapterId: "a320.09"
@@ -116,14 +125,17 @@
   templates:
     - type: simple
       question: "With only hydraulic blue system remaining:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-HYD
+
+        > HYD G+Y SYS LO PR (Cont'd) […] 7 full brake applications are available.
       presets:
         - correctAnswers:
             - text: Seven full brake applications are available.
           wrongAnswers:
             - text: The braking system is lost.
             - text: The antiskid is still available.
-            - text: ---
+            - text: Normal braking remains available through the blue system.
 - id: QHTDY
   subjectId: a320
   chapterId: "a320.09"
@@ -141,7 +153,7 @@
           wrongAnswers:
             - text: Reverser 2.
             - text: both reversers
-            - text: ---
+            - text: Neither reverser
 - id: QMUSN
   subjectId: a320
   chapterId: "a320.09"
@@ -152,7 +164,10 @@
   templates:
     - type: simple
       question: "Normal hydraulic power is provided by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A pump driven by engine 1 pressurizes the green system. […] An electric pump pressurizes the blue system. […] A pump driven by engine 2 pressurizes the yellow system. An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped.
       presets:
         - correctAnswers:
             - text: Engine driven pumps for green and yellow, electric pump for blue, electric pump for yellow (ground operation only).
@@ -170,7 +185,10 @@
   templates:
     - type: simple
       question: "The power transfer unit is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa.
       presets:
         - correctAnswers:
             - text: Reversible between green and yellow.
@@ -188,7 +206,10 @@
   templates:
     - type: simple
       question: "In flight, if blue electric pump fails the blue system:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A drop-out RAT coupled to a hydraulic pump allows the blue system to function if electrical power is lost or both engines fail. The RAT deploys automatically if AC BUS 1 and AC BUS 2 are both lost. It
       presets:
         - correctAnswers:
             - text: Can be recovered by RAT.
@@ -206,14 +227,17 @@
   templates:
     - type: simple
       question: With both engines shutdown, how is it possible to pressurize the green system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped. […] A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa. The power transfer unit comes into action automatically when the differential pressure between the green and the yellow systems is greater than 500 PSI. The PTU therefore allows the green system to be pressurized on the ground when the engines are stopped.
       presets:
         - correctAnswers:
             - text: By the yellow electric pump and the PTU.
           wrongAnswers:
             - text: By the green engine pump.
             - text: By the yellow engine pump and the PTU.
-            - text: ---
+            - text: By the blue electric pump and the PTU.
 - id: QYOCR
   subjectId: a320
   chapterId: "a320.09"
@@ -224,7 +248,10 @@
   templates:
     - type: simple
       question: "The RAT is automatically extended in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-24-10-30-30
+
+        > If both AC BUS 1 and AC BUS 2 are lost and the aircraft speed is above 100 kt, the Ram Air Turbine (RAT) extends automatically. This powers the blue hydraulic system, which drives the emergency generator by means of a hydraulic motor. This generator supplies the AC ESS BUS, and the DC ESS
       presets:
         - correctAnswers:
             - text: AC1 and AC2 unpowered
@@ -242,14 +269,17 @@
   templates:
     - type: simple
       question: "On ground the blue system is pressurized when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > BLUE ELEC PUMP pb (guarded) AUTO : If AC power is available, the electric pump operates : ‐ In flight ‐ On the ground, if one engine is running or if the crew has pressed the BLUE PUMP OVRD pushbutton on the maintenance panel.
       presets:
         - correctAnswers:
             - text: One engine is running.
           wrongAnswers:
             - text: The APU is running.
             - text: Ext power is available.
-            - text: ---
+            - text: The parking brake is released with both engines stopped.
 - id: QNBJR
   subjectId: a320
   chapterId: "a320.09"
@@ -260,7 +290,10 @@
   templates:
     - type: simple
       question: Which Statement about the Ram Air Turbine (RAT) is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-24-10-30-30
+
+        > If both AC BUS 1 and AC BUS 2 are lost and the aircraft speed is above 100 kt, the Ram Air Turbine (RAT) extends automatically. This powers the blue hydraulic system, which drives the emergency generator by means of a hydraulic motor. This generator supplies the AC ESS BUS, and the DC ESS
       presets:
         - correctAnswers:
             - text: The RAT deploy automatically, if AC BUS 1 and AC BUS 2 are both lost only
@@ -278,7 +311,10 @@
   templates:
     - type: simple
       question: "If BLUE system is lost, SLAT/FLAP operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: SLAT Half Speed / FLAP Normal
@@ -296,7 +332,10 @@
   templates:
     - type: simple
       question: "The priority valves operate in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Priority valves cut off hydraulic power to heavy load users if hydraulic pressure in a system gets low.
       presets:
         - correctAnswers:
             - text: Cuts off hydraulic power to heavy load user systems if hydraulic pressure in a system gets low
@@ -314,7 +353,10 @@
   templates:
     - type: simple
       question: "In case of a system reservoir overheat, the fault light stays on:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The light stays on as long as the overheat lasts).
       presets:
         - correctAnswers:
             - text: As long as the overheat lasts
@@ -350,7 +392,10 @@
   templates:
     - type: simple
       question: What is the normal pressure in the hydraulic system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-10
+
+        > system has its own hydraulic reservoir. Normal system operating pressure is 3 000 PSI (2 500 PSI when powered by the RAT). Hydraulic fluid cannot be transferred from one system to another.
       presets:
         - correctAnswers:
             - text: 3000 psi
@@ -368,7 +413,10 @@
   templates:
     - type: simple
       question: Normal hydraulic power is provided by
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A pump driven by engine 1 pressurizes the green system. […] An electric pump pressurizes the blue system. […] A pump driven by engine 2 pressurizes the yellow system. An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped.
       presets:
         - correctAnswers:
             - text: Engine driven pumps for GREEN and YELLOW, Electrical pump for blue, Electrical pump for YELLOW (ground operation only)
@@ -386,7 +434,10 @@
   templates:
     - type: simple
       question: You have started engine 2, but the PTU has not operated to pressurize the GREEN hydraulic system. Why not?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > Note: The PTU is inhibited during the first engine start and automatically tested during the second engine start.
       presets:
         - correctAnswers:
             - text: TThe PTU will not operate until the second engine has been started.
@@ -422,7 +473,10 @@
   templates:
     - type: simple
       question: What is the normal pressure in the hydraulic system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-10
+
+        > system has its own hydraulic reservoir. Normal system operating pressure is 3 000 PSI (2 500 PSI when powered by the RAT). Hydraulic fluid cannot be transferred from one system to another.
       presets:
         - correctAnswers:
             - text: 3000 psi
@@ -440,7 +494,10 @@
   templates:
     - type: simple
       question: During start up, when is the BLUE hydraulic system pressurized?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > BLUE ELEC PUMP pb (guarded) AUTO : If AC power is available, the electric pump operates : ‐ In flight ‐ On the ground, if one engine is running or if the crew has pressed the BLUE PUMP OVRD pushbutton on the maintenance panel.
       presets:
         - correctAnswers:
             - text: Automatically after first engine start.
@@ -458,7 +515,10 @@
   templates:
     - type: simple
       question: With reference to the PTU, which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa.
       presets:
         - correctAnswers:
             - text: The PTU enables the GREEN and YELLOW system to pressurize each other.
@@ -476,14 +536,17 @@
   templates:
     - type: simple
       question: "In a case the RAT is deployed, the following statement is true:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-24-10-30-30
+
+        > If both AC BUS 1 and AC BUS 2 are lost and the aircraft speed is above 100 kt, the Ram Air Turbine (RAT) extends automatically. This powers the blue hydraulic system, which drives the emergency generator by means of a hydraulic motor. This generator supplies the AC ESS BUS, and the DC ESS
       presets:
         - correctAnswers:
             - text: Blue hydraulic system and emergency generator are available
           wrongAnswers:
             - text: Yellow hydraulic system is available
             - text: Green hydraulic system is available
-            - text: ---
+            - text: Blue hydraulic system and both engine-driven generators are available.
 - id: QRJAH
   subjectId: a320
   chapterId: "a320.09"
@@ -494,7 +557,10 @@
   templates:
     - type: simple
       question: Under which conditions does the RAT deploy automatically?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-24-10-30-30
+
+        > If both AC BUS 1 and AC BUS 2 are lost and the aircraft speed is above 100 kt, the Ram Air Turbine (RAT) extends automatically. This powers the blue hydraulic system, which drives the emergency generator by means of a hydraulic motor. This generator supplies the AC ESS BUS, and the DC ESS
       presets:
         - correctAnswers:
             - text: AC BUS 1 and AC BUS 2 are lost
@@ -512,7 +578,10 @@
   templates:
     - type: simple
       question: "In flight, if BLUE electric pump fails the BLUE system:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A drop-out RAT coupled to a hydraulic pump allows the blue system to function if electrical power is lost or both engines fail. The RAT deploys automatically if AC BUS 1 and AC BUS 2 are both lost. It
       presets:
         - correctAnswers:
             - text: Can be recovered by the RAT
@@ -566,7 +635,10 @@
   templates:
     - type: simple
       question: If the RAT pressurizes the BLUE hydraulic system, the operating pressure is approximately ____.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-10
+
+        > system has its own hydraulic reservoir. Normal system operating pressure is 3 000 PSI (2 500 PSI when powered by the RAT). Hydraulic fluid cannot be transferred from one system to another.
       presets:
         - correctAnswers:
             - text: 2500 PSI
@@ -584,7 +656,10 @@
   templates:
     - type: simple
       question: "With green hydraulic low pressure the alternate brake system has the same capabilities as normal brakes except:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > ALTERNATE BRAKING WITH ANTI-SKID Autobrake is inoperative. Braking uses this mode when green hydraulic pressure is insufficient, and : ‐ Yellow hydraulic pressure is available ‐ A/SKID & N/W STRG switch is ON ‐ Parking brake is not ON.
       presets:
         - correctAnswers:
             - text: Autobrakes are inoperative
@@ -602,7 +677,12 @@
   templates:
     - type: simple
       question: After deploying the ram air turbine (RAT), is it possible to check its position and status?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > RAT Green : The RAT is not stowed.
+        >
+        > RAT OUT : This memo appears in green, if the Ram Air Turbine is not fully stowed. The color changes to amber during flight phases 1 and 2.
       presets:
         - correctAnswers:
             - text: Yes, on the ECAM HYD page and in the MEMO of the upper ECAM (RAT OUT)
@@ -620,7 +700,10 @@
   templates:
     - type: simple
       question: When will normal operation of the BLUE system hydraulic pump begin?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > BLUE ELEC PUMP pb (guarded) AUTO : If AC power is available, the electric pump operates : ‐ In flight ‐ On the ground, if one engine is running or if the crew has pressed the BLUE PUMP OVRD pushbutton on the maintenance panel.
       presets:
         - correctAnswers:
             - text: As soon as one engine is running
@@ -638,7 +721,18 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > : This amber light comes on, and the ECAM caution appears, if :
+        >
+        > The reservoir level is low
+        >
+        > The reservoir overheats
+        >
+        > The reservoir air pressure is low
+        >
+        > The pump pressure is low (inhibited on the ground, when the engine is stopped).
       statements:
         - text: |-
             In flight the eng 1 pump fault light illuminates amber in case of:
@@ -661,14 +755,17 @@
   templates:
     - type: simple
       question: "The yellow system may be powered by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A pump driven by engine 2 pressurizes the yellow system. An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped. Crew members can also use a hand pump to pressurize the yellow system in order to operate the cargo doors when no electrical power is available. […] A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa.
       presets:
         - correctAnswers:
             - text: Engine 2 hydraulic pump - The yellow electric pump - The PTU - A hand pump when no electrical power is available to operate the cargo doors.
           wrongAnswers:
             - text: Engine 1 hydraulic pump.
             - text: Engine 2 hydraulic pump - The yellow electric pump - The RAT.
-            - text: ---
+            - text: Engine 2 hydraulic pump - The blue electric pump - The PTU.
 - id: QIVYO
   subjectId: a320
   chapterId: "a320.09"
@@ -679,14 +776,17 @@
   templates:
     - type: simple
       question: "With green hydraulic system lost, the anti skid is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > ALTERNATE BRAKING WITH ANTI-SKID Autobrake is inoperative. Braking uses this mode when green hydraulic pressure is insufficient, and : ‐ Yellow hydraulic pressure is available ‐ A/SKID & N/W STRG switch is ON ‐ Parking brake is not ON.
       presets:
         - correctAnswers:
             - text: Operative on the yellow hydraulic system.
           wrongAnswers:
             - text: Lost.
             - text: Limited to 2000 psi brake pressure.
-            - text: ---
+            - text: Operative on blue hydraulic pressure.
 - id: QZZPM
   subjectId: a320
   chapterId: "a320.09"
@@ -697,14 +797,17 @@
   templates:
     - type: simple
       question: "If blue system is lost, flap operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Normal.
           wrongAnswers:
             - text: Half speed
             - text: Lost
-            - text: ---
+            - text: Available only from CONF 0 to CONF 1.
 - id: QVIWH
   subjectId: a320
   chapterId: "a320.09"
@@ -715,14 +818,17 @@
   templates:
     - type: simple
       question: "The priority valves operate in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Priority valves cut off hydraulic power to heavy load users if hydraulic pressure in a system gets low.
       presets:
         - correctAnswers:
             - text: Cuts off hydraulic power to heavy load user systems if hydraulic pressure in a system gets low.
           wrongAnswers:
             - text: High hydraulic pressure in the green system.
             - text: High hydraulic pressure in the green and yellow systems.
-            - text: ---
+            - text: Low hydraulic fluid quantity with normal system pressure.
 - id: QGBYX
   subjectId: a320
   chapterId: "a320.09"
@@ -733,14 +839,17 @@
   templates:
     - type: simple
       question: Each of the ______________________ systems has a fire shutoff valve in its line upstream of its engine- driven pump.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Each of the green and yellow systems has a fire shutoff valve in its line upstream of its engine-driven pump. The flight crew can close it by pushing the ENG 1(2) FIRE pushbutton.
       presets:
         - correctAnswers:
             - text: The green and yellow
           wrongAnswers:
             - text: The blue and yellow
             - text: The green and blue
-            - text: ---
+            - text: The blue only
 - id: QOJDN
   subjectId: a320
   chapterId: "a320.09"
@@ -751,14 +860,17 @@
   templates:
     - type: simple
       question: "When the RAT MAN ON PB is pressed in case of blue electric pump failure:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A drop-out RAT coupled to a hydraulic pump allows the blue system to function if electrical power is lost or both engines fail. The RAT deploys automatically if AC BUS 1 and AC BUS 2 are both lost. It
       presets:
         - correctAnswers:
             - text: The blue hydraulic system is pressurized by the RAT driven hydraulic pump.
           wrongAnswers:
             - text: The emergency generator is supplying electrical power.
             - text: The blue hydraulic system is pressurized and the emergency generator is running.
-            - text: ---
+            - text: The green hydraulic system is pressurized by the RAT driven pump.
 - id: QKOGI
   subjectId: a320
   chapterId: "a320.09"
@@ -769,14 +881,17 @@
   templates:
     - type: simple
       question: "The hydraulic reservoirs are pressurized:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Normally, HP bleed air from engine 1 pressurizes the hydraulic reservoirs automatically. If the bleed air pressure is too low, the system takes bleed air pressure from the crossbleed duct.
       presets:
         - correctAnswers:
             - text: From engine one or the crossbleed duct.
           wrongAnswers:
             - text: From the pneumatic system.
             - text: From the packs 1 and 2.
-            - text: ---
+            - text: From the air conditioning mixing unit.
 - id: QJEMA
   subjectId: a320
   chapterId: "a320.09"
@@ -787,14 +902,17 @@
   templates:
     - type: simple
       question: "The RAT can be restored:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > It can be stowed only when the aircraft is on the ground.
       presets:
         - correctAnswers:
             - text: On the ground only.
           wrongAnswers:
             - text: In flight.
             - text: On the ground and in flight.
-            - text: ---
+            - text: On the ground only while a main landing gear strut is unloaded.
 - id: QBVFW
   subjectId: a320
   chapterId: "a320.09"
@@ -805,14 +923,17 @@
   templates:
     - type: simple
       question: "In flight the RAT may be extended:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The flight crew may extend the RAT at any time by pressing the RAT MAN ON pushbutton. Note: The RAT extends automatically if AC BUS 1 and AC BUS 2 are lost. (Refer to DSC-24-20 Overhead Panel (Cont'd)).
       presets:
         - correctAnswers:
             - text: Manually or automatically.
           wrongAnswers:
             - text: Manually only.
             - text: Automatically only.
-            - text: ---
+            - text: Only by a command from the flight control computers following an engine failure.
 - id: QWERC
   subjectId: a320
   chapterId: "a320.09"
@@ -830,7 +951,7 @@
           wrongAnswers:
             - text: Yes though the PTU.
             - text: Yes in case of leakage.
-            - text: ---
+            - text: Yes, when the yellow electric pump and the PTU are both running.
 - id: QLEAB
   subjectId: a320
   chapterId: "a320.09"
@@ -841,14 +962,17 @@
   templates:
     - type: simple
       question: "The fire shut off valve closes when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Each of the green and yellow systems has a fire shutoff valve in its line upstream of its engine-driven pump. The flight crew can close it by pushing the ENG 1(2) FIRE pushbutton.
       presets:
         - correctAnswers:
             - text: The fire PB is released out.
           wrongAnswers:
             - text: The master switch is set to off.
             - text: Automatically if a fire is detected.
-            - text: ---
+            - text: The hydraulic pump pushbutton is selected OFF.
 - id: QSDOE
   subjectId: a320
   chapterId: "a320.09"
@@ -859,14 +983,17 @@
   templates:
     - type: simple
       question: "If the green system is lost, slat operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Slow
           wrongAnswers:
             - text: Normal
             - text: Lost
-            - text: ---
+            - text: Available only for retraction.
 - id: QDMQX
   subjectId: a320
   chapterId: "a320.09"
@@ -884,7 +1011,7 @@
           wrongAnswers:
             - text: Spoilers 3
             - text: Spoilers 2 and 4.
-            - text: ---
+            - text: Spoilers 1 and 3.
 - id: QVHKF
   subjectId: a320
   chapterId: "a320.09"
@@ -895,14 +1022,17 @@
   templates:
     - type: simple
       question: "The green system operates:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-10-20
+
+        > In normal operations, ELAC2 controls the elevators and the horizontal stabilizer, and the green and yellow hydraulic jacks drive the left and right elevator surfaces respectively.
       presets:
         - correctAnswers:
             - text: The left elevator.
           wrongAnswers:
             - text: The right elevator.
             - text: The right and the left elevator
-            - text: ---
+            - text: Neither elevator
 - id: QMABL
   subjectId: a320
   chapterId: "a320.09"
@@ -920,7 +1050,7 @@
           wrongAnswers:
             - text: The left aileron.
             - text: The right aileron.
-            - text: ---
+            - text: The right aileron and the right elevator only.
 - id: QQPLB
   subjectId: a320
   chapterId: "a320.09"
@@ -931,14 +1061,17 @@
   templates:
     - type: simple
       question: "The yellow system operates:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-52-10-40
+
+        > Note: When the electric pump operates the FWD or AFT cargo door, the remaining yellow system devices that operate are the brakes and the engine 2 thrust reverser.
       presets:
         - correctAnswers:
             - text: Reverser 2.
           wrongAnswers:
             - text: Reverser 1.
             - text: Reverser 1 and 2
-            - text: ---
+            - text: Neither reverser
 - id: QLAQW
   subjectId: a320
   chapterId: "a320.09"
@@ -949,14 +1082,17 @@
   templates:
     - type: simple
       question: "On ground, with the blue electric pump PB in AUTO, the circuit is energized if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > BLUE ELEC PUMP pb (guarded) AUTO : If AC power is available, the electric pump operates : ‐ In flight ‐ On the ground, if one engine is running or if the crew has pressed the BLUE PUMP OVRD pushbutton on the maintenance panel.
       presets:
         - correctAnswers:
             - text: One engine is running or BLUE PUMP OVRD PB has been pressed.
           wrongAnswers:
             - text: One battery is on auto.
             - text: Ground electrical power is on.
-            - text: ---
+            - text: The yellow electric pump is selected on with both engines stopped.
 - id: QGUQY
   subjectId: a320
   chapterId: "a320.09"
@@ -967,14 +1103,17 @@
   templates:
     - type: simple
       question: "If blue system is lost, the slats operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Half speed.
           wrongAnswers:
             - text: Normal.
             - text: Lost.
-            - text: ---
+            - text: Available only for extension.
 - id: QQNXH
   subjectId: a320
   chapterId: "a320.09"
@@ -992,7 +1131,7 @@
           wrongAnswers:
             - text: Spoilers 2 and 4.
             - text: Spoilers 1 and 5.
-            - text: ---
+            - text: Spoilers 1 and 4.
 - id: QNUHS
   subjectId: a320
   chapterId: "a320.09"
@@ -1003,14 +1142,17 @@
   templates:
     - type: simple
       question: "The RAT can be extended:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The flight crew may extend the RAT at any time by pressing the RAT MAN ON pushbutton. Note: The RAT extends automatically if AC BUS 1 and AC BUS 2 are lost. (Refer to DSC-24-20 Overhead Panel (Cont'd)).
       presets:
         - correctAnswers:
             - text: Manually from the overhead panel or automatically in case of loss of power to AC bus 1 and AC bus 2.
           wrongAnswers:
             - text: Automatically in case of loss of power to AC bus 1 and AC bus 2.
             - text: Manually from the overhead panel.
-            - text: ---
+            - text: Automatically only, after loss of the green and yellow hydraulic systems.
 - id: QQYSX
   subjectId: a320
   chapterId: "a320.09"
@@ -1028,7 +1170,7 @@
           wrongAnswers:
             - text: The left aileron.
             - text: The right aileron.
-            - text: ---
+            - text: Neither aileron
 - id: QXFSG
   subjectId: a320
   chapterId: "a320.09"
@@ -1039,14 +1181,17 @@
   templates:
     - type: simple
       question: "If yellow system is lost, the slat operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Normal.
           wrongAnswers:
             - text: Half speed.
             - text: Lost
-            - text: ---
+            - text: Available only for retraction.
 - id: QAAKF
   subjectId: a320
   chapterId: "a320.09"
@@ -1057,14 +1202,17 @@
   templates:
     - type: simple
       question: Can you operate a cargo door when no electrical power is available?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Crew members can also use a hand pump to pressurize the yellow system in order to operate the cargo doors when no electrical power is available.
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, by manually extending the RAT on the ground.
+            - text: Yes, by opening the crossbleed valve and using an air start cart.
 - id: QCBAS
   subjectId: a320
   chapterId: "a320.09"
@@ -1075,14 +1223,17 @@
   templates:
     - type: simple
       question: "If yellow system is lost, the flap operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Half speed.
           wrongAnswers:
             - text: Normal
             - text: Lost.
-            - text: ---
+            - text: Available only for extension.
 - id: QLNTR
   subjectId: a320
   chapterId: "a320.09"
@@ -1093,14 +1244,17 @@
   templates:
     - type: simple
       question: "The engine 2 fire valve is between the yellow reservoir and:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Each of the green and yellow systems has a fire shutoff valve in its line upstream of its engine-driven pump. The flight crew can close it by pushing the ENG 1(2) FIRE pushbutton.
       presets:
         - correctAnswers:
             - text: The engine 2 hydraulic pump.
           wrongAnswers:
             - text: The yellow electric pump.
             - text: The yellow hand pump.
-            - text: ---
+            - text: The power transfer unit.
 - id: QSVXP
   subjectId: a320
   chapterId: "a320.09"
@@ -1118,7 +1272,7 @@
           wrongAnswers:
             - text: The spoilers 3.
             - text: The spoilers 1 and 5.
-            - text: ---
+            - text: The spoilers 1 and 4.
 - id: QGENT
   subjectId: a320
   chapterId: "a320.09"
@@ -1136,7 +1290,7 @@
           wrongAnswers:
             - text: The master warning light illuminates.
             - text: There is no warning.
-            - text: ---
+            - text: Both MASTER WARN lights illuminate and a continuous repetitive chime sounds.
 - id: QQKQM
   subjectId: a320
   chapterId: "a320.09"
@@ -1154,7 +1308,7 @@
           wrongAnswers:
             - text: Alternate.
             - text: Direct
-            - text: ---
+            - text: Mechanical backup.
 - id: QGKYC
   subjectId: a320
   chapterId: "a320.09"
@@ -1172,7 +1326,7 @@
           wrongAnswers:
             - text: The landing gear extension is normal.
             - text: The landing gear retraction is normal.
-            - text: ---
+            - text: The landing gear extends normally using blue hydraulic pressure.
 - id: QUKGJ
   subjectId: a320
   chapterId: "a320.09"
@@ -1190,7 +1344,7 @@
           wrongAnswers:
             - text: The NWS is lost.
             - text: The NWS operates in alternate.
-            - text: ---
+            - text: The NWS is operative only when supplied by the blue system.
 - id: QGHUV
   subjectId: a320
   chapterId: "a320.09"
@@ -1208,7 +1362,7 @@
           wrongAnswers:
             - text: Fluctuating between 2500 and 3000 psi.
             - text: 2500 psi.
-            - text: ---
+            - text: 2750 psi.
 - id: QOXAI
   subjectId: a320
   chapterId: "a320.09"
@@ -1219,14 +1373,17 @@
   templates:
     - type: simple
       question: "In case of a system reservoir overheat, the fault light stays on:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The light stays on as long as the overheat lasts).
       presets:
         - correctAnswers:
             - text: As long as the overheat is detected.
           wrongAnswers:
             - text: For 30 seconds.
             - text: Continuously.
-            - text: ---
+            - text: For 60 seconds, even if the temperature remains high.
 - id: QXIJT
   subjectId: a320
   chapterId: "a320.09"
@@ -1237,7 +1394,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The pump pressure is low (inhibited on the ground, when the engine is stopped). This light goes out, when the crew selects OFF, except during an overheat. (The light stays on as long as the overheat lasts).
       statements:
         - text: The green pump pressure is low (inhibited on the ground, when the engine is stopped). The FAULT light goes out, when the crew selects OFF, except during an overheat.
           answer: true
@@ -1258,7 +1418,7 @@
           wrongAnswers:
             - text: The flaps.
             - text: The flaps and the slats.
-            - text: ---
+            - text: The flaps and the horizontal stabilizer.
 - id: QYQKF
   subjectId: a320
   chapterId: "a320.09"
@@ -1269,14 +1429,17 @@
   templates:
     - type: simple
       question: "When extended in flight the RAT pressurizes:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A drop-out RAT coupled to a hydraulic pump allows the blue system to function if electrical power is lost or both engines fail. The RAT deploys automatically if AC BUS 1 and AC BUS 2 are both lost. It
       presets:
         - correctAnswers:
             - text: The blue system.
           wrongAnswers:
             - text: The green system.
             - text: The yellow system and the green system via the PTU.
-            - text: ---
+            - text: The blue and yellow systems through the PTU.
 - id: QIUFQ
   subjectId: a320
   chapterId: "a320.09"
@@ -1287,14 +1450,17 @@
   templates:
     - type: simple
       question: "Which elevator does the yellow system operate:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-10-20
+
+        > In normal operations, ELAC2 controls the elevators and the horizontal stabilizer, and the green and yellow hydraulic jacks drive the left and right elevator surfaces respectively.
       presets:
         - correctAnswers:
             - text: The right elevator only.
           wrongAnswers:
             - text: The left and right elevator.
             - text: The left elevator only.
-            - text: ---
+            - text: Neither elevator
 - id: QDJQV
   subjectId: a320
   chapterId: "a320.09"
@@ -1305,14 +1471,17 @@
   templates:
     - type: simple
       question: "During the first engine start the PTU is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > Note: The PTU is inhibited during the first engine start and automatically tested during the second engine start.
       presets:
         - correctAnswers:
             - text: Inhibited.
           wrongAnswers:
             - text: Automatically running.
             - text: Automatically tested.
-            - text: ---
+            - text: Operates only when both engine-driven pumps have reached normal pressure.
 - id: QCHRF
   subjectId: a320
   chapterId: "a320.09"
@@ -1323,14 +1492,17 @@
   templates:
     - type: simple
       question: "During the second engine start the PTU is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > Note: The PTU is inhibited during the first engine start and automatically tested during the second engine start.
       presets:
         - correctAnswers:
             - text: Automatically tested.
           wrongAnswers:
             - text: Automatically running.
             - text: Inhibited.
-            - text: ---
+            - text: Inhibited until after both engine generators are online.
 - id: QRHID
   subjectId: a320
   chapterId: "a320.09"
@@ -1359,7 +1531,10 @@
   templates:
     - type: simple
       question: What happens when the ground crew move the cargo door manual selector either to OPEN or CLOSE position (aircraft is electrically powered)?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > It comes on automatically when a crewman sets the lever of the cargo door manual selector valve to OPEN or CLOSE. This inhibits the operation of other yellow system functions (except alternate braking and engine 2 reverse).
       presets:
         - correctAnswers:
             - text: The yellow electrical pump is automatically energized, the yellow system is partly pressurized (cargo doors, engine 2 reverse and alternate braking only)
@@ -1377,7 +1552,10 @@
   templates:
     - type: simple
       question: Which statement about the YELLOW electrical Pump is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > An electric pump can also pressurize the yellow system, which allows yellow hydraulics to be used on the ground when the engines are stopped.
       presets:
         - correctAnswers:
             - text: The electric pump can also pressurize the system, which allows YELLOW hydraulics to be used on the ground when the engines are stopped
@@ -1395,7 +1573,18 @@
   templates:
     - type: simple
       question: Which conditions activate a FAULT light on the hydraulic engine driven pump Pb?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > : This amber light comes on, and the ECAM caution appears, if :
+        >
+        > The reservoir level is low
+        >
+        > The reservoir overheats
+        >
+        > The reservoir air pressure is low
+        >
+        > The pump pressure is low (inhibited on the ground, when the engine is stopped).
       presets:
         - correctAnswers:
             - text: Reservoir low-level / reservoir overheat / reservoir low air pressure / pump low pressure
@@ -1449,7 +1638,10 @@
   templates:
     - type: simple
       question: The power transfer unit (PTU) starts operation automatically when the differential pressure between the GREEN and the YELLOW systems is greater than ___.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The power transfer unit runs automatically when the differential pressure between the green and yellow systems is more than 500 PSI.
       presets:
         - correctAnswers:
             - text: 500 PSI
@@ -1467,7 +1659,10 @@
   templates:
     - type: simple
       question: When does the PTU start operating?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-20
+
+        > The power transfer unit runs automatically when the differential pressure between the green and yellow systems is more than 500 PSI.
       presets:
         - correctAnswers:
             - text: When the differential Pressure between GREEN and YELLOW System is higher than 500 PSI
@@ -1503,7 +1698,10 @@
   templates:
     - type: simple
       question: "A PTU (Power Transfer Unit) enables:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa.
       presets:
         - correctAnswers:
             - text: The YELLOW system to pressurize the GREEN system and vice versa
@@ -1521,7 +1719,10 @@
   templates:
     - type: simple
       question: "The hydraulic reservoirs are pressurized:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-29-10-20
+
+        > Normally, HP bleed air from engine 1 pressurizes the hydraulic reservoirs automatically. If the bleed air pressure is too low, the system takes bleed air pressure from the crossbleed duct.
       presets:
         - correctAnswers:
             - text: By high pressure bleed air from engine number one or, if insufficient, by bleed air from the cross bleed duct
@@ -1539,11 +1740,14 @@
   templates:
     - type: simple
       question: "If the green system is lost, flap operation is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-27-30-10
+
+        > If one SFCC is inoperative, slats and flaps both operate at half speed. If one hydraulic system is inoperative, the corresponding surfaces (slats or flaps) operate at half speed. […] The motors use green and blue hydraulic power for the slats and yellow and green power for the flaps.
       presets:
         - correctAnswers:
             - text: Slow
           wrongAnswers:
             - text: Normal.
             - text: Lost.
-            - text: ---
+            - text: Available only for retraction.

@@ -8,14 +8,17 @@
   templates:
     - type: simple
       question: Is it necessary to use the APU shut off P/B on the external power panel in case of APU fire auto extinguishing on ground ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > When an APU fire is detected on the ground, the APU automatically shuts down, and the extinguisher bottle discharges automatically.
       presets:
         - correctAnswers:
             - text: No.
           wrongAnswers:
             - text: Yes.
-            - text: ---
-            - text: ---
+            - text: Yes, to initiate bottle discharge after the automatic shutdown.
+            - text: Yes, to keep the bottle discharge command active after the fire light goes out.
 - id: QWTGZ
   subjectId: a320
   chapterId: "a320.06"
@@ -26,7 +29,20 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-30-10
+
+        > The air extraction duct of the avionics ventilation system has one smoke detector. When smoke is detected for more than 5 s:
+        >
+        > The Single Chime (SC) sounds
+        >
+        > The MASTER CAUTION lights flash
+        >
+        > The ECAM AVIONICS SMOKE alert triggers
+        >
+        > On the EMER ELEC PWR panel, the SMOKE light of the GEN 1 LINE pb-sw comes on
+        >
+        > On the VENTILATION panel, the FAULT lights of the BLOWER pb-sw and the EXTRACT pb-sw come on.
       statements:
         - text: "When the smoke detector in the air extraction duct of the avionics ventilation system detects smoke for more than 5 seconds: -A single chime sounds. -The MASTER CAUTION lights, on the glareshield, light up. -The ECAM displays a caution on the E/WD. -The SMOKE light, on the EMER ELEC PWR panel, lights up. -The BLOWER and EXTRACT FAULT, on the VENTILATION panel, light up"
           answer: true
@@ -40,14 +56,17 @@
   templates:
     - type: simple
       question: What additional external warnings are activated in case of an APU fire on ground only?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The red APU FIRE light comes on and an external warning horn sounds
       presets:
         - correctAnswers:
             - text: APU fire light accompanied by an external horn warning.
           wrongAnswers:
             - text: An external horn warning.
             - text: A fire bell warning.
-            - text: ---
+            - text: An APU fire light without an external horn.
 - id: QKLMA
   subjectId: a320
   chapterId: "a320.06"
@@ -58,14 +77,17 @@
   templates:
     - type: simple
       question: Where are the engine fire detectors located?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > Three or four (as installed) engine fire sensing elements, in the pylon nacelle, in the engine core, and in the engine fan section
       presets:
         - correctAnswers:
             - text: In the pylon, the fan and the core.
           wrongAnswers:
             - text: In the fan and the turbine.
             - text: In the core and the gearbox.
-            - text: ---
+            - text: In the pylon, the oil tank and the accessory gearbox.
 - id: QSJGN
   subjectId: a320
   chapterId: "a320.06"
@@ -76,14 +98,17 @@
   templates:
     - type: simple
       question: "The agent pushbutton becomes active when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > Both AGENT pushbutton-switches of an affected engine become active when the flight crew releases the ENG 1(2) FIRE pb.
       presets:
         - correctAnswers:
             - text: Engine FIRE pushbutton is popped out.
           wrongAnswers:
             - text: The corresponding 'DISCH' light is on.
             - text: Engine FIRE pushbutton illuminates.
-            - text: ---
+            - text: The engine master switch is set to OFF while the ENG FIRE pushbutton remains in.
 - id: QZSFS
   subjectId: a320
   chapterId: "a320.06"
@@ -94,14 +119,19 @@
   templates:
     - type: simple
       question: "The engine and APU fire protection system includes:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > Each engine has two fire extinguisher bottles, with electrically-operated squibs to discharge their agents. Each squib has a dual electric supply. The flight crew controls the discharge of the fire
+        >
+        > The APU has one fire extinguisher bottle, with two electrically-operated squibs to discharge its agent. The flight crew controls the discharge of the fire extinguisher bottle from the FIRE panel in
       presets:
         - correctAnswers:
             - text: 2 fire agent bottles for each engine - 1 fire agent bottle for the APU.
           wrongAnswers:
             - text: 1 fire agent bottle for each engine - 1 fire agent bottle for the APU.
             - text: 2 fire agent bottles for the engines - 2 fire agent bottle for the APU.
-            - text: ---
+            - text: 2 fire agent bottles for each engine - 2 fire agent bottles for the APU.
 - id: QTERI
   subjectId: a320
   chapterId: "a320.06"
@@ -112,7 +142,26 @@
   templates:
     - type: simple
       question: When engine FIRE pushbutton is released out, which corresponding valves are closed?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The pushbutton normal position is in, and guarded. When the flight crew pushes it, the pushbutton is released and sends an electrical signal that performs the following for the corresponding engine:
+        >
+        > Silences the aural fire warning
+        >
+        > Arms the fire extinguisher squibs
+        >
+        > Closes the low-pressure fuel valve
+        >
+        > Closes the hydraulic fire shut off valve
+        >
+        > Closes the engine bleed valve
+        >
+        > Closes the pack flow control valve
+        >
+        > Cuts off the FADEC power supply
+        >
+        > Deactivates the IDG.
       presets:
         - correctAnswers:
             - text: The low-pressure fuel valve, the hydraulic fire shut off valve, the engine bleed valve and the pack flow valve
@@ -130,14 +179,17 @@
   templates:
     - type: simple
       question: Does SQUIB light up on the ENG FIRE Panel, when an engine FIRE PB is popped by the flight crew?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > “SQUIB” comes on white when the flight crew releases the ENG 1(2) FIRE pb to help the flight crew identify the AGENT pb-sw to be activated.
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only after the corresponding agent bottle has discharged.
+            - text: Yes, but only while the APU fire test is held.
 - id: QCBSB
   subjectId: a320
   chapterId: "a320.06"
@@ -148,14 +200,23 @@
   templates:
     - type: simple
       question: "The APU TEST PB on the APU FIRE panel permits the flight crew to test the operation of the fire detection and extinguishing system for the APU. When the flight crew presses it:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > On the FIRE panel:
+        >
+        > The APU FIRE pb lights up red
+        >
+        > The SQUIB light comes on white if discharge supplies are available
+        >
+        > The DISCH light comes on amber.
       presets:
         - correctAnswers:
             - text: "On the APU FIRE panel: The APU FIRE pushbutton lights up red, the SQUIB light comes on white, and the DISCH light comes on amber."
           wrongAnswers:
             - text: A triple low chime sounds. The MASTER WARN come on white and APU FIRE warning flashes on the ECAM.
-            - text: ---
-            - text: ---
+            - text: The APU FIRE pushbutton lights up red, but both extinguisher indications remain off.
+            - text: The APU FIRE pushbutton lights up red, the SQUIB light comes on amber, and the DISCH light comes on white.
 - id: QEBVY
   subjectId: a320
   chapterId: "a320.06"
@@ -166,14 +227,17 @@
   templates:
     - type: simple
       question: The FIRE light identifies the engine to be shutdown because of fire. The light flashes for five seconds then comes on red when an engine fire warning is triggered.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The light comes on red when an engine fire warning is triggered.
       presets:
         - correctAnswers:
             - text: "False"
           wrongAnswers:
             - text: True.
-            - text: ---
-            - text: ---
+            - text: True, but only when both detection loops sense the fire.
+            - text: True, but only when the fire warning occurs on the ground.
 - id: QIFUA
   subjectId: a320
   chapterId: "a320.06"
@@ -184,14 +248,17 @@
   templates:
     - type: simple
       question: Each lavatory wastebin has ____________ fire extinguishing system.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-40-10
+
+        > Each lavatory wastebin has an automatic fire extinguishing system.
       presets:
         - correctAnswers:
             - text: an automatic
           wrongAnswers:
             - text: a manual
             - text: a semi-automatic
-            - text: ---
+            - text: a remotely activated
 - id: QYNCJ
   subjectId: a320
   chapterId: "a320.06"
@@ -202,7 +269,24 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > This pushbutton tests the operation of the fire detection and extinguishing system for ENG 1(2). When pressed:
+        >
+        > A continuous repetitive chime (CRC) sounds
+        >
+        > The MASTER WARNING lights flash
+        >
+        > ENG FIRE warning appears on ECAM.
+        >
+        > On the FIRE panel: • The ENG 1(2) FIRE pb lights up red
+        >
+        > The SQUIB lights come on white if discharge supplies are available
+        >
+        > The DISCH lights come on amber.
+        >
+        > On the ENG MASTER panel (pedestal): • The FIRE lights come on red.
       statements:
         - text: "The FIRE TEST PB on the ENG FIRE panel permits the flight crew to test the operation of the fire detection and extinguishing system: A continuous repetitive chime sounds, the MASTER WARN lights flash, ENG FIRE warning appears on ECAM. On the FIRE panel: The ENG FIRE P/B lights up red, the SQUIB lights come on white if discharge supplies are available, the DISCH lights come on amber. On the ENG panel (pedestal): The FIRE lights come on red."
           answer: true
@@ -216,14 +300,17 @@
   templates:
     - type: simple
       question: "The lavatory smoke detection system consists of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-40-10
+
+        > The lavatory smoke detection system consists of: ‐ One smoke detector, in the air extraction duct of the lavatory
       presets:
         - correctAnswers:
             - text: One smoke detector in each lavatory
           wrongAnswers:
             - text: Two smoke detectors in each lavatory
             - text: Three smoke detectors in each lavatory
-            - text: ---
+            - text: One smoke detector shared by all lavatories
 - id: QMBMQ
   subjectId: a320
   chapterId: "a320.06"
@@ -234,7 +321,10 @@
   templates:
     - type: simple
       question: When smoke is detected in the avionics ventilation duct the SMOKE light on the GEN 1 LINE push-button comes on along with a warning on ECAM. Which color does the SMOKE light have?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-30-20
+
+        > The amber light comes on when smoke is detected in the avionics ventilation duct.
       presets:
         - correctAnswers:
             - text: amber
@@ -252,7 +342,26 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The pushbutton normal position is in, and guarded. When the flight crew pushes it, the pushbutton is released and sends an electrical signal that performs the following for the corresponding engine:
+        >
+        > Silences the aural fire warning
+        >
+        > Arms the fire extinguisher squibs
+        >
+        > Closes the low-pressure fuel valve
+        >
+        > Closes the hydraulic fire shut off valve
+        >
+        > Closes the engine bleed valve
+        >
+        > Closes the pack flow control valve
+        >
+        > Cuts off the FADEC power supply
+        >
+        > Deactivates the IDG.
       statements:
         - text: "When engine FIRE PB is released out, the following sequence occurs: &middot;Silences the aural fire warning &middot;Arms the fire extinguisher squibs &middot;Closes the low-pressure fuel valve &middot;Closes the hydraulic fire shut off valve &middot;Closes the engine bleed valve &middot;Closes the paclk flow control valve &middot;Cuts off the FADEC power supply &middot;Deactivated the IDG"
           answer: true
@@ -266,7 +375,10 @@
   templates:
     - type: simple
       question: How many sensing elements does the APU fire detection system have?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > One fire sensing element in the APU compartment.
       presets:
         - correctAnswers:
             - text: One
@@ -284,7 +396,26 @@
   templates:
     - type: simple
       question: When the engine fire push button is released out, which aircraft systems are isolated?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The pushbutton normal position is in, and guarded. When the flight crew pushes it, the pushbutton is released and sends an electrical signal that performs the following for the corresponding engine:
+        >
+        > Silences the aural fire warning
+        >
+        > Arms the fire extinguisher squibs
+        >
+        > Closes the low-pressure fuel valve
+        >
+        > Closes the hydraulic fire shut off valve
+        >
+        > Closes the engine bleed valve
+        >
+        > Closes the pack flow control valve
+        >
+        > Cuts off the FADEC power supply
+        >
+        > Deactivates the IDG.
       presets:
         - correctAnswers:
             - text: Fuel, Air, Electricity and Hydraulic Systems
@@ -302,7 +433,10 @@
   templates:
     - type: simple
       question: The FIRE TEST PB on the ENG FIRE panel is pushed to test the operation of the fire detection and extinguishing system. One of the white SQUIB lights will not illuminate. What does that mean?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The SQUIB lights come on white if discharge supplies are available
       presets:
         - correctAnswers:
             - text: the discharge supplies are not available
@@ -320,7 +454,26 @@
   templates:
     - type: simple
       question: "When engine FIRE push-button is pushed and released, an electrical signal is sent to perform among others following for the corresponding engine :"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The pushbutton normal position is in, and guarded. When the flight crew pushes it, the pushbutton is released and sends an electrical signal that performs the following for the corresponding engine:
+        >
+        > Silences the aural fire warning
+        >
+        > Arms the fire extinguisher squibs
+        >
+        > Closes the low-pressure fuel valve
+        >
+        > Closes the hydraulic fire shut off valve
+        >
+        > Closes the engine bleed valve
+        >
+        > Closes the pack flow control valve
+        >
+        > Cuts off the FADEC power supply
+        >
+        > Deactivates the IDG.
       presets:
         - correctAnswers:
             - text: Arms the fire extinguisher squibs and closes the low-pressure fuel valve, hydraulic fire shut off valve and engine bleed valve
@@ -338,7 +491,24 @@
   templates:
     - type: simple
       question: "Which statement is NOT true? The fire warning ( ENG ) appears in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > A fire warning appears, if:
+        >
+        > Both loops A and B send a fire signal, or
+        >
+        > One loop sends a fire signal and the other one is failed, or
+        >
+        > Breaks occur in both loops within 5 s of each other (flame effect), or
+        >
+        > A test is performed on the FIRE panel […] A loop-fault caution appears, if:
+        >
+        > One loop is failed, or
+        >
+        > Both loops are failed, or
+        >
+        > The FDU fails.
       presets:
         - correctAnswers:
             - text: breaks in both loops occurring within 20 seconds of each other (flame effect)
@@ -356,7 +526,10 @@
   templates:
     - type: simple
       question: "In case of perceptible smoke, the SMOKE/FUMES/AVNCS SMOKE checklist requires that you select the BLOWER and EXTRACT push buttons to override. This action brings the avionic ventilation to a:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-20
+
+        > SMOKE CONFIGURATION […] When both the BLOWER and the EXTRACT pushbuttons are set to the OVRD position, the air conditioning system supplies cooling air, which is then exhausted overboard. The blower fan stops.
       presets:
         - correctAnswers:
             - text: smoke configuration. The air conditioning system supplies cooling air, which is then exhausted overboard
@@ -410,7 +583,24 @@
   templates:
     - type: simple
       question: "Which statement is not true? The fire warning ( ENG ) appears in case of :"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > A fire warning appears, if:
+        >
+        > Both loops A and B send a fire signal, or
+        >
+        > One loop sends a fire signal and the other one is failed, or
+        >
+        > Breaks occur in both loops within 5 s of each other (flame effect), or
+        >
+        > A test is performed on the FIRE panel […] A loop-fault caution appears, if:
+        >
+        > One loop is failed, or
+        >
+        > Both loops are failed, or
+        >
+        > The FDU fails.
       presets:
         - correctAnswers:
             - text: breaks in both loops occurring within 1 min of each other (flame effect )
@@ -446,7 +636,12 @@
   templates:
     - type: simple
       question: "The lavatory has __ smoke detector(s) and __ automatic fire extinguishing system(s) for the wastebin:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-40-10
+
+        > Each lavatory wastebin has an automatic fire extinguishing system.
+        >
+        > The lavatory smoke detection system consists of: ‐ One smoke detector, in the air extraction duct of the lavatory
       presets:
         - correctAnswers:
             - text: 1 smoke detector and 1 extinguishing system
@@ -464,7 +659,10 @@
   templates:
     - type: simple
       question: "In case of perceptible smoke, the SMOKE/FUMES/AVNCS SMOKE checklist requires that you select the BLOWER and EXTRACT pushbuttons to override. This action brings the avionic ventilation to a:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-20
+
+        > SMOKE CONFIGURATION […] When both the BLOWER and the EXTRACT pushbuttons are set to the OVRD position, the air conditioning system supplies cooling air, which is then exhausted overboard. The blower fan stops.
       presets:
         - correctAnswers:
             - text: smoke configuration. The air conditioning system supplies cooling air, which is then exhausted overboard.
@@ -482,7 +680,10 @@
   templates:
     - type: simple
       question: "During the preflight check, you verify that:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > Note: A red disk, which is outside at the rear of the fuselage, signals that the agent is not discharged overboard due to bottle overpressure.
       presets:
         - correctAnswers:
             - text: a red disk is present outside at the rear of the fuselage, signaling that the APU extinguishing agent is not discharged overboard due to bottle overpressure.
@@ -500,7 +701,24 @@
   templates:
     - type: simple
       question: "The engine 1(2) fire is triggered when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > A fire warning appears, if:
+        >
+        > Both loops A and B send a fire signal, or
+        >
+        > One loop sends a fire signal and the other one is failed, or
+        >
+        > Breaks occur in both loops within 5 s of each other (flame effect), or
+        >
+        > A test is performed on the FIRE panel […] A loop-fault caution appears, if:
+        >
+        > One loop is failed, or
+        >
+        > Both loops are failed, or
+        >
+        > The FDU fails.
       presets:
         - correctAnswers:
             - text: a fire is detected by both loops or by one loop, the other one being faulty, or when there is a break in both loops within 5 seconds
@@ -536,7 +754,16 @@
   templates:
     - type: simple
       question: "Aircraft Fire Protection Systems are comprised of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-10
+
+        > The fire and smoke protection system includes:
+        >
+        > Fire and overheat detection for the engines and APU
+        >
+        > Smoke detection for the cargo compartments, the lavatories, and the avionics bay
+        >
+        > Fire extinguishing for the cargo compartments, the engines, the APU, and the lavatories.
       presets:
         - correctAnswers:
             - text: Fire and overheat protection for engines and APU, smoke detection for cargo compartments, avionic bay and lavatories
@@ -554,7 +781,10 @@
   templates:
     - type: simple
       question: Which statement is correct in case of APU fire on ground? (more than one statement may be correct)
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The APU may run without cockpit crew supervision when the aircraft is on the ground. In case of fire in the APU compartment : ‐ APU fire warnings operate in the cockpit. ‐ A horn in the nose gear bay sounds. ‐ The AVAIL light goes out. ‐ The FAULT light in the MASTER SW lights up. ‐ The APU shuts down. ‐ The APU fire extinguisher discharges.
       presets:
         - correctAnswers:
             - text: 1,2,3
@@ -572,7 +802,24 @@
   templates:
     - type: simple
       question: Which situation does not cause a fire warning?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > A fire warning appears, if:
+        >
+        > Both loops A and B send a fire signal, or
+        >
+        > One loop sends a fire signal and the other one is failed, or
+        >
+        > Breaks occur in both loops within 5 s of each other (flame effect), or
+        >
+        > A test is performed on the FIRE panel […] A loop-fault caution appears, if:
+        >
+        > One loop is failed, or
+        >
+        > Both loops are failed, or
+        >
+        > The FDU fails.
       presets:
         - correctAnswers:
             - text: Failure of loop B after a dispatch with a faulty loop A
@@ -608,7 +855,10 @@
   templates:
     - type: simple
       question: How many fire extinguishers are provided for each engine?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > Each engine has two fire extinguisher bottles, with electrically-operated squibs to discharge their agents. Each squib has a dual electric supply. The flight crew controls the discharge of the fire
       presets:
         - correctAnswers:
             - text: "2"
@@ -626,7 +876,10 @@
   templates:
     - type: simple
       question: What happens if an APU fire is detected on ground?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > When an APU fire is detected on the ground, the APU automatically shuts down, and the extinguisher bottle discharges automatically.
       presets:
         - correctAnswers:
             - text: The APU will automatically shut down and the extinguisher will discharge.
@@ -644,7 +897,10 @@
   templates:
     - type: simple
       question: Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-10
+
+        > Smoke detection for the cargo compartments, the lavatories, and the avionics bay
       presets:
         - correctAnswers:
             - text: The cargo compartments have a smoke detection system.
@@ -662,7 +918,16 @@
   templates:
     - type: simple
       question: "Which of the following components is not equipped with extinguishing system:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-10
+
+        > The fire and smoke protection system includes:
+        >
+        > Fire and overheat detection for the engines and APU
+        >
+        > Smoke detection for the cargo compartments, the lavatories, and the avionics bay
+        >
+        > Fire extinguishing for the cargo compartments, the engines, the APU, and the lavatories.
       presets:
         - correctAnswers:
             - text: Avionic bay
@@ -680,7 +945,16 @@
   templates:
     - type: simple
       question: "Smoke detection systems are installed in:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-10
+
+        > The fire and smoke protection system includes:
+        >
+        > Fire and overheat detection for the engines and APU
+        >
+        > Smoke detection for the cargo compartments, the lavatories, and the avionics bay
+        >
+        > Fire extinguishing for the cargo compartments, the engines, the APU, and the lavatories.
       presets:
         - correctAnswers:
             - text: Avionics bay, cargo compartments and lavatories only
@@ -698,7 +972,12 @@
   templates:
     - type: simple
       question: "The engine and APU fire detection system consists of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > The engines and the APU each have a fire and overheat detection system consisting of:
+        >
+        > Two identical detection loops (A and B) mounted in parallel […] A fault in one loop (break or loss of electrical supply) does not affect the warning system and the unaffected loop still protects the aircraft.
       presets:
         - correctAnswers:
             - text: 2 fire detection loops on each engine and 2 fire detection loops attached to the APU which are monitored by the FDU (Fire Detection Unit)
@@ -716,7 +995,12 @@
   templates:
     - type: simple
       question: "Which answer about the fire detection system is correct:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > The engines and the APU each have a fire and overheat detection system consisting of:
+        >
+        > Two identical detection loops (A and B) mounted in parallel […] A fault in one loop (break or loss of electrical supply) does not affect the warning system and the unaffected loop still protects the aircraft.
       presets:
         - correctAnswers:
             - text: A fault in one loop does not affect the warning system
@@ -788,7 +1072,10 @@
   templates:
     - type: simple
       question: If the system detects an APU fire while the aircraft is in flight, how is the APU fire extinguisher bottle discharged?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > The flight crew controls the discharge of the fire extinguisher bottle from the FIRE panel in the cockpit.
       presets:
         - correctAnswers:
             - text: Manually, via the AGENT pb on the APU FIRE PANEL located on the overhead panel
@@ -806,7 +1093,10 @@
   templates:
     - type: simple
       question: If you have an APU FIRE which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > When an APU fire is detected on the ground, the APU automatically shuts down, and the extinguisher bottle discharges automatically.
       presets:
         - correctAnswers:
             - text: On the ground, an APU AUTO shut down will occur and the APU fire bottle will be discharged automatically.
@@ -824,7 +1114,16 @@
   templates:
     - type: simple
       question: Where is NO fire extinguishing system installed ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-10
+
+        > The fire and smoke protection system includes:
+        >
+        > Fire and overheat detection for the engines and APU
+        >
+        > Smoke detection for the cargo compartments, the lavatories, and the avionics bay
+        >
+        > Fire extinguishing for the cargo compartments, the engines, the APU, and the lavatories.
       presets:
         - correctAnswers:
             - text: In the Avionics compartment
@@ -842,7 +1141,12 @@
   templates:
     - type: simple
       question: ENG 1 LOOP B is inoperative. According to this failure...
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-10
+
+        > The engines and the APU each have a fire and overheat detection system consisting of:
+        >
+        > Two identical detection loops (A and B) mounted in parallel […] A fault in one loop (break or loss of electrical supply) does not affect the warning system and the unaffected loop still protects the aircraft.
       presets:
         - correctAnswers:
             - text: One detection loop for engine 1 has failed. Fire detection for both engines is still available.
@@ -878,7 +1182,20 @@
   templates:
     - type: simple
       question: "One smoke detector in the air extraction duct of the avionics ventilation system detects smoke in the avionics compartment. When it detects smoke for more than 5 s:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-30-10
+
+        > The air extraction duct of the avionics ventilation system has one smoke detector. When smoke is detected for more than 5 s:
+        >
+        > The Single Chime (SC) sounds
+        >
+        > The MASTER CAUTION lights flash
+        >
+        > The ECAM AVIONICS SMOKE alert triggers
+        >
+        > On the EMER ELEC PWR panel, the SMOKE light of the GEN 1 LINE pb-sw comes on
+        >
+        > On the VENTILATION panel, the FAULT lights of the BLOWER pb-sw and the EXTRACT pb-sw come on.
       presets:
         - correctAnswers:
             - text: The ECAM displays a caution on the E/WD
@@ -921,7 +1238,7 @@
           wrongAnswers:
             - text: ... a red warning on the E/WD
             - text: .. an amber warning on the E/WD
-            - text: ---
+            - text: An amber advisory on the E/WD with a single chime.
 - id: QWKZJ
   subjectId: a320
   chapterId: "a320.06"

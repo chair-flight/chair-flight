@@ -8,7 +8,10 @@
   templates:
     - type: simple
       question: "With bleed air supplied from the APU (APU bleed valve open or same pack operation) the pack flow is  automatically selected to:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > Manual selection is irrelevant in single pack operation, or with APU bleed supply. In these cases, HI is automatically selected
       presets:
         - correctAnswers:
             - text: High
@@ -26,7 +29,10 @@
   templates:
     - type: simple
       question: The zone controller or the air conditioning system controllers (ACSC) optimize temperature by acting on  the?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-30
+
+        > The zone controller or the ACSC optimizes temperature by acting on the trim air valves.
       presets:
         - correctAnswers:
             - text: Trim air valves
@@ -44,7 +50,10 @@
   templates:
     - type: simple
       question: What would cause an amber PACK FAULT light on the PACK pb-sw to illuminate?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > FAULT lt : Comes on amber, and a caution appears on the ECAM, if the pack flow control valve position disagrees with the selected position, or in the case of compressor outlet overheat or pack outlet overheat.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -62,7 +71,10 @@
   templates:
     - type: simple
       question: "The two cabin pressure controllers receive signals from:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-20
+
+        > They receive signals from the Air Data Inertial Reference System (ADIRS), the Flight Management and Guidance Computer (FMGC), the Engine Interface Unit (EIU), and the Landing Gear Control Interface Unit (LGCIU).
       presets:
         - correctAnswers:
             - text: ADIRS, FMGC, LGCIU and EIU
@@ -98,7 +110,10 @@
   templates:
     - type: simple
       question: With both the BLOWER and EXTRACT pushbutton switches in OVRD, what happens to the ventilation  system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-20
+
+        > When both the BLOWER and the EXTRACT pushbuttons are set to the OVRD position, the air conditioning system supplies cooling air, which is then exhausted overboard. The blower fan stops.
       presets:
         - correctAnswers:
             - text: The system goes into smoke configuration and the blower fan stops
@@ -116,7 +131,10 @@
   templates:
     - type: simple
       question: "The pack flow control valve closes automatically in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-20
+
+        > The valve closes automatically in case of pack overheat (on ground only), engine start, or operation of the fire or ditching pushbutton. The valve is controlled from the AIR COND panel.
       presets:
         - correctAnswers:
             - text: Pack overheat, engine fire push button operation, engine start, ditching push button pressed
@@ -134,7 +152,10 @@
   templates:
     - type: simple
       question: The cabin pressure during lift-off and at touchdown is ________ ambient pressure
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-30
+
+        > At touchdown, any remaining cabin pressure is released at a cabin vertical speed of 500 ft/min. […] To avoid a pressure surge at rotation, the controller pre-pressurizes the aircraft at a rate of 400 ft/min, until the ΔP reaches 0.1 PSI.
       presets:
         - correctAnswers:
             - text: Higher than
@@ -152,7 +173,12 @@
   templates:
     - type: simple
       question: Having manually set the LDG ELEV the cabin altitude is&hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-10
+
+        > When FMGS data is not available for automatic pressurization, the crew only needs to select the landing field elevation. The pressurization system then uses the manually-selected landing field elevation for internal schedules.
+        >
+        > Normally, one of the two cabin pressure controllers operates the outflow valve by means of its associated automatic motor.
       presets:
         - correctAnswers:
             - text: Still controlled automatically through the outflow valve
@@ -170,7 +196,14 @@
   templates:
     - type: simple
       question: The PACK FLOW selector on an A320 is in LO position. Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > LO (80 %) – NORM (100 %) – HI (120 %)
+        >
+        > Manual selection is irrelevant in single pack operation, or with APU bleed supply. In these cases, HI is automatically selected
+        >
+        > If LO is selected, the pack flow can be automatically selected up to 100 % when the cooling demand cannot be satisfied.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -206,7 +239,10 @@
   templates:
     - type: simple
       question: The PACK FLOW controller is set to NORM and yet the ECAM display shows PACK FLOW to be high. How is  this possible?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > Manual selection is irrelevant in single pack operation, or with APU bleed supply. In these cases, HI is automatically selected
       presets:
         - correctAnswers:
             - text: HI flow is automatically selected regardless of PACK FLOW selector position because air is only being supplied  by the APU
@@ -224,7 +260,10 @@
   templates:
     - type: simple
       question: Emergency evacuation checklist. Why do you have to check &Delta;p = 0 if MAN CAB PR has been used?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-MISC
+
+        > ΔP (only if MAN CAB PR has been used) […]  CHECK ZERO If ΔP is not at zero, MODE selector on MAN and V/S CTL FULL UP, to fully open the outflow valve.
       presets:
         - correctAnswers:
             - text: Because the outflow valve does not open automatically at touchdown
@@ -242,7 +281,10 @@
   templates:
     - type: simple
       question: "When the BLOWER pb is on OVRD:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-60
+
+        > OVRD: : When either pushbutton switch is on OVRD: ‐ The system goes to closed circuit configuration. ‐ Air from the air conditioning system is added to ventilation air. (The blower fan stops if the BLOWER pushbutton switch is in the OVRD position).
       presets:
         - correctAnswers:
             - text: The system goes to closed circuit configuration
@@ -278,7 +320,10 @@
   templates:
     - type: simple
       question: The temperature of each aircraft zone is optimized by means of &hellip;?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-30
+
+        > The zone controller or the ACSC optimizes temperature by acting on the trim air valves.
       presets:
         - correctAnswers:
             - text: A trim air valve
@@ -296,7 +341,10 @@
   templates:
     - type: simple
       question: "The cabin pressurization system consists, among others, of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-10
+
+        > Two Cabin Pressure Controllers (CPC) […] One outflow valve, with an actuator that incorporates three motors (two for automatic operation, one for manual operation) […] Two safety valves.
       presets:
         - correctAnswers:
             - text: One outflow valve, two cabin pressure controllers and two safety valves
@@ -314,7 +362,10 @@
   templates:
     - type: simple
       question: Which answer about the two zone controllers or ACSC (Air Conditioning System Controller) of the air  conditioning system is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-30
+
+        > The ACSC 2 regulates the temperature of the two cabin zones, and the ACSC 1 regulates the cockpit temperature.
       presets:
         - correctAnswers:
             - text: Controller 1 regulates the cockpit temperature, controller 2 the temperature in the two cabin zones
@@ -332,7 +383,10 @@
   templates:
     - type: simple
       question: The MODE SEL pb sw in MAN mode allows you to use the MAN V/S CTL in order to&hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-40
+
+        > The flight crew then uses the MAN V/S CTL selector to control the outflow valve.
       presets:
         - correctAnswers:
             - text: Manually adjust the outflow valve
@@ -386,7 +440,10 @@
   templates:
     - type: simple
       question: The input of the QNH in the FMGS for the approach influences, among others&hellip;.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-30
+
+        > The controller normally uses the landing elevation and the QNH from the FMGC, and the pressure altitude from ADIRS.
       presets:
         - correctAnswers:
             - text: The pressurization schedule of the CPC Cabin Pressure Controllers
@@ -404,7 +461,10 @@
   templates:
     - type: simple
       question: On ECAM CAB PRESS page, the outflow valve indicator changes to amber when the valve
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-40
+
+        > (8) Outflow valve position The diagram is green when the valve is operating normally. The diagram becomes amber when the valve opens more than 95 % during flight.
       presets:
         - correctAnswers:
             - text: open more than 95% during flight
@@ -422,7 +482,10 @@
   templates:
     - type: simple
       question: "What is the maximum negative differential pressure for the cabin:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-AIR
+
+        > Maximum negative differential pressure […] -1.0 PSI
       presets:
         - correctAnswers:
             - text: "- 1 PSI"
@@ -440,7 +503,10 @@
   templates:
     - type: simple
       question: The safety valves are &hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-20
+
+        > Two independent pneumatic safety valves prevent cabin pressure from going too high (8.6 PSI above ambient) or too low (1 PSI below ambient).
       presets:
         - correctAnswers:
             - text: Cannot be controlled manually (independent)
@@ -458,7 +524,16 @@
   templates:
     - type: simple
       question: "The hot air pressure regulating valve closes automatically, if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-20
+
+        > The valve closes automatically, if:
+        >
+        > The duct overheats, or
+        >
+        > The cockpit trim air valve fails, or
+        >
+        > Both cabin trim air valves fail.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -476,7 +551,10 @@
   templates:
     - type: simple
       question: "In case of failure of one cabin pressure controller:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-30
+
+        > Either system controls the single outflow valve. Only one controller operates at a time. An automatic transfer occurs: • 70 s after each landing. • If the operating system fails.
       presets:
         - correctAnswers:
             - text: The transfer is automatic and the second controller (which was in standby) takes over
@@ -494,7 +572,10 @@
   templates:
     - type: simple
       question: "Regarding Avionics Ventilation: When can we have an open circuit configuration in normal operation?"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-60
+
+        > AUTO: : When both pushbutton switches are on AUTO: ‐ On the ground before the application of TO power, the ventilation system is in open circuit configuration (closed configuration when the skin temperature is below the ground threshold). ‐ On the ground after the application of TO power, and in flight, the ventilation system is in closed circuit configuration.
       presets:
         - correctAnswers:
             - text: The aircraft must be on the ground with the thrust levers not at TO and the skin temperature above the on ground threshold
@@ -530,7 +611,10 @@
   templates:
     - type: simple
       question: "SMOKE CONFIGURATION. By pushing both the BLOWER and EXTRACT pb to override, the following  happens to the ventilation System:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-20
+
+        > When both the BLOWER and the EXTRACT pushbuttons are set to the OVRD position, the air conditioning system supplies cooling air, which is then exhausted overboard. The blower fan stops.
       presets:
         - correctAnswers:
             - text: The blower fan stops and the air is extracted overboard
@@ -548,7 +632,10 @@
   templates:
     - type: simple
       question: APU bleed supply on ground. With the pack flow selector on set to NORM, what is the actual pack flow?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > LO (80 %) – NORM (100 %) – HI (120 %) ‐ Manual selection is irrelevant in single pack operation, or with APU bleed supply. In these cases, HI is automatically selected
       presets:
         - correctAnswers:
             - text: HI with 120% pack valve flow
@@ -566,7 +653,10 @@
   templates:
     - type: simple
       question: "The FAULT light on the PACK 1 or 2 pb switch comes on amber:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-50
+
+        > FAULT lt : Comes on amber, and a caution appears on the ECAM, if the pack flow control valve position disagrees with the selected position, or in the case of compressor outlet overheat or pack outlet overheat.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -584,7 +674,10 @@
   templates:
     - type: simple
       question: "The temperature of the cockpit can be regulated from:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-10
+
+        > The temperature in the flight deck and in the cabin can be selected from the cockpit's AIR COND panel.
       presets:
         - correctAnswers:
             - text: The Cockpit
@@ -602,7 +695,10 @@
   templates:
     - type: simple
       question: When the cooling demand in one zone cannot be satisfied, if the bleed pressure is too low, the zone  controller sends a pressure demand signal to both Engine Interface Units (EIU) to
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-10-30
+
+        > When the cooling demand in one zone cannot be satisfied, if the bleed pressure is too low, the air conditioning system controller sends a pressure demand signal to both Engine Interface Units (EIU) to increase the minimum idle and to raise the bleed pressure.
       presets:
         - correctAnswers:
             - text: Increase the minimum idle and to raise the bleed pressure
@@ -620,7 +716,10 @@
   templates:
     - type: simple
       question: Which statement is correct? Two independent pneumatic safety valves prevent cabin pressure from  going&hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-20
+
+        > Two independent pneumatic safety valves prevent cabin pressure from going too high (8.6 PSI above ambient) or too low (1 PSI below ambient).
       presets:
         - correctAnswers:
             - text: Too high (8,6 psi above ambient) or too low (1 psi below ambient)
@@ -638,7 +737,10 @@
   templates:
     - type: simple
       question: On ECAM CAB PRESS page the cabin altitude indication changes to red when cabin altitude
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-40
+
+        > (5) CAB ALT FT (cabin altitude) The analog and digital presentations appear in green, in normal range. They appear in red if the cabin altitude goes above 9 550 ft.
       presets:
         - correctAnswers:
             - text: Goes above 9.550 ft
@@ -656,7 +758,10 @@
   templates:
     - type: simple
       question: In AUTO, the cabin differential pressure is normally controlled by&hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-10
+
+        > Normally, one of the two cabin pressure controllers operates the outflow valve by means of its associated automatic motor.
       presets:
         - correctAnswers:
             - text: The OUTFLOW valve
@@ -674,7 +779,10 @@
   templates:
     - type: simple
       question: With both the BLOWER and EXTRACT pushbutton switches in AUTO, what ventilation configurations do  you normally expect to see?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-30-60
+
+        > AUTO: : When both pushbutton switches are on AUTO: ‐ On the ground before the application of TO power, the ventilation system is in open circuit configuration (closed configuration when the skin temperature is below the ground threshold). ‐ On the ground after the application of TO power, and in flight, the ventilation system is in closed circuit configuration.
       presets:
         - correctAnswers:
             - text: Open configuration on the ground before applying TO power and closed configuration after applying T/O  power and in the air
@@ -710,7 +818,10 @@
   templates:
     - type: simple
       question: When do you switch the pack flow selector on an A320 to HI?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-06
+
+        > AIR COND * PACK FLOW selector […]  AS RQRD […] HI : For abnormally hot and humid conditions.
       presets:
         - correctAnswers:
             - text: For abnormally hot and humid conditions

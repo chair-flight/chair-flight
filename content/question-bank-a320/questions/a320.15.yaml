@@ -8,7 +8,10 @@
   templates:
     - type: simple
       question: "Emergency Descent from FL370: Which statement is correct?"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > N : The mask provides the flight crew with a mixture of air and oxygen. This mixture changes with cabin altitude. The higher the cabin altitude, the more oxygen the mask provides, until the mask supplies 100 % oxygen.
       presets:
         - correctAnswers:
             - text: With the N/100% selector to NORMAL the mask provides the flight crew with a mixture of air and oxygen. This  mixture changes with cabin altitude. The higher the cabin altitude, the more oxygen the mask provides until the  mask supplies 100% oxygen
@@ -33,7 +36,7 @@
           wrongAnswers:
             - text: Above 31000 feet
             - text: Above 39000 feet
-            - text: ---
+            - text: Above 33,000 feet
 - id: QDMQV
   subjectId: a320
   chapterId: "a320.15"
@@ -44,7 +47,10 @@
   templates:
     - type: simple
       question: "The minimum bottle pressure of the cockpit fixed oxygen system takes the following into account:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-OXY
+
+        > Protection against smoke with 100 % oxygen for all flight crewmembers and observers during 15 min at 8 000 ft cabin altitude.
       presets:
         - correctAnswers:
             - text: "Protection in case of smoke, with 100 % oxygen: For all cockpit members for 15 min at a cabin altitude of 8'000  ft"
@@ -80,7 +86,10 @@
   templates:
     - type: simple
       question: What is the last point of the oxygen mask test?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-06
+
+        > On the ECAM DOOR/OXY page: REGUL LO PR message […] CHECK OFF The crew must perform this check after having checked all masks. It ensures that the LP valve is
       presets:
         - correctAnswers:
             - text: No REGUL LO PR message on the ECAM page
@@ -97,15 +106,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Oxygen system (cockpit): on ECAM DOOR/OXY page, CKPT OXY indication is normally green. It becomes  amber when:"
-      explanation: ""
+      question: "What colour is the CKPT OXY label in normal operation on the A320neo ECAM DOOR/OXY page?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > (3) CKPT OXY indication It is normally in white. It becomes amber, when: ‐ At least one of the bottle pressure is below 200 PSI
+        >
+        > (3) OXY indication It is normally in green. It becomes amber, when: ‐ Pressure goes below 400 PSI ‐ Low oxygen pressure is detected ‐ The OXYGEN CREW SUPPLY pushbutton switch on the overhead panel is OFF.
+
+        **Older A320 models.** On some older A320ceo aircraft, the equivalent OXY label was normally green. Other A320ceo display standards already used a white CKPT OXY label.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: White
           wrongAnswers:
-            - text: Low oxygen pressure is detected
-            - text: The OXYGEN CREW SUPPLY pb on the overhead panel is OFF
-            - text: Pressure goes below 300 PSI
+            - text: Green
+            - text: Amber
+            - text: Blue
 - id: QPTGA
   subjectId: a320
   chapterId: "a320.15"
@@ -116,7 +132,10 @@
   templates:
     - type: simple
       question: "OXYGEN STOWAGE BOX: As soon as the left flap door opens, the mask is supplied with oxygen and, once  it closes (mask still supplied with oxygen), the ____ flag appears."
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > As soon as the left flap door opens, the mask is supplied with oxygen and, once it closes (mask still supplied with oxygen), the “OXY ON” flag appears.
       presets:
         - correctAnswers:
             - text: OXY ON
@@ -152,7 +171,10 @@
   templates:
     - type: simple
       question: "FIXED OXYGEN SYSTEM FOR CABIN - Each container has an electrical latching mechanism that opens  automatically to allow the masks to drop if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-10
+
+        > Each container has an electrical latching mechanism that opens automatically to allow the masks to drop, if the cabin pressure altitude exceeds 14 000 ft (+250, -750 ft), or 16 000 ft (+250, -750 ft) for the operation on high altitude airfields. Members of the flight crew can override the automatic control.
       presets:
         - correctAnswers:
             - text: The cabin pressure altitude exceeds 14 000 ft (+ 250, - 750 ft). The flight crew can override the automatic  control
@@ -170,7 +192,10 @@
   templates:
     - type: simple
       question: What measuring unit is used to depict the cockpit oxygen system pressure on the ECAM?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > (1) OXY pressure indication It is in green, when the pressure is ≥ 400 PSI. It is in amber, when the pressure is < 400 PSI.
       presets:
         - correctAnswers:
             - text: PSI
@@ -188,7 +213,10 @@
   templates:
     - type: simple
       question: What can be done in order to relase a cabin oxygen mask, when the door fails to open?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-10
+
+        > A manual release tool allows crew members to open the doors manually in case of electrical failure.
       presets:
         - correctAnswers:
             - text: The Manual Release Tool (MRT) can be used by cabin crew to open affected containers
@@ -224,7 +252,10 @@
   templates:
     - type: simple
       question: "The illumination of the PASSENGER SYS ON light is an indication that:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-20
+
+        > (1) PASSENGER SYS ON light This light comes on in white, when the control for the oxygen mask doors is activated, and it remains on until the TMR RESET pb is pressed (Refer to DSC-35-30-20 Overhead
       presets:
         - correctAnswers:
             - text: The control for the oxygen mask doors is activated
@@ -241,15 +272,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: With reference to the OXY high pressure indication, which of the following is wrong?
-      explanation: ""
+      question: "At what flight crew oxygen pressure does an amber half-frame appear on the A320neo ECAM DOOR/OXY page on the ground?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > (1) OXY pressure indication CAPT OXY pressure indication appears on the left side and F/O OXY pressure indication on the right side. It is in green, when the pressure is ≥ 500 PSI. It pulses in green, when the pressure is < 500 PSI (the DOOR/OXY SD page is automatically displayed). It is in amber, when the pressure is < 200 PSI. On ground, an amber half frame appears when oxygen pressure is < 800 PSI. In this case, the flight crew must check that the remaining quantity is not below the minimum
+        >
+        > On ground, an amber half frame appears when oxygen pressure is < 1 500 PSI. In this case, the flight crew must check that the remaining quantity is not below the minimum (Refer to LIM-OXY Minimum Flight Crew Oxygen Pressure).
+        >
+        > On ground, an amber half frame appears when oxygen pressure is < 1 000 PSI. In this case, the flight crew must check that the remaining quantity is not below the minimum (Refer to LIM-OXY Minimum Flight Crew Oxygen Pressure).
+
+        **Older A320 models.** The equivalent ground threshold was 1 000 or 1 500 PSI on older A320ceo aircraft, depending on the installation.
       presets:
         - correctAnswers:
-            - text: On ground, an amber half frame appears when oxygen pressure is < 1100 PSI
+            - text: Below 800 PSI
           wrongAnswers:
-            - text: It pulses in green, when the pressure is < 600 PSI
-            - text: It is amber, when the pressure is < 300 PSI
-            - text: It is green, when the pressure is equal or higher than 600 PSI
+            - text: Below 500 PSI
+            - text: Below 1 000 PSI
+            - text: Below 1 500 PSI
 - id: QZVRE
   subjectId: a320
   chapterId: "a320.15"
@@ -260,7 +300,10 @@
   templates:
     - type: simple
       question: FIXED OXYGEN SYSTEM FOR CABIN. Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-10
+
+        > A cabin-fixed oxygen system, which supplies oxygen for cabin occupants (passengers and cabin crew) in case of depressurization.
       presets:
         - correctAnswers:
             - text: Supplies oxygen for cabin occupants in case of depressurization only
@@ -278,7 +321,10 @@
   templates:
     - type: simple
       question: When is the FCM oxygen mask supplied with oxygen?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > As soon as the left flap door opens, the mask is supplied with oxygen and, once it closes (mask still supplied with oxygen), the “OXY ON” flag appears.
       presets:
         - correctAnswers:
             - text: As soon as the left flap door of mask container is opened
@@ -296,7 +342,10 @@
   templates:
     - type: simple
       question: FIXED OXYGEN SYSTEM FOR COCKPIT. Which statement about the EMERGENCY pressure selector is  correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > Note: 1. Overpressure supply is automatically started, when cabin altitude exceeds 30 000 ft. 2. Overpressure supply is available only when the N/100% selector is set on the on the 100 % position.
       presets:
         - correctAnswers:
             - text: Overpressure supply is only available when the N/100% selector is set to 100% and will be automatically  started, when the cabin altitude exceeds 30,000 ft
@@ -314,7 +363,10 @@
   templates:
     - type: simple
       question: What does the PASSENGER SYS ON light mean?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-20
+
+        > (1) PASSENGER SYS ON light This light comes on in white, when the control for the oxygen mask doors is activated, and it remains on until the TMR RESET pb is pressed (Refer to DSC-35-30-20 Overhead
       presets:
         - correctAnswers:
             - text: This light comes on white, when the control for the oxygen mask door is activated.
@@ -332,7 +384,10 @@
   templates:
     - type: simple
       question: When stowing the crew oxygen mask, when will the integrated microphone be deactivated automatically?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > Pressing the RESET control slide, after the oxygen mask has been used, cuts off the oxygen, and the mask microphone.
       presets:
         - correctAnswers:
             - text: After closing the left flap of the oxygen mask door and having presed the RESET button
@@ -350,7 +405,10 @@
   templates:
     - type: simple
       question: If the oxygen masks fail to deploy automatically how else can they be deployed?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-20
+
+        > (2) MASK MAN ON pb […] Pressed : The mask doors open.
       presets:
         - correctAnswers:
             - text: They can be deployed by pressing the MASK MAN ON pb on the overhead panel.
@@ -367,15 +425,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "On the ECAM DOOR/OXY page, the OXY indication becomes amber when: (more than one answer is  correct)"
-      explanation: ""
+      question: "On the A320neo ECAM DOOR/OXY page, below what pressure in either flight crew oxygen bottle does the CKPT OXY label turn amber?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-20-20
+
+        > (3) CKPT OXY indication It is normally in white. It becomes amber, when: ‐ At least one of the bottle pressure is below 200 PSI ‐ Low oxygen pressure is detected on at least on of the bottle ‐ On the OXYGEN overhead panel, the CREW SUPPLY pb is set to OFF.
+        >
+        > (3) CKPT OXY indication It is normally in white. It becomes amber, when: ‐ Pressure goes below 400 PSI ‐ Low oxygen pressure is detected ‐ The overhead panel’s OXYGEN CREW SUPPLY pb is OFF.
+        >
+        > It becomes amber, when: ‐ Pressure goes below 300 PSI ‐ Low oxygen pressure is detected ‐ The OXYGEN CREW SUPPLY pb on the overhead panel is OFF.
+
+        **Older A320 models.** Older A320ceo display standards used thresholds of 300 or 400 PSI, depending on the oxygen installation.
       presets:
         - correctAnswers:
-            - text: All answers are correct.
+            - text: 200 PSI
           wrongAnswers:
-            - text: Low oxygen pressure is detected.
-            - text: Pressure goes below 300 psi.
-            - text: The OXYGEN CREW SUPPLY pushbutton switch on overhead panel is OFF.
+            - text: 300 PSI
+            - text: 400 PSI
+            - text: 500 PSI
 - id: QVZDX
   subjectId: a320
   chapterId: "a320.15"
@@ -386,7 +453,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-10
+
+        > Members of the flight crew can override the automatic control.
       statements:
         - text: The flight crew can not override the automatic control of the cabin oxygen system.
           answer: false
@@ -400,14 +470,17 @@
   templates:
     - type: simple
       question: "OVHD Panel: The PASSENGER SYS ON light comes on ________ when the control for the oxygen mask  doors is activated."
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-20
+
+        > (1) PASSENGER SYS ON light This light comes on in white, when the control for the oxygen mask doors is activated, and it remains on until the TMR RESET pb is pressed (Refer to DSC-35-30-20 Overhead
       presets:
         - correctAnswers:
             - text: White
           wrongAnswers:
             - text: Blue
             - text: Amber
-            - text: ---
+            - text: Green
 - id: QIJKJ
   subjectId: a320
   chapterId: "a320.15"
@@ -418,7 +491,14 @@
   templates:
     - type: simple
       question: "The oxygen system consists of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-10
+
+        > The oxygen system consists of: ‐ A cockpit-fixed oxygen system, which supplies adequate breathing oxygen to the cockpit occupants in case of depressurization, or emission of smoke and noxious gases. ‐ A cabin-fixed oxygen system, which supplies oxygen for cabin occupants (passengers and cabin crew) in case of depressurization. ‐ A portable oxygen system, which is provided in both the cockpit and cabin and is to be used:
+        >
+        > As PROTECTION for the crew during on board emergencies.
+        >
+        > For FIRST AID purposes.
       presets:
         - correctAnswers:
             - text: All answers are correct.
@@ -436,11 +516,14 @@
   templates:
     - type: simple
       question: "Fixed oxygen system cabin: Each chemical generator container has an electrical latching mechanism that  opens automatically to allow the masks to drop, if the cabin pressure altitude exceeds  ________________________."
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-35-30-10
+
+        > Each container has an electrical latching mechanism that opens automatically to allow the masks to drop, if the cabin pressure altitude exceeds 14 000 ft (+250, -750 ft), or 16 000 ft (+250, -750 ft) for the operation on high altitude airfields. Members of the flight crew can override the automatic control.
       presets:
         - correctAnswers:
             - text: 14000 feet (+ 250, - 750)
           wrongAnswers:
             - text: 12000 feet (+ 250, - 750)
             - text: 13000 feet (+ 250, - 750)
-            - text: ---
+            - text: 15000 feet (+ 250, - 750)

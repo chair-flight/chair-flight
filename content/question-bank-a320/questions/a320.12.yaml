@@ -15,7 +15,7 @@
           wrongAnswers:
             - text: lower than 1,000 ft and higher than 850 ft.
             - text: lower than 850 ft and higher than 750 ft
-            - text: ---
+            - text: lower than 1,500 ft and higher than 1,000 ft.
 - id: QIAOC
   subjectId: a320
   chapterId: "a320.12"
@@ -26,14 +26,19 @@
   templates:
     - type: simple
       question: "System page 'wheel': With regard to the L/G position indicator triangles. The top row shows green triangles while in the second row no triangles are shown. Is the L/G down?"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > The landing gear positions are indicated by 2 triangles for each gear:
+        >
+        > Green triangle indicates that one LGCIU detects a landing gear downlocked […] Note: Only one green triangle on each landing gear strut is sufficient to confirm that the landing gear is downlocked.
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: No, the blank second row confirms the gear is in transit.
+            - text: Yes, but only if all three triangles on the first row turn amber.
 - id: QUPTV
   subjectId: a320
   chapterId: "a320.12"
@@ -44,7 +49,10 @@
   templates:
     - type: simple
       question: "The landing gear indicator panel receives the information from microswitches and proximity detectors connected to:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > This panel is connected to LGCIU1, which receives signals from proximity detectors. ▿ light: comes on green if the gear is locked down.
       presets:
         - correctAnswers:
             - text: LGCIU 1
@@ -62,14 +70,17 @@
   templates:
     - type: simple
       question: "The red arrow, near the landing gear lever illuminates when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > This red arrow lights up if the landing gear is not locked down when the aircraft is in the landing configuration
       presets:
         - correctAnswers:
             - text: Landing gear is not down locked in landing configuration
           wrongAnswers:
             - text: Landing gear is not uplocked after retraction.
             - text: Landing gear is in abnormal position.
-            - text: ---
+            - text: The gear lever is selected DOWN after all three gears are downlocked.
 - id: QBDTS
   subjectId: a320
   chapterId: "a320.12"
@@ -80,14 +91,17 @@
   templates:
     - type: simple
       question: "The landing gear indicator panel unlock light illuminates red if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > : comes on red if the gear is not locked in the selected position. light
       presets:
         - correctAnswers:
             - text: Gear is not locked in selected position.
           wrongAnswers:
             - text: Gear is extended by gravity and doors are not closed.
             - text: Gear is extended normally and doors are not closed.
-            - text: ---
+            - text: A door is unlocked even though the corresponding gear is locked in its selected position.
 - id: QHGDA
   subjectId: a320
   chapterId: "a320.12"
@@ -97,15 +111,15 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "If tire damage is suspected after landing or after a rejected takeoff, an inspection of the tires is required before taxi. If the tire is deflated but not damaged, the aircraft can be taxied at low speed with the following limitations :"
+      question: What taxi limits apply with two deflated but undamaged tyres on the same main gear?
       explanation: ""
       presets:
         - correctAnswers:
-            - text: Both answers are correct
+            - text: 3 kt maximum and 30° maximum nose wheel steering
           wrongAnswers:
-            - text: f one tire is deflated on one or more gears (i.e. a maximum of three tires), the speed should be limited to 7 knots when turning.
-            - text: If two tires are deflated on the same main gear (the other main gear tires not being deflated), speed should be limited to 3 knots and the nose wheel steering angle limited to 30 degrees.
-            - text: ---
+            - text: 7 kt maximum and 30° maximum nose wheel steering
+            - text: 3 kt maximum and 45° maximum nose wheel steering
+            - text: 7 kt with two deflated tyres on one main gear, with no steering limit
 - id: QGZRC
   subjectId: a320
   chapterId: "a320.12"
@@ -116,14 +130,17 @@
   templates:
     - type: simple
       question: "How many turns are necessary to extend the landing gear by gravity using the handcrank:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > turn it clockwise for 3 turns.
       presets:
         - correctAnswers:
             - text: Three turns clockwise
           wrongAnswers:
             - text: Ten turns clockwise.
             - text: Five turns clockwise
-            - text: ---
+            - text: Two turns clockwise
 - id: QRKFW
   subjectId: a320
   chapterId: "a320.12"
@@ -141,7 +158,7 @@
           wrongAnswers:
             - text: Yes, with gear down only.
             - text: No, it is not displayed.
-            - text: ---
+            - text: Yes, only with the gear up.
 - id: QREZE
   subjectId: a320
   chapterId: "a320.12"
@@ -152,14 +169,17 @@
   templates:
     - type: simple
       question: "On wheel page of ECAM, AUTO BRK is flashing green:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > Flashing green for 10 s after autobrake disengagement
       presets:
         - correctAnswers:
             - text: Auto brake is disengaged (flashing green for 10 seconds).
           wrongAnswers:
             - text: Auto brake failure
             - text: Anti-skid failure
-            - text: ---
+            - text: Autobrake is armed but ground spoilers have not deployed.
 - id: QFQGT
   subjectId: a320
   chapterId: "a320.12"
@@ -170,7 +190,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > The ECAM memo page displays “PARK BRK”.
       statements:
         - text: On the ramp with APU running, PARK BRK is set ON, message on ECAM shows PARK BRK.
           answer: true
@@ -190,8 +213,8 @@
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, by cycling the A/SKID & N/W STRG switch.
+            - text: Yes, by selecting the landing gear lever UP before resetting the gravity extension handcrank.
 - id: QOTGH
   subjectId: a320
   chapterId: "a320.12"
@@ -202,14 +225,17 @@
   templates:
     - type: simple
       question: "The nose wheel steering is powered:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-10
+
+        > A hydraulic actuating cylinder steers the nose wheel. The green hydraulic system supplies pressure to the cylinder, and electric signals from the Brake and Steering Control Unit (BSCU) control it.
       presets:
         - correctAnswers:
             - text: By hydraulic system.
           wrongAnswers:
             - text: By electric system.
             - text: By hydraulic and electric systems.
-            - text: ---
+            - text: By a dedicated pneumatic actuator.
 - id: QOBGL
   subjectId: a320
   chapterId: "a320.12"
@@ -226,8 +252,8 @@
             - text: 0&deg; to 6&deg; depending on A/C speed.
           wrongAnswers:
             - text: 2° to 6° under all circumstances.
-            - text: ---
-            - text: ---
+            - text: 0° to 15° depending on aircraft speed.
+            - text: 6° at every ground speed.
 - id: QTQBT
   subjectId: a320
   chapterId: "a320.12"
@@ -238,7 +264,10 @@
   templates:
     - type: simple
       question: When handwheel and pedals are operated simultaneously
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-10
+
+        > Rudder pedals, or ‐ Autopilot.
       presets:
         - correctAnswers:
             - text: Orders are algebraically added
@@ -263,7 +292,7 @@
           wrongAnswers:
             - text: 110 knots (aircraft ground speed)
             - text: touchdow
-            - text: ---
+            - text: 90 knots (aircraft ground speed)
 - id: QPDRP
   subjectId: a320
   chapterId: "a320.12"
@@ -274,14 +303,17 @@
   templates:
     - type: simple
       question: How many Landing Gear Control and Interface Units (LGCIUs) control the extension and retraction of the gear and the operation of the doors?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The LGCIUs control the sequencing of gear and doors electrically. One LGCIU controls one complete gear cycle, then switches over automatically to the other LGCIU at the completion of the retraction cycle. It also switches over in case of failure.
       presets:
         - correctAnswers:
             - text: One LGCIU controls one complete gear cycle, then switches over automatically to the other LGCIU at the completion of the retraction cycle.
           wrongAnswers:
             - text: LGCIU 1 controls the operation of the gears, LGCIU 2 controls the operation of the doors
             - text: "Three Units: One LGCIU controls the operation of each landing gear strut. LGCIU 3 additionally controls the operation of all doors."
-            - text: ---
+            - text: Both LGCIUs must operate together for every gear cycle, with each controlling a different side.
 - id: QHRTX
   subjectId: a320
   chapterId: "a320.12"
@@ -292,14 +324,17 @@
   templates:
     - type: simple
       question: "When both handwheels are operated simultaneously, the signals:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-10
+
+        > Rudder pedals, or ‐ Autopilot.
       presets:
         - correctAnswers:
             - text: Are added algebraically.
           wrongAnswers:
             - text: From the first pilot acting on his handwheel have priority
             - text: Coming from the captain have priority.
-            - text: ---
+            - text: From the pilot making the larger input override the other signal.
 - id: QLXJJ
   subjectId: a320
   chapterId: "a320.12"
@@ -310,14 +345,17 @@
   templates:
     - type: simple
       question: "A safety valve automatically cuts off hydraulic supply to the landing gear system when flying faster than :"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors. When the aircraft is flying faster than 260 kt, a safety valve automatically cuts off hydraulic supply to the landing gear system. Below 260 kt, the hydraulic supply remains cut off as long as the landing gear lever is up.
       presets:
         - correctAnswers:
             - text: 260 kts.
           wrongAnswers:
             - text: 280 kts
             - text: 250 kts.
-            - text: ---
+            - text: 270 kts
 - id: QRXVC
   subjectId: a320
   chapterId: "a320.12"
@@ -335,7 +373,7 @@
           wrongAnswers:
             - text: The gear can be retracted under all circumstances (safety).
             - text: The gear can be retracted provided the nose gear is centred.
-            - text: ---
+            - text: The gear can be retracted once the right main gear shock absorber extends.
 - id: QKCDG
   subjectId: a320
   chapterId: "a320.12"
@@ -352,8 +390,8 @@
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only with green hydraulic pressure available.
+            - text: Yes, but only after the landing gear safety valve is manually reopened.
 - id: QASIY
   subjectId: a320
   chapterId: "a320.12"
@@ -364,7 +402,14 @@
   templates:
     - type: simple
       question: "1 The anti-skid and nose wheel switch is set to off:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > OFF : The yellow hydraulic system supplies pressure to the brakes.
+        >
+        > Antiskid is deactivated. The pilot must refer to the triple indicator to limit brake pressure and avoid locking a wheel
+        >
+        > Nosewheel steering is lost
       presets:
         - correctAnswers:
             - text: Anti-skid and nose wheel steering are deactivated
@@ -382,14 +427,17 @@
   templates:
     - type: simple
       question: "The alternate brake system uses:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The normal system uses green hydraulic pressure, whereas the alternate system uses the yellow hydraulic system backed up by the hydraulic accumulator.
       presets:
         - correctAnswers:
             - text: The yellow hydraulic system and the hydraulic accumulator
           wrongAnswers:
             - text: The yellow hydraulic system.
             - text: The hydraulic accumulator.
-            - text: ---
+            - text: The green hydraulic system and the hydraulic accumulator
 - id: QQNUD
   subjectId: a320
   chapterId: "a320.12"
@@ -400,14 +448,17 @@
   templates:
     - type: simple
       question: "The antiskid system gets its reference speed from:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The speed of each main gear wheel (given by a tachometer) is compared to the aircraft speed (reference speed). When the speed of a wheel decreases below approximately 0.87 times (depending on conditions) reference speed, brake release orders are given to maintain the wheel slip at that value (best braking efficiency). In normal operation, the reference speed is determined by the BSCU from the horizontal acceleration of ADIRU 1, or ADIRU 2, or ADIRU 3. In case all ADIRUs fail, reference speed equals the maximum of either main landing gear wheel speeds.
       presets:
         - correctAnswers:
             - text: ADIRU 1 or 2 or 3.
           wrongAnswers:
             - text: ADIRU 2 or 3.
             - text: ADIRU 1 or 3.
-            - text: ---
+            - text: ADIRU 1 or 2.
 - id: QAMWX
   subjectId: a320
   chapterId: "a320.12"
@@ -418,14 +469,17 @@
   templates:
     - type: simple
       question: The principle of the anti-skid is
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The speed of each main gear wheel (given by a tachometer) is compared to the aircraft speed (reference speed). When the speed of a wheel decreases below approximately 0.87 times (depending on conditions) reference speed, brake release orders are given to maintain the wheel slip at that value (best braking efficiency). In normal operation, the reference speed is determined by the BSCU from the horizontal acceleration of ADIRU 1, or ADIRU 2, or ADIRU 3. In case all ADIRUs fail, reference speed equals the maximum of either main landing gear wheel speeds.
       presets:
         - correctAnswers:
             - text: Comparing wheel speed with A/C reference speed.
           wrongAnswers:
             - text: Comparing the speed difference between the four wheels.
             - text: Comparing wheel speed with left and right landing gear.
-            - text: ---
+            - text: Comparing brake pressure with commanded pedal position.
 - id: QKTKK
   subjectId: a320
   chapterId: "a320.12"
@@ -442,8 +496,8 @@
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, by substituting the last valid speed from ADIRS 1.
+            - text: Yes, but only if both thrust levers are in reverse.
 - id: QGXPD
   subjectId: a320
   chapterId: "a320.12"
@@ -454,14 +508,21 @@
   templates:
     - type: simple
       question: "Green hydraulic system available, you find the A/SKID and NWS switch in OFF position:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > OFF : The yellow hydraulic system supplies pressure to the brakes.
+        >
+        > Antiskid is deactivated. The pilot must refer to the triple indicator to limit brake pressure and avoid locking a wheel
+        >
+        > Nosewheel steering is lost
       presets:
         - correctAnswers:
             - text: Braking provided by yellow system, nose wheel steering lost.
           wrongAnswers:
             - text: Braking is normal, nosewheel steering lost.
             - text: Braking provided by yellow system, nosewheel steering normal.
-            - text: ---
+            - text: Braking is provided by the green system, and nose wheel steering remains available.
 - id: QOTOF
   subjectId: a320
   chapterId: "a320.12"
@@ -472,14 +533,17 @@
   templates:
     - type: simple
       question: "Alternate braking using the yellow system. Autobrake is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > ALTERNATE BRAKING WITH ANTI-SKID Autobrake is inoperative. Braking uses this mode when green hydraulic pressure is insufficient, and : ‐ Yellow hydraulic pressure is available ‐ A/SKID & N/W STRG switch is ON ‐ Parking brake is not ON.
       presets:
         - correctAnswers:
             - text: Lost.
           wrongAnswers:
             - text: Still available with anti-skid.
             - text: Still available without anti-skid
-            - text: ---
+            - text: Available only with MAX selected.
 - id: QABJD
   subjectId: a320
   chapterId: "a320.12"
@@ -490,14 +554,21 @@
   templates:
     - type: simple
       question: "The purpose of the autobrake system is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The purposes of the autobrake system are the following:
+        >
+        > Reduce the braking distance in case of an aborted takeoff
+        >
+        > Establish and maintain a selected deceleration rate during landing, thereby improving passenger comfort and reducing crew workload.
       presets:
         - correctAnswers:
             - text: To reduce the braking distance in case of an aborted takeoff.
           wrongAnswers:
             - text: to increase the braking distance in case of an aborted takeoff.
-            - text: ---
-            - text: ---
+            - text: To apply constant brake pressure regardless of the aircraft’s deceleration.
+            - text: To control nose wheel steering during a rejected takeoff.
 - id: QQFQA
   subjectId: a320
   chapterId: "a320.12"
@@ -522,14 +593,17 @@
   templates:
     - type: simple
       question: Auto braking is initiated by
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > In the case of an aborted takeoff, maximum pressure goes to the brakes, as soon as the system generates the ground spoiler deployment order ‐ MED or LO mode is normally selected for landing: • MED mode sends progressive pressure to the brakes 2 s after the ground spoilers deploy in order to decelerate the aircraft at 3 m/s² (9.8 ft/s²)
       presets:
         - correctAnswers:
             - text: Ground spoilers extension.
           wrongAnswers:
             - text: Reverse thrust selection.
             - text: Reverse thrust selection after ground spoiler extension.
-            - text: ---
+            - text: Nose wheel touchdown.
 - id: QVOGV
   subjectId: a320
   chapterId: "a320.12"
@@ -540,14 +614,17 @@
   templates:
     - type: simple
       question: "The brake and accumulator pressure gauge shows pressure:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > Brake pressure is only indicated when the yellow hydraulic system controls the brake pressure, This is when the: ‐ Alternate braking system is activated, or ‐ Parking brake is applied. ACCU : Indicates the pressure in the yellow brake accumulator. PRESS
       presets:
         - correctAnswers:
             - text: From both yellow brake system and brake accumulator.
           wrongAnswers:
             - text: From yellow hydraulic system only
             - text: From accumulator only
-            - text: ---
+            - text: From both green and blue hydraulic systems.
 - id: QKWLB
   subjectId: a320
   chapterId: "a320.12"
@@ -558,14 +635,17 @@
   templates:
     - type: simple
       question: "On wheel page of ECAM, a green arc appears on one wheel indicator meaning the brake temperature is above:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > 100 °C
       presets:
         - correctAnswers:
             - text: 100&deg;C.
           wrongAnswers:
             - text: 300&deg;C.
             - text: 50&deg;C.
-            - text: ---
+            - text: 150&deg;C.
 - id: QKYWL
   subjectId: a320
   chapterId: "a320.12"
@@ -576,7 +656,12 @@
   templates:
     - type: simple
       question: "Landing gear can be extended by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors.
+        >
+        > the flight crew can use a crank to extend it mechanically.
       presets:
         - correctAnswers:
             - text: Green system or mechanical gravity extension.
@@ -618,8 +703,8 @@
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only when the crew selects MAX again after selecting reverse.
+            - text: Yes, but only if the crew applies enough pedal pressure to arm the ground spoilers.
 - id: QRSQH
   subjectId: a320
   chapterId: "a320.12"
@@ -648,7 +733,12 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > The landing gear positions are indicated by 2 triangles for each gear:
+        >
+        > Green triangle indicates that one LGCIU detects a landing gear downlocked […] Note: Only one green triangle on each landing gear strut is sufficient to confirm that the landing gear is downlocked.
       statements:
         - text: |-
             The landing gear positions are indicated by 2 triangles for each gear. Each triangle is controlled by one LGCIU:
@@ -667,7 +757,10 @@
   templates:
     - type: simple
       question: "Automatic braking is initiated:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > In the case of an aborted takeoff, maximum pressure goes to the brakes, as soon as the system generates the ground spoiler deployment order ‐ MED or LO mode is normally selected for landing: • MED mode sends progressive pressure to the brakes 2 s after the ground spoilers deploy in order to decelerate the aircraft at 3 m/s² (9.8 ft/s²)
       presets:
         - correctAnswers:
             - text: At the command for ground spoilers extension
@@ -685,7 +778,10 @@
   templates:
     - type: simple
       question: 9 What is required to arm the auto brakes?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > following arming conditions are met : ‐ Green pressure available ‐ Anti-skid electrically-powered ‐ No failure in the braking system ‐ At least one ADIRU is available.
       presets:
         - correctAnswers:
             - text: Green hydraulic pressure available, anti-skid electrical powered, no failure in the braking system, at least one ADIRS functioning
@@ -710,7 +806,7 @@
           wrongAnswers:
             - text: If the LG is not down and locked, flaps at 2,3 or FULL, both Radio Altimeters failed and all engines NOT at takeoff power
             - text: It is not possible to cancel the aural warnings in approach conditions
-            - text: ---
+            - text: If the gear is not down and locked below 750 ft with takeoff thrust set on both engines.
 - id: QFQXQ
   subjectId: a320
   chapterId: "a320.12"
@@ -739,7 +835,12 @@
   templates:
     - type: simple
       question: Which answer about the landing gear indications is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > The landing gear positions are indicated by 2 triangles for each gear:
+        >
+        > Green triangle indicates that one LGCIU detects a landing gear downlocked […] Note: Only one green triangle on each landing gear strut is sufficient to confirm that the landing gear is downlocked.
       presets:
         - correctAnswers:
             - text: LGCIU 1 is connected to the Landing gear indicator panel (as long it is electrically supplied) and supplies information to the ECAM WHEEL Page
@@ -757,7 +858,10 @@
   templates:
     - type: simple
       question: "4 The max speed with landing gear extended (VLe) is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-AG-SPD
+
+        > 280 kt /M 0.67
       presets:
         - correctAnswers:
             - text: 280 kts/M.67
@@ -775,7 +879,10 @@
   templates:
     - type: simple
       question: "The red arrow, near the landing gear lever, comes on when the landing gear is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-40
+
+        > This red arrow lights up if the landing gear is not locked down when the aircraft is in the landing configuration
       presets:
         - correctAnswers:
             - text: Not locked down when the aircraft is in Landing configuration, and a red warning appears on ECAM
@@ -793,7 +900,10 @@
   templates:
     - type: simple
       question: One LGCIU controls one complete gear cycle, then switches over automatically to the other LGCIU.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The LGCIUs control the sequencing of gear and doors electrically. One LGCIU controls one complete gear cycle, then switches over automatically to the other LGCIU at the completion of the retraction cycle. It also switches over in case of failure.
       presets:
         - correctAnswers:
             - text: It switches automatically at landing gear retraction
@@ -811,7 +921,12 @@
   templates:
     - type: simple
       question: "The landing gear can be extended by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors.
+        >
+        > the flight crew can use a crank to extend it mechanically.
       presets:
         - correctAnswers:
             - text: The GREEN hydraulic system or gravity extension
@@ -829,7 +944,10 @@
   templates:
     - type: simple
       question: Hydraulic pressure to the landing gear is supplied up to
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors. When the aircraft is flying faster than 260 kt, a safety valve automatically cuts off hydraulic supply to the landing gear system. Below 260 kt, the hydraulic supply remains cut off as long as the landing gear lever is up.
       presets:
         - correctAnswers:
             - text: 260 kts
@@ -847,7 +965,14 @@
   templates:
     - type: simple
       question: "With the green hydraulic system available and the A/Skid and N/W steering switch in OFF position:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > OFF : The yellow hydraulic system supplies pressure to the brakes.
+        >
+        > Antiskid is deactivated. The pilot must refer to the triple indicator to limit brake pressure and avoid locking a wheel
+        >
+        > Nosewheel steering is lost
       presets:
         - correctAnswers:
             - text: Braking is alternate without antiskid and nose wheel steering lost
@@ -865,7 +990,10 @@
   templates:
     - type: simple
       question: "0 Nose wheel steering is available when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-10
+
+        > The steering system receives actuating hydraulic pressure when: ‐ A/SKID & N/W STRG switch is ON ‐ Towing control lever is in normal position ‐ At least one engine is running ‐ Aircraft is on ground.
       presets:
         - correctAnswers:
             - text: The A/SKID & N/W STRG switch is on and, the towing control lever is in normal position and, at least one engine is running, and the aircraft is on ground
@@ -883,7 +1011,14 @@
   templates:
     - type: simple
       question: "When the A/SKID & N/W STRG switch is set to OFF:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > OFF : The yellow hydraulic system supplies pressure to the brakes.
+        >
+        > Antiskid is deactivated. The pilot must refer to the triple indicator to limit brake pressure and avoid locking a wheel
+        >
+        > Nosewheel steering is lost
       presets:
         - correctAnswers:
             - text: Antiskid is deactivated, nose wheel steering is lost, and YELLOW hydraulic system supplies pressure to the brakes
@@ -901,7 +1036,10 @@
   templates:
     - type: simple
       question: "With the brake fan push button in ON position the brake fan runs:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > ON light : The brake fans run if the lefthand main landing gear is down and locked
       presets:
         - correctAnswers:
             - text: When the left main landing gear is downlocked
@@ -937,14 +1075,17 @@
   templates:
     - type: simple
       question: If after a gravity gear extension the gear is downlocked but the gear lever is not set in DOWN position then...
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-LG
+
+        > landing gear on the WHEEL SD page. This is sufficient to confirm that the landing gear is downlocked. Disregard any possible GPWS "TOO LOW GEAR" aural alert. GRAVITY GEAR EXTN handcrank […]  PULL AND TURN Rotate the handle clockwise 3 turns until reaching the mechanical stop, even if resistance is felt. L/G lever […] DOWN
       presets:
         - correctAnswers:
             - text: the red UNLK lights on the gear indication panel remain on
           wrongAnswers:
             - text: it has no consequences neither for the indications nor for the operation of the gear
             - text: the ECAM alert L/G SYS DISAGREE will be triggered
-            - text: ---
+            - text: The gear automatically reverts to normal retraction mode.
 - id: QENMD
   subjectId: a320
   chapterId: "a320.12"
@@ -955,7 +1096,10 @@
   templates:
     - type: simple
       question: "The brakes can be activated by independent systems, pressurized by the:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The normal system uses green hydraulic pressure, whereas the alternate system uses the yellow hydraulic system backed up by the hydraulic accumulator.
       presets:
         - correctAnswers:
             - text: YELLOW or GREEN hydraulic system
@@ -991,14 +1135,17 @@
   templates:
     - type: simple
       question: "On the ECAM wheel page, - AUTO BRK - is flashing green:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > Flashing green for 10 s after autobrake disengagement
       presets:
         - correctAnswers:
             - text: For ten seconds after auto brake disengagement
           wrongAnswers:
             - text: When auto brake is armed
             - text: For ten seconds after auto brake is engaged
-            - text: ---
+            - text: While autobrake is applying pressure to reach the selected deceleration.
 - id: QGHDY
   subjectId: a320
   chapterId: "a320.12"
@@ -1009,7 +1156,10 @@
   templates:
     - type: simple
       question: When does the control transfer between the two LGCIU&rsquo;s happen?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The LGCIUs control the sequencing of gear and doors electrically. One LGCIU controls one complete gear cycle, then switches over automatically to the other LGCIU at the completion of the retraction cycle. It also switches over in case of failure.
       presets:
         - correctAnswers:
             - text: After a complete landing gear cycle (retraction phase) and in case of a failure
@@ -1027,7 +1177,10 @@
   templates:
     - type: simple
       question: What is indicated by a DECEL light being illuminated on the auto brake panel?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > DECEL light : comes on green when the actual deceleration is 80 % of the selected rate Note: On slippery runways, the predetermined deceleration may not
       presets:
         - correctAnswers:
             - text: When the actual deceleration is 80% or more of the selected rate
@@ -1063,7 +1216,10 @@
   templates:
     - type: simple
       question: "On the ECAM wheel page, AUTO BRK is flashing green:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > Flashing green for 10 s after autobrake disengagement
       presets:
         - correctAnswers:
             - text: When the auto brake is disengaged (flashing green for 10 seconds)
@@ -1081,7 +1237,10 @@
   templates:
     - type: simple
       question: "The principle of the anti-skid is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-10
+
+        > The speed of each main gear wheel (given by a tachometer) is compared to the aircraft speed (reference speed). When the speed of a wheel decreases below approximately 0.87 times (depending on conditions) reference speed, brake release orders are given to maintain the wheel slip at that value (best braking efficiency). In normal operation, the reference speed is determined by the BSCU from the horizontal acceleration of ADIRU 1, or ADIRU 2, or ADIRU 3. In case all ADIRUs fail, reference speed equals the maximum of either main landing gear wheel speeds.
       presets:
         - correctAnswers:
             - text: Comparing wheel speed with A/C reference speed
@@ -1099,7 +1258,10 @@
   templates:
     - type: simple
       question: "The handwheels in the cockpit provide a wheel steering angle of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-10
+
+        > The handwheel can turn the nose wheel up to 75 ° in either direction.
       presets:
         - correctAnswers:
             - text: 75&deg;
@@ -1117,7 +1279,10 @@
   templates:
     - type: simple
       question: The safety valve of the landing gear cuts off the hydraulic supply. At what airspeed?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors. When the aircraft is flying faster than 260 kt, a safety valve automatically cuts off hydraulic supply to the landing gear system. Below 260 kt, the hydraulic supply remains cut off as long as the landing gear lever is up.
       presets:
         - correctAnswers:
             - text: "> 260kts"
@@ -1135,7 +1300,10 @@
   templates:
     - type: simple
       question: The safety valve of the landing gear cuts off the hydraulic supply. At what speed?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-10-10
+
+        > The green hydraulic system actuates all gear and doors. When the aircraft is flying faster than 260 kt, a safety valve automatically cuts off hydraulic supply to the landing gear system. Below 260 kt, the hydraulic supply remains cut off as long as the landing gear lever is up.
       presets:
         - correctAnswers:
             - text: ">260kts"
@@ -1171,7 +1339,10 @@
   templates:
     - type: simple
       question: You perform a landing with AUTO/BRK set to MED. After touch down what triggers the AUTO/BRK?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-30-20
+
+        > MED mode sends progressive pressure to the brakes 2 s after the ground spoilers deploy in order to decelerate the aircraft at 3 m/s² (9.8 ft/s²)
       presets:
         - correctAnswers:
             - text: AUTO/BRK commences when the ground spoilers extend and sends progressive pressure to the brakes after a few seconds
@@ -1214,7 +1385,7 @@
           wrongAnswers:
             - text: Yes. As soon as you press the brake pedals the BRAKES indicator will read main system pressure.
             - text: No. It is not possible to press hard enough to obtain an accurate reading.
-            - text: ---
+            - text: Yes. The BRAKES indicator displays the green system pressure whenever PARK BRK is ON.
 - id: QRHQB
   subjectId: a320
   chapterId: "a320.12"
@@ -1225,7 +1396,10 @@
   templates:
     - type: simple
       question: During push back you start engine 2. After push back you observe the NW STRG DISC memo has changed to amber. Why?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-32-20-20
+
+        > This memo appears in amber, if one engine is running.
       presets:
         - correctAnswers:
             - text: The memo has become amber because one engine is running

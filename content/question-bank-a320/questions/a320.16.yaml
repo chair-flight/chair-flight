@@ -8,7 +8,16 @@
   templates:
     - type: simple
       question: How many sources does high pressure air have?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-10
+
+        > High-pressure air has three sources :
+        >
+        > Engine bleed systems
+        >
+        > APU load compressor
+        >
+        > HP ground connection
       presets:
         - correctAnswers:
             - text: Three (engine bleed system & APU load compressor & HP ground connection)
@@ -26,7 +35,10 @@
   templates:
     - type: simple
       question: How many pneumatic safety valves prevent cabin pressure from exceeding limits?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-21-20-20
+
+        > Two independent pneumatic safety valves prevent cabin pressure from going too high (8.6 PSI above ambient) or too low (1 PSI below ambient).
       presets:
         - correctAnswers:
             - text: Two
@@ -44,7 +56,10 @@
   templates:
     - type: simple
       question: Which system controls and monitors the operation of the pneumatic system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-10
+
+        > Two Bleed Monitoring Computers (BMC1 and BMC2), the overhead control panel, and the ECAM control and monitor the operation of the pneumatic system.
       presets:
         - correctAnswers:
             - text: Two Bleed Monitoring Computers BMC1 and BMC2
@@ -62,7 +77,16 @@
   templates:
     - type: simple
       question: "The aircraft has two similar engine bleed air systems. Each system is designed to:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > Each system is designed to :
+        >
+        > select the compressor stage to use as a source of air
+        >
+        > regulate the bleed air temperature
+        >
+        > regulate the bleed air pressure.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -80,7 +104,10 @@
   templates:
     - type: simple
       question: How is the Crossbleed Valve controlled?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-40
+
+        > On the AIR COND panel, a rotary selector controls the crossbleed valve electrically.
       presets:
         - correctAnswers:
             - text: Electrically
@@ -98,7 +125,10 @@
   templates:
     - type: simple
       question: "The APU BLEED pb FAULT light illuminates amber if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > : This amber light comes on, and an ECAM caution appears, when the system […] detects an APU leak.
       presets:
         - correctAnswers:
             - text: An APU bleed leak is detected
@@ -115,15 +145,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Temperature regulation of the bleed air is achieved by the precooler which regulates the temperature to:"
-      explanation: ""
+      question: "What temperature does the A320neo bleed-air precooler target during climb or holding with both engine bleeds supplying air and wing anti-ice off?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C (or 160 °C during climb or hold with the two engine bleeds but without the wing anti-ice).
+        >
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C.
+
+        **Older A320 models.** On older A320ceo aircraft, the FCOM gives approximately 200 °C. The A320neo uses approximately 200 °C outside the conditions in the question.
       presets:
         - correctAnswers:
-            - text: 200°
+            - text: Approximately 160 °C
           wrongAnswers:
-            - text: 85°
-            - text: 60°
-            - text: 150°
+            - text: Approximately 150 °C
+            - text: Approximately 180 °C
+            - text: Approximately 200 °C
 - id: QVCEH
   subjectId: a320
   chapterId: "a320.16"
@@ -152,7 +189,10 @@
   templates:
     - type: simple
       question: "With the APU running, the APU BLEED pb pushed and the X-BLEED selector to AUTO, the APU will:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-30
+
+        > The APU BLEED pb-sw, on the AIR COND panel, controls the APU bleed valve. When the flight crew selects ON with the pushbutton, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.
       presets:
         - correctAnswers:
             - text: Supply pneumatic air to both sides of the aircraft because the pneumatic crossbleed valve automatically opens
@@ -169,15 +209,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "With the loss of pneumatic system pressure, the engine bleed valve will:"
-      explanation: ""
+      question: "On the A320neo, below what upstream pressure is the engine bleed valve pneumatically closed?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > The bleed valve is fully closed: ‐ Pneumatically: • If upstream pressure goes below 15 PSI • If there is return flow
+        >
+        > The bleed valve is fully closed: ‐ Pneumatically: • If upstream pressure goes below 8 PSI • If there is return flow
+
+        **Older A320 models.** The equivalent closing threshold was 8 PSI on older A320ceo aircraft.
       presets:
         - correctAnswers:
-            - text: Move to the closed position
+            - text: 15 PSI
           wrongAnswers:
-            - text: Remain in its current position
-            - text: Move to the mid position
-            - text: Move to the open position
+            - text: 4 PSI
+            - text: 8 PSI
+            - text: 25 PSI
 - id: QWMOE
   subjectId: a320
   chapterId: "a320.16"
@@ -188,7 +235,10 @@
   templates:
     - type: simple
       question: "When selected, APU bleed air:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-30
+
+        > The APU BLEED pb-sw, on the AIR COND panel, controls the APU bleed valve. When the flight crew selects ON with the pushbutton, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.
       presets:
         - correctAnswers:
             - text: Has priority over engine bleed air
@@ -206,7 +256,10 @@
   templates:
     - type: simple
       question: "A leak detection system in the pneumatic circuit detects any overheating in the vicinity of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-10
+
+        > A leak detection system detects any overheating in the vicinity of hot air ducts.
       presets:
         - correctAnswers:
             - text: The hot air ducts
@@ -224,7 +277,10 @@
   templates:
     - type: simple
       question: "A FAULT light in the ENG 2 BLEED pb indicates, among others:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > The bleed valve is not closed with APU bleed ON.
       presets:
         - correctAnswers:
             - text: The bleed valve is not closed with APU bleed ON
@@ -242,7 +298,10 @@
   templates:
     - type: simple
       question: What are the possible selections of the crossbleed valve selector on the overhead AIR COND panel?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > (3) X-BLEED selector sw AUTO : The crossbleed valve is open if the APU bleed valve is open. The crossbleed valve is closed if the APU bleed valve is closed or, in case of a wing, pylon, or APU leak (except during engine start). OPEN : The crossbleed valve is open. SHUT : The crossbleed valve is closed.
       presets:
         - correctAnswers:
             - text: SHUT, AUTO, OPEN
@@ -260,7 +319,10 @@
   templates:
     - type: simple
       question: "The following is true about the bleed supply source:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > An intermediate pressure check valve downstream of the IP port closes to prevent air from the HP stage from being circulated to the IP stage.
       presets:
         - correctAnswers:
             - text: A non return valve at the IP port protects the compressor against a reverse flow from the HP port
@@ -278,7 +340,10 @@
   templates:
     - type: simple
       question: "The bleed valve function is to act as:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > The bleed valve, which is downstream of the junction of HP and IP ducting, acts as a shut-off and pressure regulating valve.
       presets:
         - correctAnswers:
             - text: A shut off and pressure regulating valve
@@ -295,8 +360,15 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: How does the precooler operate and what is its purpose?
-      explanation: ""
+      question: "How does the bleed-air precooler work on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C (or 160 °C during climb or hold with the two engine bleeds but without the wing anti-ice).
+        >
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C.
+
+        **Older A320 models.** On older A320ceo aircraft, the precooler regulated to about 200 °C. The A320neo also targets about 160 °C in climb or holding with both engine bleeds on and wing anti-ice off.
       presets:
         - correctAnswers:
             - text: It uses cooling air bled from the engine fan to regulate the temperature according to the demand before the  bleed air is distributed to the users
@@ -314,7 +386,10 @@
   templates:
     - type: simple
       question: What is the purpose of the crossbleed valve?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-40
+
+        > A crossbleed valve on the crossbleed duct allows the air supply systems of the two engines to be isolated or interconnected. On the AIR COND panel, a rotary selector controls the crossbleed valve electrically.
       presets:
         - correctAnswers:
             - text: It permits the interconnection or isolation of both bleed systems downstream of the precoolers
@@ -368,7 +443,10 @@
   templates:
     - type: simple
       question: "Each bleed valve is normally:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > Each bleed valve is pneumatically operated and controlled electrically by its associated BMC.
       presets:
         - correctAnswers:
             - text: Pneumatically operated and electrically controlled by its associated BMC
@@ -386,7 +464,10 @@
   templates:
     - type: simple
       question: "Air is normally bled from the:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > Air is normally bled from the intermediate pressure stage (IP) of engine’s high-pressure (HP) compressor to minimize fuel penalty. At low engine speed, when the pressure and temperature of the IP air are too low, the system bleeds air from the HP stage and maintains it at 65 ± 15 PSI.
       presets:
         - correctAnswers:
             - text: IP stage, at low engine speed from the HP stage
@@ -404,7 +485,10 @@
   templates:
     - type: simple
       question: "APU bleed may be used, if the APU speed is above:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-30
+
+        > The APU BLEED pb-sw, on the AIR COND panel, controls the APU bleed valve. When the flight crew selects ON with the pushbutton, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.
       presets:
         - correctAnswers:
             - text: 95 %
@@ -422,7 +506,10 @@
   templates:
     - type: simple
       question: "A leak in the bleed system is detected by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-50
+
+        > Leak detection loops detect any overheating near the hot air ducts in the fuselage, pylons, and wings.
       presets:
         - correctAnswers:
             - text: Overheating detection loops
@@ -439,15 +526,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "In order to use bleed from the APU in flight, the aircraft has to be at or below:"
-      explanation: ""
+      question: "What is the maximum altitude for APU bleed air conditioning and pressurisation in single-pack operation on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > Max altitude for air conditioning and pressurization (single pack operation) […] 22 500 ft Max altitude for air conditioning and pressurization (dual pack operation) […] 15 000 ft
+        >
+        > Max altitude to assist engine start […] 20 000 ft Max altitude for air conditioning and pressurization (single pack operation) […] 20 000 ft Max altitude for air conditioning and pressurization (dual pack operation) […] 15 000 ft
+
+        **Older A320 models.** Some older A320ceo aircraft were limited to FL200 in single-pack operation. Others shared the FL225 limit. The dual-pack limit in both configurations was FL150.
       presets:
         - correctAnswers:
             - text: FL225
           wrongAnswers:
+            - text: FL150
             - text: FL200
             - text: FL250
-            - text: FL300
 - id: QHOME
   subjectId: a320
   chapterId: "a320.16"
@@ -476,7 +570,10 @@
   templates:
     - type: simple
       question: "APU Bleed pb sw ON: The APU valve opens if N > ___ % and there is no leak in the APU or in the left side  bleed"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > ON : The APU valve opens if N > 95 % and there is no leak in the APU or in the left side bleed. (If there is a leak on the right side, the x-bleed valve closes.)
       presets:
         - correctAnswers:
             - text: 95%
@@ -494,7 +591,20 @@
   templates:
     - type: simple
       question: "The pneumatic system supplies high-pressure air for:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-10
+
+        > The pneumatic system supplies high-pressure air for :
+        >
+        > Air conditioning
+        >
+        > Engine starting
+        >
+        > Wing anti-icing
+        >
+        > Water pressurization
+        >
+        > Hydraulic reservoir pressurization
       presets:
         - correctAnswers:
             - text: Air conditioning, engine starting, wing anti-icing, water pressurization and hydraulic reservoir pressurization
@@ -530,14 +640,17 @@
   templates:
     - type: simple
       question: Following an ENGINE1 BLEED FAULT why can you only use one pack if Wing Anti Ice is on?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-SPO-40-50
+
+        > to avoid having both packs and wing anti-ice supplied by a single bleed source.
       presets:
         - correctAnswers:
             - text: One ENG BLEED system cannot supply 2 packs and wing A/I.
           wrongAnswers:
             - text: Only one user can be supplied via the X BLEED duct.
             - text: If you use wing A/I, the X BLEED valve is automatically closed. Therefore, pack 1 will no longer be supplied.
-            - text: ---
+            - text: Wing anti-ice is supplied only by the APU after an engine bleed fault.
 - id: QDVBS
   subjectId: a320
   chapterId: "a320.16"
@@ -548,7 +661,10 @@
   templates:
     - type: simple
       question: "With engines and APU running and APU bleed valve selected on. Select the correct statement:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-30
+
+        > The APU BLEED pb-sw, on the AIR COND panel, controls the APU bleed valve. When the flight crew selects ON with the pushbutton, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.
       presets:
         - correctAnswers:
             - text: Engine bleed valves close, X-Bleed valve opens, APU bleed valve opens.
@@ -565,15 +681,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "PNEU - Engine Bleed System - Temperature Regulation and Limitation: Air bleed from the engines is:"
-      explanation: ""
+      question: "How is engine bleed air cooled on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-20
+
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C (or 160 °C during climb or hold with the two engine bleeds but without the wing anti-ice).
+        >
+        > The precooler is an air-to-air heat exchanger that uses cooling air bleed from the engine fan to regulate the temperature to approximately 200 °C.
+
+        **Older A320 models.** On older A320ceo aircraft, the precooler regulated to about 200 °C. The A320neo also targets about 160 °C in climb or holding with both engine bleeds on and wing anti-ice off.
       presets:
         - correctAnswers:
             - text: Cooled in a heat exchanger by cooling air bleed from fan section.
           wrongAnswers:
             - text: Not cooled.
             - text: Cooled in a heat exchanger by ambient air.
-            - text: ---
+            - text: Cooled by cabin recirculation air in the mixing unit.
 - id: QIJZI
   subjectId: a320
   chapterId: "a320.16"
@@ -584,7 +707,10 @@
   templates:
     - type: simple
       question: "Engine bleed indications on the precooler inlet pressure are normally green. The light becomes amber if  under _________ or if overpressure detected by the BMC:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > (A) Precooler inlet pressure It is normally in green. It becomes amber, if under 4 PSI, or if overpressure is detected by the BMC (threshold between 57 and 60 PSI).
       presets:
         - correctAnswers:
             - text: 4 psi
@@ -602,19 +728,19 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-20
+
+        > Bleed valve opens if : ‐ Upstream pressure is above 15 PSI.
+        >
+        > At least one bleed consumer (Pack or WAI) is ON on the same side or at least one bleed consumer is ON on the opposite side with the crossbleed valve is open.
+        >
+        > On : Bleed valve opens if : ‐ Upstream pressure is above 8 PSI. ‐ APU BLEED pushbutton switch is off or APU bleed valve is closed. ‐ There is no onside wing or pylon leak, and no overpressure or overtemperature has been detected. ‐ The ENG FIRE pushbutton has not been popped out. ‐ The engine start valve is closed.
+
+        **Older A320 models.** Older A320ceo aircraft used an 8 PSI upstream threshold. The A320neo uses 15 PSI and also requires an eligible bleed consumer.
       statements:
-        - text: |-
-            Engine-Bleed valve opens if:
-
-            - Upstream pressure is above 8 psi
-
-            - APU bleed pushbutton switch is off or APU  bleed valve is closed.
-
-            - There is no onside wing or pylon leak, and no overpressure or overtemperature has been  detected.
-
-            - The ENG FIRE pushbutton has not been popped out and the engine start valve is closed
-          answer: true
+        - text: On the A320neo, more than 8 PSI of upstream pressure is sufficient to meet the engine bleed valve’s opening pressure requirement.
+          answer: false
 - id: QIQTK
   subjectId: a320
   chapterId: "a320.16"
@@ -624,12 +750,19 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Bleed leak detection system: For the pylon and APU, the sensing elements are tied to form  a ____________loop and for the wing a _______________loop."
-      explanation: ""
+      question: "On the A320neo, how are the bleed-air leak detection loops arranged for the pylon, wing and APU?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-50
+
+        > For the pylon and the wing, the sensing elements are tied to form a double loop and for the APU, a single loop.
+        >
+        > For the pylon and APU, the sensing elements are tied to form a single loop and for the wing, a double loop.
+
+        **Older A320 models.** The older A320ceo arrangement used a single loop for the pylon and APU, with a double loop for the wing.
       presets:
         - correctAnswers:
-            - text: single / double
+            - text: Double loop for the pylon and wing, single loop for the APU
           wrongAnswers:
-            - text: double / single
-            - text: single / single
-            - text: double / double
+            - text: Single loop for the pylon and APU, double loop for the wing
+            - text: Double loop for the wing and APU, single loop for the pylon
+            - text: Double loop for the pylon, wing and APU

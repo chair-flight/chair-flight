@@ -8,7 +8,10 @@
   templates:
     - type: simple
       question: "The APU may be started and operated even if the ECAM advisory LOW OIL LEVEL for the APU is displayed.  Maintenance action is required within next ___ hours of APU operation:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-ABN-ABN-ADV
+
+        > OIL QTY (message LOW OIL LEVEL pulsing) If there is no oil leak, then the remaining oil quantity allows normal APU operation for about 10 h.
       presets:
         - correctAnswers:
             - text: 10 hours
@@ -44,7 +47,10 @@
   templates:
     - type: simple
       question: "APU start on GND: After setting the APU MASTER SW to ON, wait at least ___ seconds before switching  APU START pb-sw to ON:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-04
+
+        > APU START pb-sw […]  ON Note: Wait at least 3 s before selecting APU START pb-sw.
       presets:
         - correctAnswers:
             - text: 3 seconds
@@ -80,7 +86,10 @@
   templates:
     - type: simple
       question: "On ground, in case of APU fire, the following happens:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The APU may run without cockpit crew supervision when the aircraft is on the ground. In case of fire in the APU compartment : ‐ APU fire warnings operate in the cockpit. ‐ A horn in the nose gear bay sounds. ‐ The AVAIL light goes out. ‐ The FAULT light in the MASTER SW lights up. ‐ The APU shuts down. ‐ The APU fire extinguisher discharges.
       presets:
         - correctAnswers:
             - text: The APU fire warnings operate in the cockpit, a horn in the nose gear bay sounds, the AVAIL light goes out, the  FAULT light in the MASTER SW lights up, the APU shuts down and the APU fire extinguisher discharges
@@ -98,7 +107,10 @@
   templates:
     - type: simple
       question: "The APU starter limitations are:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > After three consecutive APU start attempts, the flight crew must wait 60 min before a new start attempt.
       presets:
         - correctAnswers:
             - text: after 3 starter motor duty cycles, wait 60 minutes before attempting 3 more cycles
@@ -116,7 +128,10 @@
   templates:
     - type: simple
       question: How high is the APU fuel consumption approximately on ground (Packs ON, 90KVA load)?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PER-FPL-GEN-MFR
+
+        > During ground operations, APU fuel consumption is about 130 kg/h or 290 lb/h (Packs ON, 90 KVA load on APU GEN).
       presets:
         - correctAnswers:
             - text: 130kg/hr
@@ -152,7 +167,10 @@
   templates:
     - type: simple
       question: "Securing the aircraft: What can happen when you switch off the batteries before the APU flap is fully  closed?"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-23
+
+        > Wait until the APU flap is fully closed (about 2 min after the APU AVAIL light goes out), before switching off the batteries. Switching the batteries off before the APU flap is closed may cause smoke in the cabin during the next flight.
       presets:
         - correctAnswers:
             - text: It may cause smoke in the cabin during the next flight
@@ -188,7 +206,10 @@
   templates:
     - type: simple
       question: Which answer about the APU controls is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-20
+
+        > FAULT lt : Depending on version of the ECB, this amber light comes on, and a caution appears on ECAM, when an automatic APU shutdown occurs, which can happen in case of: Fire (on ground only) Air inlet flap closed Overspeed No acceleration Slow start EGT overtemperature No flame Reverse flow
       presets:
         - correctAnswers:
             - text: The FAULT light within the MASTER SW pb illuminates when an automatic APU shutdown occurs, which  happens in case of one of several possible failures
@@ -224,7 +245,10 @@
   templates:
     - type: simple
       question: Which answer about the APU is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-04
+
+        > APU START pb-sw […]  ON Note: Wait at least 3 s before selecting APU START pb-sw.
       presets:
         - correctAnswers:
             - text: After switching the APU MASTER SW pb to ON you have to wait at least 3 seconds before selecting the APU  START pb-sw
@@ -242,7 +266,10 @@
   templates:
     - type: simple
       question: "14 APU Starter: After ___ starter motor duty cycles, wait __ minutes before attempting ___ more cycles"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > After three consecutive APU start attempts, the flight crew must wait 60 min before a new start attempt.
       presets:
         - correctAnswers:
             - text: 3 / 60 / 3
@@ -296,14 +323,17 @@
   templates:
     - type: simple
       question: "Emergency shutdown of the APU is possible by two methods. One is to push the APU fire handle on the  flight deck. The other is to:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The flight crew uses the controls on the APU panel for routine shutdown. For emergency shutdown : ‐ the flight crew can push the APU FIRE handle, or ‐ the ground crew can push the APU SHUT OFF pushbutton on the interphone panel under the nose fuselage.
       presets:
         - correctAnswers:
             - text: push the APU SHUT-OFF pushbutton on the Interphone Panel under the nose fuselage.
           wrongAnswers:
             - text: switch off the left side fuel pumps.
             - text: use the APU Master Switch
-            - text: ---
+            - text: push the external power disconnect pushbutton.
 - id: QKLBL
   subjectId: a320
   chapterId: "a320.17"
@@ -314,14 +344,17 @@
   templates:
     - type: simple
       question: "Bleed air extraction from the APU for wing anti-icing is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > Use of APU bleed air for wing anti-ice is not permitted.
       presets:
         - correctAnswers:
             - text: Not permitted.
           wrongAnswers:
             - text: Permitted.
-            - text: ---
-            - text: ---
+            - text: Permitted during ground tests only.
+            - text: Permitted up to FL150 with one pack operating.
 - id: QAXGA
   subjectId: a320
   chapterId: "a320.17"
@@ -332,7 +365,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-36-10-30
+
+        > The APU BLEED pb-sw, on the AIR COND panel, controls the APU bleed valve. When the flight crew selects ON with the pushbutton, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.
       statements:
         - text: If the APU speed is above 95%, the bleed air system has priority over the engine bleed air system.
           answer: true
@@ -346,7 +382,10 @@
   templates:
     - type: simple
       question: "When the aircraft is on ground, the APU may run without cockpit crew supervision. In case of a fire in the  APU compartment:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The APU may run without cockpit crew supervision when the aircraft is on the ground. In case of fire in the APU compartment : ‐ APU fire warnings operate in the cockpit. ‐ A horn in the nose gear bay sounds. ‐ The AVAIL light goes out. ‐ The FAULT light in the MASTER SW lights up. ‐ The APU shuts down. ‐ The APU fire extinguisher discharges.
       presets:
         - correctAnswers:
             - text: The APU fire extinguisher discharges automatically 3 s after the appearance of the fire warning
@@ -364,7 +403,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-26-20-20
+
+        > The red lights come on, regardless of the pushbutton position, whenever an APU fire warning is activated.
       statements:
         - text: The red APU FIRE light comes on when the APU fire warning is activated, regardless of the position of the  pushbutton.
           answer: true
@@ -378,7 +420,10 @@
   templates:
     - type: simple
       question: During APU start the APU fuel pump operates&hellip;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-20
+
+        > If no fuel tank pump is running, the APU fuel pump operates.
       presets:
         - correctAnswers:
             - text: if no fuel tank pump is operating
@@ -396,7 +441,10 @@
   templates:
     - type: simple
       question: Which statement is correct concerning the APU fuel feed system?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The left fuel feed line supplies the APU. The required pressure is normally available from tank pumps. If pressure is not available (batteries only or pumps off) the APU FUEL PUMP starts automatically.
       presets:
         - correctAnswers:
             - text: if pressure is not available (batteries only or pumps off) the APU FUEL PUMP starts automatically
@@ -414,7 +462,10 @@
   templates:
     - type: simple
       question: During preliminary cockpit preparation if the APU is started on batteries only, it should be started within  ________ after the selection of batteries to AUTO
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SOP-04
+
+        > If the APU is started on batteries only, it should be started within 30 min after the selection of batteries to AUTO (35 min after battery selection to AUTO, the battery charge is less
       presets:
         - correctAnswers:
             - text: 30 minutes
@@ -432,7 +483,10 @@
   templates:
     - type: simple
       question: "The MASTER SW push button controls the electric power supply for APU operation, and the shutdown  sequences. If the aircraft was using APU bleed air:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-20
+
+        > OFF : Manual shutdown sequence. […] If the aircraft was using APU bleed air, the APU keeps running for a cooling period of 60 to 120 s.
       presets:
         - correctAnswers:
             - text: the APU keeps running for a cooling period of 60 seconds
@@ -450,7 +504,10 @@
   templates:
     - type: simple
       question: "During refuelling a fuel spill has been occurred, while the APU is running:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > If a fuel spill occurs, perform a normal APU shutdown.
       presets:
         - correctAnswers:
             - text: A normal APU shutdown has to be completed
@@ -468,7 +525,10 @@
   templates:
     - type: simple
       question: "The APU provides:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-10
+
+        > The Auxiliary Power Unit (APU) is a self-contained unit that supplies the aircraft with pneumatic and electrical power.
       presets:
         - correctAnswers:
             - text: Bleed air and electrical power for the aircraft.
@@ -504,7 +564,10 @@
   templates:
     - type: simple
       question: Which fuel feed line normally supplies the APU?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-49-10-20
+
+        > The left fuel feed line supplies the APU. The required pressure is normally available from tank pumps. If pressure is not available (batteries only or pumps off) the APU FUEL PUMP starts automatically.
       presets:
         - correctAnswers:
             - text: The left fuel feed line
@@ -540,7 +603,10 @@
   templates:
     - type: simple
       question: "After 3 starter motor duty cycles, wait ___ min before attempting 3 more cycles:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-APU
+
+        > After three consecutive APU start attempts, the flight crew must wait 60 min before a new start attempt.
       presets:
         - correctAnswers:
             - text: 60 minutes

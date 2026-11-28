@@ -7,15 +7,26 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "If electrical power fails, the engine anti-ice valve:"
-      explanation: ""
+      question: "On the A320neo, what happens to both engine anti-ice valves if their electrical supply fails and bleed air is available?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > Two Pressure Regulated & Shut off Valves (PRSOV) enable the flow of bleed air to the engines air intake inlet. Each valve is electrically controlled and pneumatically actuated. Both PRSOVs are regulating in cascade when the engine anti-ice is on. Only one PRSOV is performing the shut off function when the engine anti-ice is off.
+        >
+        > In the case of an electrical failure, both PRSOVs are fail safe opened providing the air inlet with enough pressure for the anti-ice function.
+        >
+        > Air is supplied through a two-position (open and closed) valve that the flight crew controls with two pushbuttons, one for each engine.
+        >
+        > If electrical power fails, the valves open.
+
+        **Older A320 models.** Older A320ceo engines used one two-position valve per nacelle. The A320neo configuration has two pressure-regulating shutoff valves per nacelle, which regulate in cascade when anti-ice is on.
       presets:
         - correctAnswers:
-            - text: Opens
+            - text: Both valves fail open.
           wrongAnswers:
-            - text: Closes
-            - text: Remains it its last position
-            - text: Moves automatically in the mid position
+            - text: Both valves fail closed.
+            - text: One valve fails open and the other fails closed.
+            - text: Both valves remain in their last commanded positions.
 - id: QJXAR
   subjectId: a320
   chapterId: "a320.10"
@@ -44,7 +55,10 @@
   templates:
     - type: simple
       question: "WING ANTI-ICE pb sw ON: On the ground the wing anti-icing control valves open for ___ only (test sequence)."
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-10
+
+        > When the aircraft is on ground, the flight crew can initiate a 30 s test sequence by turning the system ON.
       presets:
         - correctAnswers:
             - text: 30 s
@@ -62,7 +76,10 @@
   templates:
     - type: simple
       question: "WING ANTI-ICE: In flight, hot air from the pneumatic system heats:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-10
+
+        > In flight, hot air from the pneumatic system heats the three outboard slats (3-4-5) of each wing.
       presets:
         - correctAnswers:
             - text: The three outboard slats (3-4-5) of each wing
@@ -80,7 +97,14 @@
   templates:
     - type: simple
       question: Which components are electrically heated?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-10-10
+
+        > Flight compartment windows
+        >
+        > Sensors, pitot probes and static ports
+        >
+        > Waste-water drain mast.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -97,15 +121,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "ENGINE ANTI-ICE: If air is unavailable (engine not running):"
-      explanation: ""
+      question: "What happens to the A320neo engine anti-ice valves when the associated ENG ANTI ICE pushbutton is selected off?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-20
+
+        > (1) ENG 1 (2) ANTI ICE pb-sw Off : ON light goes off. Engine anti-ice valves close.
+        >
+        > (1) ENG 1 (2) ANTI ICE pb-sw Off : ON light goes off. Engine anti-ice valve closes.
+
+        **Older A320 models.** Older A320ceo engines used one two-position valve per nacelle. The A320neo configuration has two pressure-regulating shutoff valves per nacelle, which regulate in cascade when anti-ice is on.
       presets:
         - correctAnswers:
-            - text: The engine anti-ice valve closes automatically
+            - text: The valves close.
           wrongAnswers:
-            - text: The engine anti-ice valve opens automatically
-            - text: There is no effect on the engine anti-ice valve position
-            - text: The engine anti-ice must be closed manually
+            - text: The valves remain open.
+            - text: Both valves regulate in cascade.
+            - text: The valves remain in their last commanded positions.
 - id: QIXVO
   subjectId: a320
   chapterId: "a320.10"
@@ -116,7 +147,18 @@
   templates:
     - type: simple
       question: "Electrical heating protects:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-10
+
+        > Electrical heating protects:
+        >
+        > Pitot probes
+        >
+        > Static ports
+        >
+        > Angle-Of-Attack (AOAs) probes
+        >
+        > Total Air Temperature (TAT) probes.
       presets:
         - correctAnswers:
             - text: Pitot probes, Static ports, Angle-Of-Attack (AOAs) probes and Total Air Temperature (TAT) probes
@@ -133,15 +175,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: Where are the Wing Anti-Ice indications on ECAM?
-      explanation: ""
+      question: "On the A320neo with wing anti-ice selected on, what additional indication appears at TOGA or FLX/MCT?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-20
+
+        > ON : Light comes on blue. WING A. ICE appears on the ECAM MEMO page. WAI appears on the Engine Warning Display when the thrust levers are in the TOGA or FLX/MCT detent.
+        >
+        > ON : Light comes on blue. WING A. ICE appears on the ECAM MEMO page.
+
+        **Older A320 models.** The older A320ceo description gives the WING A. ICE memo. The A320neo also gives a WAI indication on the Engine Warning Display at the specified thrust settings.
       presets:
         - correctAnswers:
-            - text: ANTI-ICE appears in white on the ECAM BLEED page and WING A. ICE appears on the ECAM MEMO DISPLAY
+            - text: WAI on the Engine Warning Display
           wrongAnswers:
-            - text: There is no indication for Wing Anti-Ice on the ECAM
-            - text: An amber triangle appears on the ECAM BLEED page only
-            - text: WING A. ICE ON appears on ECAM STATUS page
+            - text: WAI on the ECAM STATUS page
+            - text: WING A. ICE on the navigation display
+            - text: WAI next to the airspeed tape on the PFD
 - id: QYGAE
   subjectId: a320
   chapterId: "a320.10"
@@ -152,7 +201,12 @@
   templates:
     - type: simple
       question: With reference to the PROBE/WINDOW HEAT pushbutton, which of the following statements is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-40-10
+
+        > Window heating comes on:
+        >
+        > automatically when at least one engine is running, or when the aircraft is in flight.
       presets:
         - correctAnswers:
             - text: In AUTO mode, the window heating comes ON automatically after the first engine start
@@ -170,7 +224,10 @@
   templates:
     - type: simple
       question: "If a leak is detected on one side of the WING ANTI-ICE system during normal operation:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-10
+
+        > If the system detects a leak during normal operation, the affected side’s wing anti-ice valve automatically closes (Refer to DSC-36-10-50 Leak Detection).
       presets:
         - correctAnswers:
             - text: The affected side's wing anti-ice valve closes automatically
@@ -188,7 +245,12 @@
   templates:
     - type: simple
       question: Which of the following statements is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-40-10
+
+        > Window heating comes on:
+        >
+        > automatically when at least one engine is running, or when the aircraft is in flight.
       presets:
         - correctAnswers:
             - text: The window and windshield heating comes on automatically when at least one engine is running or when the aircraft is in flight
@@ -206,7 +268,10 @@
   templates:
     - type: simple
       question: With reference to the PROBE/WINDOW HEAT pb, which of the following statements is true?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-20
+
+        > In flight, or ‐ On the ground (except TAT probes) provided one engine is running.
       presets:
         - correctAnswers:
             - text: Probes and windows are heated permanently
@@ -223,15 +288,26 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: In the event of an electrical power supply loss ...
-      explanation: ""
+      question: "On the A320neo, what permits engine anti-ice to continue after an electrical supply failure?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > Two Pressure Regulated & Shut off Valves (PRSOV) enable the flow of bleed air to the engines air intake inlet. Each valve is electrically controlled and pneumatically actuated. Both PRSOVs are regulating in cascade when the engine anti-ice is on. Only one PRSOV is performing the shut off function when the engine anti-ice is off.
+        >
+        > In the case of an electrical failure, both PRSOVs are fail safe opened providing the air inlet with enough pressure for the anti-ice function.
+        >
+        > Air is supplied through a two-position (open and closed) valve that the flight crew controls with two pushbuttons, one for each engine.
+        >
+        > If electrical power fails, the valves open.
+
+        **Older A320 models.** Older A320ceo engines used one two-position valve per nacelle. The A320neo configuration has two pressure-regulating shutoff valves per nacelle, which regulate in cascade when anti-ice is on.
       presets:
         - correctAnswers:
-            - text: The engine anti-ice valves will open automatically, anti-icing is ensured.
+            - text: Both nacelle anti-ice valves fail open, allowing available bleed air through.
           wrongAnswers:
-            - text: The engine anti-ice valves will close automatically, anti-icing is lost.
-            - text: The engine anti-ice valves will be controlled by the wing anti-ice controls.
-            - text: ---
+            - text: The wing anti-ice valves redirect air to the nacelles.
+            - text: The valves close and an electric heater takes over.
+            - text: The FADEC switches the nacelle to APU bleed.
 - id: QYKSJ
   subjectId: a320
   chapterId: "a320.10"
@@ -241,15 +317,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: The engine anti-ice system...
-      explanation: ""
+      question: "How does selecting engine anti-ice affect the N1 limit on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > When the engine anti-ice is on, the N1 limit is automatically reduced and the idle N1 is automatically increased for both engines, if necessary, in order to provide the required pressure.
+        >
+        > When an engine anti-ice valve is open, the N1 or EPR limit is automatically reduced and, if necessary, the idle N1 or EPR is automatically increased for both engines in order to provide the required pressure.
+
+        **Older A320 models.** The older A320ceo used N1 or EPR, depending on the engine. On the A320neo configuration covered here, engine anti-ice automatically reduces the N1 limit and can raise idle N1.
       presets:
         - correctAnswers:
-            - text: When selected ON causes N1 limit to be reduced
+            - text: The N1 limit is automatically reduced.
           wrongAnswers:
-            - text: Operates only in flight and is fully automatic in case of icing conditions.
-            - text: Can not be operated on the ground to prevent damage to the slats
-            - text: ---
+            - text: The N1 limit is automatically increased.
+            - text: The N1 limit becomes an EPR limit.
+            - text: The engine anti-ice selection does not affect the N1 limit.
 - id: QKDPG
   subjectId: a320
   chapterId: "a320.10"
@@ -266,8 +349,8 @@
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only if wing anti-ice is also selected.
+            - text: Yes, because engine anti-ice reduces the minimum idle thrust during descent.
 - id: QMDRR
   subjectId: a320
   chapterId: "a320.10"
@@ -332,7 +415,10 @@
   templates:
     - type: simple
       question: On the ground, the TAT probes are ____ and pitot heating operates at a ____ level.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-10
+
+        > On the ground, the TAT probes are not heated and pitot heating operates at a low level (the changeover to normal power in flight is automatic).
       presets:
         - correctAnswers:
             - text: Not heated / low
@@ -368,7 +454,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-10
+
+        > On the ground, the TAT probes are not heated and pitot heating operates at a low level (the changeover to normal power in flight is automatic).
       statements:
         - text: On ground, the TAT probes are not heated and pitot heating operates at a low level (the changeover to normal power in flight is automatic).
           answer: true
@@ -382,14 +471,17 @@
   templates:
     - type: simple
       question: The timer supplies a measured quantity of rain repellent to the wind shield. To repeat the cycle the pushbutton must be pressed again.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-60-20
+
+        > (2) RAIN RPLNT pb-sw Each of these buttons controls the application of rain repellent fluid to the corresponding side of the front windshield. When the flight crew pushes the button, the timer applies a measured quantity of rain repellent
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but the cycle repeats automatically while the pushbutton is held.
+            - text: Yes, but a second application requires cycling the wiper selector.
 - id: QSQKE
   subjectId: a320
   chapterId: "a320.10"
@@ -414,7 +506,10 @@
   templates:
     - type: simple
       question: "The WING ANTI-ICE shut off valves close automatically in case of:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-10
+
+        > If the system detects a leak during normal operation, the affected side’s wing anti-ice valve automatically closes (Refer to DSC-36-10-50 Leak Detection). […] If the electrical power supply fails, the valves close.
       presets:
         - correctAnswers:
             - text: Loss electrical power supply or leak detection on affected side during normal operation
@@ -432,7 +527,10 @@
   templates:
     - type: simple
       question: "The engine nacelle is anti-iced by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > An independent air bleed from the high pressure compressor protects each engine nacelle from ice.
       presets:
         - correctAnswers:
             - text: Independent air bleed from high pressure compressor
@@ -450,14 +548,19 @@
   templates:
     - type: simple
       question: The window heating comes on automatically when at least one engine is running or when A/C is in flight.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-40-10
+
+        > Window heating comes on:
+        >
+        > automatically when at least one engine is running, or when the aircraft is in flight.
       presets:
         - correctAnswers:
             - text: Yes
           wrongAnswers:
             - text: No
-            - text: ---
-            - text: ---
+            - text: Yes, but only if the crew first selects PROBE/WINDOW HEAT manually.
+            - text: Yes, but only after the landing gear is retracted.
 - id: QDRRN
   subjectId: a320
   chapterId: "a320.10"
@@ -468,14 +571,17 @@
   templates:
     - type: simple
       question: "Pitot heating operates:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-10
+
+        > On the ground, the TAT probes are not heated and pitot heating operates at a low level (the changeover to normal power in flight is automatic).
       presets:
         - correctAnswers:
             - text: At low on ground and normal power in flight.
           wrongAnswers:
             - text: In flight only.
             - text: On ground above 80 kts.
-            - text: ---
+            - text: At normal power on the ground and low power in flight.
 - id: QOJEP
   subjectId: a320
   chapterId: "a320.10"
@@ -486,7 +592,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-40-10
+
+        > Window heating comes on: […] manually, before engine start, when the flight crew switches ON the PROBE/WINDOW HEAT pushbutton switch.
       statements:
         - text: "Window heating can be selected on manually at any time by the probe window heat pushbutton:"
           answer: true
@@ -499,15 +608,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "When an engine anti-ice valve is open:"
-      explanation: ""
+      question: "How does engine anti-ice affect idle N1 on the A320neo when additional bleed pressure is needed?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > When the engine anti-ice is on, the N1 limit is automatically reduced and the idle N1 is automatically increased for both engines, if necessary, in order to provide the required pressure.
+        >
+        > When an engine anti-ice valve is open, the N1 or EPR limit is automatically reduced and, if necessary, the idle N1 or EPR is automatically increased for both engines in order to provide the required pressure.
+
+        **Older A320 models.** The older A320ceo used N1 or EPR, depending on the engine. On the A320neo configuration covered here, engine anti-ice automatically reduces the N1 limit and can raise idle N1.
       presets:
         - correctAnswers:
-            - text: The N1 limit is automatically reduced and, if necessary, the idle N1 is automatically increased for both engines in order to provide the required pressure.
+            - text: Idle N1 increases automatically for both engines.
           wrongAnswers:
-            - text: The N2 of the associated engine decreases.
-            - text: There is no change in N1 limit or N2
-            - text: ---
+            - text: Idle N1 decreases automatically for both engines.
+            - text: Idle N1 increases only on the selected engine.
+            - text: Idle N1 stays fixed.
 - id: QRIBO
   subjectId: a320
   chapterId: "a320.10"
@@ -524,8 +640,8 @@
             - text: A single chime and A MASTER CAUT.
           wrongAnswers:
             - text: A single chime and a MASTER WARN.
-            - text: ---
-            - text: ---
+            - text: A continuous repetitive chime and a MASTER WARN.
+            - text: A single chime without a MASTER CAUT.
 - id: QTBVA
   subjectId: a320
   chapterId: "a320.10"
@@ -536,7 +652,10 @@
   templates:
     - type: simple
       question: "The anti-icing system provides hot air to:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-10-10
+
+        > HOT AIR ‐ Three outboard leading-edge slats of each wing ‐ Engine air intakes.
       presets:
         - correctAnswers:
             - text: Engine air intakes.
@@ -561,7 +680,7 @@
           wrongAnswers:
             - text: 200 kts
             - text: 250 kts
-            - text: ---
+            - text: 210 kts
 - id: QABDJ
   subjectId: a320
   chapterId: "a320.10"
@@ -572,14 +691,17 @@
   templates:
     - type: simple
       question: "The windshield heating operates at:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-40-10
+
+        > Windshield heating operates at low power on the ground and at normal power in flight. The changeover is automatic.
       presets:
         - correctAnswers:
             - text: Normal power in flight.
           wrongAnswers:
             - text: High level when above 20,000ft.
             - text: High level in icing conditions
-            - text: ---
+            - text: Low power during all phases of flight.
 - id: QHWYI
   subjectId: a320
   chapterId: "a320.10"
@@ -590,14 +712,19 @@
   templates:
     - type: simple
       question: "The WING ANTI ICE PB switch controls the wing anti ice system on the left and right sides simultaneously. The ON light:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-20
+
+        > (1) WING ANTI ICE pb sw This switch controls the wing anti ice system on the left and right sides simultaneously.
+        >
+        > ON : Light comes on blue.
       presets:
         - correctAnswers:
             - text: Lights up blue.
           wrongAnswers:
             - text: Lights up amber.
             - text: Lights up white.
-            - text: ---
+            - text: Lights up green.
 - id: QNCTK
   subjectId: a320
   chapterId: "a320.10"
@@ -607,15 +734,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "An independent air bleed from the high pressure compressor protects each engine nacelle from ice. Air is supplied through a two-position (open and closed) valve that the flight crew controls with:"
-      explanation: ""
+      question: "How many pressure-regulating shutoff valves control anti-ice bleed air to each engine inlet on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > Two Pressure Regulated & Shut off Valves (PRSOV) enable the flow of bleed air to the engines air intake inlet. Each valve is electrically controlled and pneumatically actuated. Both PRSOVs are regulating in cascade when the engine anti-ice is on. Only one PRSOV is performing the shut off function when the engine anti-ice is off.
+        >
+        > Air is supplied through a two-position (open and closed) valve that the flight crew controls with two pushbuttons, one for each engine.
+
+        **Older A320 models.** Older A320ceo engines used one two-position valve per nacelle. The A320neo configuration has two pressure-regulating shutoff valves per nacelle, which regulate in cascade when anti-ice is on.
       presets:
         - correctAnswers:
-            - text: Two pushbuttons
+            - text: Two
           wrongAnswers:
-            - text: One pushbutton.
-            - text: The valves are controlled automatically
-            - text: ---
+            - text: One
+            - text: Three
+            - text: Four
 - id: QLYSU
   subjectId: a320
   chapterId: "a320.10"
@@ -633,7 +767,7 @@
           wrongAnswers:
             - text: No visual or aural warning
             - text: Double Chime and MASTER CAUT.
-            - text: ---
+            - text: Continuous repetitive chime and MASTER WARN.
 - id: QBQBI
   subjectId: a320
   chapterId: "a320.10"
@@ -644,14 +778,19 @@
   templates:
     - type: simple
       question: "The ON light illuminates on the wing anti-ice pushbutton:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-20
+
+        > (1) WING ANTI ICE pb sw This switch controls the wing anti ice system on the left and right sides simultaneously.
+        >
+        > ON : Light comes on blue.
       presets:
         - correctAnswers:
             - text: When the push button switch is set to on.
           wrongAnswers:
             - text: When the anti-ice valves open and pneumatic PX is available
             - text: When the fault light goes out.
-            - text: ---
+            - text: When the aircraft becomes airborne with the switch selected OFF.
 - id: QOAIA
   subjectId: a320
   chapterId: "a320.10"
@@ -661,15 +800,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "In case of loss of electrical power supply, the engine anti-ice valve:"
-      explanation: ""
+      question: "In the A320neo engine anti-ice system, what commands both nacelle anti-ice valves closed?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-30-10
+
+        > A continuous monitoring of the system enables the detection of bleed air duct leak or burst and deactivation of the system. When the engine anti-ice is on, the N1 limit is automatically reduced and the idle N1 is automatically increased for both engines, if necessary, in order to provide the required pressure. In the case of a detected burst duct, both valves are commanded closed. In the case of an electrical failure, both PRSOVs are fail safe opened providing the air inlet with enough pressure for the anti-ice function.
+        >
+        > Air is supplied through a two-position (open and closed) valve that the flight crew controls with two pushbuttons, one for each engine.
+        >
+        > If electrical power fails, the valves open.
+
+        **Older A320 models.** Older A320ceo engines used one two-position valve per nacelle. The A320neo configuration has two pressure-regulating shutoff valves per nacelle, which regulate in cascade when anti-ice is on.
       presets:
         - correctAnswers:
-            - text: Opens when the engine is running.
+            - text: A detected burst duct
           wrongAnswers:
-            - text: Opens when the engine is stopped.
-            - text: Closes when the engine is running.
-            - text: ---
+            - text: Electrical supply failure
+            - text: Increasing idle N1
+            - text: Selecting the thrust levers to CL
 - id: QORKF
   subjectId: a320
   chapterId: "a320.10"
@@ -680,7 +828,10 @@
   templates:
     - type: simple
       question: "Probe heating starts automatically when the switch is in the AUTO position:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-50-10
+
+        > The probes are heated: ‐ Automatically when at least one engine is running, or when the aircraft is in flight. ‐ Manually, when the flight crew switches ON the PROBE/WINDOW HEAT pb. On the ground, the TAT probes are not heated and pitot heating operates at a low level (the changeover to normal power in flight is automatic).
       presets:
         - correctAnswers:
             - text: In low heat after engine start (except TAT probes) and then high heat after lift off.
@@ -698,14 +849,17 @@
   templates:
     - type: simple
       question: The wing anti-ice shut off valves are controlled by
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-20-10
+
+        > Air is supplied through one valve in each wing. The WING pushbutton on the ANTI ICE panel controls the valves.
       presets:
         - correctAnswers:
             - text: One wing anti-ice push button.
           wrongAnswers:
             - text: Two wing anti-ice push buttons.
             - text: Automatically
-            - text: ---
+            - text: One ENG ANTI ICE pushbutton on each side.
 - id: QEMKZ
   subjectId: a320
   chapterId: "a320.10"
@@ -723,7 +877,7 @@
           wrongAnswers:
             - text: There is no indication on ECAM BLEED PAGE for wing anti-ice system.
             - text: A magenta triangle appears on the ECAM BLEED PAGE when the wing anti-ice pushbutton is depressed.
-            - text: ---
+            - text: The WING A. ICE memo is the only indication and is repeated in green on the BLEED page.
 - id: QNIQO
   subjectId: a320
   chapterId: "a320.10"
@@ -734,7 +888,10 @@
   templates:
     - type: simple
       question: "Each front windshield has an electrical wiper which can operate at:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-60-10
+
+        > Each front windshield has an electrical wiper with two speeds, and with an intermittent sweep function. A rotary selector controls each wiper.
       presets:
         - correctAnswers:
             - text: Low speed and high speed
@@ -752,7 +909,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-30-60-10
+
+        > Each front windshield has an electrical wiper with two speeds, and with an intermittent sweep function. A rotary selector controls each wiper.
       statements:
         - text: "Ice and Rain Protection: The electric wipers are controlled by two individual rotary selectors:"
           answer: true

@@ -25,15 +25,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: The message CTR TK FEEDG appears in the MEMO. What does it mean?
-      explanation: ""
+      question: "On the A320neo, when does the FLSCU automatically close the associated centre-tank transfer valve?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The FLSCU automatically closes the associated center tank transfer valve when the inner tank is full. The FLSCU then reopens the center tank transfer valve when the engines have used 500 kg (1 100 lb) of inner tank fuel (when the fuel level reaches the underfull sensors).
+
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > CTR TK FEEDG : This memo appears in green, if at least one center tank pump is energized.
+
+        **Older A320 models.** Earlier A320ceo aircraft with electric centre-tank pumps displayed the CTR TK FEEDG memo when at least one of those pumps was energised.
       presets:
         - correctAnswers:
-            - text: At least one center tank pump is energized.
+            - text: When its inner wing tank is full.
           wrongAnswers:
-            - text: The center tank fuel mode selector is OFF.
-            - text: The center tank pumps are OFF.
-            - text: A reminder to switch the center tank pumps OFF.
+            - text: When its inner wing tank has used 500 kg.
+            - text: When its outer wing tank is full.
+            - text: As soon as the crossfeed valve opens.
 - id: QHUGK
   subjectId: a320
   chapterId: "a320.08"
@@ -44,7 +53,10 @@
   templates:
     - type: simple
       question: The message OUTER TK FUEL XFRD appears in the MEMO. What does it mean?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > OUTR TK FUEL XFRD : This memo appears in green, if at least one transfer valve is open in one wing tank.
       presets:
         - correctAnswers:
             - text: It is a reminder to show that a transfer valve is open.
@@ -62,7 +74,12 @@
   templates:
     - type: simple
       question: How has the fuel been transferred from the outer to the inner tanks?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer valves automatically open, when the inner tank fuel reaches the low level (about 750 kg/1 650 lb), thus enabling the fuel to drain from the outer to inner tanks.
+        >
+        > Note: 1. Two level sensors are installed in each inner tank. Each sensor controls two transfer valves, one in each wing, ensuring simultaneous transfer to both wings.
       presets:
         - correctAnswers:
             - text: The transfer valve has been opened automatically by the low level sensor in the inner tank.
@@ -80,7 +97,10 @@
   templates:
     - type: simple
       question: Concerning fuel transfer, which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer valves automatically open, when the inner tank fuel reaches the low level (about 750 kg/1 650 lb), thus enabling the fuel to drain from the outer to inner tanks.
       presets:
         - correctAnswers:
             - text: Transfer valves open automatically, when inner tank fuel level reaches 750kg, which enables fuel drain from outer to inner tanks.
@@ -98,7 +118,10 @@
   templates:
     - type: simple
       question: What is the minimum fuel quantity for take-off?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, LIM-FUEL
+
+        > Minimum fuel quantity for takeoff […] 1 500 kg (3 307 lb) The ECAM alerts that are related to fuel low level in the wing tanks (FUEL WING TK LO LVL, etc.) must not appear for takeoff.
       presets:
         - correctAnswers:
             - text: 1500 kg
@@ -115,14 +138,23 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The main fuel pump system of an A319 or A320 supplies fuel from the fuel tanks to the engines. The system has:"
-      explanation: ""
+      question: "How many main fuel pumps does the A320neo have?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The main fuel pump system supplies fuel from the inner tanks to the engines. The system has four main fuel pumps.
+        >
+        > The main fuel pump system supplies fuel from the center tank or the inner wing tanks to the engines. The system has six main fuel pumps.
+        >
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+
+        **Older A320 models.** Earlier A320ceo aircraft with six main pumps could feed the engines directly from the centre tank. The A320neo uses four wing pumps and transfers centre-tank fuel to the wings through jet pumps. Some later A320ceo aircraft also use this arrangement.
       presets:
         - correctAnswers:
-            - text: 6 main fuel pumps
+            - text: 4 main fuel pumps
           wrongAnswers:
             - text: 2 main fuel pumps
-            - text: 4 main fuel pumps
+            - text: 6 main fuel pumps
             - text: 8 main fuel pumps
 - id: QLPAJ
   subjectId: a320
@@ -133,15 +165,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "Fuel feed sequence. The tanks empty in the following sequence:"
-      explanation: ""
+      question: "What is the normal fuel depletion sequence on the A320neo without additional centre tanks?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The inner tanks feed fuel to the engines. The tanks empty in the following sequence : 1. The ACT2 : Fuel transfers into the center tank. 2. The ACT1 : Fuel transfers into the center tank. 3. The center tank : Fuel transfers into the inner tanks. 4. The inner tanks : Each inner tank empties down to 750 kg (1 650 lb). 5. The outer tanks : Fuel transfers into the inner tanks.
+        >
+        > The center tank feeds fuel to the engines, when the center tank pumps are not stopped by the control logic described below. The inner tanks feed the engines when the center tank pumps are stopped.
+
+        **Older A320 models.** Earlier A320ceo aircraft with six main pumps could feed the engines directly from the centre tank. The A320neo uses four wing pumps and transfers centre-tank fuel to the wings through jet pumps. Some later A320ceo aircraft also use this arrangement.
       presets:
         - correctAnswers:
-            - text: 1. Center tank. 2. Inner tanks. 3. Outer tanks
+            - text: Centre tank, then inner wing tanks to the transfer threshold, then outer wing tanks
           wrongAnswers:
-            - text: 1. Outer tanks. 2. Inner tanks. 3. Center tank
-            - text: 1. Inner tanks. 2. Center tanks. 3. Outer tanks
-            - text: 1. Center tank. 2. Outer tanks. 3. Inner tanks
+            - text: Inner wing tanks, centre tank, outer wing tanks
+            - text: Outer wing tanks, centre tank, inner wing tanks
+            - text: Centre tank, outer wing tanks, inner wing tanks
 - id: QEKPR
   subjectId: a320
   chapterId: "a320.08"
@@ -152,7 +191,10 @@
   templates:
     - type: simple
       question: "If the fuel temperature is below or above a defined temperature value, the crew is alerted by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > An advisory only appears in phases 2 and 6, when the fuel temperature is: ‐ Above 45 °C for the inner cell, or 55 °C for the outer cell. ‐ Below -40 °C. It becomes amber, and the ECAM displays a caution, if the temperature goes above the high limit or below the low limit.
       presets:
         - correctAnswers:
             - text: ECAM advisory or ECAM caution
@@ -188,7 +230,10 @@
   templates:
     - type: simple
       question: Fuel Recirculation System
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-60
+
+        > Some of the fuel supplied to each engine goes from the high-pressure fuel line in that engine, through the integrated drive generator (IDG) heat exchanger (where it absorbs heat), to the fuel return valve and back to the outer fuel tank. This operation ensures the IDG cooling when the oil temperature is high or when at low engine
       presets:
         - correctAnswers:
             - text: Some of the fuel is used to cool the IDGs
@@ -206,7 +251,10 @@
   templates:
     - type: simple
       question: ____ electrical transfer valve(s) is (are) mounted in each wing to permit fuel transfer from the outer to the inner tank.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > Two electrical transfer valves are mounted in each wing to permit fuel transfer from outer to inner tank.
       presets:
         - correctAnswers:
             - text: Two
@@ -224,7 +272,10 @@
   templates:
     - type: simple
       question: "The ECAM FUEL page displays the fuel temperature value for:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > FUEL TEMPERATURE INDICATION This appears when its associated temperature sensor is wet. It is normally in green. An advisory only appears in phases 2 and 6, when the fuel temperature is: ‐ Above 45 °C for the inner cell, or 55 °C for the outer cell.
       presets:
         - correctAnswers:
             - text: The outer & inner tanks
@@ -242,7 +293,10 @@
   templates:
     - type: simple
       question: "The fuel transfer valves automatically open when the inner tank fuel quantity reaches ____ kg:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer valves automatically open, when the inner tank fuel reaches the low level (about 750 kg/1 650 lb), thus enabling the fuel to drain from the outer to inner tanks.
       presets:
         - correctAnswers:
             - text: Approx. 750 kg
@@ -260,7 +314,14 @@
   templates:
     - type: simple
       question: "The fuel flow to an engine can be stopped by its low pressure fuel valve. This can be done with :"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The engine fuel flow can be stopped by its low pressure (LP) fuel valve. The LP fuel valve is closed by either :
+        >
+        > The engine master switch, or
+        >
+        > The ENG FIRE PUSH pushbutton.
       presets:
         - correctAnswers:
             - text: Engine master switch or engine fire pb switch
@@ -278,7 +339,10 @@
   templates:
     - type: simple
       question: Moving the ENG1 (ENG2) MASTER switch to OFF directly commands the closing of the _____ fuel shut off valve (s).
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-70-40
+
+        > Moving the ENG1 (ENG2) MASTER switch to OFF directly commands the closing of the LP and HP fuel shut off valves for that engine's fuel system. It also closes the fuel return valve and opens the bypass valve.
       presets:
         - correctAnswers:
             - text: LP and HP and the fuel return valve
@@ -331,15 +395,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: The message CTR TK FEEDG appears in green on the upper ECAM Memo display. What does this mean?
-      explanation: ""
+      question: "What do the A320neo centre-tank transfer valves control?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > CTR TK FEEDG : This memo appears in green, if at least one center tank pump is energized.
+
+        **Older A320 models.** Earlier A320ceo aircraft with electric centre-tank pumps displayed the CTR TK FEEDG memo when at least one of those pumps was energised.
       presets:
         - correctAnswers:
-            - text: At least one center tank pump is energized
+            - text: Fuel transfer from the centre tank to the inner wing tanks
           wrongAnswers:
-            - text: The center tank fuel mode selector is OFF
-            - text: The center tank pumps are OFF
-            - text: A reminder to switch the center tank pumps OFF
+            - text: Direct feed to the engines from the centre tank
+            - text: Transfer from the inner wing tanks to the centre tank
+            - text: Transfer from the outer wing tanks to the centre tank
 - id: QVIAQ
   subjectId: a320
   chapterId: "a320.08"
@@ -368,7 +441,14 @@
   templates:
     - type: simple
       question: Refueling time at nominal pump pressure is approx.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-70
+
+        > Approximate refueling time at nominal pressure is :
+        >
+        > 17 min for wing tanks
+        >
+        > 20 min for all tanks (without ACT )
       presets:
         - correctAnswers:
             - text: 17 minutes for the wing tanks and 20 minutes for all tanks
@@ -386,7 +466,10 @@
   templates:
     - type: simple
       question: "The wing fuel transfer valves are:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer valves automatically open, when the inner tank fuel reaches the low level (about 750 kg/1 650 lb), thus enabling the fuel to drain from the outer to inner tanks. When open, the valves are latched open. They will automatically close at the next refueling operation. Note: 1. Two level sensors are installed in each inner tank. Each sensor controls two transfer valves, one in each wing, ensuring simultaneous transfer to both wings.
       presets:
         - correctAnswers:
             - text: Automatically opened if low level is sensed in either main wing tank and they automatically closed at the next refueling
@@ -440,7 +523,10 @@
   templates:
     - type: simple
       question: What happens to the transfer valves once they are open after a fuel transfer?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer valves automatically open, when the inner tank fuel reaches the low level (about 750 kg/1 650 lb), thus enabling the fuel to drain from the outer to inner tanks. When open, the valves are latched open. They will automatically close at the next refueling operation. Note: 1. Two level sensors are installed in each inner tank. Each sensor controls two transfer valves, one in each wing, ensuring simultaneous transfer to both wings.
       presets:
         - correctAnswers:
             - text: The four electrical transfer valves are latched open and close again automatically at the next refuelling operation
@@ -457,15 +543,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: If the FUEL MODE SEL pb-sw is in the AUTO mode, how much fuel will have to be used from the full wing tanks if the center tank is feeding?
-      explanation: ""
+      question: "In AUTO on the A320neo, how much fuel must the engines use from a full inner tank before its centre-tank transfer valve reopens?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The FLSCU automatically closes the associated center tank transfer valve when the inner tank is full. The FLSCU then reopens the center tank transfer valve when the engines have used 500 kg (1 100 lb) of inner tank fuel (when the fuel level reaches the underfull sensors).
+        >
+        > Each center tank pump stops, until approximately 500 kg (1 100 lb ) of the fuel in its associated inner tank fuel has been used (when the fuel level reaches the underfull sensors).
+
+        **Older A320 models.** On earlier A320ceo aircraft with centre-tank pumps, the underfull sensors controlled the centre-tank pumps that fed the engines directly.
       presets:
         - correctAnswers:
-            - text: approximately 500 kg per wingtank
+            - text: Approximately 500 kg per inner tank
           wrongAnswers:
-            - text: approximately 850 kg per wingtank
-            - text: approximately 250 kg per wingtank
-            - text: In this situation, there is no need to burn fuel off the wing tanks as the output pressure of the wing tanks pumps is stronger than the output pressure of the center tank pumps
+            - text: Approximately 250 kg per inner tank
+            - text: Approximately 750 kg per inner tank
+            - text: Approximately 850 kg per inner tank
 - id: QRBHF
   subjectId: a320
   chapterId: "a320.08"
@@ -475,15 +568,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: What could be the reason for a half amber box appearing around the FOB value?
-      explanation: ""
+      question: "Which centre-tank failure can produce a half amber box around the FOB quantity on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > TOTAL FUEL INDICATION A half amber box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or both center tank transfer valves fail in the closed position).
+        >
+        > TOTAL FUEL INDICATION An amber half box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or loss of center tank pumps).
+
+        **Older A320 models.** On earlier A320ceo aircraft with electric centre-tank pumps, loss of those pumps could make fuel unavailable. On the A320neo, the equivalent centre-tank fault is both transfer valves failing closed.
       presets:
         - correctAnswers:
-            - text: The displayed quantity is not all usable due to the failure of both transfer valves or the failure of the center tank pumps
+            - text: Both centre-tank transfer valves fail closed.
           wrongAnswers:
-            - text: One of the pressure sensors upstream of the high pressure fuel pump detected a low pressure condition
-            - text: The fuel level in the tanks is below 1500 kgs
-            - text: All the fuel pumps in one wing outer tank have failed
+            - text: One centre-tank transfer valve closes as commanded.
+            - text: A low-pressure sensor detects an engine fuel-pump fault.
+            - text: The fuel crossfeed valve is closed.
 - id: QFQLV
   subjectId: a320
   chapterId: "a320.08"
@@ -493,15 +593,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: Is gravity feeding from the center tank possible?
-      explanation: ""
+      question: "On the A320neo, can the engines be gravity fed directly from the centre tank?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > Closed by pumps pressure in normal operation, they allow engines to be fed by gravity if the inner tank pumps fail.
+        >
+        > Note: Center tank pumps are not fitted with suction valves. Therefore, gravity feeding is not possible from the center tank.
+        >
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+
+        **Older A320 models.** On earlier A320ceo aircraft with centre-tank pumps, the pumps could feed the engines directly. They had no suction valves, so direct gravity feed from the centre tank was unavailable on those aircraft too.
       presets:
         - correctAnswers:
-            - text: No
+            - text: No. Gravity feed is from the inner wing tanks.
           wrongAnswers:
-            - text: Yes
-            - text: Yes, on ground only
-            - text: Yes, but only up to FL200
+            - text: Yes, through the centre-tank transfer valves.
+            - text: Yes, with the fuel crossfeed valve open.
+            - text: Yes, through the centre-tank pumps.
 - id: QGQZN
   subjectId: a320
   chapterId: "a320.08"
@@ -529,15 +638,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: Is take off allowed on center tanks?
-      explanation: ""
+      question: "On the A320neo, does the centre tank supply the engines directly during takeoff?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The inner tanks feed fuel to the engines.
+        >
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+        >
+        > The center tank feeds fuel to the engines, when the center tank pumps are not stopped by the control logic described below. The inner tanks feed the engines when the center tank pumps are stopped.
+
+        **Older A320 models.** Earlier A320ceo aircraft with six main pumps could feed the engines directly from the centre tank. The A320neo uses four wing pumps and transfers centre-tank fuel to the wings through jet pumps. Some later A320ceo aircraft also use this arrangement.
       presets:
         - correctAnswers:
-            - text: NO
+            - text: No. The inner wing tanks are the direct feed source.
           wrongAnswers:
-            - text: YES
-            - text: ---
-            - text: ---
+            - text: Yes, when both wing tanks are full.
+            - text: Yes, when the fuel crossfeed valve is open.
+            - text: Yes, when the fuel mode selector is in MAN.
 - id: QOHFW
   subjectId: a320
   chapterId: "a320.08"
@@ -548,7 +666,10 @@
   templates:
     - type: simple
       question: "Suction valves are:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > Closed by pumps pressure in normal operation, they allow engines to be fed by gravity if the inner tank pumps fail.
       presets:
         - correctAnswers:
             - text: Closed by fuel pump pressure in normal operation, they allow engines to be fed by gravity if the inner tank pumps fail
@@ -565,15 +686,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: What is the purpose of the pressure relief sequence valves?
-      explanation: ""
+      question: "How does fuel in the A320neo centre tank reach the inner wing tanks?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+        >
+        > All wing tank pumps remain on throughout the flight. They are fitted with pressure relief sequence valves which ensure that, when all pumps are running, the center tank pumps will deliver fuel preferentially.
+
+        **Older A320 models.** Earlier A320ceo aircraft with six main pumps could feed the engines directly from the centre tank. The A320neo uses four wing pumps and transfers centre-tank fuel to the wings through jet pumps. Some later A320ceo aircraft also use this arrangement.
       presets:
         - correctAnswers:
-            - text: When all pumps are running, the centre tank pumps will deliver fuel preferentially.
+            - text: Fuel from the inner tank pumps drives jet pumps that draw fuel from the centre tank.
           wrongAnswers:
-            - text: Allows the transfer from wing tanks to centre tank.
-            - text: Allows transfer of fuel in case of overflow caused by pump failure.
-            - text: ---
+            - text: Electric centre-tank pumps feed the engines directly.
+            - text: Opening the crossfeed valve allows fuel to drain from the centre tank.
+            - text: The outer wing tanks pressurise the centre tank.
 - id: QIWLO
   subjectId: a320
   chapterId: "a320.08"
@@ -583,15 +711,24 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: Is gravity feeding from centre tank possible?
-      explanation: ""
+      question: "On the A320neo, what permits gravity feed to the engines after the inner tank pumps fail?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > SUCTION VALVES Closed by pumps pressure in normal operation, they allow engines to be fed by gravity if the inner tank pumps fail.
+        >
+        > Note: Center tank pumps are not fitted with suction valves. Therefore, gravity feeding is not possible from the center tank.
+        >
+        > The transfer system controls the flow of fuel from the center tank to the inner tanks. The Fuel Level Sensing Control Unit (FLSCU) has automatic control of the transfer valve. When the transfer valve is open, fuel from the inner tank pumps flows through the jet pump and creates a suction in it. This suction moves the fuel from the center tank to the related inner tank.
+
+        **Older A320 models.** On earlier A320ceo aircraft with centre-tank pumps, the pumps could feed the engines directly. They had no suction valves, so direct gravity feed from the centre tank was unavailable on those aircraft too.
       presets:
         - correctAnswers:
-            - text: No
+            - text: The inner tank suction valves
           wrongAnswers:
-            - text: Yes
-            - text: ---
-            - text: ---
+            - text: The centre-tank transfer valves
+            - text: The outer tank transfer valves
+            - text: The low-pressure fuel shutoff valves
 - id: QAELC
   subjectId: a320
   chapterId: "a320.08"
@@ -601,15 +738,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "FOB (fuel on board) boxed amber on ECAM fuel page means:"
-      explanation: ""
+      question: "On the A320neo, what does the half amber box around the FOB quantity on the ECAM FUEL page mean?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > TOTAL FUEL INDICATION A half amber box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or both center tank transfer valves fail in the closed position). Units may either be in KG or LB, depending on the DMC pin program. If the FOB indication is displayed with two dashes across the last two digits, the FQI is in degraded mode. In this case, the ECAM FUEL page can be called on ECAM lower display to determine which tank is affected.
+        >
+        > TOTAL FUEL INDICATION An amber half box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or loss of center tank pumps).
+
+        **Older A320 models.** On earlier A320ceo aircraft with electric centre-tank pumps, loss of those pumps could make fuel unavailable. On the A320neo, the equivalent centre-tank fault is both transfer valves failing closed.
       presets:
         - correctAnswers:
-            - text: Both transfer valves in either wing tank fail to open when inner cell is at low level and Center tank pumps failed or switched off.
+            - text: Some of the displayed fuel is unusable.
           wrongAnswers:
-            - text: One transfer valve fails to open when inner cell is at low level.
-            - text: FQI (fuel quantity indicator) is degraded.
-            - text: One center tank pump has failed or is switched off.
+            - text: Fuel quantity is inaccurate and two digits are crossed out.
+            - text: Both wing tanks contain less than 1 500 kg.
+            - text: The fuel page is showing fuel used since engine start.
 - id: QAVXK
   subjectId: a320
   chapterId: "a320.08"
@@ -619,15 +763,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "FOB (fuel on board) half-boxed amber on EWD means:"
-      explanation: ""
+      question: "Besides a centre-tank transfer fault, what can make part of the displayed fuel quantity unusable on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-20
+
+        > TOTAL FUEL INDICATION A half amber box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or both center tank transfer valves fail in the closed position).
+        >
+        > TOTAL FUEL INDICATION An amber half box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or loss of center tank pumps).
+
+        **Older A320 models.** On earlier A320ceo aircraft with electric centre-tank pumps, loss of those pumps could make fuel unavailable. On the A320neo, the equivalent centre-tank fault is both transfer valves failing closed.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: An intercell transfer valve failure
           wrongAnswers:
-            - text: The displayed quantity is not all usable
-            - text: Innercell transfer valves fail to open, when inner tank is at low level
-            - text: Center tank pumps fail, or are switched OFF
+            - text: The crossfeed valve is closed.
+            - text: The centre-tank transfer valves close when commanded.
+            - text: The fuel quantity indication uses kilograms.
 - id: QKVQJ
   subjectId: a320
   chapterId: "a320.08"
@@ -637,15 +788,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "With slats extended, the centre tank pumps run on ground:"
-      explanation: ""
+      question: "In normal operation on the A320neo, which pumps supply each engine?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > In normal operation, each engine is supplied from two pumps in its own side inner tank.
+        >
+        > In normal operation each engine is supplied by one pump in the center tank or two pumps in its own side inner tank.
+
+        **Older A320 models.** Earlier A320ceo aircraft with six main pumps could feed the engines directly from the centre tank. The A320neo uses four wing pumps and transfers centre-tank fuel to the wings through jet pumps. Some later A320ceo aircraft also use this arrangement.
       presets:
         - correctAnswers:
-            - text: Yes, after engine start for 2 minutes.
+            - text: Two pumps in the inner wing tank on its own side
           wrongAnswers:
-            - text: Always.
-            - text: Never
-            - text: Yes, 2 minutes after Engine start.
+            - text: One pump in the centre tank and one in the inner wing tank
+            - text: One pump in each of the inner wing tanks
+            - text: Two pumps in the centre tank
 - id: QUAJX
   subjectId: a320
   chapterId: "a320.08"
@@ -655,12 +813,19 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "When the centre tank is empty (mode auto), centre tank pumps:"
-      explanation: ""
+      question: "On the A320neo with MODE SEL in MAN, what should the crew select when the centre tank is empty?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-28-10-30
+
+        > With the MODE SEL in MAN position, the center tank transfer valves will open. Inner tank overflow must be prevented by selecting the CTR TK XFR pb-sw OFF when the inner tanks are full. They must also be selected OFF when the center tank is empty.
+        >
+        > With the MODE SEL in the MAN position, the center tank pumps will run. In manual mode, the CTR TK PUMP pb-sw must be selected OFF, when the center tank is empty.
+
+        **Older A320 models.** Earlier A320ceo aircraft with electric centre-tank pumps used CTR TK PUMP pushbuttons for this step.
       presets:
         - correctAnswers:
-            - text: Stop automatically 5 min after LOW LEVEL reached in centre tank
+            - text: Select the CTR TK XFR pushbuttons OFF.
           wrongAnswers:
-            - text: Must be manually switched off
-            - text: Stop automatically and wing tank pumps start running
-            - text: "ECAM caution is triggered: Fuel center tank low level"
+            - text: Select the CTR TK XFR pushbuttons ON.
+            - text: Switch off the inner wing-tank pumps.
+            - text: Open the fuel crossfeed valve.

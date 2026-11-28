@@ -8,7 +8,16 @@
   templates:
     - type: simple
       question: "The pilot can cancel a preset HDG/TRK by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-60
+
+        > The flight crew can cancel a preset HDG/TRK by:
+        >
+        > Engaging the NAV mode using the DIR TO
+        >
+        > Pushing in the HDG/TRK knob (arming NAV mode)
+        >
+        > Disengaging AP/FD.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -33,7 +42,7 @@
           wrongAnswers:
             - text: SRS mode is available up to 1500 ft AGL
             - text: SRS mode will not engage if TOGA is selected.
-            - text: ---
+            - text: SRS mode requires the FLEX takeoff detent and disengages if TOGA is selected after lift-off.
 - id: QNQHS
   subjectId: a320
   chapterId: "a320.02"
@@ -43,15 +52,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The NAV mode disengages when:"
-      explanation: ""
+      question: Which option lists the conditions that disengage NAV mode?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-60
+
+        > The NAV mode disengages when:
+        >
+        > Any other lateral mode is engaged
+        >
+        > The flight plan is lost or the aircraft enters a flight plan discontinuity.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: Another lateral mode engages, the flight plan is lost, or the aircraft reaches a flight-plan discontinuity.
           wrongAnswers:
-            - text: Any other lateral mode is engaged.
-            - text: The flight plan is lost or the aircraft enters a flight plan discontinuity.
-            - text: ---
+            - text: The crew selects a new altitude, or the aircraft reaches a speed constraint.
+            - text: The crew selects a new speed, or the aircraft reaches a continuous fly-by waypoint.
+            - text: The crew changes the selected altitude while the lateral flight plan remains valid.
 - id: QWASG
   subjectId: a320
   chapterId: "a320.02"
@@ -62,14 +78,17 @@
   templates:
     - type: simple
       question: The descent profile has a repressurization segment. When necessary, this produces a repressurization  rate for the cabin during descent. It is a function of the destination airport altitude and the selected cabin rate  ______________________ .
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-50
+
+        > A repressurization segment. When necessary, this produces a repressurization rate for the cabin during descent. It is a function of the destination airport altitude and the selected cabin rate (defaulted to -350 ft/min but this can be modified)
       presets:
         - correctAnswers:
             - text: (Defaulted to - 350 feet/min but this can be modified)
           wrongAnswers:
             - text: (Defaulted to - 150 feet/min but this can be modified)
             - text: (Defaulted to - 250 feet/min but this can be modified)
-            - text: ---
+            - text: (Defaulted to -450 feet/min but this can be modified)
 - id: QVHSV
   subjectId: a320
   chapterId: "a320.02"
@@ -80,7 +99,16 @@
   templates:
     - type: simple
       question: "When OP DES is engaged:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-60
+
+        > Note: When OP DES is engaged:
+        >
+        > The FMA displays “OP DES”
+        >
+        > The managed LVL/CH dot on the FCU goes out
+        >
+        > The system arms the ALT mode.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -98,14 +126,21 @@
   templates:
     - type: simple
       question: "When ALT is armed, the FMA displays the ALT message on its second line:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-70
+
+        > When ALT is armed, the FMA displays the ALT message on its second line:
+        >
+        > Blue when the target altitude is the FCU selected altitude
+        >
+        > Magenta if the target altitude is an altitude constraint.
       presets:
         - correctAnswers:
             - text: Blue when the target altitude is the FCU selected altitude and magenta if the target altitude is an altitude  constraint.
           wrongAnswers:
             - text: Blue when the target altitude is the FCU selected altitude and white if the target altitude is an altitude  constraint.
             - text: White when the target altitude is the FCU selected altitude and blue if the target altitude is an altitude  constraint.
-            - text: ---
+            - text: Magenta when the target altitude is the FCU selected altitude and blue if it is an altitude constraint.
 - id: QKBIL
   subjectId: a320
   chapterId: "a320.02"
@@ -116,7 +151,16 @@
   templates:
     - type: simple
       question: "The pilot can disengage the V/S mode manually by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-80
+
+        > The flight crew can disengage the V/S mode manually by:
+        >
+        > Pulling or pushing the Altitude knob, or
+        >
+        > Pushing the EXPED pb, or
+        >
+        > Initiating a go-around.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -134,14 +178,17 @@
   templates:
     - type: simple
       question: If FDs are engaged in DES or OPEN DES mode or EXP DES (if installed) and if the pilot does not follow the  FD bars to maintain the commanded descent _______________, (pitch too high and autothrust in IDLE).
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-75
+
+        > If the FDs are engaged in DES, or OP DES mode, or EXP DES and, if the flight crew does not follow the FD bars to maintain the commanded pitch, the aircraft decelerates (insufficient descent rate and idle thrust).
       presets:
         - correctAnswers:
             - text: The aircraft decelerates.
           wrongAnswers:
             - text: The aircraft accelerates.
-            - text: ---
-            - text: ---
+            - text: The aircraft maintains speed because the flight directors automatically lower the actual pitch.
+            - text: The aircraft maintains speed because the autothrust adds thrust.
 - id: QIUKK
   subjectId: a320
   chapterId: "a320.02"
@@ -152,7 +199,12 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-75
+
+        > When climbing with V/S mode engaged: If the selected V/S value is excessive (with regards to thrust and speed), the FMGS maintains the V/S target, but the airspeed decreases. When reaching VLS (or VLS-5, if the speed target is VLS), the AP temporarily abandons the V/S target,
+        >
+        > and automatically decreases the vertical speed to maintain VLS.
       statements:
         - text: During Climb, the FMGS automatically decreases the vertical speed to maintain VLS when VLS (or VLS-5 if  the speed target is VLS) is reached. The target V/S does not change but is no longer followed.
           answer: true
@@ -166,7 +218,10 @@
   templates:
     - type: simple
       question: "The AP/FD common modes on take off are:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-10
+
+        > On takeoff: Runway/Runway track associated to SRS vertical modes
       presets:
         - correctAnswers:
             - text: Runway/Runway track associated to SRS vertical modes
@@ -184,14 +239,17 @@
   templates:
     - type: simple
       question: With the autopilot on and the aircraft above the glide path, can it intercept the glide path if its trajectory  does not cross the ILS G/S beam?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-10
+
+        > Nevertheless, the G/S* mode cannot engage, if: […] The aircraft is above the glide path and its trajectory does not cross the ILS G/S beam.
       presets:
         - correctAnswers:
             - text: No
           wrongAnswers:
             - text: Yes
-            - text: ---
-            - text: ---
+            - text: Yes, if G/S is armed before passing the final approach fix.
+            - text: Yes, if the crew selects a lower altitude on the FCU without changing the aircraft’s trajectory.
 - id: QQTKW
   subjectId: a320
   chapterId: "a320.02"
@@ -202,7 +260,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-10
+
+        > No autoland is authorized with CAT 1 displayed on the FMA.
       statements:
         - text: "Is this statement true or false: Autoland is authorized with CAT1 displayed on the FMA"
           answer: false
@@ -216,14 +277,21 @@
   templates:
     - type: simple
       question: At what approximate altitude will the FLARE mode be engaged (the precise value is a function of V/S) and  the FMA displays 'FLARE' in green ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-10
+
+        > Once the aircraft reaches approximately 40 ft RA (the precise value is a function of V/S):
+        >
+        > The FLARE mode engages
+        >
+        > The FMA displays “FLARE” in green.
       presets:
         - correctAnswers:
             - text: 40 feet RA
           wrongAnswers:
             - text: 70 feet RA
             - text: 60 feet RA
-            - text: ---
+            - text: 25 feet RA
 - id: QIZCZ
   subjectId: a320
   chapterId: "a320.02"
@@ -234,7 +302,10 @@
   templates:
     - type: simple
       question: If the autopilot is engaged while you are using the APP NAV/FINAL modes, it disengages automatically
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-20
+
+        > If the autopilot is engaged while you are using the APP NAV/ FINAL modes, it disengages automatically at the Missed Approach Point (MAP). FD modes revert to HDG-V/S or TRK-FPA basic modes.
       presets:
         - correctAnswers:
             - text: At Missed Approach Point (MAP)
@@ -252,14 +323,17 @@
   templates:
     - type: simple
       question: When one thrust lever is in the CL detent and the other one out of the detent, which amber message  comes up until both levers are set in the CL detent (only with both engines operative) ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > When one thrust lever is in the CL detent and the other one out of detent, the “LVR ASYM” amber message comes up until both levers are set in the CL detent (only with both engines operative).
       presets:
         - correctAnswers:
             - text: LVR ASYM
           wrongAnswers:
             - text: LVR MCT
-            - text: LVR MCT
-            - text: ---
+            - text: LVR TOGA
+            - text: LVR CLB
 - id: QQDQC
   subjectId: a320
   chapterId: "a320.02"
@@ -270,14 +344,17 @@
   templates:
     - type: simple
       question: When the A/THR is armed for takeoff or go around, the FMA displays 'MAN TOGA' (or 'MAN FLX') in _____  to remind the crew that the thrust levers have been positioned properly.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > Note: When the A/THR is armed for takeoff or go-around, the FMA displays “MAN TOGA” (or “MAN FLX”, or "MAN GA SOFT" ) in white to remind the flight crew that the thrust levers are properly positioned.
       presets:
         - correctAnswers:
             - text: white
           wrongAnswers:
             - text: cyan
-            - text: ---
-            - text: ---
+            - text: green
+            - text: magenta
 - id: QMEYW
   subjectId: a320
   chapterId: "a320.02"
@@ -287,15 +364,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "When the AP is engaged, the FMGS sends orders to the FAC to give:"
-      explanation: ""
+      question: With the autopilot engaged, which pair of functions does the FMGS command through the FAC?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-20
+
+        > Note: When the AP is engaged, the FMGS sends orders to the FAC to give :
+        >
+        > Yaw damping during approach
+        >
+        > Yaw control for runway alignment in ROLL OUT mode
       presets:
         - correctAnswers:
-            - text: Both answers are correct.
+            - text: Yaw damping on approach and yaw control for runway alignment in ROLL OUT.
           wrongAnswers:
-            - text: Yaw damping during approach
-            - text: Yaw control for runway alignment in roll out mode.
-            - text: ---
+            - text: Pitch damping on approach and yaw control for runway alignment in ROLL OUT.
+            - text: Yaw damping on approach and differential braking for runway alignment in ROLL OUT.
+            - text: Automatic rudder trim to balance fuel load during cruise
 - id: QPJUV
   subjectId: a320
   chapterId: "a320.02"
@@ -305,15 +389,18 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The FMGS automatically strings additional types of legs, when departure or arrival procedures (SID-STAR\x02TRANS) are defined. Some of these legs are specific legs. The pilot ______ create these types of legs"
-      explanation: ""
+      question: Can the crew manually create the special leg types that the FMGS inserts for published departure or arrival procedures?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-10-05
+
+        > The flight crew cannot create these types of legs
       presets:
         - correctAnswers:
-            - text: cannot
+            - text: No. Those leg types are part of the stored procedures.
           wrongAnswers:
-            - text: can
-            - text: ---
-            - text: ---
+            - text: Yes, in the active flight plan.
+            - text: Yes, in the secondary flight plan only.
+            - text: Yes, before takeoff only.
 - id: QKRTG
   subjectId: a320
   chapterId: "a320.02"
@@ -324,7 +411,10 @@
   templates:
     - type: simple
       question: Two minutes after ALT CRZ engages, if the mach mode is operative, SOFT ALT mode engages. This allows  the aircraft to _______ the target altitude, thereby minimizing thrust variations and reducing fuel consumption.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, PRO-NOR-SRP-01-50
+
+        > The FMGS engages the “soft altitude” (SOFT ALT) mode 2 min after the cruise flight level is captured and Mach stabilized. (SOFT ALT) mode allows the aircraft to deviate ± 50 ft from the target altitude to minimize the thrust variation and reduce the fuel consumption.
       presets:
         - correctAnswers:
             - text: deviate &plusmn; 50 feet from
@@ -342,14 +432,17 @@
   templates:
     - type: simple
       question: Does the FMGS logic allow the crew to modify the course of an ILS when its frequency is identical to the  ILS selected in the F-PLN ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-30
+
+        > The FMGS logic does not enable the flight crew to modify the course of an ILS when its frequency is identical to the ILS selected in the F-PLN.
       presets:
         - correctAnswers:
             - text: does not allow
           wrongAnswers:
             - text: allows
-            - text: ---
-            - text: ---
+            - text: allows it in selected heading only
+            - text: allows it after the same ILS is entered manually a second time
 - id: QLFSL
   subjectId: a320
   chapterId: "a320.02"
@@ -359,15 +452,18 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: The SELECTED NAVAIDS page lists the navaids being tuned by the onside FMGC. Navaids _______ be  modified on this page.
-      explanation: ""
+      question: Can the crew enter a new tuning frequency for a displayed station on the SELECTED NAVAIDS page?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-30
+
+        > This page lists the navaids tuned by the onside FMGC. No navaids can be modified on this page. The flight crew may deselect navaids and or GPS for the whole flight.
       presets:
         - correctAnswers:
-            - text: cannot
+            - text: No. The page displays the stations and provides deselection controls.
           wrongAnswers:
-            - text: can
-            - text: ---
-            - text: ---
+            - text: Yes. Enter the new frequency next to the displayed station.
+            - text: Yes, but only when the FMGCs are in independent mode.
+            - text: Yes, but only after deselecting the displayed station.
 - id: QVGFH
   subjectId: a320
   chapterId: "a320.02"
@@ -378,7 +474,10 @@
   templates:
     - type: simple
       question: How many minutes does a normal alignment take; and how long does a fast alignment take?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-40
+
+        > A normal alignment takes 10 min, a fast alignment 30 s.
       presets:
         - correctAnswers:
             - text: Ten minutes / 30 seconds
@@ -396,7 +495,14 @@
   templates:
     - type: simple
       question: "For flight planning, the pilot inserts the following into the FMGS via the MCDU:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-05
+
+        > The flight crew uses the MCDU to insert flight plans into the FMGS:
+        >
+        > A lateral flight plan that defines the intended horizontal flight path
+        >
+        > A vertical flight plan that defines the intended speed and altitude profile for the aircraft to follow while flying the lateral flight plan.
       presets:
         - correctAnswers:
             - text: The intended lateral and vertical trajectories
@@ -414,7 +520,10 @@
   templates:
     - type: simple
       question: The FMGS computes the aircraft position continually, using stored aircraft performance data and  navigation data. Therefore it can steer the aircraft along a preplanned route and vertical and speed profiles. This  type of guidance is said to be ____
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The FMGS computes the aircraft position continually, using stored aircraft performance data and navigation data. Therefore it can steer the aircraft along a preplanned route and vertical and speed profiles. This type of guidance is said to be “managed”.
       presets:
         - correctAnswers:
             - text: Managed
@@ -431,15 +540,18 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The use of MCDU allows the flight crew to interface with the FMGC by selection of a flight plan for:"
-      explanation: ""
+      question: Which parts of the planned flight can the crew define through the MCDU flight plan?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The use of the MCDU allows the flight crew to interface with the FMGC by selection of a flight plan for lateral and vertical trajectories and speed profiles.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: Lateral and vertical trajectories and speed profiles
           wrongAnswers:
-            - text: Vertical trajectories
-            - text: Speed profiles
-            - text: ---
+            - text: Lateral and vertical trajectories and autopilot engagement limits
+            - text: Vertical trajectories, speed profiles and the cabin pressure schedule
+            - text: Cabin pressure schedules and bleed-air settings
 - id: QBUCB
   subjectId: a320
   chapterId: "a320.02"
@@ -449,15 +561,20 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "How many FMGS operation modes are available:"
-      explanation: ""
+      question: "How many FMGS operating modes are available on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-30
+
+        > The FMGS has four modes of operation: ‐ Dual mode (the normal mode) ‐ Independent mode. Each FMGC being controlled by its associated MCDU ‐ Single mode (using one FMGC only) ‐ Back–up navigation mode.
+
+        **Older A320 models.** Earlier A320ceo FMGS standards had three modes. The later standard adds back-up navigation mode and is also fitted to some A320ceo aircraft.
       presets:
         - correctAnswers:
-            - text: three
+            - text: Four
           wrongAnswers:
-            - text: two
-            - text: four
-            - text: ---
+            - text: Two
+            - text: Three
+            - text: Five
 - id: QQMRJ
   subjectId: a320
   chapterId: "a320.02"
@@ -468,7 +585,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The Flight Management and Guidance System (FMGS) provides predictions of flight time, mileage, speed, economy profiles and altitude.
       statements:
         - text: The Flight Management and Guidance System (FMGS) provides predictions of flight time, mileage, speed,  economy profiles and altitude
           answer: true
@@ -482,7 +602,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-30
+
+        > The system automatically selects this degraded mode under specific abnormal conditions (e.g. different database validity on both FMGCs). Both FMGCs work independently and are linked only to peripherals on their own sides of the flight deck (“onside” peripherals).
       statements:
         - text: "INDEPENDENT MODE: The system automatically selects this degraded mode under specific abnormal  conditions (e.g. different database validity on both FMGS&acute;s). Both FMGCs work independently and are linked only  to peripherals on their own sides of the flight deck."
           answer: true
@@ -496,7 +619,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-30
+
+        > On the ND usually associated with the failed FM: ‐ If the NDs are not both in the same mode or range, the associated ND displays "MAP NOT AVAIL" and "SET OFFSIDE RNG/MODE".
       statements:
         - text: When one FMGC fails, the corresponding MCDU displays 'OPP FMGC IN PROCESS' in white. The ND on the  side with the failed FMGC may be set to a different range and mode as the other ND.
           answer: false
@@ -510,14 +636,17 @@
   templates:
     - type: simple
       question: "When a pilot enters a RNP that is larger than the published value, one of the following messages is  displayed: 'PROCEDURE RNP is XX.XX', or 'AREA RNP IS XX.XX'. When this occurs, the crew should:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-20
+
+        > When a flight crew enters an RNP that is higher than the published value, one of the following messages is displayed : "PROCEDURE RNP IS XX.XX", or "AREA RNP IS XX.XX". When this occurs, the flight crew should verify the RNP value that was manually entered in the REQUIRED field of the PROG page, and clear or modify it if necessary.
       presets:
         - correctAnswers:
             - text: verify the RNP value that was manually entered.
           wrongAnswers:
             - text: Use the default value.
             - text: None of the above.
-            - text: ---
+            - text: Re-enter a higher RNP value to suppress the message.
 - id: QHYWA
   subjectId: a320
   chapterId: "a320.02"
@@ -528,7 +657,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-20
+
+        > If the GPS PRIMARY status no longer complies with one of these criteria (Navigation downgraded or integrity lost), the GPS PRIMARY status is lost and the MCDU and the ND display the "GPS PRIMARY LOST" message. It is possible to clear the scratchpad message on the MCDU, but not on the ND.
       statements:
         - text: When the GPS function is lost, a 'GPS PRIMARY LOST' message is displayed on the ND and MCDU  scratchpads. The MCDU and ND message can be cleared
           answer: false
@@ -542,14 +674,17 @@
   templates:
     - type: simple
       question: When GPS primary is active, and either of the FMGC positions deviate from the GPS positions 1 or 2 by  more than ________ of latitude or longitude, then the lower ECAM display unit displays the NAV FMS/GPS POS  DISAGREE amber message and A/C POS
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, Volume 4, § 4.06.20, FM/GPS POS DISAGREE Message (PDF p. 506)
+
+        > This ECAM message is triggered when either one of the FM positions differs from either of the GPS positions by more than **0.5 minutes of latitude or longitude**.
       presets:
         - correctAnswers:
             - text: 0.5 minutes
           wrongAnswers:
             - text: 0.2 minutes
             - text: 0.4 minutes
-            - text: ---
+            - text: 0.1 minutes
 - id: QQQFN
   subjectId: a320
   chapterId: "a320.02"
@@ -560,14 +695,17 @@
   templates:
     - type: simple
       question: ALPHA FLOOR is a protection that commands TOGA thrust, regardless of the thrust levers' positions. This  protection is available on approach from ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > ALPHA FLOOR is a protection that commands TOGA thrust, regardless of the thrust levers’ positions. This protection is available from lift-off to 100 ft RA on approach.
       presets:
         - correctAnswers:
             - text: Lift-off to 100 feet RA.
           wrongAnswers:
             - text: Five seconds after lift-off to 100 feet RA
             - text: Lift-off to 500 feet RA
-            - text: ---
+            - text: From lift-off to 1,000 feet RA
 - id: QHJKT
   subjectId: a320
   chapterId: "a320.02"
@@ -578,7 +716,16 @@
   templates:
     - type: simple
       question: "What does the autothrust system do, if it is active:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The autothrust system, when active:
+        >
+        > Maintains a specific thrust in THRUST mode
+        >
+        > Controls the aircraft speed or Mach in SPEED/MACH mode
+        >
+        > Uses ALPHA FLOOR mode to set maximum thrust when the aircraft angle of attack exceeds a specific threshold.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -596,7 +743,16 @@
   templates:
     - type: simple
       question: "The Auto Pilot:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-30
+
+        > The AP:
+        >
+        > Stabilizes the aircraft around its center of gravity
+        >
+        > Acquires and tracks a flight path
+        >
+        > Flies the aircraft to an automatic landing or go-around.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -614,7 +770,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-70
+
+        > The ALT mode disengages when any other vertical mode engages.
       statements:
         - text: The ALT mode disengages when any other vertical mode engages.
           answer: true
@@ -628,7 +787,16 @@
   templates:
     - type: simple
       question: "The SRS mode automatically engages, when the thrust levers are set to the TOGA detent, or the MCT/FLX  detent, if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-20
+
+        > The SRS mode engages automatically when the thrust levers are set to the TOGA or FLX/MCT detent (when a Flex takeoff temperature or Derated takeoff has been selected), providing:
+        >
+        > V2 has been inserted in the MCDU PERF TAKEOFF page
+        >
+        > The slats are extended
+        >
+        > The aircraft has been on ground for at least 30 s.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -646,14 +814,23 @@
   templates:
     - type: simple
       question: The windshear detection function is operative during takeoff from _________________ and during  approach, from ___________________.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-40
+
+        > The windshear detection function is provided by the Flight Augmentation Computer (FAC) in takeoff and approach phase in the following conditions:
+        >
+        > At takeoff, 3 s after liftoff, up to 1 300 ft RA
+        >
+        > At landing, from 1 300 ft RA to 50 ft RA
+        >
+        > With at least CONF 1 selected.
       presets:
         - correctAnswers:
             - text: 3s after lift-off up to 1300 feet / 1300 feet to 50 feet
           wrongAnswers:
             - text: 3s after lift-off up to 1500 feet / 1500 feet to 50 feet
             - text: 3s after lift-off up to 1300 feet / 1300 feet to touchdown
-            - text: ---
+            - text: 3s after lift-off up to 1500 feet / 1300 feet to 50 feet
 - id: QRYBI
   subjectId: a320
   chapterId: "a320.02"
@@ -664,7 +841,16 @@
   templates:
     - type: simple
       question: "Each IRS computes a mixed IRS/GPS position called the GPIRS position. The FMS selects one GPIRS  position based on a figure of merit and priority. The FMS uses the following hierarchy to perform the selection:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > The FMS uses the following hierarchy to perform the selection:
+        >
+        > Onside GPIRS position
+        >
+        > GPIRS 3
+        >
+        > Opposite GPIRS position.
       presets:
         - correctAnswers:
             - text: Onside GPIRS position, GPIRS 3, Opposite GPIRS position
@@ -705,7 +891,14 @@
   templates:
     - type: simple
       question: Each FMGC autotunes one ILS frequency
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-30
+
+        > Each FMGC automatically tunes one ILS frequency:
+        >
+        > In the PREFLIGHT or TAKEOFF phase, when the takeoff runway has an associated ILS.
+        >
+        > In the CLIMB, CRUISE, DESCENT, APPROACH, or GO-AROUND phase, when the type of approach in the flight plan is ILS.
       presets:
         - correctAnswers:
             - text: 1,2
@@ -723,7 +916,18 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > During ILS approaches, the system performs a temporary lateral update, via one of the following modes:
+        >
+        > IRS-GPS/LOC
+        >
+        > IRS-DME/DME-LOC
+        >
+        > IRS-VOR/DME-LOC
+        >
+        > IRS-LOC.
       statements:
         - text: |-
             During ILS approaches the system performs a lateral temporary updating using one of the following  modes:
@@ -746,7 +950,14 @@
   templates:
     - type: simple
       question: "Pilots may create via DATA PAGES in the FMGC:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-50-10-28
+
+        > The flight crew uses this page to define and store waypoints. The maximum number of waypoints that it is possible to enter depends on the FMS standard. The maximum number can be 20 or 99. This number appears in the upper right corner of the STORED WAYPOINT page.
+        >
+        > NEW NAVAID PAGE The pilot calls up this page by pressing the 5R key on the STORED NAVAID page. […] It can be used to define and store up to 20 NAVAIDs.
+        >
+        > The pilot can use this page to define and store up to 10 runways.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -764,7 +975,14 @@
   templates:
     - type: simple
       question: After takeoff the A/THR will not become active until...
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The A/THR being armed, is activated:
+        >
+        > When the flight crew sets both thrust levers between the CL and IDLE detents (two engines operative)
+        >
+        > When the flight crew sets one thrust lever between the MCT and IDLE detents (one engine inoperative).
       presets:
         - correctAnswers:
             - text: The thrust levers are placed between CL and IDLE detents
@@ -782,7 +1000,16 @@
   templates:
     - type: simple
       question: "The Flight Management part of the FMGC controls the following functions:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The Flight Management (FM) part controls the following functions:
+        >
+        > Navigation and management of navigation radios
+        >
+        > Management of flight planning
+        >
+        > Prediction and optimization of performance
       presets:
         - correctAnswers:
             - text: Navigation, flight planning, prediction and optimization of performance
@@ -799,8 +1026,13 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The FMGS has four modes of operation:"
-      explanation: ""
+      question: "Which four FMGS operating modes are available on the A320neo?"
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-30
+
+        > The FMGS has four modes of operation: ‐ Dual mode (the normal mode) ‐ Independent mode. Each FMGC being controlled by its associated MCDU ‐ Single mode (using one FMGC only) ‐ Back–up navigation mode.
+
+        **Older A320 models.** Earlier A320ceo FMGS standards had three modes. Back-up navigation is the fourth mode on the later standard.
       presets:
         - correctAnswers:
             - text: Dual mode, Independent mode, Single mode and Back-up navigation mode
@@ -836,7 +1068,18 @@
   templates:
     - type: simple
       question: The autoland red warning flashes in LAND mode when the radio altitude goes below ___ and both  autopilots fail.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-10
+
+        > The following situations, when occurring below 200 ft RA with the aircraft in LAND mode, trigger the flashing Autoland red warning:
+        >
+        > Both APs OFF below 200 ft RA.
+        >
+        > Excessive deviation in LOC (1/4 dot above 15 ft RA) or GLIDE (1 dot above 100 ft RA). In addition, LOC and GLIDE scales flash on the PFD.
+        >
+        > Loss of LOC signal above 15 ft, or loss of GLIDE signal above 100 ft. The FD bars flash on the PFD. The LAND mode remains engaged.
+        >
+        > The difference between both radio altimeter indications is greater than 15 ft.
       presets:
         - correctAnswers:
             - text: 200ft
@@ -854,7 +1097,10 @@
   templates:
     - type: simple
       question: Which computer provides warnings for low-energy and windshear detection?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The FAC controls rudder, rudder trim and yaw damper inputs. It computes data for the flight envelope and speed functions. The FAC also provides warning for low-energy and windshear detection if these functions are installed.
       presets:
         - correctAnswers:
             - text: FAC
@@ -872,7 +1118,16 @@
   templates:
     - type: simple
       question: "WINDSHEAR detection function is provided by the FAC in takeoff phase in the following conditions:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-40
+
+        > The windshear detection function is provided by the Flight Augmentation Computer (FAC) in takeoff and approach phase in the following conditions:
+        >
+        > At takeoff, 3 s after liftoff, up to 1 300 ft RA
+        >
+        > At landing, from 1 300 ft RA to 50 ft RA
+        >
+        > With at least CONF 1 selected.
       presets:
         - correctAnswers:
             - text: 3s after liftoff, up to 1.300 ft RA
@@ -890,7 +1145,10 @@
   templates:
     - type: simple
       question: "The predicted data for alternates in the FMS are based on:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-10-15
+
+        > PREDICTED DATA FOR ALTERNATE Data predictions are based on: ‐ Aircraft weight being equal to landing weight at primary destination. ‐ Flight at FL 100 if the alternate F-PLN length is less than 100 NM, at FL 220 if the alternate F-PLN length is comprised between 100 and 200 NM, or else at FL 310. ‐ Cost index 0.
       presets:
         - correctAnswers:
             - text: A flight at FL100 for an alternate F-PLN distance less than 100NM or flight at FL220 for an alternate F-PLN  length between 100 and 200NM or else at FL310 and with a cost index of 0
@@ -908,7 +1166,10 @@
   templates:
     - type: simple
       question: What happens if you switch off both FDs while one AP is still ON?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-20
+
+        > If one AP was engaged when FDs are switched OFF, this AP remains engaged in the active modes but the FDs are no longer displayed.
       presets:
         - correctAnswers:
             - text: The AP remains engaged and the FDs are no longer displayed
@@ -926,7 +1187,10 @@
   templates:
     - type: simple
       question: The pitch FD bar(s) start to flash permanently. What is the reason?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-20
+
+        > Pitch FD bar (or FPV) flashes permanently Transmission of the GLIDE data is interrupted when in G/S, G/S* or LAND modes above 100 ft RA.
       presets:
         - correctAnswers:
             - text: The transmission of the GLIDE SLOPE data was interrupted when in G/S, G/S* or LAND mode above 100ft GND
@@ -944,7 +1208,12 @@
   templates:
     - type: simple
       question: "While climbing with the V/S mode and autopilot ON, an excessive rate of climb value for the available  engine thrust is set on the FCU. The indicated airspeed will decrease until:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-75
+
+        > When climbing with V/S mode engaged: If the selected V/S value is excessive (with regards to thrust and speed), the FMGS maintains the V/S target, but the airspeed decreases. When reaching VLS (or VLS-5, if the speed target is VLS), the AP temporarily abandons the V/S target,
+        >
+        > and automatically decreases the vertical speed to maintain VLS.
       presets:
         - correctAnswers:
             - text: Vls
@@ -962,7 +1231,12 @@
   templates:
     - type: simple
       question: SRS mode is engaged. Which statement is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-20
+
+        > In SRS mode, the aircraft maintains a speed target equal to V2+10 kt in normal engine configuration. When the FMGS detects an engine failure, the speed target becomes the highest of V2 or current speed, limited by V2+15 kt.
+        >
+        > The SRS guidance law also includes: […] Attitude protection to reduce aircraft nose-up effect during takeoff (18 ° or 22.5 ° maximum in case of windshear)
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -980,7 +1254,18 @@
   templates:
     - type: simple
       question: "The Flight Management Guidance System (FMGS) contains the following units:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The Flight Management Guidance System (FMGS) contains the following units:
+        >
+        > Two Flight Management Guidance Computers (FMGC)
+        >
+        > Two Multipurpose Control and Display Units (MCDU) (third MCDU optional)
+        >
+        > One Flight Control Unit (FCU)
+        >
+        > Two Flight Augmentation Computers (FAC).
       presets:
         - correctAnswers:
             - text: 2 FMGC, 2 MCDU, 1 FCU, 2 FAC
@@ -1016,7 +1301,10 @@
   templates:
     - type: simple
       question: "LOW ENERGY WARNING:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-30
+
+        > It is available in Configuration 2, 3, and FULL. […] The aural alert is inhibited when: […] Below 100 ft RA […] Above 2 000 ft RA
       presets:
         - correctAnswers:
             - text: Available between 100 and 2000 ft in CONF &ge; 2
@@ -1034,7 +1322,16 @@
   templates:
     - type: simple
       question: Each IRS computes a mixed IRS/GPS position called the GPIRS position. Of the three GPIRS positions that  each FMGC receives, the FMS selects one GPIRS position based on a figure of merit and priority. The FMS uses the  following hierarchy to perform the selection
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > The FMS uses the following hierarchy to perform the selection:
+        >
+        > Onside GPIRS position
+        >
+        > GPIRS 3
+        >
+        > Opposite GPIRS position.
       presets:
         - correctAnswers:
             - text: Onside GPIRS position - GPIRS 3 - Opposite GPIRS position
@@ -1052,7 +1349,18 @@
   templates:
     - type: simple
       question: The FMGS has different FM position update modes. Which has the highest priority?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > The decreasing order of priority is:
+        >
+        > IRS-GPS
+        >
+        > IRS-DME/DME
+        >
+        > IRS-VOR/DME
+        >
+        > IRS only.
       presets:
         - correctAnswers:
             - text: IRS-GPS
@@ -1070,7 +1378,10 @@
   templates:
     - type: simple
       question: "The INIT B page of the FMS is available during following flight phases:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-40-10
+
+        > INIT B page (not accessible after engine start)
       presets:
         - correctAnswers:
             - text: On ground, before engine start
@@ -1088,7 +1399,10 @@
   templates:
     - type: simple
       question: "The wind direction information displayed on the ND is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-31-45
+
+        > ADIRS provides the wind direction and speed. The digital direction reflects the true north reference, and the analog direction (indicated by the green arrow) reflects the magnetic north
       presets:
         - correctAnswers:
             - text: "True"
@@ -1106,7 +1420,10 @@
   templates:
     - type: simple
       question: What are the indications associated with a LOW ENERGY WARNING ?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-30
+
+        > An aural low-energy “SPEED SPEED SPEED” alert, repeated every 5 s, warns the pilot that the aircraft’s energy level is going below a threshold under which he has to increase thrust, in order to regain a positive flight path angle through pitch control.
       presets:
         - correctAnswers:
             - text: A synthetic voice &rdquo;SPEED SPEED SPEED&rdquo; only
@@ -1124,7 +1441,10 @@
   templates:
     - type: simple
       question: ALPHA FLOOR is a protection that commands ___ thrust, regardless of the thrust levers&rsquo; positions. This  protection is available from lift-off to ___ ft RA on approach
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > ALPHA FLOOR is a protection that commands TOGA thrust, regardless of the thrust levers’ positions. This protection is available from lift-off to 100 ft RA on approach.
       presets:
         - correctAnswers:
             - text: TOGA / 100ft RA
@@ -1142,7 +1462,10 @@
   templates:
     - type: simple
       question: During an automatic approach with both autopilots engaged, which FMGC is master?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-30
+
+        > If two APs are engaged, FMGC1 is master.
       presets:
         - correctAnswers:
             - text: FMGC 1
@@ -1160,7 +1483,10 @@
   templates:
     - type: simple
       question: A standard disconnection of the A/THR system
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The standard disconnection triggers temporary ECAM message and caution light. Single chime sounds.
       presets:
         - correctAnswers:
             - text: Triggers a temporary ECAM message and caution light. A single chime sounds
@@ -1178,7 +1504,10 @@
   templates:
     - type: simple
       question: A non-standard disconnection of the A/THR system
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The non standard disconnection triggers caution light and ECAM message removed only by a flight crew action. Single chime sounds.
       presets:
         - correctAnswers:
             - text: Triggers a master caution light and an ECAM message removed only by a flight crew action. A single chime  sounds
@@ -1196,7 +1525,10 @@
   templates:
     - type: simple
       question: "The RETARD mode of the A/THR system:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The RETARD mode is only available during automatic landing (AP engaged in LAND mode).
       presets:
         - correctAnswers:
             - text: Is only available during automatic landing (AP engaged in LAND mode)
@@ -1214,7 +1546,10 @@
   templates:
     - type: simple
       question: Which statement is correct? The ALPHA FLOOR protection mode of the Flight Guidance system
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > ALPHA FLOOR is a protection that commands TOGA thrust, regardless of the thrust levers’ positions. This protection is available from lift-off to 100 ft RA on approach.
       presets:
         - correctAnswers:
             - text: Is available from lift-off to 100 feet RA on approach
@@ -1232,7 +1567,10 @@
   templates:
     - type: simple
       question: WINDSHEAR warning during T/O
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-34-SURV-30-20
+
+        > At takeoff, alerts are inhibited above 100 kt and up to 50 ft.
       presets:
         - correctAnswers:
             - text: Is inhibited between 100kts and up to 50ft after lift-off
@@ -1250,7 +1588,16 @@
   templates:
     - type: simple
       question: "The Flight Guidance (FG) part of the FMGC performs the following functions:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The Flight Guidance (FG) part performs the following functions:
+        >
+        > Autopilot (AP) command
+        >
+        > Flight Director (FD) command
+        >
+        > Autothrust (A/THR) command.
       presets:
         - correctAnswers:
             - text: Autopilot (AP) command, Flight Director (FD) command, Autothrust (A/THR) command
@@ -1268,7 +1615,14 @@
   templates:
     - type: simple
       question: "The FAC computes the energy level for the low energy with the following inputs:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-30
+
+        > The FAC computes the energy level with the following inputs: […] Aircraft configuration
+        >
+        > Horizontal deceleration rate
+        >
+        > Flight path angle.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1286,7 +1640,22 @@
   templates:
     - type: simple
       question: "The low energy alert is inhibited when:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-30
+
+        > The aural alert is inhibited when:
+        >
+        > TOGA is selected, or
+        >
+        > Below 100 ft RA, or
+        >
+        > Above 2 000 ft RA, or
+        >
+        > Alpha-floor, or the ground proximity warning system alert is triggered, or
+        >
+        > In alternate or direct law, or
+        >
+        > If both radio altimeters fail.
       presets:
         - correctAnswers:
             - text: TOGA is selected, or below 100 ft RA, above 2.000 ft RA, or Alpha-floor or GPWS alert is triggered, or in  alternate law, or both radio altimeters fail
@@ -1304,7 +1673,16 @@
   templates:
     - type: simple
       question: Which statement about windshear detection function of the FAC is correct
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-40
+
+        > The windshear detection function is provided by the Flight Augmentation Computer (FAC) in takeoff and approach phase in the following conditions:
+        >
+        > At takeoff, 3 s after liftoff, up to 1 300 ft RA
+        >
+        > At landing, from 1 300 ft RA to 50 ft RA
+        >
+        > With at least CONF 1 selected.
       presets:
         - correctAnswers:
             - text: The windshear detection function is provided with at least CONF 1 selected and below 1.300 ft RA
@@ -1322,7 +1700,10 @@
   templates:
     - type: simple
       question: "The flight augmentation computer (FAC):"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-10
+
+        > The FAC controls rudder, rudder trim and yaw damper inputs. It computes data for the flight envelope and speed functions. The FAC also provides warning for low-energy and windshear detection if these functions are installed.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1340,7 +1721,18 @@
   templates:
     - type: simple
       question: "The AMBER Characters displayed in the MCDU are indicating:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_10-40-10
+
+        > AMBER
+        >
+        > MANDATORY DATA (BOXES)
+        >
+        > FLIGHT CREW ACTION REQUIRED
+        >
+        > IMPORTANT MESSAGES
+        >
+        > MISSED CONSTRAINT
       presets:
         - correctAnswers:
             - text: Mandatory data (boxes), Flight crew action required, Important messages, Missed constraint
@@ -1358,7 +1750,16 @@
   templates:
     - type: simple
       question: "The FMS uses the following hierarchy to perform the selection of the GPIRS position:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > The FMS uses the following hierarchy to perform the selection:
+        >
+        > Onside GPIRS position
+        >
+        > GPIRS 3
+        >
+        > Opposite GPIRS position.
       presets:
         - correctAnswers:
             - text: 1. Onside GPIRS position, 2. GPIRS 3, 3. Opposite GPIRS position
@@ -1376,7 +1777,10 @@
   templates:
     - type: simple
       question: Which statement about FM position computation is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-20-10
+
+        > Note: The FM position update at takeoff is inhibited when GPS PRIMARY is active.
       presets:
         - correctAnswers:
             - text: The FM position update at takeoff is inhibited when GPS PRIMARY is active
@@ -1394,7 +1798,12 @@
   templates:
     - type: simple
       question: "When GPS Primary mode is lost:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, Volume 4, § 4.02.20, Navigation Accuracy Check (PDF p. 94)
+
+        > When GPS primary is not available, the pilot must perform this essential check : […] Periodically in cruise, […] At 10 000 feet in descent.
+        >
+        > compare raw data from the tuned navaids with the corresponding FM-computed data on the navigation display or the MCDU PROG page.
       presets:
         - correctAnswers:
             - text: The flight crew must periodically (within cruise)/at 10.000 ft (in descent) check the position accuracy on the  PROG page
@@ -1412,7 +1821,10 @@
   templates:
     - type: simple
       question: "The flight crew can cancel an offset routing in the FMGC by:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-10-18
+
+        > There are two standard methods of cancelling an offset : 1. PERFORM DIR TO a waypoint (the next waypoint, for example). 2. SELECT a Lateral Revision (LAT REV) at FROM WPT. SELECT the OFFSET prompt. CLEAR the OFFSET field (or ENTER a zero value in the OFFSET field).
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1430,7 +1842,10 @@
   templates:
     - type: simple
       question: Which statement about the TRIP WIND insertion during F-PLN initialization is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-20-28
+
+        > The FMGS does not consider the trip wind for alternate predictions. Trip wind function is intended for on-ground predictions only. If it is used for this purpose, the crew should then enter winds on WIND pages prior to departure. In this case, TRIP WIND field on INIT B page will be dashed.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1448,7 +1863,10 @@
   templates:
     - type: simple
       question: If the Database of the FM has expired.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-50-10-25
+
+        > The validity period is displayed in small font. The pilot can press the 3L key to switch to the second database as the active database. CAUTION Cycling the database erases the primary and secondary flight plans, as well as the stored data. The flight crew must never do this in flight.
       presets:
         - correctAnswers:
             - text: Can cycle the database but must never do this in flight as it will erase the primary and secondary flight plans, as  well as the stored data
@@ -1466,7 +1884,16 @@
   templates:
     - type: simple
       question: Which statement for the interaction between AP/FD and A/THR modes is correct?
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-10
+
+        > Therefore the AP/FD pitch modes and A/THR mode are coordinated as follows:
+        >
+        > If an AP/FD pitch mode controls a vertical trajectory, the A/THR mode controls the target SPD/MACH.
+        >
+        > If an AP/FD pitch mode controls a target SPD or MACH, the A/THR mode controls the thrust.
+        >
+        > If no AP/FD pitch mode is engaged, the A/THR mode reverts to controlling the SPD/MACH mode.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1484,7 +1911,10 @@
   templates:
     - type: simple
       question: The FDs are removed when the aircraft pitch exceeds ___ &deg; up or ___&deg; down, or Bank angle exceeds ___&deg;
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-20
+
+        > Both FDs are removed when the aircraft pitch exceeds 25 ° up or 13 ° down, or bank angle exceeds 45 °.
       presets:
         - correctAnswers:
             - text: 25&deg; / 13&deg; / 45&deg;
@@ -1502,7 +1932,10 @@
   templates:
     - type: simple
       question: "The flight crew can engage AP 1 or AP 2 by pressing the corresponding pushbutton on the FCU if the  aircraft has been airborne for at least:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-30
+
+        > The flight crew can engage AP1 or AP2 by pressing the corresponding pushbutton on the FCU if the aircraft has been airborne for at least 5 s.
       presets:
         - correctAnswers:
             - text: 5 seconds
@@ -1520,7 +1953,18 @@
   templates:
     - type: simple
       question: "The Autoland warning red light:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-80-30-10
+
+        > The following situations, when occurring below 200 ft RA with the aircraft in LAND mode, trigger the flashing Autoland red warning:
+        >
+        > Both APs OFF below 200 ft RA.
+        >
+        > Excessive deviation in LOC (1/4 dot above 15 ft RA) or GLIDE (1 dot above 100 ft RA). In addition, LOC and GLIDE scales flash on the PFD.
+        >
+        > Loss of LOC signal above 15 ft, or loss of GLIDE signal above 100 ft. The FD bars flash on the PFD. The LAND mode remains engaged.
+        >
+        > The difference between both radio altimeter indications is greater than 15 ft.
       presets:
         - correctAnswers:
             - text: "Will be active below 200 ft RA and will flash if: Both AP&acute;s fail, difference between both RA greater than 15ft,  Excessive deviation on in/or loss of: LOC (1/4 dot above 15 ft RA) or GLIDE (1 dot above 100ft RA)"
@@ -1538,7 +1982,16 @@
   templates:
     - type: simple
       question: "The aircraft may deviate from the DES profile while DES mode is engaged if:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-50
+
+        > The aircraft may deviate from the DES profile while DES mode is engaged if:
+        >
+        > Unexpected wind conditions are encountered
+        >
+        > Anti-icing is turned on
+        >
+        > The lateral flight plan is changed.
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -1556,7 +2009,10 @@
   templates:
     - type: simple
       question: "The flightcrew can disengage the EXPEDITE mode manually during climb or descent with:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-70-90
+
+        > The flight crew can disengage EXPEDITE manually by: […] Pulling out the ALT knob to engage OP CLB or OP DES […] Pushing in the ALT knob to engage the CLB or DES mode, provided that the engagement conditions are met
       presets:
         - correctAnswers:
             - text: Pulling or pushing (if the conditions are met) the ALT knob on the FCU
@@ -1602,7 +2058,18 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-90
+
+        > The flight crew uses the thrust levers to do the following:
+        >
+        > Manually select engine thrust
+        >
+        > Arm and activate autothrust (A/THR)
+        >
+        > Engage reverse thrust
+        >
+        > Engage the takeoff and go-around modes.
       statements:
         - text: "The pilot uses the thrust levers to do the following: - Manually select engine thrust. - Arm and activate  autothrust (A/THR). - Engage reverse thrust. - Engage the takeoff and go around modes."
           answer: true
@@ -1616,7 +2083,12 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_40-10
+
+        > The aircraft has two flight augmentation computers (FACs) that perform four main functions:
+        >
+        > Yaw function […] Flight envelope function […] Low-Energy Aural Alert function […] WINDSHEAR DETECTION FUNCTION
       statements:
         - text: |-
             The aircraft has two flight augmentation computers (FACs) that perform four main functions:
@@ -1639,7 +2111,10 @@
   templates:
     - type: true-or-false
       question: ""
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-30-20-05
+
+        > The vertical flight plan is divided into the following flight phases: Preflight - Takeoff - Climb - Cruise - Descent - Approach - Go-Around - Done. All but “Preflight” and “Done” phases are associated with speed and altitude profiles.
       statements:
         - text: The vertical flight plan is divided into the following flight phases. Preflight - Takeoff - Climb - Cruise - Descent-Approach - Go Around - Done. All but preflight and done are associated with speed and altitude profiles.
           answer: true
@@ -1653,7 +2128,10 @@
   templates:
     - type: simple
       question: Below _____, the FMGS calculates ECON CRZ SPD instead of ECON CRZ MACH.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-40-10
+
+        > If the cruise FL is below FL 250, ECON CRUISE SPEED is computed.
       presets:
         - correctAnswers:
             - text: FL250
@@ -1670,15 +2148,22 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "If the pilot does not fly the flight plan, the MCDU predictions assume that:"
-      explanation: ""
+      question: If the aircraft deviates from the flight plan, what do the MCDU predictions assume?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-40-30
+
+        > If the flight crew does not fly the flight plan, the MCDU predictions assume that:
+        >
+        > The flight crew will fly back towards the flight-planned route
+        >
+        > The flight crew will immediately resume flying the FMGC managed modes.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: The crew will return towards the planned route and immediately resume flying the FMGC-managed modes.
           wrongAnswers:
-            - text: The pilot will fly back towards the flight-planned route.
-            - text: The pilot will immediately resume flying the FMGC-managed modes.
-            - text: ---
+            - text: The crew will return towards the planned route and stay in selected modes for the rest of the flight.
+            - text: The crew will stay on the current track and immediately resume flying the FMGC-managed modes.
+            - text: The crew will maintain the current heading until reaching the destination.
 - id: QCSSM
   subjectId: a320
   chapterId: "a320.02"
@@ -1689,7 +2174,10 @@
   templates:
     - type: simple
       question: Predictions for alternates are displayed on the ALTERNATES page. They are based on a default cruise  _______, if the airway distance is less than 200 NM. ________________.
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_20-40-30
+
+        > Predictions for alternates are displayed on the ALTERNATES page. They are based on: ‐ A default cruise FL equal to 220, if the airway distance is less than 200 NM. Otherwise, it is FL 310
       presets:
         - correctAnswers:
             - text: Equal to FL220 / Otherwise, it is FL310
@@ -1707,7 +2195,14 @@
   templates:
     - type: simple
       question: "Speed control is:"
-      explanation: ""
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-40
+
+        > Speed control is:
+        >
+        > Managed when the target comes from the FMGS
+        >
+        > Selected when the target comes from the SPD/MACH FCU window.
       presets:
         - correctAnswers:
             - text: Managed, when the target comes from the FMGS and Selected, when the target comes from the SPD/MACH  FCU window
@@ -1724,12 +2219,19 @@
   learningObjectiveIds: []
   templates:
     - type: simple
-      question: "The selected speed target disengages:"
-      explanation: ""
+      question: Which option lists the conditions that disengage a selected speed target?
+      explanation: |-
+        ### Airbus A320 FCOM, DSC-22_30-40
+
+        > The selected speed target disengages:
+        >
+        > When the managed SPD engages
+        >
+        > When the aircraft is on ground at engine start.
       presets:
         - correctAnswers:
-            - text: All answers are correct
+            - text: Managed speed engages, or an engine is started on the ground.
           wrongAnswers:
-            - text: When the managed SPD engages.
-            - text: When the aircraft is on the ground at engine start.
-            - text: ---
+            - text: Selected heading engages, or an engine is started on the ground.
+            - text: Managed speed engages, or the crew switches an engine generator on in flight.
+            - text: When the crew selects a new altitude on the FCU while selected SPD remains active.
