@@ -3,14 +3,22 @@ import { createServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { formatQuestionPreviewAsMarkdown } from "../../libs/base/format-values";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { getQuestionsInScope } from "../../libs/core/question-bank/get-questions-in-scope";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { searchQuestions } from "../../libs/core/search/search-questions";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Input } from "../../libs/ui/components/base/input";
-import { QuestionViewer } from "../../libs/ui/components/elements/question-viewer";
+import { Modal } from "../../libs/ui/components/base/modal";
+import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
+import { QuestionLearningObjectivesTable } from "../../libs/ui/components/base/question-learning-objectives-table";
+import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
+import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
+import { QuestionVariantCards } from "../../libs/ui/components/base/question-variant-cards";
+import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
+import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
+import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { QuestionsTable } from "../../libs/ui/components/elements/questions-table";
 import { MoreIcon } from "../../libs/ui/components/icons/more-icon";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
@@ -47,21 +55,82 @@ const getContentQuestions = createServerFn({ method: "GET" })
     const annexes = index.annexes.filter((annex) =>
       annexIds.includes(annex.id),
     );
-    return { questionBank, questions, annexes, shortTitle: index.shortTitle };
+    const learningObjectives = Array.from(
+      new Set(questions.flatMap((question) => question.learningObjectiveIds)),
+    ).map((id) => ({
+      id,
+      text: index.learningObjectivesMap.get(id)?.text ?? "",
+    }));
+    return {
+      shortTitle: index.shortTitle,
+      questionViewer: {
+        questionBank,
+        contentChapter: contentId,
+        questions,
+        learningObjectives,
+        annexes,
+      },
+    };
   });
 
 type ParamsType = z.infer<typeof paramsSchema>;
 
+const ContentQuestionViewer: FC<{
+  questionViewer: Parameters<typeof useQuestionsViewer>[0]["questionViewer"];
+  initialQuestionId: string;
+  onExit: () => void;
+}> = ({ questionViewer, initialQuestionId, onExit }) => {
+  const viewer = useQuestionsViewer(
+    { questionViewer, initialQuestionId },
+    {
+      enableInformation: true,
+      enableNavigation: true,
+      enableShuffling: true,
+      enableLink: true,
+      enableOpenQuestion: true,
+    },
+  );
+
+  return (
+    <div data-content-question-viewer className="flex min-h-0 flex-1 flex-col">
+      <QuestionViewerHeader {...viewer.viewerHeader} onExit={onExit} />
+      <div className="min-h-0 flex-1">
+        <QuestionViewerBody {...viewer.viewerBody}>
+          <QuestionViewerBody.Main>
+            <QuestionMultipleChoice {...viewer.questionMultipleChoice} />
+          </QuestionViewerBody.Main>
+          <QuestionViewerBody.Aside tab="info" title="Explanation">
+            <QuestionExplanation {...viewer.questionExplanation} />
+            <QuestionLearningObjectivesTable
+              learningObjectives={viewer.learningObjectives}
+            />
+          </QuestionViewerBody.Aside>
+          <QuestionViewerBody.Aside tab="navigation" title="Questions" compact>
+            <QuestionNavigation {...viewer.navigation} />
+          </QuestionViewerBody.Aside>
+          <QuestionViewerBody.Aside tab="variants" title="Variants">
+            <QuestionVariantCards {...viewer.variants} />
+          </QuestionViewerBody.Aside>
+        </QuestionViewerBody>
+      </div>
+      <Modal {...viewer.annexModal}>
+        <QuestionAnnexViewer {...viewer.annexViewer} />
+      </Modal>
+    </div>
+  );
+};
+
 const ContentQuestionsPage: FC = () => {
   const { contentId } = Route.useParams();
   const { label } = contentLayoutRoute.useLoaderData();
-  const { questionBank, questions, annexes } = Route.useLoaderData();
+  const { questionViewer } = Route.useLoaderData();
+  const { questionBank, questions, annexes } = questionViewer;
   const { q } = Route.useSearch();
   const study = useDisclose();
   const actions = useDisclose();
   const actionsButton = useRef<HTMLButtonElement>(null);
   const actionsPanel = useRef<HTMLDivElement>(null);
-  const [viewerOpen, setViewerOpen] = useState(false);
+  const [initialQuestionId, setInitialQuestionId] = useState<string>();
   const [query, setQuery] = useState(q ?? "");
   const [showAnswers, setShowAnswers] = useState(false);
 
@@ -97,35 +166,14 @@ const ContentQuestionsPage: FC = () => {
   );
   const highlight = useMemo(() => query.replace(/\S+:\S+/g, ""), [query]);
 
-  const session = useQuestionsViewer({
-    questions: visibleQuestions,
-    annexes,
-    enabled: viewerOpen,
-  });
-  const currentQuestion = visibleQuestions[session.questionIndex];
-  const links = currentQuestion
-    ? [currentQuestion.chapterId, ...currentQuestion.learningObjectiveIds].map(
-        (id) => ({
-          label: id,
-          link: {
-            to: "/question-banks/$questionBank/content/$contentId" as const,
-            params: { questionBank, contentId: id },
-          },
-        }),
-      )
-    : [];
-
-  const openViewer = useCallback(
-    (id: string) => {
-      session.open(id);
-      setViewerOpen(true);
-    },
-    [session.open],
+  const visibleQuestionViewer = useMemo(
+    () => ({ ...questionViewer, questions: visibleQuestions }),
+    [questionViewer, visibleQuestions],
   );
 
-  const closeViewer = useCallback(() => {
-    setViewerOpen(false);
-  }, []);
+  const openViewer = useCallback((id: string) => setInitialQuestionId(id), []);
+
+  const closeViewer = useCallback(() => setInitialQuestionId(undefined), []);
   const dismissActions = useCallback(() => {
     if (!actions.isOpen) return;
     actions.close();
@@ -179,24 +227,13 @@ const ContentQuestionsPage: FC = () => {
     };
   }, [actions.isOpen, actions.close, dismissActions]);
 
-  if (viewerOpen) {
+  if (initialQuestionId) {
     return (
-      <div
-        data-content-question-viewer
-        className="flex min-h-0 flex-1 flex-col"
-      >
-        {session.viewer && currentQuestion && (
-          <QuestionViewer
-            {...session.viewer}
-            goBack={{ onClick: closeViewer }}
-            linkToQuestion={{
-              to: "/question-banks/$questionBank/questions/$question",
-              params: { questionBank, question: currentQuestion.id },
-            }}
-            information={{ ...session.viewer.information, links }}
-          />
-        )}
-      </div>
+      <ContentQuestionViewer
+        questionViewer={visibleQuestionViewer}
+        initialQuestionId={initialQuestionId}
+        onExit={closeViewer}
+      />
     );
   }
 

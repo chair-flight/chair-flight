@@ -2,7 +2,7 @@ import { getTestScore } from "../../../libs/core/tests/get-test-score";
 import { TestReviewer } from "../../../libs/ui/components/tests/test-reviewer";
 import { STORY_TEST_FINISHED } from "../-mock-data/design-system-mock-data";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const CHAPTERS = [
   { id: "050.01", text: "The atmosphere" },
@@ -25,7 +25,7 @@ const TEST = {
 };
 const RESULT = getTestScore(TEST);
 
-export const TestsTestReviewer: FC = () => (
+export const TestsTestReviewerStory: Story = () => (
   <StoryBlock title="Finished test">
     <div className="overflow-hidden rounded-lg border border-rule">
       <TestReviewer
@@ -38,3 +38,8 @@ export const TestsTestReviewer: FC = () => (
     </div>
   </StoryBlock>
 );
+
+TestsTestReviewerStory.title = "Test reviewer";
+TestsTestReviewerStory.about =
+  "The results and question filters of a finished test.";
+TestsTestReviewerStory.group = "Tests";

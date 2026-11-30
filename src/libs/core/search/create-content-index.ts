@@ -1,7 +1,7 @@
 import { countTemplateVariants } from "../question-templates/count-template-variants";
-import type { BlogPost } from "../content/blog-post";
-import type { ContentSearchIndex } from "../content/content-search-index";
-import type { QuestionBankIndex } from "../content/question-bank-index";
+import type { BlogPost } from "../schemas/blog-post";
+import type { ContentSearchIndex } from "../schemas/content-search-index";
+import type { QuestionBankIndex } from "../schemas/question-bank-index";
 
 export const createContentIndex = (
   questionBanks: readonly QuestionBankIndex[],

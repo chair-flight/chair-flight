@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NestedCheckboxSelect } from "../../../libs/ui/components/base/nested-checkbox-select";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ITEMS = [
   {
@@ -23,7 +23,7 @@ const ITEMS = [
   },
 ];
 
-export const BaseNestedCheckboxSelect: FC = () => {
+export const BaseNestedCheckboxSelectStory: Story = () => {
   const [values, setValues] = useState(["050.01", "050.01.01", "050.01.02"]);
 
   return (
@@ -39,3 +39,8 @@ export const BaseNestedCheckboxSelect: FC = () => {
     </StoryBlock>
   );
 };
+
+BaseNestedCheckboxSelectStory.title = "Nested checkbox select";
+BaseNestedCheckboxSelectStory.about =
+  "Parent checkboxes that expand to their children, with a mixed state.";
+BaseNestedCheckboxSelectStory.group = "Base";

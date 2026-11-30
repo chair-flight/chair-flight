@@ -1,9 +1,9 @@
 import { Button } from "../../../libs/ui/components/base/button";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseButton: FC = () => (
+export const BaseButtonStory: Story = () => (
   <div className="flex max-w-xl flex-col gap-8">
     <StoryBlock title="Variants">
       <div className="flex flex-wrap items-center gap-3">
@@ -37,3 +37,8 @@ export const BaseButton: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseButtonStory.title = "Button";
+BaseButtonStory.about =
+  "Outline and solid buttons with variants, sizes, and icons.";
+BaseButtonStory.group = "Base";

@@ -1,4 +1,4 @@
-import type { Test } from "./test.ts";
+import type { Test } from "../schemas/test.ts";
 
 export const getExamDeadline = (
   test: Pick<Test, "createdAtEpochMs" | "startedAtEpochMs" | "durationInMs">,

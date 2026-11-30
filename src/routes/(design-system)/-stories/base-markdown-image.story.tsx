@@ -1,7 +1,7 @@
 import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
 import { MarkdownImage } from "../../../libs/ui/components/base/markdown-image";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const PLAIN_HREF = "/content/annexes/atpl_a/APIJ.svg";
 
@@ -31,7 +31,7 @@ const ANNOTATED_HREF = buildAnnotatedAnnexHref({
   ],
 });
 
-export const BaseMarkdownImage: FC = () => (
+export const BaseMarkdownImageStory: Story = () => (
   <>
     <StoryBlock title="Small">
       <MarkdownImage href={PLAIN_HREF} size="sm" />
@@ -59,3 +59,8 @@ export const BaseMarkdownImage: FC = () => (
     </StoryBlock>
   </>
 );
+
+BaseMarkdownImageStory.title = "Markdown image";
+BaseMarkdownImageStory.about =
+  "An annex image as shown in markdown: sizes, annotations, clickable and missing states.";
+BaseMarkdownImageStory.group = "Base";

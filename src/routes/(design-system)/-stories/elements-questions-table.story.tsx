@@ -1,6 +1,6 @@
 import { QuestionsTable } from "../../../libs/ui/components/elements/questions-table";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ITEMS = [
   {
@@ -23,7 +23,7 @@ const ITEMS = [
   },
 ];
 
-export const ElementsQuestionsTable: FC = () => (
+export const ElementsQuestionsTableStory: Story = () => (
   <div className="flex flex-col gap-8">
     <StoryBlock title="Default">
       <div className="h-96">
@@ -47,3 +47,8 @@ export const ElementsQuestionsTable: FC = () => (
     </StoryBlock>
   </div>
 );
+
+ElementsQuestionsTableStory.title = "Questions table";
+ElementsQuestionsTableStory.about =
+  "Questions with censorable answers, highlight and filtering.";
+ElementsQuestionsTableStory.group = "Elements";

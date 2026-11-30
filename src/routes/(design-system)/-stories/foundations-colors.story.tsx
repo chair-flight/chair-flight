@@ -1,5 +1,5 @@
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const COLORS = [
   "canvas",
@@ -18,7 +18,7 @@ const COLORS = [
   "warning",
 ];
 
-export const FoundationsColors: FC = () => (
+export const FoundationsColorsStory: Story = () => (
   <StoryBlock title="Colour tokens">
     <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-3">
       {COLORS.map((name) => (
@@ -33,3 +33,7 @@ export const FoundationsColors: FC = () => (
     </div>
   </StoryBlock>
 );
+
+FoundationsColorsStory.title = "Colors";
+FoundationsColorsStory.about = "The colour tokens, switching with the theme.";
+FoundationsColorsStory.group = "Foundations";

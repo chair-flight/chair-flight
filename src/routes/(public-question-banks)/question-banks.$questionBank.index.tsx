@@ -2,7 +2,7 @@ import { createFileRoute, createLink } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getChapterSelection } from "../../libs/core/question-bank/get-chapter-selection";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { BackgroundForAirbus320QuestionBank } from "../../libs/ui/components/backgrounds/background-for-airbus-320-question-bank";

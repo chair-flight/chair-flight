@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { QuestionViewer } from "../../../libs/ui/components/elements/question-viewer";
 import { STORY_LINK, StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const ElementsQuestionViewer: FC = () => {
+export const ElementsQuestionViewerStory: Story = () => {
   const [tab, setTab] = useState<"question" | "explanation">("explanation");
   const [selectedOptionId, setSelectedOptionId] = useState<string>();
   const [shuffleCount, setShuffleCount] = useState(0);
@@ -71,3 +71,8 @@ export const ElementsQuestionViewer: FC = () => {
     </StoryBlock>
   );
 };
+
+ElementsQuestionViewerStory.title = "Question viewer";
+ElementsQuestionViewerStory.about =
+  "A question with optional navigation, explanation and variants.";
+ElementsQuestionViewerStory.group = "Elements";

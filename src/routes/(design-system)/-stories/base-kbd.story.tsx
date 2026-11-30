@@ -1,8 +1,8 @@
 import { Kbd } from "../../../libs/ui/components/base/kbd";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseKbd: FC = () => (
+export const BaseKbdStory: Story = () => (
   <StoryBlock title="Keyboard keys">
     <div className="flex items-center gap-1">
       <Kbd>↑</Kbd>
@@ -19,3 +19,7 @@ export const BaseKbd: FC = () => (
     </div>
   </StoryBlock>
 );
+
+BaseKbdStory.title = "Keyboard key";
+BaseKbdStory.about = "A key displayed in a keyboard shortcut.";
+BaseKbdStory.group = "Base";

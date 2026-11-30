@@ -1,68 +1,93 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getRandomId } from "../../libs/base/random";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { parseAnnexHref } from "../../libs/core/question-templates/parse-annotated-annex-href";
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
+import { useTabs } from "../../libs/ui/hooks/use-tabs";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
-} from "../../libs/core/content/question-bank-index";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/core/content/question-bank-raw-question-annex-annotation";
+} from "../../libs/core/schemas/question-bank-index";
+import type { QuestionBankName } from "../../libs/core/schemas/question-bank-name";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/core/schemas/question-bank-raw-question-annex-annotation";
 
-type Tab = "question" | "explanation";
+type Tab = "info" | "navigation" | "variants";
 type Result = "correct" | "wrong" | null;
 type Answer = string | null;
-type DrawingsMap = Record<string, Annotation[]>;
+
+const GRID_ROW_SIZE = 10;
 
 const initAnswers = (a: unknown[]) => Array.from(a, () => null);
 const initSeeds = (a: unknown[]) => Array.from(a, () => "K");
 const initVariants = (a: unknown[]) => Array.from(a, () => 1);
+const initFlags = (a: unknown[]) => Array.from(a, () => false);
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-const findQuestionIndex = (questions: QuestionBankQuestion[], id?: string) => {
-  const questionIndex = questions.findIndex((question) => question.id === id);
-  return Math.max(questionIndex, 0);
-};
+const findQuestionIndex = (questions: QuestionBankQuestion[], id?: string) =>
+  Math.max(
+    questions.findIndex((question) => question.id === id),
+    0,
+  );
 
-export const useQuestionsViewer = ({
-  questions,
-  annexes,
-  initialQuestionId,
-  enabled = true,
-}: {
-  questions: QuestionBankQuestion[];
-  annexes: QuestionBankAnnex[];
-  initialQuestionId?: string;
-  enabled?: boolean;
-}) => {
-  const initialQuestionIndex = findQuestionIndex(questions, initialQuestionId);
+export const useQuestionsViewer = (
+  {
+    questionViewer,
+    initialQuestionId,
+  }: {
+    questionViewer: {
+      questionBank: QuestionBankName;
+      contentChapter: string;
+      questions: QuestionBankQuestion[];
+      learningObjectives: { id: string; text: string }[];
+      annexes: QuestionBankAnnex[];
+    };
+    initialQuestionId?: string;
+  },
+  config: {
+    enableInformation: boolean;
+    enableNavigation: boolean;
+    enableShuffling: boolean;
+    enableFlags?: boolean;
+    enableLink?: boolean;
+    enableOpenQuestion?: boolean;
+  },
+) => {
+  const { questionBank, contentChapter, questions, annexes } = questionViewer;
+  const { enableInformation, enableNavigation, enableShuffling } = config;
+  const { enableFlags = false, enableLink = false } = config;
+  const { enableOpenQuestion = false } = config;
+
   const annexModal = useDisclose();
-  const [tab, setTab] = useState<Tab>("question");
+  const { currentTab, switchTo } = useTabs<Tab | undefined>(undefined);
+  const [questionIndex, setQuestionIndex] = useState(() =>
+    findQuestionIndex(questions, initialQuestionId),
+  );
   const [shakes, setShakes] = useState(0);
+  const [copied, setCopied] = useState(false);
   const [annexHref, setAnnexHref] = useState("");
-  const [drawingsByAnnex, setDrawingsByAnnex] = useState<DrawingsMap>({});
-  const [localOptionFocus, setLocalOptionFocus] = useState<number | null>(null);
-  const [questionIndex, setQuestionIndex] = useState(initialQuestionIndex);
+  const [drawingsByAnnex, setDrawingsByAnnex] = useState<
+    Record<string, Annotation[]>
+  >({});
+  const [optionFocus, setOptionFocus] = useState<number | null>(null);
+  const [optionFocusQuestion, setOptionFocusQuestion] = useState(0);
   const [seeds, setSeeds] = useState<string[]>(() => initSeeds(questions));
-  const [answers, setAnswers] = useState<Answer[]>(initAnswers(questions));
-  const [results, setResults] = useState<Result[]>(initAnswers(questions));
-  const [variants, setVariants] = useState<number[]>(initVariants(questions));
+  const [variants, setVariants] = useState<number[]>(() =>
+    initVariants(questions),
+  );
+  const [answers, setAnswers] = useState<Answer[]>(() =>
+    initAnswers(questions),
+  );
+  const [results, setResults] = useState<Result[]>(() =>
+    initAnswers(questions),
+  );
+  const [flags, setFlags] = useState<boolean[]>(() => initFlags(questions));
 
   const bankQuestion = questions[questionIndex];
-  const currentQuestionId = bankQuestion?.id;
-  const previousQuestionId = useRef(currentQuestionId);
   const seed = seeds[questionIndex] ?? "K";
-  const selectedOptionId = answers[questionIndex] ?? null;
   const variant = variants[questionIndex] ?? 1;
+  const selectedOptionId = answers[questionIndex] ?? null;
   const variantCount = bankQuestion?.numberOfVariants ?? 0;
 
   const questionAnnexHrefs = useMemo(() => {
@@ -83,36 +108,30 @@ export const useQuestionsViewer = ({
     });
   }, [bankQuestion, questionAnnexHrefs, seed, variant]);
 
-  const hasOptionFocus = localOptionFocus !== null;
   const lastOptionIndex = (generatedQuestion?.options.length ?? 0) - 1;
-  const optionNavigationEnabled = !selectedOptionId && lastOptionIndex >= 0;
+  const optionNavigationEnabled =
+    currentTab !== "navigation" && !selectedOptionId && lastOptionIndex >= 0;
+  const gridNavigationEnabled = enableNavigation && currentTab === "navigation";
   const focusedOption =
-    localOptionFocus === null || lastOptionIndex < 0
+    optionFocus === null
       ? undefined
-      : Math.min(localOptionFocus, lastOptionIndex);
+      : optionFocusQuestion === questionIndex
+        ? Math.min(optionFocus, Math.max(lastOptionIndex, 0))
+        : 0;
 
   const showQuestionOnMobile = useCallback(() => {
-    if (!isDesktop()) setTab("question");
-  }, []);
+    if (!isDesktop()) switchTo(undefined);
+  }, [switchTo]);
 
-  const onTabChange = useCallback((nextTab: Tab) => {
-    setTab(nextTab);
-  }, []);
+  const toggleTab = useCallback(
+    (tab: Tab) => switchTo(currentTab === tab ? undefined : tab),
+    [currentTab, switchTo],
+  );
 
-  const toggleExplanation = useCallback(() => {
-    setTab((previous) =>
-      previous === "question" ? "explanation" : "question",
-    );
-  }, []);
-
-  const clearAnswer = useCallback(() => {
-    setAnswers((previous) => previous.with(questionIndex, null));
-    setResults((previous) => previous.with(questionIndex, null));
-  }, [questionIndex]);
-
-  const open = useCallback(
-    (id: string) => setQuestionIndex(findQuestionIndex(questions, id)),
-    [questions],
+  const toggleInfo = useCallback(() => toggleTab("info"), [toggleTab]);
+  const toggleNavigation = useCallback(
+    () => toggleTab("navigation"),
+    [toggleTab],
   );
 
   const goToQuestion = useCallback(
@@ -123,15 +142,30 @@ export const useQuestionsViewer = ({
     [questions.length],
   );
 
-  const onNavigation = useCallback(
-    (target: number | "next" | "previous") => {
-      if (typeof target === "number") return goToQuestion(target);
-      goToQuestion(questionIndex + (target === "next" ? 1 : -1));
+  const selectQuestion = useCallback(
+    (index: number) => {
+      goToQuestion(index);
+      showQuestionOnMobile();
     },
+    [goToQuestion, showQuestionOnMobile],
+  );
+
+  const previousQuestion = useCallback(
+    () => goToQuestion(questionIndex - 1),
     [goToQuestion, questionIndex],
   );
 
-  const onVariantChange = useCallback(
+  const nextQuestion = useCallback(
+    () => goToQuestion(questionIndex + 1),
+    [goToQuestion, questionIndex],
+  );
+
+  const clearAnswer = useCallback(() => {
+    setAnswers((previous) => previous.with(questionIndex, null));
+    setResults((previous) => previous.with(questionIndex, null));
+  }, [questionIndex]);
+
+  const changeVariant = useCallback(
     (nextVariant: number) => {
       setVariants((previous) => previous.with(questionIndex, nextVariant));
       clearAnswer();
@@ -157,7 +191,7 @@ export const useQuestionsViewer = ({
     [bankQuestion, questionIndex, clearAnswer, showQuestionOnMobile],
   );
 
-  const onShuffle = useCallback(() => {
+  const shuffleQuestion = useCallback(() => {
     const randomVariant = 1 + Math.floor(Math.random() * variantCount);
     reshuffle(variantCount > 0 ? randomVariant : 1);
   }, [reshuffle, variantCount]);
@@ -166,7 +200,21 @@ export const useQuestionsViewer = ({
     reshuffle(variantCount > 0 ? (variant % variantCount) + 1 : 1);
   }, [reshuffle, variant, variantCount]);
 
-  const onOptionClick = useCallback(
+  const toggleFlag = useCallback(() => {
+    setFlags((previous) =>
+      previous.with(questionIndex, !previous[questionIndex]),
+    );
+  }, [questionIndex]);
+
+  const copyLink = useCallback(() => {
+    if (!bankQuestion) return;
+    const path = `/question-banks/${questionBank}/questions/${bankQuestion.id}`;
+    navigator.clipboard.writeText(`${window.location.origin}${path}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }, [questionBank, bankQuestion]);
+
+  const selectOption = useCallback(
     (optionId: string) => {
       const correct = optionId === generatedQuestion?.correctOptionId;
       setAnswers((previous) => previous.with(questionIndex, optionId));
@@ -181,26 +229,22 @@ export const useQuestionsViewer = ({
     (index: number) => {
       const option = generatedQuestion?.options[index];
       if (!option || selectedOptionId) return;
-      onOptionClick(option.id);
+      selectOption(option.id);
     },
-    [generatedQuestion, selectedOptionId, onOptionClick],
+    [generatedQuestion, selectedOptionId, selectOption],
   );
 
   const moveOptionFocus = useCallback(
     (offset: number) => {
-      if (lastOptionIndex < 0) return;
       const next =
         focusedOption === undefined
           ? 0
           : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
-      setLocalOptionFocus(next);
+      setOptionFocus(next);
+      setOptionFocusQuestion(questionIndex);
     },
-    [focusedOption, lastOptionIndex],
+    [focusedOption, lastOptionIndex, questionIndex],
   );
-
-  const selectFocusedOption = useCallback(() => {
-    if (focusedOption !== undefined) selectOptionByIndex(focusedOption);
-  }, [focusedOption, selectOptionByIndex]);
 
   const onAnnexClick = useCallback(
     (href: string) => {
@@ -218,12 +262,157 @@ export const useQuestionsViewer = ({
     [bankQuestion, annexHref],
   );
 
+  const shortcutShuffle = useCallback(() => {
+    if (!enableShuffling) return;
+    shuffleQuestion();
+  }, [enableShuffling, shuffleQuestion]);
+
+  const shortcutNextVariant = useCallback(() => {
+    if (!enableShuffling) return;
+    shuffleNextVariant();
+  }, [enableShuffling, shuffleNextVariant]);
+
+  const shortcutNavigation = useCallback(() => {
+    if (!enableNavigation) return;
+    toggleNavigation();
+  }, [enableNavigation, toggleNavigation]);
+
+  const shortcutInformation = useCallback(() => {
+    if (!enableInformation) return;
+    toggleInfo();
+  }, [enableInformation, toggleInfo]);
+
+  const shortcutFlag = useCallback(() => {
+    if (!enableFlags) return;
+    toggleFlag();
+  }, [enableFlags, toggleFlag]);
+
+  const shortcutOption1 = useCallback(
+    () => selectOptionByIndex(0),
+    [selectOptionByIndex],
+  );
+  const shortcutOption2 = useCallback(
+    () => selectOptionByIndex(1),
+    [selectOptionByIndex],
+  );
+  const shortcutOption3 = useCallback(
+    () => selectOptionByIndex(2),
+    [selectOptionByIndex],
+  );
+  const shortcutOption4 = useCallback(
+    () => selectOptionByIndex(3),
+    [selectOptionByIndex],
+  );
+
+  const shortcutArrowUp = useCallback(() => {
+    if (gridNavigationEnabled)
+      return goToQuestion(questionIndex - GRID_ROW_SIZE);
+    if (!optionNavigationEnabled) return;
+    moveOptionFocus(-1);
+  }, [
+    gridNavigationEnabled,
+    goToQuestion,
+    questionIndex,
+    optionNavigationEnabled,
+    moveOptionFocus,
+  ]);
+
+  const shortcutArrowDown = useCallback(() => {
+    if (gridNavigationEnabled)
+      return goToQuestion(questionIndex + GRID_ROW_SIZE);
+    if (!optionNavigationEnabled) return;
+    moveOptionFocus(1);
+  }, [
+    gridNavigationEnabled,
+    goToQuestion,
+    questionIndex,
+    optionNavigationEnabled,
+    moveOptionFocus,
+  ]);
+
+  const shortcutArrowLeft = useCallback(() => {
+    if (!enableNavigation) return;
+    previousQuestion();
+  }, [enableNavigation, previousQuestion]);
+
+  const shortcutArrowRight = useCallback(() => {
+    if (!enableNavigation) return;
+    nextQuestion();
+  }, [enableNavigation, nextQuestion]);
+
+  const shortcutEnter = useCallback(() => {
+    if (!optionNavigationEnabled || focusedOption === undefined) return;
+    selectOptionByIndex(focusedOption);
+  }, [optionNavigationEnabled, focusedOption, selectOptionByIndex]);
+
+  const shortcuts = useMemo(
+    () => ({
+      r: shortcutShuffle,
+      v: shortcutNextVariant,
+      n: shortcutNavigation,
+      i: shortcutInformation,
+      e: shortcutInformation,
+      f: shortcutFlag,
+      "1": shortcutOption1,
+      "2": shortcutOption2,
+      "3": shortcutOption3,
+      "4": shortcutOption4,
+      arrowup: shortcutArrowUp,
+      arrowdown: shortcutArrowDown,
+      arrowleft: shortcutArrowLeft,
+      arrowright: shortcutArrowRight,
+      enter: shortcutEnter,
+      " ": shortcutEnter,
+    }),
+    [
+      shortcutShuffle,
+      shortcutNextVariant,
+      shortcutNavigation,
+      shortcutInformation,
+      shortcutFlag,
+      shortcutOption1,
+      shortcutOption2,
+      shortcutOption3,
+      shortcutOption4,
+      shortcutArrowUp,
+      shortcutArrowDown,
+      shortcutArrowLeft,
+      shortcutArrowRight,
+      shortcutEnter,
+    ],
+  );
+
+  const learningObjectives = useMemo(() => {
+    if (!bankQuestion) return [];
+    const ids = [contentChapter, ...bankQuestion.learningObjectiveIds];
+    return ids.map((id) => ({
+      id,
+      text: questionViewer.learningObjectives.find((item) => item.id === id)
+        ?.text,
+      link: {
+        to: "/question-banks/$questionBank/content/$contentId" as const,
+        params: { questionBank, contentId: id },
+      },
+    }));
+  }, [bankQuestion, contentChapter, questionBank, questionViewer]);
+
+  const navigationItems = useMemo(
+    () =>
+      questions.map((question, index) => ({
+        id: question.id,
+        status: results[index] ?? ("unanswered" as const),
+        flagged: flags[index],
+      })),
+    [questions, results, flags],
+  );
+
   useEffect(() => {
     setDrawingsByAnnex({});
     setSeeds(initSeeds(questions));
     setVariants(initVariants(questions));
     setAnswers(initAnswers(questions));
     setResults(initAnswers(questions));
+    setFlags(initFlags(questions));
     setQuestionIndex(findQuestionIndex(questions, initialQuestionId));
   }, [questions, initialQuestionId]);
 
@@ -231,93 +420,80 @@ export const useQuestionsViewer = ({
     annexModal.close();
   }, [questionIndex, annexModal.close]);
 
-  useLayoutEffect(() => {
-    const previous = previousQuestionId.current;
-    previousQuestionId.current = currentQuestionId;
-    if (hasOptionFocus && currentQuestionId && previous !== currentQuestionId) {
-      setLocalOptionFocus(0);
-    }
-  }, [currentQuestionId, hasOptionFocus]);
+  useKeyboardShortcuts(shortcuts);
 
-  useKeyboardShortcuts(
-    enabled && generatedQuestion
-      ? {
-          r: onShuffle,
-          v: shuffleNextVariant,
-          i: toggleExplanation,
-          "1": () => selectOptionByIndex(0),
-          "2": () => selectOptionByIndex(1),
-          "3": () => selectOptionByIndex(2),
-          "4": () => selectOptionByIndex(3),
-          arrowup: optionNavigationEnabled
-            ? () => moveOptionFocus(-1)
-            : undefined,
-          arrowdown: optionNavigationEnabled
-            ? () => moveOptionFocus(1)
-            : undefined,
-          enter:
-            optionNavigationEnabled && focusedOption !== undefined
-              ? selectFocusedOption
-              : undefined,
-          arrowleft: () => goToQuestion(questionIndex - 1),
-          arrowright: () => goToQuestion(questionIndex + 1),
-        }
-      : {},
-  );
-
-  if (!bankQuestion || !generatedQuestion) {
-    return { questionIndex, open, viewer: null };
-  }
-
-  const viewer = {
-    tab,
-    onTabChange,
-    onAnnexClick,
-    shuffle: { onShuffle, count: shakes },
-    navigation: {
-      currentQuestionIndex: questionIndex,
-      totalQuestions: questions.length,
-      statuses: questions.map(
-        (_, index) => results[index] ?? ("unanswered" as const),
-      ),
-      onNavigation,
+  return {
+    questionIndex,
+    viewerHeader: {
+      title: bankQuestion?.id,
+      openQuestion:
+        enableOpenQuestion && bankQuestion
+          ? {
+              to: "/question-banks/$questionBank/questions/$question" as const,
+              params: { questionBank, question: bankQuestion.id },
+            }
+          : undefined,
+      link: enableLink ? { copied, onCopy: copyLink } : undefined,
+      shuffle: enableShuffling
+        ? { count: shakes, onShuffle: shuffleQuestion }
+        : undefined,
+      flag: enableFlags
+        ? { flagged: flags[questionIndex] ?? false, onToggle: toggleFlag }
+        : undefined,
+      infoPanel: enableInformation
+        ? { open: currentTab === "info", onToggle: toggleInfo }
+        : undefined,
+      questionNavigation: enableNavigation
+        ? {
+            currentIndex: questionIndex,
+            total: questions.length,
+            open: currentTab === "navigation",
+            onToggle: toggleNavigation,
+            onPrevious: previousQuestion,
+            onNext: nextQuestion,
+          }
+        : undefined,
     },
-    information: {
-      explanation: generatedQuestion.explanation,
-      variants: {
-        items: bankQuestion.previews.map((preview, index) => ({
-          variant: index + 1,
-          question: preview.question,
-          correctText: preview.answer,
-        })),
-        selectedVariant: variant,
-        onVariantChange,
-      },
-    },
-    question: {
-      title: bankQuestion.id,
-      question: generatedQuestion.question,
-      options: generatedQuestion.options,
-      annexes: generatedQuestion.annexes,
+    viewerBody: { currentTab, onTabChange: switchTo },
+    questionMultipleChoice: {
+      title: bankQuestion?.id,
+      question: generatedQuestion?.question ?? "",
+      options: generatedQuestion?.options ?? [],
+      annexes: generatedQuestion?.annexes,
       selectedOptionId: selectedOptionId ?? undefined,
       focusedOptionIndex: focusedOption,
-      correctOptionId: generatedQuestion.correctOptionId,
+      correctOptionId: generatedQuestion?.correctOptionId,
       showResult: Boolean(selectedOptionId),
       disabled: Boolean(selectedOptionId),
-      onOptionClick,
+      flagged: flags[questionIndex] ?? false,
+      onOptionClick: selectOption,
       onAnnexClick,
     },
-    annexModal: {
-      open: annexModal.isOpen,
-      onClose: annexModal.close,
+    questionExplanation: {
+      explanation: generatedQuestion?.explanation,
+      onAnnexClick,
     },
+    learningObjectives,
+    navigation: {
+      items: navigationItems,
+      currentIndex: questionIndex,
+      onSelect: selectQuestion,
+    },
+    variants: {
+      variants: (bankQuestion?.previews ?? []).map((preview, index) => ({
+        variant: index + 1,
+        question: preview.question,
+        answer: preview.answer,
+      })),
+      selectedVariant: variant,
+      onVariantChange: changeVariant,
+    },
+    annexModal: { open: annexModal.isOpen, onClose: annexModal.close },
     annexViewer: {
       ...parseAnnexHref(annexHref),
-      drawings: drawingsByAnnex[`${bankQuestion.id}|${annexHref}`],
+      drawings: drawingsByAnnex[`${bankQuestion?.id}|${annexHref}`],
       onDrawingsChange,
       onClose: annexModal.close,
     },
   };
-
-  return { questionIndex, open, viewer };
 };

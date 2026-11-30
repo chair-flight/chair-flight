@@ -1,10 +1,10 @@
 import { Highlight } from "../../../libs/ui/components/base/highlight";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const TEXT = "Checking the hydraulic pressure after the engines are started.";
 
-export const BaseHighlight: FC = () => (
+export const BaseHighlightStory: Story = () => (
   <div className="grid gap-6">
     <StoryBlock title="Exact words">
       <p className="m-0 text-sm">
@@ -28,3 +28,7 @@ export const BaseHighlight: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseHighlightStory.title = "Highlight";
+BaseHighlightStory.about = "Text with the matching search words marked.";
+BaseHighlightStory.group = "Base";

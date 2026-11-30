@@ -5,6 +5,7 @@ import { cn } from "../../utils/cn";
 import { ButtonIcon } from "../base/button-icon";
 import { Markdown } from "../base/markdown";
 import { Modal } from "../base/modal";
+import { QuestionMultipleChoice } from "../base/question-multiple-choice";
 import { Toaster } from "../base/toaster";
 import { Tooltip } from "../base/tooltip";
 import { ChevronLeftIcon } from "../icons/chevron-left-icon";
@@ -16,7 +17,6 @@ import { LogOutIcon } from "../icons/log-out-icon";
 import { NavModeIcon } from "../icons/nav-mode-icon";
 import { RefreshIcon } from "../icons/refresh-icon";
 import { QuestionAnnexViewer } from "./question-annex-viewer";
-import { QuestionMultipleChoice } from "./question-multiple-choice";
 import type { LinkProps } from "@tanstack/react-router";
 import type { ComponentProps, CSSProperties, FC } from "react";
 

@@ -2,15 +2,15 @@ import { useState } from "react";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/core/content/question-bank-raw-question-annex-annotation";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/core/schemas/question-bank-raw-question-annex-annotation";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ANNOTATIONS: Annotation[] = [
   { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
   { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
 ];
 
-export const ElementsQuestionAnnexViewer: FC = () => {
+export const ElementsQuestionAnnexViewerStory: Story = () => {
   const [editable, setEditable] = useState(true);
   const [drawings, setDrawings] = useState<Annotation[]>([]);
 
@@ -39,3 +39,8 @@ export const ElementsQuestionAnnexViewer: FC = () => {
     </StoryBlock>
   );
 };
+
+ElementsQuestionAnnexViewerStory.title = "Question annex viewer";
+ElementsQuestionAnnexViewerStory.about =
+  "The annex viewer: fit, zoom and drawing tools.";
+ElementsQuestionAnnexViewerStory.group = "Elements";

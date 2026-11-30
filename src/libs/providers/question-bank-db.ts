@@ -1,7 +1,7 @@
 import { getQuestionBankIndexFromRaw } from "../core/question-bank/get-question-bank-index-from-raw.ts";
-import type { QuestionBankFile } from "../core/content/question-bank-file.ts";
-import type { QuestionBankIndex } from "../core/content/question-bank-index.ts";
-import type { QuestionBankName } from "../core/content/question-bank-name.ts";
+import type { QuestionBankFile } from "../core/schemas/question-bank-file.ts";
+import type { QuestionBankIndex } from "../core/schemas/question-bank-index.ts";
+import type { QuestionBankName } from "../core/schemas/question-bank-name.ts";
 
 const INDEXES = import.meta.glob<QuestionBankFile>(
   "/generated/question-banks/*/index.json",

@@ -4,9 +4,9 @@ import {
   STORY_LEARNING_OBJECTIVES,
 } from "../-mock-data/design-system-mock-data";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const ElementsLearningObjectivesTable: FC = () => (
+export const ElementsLearningObjectivesTableStory: Story = () => (
   <div className="flex flex-col gap-8">
     <StoryBlock title="Default">
       <div className="h-96">
@@ -37,3 +37,8 @@ export const ElementsLearningObjectivesTable: FC = () => (
     </StoryBlock>
   </div>
 );
+
+ElementsLearningObjectivesTableStory.title = "Learning objectives table";
+ElementsLearningObjectivesTableStory.about =
+  "Learning objectives as a collapsible, searchable tree.";
+ElementsLearningObjectivesTableStory.group = "Elements";

@@ -5,9 +5,9 @@ import { HelpIcon } from "../../../libs/ui/components/icons/help-icon";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const ContainersApp: FC = () => (
+export const ContainersAppStory: Story = () => (
   <>
     <StoryBlock title="Default">
       <div
@@ -42,3 +42,8 @@ export const ContainersApp: FC = () => (
     </StoryBlock>
   </>
 );
+
+ContainersAppStory.title = "App";
+ContainersAppStory.about =
+  "The sidebar, header and scrolling main area around every module.";
+ContainersAppStory.group = "Containers";

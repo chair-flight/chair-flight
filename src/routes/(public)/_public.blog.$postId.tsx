@@ -9,7 +9,7 @@ import { AirplaneCessna172 } from "../../libs/ui/components/outlines/airplane-ce
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
-import type { BlogPost } from "../../libs/core/content/blog-post";
+import type { BlogPost } from "../../libs/core/schemas/blog-post";
 
 const ButtonLink = createLink(Button);
 

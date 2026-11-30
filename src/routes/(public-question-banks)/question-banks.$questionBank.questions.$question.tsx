@@ -1,15 +1,21 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { z } from "zod/mini";
-import { formatQuestionPreviewAsMarkdown } from "../../libs/base/format-values";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { Modal } from "../../libs/ui/components/base/modal";
+import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
+import { QuestionLearningObjectivesTable } from "../../libs/ui/components/base/question-learning-objectives-table";
+import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
+import { QuestionVariantCards } from "../../libs/ui/components/base/question-variant-cards";
+import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
+import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { Public } from "../../libs/ui/components/containers/public";
-import { QuestionViewer } from "../../libs/ui/components/elements/question-viewer";
+import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
-import { useQuestionViewer } from "../-hooks/use-question-viewer";
+import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
 import type { FC } from "react";
 
 const paramsSchema = z.object({
@@ -35,57 +41,20 @@ const getQuestionPageData = createServerFn({ method: "GET" })
 
     const annexIds = getQuestionAnnexIds(question);
     const annexes = index.annexes.filter((a) => annexIds.includes(a.id));
-
-    const subjectLink = {
-      label: subject.id,
-      text: subject.shortName,
-      link: {
-        to: "/question-banks/$questionBank/content/$contentId" as const,
-        params: { questionBank, contentId: subject.id },
-      },
-    };
-
-    const chapterLink = {
-      label: chapter.id,
-      text: chapter.title,
-      link: {
-        to: "/question-banks/$questionBank/content/$contentId" as const,
-        params: { questionBank, contentId: chapter.id },
-      },
-    };
-
-    const learningObjectivesLinks = question.learningObjectiveIds.map((id) => ({
-      label: id,
+    const learningObjectives = question.learningObjectiveIds.map((id) => ({
+      id,
       text: index.learningObjectivesMap.get(id)?.text ?? "",
-      link: {
-        to: "/question-banks/$questionBank/content/$contentId" as const,
-        params: { questionBank, contentId: id },
-      },
-    }));
-
-    const informationLinks = [
-      questionBank === "ppl_a" ? subjectLink : chapterLink,
-      ...learningObjectivesLinks,
-    ];
-
-    const relatedQuestionLinks = question.relatedQuestionIds.map((id) => ({
-      label: id,
-      text: formatQuestionPreviewAsMarkdown(
-        index.questionsMap.get(id)?.previews[0],
-      ),
-      link: {
-        to: "/question-banks/$questionBank/questions/$question" as const,
-        params: { questionBank, question: id },
-      },
     }));
 
     return {
-      questionBank,
       shortTitle: index.shortTitle,
-      question,
-      annexes,
-      informationLinks,
-      relatedQuestionLinks,
+      questionViewer: {
+        questionBank,
+        contentChapter: questionBank === "ppl_a" ? subject.id : chapter.id,
+        questions: [question],
+        learningObjectives,
+        annexes,
+      },
       breadcrumbs: [
         {
           label: index.shortTitle,
@@ -113,6 +82,12 @@ const QuestionPage: FC = () => {
   const data = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate();
+  const viewer = useQuestionsViewer(data, {
+    enableInformation: true,
+    enableNavigation: false,
+    enableShuffling: true,
+    enableLink: true,
+  });
 
   useEffect(() => {
     if (!search.breadcrumbs) return;
@@ -123,45 +98,30 @@ const QuestionPage: FC = () => {
     });
   }, [search.breadcrumbs, navigate]);
 
-  const onVariantChange = useCallback(
-    (variant: number) =>
-      navigate({
-        to: ".",
-        search: (previous) => ({ ...previous, variant }),
-        replace: true,
-      }),
-    [navigate],
-  );
-
-  const onSeedChange = useCallback(
-    (seed: string) =>
-      navigate({
-        to: ".",
-        search: (previous) => ({ ...previous, seed }),
-        replace: true,
-      }),
-    [navigate],
-  );
-
-  const { viewer } = useQuestionViewer({
-    question: data.question,
-    annexes: data.annexes,
-    seed: search.seed,
-    variant: search.variant,
-    onVariantChange,
-    onSeedChange,
-  });
-
   return (
     <Public.Main className="overflow-y-hidden!">
-      <QuestionViewer
-        {...viewer}
-        information={{
-          ...viewer.information,
-          links: data.informationLinks,
-          relatedQuestions: data.relatedQuestionLinks,
-        }}
-      />
+      <div className="flex h-full min-h-0 flex-col">
+        <QuestionViewerHeader {...viewer.viewerHeader} />
+        <div className="min-h-0 flex-1">
+          <QuestionViewerBody {...viewer.viewerBody}>
+            <QuestionViewerBody.Main>
+              <QuestionMultipleChoice {...viewer.questionMultipleChoice} />
+            </QuestionViewerBody.Main>
+            <QuestionViewerBody.Aside tab="info" title="Explanation">
+              <QuestionExplanation {...viewer.questionExplanation} />
+              <QuestionLearningObjectivesTable
+                learningObjectives={viewer.learningObjectives}
+              />
+            </QuestionViewerBody.Aside>
+            <QuestionViewerBody.Aside tab="variants" title="Variants">
+              <QuestionVariantCards {...viewer.variants} />
+            </QuestionViewerBody.Aside>
+          </QuestionViewerBody>
+        </div>
+      </div>
+      <Modal {...viewer.annexModal}>
+        <QuestionAnnexViewer {...viewer.annexViewer} />
+      </Modal>
     </Public.Main>
   );
 };
@@ -171,14 +131,6 @@ export const Route = createFileRoute(
 )({
   component: QuestionPage,
   validateSearch: z.object({
-    variant: z._default(
-      z.catch(
-        z.coerce.number().check(z.refine(Number.isInteger), z.minimum(1)),
-        1,
-      ),
-      1,
-    ),
-    seed: z._default(z.optional(z.string()), "default"),
     breadcrumbs: z.catch(
       z.optional(
         z.array(
@@ -210,6 +162,6 @@ export const Route = createFileRoute(
   },
   head: ({ loaderData }) =>
     buildPageHead({
-      title: `${loaderData?.question.id} · ${loaderData?.shortTitle}`,
+      title: `${loaderData?.questionViewer.questions[0].id} · ${loaderData?.shortTitle}`,
     }),
 });

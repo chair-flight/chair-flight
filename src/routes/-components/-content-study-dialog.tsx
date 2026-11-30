@@ -13,8 +13,8 @@ import type { FC } from "react";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
-} from "../../libs/core/content/question-bank-index";
-import type { QuestionBankName } from "../../libs/core/content/question-bank-name";
+} from "../../libs/core/schemas/question-bank-index";
+import type { QuestionBankName } from "../../libs/core/schemas/question-bank-name";
 
 const MAX_TEST_QUESTIONS = 200;
 

@@ -1,8 +1,8 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
 import { createTestQuestion } from "./create-test-question.ts";
-import type { QuestionBankName } from "../content/question-bank-name.ts";
-import type { QuestionBankRawQuestionTemplate } from "../content/question-bank-raw-question-template.ts";
-import type { Test } from "./test.ts";
+import type { QuestionBankName } from "../schemas/question-bank-name.ts";
+import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
+import type { Test } from "../schemas/test.ts";
 
 export const createTest = ({
   questionBank,

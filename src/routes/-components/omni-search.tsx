@@ -2,7 +2,7 @@ import { isMatch, useMatches, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { searchContentIndex } from "../../libs/core/search/search-content-index";
 import { getContentSearchIndex } from "../../libs/providers/content-search-index";
 import { Modal } from "../../libs/ui/components/base/modal";

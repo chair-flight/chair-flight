@@ -1,4 +1,4 @@
-import type { Test } from "./test.ts";
+import type { Test } from "../schemas/test.ts";
 
 export const getTestScore = (test: Test) => {
   const correctAnswers = test.questions.filter(

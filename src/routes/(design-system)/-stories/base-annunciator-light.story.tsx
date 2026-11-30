@@ -1,8 +1,8 @@
 import { AnnunciatorLight } from "../../../libs/ui/components/base/annunciator-light";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseAnnunciatorLight: FC = () => (
+export const BaseAnnunciatorLightStory: Story = () => (
   <StoryBlock title="Examples">
     <div className="flex flex-wrap items-center gap-4">
       <AnnunciatorLight label="LOW/PRESSURE" colour="amber" />
@@ -13,3 +13,8 @@ export const BaseAnnunciatorLight: FC = () => (
     </div>
   </StoryBlock>
 );
+
+BaseAnnunciatorLightStory.title = "Annunciator light";
+BaseAnnunciatorLightStory.about =
+  "A lit cockpit light, one or two lines, in five colours.";
+BaseAnnunciatorLightStory.group = "Base";

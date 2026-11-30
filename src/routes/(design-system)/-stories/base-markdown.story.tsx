@@ -1,7 +1,7 @@
 import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
 import { Markdown } from "../../../libs/ui/components/base/markdown";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ANNOTATED_HREF = buildAnnotatedAnnexHref({
   href: "/content/annexes/atpl_a/APIJ.svg",
@@ -81,7 +81,7 @@ const IMAGES = `
 ![Plain image](/content/annexes/atpl_a/APIJ.svg)
 `;
 
-export const BaseMarkdown: FC = () => (
+export const BaseMarkdownStory: Story = () => (
   <div className="flex max-w-2xl flex-col gap-8">
     <StoryBlock title="Text">
       <Markdown>{TEXT}</Markdown>
@@ -115,3 +115,7 @@ export const BaseMarkdown: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseMarkdownStory.title = "Markdown";
+BaseMarkdownStory.about = "Rendered markdown for trusted content.";
+BaseMarkdownStory.group = "Base";

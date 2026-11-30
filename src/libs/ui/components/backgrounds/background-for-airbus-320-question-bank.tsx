@@ -13,7 +13,8 @@ export const BackgroundForAirbus320QuestionBank: FC<{
       className={cn(
         "absolute inset-0 text-accent opacity-80",
         "mask-[radial-gradient(ellipse_at_50%_48%,transparent_20%,#000_85%)]",
-        "bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-size-[80px_80px] bg-position-[40px_40px]",
+        "bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)]",
+        "bg-size-[80px_80px] bg-position-[40px_40px]",
       )}
     >
       <svg

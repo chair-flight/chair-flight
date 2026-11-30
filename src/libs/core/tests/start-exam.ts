@@ -1,4 +1,4 @@
-import type { Test } from "./test.ts";
+import type { Test } from "../schemas/test.ts";
 
 export const startExam = (test: Test): Test => {
   if (test.mode !== "exam" || test.status !== "created") return test;

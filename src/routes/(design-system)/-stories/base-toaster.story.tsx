@@ -1,9 +1,9 @@
 import { Button } from "../../../libs/ui/components/base/button";
 import { Toaster } from "../../../libs/ui/components/base/toaster";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseToaster: FC = () => (
+export const BaseToasterStory: Story = () => (
   <>
     <StoryBlock title="Example toasts">
       <div className="flex flex-wrap items-center gap-3">
@@ -33,3 +33,8 @@ export const BaseToaster: FC = () => (
     </StoryBlock>
   </>
 );
+
+BaseToasterStory.title = "Toaster";
+BaseToasterStory.about =
+  "A short message that appears at the bottom and clears itself.";
+BaseToasterStory.group = "Base";

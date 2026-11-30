@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getLearningObjectiveQuestionCounts } from "../../libs/core/question-bank/get-learning-objective-question-counts";
 import { filterLearningObjectiveIds } from "../../libs/core/search/filter-learning-objective-ids";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";

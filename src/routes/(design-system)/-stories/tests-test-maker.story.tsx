@@ -3,10 +3,10 @@ import { TestMaker } from "../../../libs/ui/components/tests/test-maker";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_SUBJECTS } from "../-mock-data/design-system-mock-data";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
 import type { TestMakerConfig } from "../../../libs/ui/components/tests/test-maker";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const TestsTestMaker: FC = () => {
+export const TestsTestMakerStory: Story = () => {
   const [config, setConfig] = useState<TestMakerConfig>();
 
   return (
@@ -34,3 +34,8 @@ export const TestsTestMaker: FC = () => {
     </StoryBlock>
   );
 };
+
+TestsTestMakerStory.title = "Test maker";
+TestsTestMakerStory.about =
+  "The form that configures a new test: mode, subject, chapters, size.";
+TestsTestMakerStory.group = "Tests";

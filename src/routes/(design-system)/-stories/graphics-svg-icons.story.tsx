@@ -1,6 +1,7 @@
 import { cn } from "../../../libs/ui/utils/cn";
 import { StoryBlock } from "./story-block";
 import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ICON_MODULES = import.meta.glob<Record<string, FC<{ size?: number }>>>(
   [
@@ -14,7 +15,7 @@ const ICONS = Object.values(ICON_MODULES)
   .flatMap((module) => Object.entries(module))
   .toSorted(([first], [second]) => first.localeCompare(second));
 
-export const GraphicsSvgIcons: FC = () => (
+export const GraphicsSvgIconsStory: Story = () => (
   <StoryBlock title="Icon library">
     <div className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
       {ICONS.map(([name, Icon]) => (
@@ -34,3 +35,7 @@ export const GraphicsSvgIcons: FC = () => (
     </div>
   </StoryBlock>
 );
+
+GraphicsSvgIconsStory.title = "SVG Icons";
+GraphicsSvgIconsStory.about = "UI icons at their default 16 × 16 px size.";
+GraphicsSvgIconsStory.group = "SVG";

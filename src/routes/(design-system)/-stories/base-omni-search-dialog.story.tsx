@@ -1,6 +1,6 @@
 import { OmniSearchDialog } from "../../../libs/ui/components/base/omni-search-dialog";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const INDEX = [
   {
@@ -19,7 +19,7 @@ const INDEX = [
   },
 ];
 
-export const BaseOmniSearchDialog: FC = () => (
+export const BaseOmniSearchDialogStory: Story = () => (
   <>
     <StoryBlock title="Index — editable input and removable scope">
       <OmniSearchDialog searchScope="ATPL Theory" index={INDEX} />
@@ -61,3 +61,8 @@ export const BaseOmniSearchDialog: FC = () => (
     </StoryBlock>
   </>
 );
+
+BaseOmniSearchDialogStory.title = "Omni search dialog";
+BaseOmniSearchDialogStory.about =
+  "Search index, results and empty states without a modal.";
+BaseOmniSearchDialogStory.group = "Base";

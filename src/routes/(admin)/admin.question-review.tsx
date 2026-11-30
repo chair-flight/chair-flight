@@ -4,8 +4,16 @@ import { useMemo } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { Markdown } from "../../libs/ui/components/base/markdown";
+import { Modal } from "../../libs/ui/components/base/modal";
+import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
+import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
+import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
+import { QuestionVariantCards } from "../../libs/ui/components/base/question-variant-cards";
+import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
+import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { Public } from "../../libs/ui/components/containers/public";
-import { QuestionViewer } from "../../libs/ui/components/elements/question-viewer";
+import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
 import type { FC } from "react";
@@ -46,7 +54,9 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
         ].join("  \n"),
       };
     });
+    const firstMatch = entries.find(({ match }) => match)?.match;
     return {
+      questionBank: firstMatch?.questionBank ?? ("atpl_a" as const),
       questions: found,
       missing: entries
         .filter(({ match }) => !match)
@@ -55,19 +65,24 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
   });
 
 const AdminQuestionReviewPage: FC = () => {
-  const { questions, missing } = Route.useLoaderData();
+  const { questionBank, questions, missing } = Route.useLoaderData();
 
-  const bankQuestions = useMemo(
-    () => questions.map((item) => item.question),
-    [questions],
-  );
-  const annexes = useMemo(
-    () => questions.flatMap((item) => item.annexes),
-    [questions],
+  const questionViewer = useMemo(
+    () => ({
+      questionBank,
+      contentChapter: questions[0]?.question.chapterId ?? "",
+      questions: questions.map((item) => item.question),
+      learningObjectives: [],
+      annexes: questions.flatMap((item) => item.annexes),
+    }),
+    [questionBank, questions],
   );
 
-  const session = useQuestionsViewer({ questions: bankQuestions, annexes });
-  const details = questions[session.questionIndex]?.details ?? "";
+  const viewer = useQuestionsViewer(
+    { questionViewer },
+    { enableInformation: true, enableNavigation: true, enableShuffling: true },
+  );
+  const details = questions[viewer.questionIndex]?.details ?? "";
 
   return (
     <Public>
@@ -82,20 +97,33 @@ const AdminQuestionReviewPage: FC = () => {
             {missing.length > 0 && ` Not found: ${missing.join(", ")}.`}
           </p>
         ) : (
-          session.viewer && (
-            <QuestionViewer
-              {...session.viewer}
-              information={{
-                ...session.viewer.information,
-                notes: [
-                  { title: "Details", content: details },
-                  ...(missing.length > 0
-                    ? [{ title: "Not found", content: missing.join(", ") }]
-                    : []),
-                ],
-              }}
-            />
-          )
+          <div className="flex h-full min-h-0 flex-col">
+            <QuestionViewerHeader {...viewer.viewerHeader} />
+            <div className="min-h-0 flex-1">
+              <QuestionViewerBody {...viewer.viewerBody}>
+                <QuestionViewerBody.Main>
+                  <QuestionMultipleChoice {...viewer.questionMultipleChoice} />
+                </QuestionViewerBody.Main>
+                <QuestionViewerBody.Aside tab="info" title="Explanation">
+                  <QuestionExplanation {...viewer.questionExplanation} />
+                  <Markdown>{details}</Markdown>
+                </QuestionViewerBody.Aside>
+                <QuestionViewerBody.Aside
+                  tab="navigation"
+                  title="Questions"
+                  compact
+                >
+                  <QuestionNavigation {...viewer.navigation} />
+                </QuestionViewerBody.Aside>
+                <QuestionViewerBody.Aside tab="variants" title="Variants">
+                  <QuestionVariantCards {...viewer.variants} />
+                </QuestionViewerBody.Aside>
+              </QuestionViewerBody>
+            </div>
+            <Modal {...viewer.annexModal}>
+              <QuestionAnnexViewer {...viewer.annexViewer} />
+            </Modal>
+          </div>
         )}
       </Public.Main>
     </Public>

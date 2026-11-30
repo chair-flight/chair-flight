@@ -5,6 +5,7 @@ import { Public } from "../../../libs/ui/components/containers/public";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "./story-block";
 import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const STORY_ENTRIES = [
   {
@@ -44,7 +45,7 @@ const ContainersPublicNavigation: FC = () => {
   );
 };
 
-export const ContainersPublic: FC = () => (
+export const ContainersPublicStory: Story = () => (
   <>
     <StoryBlock title="Header and footer">
       <div
@@ -76,3 +77,8 @@ export const ContainersPublic: FC = () => (
     <ContainersPublicNavigation />
   </>
 );
+
+ContainersPublicStory.title = "Public";
+ContainersPublicStory.about =
+  "The header, scrolling main area and footer of the public pages.";
+ContainersPublicStory.group = "Containers";

@@ -3,9 +3,9 @@ import { AirplaneBoeing737 } from "../../../libs/ui/components/outlines/airplane
 import { AirplaneCessna172 } from "../../../libs/ui/components/outlines/airplane-cessna-172";
 import { AirplaneTecnamP2006t } from "../../../libs/ui/components/outlines/airplane-tecnam-p2006t";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const OutlinesSvgAirplanes: FC = () => (
+export const OutlinesSvgAirplanesStory: Story = () => (
   <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
     <StoryBlock title="Airbus A320-200">
       <AirplaneAirbus320 className="w-full text-accent" />
@@ -21,3 +21,8 @@ export const OutlinesSvgAirplanes: FC = () => (
     </StoryBlock>
   </div>
 );
+
+OutlinesSvgAirplanesStory.title = "SVG Airplanes";
+OutlinesSvgAirplanesStory.about =
+  "Line drawings of Airbus, Boeing, Cessna and Tecnam aircraft.";
+OutlinesSvgAirplanesStory.group = "SVG";

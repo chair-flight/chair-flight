@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
-import { QuestionMultipleChoice } from "../../../libs/ui/components/elements/question-multiple-choice";
+import { QuestionMultipleChoice } from "../../../libs/ui/components/base/question-multiple-choice";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = [
   { id: "a", text: "1100 psi" },
@@ -21,7 +21,7 @@ const ANNOTATED_HREF = buildAnnotatedAnnexHref({
   ],
 });
 
-export const ElementsQuestionMultipleChoice: FC = () => {
+export const ElementsQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
 
   return (
@@ -41,3 +41,8 @@ export const ElementsQuestionMultipleChoice: FC = () => {
     </StoryBlock>
   );
 };
+
+ElementsQuestionMultipleChoiceStory.title = "Question multiple choice";
+ElementsQuestionMultipleChoiceStory.about =
+  "A question with options; pick one to see the result.";
+ElementsQuestionMultipleChoiceStory.group = "Elements";

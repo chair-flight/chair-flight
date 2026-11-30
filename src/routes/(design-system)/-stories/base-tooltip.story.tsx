@@ -2,9 +2,9 @@ import { ButtonIcon } from "../../../libs/ui/components/base/button-icon";
 import { Tooltip } from "../../../libs/ui/components/base/tooltip";
 import { EyeIcon } from "../../../libs/ui/components/icons/eye-icon";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseTooltip: FC = () => (
+export const BaseTooltipStory: Story = () => (
   <StoryBlock title="Tooltip">
     <div className="flex flex-wrap items-center gap-6 p-6">
       <Tooltip label="Show answers" shortcut="a">
@@ -25,3 +25,8 @@ export const BaseTooltip: FC = () => (
     </div>
   </StoryBlock>
 );
+
+BaseTooltipStory.title = "Tooltip";
+BaseTooltipStory.about =
+  "A label that shows on hover or keyboard focus, with an optional shortcut.";
+BaseTooltipStory.group = "Base";

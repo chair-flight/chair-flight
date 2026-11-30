@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = ["Meteorology", "Navigation", "Performance"];
 
-export const BaseCheckbox: FC = () => {
+export const BaseCheckboxStory: Story = () => {
   const [checked, setChecked] = useState<string[]>(["Navigation"]);
   const all = checked.length === OPTIONS.length;
 
@@ -60,3 +60,8 @@ export const BaseCheckbox: FC = () => {
     </div>
   );
 };
+
+BaseCheckboxStory.title = "Checkbox";
+BaseCheckboxStory.about =
+  "A checkbox with checked, indeterminate and disabled states.";
+BaseCheckboxStory.group = "Base";

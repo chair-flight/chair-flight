@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
 import { Public } from "../../libs/ui/components/containers/public";
 import { PublicHeader } from "../-components/public-header";

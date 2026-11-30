@@ -4,9 +4,9 @@ import { AirplaneBoeing737 } from "../../../libs/ui/components/outlines/airplane
 import { AirplaneCessna172 } from "../../../libs/ui/components/outlines/airplane-cessna-172";
 import { AirplaneTecnamP2006t } from "../../../libs/ui/components/outlines/airplane-tecnam-p2006t";
 import { STORY_LINK, StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseCardWithOutline: FC = () => (
+export const BaseCardWithOutlineStory: Story = () => (
   <div className="grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
     <StoryBlock title="Outline bottom right">
       <div className="flex flex-col gap-4">
@@ -50,3 +50,8 @@ export const BaseCardWithOutline: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseCardWithOutlineStory.title = "Card with outline";
+BaseCardWithOutlineStory.about =
+  "A linked card with a title, detail text and an outline illustration.";
+BaseCardWithOutlineStory.group = "Base";

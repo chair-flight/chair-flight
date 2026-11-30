@@ -1,13 +1,17 @@
 import { Typical } from "../../../libs/ui/components/elements/typical";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const STEPS = ["Airbus A320", 2000, "Boeing 737", 2000, "ATPL theory", 2000];
 
-export const ElementsTypical: FC = () => (
+export const ElementsTypicalStory: Story = () => (
   <StoryBlock title="Cycling text">
     <p className="m-0 text-2xl font-bold">
       Study for <Typical steps={STEPS} className="text-accent" />
     </p>
   </StoryBlock>
 );
+
+ElementsTypicalStory.title = "Typical";
+ElementsTypicalStory.about = "The typewriter headline.";
+ElementsTypicalStory.group = "Elements";

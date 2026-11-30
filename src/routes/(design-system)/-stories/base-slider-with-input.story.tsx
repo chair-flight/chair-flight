@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { SliderWithInput } from "../../../libs/ui/components/base/slider-with-input";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseSliderWithInput: FC = () => {
+export const BaseSliderWithInputStory: Story = () => {
   const [value, setValue] = useState(40);
 
   return (
@@ -21,3 +21,8 @@ export const BaseSliderWithInput: FC = () => {
     </StoryBlock>
   );
 };
+
+BaseSliderWithInputStory.title = "Slider with input";
+BaseSliderWithInputStory.about =
+  "A number field and a range slider kept in sync.";
+BaseSliderWithInputStory.group = "Base";

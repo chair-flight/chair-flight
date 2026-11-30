@@ -4,7 +4,7 @@ import { generateQuestionForMultipleCorrect } from "./generate-question-for-mult
 import { generateQuestionForOneTwo } from "./generate-question-for-one-two.ts";
 import { generateQuestionForSimple } from "./generate-question-for-simple.ts";
 import { generateQuestionForTrueOrFalse } from "./generate-question-for-true-or-false.ts";
-import type { QuestionBankRawQuestionTemplate } from "../content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
 
 export const generateQuestion = (
   templates: QuestionBankRawQuestionTemplate[],

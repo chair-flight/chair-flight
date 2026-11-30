@@ -1,9 +1,9 @@
 import { Breadcrumbs } from "../../../libs/ui/components/base/breadcrumbs";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseBreadcrumbs: FC = () => (
+export const BaseBreadcrumbsStory: Story = () => (
   <div className="flex max-w-2xl flex-col gap-6">
     <StoryBlock
       title="Trail"
@@ -57,3 +57,7 @@ export const BaseBreadcrumbs: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseBreadcrumbsStory.title = "Breadcrumbs";
+BaseBreadcrumbsStory.about = "The trail of parent pages in the header.";
+BaseBreadcrumbsStory.group = "Base";

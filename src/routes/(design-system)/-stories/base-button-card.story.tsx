@@ -1,8 +1,8 @@
 import { ButtonCard } from "../../../libs/ui/components/base/button-card";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseButtonCard: FC = () => (
+export const BaseButtonCardStory: Story = () => (
   <div className="flex flex-col gap-6">
     <StoryBlock title="Default">
       <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-3">
@@ -28,3 +28,8 @@ export const BaseButtonCard: FC = () => (
     </StoryBlock>
   </div>
 );
+
+BaseButtonCardStory.title = "Button card";
+BaseButtonCardStory.about =
+  "A card-sized link or button with a label, title and subtitle.";
+BaseButtonCardStory.group = "Base";

@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { useState } from "react";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
 import { startExam } from "../../libs/core/tests/start-exam";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
@@ -17,7 +17,7 @@ import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { useTypeRatingQuestionBankMetadata } from "../-hooks/use-type-rating-question-bank-metada";
 import { buildQuestionBankTest } from "../-server-functions/tests/build-question-bank-test";
 import type { FC, ReactNode } from "react";
-import type { Test } from "../../libs/core/tests/test";
+import type { Test } from "../../libs/core/schemas/test";
 import type { TestMakerConfig } from "../../libs/ui/components/tests/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });

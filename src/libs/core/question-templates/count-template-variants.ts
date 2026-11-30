@@ -1,4 +1,4 @@
-import type { QuestionBankRawQuestionTemplate } from "../content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
 
 export const countTemplateVariants = (
   template: QuestionBankRawQuestionTemplate,

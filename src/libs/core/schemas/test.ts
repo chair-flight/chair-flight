@@ -1,6 +1,6 @@
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../content/question-bank-name.ts";
-import type { QuestionBankName } from "../content/question-bank-name.ts";
+import { questionBankNameSchema } from "./question-bank-name.ts";
+import type { QuestionBankName } from "./question-bank-name.ts";
 
 export type Test = {
   id: string;

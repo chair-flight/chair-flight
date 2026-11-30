@@ -2,8 +2,8 @@ import { getEasaModuleOverview } from "./get-easa-module-overview.ts";
 import type {
   QuestionBankIndex,
   QuestionBankLearningObjective,
-} from "../content/question-bank-index.ts";
-import type { QuestionBankName } from "../content/question-bank-name.ts";
+} from "../schemas/question-bank-index.ts";
+import type { QuestionBankName } from "../schemas/question-bank-name.ts";
 
 type Chapter = {
   id: string;

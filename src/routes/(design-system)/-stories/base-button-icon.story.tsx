@@ -4,9 +4,9 @@ import { MenuIcon } from "../../../libs/ui/components/icons/menu-icon";
 import { MoreIcon } from "../../../libs/ui/components/icons/more-icon";
 import { RefreshIcon } from "../../../libs/ui/components/icons/refresh-icon";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const BaseButtonIcon: FC = () => (
+export const BaseButtonIconStory: Story = () => (
   <StoryBlock title="Enabled and disabled">
     <div className="flex items-center gap-3">
       <ButtonIcon label="Menu">
@@ -24,3 +24,7 @@ export const BaseButtonIcon: FC = () => (
     </div>
   </StoryBlock>
 );
+
+BaseButtonIconStory.title = "Button icon";
+BaseButtonIconStory.about = "The icon inside a button, sized to it.";
+BaseButtonIconStory.group = "Base";

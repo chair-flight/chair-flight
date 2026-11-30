@@ -1,4 +1,4 @@
-import type { QuestionBankIndex } from "../content/question-bank-index.ts";
+import type { QuestionBankIndex } from "../schemas/question-bank-index.ts";
 
 export const getQuestionsInScope = (
   index: QuestionBankIndex,

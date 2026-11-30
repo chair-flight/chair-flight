@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { useCallback } from "react";
 import { z } from "zod/mini";
 import { countUnique } from "../../libs/base/arrays";
-import { questionBankNameSchema } from "../../libs/core/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { getQuestionsInScope } from "../../libs/core/question-bank/get-questions-in-scope";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";

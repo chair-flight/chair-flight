@@ -34,7 +34,8 @@ export const useKeyboardShortcuts = (
         return;
       }
 
-      const step = `${withModifier ? "mod+" : ""}${event.key.toLowerCase()}`;
+      const shifted = event.shiftKey && event.key.length > 1;
+      const step = `${withModifier ? "mod+" : ""}${shifted ? "shift+" : ""}${event.key.toLowerCase()}`;
       const activeShortcuts = Object.entries(shortcutsRef.current).filter(
         ([, handler]) => handler,
       );

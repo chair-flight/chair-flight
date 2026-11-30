@@ -2,12 +2,12 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import * as YAML from "yaml";
 import { z } from "zod/mini";
-import { questionBankRawLearningObjectiveSchema } from "../libs/core/content/question-bank-raw-learning-objective.ts";
-import { questionBankRawMetadataSchema } from "../libs/core/content/question-bank-raw-metadata.ts";
-import { questionBankRawQuestionSchema } from "../libs/core/content/question-bank-raw-question.ts";
+import { questionBankRawLearningObjectiveSchema } from "../libs/core/schemas/question-bank-raw-learning-objective.ts";
+import { questionBankRawMetadataSchema } from "../libs/core/schemas/question-bank-raw-metadata.ts";
+import { questionBankRawQuestionSchema } from "../libs/core/schemas/question-bank-raw-question.ts";
 import { getQuestionAnnexIds } from "../libs/core/question-bank/get-question-annex-ids.ts";
 import { ANNEX_REFERENCE } from "../libs/core/question-bank/resolve-question-templates.ts";
-import type { QuestionBankFile } from "../libs/core/content/question-bank-file.ts";
+import type { QuestionBankFile } from "../libs/core/schemas/question-bank-file.ts";
 
 const QUESTION_BANK_NAMES = ["atpl_a", "ppl_a", "b737", "a320"];
 

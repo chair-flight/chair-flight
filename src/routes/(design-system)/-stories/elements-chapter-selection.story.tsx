@@ -1,8 +1,8 @@
 import { ChapterSelection } from "../../../libs/ui/components/elements/chapter-selection";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const ElementsChapterSelection: FC = () => (
+export const ElementsChapterSelectionStory: Story = () => (
   <div className="flex flex-col gap-6">
     <StoryBlock title="Flat">
       <ChapterSelection
@@ -86,3 +86,8 @@ export const ElementsChapterSelection: FC = () => (
     </StoryBlock>
   </div>
 );
+
+ElementsChapterSelectionStory.title = "Chapter selection";
+ElementsChapterSelectionStory.about =
+  "Chapters, possibly nested, as cards that lead to their questions.";
+ElementsChapterSelectionStory.group = "Elements";

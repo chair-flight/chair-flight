@@ -1,8 +1,8 @@
 import { TitlePage } from "../../../libs/ui/components/elements/title-page";
 import { STORY_LINK, StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
-export const ElementsTitlePage: FC = () => (
+export const ElementsTitlePageStory: Story = () => (
   <div className="flex max-w-3xl flex-col gap-6">
     <StoryBlock title="Large">
       <div className="rounded-lg border border-rule p-4">
@@ -30,3 +30,8 @@ export const ElementsTitlePage: FC = () => (
     </StoryBlock>
   </div>
 );
+
+ElementsTitlePageStory.title = "Title page";
+ElementsTitlePageStory.about =
+  "A page heading with a parent link, caption and items.";
+ElementsTitlePageStory.group = "Elements";

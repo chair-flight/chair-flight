@@ -1,12 +1,12 @@
 import { createLink } from "@tanstack/react-router";
 import { ButtonStat } from "../../../libs/ui/components/base/button-stat";
 import { StoryBlock } from "./story-block";
-import type { FC } from "react";
+import type { Story } from "../../../libs/ui/types/story";
 
 const ButtonStatLink = createLink(ButtonStat);
 const params = { questionBank: "atpl_a", contentId: "021.01" } as const;
 
-export const BaseButtonStat: FC = () => (
+export const BaseButtonStatStory: Story = () => (
   <StoryBlock title="With and without detail">
     <div className="grid max-w-md grid-cols-2 gap-3">
       <ButtonStatLink
@@ -39,3 +39,8 @@ export const BaseButtonStat: FC = () => (
     </div>
   </StoryBlock>
 );
+
+BaseButtonStatStory.title = "Button stat";
+BaseButtonStatStory.about =
+  "A clickable statistic with a label, value and optional detail.";
+BaseButtonStatStory.group = "Base";
