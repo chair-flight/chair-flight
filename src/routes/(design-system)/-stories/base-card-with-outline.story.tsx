@@ -3,7 +3,7 @@ import { AirplaneAirbus320 } from "../../../libs/ui/components/outlines/airplane
 import { AirplaneBoeing737 } from "../../../libs/ui/components/outlines/airplane-boeing-737";
 import { AirplaneCessna172 } from "../../../libs/ui/components/outlines/airplane-cessna-172";
 import { AirplaneTecnamP2006t } from "../../../libs/ui/components/outlines/airplane-tecnam-p2006t";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseCardWithOutlineStory: Story = () => (

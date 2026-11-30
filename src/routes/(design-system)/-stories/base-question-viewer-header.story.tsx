@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { QuestionViewerHeader } from "../../../libs/ui/components/base/question-viewer-header";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import { ITEMS } from "./base-question-navigation.story";
-import { STORY_LINK, StoryBlock } from "./story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const TIME = { hours: 1, minutes: 24, seconds: 9 };

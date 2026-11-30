@@ -1,6 +1,6 @@
 import { createLink } from "@tanstack/react-router";
 import { ButtonStat } from "../../../libs/ui/components/base/button-stat";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const ButtonStatLink = createLink(ButtonStat);

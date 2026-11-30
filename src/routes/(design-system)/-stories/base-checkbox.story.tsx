@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = ["Meteorology", "Navigation", "Performance"];

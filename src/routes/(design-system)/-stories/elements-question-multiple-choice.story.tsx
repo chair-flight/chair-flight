@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
 import { QuestionMultipleChoice } from "../../../libs/ui/components/base/question-multiple-choice";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = [

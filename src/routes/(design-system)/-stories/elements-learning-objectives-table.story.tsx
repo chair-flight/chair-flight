@@ -1,9 +1,9 @@
 import { LearningObjectivesTable } from "../../../libs/ui/components/elements/learning-objectives-table";
+import { StoryBlock } from "../-components/story-block";
 import {
   STORY_LEARNING_OBJECTIVE_COURSES,
   STORY_LEARNING_OBJECTIVES,
 } from "../-mock-data/design-system-mock-data";
-import { StoryBlock } from "./story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ElementsLearningObjectivesTableStory: Story = () => (

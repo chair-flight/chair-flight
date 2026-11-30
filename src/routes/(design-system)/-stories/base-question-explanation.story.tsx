@@ -1,5 +1,5 @@
 import { QuestionExplanation } from "../../../libs/ui/components/base/question-explanation";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseQuestionExplanationStory: Story = () => (

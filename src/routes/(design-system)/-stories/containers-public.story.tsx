@@ -3,7 +3,7 @@ import { BackgroundForPublic } from "../../../libs/ui/components/backgrounds/bac
 import { Button } from "../../../libs/ui/components/base/button";
 import { Public } from "../../../libs/ui/components/containers/public";
 import { cn } from "../../../libs/ui/utils/cn";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { FC } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 

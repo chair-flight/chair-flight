@@ -1,5 +1,5 @@
 import { Kbd } from "../../../libs/ui/components/base/kbd";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseKbdStory: Story = () => (

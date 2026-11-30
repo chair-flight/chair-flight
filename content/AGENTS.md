@@ -177,3 +177,5 @@ node -e "import('./src/tools/compile-question-banks.ts').then(m=>m.compileQuesti
 3. Record the sources you used in `.workdir/knowledge.md`.
 
 Editing YAML with the `yaml` library: `doc.toString({ blockQuote: "literal", lineWidth: 0 })` keeps `|-` explanations; `get("explanation")` already returns the string; empty files parse to `contents === null`.
+
+- Markdown bullets are only `-`. The parser (`libs/ui/utils/parse-markdown.ts`) ignores `*`, `+`, `•` and `–` markers.

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QuestionViewer } from "../../../libs/ui/components/elements/question-viewer";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ElementsQuestionViewerStory: Story = () => {

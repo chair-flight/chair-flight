@@ -1,5 +1,5 @@
 import { cn } from "../../../libs/ui/utils/cn";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { FC } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 

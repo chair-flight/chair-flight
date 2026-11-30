@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { SliderWithInput } from "../../../libs/ui/components/base/slider-with-input";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseSliderWithInputStory: Story = () => {

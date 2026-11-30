@@ -2,7 +2,7 @@ import { Button } from "../../../libs/ui/components/base/button";
 import { Dialog } from "../../../libs/ui/components/base/dialog";
 import { Modal } from "../../../libs/ui/components/base/modal";
 import { useDisclose } from "../../../libs/ui/hooks/use-disclose";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseDialogStory: Story = () => {

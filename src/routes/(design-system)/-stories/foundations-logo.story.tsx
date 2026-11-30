@@ -1,5 +1,5 @@
 import { Logo } from "../../../libs/ui/components/base/logo";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const FoundationsLogoStory: Story = () => (

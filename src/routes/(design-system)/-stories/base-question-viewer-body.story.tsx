@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Button } from "../../../libs/ui/components/base/button";
 import { QuestionNavigation } from "../../../libs/ui/components/base/question-navigation";
 import { QuestionViewerBody } from "../../../libs/ui/components/base/question-viewer-body";
+import { StoryBlock } from "../-components/story-block";
 import { ITEMS } from "./base-question-navigation.story";
-import { StoryBlock } from "./story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 type Tab = "info" | "navigation" | "variants";

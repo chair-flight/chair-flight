@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { TestMaker } from "../../../libs/ui/components/tests/test-maker";
 import { cn } from "../../../libs/ui/utils/cn";
+import { StoryBlock } from "../-components/story-block";
 import { STORY_SUBJECTS } from "../-mock-data/design-system-mock-data";
-import { StoryBlock } from "./story-block";
 import type { TestMakerConfig } from "../../../libs/ui/components/tests/test-maker";
 import type { Story } from "../../../libs/ui/types/story";
 

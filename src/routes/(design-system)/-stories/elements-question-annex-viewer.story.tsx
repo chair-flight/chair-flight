@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/core/schemas/question-bank-raw-question-annex-annotation";
 import type { Story } from "../../../libs/ui/types/story";
 

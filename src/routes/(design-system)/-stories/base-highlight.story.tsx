@@ -1,5 +1,5 @@
 import { Highlight } from "../../../libs/ui/components/base/highlight";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const TEXT = "Checking the hydraulic pressure after the engines are started.";

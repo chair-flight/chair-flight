@@ -1,5 +1,5 @@
 import { ATPL_SUBJECT_OUTLINES } from "../../../libs/ui/components/outlines/atpl-subject-outlines";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const OutlinesSvgSubjectStory: Story = () => (

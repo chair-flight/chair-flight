@@ -1,5 +1,5 @@
 import { QuestionsTable } from "../../../libs/ui/components/elements/questions-table";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const ITEMS = [

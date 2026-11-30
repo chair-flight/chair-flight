@@ -72,7 +72,10 @@
       explanation: |-
         ### FCOM 11.31.16, Navigation Displays
 
-        > • an inactive route is displayed as a cyan dashed line • **an activated but not yet executed route is displayed as a cyan dashed line** • the active route is displayed in magenta • modifications to an active route are displayed as dashed white lines
+        > - an inactive route is displayed as a cyan dashed line
+        > - **an activated but not yet executed route is displayed as a cyan dashed line**
+        > - the active route is displayed in magenta
+        > - modifications to an active route are displayed as dashed white lines
 
         Pressing R6 (ACTIVATE) makes the route activated, but it only becomes the active route, in magenta, once EXEC is pushed.
       presets:
@@ -95,11 +98,14 @@
       explanation: |-
         ### FCOM 11.10.21, Inertial Reference System (IRS) Mode Selector
 
-        > OFF – • alignment is lost
+        > - OFF –
+        >   - alignment is lost
         >
-        > **ALIGN** – • rotating the selector from OFF to ALIGN initiates the alignment cycle
+        > - **ALIGN** –
+        >   - rotating the selector from OFF to ALIGN initiates the alignment cycle
         >
-        > **NAV** (detent position) – • system enters the NAV mode after completion of the alignment cycle and entry of present position
+        > - **NAV** (detent position) –
+        >   - system enters the NAV mode after completion of the alignment cycle and entry of present position
         >
         > **ATT** – provides only attitude and heading information
 
@@ -124,7 +130,10 @@
       explanation: |-
         ### FCOM 11.31.16, Greater Than 99 Numbered Waypoints
 
-        > When the quantity of numbered waypoints **exceeds 99** the identifier will use the first two characters of the entry followed by the smallest three-digit sequence number beginning with 100. Examples: • SEA104/74 becomes SE100 • SEA104/OLM064 becomes SE101.
+        > When the quantity of numbered waypoints **exceeds 99** the identifier will use the first two characters of the entry followed by the smallest three-digit sequence number beginning with 100. Examples:
+        >
+        > - SEA104/74 becomes SE100
+        > - SEA104/OLM064 becomes SE101.
 
         The FMC carries on past 99, so the limit does not exist.
       statements:
@@ -231,9 +240,22 @@
       explanation: |-
         ### FCOM 11.31.1, Preflight
 
-        > Required preflight information consists of: • **initial position** • **route of flight** • **performance data** • **takeoff data.**
+        > Required preflight information consists of:
         >
-        > […] Optional preflight data includes: • navigation database • SID • STAR • Route 2 • RTA data • cruise wind • reduced takeoff and climb thrust limits.
+        > - **initial position**
+        > - **route of flight**
+        > - **performance data**
+        > - **takeoff data.**
+        >
+        > […] Optional preflight data includes:
+        >
+        > - navigation database
+        > - SID
+        > - STAR
+        > - Route 2
+        > - RTA data
+        > - cruise wind
+        > - reduced takeoff and climb thrust limits.
       presets:
         - correctAnswers:
             - text: Initial Position, Performance Data, Route, Takeoff Data.
@@ -254,7 +276,10 @@
       explanation: |-
         ### FCOM 11.32.1, FMC Databases
 
-        > The FMC contains two databases: • **performance database** • **navigation database.**
+        > The FMC contains two databases:
+        >
+        > - **performance database**
+        > - **navigation database.**
       presets:
         - correctAnswers:
             - text: Navigation and Performance
@@ -310,7 +335,9 @@
       explanation: |-
         ### FCOM 11.10.34, Weather Radar Control Panel
 
-        > WX/TURB (turbulence) – • **shows weather radar returns** • **shows turbulence within 40 miles.**
+        > - WX/TURB (turbulence) –
+        >   - **shows weather radar returns**
+        >   - **shows turbulence within 40 miles.**
       presets:
         - correctAnswers:
             - text: Weather radar returns and turbulence within 40 miles.
@@ -453,7 +480,9 @@
       explanation: |-
         ### FCOM 11.10.35, Weather Radar Control Panel
 
-        > MANUAL ALTITUDE CONTROL • ALT – controls weather analysis altitude **from 0 to 60,000 ft. MSL in increments of 1000 ft.** Selected altitude is shown on the Electronic Flight Display. Active when MAN mode selected.
+        > MANUAL ALTITUDE CONTROL
+        >
+        > - ALT – controls weather analysis altitude **from 0 to 60,000 ft. MSL in increments of 1000 ft.** Selected altitude is shown on the Electronic Flight Display. Active when MAN mode selected.
       presets:
         - correctAnswers:
             - text: Controls weather analysis altitude from 0 - 60,000 MSL in 1000 feet increments
@@ -491,7 +520,9 @@
       explanation: |-
         ### FCOM 11.10.23, Automatic Direction Finding (ADF) Control
 
-        > ANT – • **audio reception optimized** • **no ADF bearing data available.**
+        > - ANT –
+        >   - **audio reception optimized**
+        >   - **no ADF bearing data available.**
       presets:
         - correctAnswers:
             - text: No ADF bearing data available and audio reception optimised.
@@ -512,7 +543,9 @@
       explanation: |-
         ### FCOM 11.10.22, DC FAIL Light
 
-        > DC FAIL Light Illuminated (amber) – • **DC power for the related IRS is not normal** • if the other lights are extinguished, the IRS is operating normally on AC power.
+        > - DC FAIL Light Illuminated (amber) –
+        >   - **DC power for the related IRS is not normal**
+        >   - if the other lights are extinguished, the IRS is operating normally on AC power.
 
         Alignment is lost only if the IRS loses both AC and DC power (FCOM 11.20.5). With the IRS still on AC power, the alignment is kept.
       statements:
@@ -531,7 +564,11 @@
       explanation: |-
         ### FCOM 11.10.26, Marker Beacon Annunciations
 
-        > Marker Beacon Lights **OM (cyan)** – illuminates over an outer marker beacon. MM (amber) – illuminates over a middle marker beacon. IM (white) – illuminates over an inner marker beacon.
+        > Marker Beacon Lights
+        >
+        > - **OM (cyan)** – illuminates over an outer marker beacon.
+        > - MM (amber) – illuminates over a middle marker beacon.
+        > - IM (white) – illuminates over an inner marker beacon.
       presets:
         - correctAnswers:
             - text: OM appears Cyan in top right corner of AI.
@@ -578,7 +615,13 @@
       explanation: |-
         ### FCOM 11.20.1, Flight Management System
 
-        > The flight management system (FMS) is comprised of the following components: • **flight management computer system (FMCS)** • **autopilot/flight director system (AFDS)** • **autothrottle (A/T)** • **inertial reference systems (IRS)** • **global positioning system (GPS).**
+        > The flight management system (FMS) is comprised of the following components:
+        >
+        > - **flight management computer system (FMCS)**
+        > - **autopilot/flight director system (AFDS)**
+        > - **autothrottle (A/T)**
+        > - **inertial reference systems (IRS)**
+        > - **global positioning system (GPS).**
       presets:
         - correctAnswers:
             - text: FMCS, AFDS, A/T, IRS, GPS.
@@ -599,7 +642,10 @@
       explanation: |-
         ### FCOM 11.10.22, ON DC Light
 
-        > Illuminated (amber) – • the related IRS is operating on DC power from the switched hot battery bus (AC power not normal) • **if on the ground, the ground–call horn in the nose wheel well sounds**, providing an alert that a battery drain condition exists • momentary illumination is normal during alignment self–test.
+        > - Illuminated (amber) –
+        >   - the related IRS is operating on DC power from the switched hot battery bus (AC power not normal)
+        >   - **if on the ground, the ground–call horn in the nose wheel well sounds**, providing an alert that a battery drain condition exists
+        >   - momentary illumination is normal during alignment self–test.
       presets:
         - correctAnswers:
             - text: On the ground, the ground-call horn sounds.
@@ -641,7 +687,11 @@
       explanation: |-
         ### FCOM 11.10.21, ALIGN Light
 
-        > Illuminated (white) – • steady – the related IRS is operating in the ALIGN mode, the initial ATT mode, or the shutdown cycle • **flashing – alignment cannot be completed due to IRS detection of:** • **significant difference between previous and entered positions or an unreasonable present position entry** • no present position entry.
+        > - Illuminated (white) –
+        >   - steady – the related IRS is operating in the ALIGN mode, the initial ATT mode, or the shutdown cycle
+        >   - **flashing – alignment cannot be completed due to IRS detection of:**
+        >   - **significant difference between previous and entered positions or an unreasonable present position entry**
+        >   - no present position entry.
       presets:
         - correctAnswers:
             - text: The position entered is significantly different from the previous position, or is unreasonable.
@@ -662,7 +712,9 @@
       explanation: |-
         ### FCOM 10.11.14, Actual Navigation Performance (ANP) Bars
 
-        > • originate from outer scale and expand inward as a function of increasing ANP relative to RNP • **will just touch at center of scale when ANP equals RNP** • **turn from white to amber if current deviation is within the ANP bar limits for 5 continuous seconds.**
+        > - originate from outer scale and expand inward as a function of increasing ANP relative to RNP
+        > - **will just touch at center of scale when ANP equals RNP**
+        > - **turn from white to amber if current deviation is within the ANP bar limits for 5 continuous seconds.**
       presets:
         - correctAnswers:
             - text: ANP equals RNP, and the bars turn amber once the deviation is within the ANP bar limits for 5 continuous seconds.
@@ -704,7 +756,10 @@
       explanation: |-
         ### FCOM 11.32.5, Loss of FMC Electrical Power
 
-        > If power is lost for more than ten seconds in flight: • LNAV and VNAV disengage • all entered data is retained by the FMC, and when power is restored the RTE LEGS page is displayed with the scratchpad message **SELECT ACTIVE WPT/LEG.**
+        > If power is lost for more than ten seconds in flight:
+        >
+        > - LNAV and VNAV disengage
+        > - all entered data is retained by the FMC, and when power is restored the RTE LEGS page is displayed with the scratchpad message **SELECT ACTIVE WPT/LEG.**
         >
         > **Before LNAV can engage, the FMC must be instructed how to return to the route. Select the desired active waypoint and proceed direct or intercept a course to the waypoint.**
       presets:

@@ -29,7 +29,9 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-35-50
 
-        > Otherwise the engine produces Maximum Continuous Thrust (MCT). Note: A change in FLEX TEMP during the takeoff has no effect on the thrust. ‐ After takeoff The pilot can change from FLX to MCT by moving the thrust lever to TOGA or CL, then back to MCT. After that, he cannot use the FLX rating. The pilot can always get MAX TO thrust by pushing the thrust lever all the way forward.
+        > Otherwise the engine produces Maximum Continuous Thrust (MCT). Note: A change in FLEX TEMP during the takeoff has no effect on the thrust.
+        >
+        > - After takeoff The pilot can change from FLX to MCT by moving the thrust lever to TOGA or CL, then back to MCT. After that, he cannot use the FLX rating. The pilot can always get MAX TO thrust by pushing the thrust lever all the way forward.
       statements:
         - text: When the pilot changes from FLX to MCT by moving the thrust lever to TOGA or CL, then back to MCT,  he/she cannot use the FLX rating.
           answer: true
@@ -91,9 +93,26 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-80-40
 
-        > PROTECTION The FADEC : ‐ Detects a hot start, a hung start, a stall, or no light up ‐ Announces FAULT and identifies the fault in an ECAM message ‐ Runs an abort sequence if a start aborts on the ground when N2 < 55 % • Closes the HP valve • Closes the start valve • Turns off ignition • Cranks the engine crank after the start abort in order to clear out fuel vapors • Controls any additional start attempts.
+        > PROTECTION The FADEC :
         >
-        > PROTECTION The FADEC : ‐ Detects a hot start, a hung start, a stall, or no light up ‐ Announces FAULT and identifies the fault in an ECAM message ‐ Runs an abort sequence if a start aborts on the ground • Closes the HP valve • Closes the start valve • Turns off ignition • Cranks the engine crank after the start abort in order to clear out fuel vapors
+        > - Detects a hot start, a hung start, a stall, or no light up
+        > - Announces FAULT and identifies the fault in an ECAM message
+        > - Runs an abort sequence if a start aborts on the ground when N2 < 55 %
+        >   - Closes the HP valve
+        >   - Closes the start valve
+        >   - Turns off ignition
+        >   - Cranks the engine crank after the start abort in order to clear out fuel vapors
+        >   - Controls any additional start attempts.
+        >
+        > PROTECTION The FADEC :
+        >
+        > - Detects a hot start, a hung start, a stall, or no light up
+        > - Announces FAULT and identifies the fault in an ECAM message
+        > - Runs an abort sequence if a start aborts on the ground
+        >   - Closes the HP valve
+        >   - Closes the start valve
+        >   - Turns off ignition
+        >   - Cranks the engine crank after the start abort in order to clear out fuel vapors
 
         **Older A320 models.** On an older A320ceo engine standard, the FCOM describes a ground abort for the same faults without giving the 55% N2 condition in this description.
       presets:
@@ -199,9 +218,22 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-80-40
 
-        > ‐ After the automatic dry crank sequence (approx. 2 min): • The ignition starts • The HP fuel valve opens. ‐ When N2 > 55 %: • The engine start valve closes • The ignition stops
+        > - After the automatic dry crank sequence (approx. 2 min):
+        >   - The ignition starts
+        >   - The HP fuel valve opens.
+        > - When N2 > 55 %:
+        >   - The engine start valve closes
+        >   - The ignition stops
         >
-        > ‐ The ignition starts: • On ground: when N2 > 16 % • In flight: Immediately. ‐ The HP fuel valve opens: • On ground: when N2 > 22 % • In flight: when N2 > 15 %. ‐ When N2 > 50 %: • The engine start valve closes • The ignition stops if on ground
+        > - The ignition starts:
+        >   - On ground: when N2 > 16 %
+        >   - In flight: Immediately.
+        > - The HP fuel valve opens:
+        >   - On ground: when N2 > 22 %
+        >   - In flight: when N2 > 15 %.
+        > - When N2 > 50 %:
+        >   - The engine start valve closes
+        >   - The ignition stops if on ground
 
         **Older A320 models.** On one older A320ceo engine standard, ignition started above 16% N2, the HP fuel valve opened above 22% N2, and the start valve closed above 50% N2.
       presets:
@@ -245,7 +277,11 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-80-40
 
-        > Set the ENG MODE selector to IGN/START ‐ Set the ENG MAN START pb-sw to ON ‐ Set the ENG MASTER sw to ON. The FADEC:
+        > - Set the ENG MODE selector to IGN/START
+        > - Set the ENG MAN START pb-sw to ON
+        > - Set the ENG MASTER sw to ON.
+        >
+        > The FADEC:
       presets:
         - correctAnswers:
             - text: Automatic via the FADEC after ENG MAN START pb has been pushed
@@ -341,11 +377,17 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-80-40
 
-        > The FADEC : ‐ Opens the engine start valve when the flight crew : • Sets the ENG MODE selector to IGN/START • Sets the ENG MAN START pb-sw to ON ‐ Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER sw to ON ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 55 %.
+        > The FADEC :
         >
-        > ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
+        > - Opens the engine start valve when the flight crew :
+        >   - Sets the ENG MODE selector to IGN/START
+        >   - Sets the ENG MAN START pb-sw to ON
+        > - Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER sw to ON
+        > - Closes the engine start valve, and cuts off the ignition when N2 reaches 55 %.
         >
-        > ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 50 %.
+        > - Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
+        >
+        > - Closes the engine start valve, and cuts off the ignition when N2 reaches 50 %.
 
         **Older A320 models.** Older A320ceo engine standards closed the start valve and cut off ignition at 43% or 50% N2, depending on the engine.
       presets:
@@ -484,7 +526,13 @@
       explanation: |-
         ### Airbus A320 FCOM, PRO-NOR-SUP-ENG
 
-        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases: ‐ After aborting a start, because of: • Engine stall • Engine EGT overlimit • Low start air pressure • Hung start
+        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases:
+        >
+        > - After aborting a start, because of:
+        >   - Engine stall
+        >   - Engine EGT overlimit
+        >   - Low start air pressure
+        >   - Hung start
       presets:
         - correctAnswers:
             - text: after aborting a start, because of engine EGT overlimit
@@ -626,7 +674,19 @@
 
         > Depending on the engine thermal state, the FADEC can command an automatic dry cranking before the start of the engine. A memo COOLING is displayed on the E/WD during dry cranking. Thy dry cranking is of approximately 2 min.
         >
-        > To perform a manual start, the flight crew must : ‐ Set the ENG MODE selector to IGN/START ‐ Set the ENG MAN START pb-sw to ON ‐ Set the ENG MASTER sw to ON. The FADEC : ‐ Opens the engine start valve when the flight crew : • Sets the ENG MODE selector to IGN/START • Sets the ENG MAN START pb-sw to ON ‐ Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER switch to ON ‐ Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
+        > To perform a manual start, the flight crew must :
+        >
+        > - Set the ENG MODE selector to IGN/START
+        > - Set the ENG MAN START pb-sw to ON
+        > - Set the ENG MASTER sw to ON.
+        >
+        > The FADEC :
+        >
+        > - Opens the engine start valve when the flight crew :
+        >   - Sets the ENG MODE selector to IGN/START
+        >   - Sets the ENG MAN START pb-sw to ON
+        > - Opens the HP shutoff valve, and operates both igniters when the flight crew sets the ENG MASTER switch to ON
+        > - Closes the engine start valve, and cuts off the ignition when N2 reaches 43 %.
 
         **Older A320 models.** The older A320ceo manual start sequence cited here describes the start valve and ignition actions. The PW1100G procedure also describes temperature-dependent dry cranking with a COOLING memo.
       presets:
@@ -693,7 +753,13 @@
       explanation: |-
         ### Airbus A320 FCOM, PRO-NOR-SUP-ENG
 
-        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases: ‐ After aborting a start, because of: • Engine stall • Engine EGT overlimit • Low start air pressure • Hung start
+        > Pilots normally use automatic starting to start an engine. However, manual starting is recommended in the following cases:
+        >
+        > - After aborting a start, because of:
+        >   - Engine stall
+        >   - Engine EGT overlimit
+        >   - Low start air pressure
+        >   - Hung start
       presets:
         - correctAnswers:
             - text: All answers are correct
@@ -735,9 +801,23 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-20
 
-        > The FADEC has the following three idle modes : Minimum idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the landing gear is retracted and not in CONF 3 or FULL. • On ground, provided reverse is not selected.
+        > The FADEC has the following three idle modes : Minimum idle
         >
-        > The FADEC has the following three idle modes : Modulated idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the flaps are retracted (FLAPS lever at zero position) • On ground, provided reverse is not selected.
+        > - Is regulated according to :
+        >   - bleed system demand
+        >   - ambient conditions
+        > - Is selected :
+        >   - In flight, when the landing gear is retracted and not in CONF 3 or FULL.
+        >   - On ground, provided reverse is not selected.
+        >
+        > The FADEC has the following three idle modes : Modulated idle
+        >
+        > - Is regulated according to :
+        >   - bleed system demand
+        >   - ambient conditions
+        > - Is selected :
+        >   - In flight, when the flaps are retracted (FLAPS lever at zero position)
+        >   - On ground, provided reverse is not selected.
 
         **Older A320 models.** The older A320ceo called the corresponding mode modulated idle.
       presets:
@@ -802,11 +882,28 @@
       explanation: |-
         ### Airbus A320 FCOM, DSC-70-20
 
-        > The FADEC has the following three idle modes : Minimum idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the landing gear is retracted and not in CONF 3 or FULL. • On ground, provided reverse is not selected.
+        > The FADEC has the following three idle modes : Minimum idle
         >
-        > Reverse idle ‐ Is selected on ground, when the thrust lever is in REV IDLE position. ‐ Is slightly higher than forward idle thrust.
+        > - Is regulated according to :
+        >   - bleed system demand
+        >   - ambient conditions
+        > - Is selected :
+        >   - In flight, when the landing gear is retracted and not in CONF 3 or FULL.
+        >   - On ground, provided reverse is not selected.
         >
-        > The FADEC has the following three idle modes : Modulated idle ‐ Is regulated according to : • bleed system demand • ambient conditions ‐ Is selected : • In flight, when the flaps are retracted (FLAPS lever at zero position) • On ground, provided reverse is not selected.
+        > Reverse idle
+        >
+        > - Is selected on ground, when the thrust lever is in REV IDLE position.
+        > - Is slightly higher than forward idle thrust.
+        >
+        > The FADEC has the following three idle modes : Modulated idle
+        >
+        > - Is regulated according to :
+        >   - bleed system demand
+        >   - ambient conditions
+        > - Is selected :
+        >   - In flight, when the flaps are retracted (FLAPS lever at zero position)
+        >   - On ground, provided reverse is not selected.
 
         **Older A320 models.** The older A320ceo called the forward mode modulated idle. Reverse idle is slightly higher than forward idle on the A320neo.
       presets:

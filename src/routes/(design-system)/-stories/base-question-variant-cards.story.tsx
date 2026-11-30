@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QuestionVariantCards } from "../../../libs/ui/components/base/question-variant-cards";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const VARIANTS = [

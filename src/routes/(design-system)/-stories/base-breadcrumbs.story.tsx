@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "../../../libs/ui/components/base/breadcrumbs";
 import { cn } from "../../../libs/ui/utils/cn";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseBreadcrumbsStory: Story = () => (

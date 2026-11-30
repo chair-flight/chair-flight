@@ -4,7 +4,7 @@ import { BookIcon } from "../../../libs/ui/components/icons/book-icon";
 import { HelpIcon } from "../../../libs/ui/components/icons/help-icon";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { cn } from "../../../libs/ui/utils/cn";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ContainersAppStory: Story = () => (

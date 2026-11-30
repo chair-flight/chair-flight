@@ -1,5 +1,5 @@
 import { ButtonCard } from "../../../libs/ui/components/base/button-card";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseButtonCardStory: Story = () => (

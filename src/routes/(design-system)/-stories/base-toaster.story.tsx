@@ -1,6 +1,6 @@
 import { Button } from "../../../libs/ui/components/base/button";
 import { Toaster } from "../../../libs/ui/components/base/toaster";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseToasterStory: Story = () => (

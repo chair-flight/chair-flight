@@ -1,5 +1,5 @@
 import { TitlePage } from "../../../libs/ui/components/elements/title-page";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ElementsTitlePageStory: Story = () => (

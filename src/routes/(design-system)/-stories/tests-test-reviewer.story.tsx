@@ -1,7 +1,7 @@
 import { getTestScore } from "../../../libs/core/tests/get-test-score";
 import { TestReviewer } from "../../../libs/ui/components/tests/test-reviewer";
+import { StoryBlock } from "../-components/story-block";
 import { STORY_TEST_FINISHED } from "../-mock-data/design-system-mock-data";
-import { StoryBlock } from "./story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const CHAPTERS = [

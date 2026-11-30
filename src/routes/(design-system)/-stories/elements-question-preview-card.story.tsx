@@ -1,5 +1,5 @@
 import { QuestionPreviewCard } from "../../../libs/ui/components/elements/question-preview-card";
-import { STORY_LINK, StoryBlock } from "./story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ElementsQuestionPreviewCardStory: Story = () => (

@@ -1,5 +1,5 @@
 import { TestNotFound } from "../../../libs/ui/components/tests/test-not-found";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const TestsTestNotFoundStory: Story = () => (

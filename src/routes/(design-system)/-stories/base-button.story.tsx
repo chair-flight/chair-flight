@@ -1,6 +1,6 @@
 import { Button } from "../../../libs/ui/components/base/button";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseButtonStory: Story = () => (

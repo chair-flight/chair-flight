@@ -1,5 +1,5 @@
 import { Typical } from "../../../libs/ui/components/elements/typical";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const STEPS = ["Airbus A320", 2000, "Boeing 737", 2000, "ATPL theory", 2000];

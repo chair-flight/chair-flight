@@ -48,7 +48,7 @@ export const QuestionNavigation: FC<{
           <span
             aria-hidden="true"
             className={cn(
-              "absolute top-0 right-0 size-0 border-t-[10px] border-l-[10px]",
+              "absolute top-0 right-0 size-0 border-t-10 border-l-10",
               "border-l-transparent border-t-amber-400",
             )}
           />

@@ -1,7 +1,7 @@
 import { ButtonIcon } from "../../../libs/ui/components/base/button-icon";
 import { Tooltip } from "../../../libs/ui/components/base/tooltip";
 import { EyeIcon } from "../../../libs/ui/components/icons/eye-icon";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseTooltipStory: Story = () => (

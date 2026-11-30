@@ -1,5 +1,5 @@
 import { ChapterSelection } from "../../../libs/ui/components/elements/chapter-selection";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ElementsChapterSelectionStory: Story = () => (

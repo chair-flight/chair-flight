@@ -1,5 +1,5 @@
 import { QuestionLearningObjectivesTable } from "../../../libs/ui/components/base/question-learning-objectives-table";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const LEARNING_OBJECTIVES = [

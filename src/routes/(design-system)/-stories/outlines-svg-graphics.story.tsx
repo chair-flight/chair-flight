@@ -2,7 +2,7 @@ import { GraphicPropeller } from "../../../libs/ui/components/outlines/graphic-p
 import { GraphicTurbofan } from "../../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../../libs/ui/components/outlines/graphic-wing";
 import { GraphicYoke } from "../../../libs/ui/components/outlines/graphic-yoke";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const OutlinesSvgGraphicsStory: Story = () => (

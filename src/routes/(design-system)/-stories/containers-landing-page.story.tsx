@@ -1,5 +1,5 @@
 import { LandingPage } from "../../../libs/ui/components/containers/landing-page";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const ContainersLandingPageStory: Story = () => (

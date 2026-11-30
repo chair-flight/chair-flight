@@ -1,6 +1,6 @@
 import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
 import { MarkdownImage } from "../../../libs/ui/components/base/markdown-image";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const PLAIN_HREF = "/content/annexes/atpl_a/APIJ.svg";

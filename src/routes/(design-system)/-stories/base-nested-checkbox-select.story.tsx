@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NestedCheckboxSelect } from "../../../libs/ui/components/base/nested-checkbox-select";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const ITEMS = [

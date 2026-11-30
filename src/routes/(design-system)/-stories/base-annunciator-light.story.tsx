@@ -1,5 +1,5 @@
 import { AnnunciatorLight } from "../../../libs/ui/components/base/annunciator-light";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseAnnunciatorLightStory: Story = () => (

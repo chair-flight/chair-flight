@@ -3,7 +3,7 @@ import { CloseIcon } from "../../../libs/ui/components/icons/close-icon";
 import { MenuIcon } from "../../../libs/ui/components/icons/menu-icon";
 import { MoreIcon } from "../../../libs/ui/components/icons/more-icon";
 import { RefreshIcon } from "../../../libs/ui/components/icons/refresh-icon";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BaseButtonIconStory: Story = () => (

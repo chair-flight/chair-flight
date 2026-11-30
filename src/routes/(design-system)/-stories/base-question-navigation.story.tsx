@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QuestionNavigation } from "../../../libs/ui/components/base/question-navigation";
-import { StoryBlock } from "./story-block";
+import { StoryBlock } from "../-components/story-block";
 import type { QuestionNavigationItem } from "../../../libs/ui/components/base/question-navigation";
 import type { Story } from "../../../libs/ui/types/story";
 
