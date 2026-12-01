@@ -2,15 +2,20 @@ import { useEffect, useRef } from "react";
 
 const CHAIN_TIMEOUT_MS = 2000;
 
+type ShortcutHandler = (event: KeyboardEvent) => void | false;
+
 export const useKeyboardShortcuts = (
-  shortcuts: Record<string, (() => void) | undefined>,
+  shortcuts: Record<string, ShortcutHandler | undefined>,
+  { allowInInputs = false }: { allowInInputs?: boolean } = {},
 ) => {
   const shortcutsRef = useRef(shortcuts);
+  const allowInInputsRef = useRef(allowInInputs);
   const pendingStepsRef = useRef<string[]>([]);
   const chainTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     shortcutsRef.current = shortcuts;
+    allowInInputsRef.current = allowInInputs;
   });
 
   useEffect(() => {
@@ -21,11 +26,12 @@ export const useKeyboardShortcuts = (
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (["Meta", "Control", "Shift", "Alt"].includes(event.key)) return;
-      if (event.altKey) return;
+      if (event.altKey || event.isComposing) return;
       const withModifier = event.metaKey || event.ctrlKey;
       const target = event.target;
       if (
         !withModifier &&
+        !allowInInputsRef.current &&
         target instanceof HTMLElement &&
         (target.isContentEditable ||
           ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
@@ -58,11 +64,11 @@ export const useKeyboardShortcuts = (
 
       resetChain();
       if (!resolved.handler && resolved.steps.length === 0) return;
-      event.preventDefault();
       if (resolved.handler) {
-        resolved.handler();
+        if (resolved.handler(event) !== false) event.preventDefault();
         return;
       }
+      event.preventDefault();
       pendingStepsRef.current = resolved.steps;
       chainTimeoutRef.current = setTimeout(resetChain, CHAIN_TIMEOUT_MS);
     };

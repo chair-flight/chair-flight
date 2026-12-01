@@ -8,8 +8,9 @@ import { getContentSearchIndex } from "../../libs/providers/content-search-index
 import { Modal } from "../../libs/ui/components/base/modal";
 import { OmniSearchDialog } from "../../libs/ui/components/base/omni-search-dialog";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
+import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
-import type { FC, KeyboardEvent, MouseEvent } from "react";
+import type { FC, MouseEvent } from "react";
 
 const searchOmniContent = createServerFn({ method: "GET" })
   .validator(
@@ -36,6 +37,7 @@ const SearchSession: FC<{
         )
         .findLast((config) => config !== undefined),
   });
+
   const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
@@ -50,21 +52,25 @@ const SearchSession: FC<{
   const key = JSON.stringify([scope, searchKey]);
   const index = initial?.index ?? [];
   const results = searchKey ? (responseKey === key ? items : []) : undefined;
-  const status =
-    searchKey && responseKey !== key
-      ? "Searching…"
-      : searchKey && failed
-        ? "Search could not load. Please try again."
-        : undefined;
+
+  const status = (() => {
+    if (!searchKey) return undefined;
+    if (responseKey !== key) return "Searching…";
+    if (failed) return "Search could not load. Please try again.";
+    return undefined;
+  })();
+
   const changeQuery = useCallback((value: string) => {
     setQuery(value);
     setActive(undefined);
   }, []);
+
   const removeScope = useCallback(() => {
     setScope(undefined);
     setActive(undefined);
     container.current?.querySelector("input")?.focus();
   }, []);
+
   const followLink = useCallback(
     (event: MouseEvent<HTMLAnchorElement>) => {
       if (
@@ -83,41 +89,51 @@ const SearchSession: FC<{
     },
     [onClose, router],
   );
-  const keyDown = useCallback(
-    (event: KeyboardEvent<HTMLElement>) => {
-      if (event.nativeEvent.isComposing) return;
+  
+  const moveActive = useCallback(
+    (direction: 1 | -1) => {
       const links =
         container.current?.querySelectorAll<HTMLAnchorElement>(
           "[data-omni-link]",
         );
-      if (!links?.length) return;
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        const next =
-          active === undefined
-            ? event.key === "ArrowDown"
-              ? 0
-              : links.length - 1
-            : (active + (event.key === "ArrowDown" ? 1 : -1) + links.length) %
-              links.length;
-        setActive(next);
-        links[next]?.scrollIntoView({ block: "nearest" });
-        container.current?.querySelector("input")?.focus();
-      } else if (
-        event.key === "Enter" &&
-        event.target instanceof HTMLInputElement &&
-        active !== undefined
-      ) {
-        event.preventDefault();
-        links[active]?.click();
-      }
+      if (!links?.length) return false;
+      const next =
+        active === undefined
+          ? direction === 1
+            ? 0
+            : links.length - 1
+          : (active + direction + links.length) % links.length;
+      setActive(next);
+      links[next]?.scrollIntoView({ block: "nearest" });
+      container.current?.querySelector("input")?.focus();
     },
     [active],
+  );
+
+  const openActive = useCallback(
+    (event: globalThis.KeyboardEvent) => {
+      if (!(event.target instanceof HTMLInputElement) || active === undefined)
+        return false;
+      container.current
+        ?.querySelectorAll<HTMLAnchorElement>("[data-omni-link]")
+        [active]?.click();
+    },
+    [active],
+  );
+
+  useKeyboardShortcuts(
+    {
+      arrowdown: () => moveActive(1),
+      arrowup: () => moveActive(-1),
+      enter: openActive,
+    },
+    { allowInInputs: true },
   );
 
   useEffect(() => {
     container.current?.querySelector("input")?.focus();
   }, []);
+
   useEffect(() => {
     if (!searchKey) return;
     const controller = new AbortController();
@@ -159,7 +175,6 @@ const SearchSession: FC<{
         onSearchValueChange={changeQuery}
         onSearchScopeChange={removeScope}
         onCloseButtonClick={onClose}
-        onKeyDown={keyDown}
         onLinkClick={followLink}
       />
     </div>
@@ -168,22 +183,18 @@ const SearchSession: FC<{
 
 export const OmniSearch: FC = () => {
   const { isOpen, open, close } = useDisclose();
+
+  useKeyboardShortcuts({ "mod+k": open });
+
   useEffect(() => {
-    const shortcut = (event: globalThis.KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        open();
-      }
-    };
     window.addEventListener(GLOBAL_EVENTS.omniSearchOpen, open);
     window.addEventListener(GLOBAL_EVENTS.omniSearchClose, close);
-    window.addEventListener("keydown", shortcut);
     return () => {
       window.removeEventListener(GLOBAL_EVENTS.omniSearchOpen, open);
       window.removeEventListener(GLOBAL_EVENTS.omniSearchClose, close);
-      window.removeEventListener("keydown", shortcut);
     };
   }, [open, close]);
+
   return (
     <Modal open={isOpen} onClose={close}>
       {isOpen && <SearchSession onClose={close} />}
