@@ -13,7 +13,7 @@ const ANNOTATED_HREF = buildAnnotatedAnnexHref({
   ],
 });
 
-const TEXT = `Plain text with **bold**, *italic*, **bold with *italic* inside**, \`inline code\` and a [link](https://example.com). Water is H<sub>2</sub>O and area is m<sup>2</sup>.
+const TEXT = `Plain text with **bold**, *italic*, _underscore italic_, **bold with *italic* inside**, \`inline code\` and a [link](https://example.com). Stall speed is V_S1g_, water is H_2_O (also H<sub>2</sub>O) and area is m<sup>2</sup>.
 
 A second paragraph, to check the spacing between paragraphs.  
 This line follows a hard line break.`;
