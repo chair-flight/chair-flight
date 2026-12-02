@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 const CHAIN_TIMEOUT_MS = 2000;
 
-type ShortcutHandler = (event: KeyboardEvent) => void | false;
+type ShortcutHandler = (event: KeyboardEvent) => unknown;
 
 export const useKeyboardShortcuts = (
   shortcuts: Record<string, ShortcutHandler | undefined>,

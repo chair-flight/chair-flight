@@ -89,7 +89,7 @@ const SearchSession: FC<{
     },
     [onClose, router],
   );
-  
+
   const moveActive = useCallback(
     (direction: 1 | -1) => {
       const links =
