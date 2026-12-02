@@ -16,7 +16,7 @@ const BULLET = /^( {0,3})-\s+(.*)$/;
 const ORDERED = /^( {0,3})(\d{1,9})[.)]\s+(.*)$/;
 const TABLE_SEPARATOR = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 const INLINE =
-  /\\(?<escaped>[\\`*_{}[\]()#+\-.!|<>~])|\$\$(?<math>[^$]+?)\$\$|`(?<code>[^`]+)`|(?<html><(?<htmlTag>math|sub|sup)\b[^>]*>[\s\S]*?<\/\k<htmlTag>>)|(?<bang>!?)\[(?<label>[^\]]*)\]\((?<target>[^)\s]+)\)|\*\*(?<strong>[^\s*](?:[\s\S]*?[^\s*])??)\*\*|\*(?<emphasis>[^*\s](?:[\s\S]*?[^*\s])??)\*|(?<![\w])_(?<underscore>[^_\s](?:[\s\S]*?[^_\s])??)_(?!\w)|(?<lineBreak>(?: {2,}|\\)\n)/g;
+  /\\(?<escaped>[\\`*_{}[\]()#+\-.!|<>~])|\$\$(?<math>[^$]+?)\$\$|`(?<code>[^`]+)`|(?<html><(?<htmlTag>math|sub|sup)\b[^>]*>[\s\S]*?<\/\k<htmlTag>>)|(?<bang>!?)\[(?<label>[^\]]*)\]\((?<target>[^)\s]+)\)|\*\*(?<strong>[^\s*](?:[\s\S]*?[^\s*])??)\*\*|\*(?<emphasis>[^*\s](?:[\s\S]*?[^*\s])??)\*|(?<![\w])_(?<underscore>[^_\s](?:[\s\S]*?[^_\s])??)_(?!\w)|(?<=[a-zA-Z0-9])_(?<subscript>[^_\s\\]+)_(?!_)|(?<lineBreak>(?: {2,}|\\)\n)/g;
 const ALLOWED_HTML_TAGS = new Set([
   "math",
   "sub",
@@ -91,6 +91,7 @@ const parseInline = (text: string): MarkdownNode[] => {
       strong,
       emphasis,
       underscore,
+      subscript,
     } = match.groups ?? {};
     const node: MarkdownNode =
       escaped !== undefined
@@ -120,7 +121,12 @@ const parseInline = (text: string): MarkdownNode[] => {
                             tag: "em",
                             children: parseInline(emphasis ?? underscore ?? ""),
                           }
-                        : { tag: "br" };
+                        : subscript !== undefined
+                          ? {
+                              tag: "sub",
+                              children: [decodeEntities(subscript)],
+                            }
+                          : { tag: "br" };
     return [decodeEntities(gap), node];
   });
   const last = matches.at(-1);

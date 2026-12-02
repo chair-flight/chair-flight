@@ -127,6 +127,7 @@ Every template needs an `explanation`. A question without one carries `explanati
 
 ### Maths
 
+- Inline subscripts after a letter or digit use `_…_`: `V_S1g_` renders S1g as a subscript. No spaces inside the subscript. Standalone `_italic_` still means emphasis; escape underscores for literal text.
 - `$$ … $$` blocks: LaTeX, no macros, no MathML. If the converter lacks a command, extend `libs/ui/utils/convert-latex-as-mathml.ts`.
 - Numbers come from preset `variables` via `{{name}}`, never hard-coded. A brace-led variable inside LaTeX braces needs spaces: `\frac{ {{a}} }{ {{b}} }`.
 - Structure: one or two sentences of intro (the principle, the constant), then the steps, then `## Why the other answers are wrong`. No bold labels between steps and no one-giant-formula explanations.

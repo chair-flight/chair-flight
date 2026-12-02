@@ -617,13 +617,28 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-817725
-  annexes: []
+  annexes:
+    - id: ACFV
   learningObjectiveIds:
     - 081.01.01.01.16
   templates:
     - type: simple
       question: "According to the equation of continuity, the constant mass flow in a stream tube is dependent on the following for a low subsonic flow, assuming that the air is incompressible:"
-      explanation: ""
+      explanation: |-
+        In steady flow, the same mass passes each cross-section of a stream tube per second. 
+        
+        The mass flow rate is 
+        
+        > ṁ = ρAV
+      
+        where **ρ** is air density, **A** is the cross-sectional area and **V** is the mean speed through that section. 
+        
+        For low subsonic flow, the air is incompressible and density is constant. 
+        Therefore, the mass flow rate is proportional to the **velocity of the air and cross-sectional area of the stream tube**.
+
+        > ṁ ~ AV
+
+        ![Flow through two pipe sections: the smaller area has a higher air speed.](annex:ACFV:lg)
       presets:
         - correctAnswers:
             - text: Velocity of the air and cross-sectional area of the stream tube
@@ -875,32 +890,6 @@
             - text: maximum.
             - text: positive.
             - text: zero.
-- id: QTJJN
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-811266
-    - AVEXAM-85986
-    - BGS-810560
-    - BGS-810604
-    - ATPLQ-817131
-    - BGS-811236
-    - BGS-810593
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.04.03
-  templates:
-    - type: simple
-      question: "When the speed over an aerofoil section increases from subsonic to supersonic, its aerodynamic centre:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: moves from approximately 25% to about 50% of the chord.
-          wrongAnswers:
-            - text: moves aft by approximately 10% of the chord.
-            - text: moves slightly forward.
-            - text: does not move.
 - id: QFADN
   subjectId: "081"
   chapterId: "081.01"
@@ -3867,7 +3856,8 @@
   templates:
     - type: simple
       question: Which type of aeroplane and situation will experience a larger decrease in induced drag at heights between ground level and a wingspan?
-      explanation: ""
+      explanation: |-
+        Ground effect gets stronger as the wing gets closer to the surface. For a comparable landing attitude, a low wing is closer to the runway, so its downwash and induced drag are reduced more.
       presets:
         - correctAnswers:
             - text: Low wing on landing
