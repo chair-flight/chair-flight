@@ -2,9 +2,22 @@
 
 Read [`content/AGENTS.md`](../AGENTS.md) first. This file holds only what is specific to this bank.
 
+## Guide to writing explanations
+
+- For every individual question check the associated learning objective, and it's ancestors, and siblings.
+ 
+- Check it's learning objective ancestry for possible source references. Check siblings for similarity and commonality. 
+- Check related questions and questions from the same Learning Objective for references. 
+
+
+### 081 
+
+
+
+
 ## Sources
 
-At the start of any knowledge task, download these to `.external/originals` and consult them:
+At the start of any knowledge task, download these to `.external/sources`, create indexes and put them as `.external/source-indexes`.
 
 - EASA TK Syllabus Comparison v2–v6: `https://www.easa.europa.eu/en/tk-syllabus-comparison-document-v{2..6}`
 - Easy Access Rules, all at https://www.easa.europa.eu/en/document-library/easy-access-rules: Basic Regulation (EU) 2018/1139; Aircrew (EU) 1178/2011; Air Operations (EU) 965/2012; SERA; Aerodromes (EU) 139/2014; Initial Airworthiness (EU) 748/2012; ATM/ANS Provision of Services (EU) 2017/373 (PDF: https://www.easa.europa.eu/en/downloads/125141/en); Occurrence Reporting (EU) 376/2014
@@ -45,47 +58,6 @@ At the start of any knowledge task, download these to `.external/originals` and 
 - ANNEX 19: https://ffac.ch/wp-content/uploads/2019/12/ICAO-Annex-19-Safety-Management-2nd-ed.-amd.-1-2016.pdf
 - PBN approach ops: https://pbnportal.eu/epbn/main/Using-PBN/PBN-on-the-Flight-Deck/Approach-Operations---Overview.html
 
-## Local source files
-
-Extractions are in `.external/data/<issuer>/`, next to their originals. `grep` them before writing an explanation and quote from them, not from memory or another question bank.
-
-| Document                 | Extraction                                                                                                                                                                                                          |
-|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ICAO Annexes             | `icao/annex-NN.txt` for 01, 02, 06 (`-part-i`, `-part-ii`), 09, 11, 12, 13, 14, 15, 17, 18, 19                                                                                                                      |
-| ICAO Doc 4444            | `icao/doc-4444.txt`                                                                                                                                                                                                 |
-| ICAO Doc 7300            | `icao/doc-7300-8th-edition.txt`                                                                                                                                                                                     |
-| ICAO Doc 8168            | `icao/doc-8168-vol-1.txt`, `icao/doc-8168-vol-2.txt`                                                                                                                                                                |
-| EASA Easy Access Rules   | `easa/easy-access-rules-<subject>-<regulation>.txt`: aerodromes (139/2014), air operations (965/2012), aircrew (1178/2011), ATM/ANS (2017/373), Basic Regulation (2018/1139), occurrence reporting (376/2014), SERA |
-| Regulation (EC) 261/2004 | `eu/regulation-261-2004.txt`                                                                                                                                                                                        |
-| Austro Control extracts  | images of exam-preparation pages in `austro-control/`                                                                                                                                                               |
-
-Not extracted yet: ICAO Annex 10 and Annex 8, Annex 7, Regulation (EC) 300/2008, CS ADR-DSN. Explanations that cite them need the text supplied first.
-
-- Extractions break lines at the PDF's line ends and sometimes put a heading after its first line (Annex 2, 3.6.2.2). Rejoin the lines when you quote, and check the paragraph number against the heading.
-- Annex 2 and SERA are the same rule set. Use SERA for EU-law wording and Annex 2 for the ICAO wording. They differ in places (SERA numbers paragraphs `SERA.8020(b)(3)`, Annex 2 uses `3.6.2.2 c)`).
-
-## Source map by chapter
-
-Where the sourced explanations in each chapter already point, so a new explanation uses the same document and numbering style.
-
-| Chapter | Main sources                                                                                                                                                                                                                                                          |
-|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 010.01  | Chicago Convention (1944) articles, Montreal Convention (1999) articles, Tokyo Convention, Regulation (EU) 2018/1139 (Basic Regulation), Article 76                                                                                                                   |
-| 010.02  | Chicago Convention Article 31, ICAO Annex 7 (3.5, 4.3.2), Annex 8 Part II, Annex 13 Chapter 1                                                                                                                                                                         |
-| 010.04  | Part-FCL (FCL.010, FCL.065, FCL.505, FCL.510.A, FCL.610), Part-MED (MED.A.020), Air Operations Annex I (Definitions)                                                                                                                                                  |
-| 010.05  | SERA (SERA.2010, 2020, 3215, 3220, 5015, 11015, Appendix 1), ICAO Annex 2 Chapter 3                                                                                                                                                                                   |
-| 010.06  | ICAO Doc 8168 Volume I (holding, approach, circling, missed approach), Doc 8168 Volume II, Doc 4444 4.10 (altimeter settings and transition altitude)                                                                                                                 |
-| 010.07  | Doc 4444 (6.5.3.5 and surveillance chapters), SERA.8015 (ATC clearances), SERA Article 2 (definitions), SERA.5015, Regulation (EU) 2017/373 (ATS.TR.230, ATS.TR.235, Annex I)                                                                                         |
-| 010.08  | ICAO Annex 15 (Definitions, 2.2.3, 5.4.2, 5.5.2, 6.3.1), Regulation (EU) 2017/373                                                                                                                                                                                     |
-| 010.09  | Regulation (EU) No 139/2014 (Definitions), CS ADR-DSN (D.335, K.490, K.495, M, N), GM and AMC to ADR.OPS, SERA Appendix 1                                                                                                                                             |
-| 010.10  | ICAO Annex 9                                                                                                                                                                                                                                                          |
-| 010.11  | ICAO Annex 12 (definitions, 2.1, 2.2, 5.6, 5.7, Appendix)                                                                                                                                                                                                             |
-| 010.12  | ICAO Annex 17, Regulation (EC) 300/2008                                                                                                                                                                                                                               |
-| 010.13  | Regulation (EU) No 996/2010, Regulation (EU) No 376/2014, ICAO Annex 13 (3.1, 4.1)                                                                                                                                                                                    |
-| 090.01  | ICAO Annex 10 Volume II, Doc 4444 12.3.4.15 (approach instructions)                                                                                                                                                                                                   |
-| 032.02  | EASA Part-CAT, GM1 CAT.POL.A.320                                                                                                                                                                                                                                      |
-| 021.11  | FAA Airplane Flying Handbook Chapter 15 and FAA Aviation Maintenance Technician Handbook – Powerplant Chapter 1 (gas turbine shaft layouts); the TK syllabus comparison v6 assigns spool count to 021.11.01.02.05 and free power turbine operation to 021.11.01.02.09 |
-
 ## Subject guidelines
 
 ### 010 Air Law
@@ -122,33 +94,16 @@ Where the sourced explanations in each chapter already point, so a new explanati
 
 - Polar stereographic charts - No longer in the question bank. questions should be removed.
 
+### 081 Principles of flight
+
+- Use the BIPM SI Brochure for SI units and NASA Glenn’s Beginner’s Guide to Aeronautics for mass flow, Venturi flow, lift and drag. The FAA Pilot’s Handbook of Aeronautical Knowledge describes spanwise flow around a finite wing.
+- Continuity fixes the mass flow rate across sections of a single steady stream tube. When comparing two steady conditions at the same section, use the stated constraints on density, area and speed to determine whether the mass flow rate changes.
+- The conversion between ft/min and m/s is covered by VSI LO 022.02.05.01.01 (QVNSF).
+
 ## Reference questions
 
 Copy these when writing a new question: maths explanation layout and rendering: QDIGO, QGYKY, QIAAJ.
 
-## State
-
-Questions with every template explained, by subject and chapter (1,408 of 6,639 in total). A question without an explanation carries `explanation: ""`.
-
-| Chapter | Explained |
-|---------|-----------|
-| 010.01  | 20 / 21   |
-| 010.02  | 9 / 9     |
-| 010.04  | 34 / 37   |
-| 010.05  | 58 / 70   |
-| 010.06  | 83 / 158  |
-| 010.07  | 116 / 169 |
-| 010.08  | 20 / 30   |
-| 010.09  | 47 / 95   |
-| 010.10  | 5 / 14    |
-| 010.11  | 9 / 11    |
-| 010.12  | 5 / 23    |
-| 010.13  | 16 / 19   |
-| 071.01  | 47 / 302  |
-| 071.02  | 37 / 216  |
-| 071.04  | 4 / 5     |
-
-Other subjects have explanations on only a small share of their questions; 031, 032, 033, 061 and 062 have the most.
 
 ### TODO (human review recommended)
 
@@ -163,3 +118,4 @@ Other subjects have explanations on only a small share of their questions; 031, 
 - QCOTL: keyed 12 months for the operator proficiency check; ORO.FC.230(b) gives 6 calendar months (12 for the line check). ORO.FC.995 is not in the current rules.
 - QBGBU and QFJUM: the oxygen-duration stems key different results for similar flights (FL130 versus FL135); QFJUM is left unexplained.
 - QWBNB: keys that crew need not be belted at their station in other phases, but CAT.OP.MPA.225(a)(2) requires flight crew to keep the station belt fastened.
+- QLYHL: ATPLQ-813400 and BGS-810053 key unchanged mass flow. Specify that the air is heated within an established steady flow with a fixed inlet mass flow if retaining that answer.

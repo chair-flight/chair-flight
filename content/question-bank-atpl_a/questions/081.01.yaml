@@ -1,164 +1,256 @@
-- id: QDSOR
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-812776
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.01.01
-  templates:
-    - type: simple
-      question: |-
-        A rate of climb is given in feet per minute. Convert it to metres per second (1 ft = 0.3048 m).
-
-        - Rate of climb: {{fpm}} ft/min
-
-        What is this rate in m/s?
-      explanation: |-
-        Convert the feet to metres (1 ft = 0.3048 m) and the minutes to seconds (divide by 60).
-
-        **Solution**
-
-        $$
-        \frac{\text{Rate of climb}\times 0.3048}{60} = \frac{ {{fpm}}\times 0.3048}{60} = \mathbf{ {{answer}}\ \text{m/s} }
-        $$
-
-        ## Why the other answers are wrong
-
-        - **{{d1}} m/s**: halves the rate instead of converting it.
-        - **{{d2}} m/s**: forgets to convert feet to metres.
-        - **{{d3}} m/s**: applies the metre conversion twice.
-        - **{{d4}} m/s**: stops after the metre conversion, so the result is in metres per minute.
-      presets:
-        - variables:
-            fpm: 470
-            answer: 2.4
-            d1: 235
-            d2: 7.8
-            d3: 0.7
-            d4: 143.3
-          correctAnswers:
-            - text: 2.4 m/s
-          wrongAnswers:
-            - text: 235 m/s
-            - text: 0.7 m/s
-            - text: 143.3 m/s
-            - text: 7.8 m/s
-        - variables:
-            fpm: 1000
-            answer: 5.1
-            d1: 500
-            d2: 16.7
-            d3: 1.5
-            d4: 304.8
-          correctAnswers:
-            - text: 5.1 m/s
-          wrongAnswers:
-            - text: 500 m/s
-            - text: 1.5 m/s
-            - text: 304.8 m/s
-            - text: 16.7 m/s
 - id: QJJUI
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-214140
+    - ATPLQ-214549
+    - ATPLQ-811456
+    - ATPLQ-815349
     - ATPLQ-816943
     - ATPLQ-817316
+    - ATPLQ-818194
+    - ATPLQ-819484
+    - AVEXAM-12743
+    - AVEXAM-57233
     - AVEXAM-62420
+    - AVEXAM-668
+    - AVEXAM-81676
+    - AVEXAM-87037
+    - BGS-810001
+    - BGS-810002
+    - BGS-810051
+    - BGS-810054
   annexes: []
   learningObjectiveIds:
     - 081.01.01.01.01
   templates:
     - type: definition
       question: What is the SI unit of measurement for {term}?
-      explanation: ""
+      explanation: |-
+        | Quantity     | Symbol | SI unit   | SI base units |
+        | ------------ | ------ | --------- | ------------- |
+        | Mass         | m      | kg        | kg            |
+        | Acceleration | a      | m/s²      | m/s²          |
+        | Weight       | W      | N         | kg·m/s²       |
+        | Velocity     | V      | m/s       | m/s           |
+        | Energy       | E      | J         | kg·m²/s²      |
+        | Density      | ρ      | kg/m³     | kg/m³         |
+        | Temperature  | T      | K         | K             |
+        | Pressure     | p      | Pa = N/m² | kg/(m·s²)     |
+        | Force        | F      | N         | kg·m/s²       |
+        | Wing loading | W/S    | Pa        | kg/(m·s²)     |
+        | Power        | P      | W         | kg·m²/s³      |
+
+        - **Pressure is pressure.** Atmospheric, static, dynamic and total pressure all use the same SI unit, the pascal (Pa).
+        - Wing loading is typically expressed in N/m² instead of Pa.
       options:
         - id: OUKC9HP1M
           term: power
           definition: W
         - id: OAHI4AV2H
           term: pressure
-          definition: N/m2
-      fakeOptions:
-        - id: F2IKUPI8C0
-          definition: N
-        - id: F2IKUPI8C1
+          definition: Pa (N/m²)
+        - id: OSIA2CF081
+          term: mass
+          definition: kg
+        - id: OSIA3CF081
+          term: acceleration
+          definition: m/s²
+        - id: OSIA4CF081
+          term: velocity
+          definition: m/s
+        - id: OSIA5CF081
+          term: energy
           definition: J
-        - id: F2IKUPI8C2
-          definition: Pa
-        - id: F2IKUPI8C3
-          definition: lb/gal
-        - id: F2IKUPI8C4
-          definition: kg/m3
-        - id: F2IKUPI8C5
-          definition: bar/dm2
-- id: QNRDI
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-818194
-    - BGS-810002
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.01.01
-    - 081.01.01.01.08
-  templates:
+        - id: OSIA6CF081
+          term: density
+          definition: kg/m³
+        - id: OSIA7CF081
+          term: absolute temperature
+          definition: K
+        - id: OSIA8CF081
+          term: force
+          definition: N
+      fakeOptions: []
+    - type: definition
+      question: Which SI unit is used for {term}?
+      explanation: |-
+        | Quantity     | Symbol | SI unit   | SI base units |
+        | ------------ | ------ | --------- | ------------- |
+        | Mass         | m      | kg        | kg            |
+        | Acceleration | a      | m/s²      | m/s²          |
+        | Weight       | W      | N         | kg·m/s²       |
+        | Velocity     | V      | m/s       | m/s           |
+        | Energy       | E      | J         | kg·m²/s²      |
+        | Density      | ρ      | kg/m³     | kg/m³         |
+        | Temperature  | T      | K         | K             |
+        | Pressure     | p      | Pa = N/m² | kg/(m·s²)     |
+        | Force        | F      | N         | kg·m/s²       |
+        | Wing loading | W/S    | Pa        | kg/(m·s²)     |
+        | Power        | P      | W         | kg·m²/s³      |
+
+        - **Pressure is pressure.** Atmospheric, static, dynamic and total pressure all use the same SI unit, the pascal (Pa).
+        - Wing loading is typically expressed in N/m² instead of Pa.
+      options:
+        - id: OSIB0CF081
+          term: weight
+          definition: N
+        - id: OSIB1CF081
+          term: wing loading
+          definition: N/m²
+      fakeOptions:
+        - id: FSIB0CF081
+          definition: kg
+        - id: FSIB1CF081
+          definition: N/m
+        - id: FSIB2CF081
+          definition: N/m³
+        - id: FSIB3CF081
+          definition: kg/m²
+        - id: FSIB4CF081
+          definition: kg/m³
     - type: simple
-      question: "The units of wing loading (I) W / S and (II) dynamic pressure q are:"
-      explanation: ""
+      question: The pascal is the SI derived unit of pressure. Which expression is equivalent to one pascal?
+      explanation: |-
+        | Quantity     | Symbol | SI unit   | SI base units |
+        | ------------ | ------ | --------- | ------------- |
+        | Mass         | m      | kg        | kg            |
+        | Acceleration | a      | m/s²      | m/s²          |
+        | Weight       | W      | N         | kg·m/s²       |
+        | Velocity     | V      | m/s       | m/s           |
+        | Energy       | E      | J         | kg·m²/s²      |
+        | Density      | ρ      | kg/m³     | kg/m³         |
+        | Temperature  | T      | K         | K             |
+        | Pressure     | p      | Pa = N/m² | kg/(m·s²)     |
+        | Force        | F      | N         | kg·m/s²       |
+        | Wing loading | W/S    | Pa        | kg/(m·s²)     |
+        | Power        | P      | W         | kg·m²/s³      |
+
+        - **Pressure is pressure.** Atmospheric, static, dynamic and total pressure all use the same SI unit, the pascal (Pa).
+        - Wing loading is typically expressed in N/m² instead of Pa.
       presets:
         - correctAnswers:
-            - text: (I) N / m2, (II) N / m2.
+            - text: N/m²
           wrongAnswers:
-            - text: (I) N / m3, (II) kg / m2.
-            - text: (I) N / m, (II) kg.
-            - text: (I) kg / m, (II) N / m2.
+            - text: N/m³
+            - text: N·m
+            - text: kg/m³
+            - text: N/m
+    - type: simple
+      question: Which SI units are used for {{first}} and {{second}}, respectively?
+      explanation: |-
+        | Quantity     | Symbol | SI unit   | SI base units |
+        | ------------ | ------ | --------- | ------------- |
+        | Mass         | m      | kg        | kg            |
+        | Acceleration | a      | m/s²      | m/s²          |
+        | Weight       | W      | N         | kg·m/s²       |
+        | Velocity     | V      | m/s       | m/s           |
+        | Energy       | E      | J         | kg·m²/s²      |
+        | Density      | ρ      | kg/m³     | kg/m³         |
+        | Temperature  | T      | K         | K             |
+        | Pressure     | p      | Pa = N/m² | kg/(m·s²)     |
+        | Force        | F      | N         | kg·m/s²       |
+        | Wing loading | W/S    | Pa        | kg/(m·s²)     |
+        | Power        | P      | W         | kg·m²/s³      |
+
+        - **Pressure is pressure.** Atmospheric, static, dynamic and total pressure all use the same SI unit, the pascal (Pa).
+        - Wing loading is typically expressed in N/m² instead of Pa.
+      presets:
+        - variables:
+            first: wing loading (W/S)
+            second: dynamic pressure (q)
+          correctAnswers:
+            - text: N/m² and N/m²
+          wrongAnswers:
+            - text: N/m³ and kg/m²
+            - text: N/m and kg
+            - text: kg/m and N/m²
+        - variables:
+            first: air density (ρ)
+            second: force (F)
+          correctAnswers:
+            - text: kg/m³ and N
+          wrongAnswers:
+            - text: kg/m² and N
+            - text: N/m³ and kg
+            - text: kg/m³ and kg
+    - type: simple
+      question: Which named SI unit is equivalent to kg·m/s²?
+      explanation: |-
+        | Quantity     | Symbol | SI unit   | SI base units |
+        | ------------ | ------ | --------- | ------------- |
+        | Mass         | m      | kg        | kg            |
+        | Acceleration | a      | m/s²      | m/s²          |
+        | Weight       | W      | N         | kg·m/s²       |
+        | Velocity     | V      | m/s       | m/s           |
+        | Energy       | E      | J         | kg·m²/s²      |
+        | Density      | ρ      | kg/m³     | kg/m³         |
+        | Temperature  | T      | K         | K             |
+        | Pressure     | p      | Pa = N/m² | kg/(m·s²)     |
+        | Force        | F      | N         | kg·m/s²       |
+        | Wing loading | W/S    | Pa        | kg/(m·s²)     |
+        | Power        | P      | W         | kg·m²/s³      |
+
+        - **Pressure is pressure.** Atmospheric, static, dynamic and total pressure all use the same SI unit, the pascal (Pa).
+        - Wing loading is typically expressed in N/m² instead of Pa.
+      presets:
+        - correctAnswers:
+            - text: newton
+          wrongAnswers:
+            - text: joule
+            - text: watt
+            - text: pascal
 - id: QOEER
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-815942
-    - BGS-810048
-    - BGS-811477
-    - BGS-810065
-    - BGS-811478
-    - AVEXAM-92858
-    - AVEXAM-22003
-    - BGS-811479
-    - BGS-810070
-    - AVEXAM-74759
-    - BGS-810064
-    - BGS-811475
-    - BGS-810068
-    - AVEXAM-73887
-    - AVEXAM-51175
-    - BGS-810049
-    - BGS-811476
-    - AVEXAM-26344
-    - BGS-810069
-    - AVEXAM-12421
     - ATPLQ-814815
+    - ATPLQ-815942
+    - AVEXAM-12421
+    - AVEXAM-22003
+    - AVEXAM-26344
+    - AVEXAM-51175
+    - AVEXAM-73887
+    - AVEXAM-74759
+    - AVEXAM-92858
+    - BGS-810048
+    - BGS-810049
+    - BGS-810064
+    - BGS-810065
+    - BGS-810068
+    - BGS-810069
+    - BGS-810070
+    - BGS-811475
+    - BGS-811476
+    - BGS-811477
+    - BGS-811478
+    - BGS-811479
   annexes: []
   learningObjectiveIds:
     - 081.01.01.01.02
   templates:
     - type: simple
       question: Which of these statements about weight or mass is correct?
-      explanation: ""
+      explanation: |-
+        **Mass** is a measure of a body’s inertia, its resistance to acceleration. It is an intrinsic property of matter. It is measured in kilograms (kg). 
+        
+        **Weight** is the gravitational force acting on that mass. It is measured in newtons (N), or in kilograms-force (kgf).
+
+        $$
+        w = m \times g
+        $$
+
+        Here, g is the local acceleration due to gravity. The same relation gives m = w/g. A change in g changes the weight of a body with a given mass.
       presets:
         - correctAnswers:
             - text: The weight of a body is the product of its mass and the acceleration due to gravity.
+            - text: The mass of a body can be determined by dividing its weight by the acceleration due to gravity.
           wrongAnswers:
             - text: The mass of a body depends solely on the acceleration due to gravity.
             - text: The weight of a body is independent of the acceleration due to gravity.
             - text: Mass equals weight multiplied by volume.
-        - correctAnswers:
-            - text: The mass of a body can be determined by dividing its weight by the acceleration due to gravity.
-          wrongAnswers:
             - text: The weight of a body can be determined by dividing its mass by the acceleration due to gravity.
             - text: The weight of a body can be determined by dividing the acceleration due to gravity by its mass.
             - text: The mass of a body can be determined by multiplying its weight by the acceleration due to gravity.
@@ -169,92 +261,173 @@
   externalQuestionIds:
     - ATPLQ-816408
     - AVEXAM-18869
-  annexes: []
+  annexes:
+    - id: AHRZ
   learningObjectiveIds:
     - 081.01.01.01.03
+    - 081.01.01.03.03
+    - 081.01.02.07.01
   templates:
     - type: simple
-      question: "Lift is generated when:"
-      explanation: ""
+      question: Which change in an airflow can produce lift on a body?
+      explanation: |-
+        Lift is defined as the component of the aerodynamic force that is perpendicular to the flow direction.
+        A body of any shape can generate lift so long as it causes the airflow around it to deflect. 
+
+        ![A symmetrical aerofoil deflects the airflow downwards at positive angle of attack in panel (a). In panel (b), it has zero angle of attack and no net downward deflection.](annex:AHRZ:lg)
+
+
+        By Newton’s third law, the body exerts a downward force on the air and the air exerts an equal upward force on the body.
+        In (a), the air enters horizontally and leaves with a downward component. The arrows from the aerofoil show lift upwards, drag in the direction of the incoming flow, and their resultant. 
+        In (b), the same symmetrical aerofoil at zero angle of attack produces drag only in this idealised comparison.
+
+        The only correct answer is thefore that lift can only be produced by **deflecting the airflow downwards**.
+        - **Passing a high-speed airflow over a symmetrical aerofoil at zero angle of attack** is not sufficient as shown in image (b)
+        - **Speeding up some of the air along its original direction** is also not sufficient. This would be a body producing **thrust**. 
+        - **Slowing some of the air along its original direction** is also not sufficient. This would be a body producing **drag**.
       presets:
         - correctAnswers:
-            - text: the flow direction of a certain mass of air is changed.
+            - text: Deflecting the airflow downwards.
           wrongAnswers:
-            - text: a certain mass of air is retarded.
-            - text: a symmetrical aerofoil is placed in a high velocity air stream at zero angle of attack.
-            - text: a certain mass of air is accelerated in its flow direction.
+            - text: Slowing some of the air along its original direction.
+            - text: Passing a high-speed airflow over a symmetrical aerofoil at zero angle of attack.
+            - text: Speeding up some of the air along its original direction.
 - id: QLTUK
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds:
     - QLYHL
+    - QLKQI
+    - QHBKO
   externalQuestionIds:
     - ATPLQ-811528
-    - BGS-810053
     - AVEXAM-64542
-  annexes: []
+  annexes:
+    - id: AJVI
+    - id: ATHX
   learningObjectiveIds:
     - 081.01.01.01.06
+    - 081.01.01.01.15
     - 081.01.01.01.16
   templates:
     - type: simple
-      question: "Consider a steady flow through a stream tube at a given constant velocity. An increase in the flow's temperature will:"
-      explanation: ""
+      question: Compare two steady airflows through the same cross-section of a tube at the same flow speed and {{constant}}. What happens to the mass flow rate if the {{change}}?
+      explanation: |-
+        Start with the ideal gas law for a fixed composition of air. Use absolute temperature T in kelvins and absolute pressure p. The specific gas constant R stays fixed. Divide the mass m by the volume V to obtain density ρ.
+
+        $$
+        pV &= mRT \\
+        m &= \frac{pV}{RT} \qquad \rho = \frac{m}{V} = \frac{p}{RT}
+        $$
+
+        Sketch the proportion, grey out the fixed terms and mark the changes with arrows. At fixed pressure and volume, heating raises the denominator T and lowers the mass in that volume, so the density decreases. Cooling reverses the arrows. At fixed temperature and volume, raising the pressure increases the density and lowering it decreases the density.
+
+        ![At constant pressure and volume, an increase in temperature reduces the mass in that volume.](annex:AJVI:lg)
+
+        Next, use the mass flow equation ṁ = ρAu. The same mass crosses each section per second within any one steady flow, so ρ₁A₁u₁ = ρ₂A₂u₂. When comparing different steady conditions at the same section, area A and flow speed u are fixed in the question. The mass flow rate therefore rises and falls with density.
+
+        ![At constant tube area and flow speed, a decrease in density reduces the mass flow rate.](annex:ATHX:lg)
       presets:
-        - correctAnswers:
-            - text: lower the mass flow.
+        - variables:
+            constant: static pressure
+            change: absolute temperature increases
+          correctAnswers:
+            - text: It decreases.
           wrongAnswers:
-            - text: not affect the mass flow.
-            - text: increase the mass flow.
-            - text: increase the mass flow when the tube is divergent in the direction of the flow.
+            - text: It increases.
+            - text: It stays the same.
+            - text: It changes only if the tube diameter changes.
+        - variables:
+            constant: static pressure
+            change: absolute temperature decreases
+          correctAnswers:
+            - text: It increases.
+          wrongAnswers:
+            - text: It decreases.
+            - text: It stays the same.
+            - text: It changes only if the tube diameter changes.
+        - variables:
+            constant: absolute temperature
+            change: static pressure increases
+          correctAnswers:
+            - text: It increases.
+          wrongAnswers:
+            - text: It decreases.
+            - text: It stays the same.
+            - text: It changes only if the tube diameter changes.
+        - variables:
+            constant: absolute temperature
+            change: static pressure decreases
+          correctAnswers:
+            - text: It decreases.
+          wrongAnswers:
+            - text: It increases.
+            - text: It stays the same.
+            - text: It changes only if the tube diameter changes.
 - id: QRQMG
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-814495
-    - BGS-812704
-    - AVEXAM-32505
     - AVEXAM-12467
+    - AVEXAM-32505
+    - AVEXAM-88741
     - BGS-812650
-    - BGS-812604
   annexes: []
   learningObjectiveIds:
     - 081.01.01.01.06
+    - 081.01.03.02.01
     - 081.01.03.03.01
   templates:
     - type: simple
-      question: Based on the two-dimensional drag formula, if the altitude increases while all other parameters remain constant, the drag will (1)\_\_\_\_\_ because the air density will (2)\_\_\_\_\_.
-      explanation: ""
+      question: Based on the {{force}} equation, as altitude {{change}} in the standard atmosphere, {{force}} will ______ because air density will ______. Assume true airspeed, wing area and the relevant aerodynamic coefficient remain constant.
+      explanation: |-
+        Air density decreases with increasing altitude in the standard atmosphere. The drag and lift equations use the same density term.
+
+        $$
+        D &= \frac{1}{2}\rho V^2 S C_D \\
+        L &= \frac{1}{2}\rho V^2 S C_L
+        $$
+
+        With true airspeed V, reference wing area S and the relevant coefficient C_D_ or C_L_ fixed, drag and lift are each proportional to density ρ. A climb to lower density reduces both forces under those conditions. A descent to higher density increases both.
       presets:
-        - correctAnswers:
-            - text: (1) decrease; (2) decrease.
+        - variables:
+            force: drag
+            change: increases
+          correctAnswers:
+            - text: decrease / decrease
           wrongAnswers:
-            - text: (1) increase; (2) decrease.
-            - text: (1) increase; (2) increase.
-            - text: (1) decrease; (2) increase.
-- id: QXOVJ
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-814564
-    - BGS-810006
-    - AVEXAM-54343
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.01.07
-  templates:
-    - type: simple
-      question: "The (subsonic) static pressure:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: decreases in a flow in a tube when the diameter decreases.
+            - text: increase / decrease
+            - text: increase / increase
+            - text: decrease / increase
+        - variables:
+            force: drag
+            change: decreases
+          correctAnswers:
+            - text: increase / increase
           wrongAnswers:
-            - text: is the pressure in a point at which the velocity has become zero.
-            - text: increases in a flow in a tube when the diameter decreases.
-            - text: is the total pressure plus the dynamic pressure.
+            - text: decrease / decrease
+            - text: increase / decrease
+            - text: decrease / increase
+        - variables:
+            force: lift
+            change: increases
+          correctAnswers:
+            - text: decrease / decrease
+          wrongAnswers:
+            - text: increase / decrease
+            - text: increase / increase
+            - text: decrease / increase
+        - variables:
+            force: lift
+            change: decreases
+          correctAnswers:
+            - text: increase / increase
+          wrongAnswers:
+            - text: decrease / decrease
+            - text: increase / decrease
+            - text: decrease / increase
 - id: QXRTD
   subjectId: "081"
   chapterId: "081.01"
@@ -267,60 +440,66 @@
     - 081.01.01.01.07
   templates:
     - type: simple
-      question: "Static pressure acts:"
-      explanation: ""
+      question: In which directions does static pressure act at a point in an airflow?
+      explanation: |-
+        Static pressure acts equally in all directions at a point in the fluid. On a surface, the force due to pressure acts perpendicular to that surface. A flush static port can therefore sense static pressure without bringing the oncoming flow to rest.
       presets:
         - correctAnswers:
-            - text: in all directions.
+            - text: Equally in all directions.
           wrongAnswers:
-            - text: only in the direction of the flow.
-            - text: only perpendicular to the direction of the flow.
-            - text: only in the direction of the total pressure.
-- id: QPCVL
+            - text: Only downstream.
+            - text: Only perpendicular to the local flow.
+            - text: Only upstream.
+- id: QAOTP
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-811456
-    - BGS-810054
+    - ATPLQ-817105
+    - AVEXAM-316
+    - BGS-810060
+    - BGS-810063
   annexes: []
   learningObjectiveIds:
-    - 081.01.01.01.09
+    - 081.01.01.01.07
+    - 081.01.01.01.08
+    - 081.01.01.01.12
   templates:
     - type: simple
-      question: The pascal is the SI derived unit of pressure. It is equivalent to...
-      explanation: ""
+      question: For incompressible airflow, which expression gives {{kind}} pressure?
+      explanation: |-
+        Static pressure p_s_ is the local pressure of the air. Dynamic pressure q = ½ρV² represents the kinetic energy per unit volume. Total pressure p_t_ is the pressure attained when the flow is brought to rest without losses. For incompressible flow, rearrange the same pressure relation to find any of the three.
+
+        $$
+        p_t &= p_s + q \\
+        q &= p_t - p_s \\
+        p_s &= p_t - q
+        $$
       presets:
-        - correctAnswers:
-            - text: N/m2.
+        - variables:
+            kind: total
+          correctAnswers:
+            - text: Static pressure plus dynamic pressure
           wrongAnswers:
-            - text: bar/dm2.
-            - text: kg/m3.
-            - text: lb/gal.
-- id: QXOGY
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-814970
-    - AVEXAM-82049
-    - AVEXAM-49683
-    - AVEXAM-41145
-    - BGS-810009
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.01.09
-  templates:
-    - type: simple
-      question: According to Bernoulli's theorem, which of the following is true?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: The dynamic pressure is zero when velocity is zero.
+            - text: Static pressure minus dynamic pressure
+            - text: Dynamic pressure minus static pressure
+            - text: Static pressure alone
+        - variables:
+            kind: dynamic
+          correctAnswers:
+            - text: Total pressure minus static pressure
           wrongAnswers:
-            - text: The dynamic pressure depends on density only.
-            - text: The dynamic pressure decreases as static pressure decreases.
-            - text: The dynamic pressure is always greater than the static pressure.
+            - text: Static pressure minus total pressure
+            - text: Total pressure plus static pressure
+            - text: Total pressure alone
+        - variables:
+            kind: static
+          correctAnswers:
+            - text: Total pressure minus dynamic pressure
+          wrongAnswers:
+            - text: Dynamic pressure minus total pressure
+            - text: Total pressure plus dynamic pressure
+            - text: Total pressure alone
 - id: QHGTO
   subjectId: "081"
   chapterId: "081.01"
@@ -333,8 +512,9 @@
     - 081.01.01.01.10
   templates:
     - type: simple
-      question: An aircraft is flying straight and level. Assuming there are no mechanical malfunctions or environmental errors affecting the indicator, what can be said to remain constant if the speed indicated in the Airspeed Indicator does not change?
-      explanation: ""
+      question: An aeroplane is flying straight and level at low Mach number with negligible airspeed indication errors. If the indicated airspeed stays constant, which quantity also stays constant?
+      explanation: |-
+        The airspeed indicator responds to the difference between pitot total pressure and static pressure. At low Mach number, this difference is approximately the dynamic pressure ½ρV², where V is true airspeed. A constant indication therefore means approximately constant dynamic pressure. Density, temperature and true airspeed can vary while that pressure difference stays the same.
       presets:
         - correctAnswers:
             - text: The dynamic pressure.
@@ -342,6 +522,31 @@
             - text: The air density.
             - text: The true airspeed.
             - text: The temperature.
+- id: QXOGY
+  subjectId: "081"
+  chapterId: "081.01"
+  relatedQuestionIds: []
+  externalQuestionIds:
+    - ATPLQ-814970
+    - AVEXAM-41145
+    - AVEXAM-49683
+    - AVEXAM-82049
+    - BGS-810009
+  annexes: []
+  learningObjectiveIds:
+    - 081.01.01.01.11
+  templates:
+    - type: simple
+      question: According to Bernoulli's theorem, which of the following is true?
+      explanation: |-
+        In steady, incompressible flow, Bernoulli’s equation at constant height gives total pressure as the sum of static pressure and dynamic pressure. The dynamic term is ½ρV². It depends on both density and speed, so at zero speed it is zero and total pressure equals static pressure. At constant total pressure, a fall in static pressure is accompanied by a rise in dynamic pressure.
+      presets:
+        - correctAnswers:
+            - text: The dynamic pressure is zero when velocity is zero.
+          wrongAnswers:
+            - text: The dynamic pressure depends on density only.
+            - text: The dynamic pressure decreases as static pressure decreases.
+            - text: The dynamic pressure is always greater than the static pressure.
 - id: QLUIX
   subjectId: "081"
   chapterId: "081.01"
@@ -355,44 +560,27 @@
     - 081.01.01.01.11
   templates:
     - type: simple
-      question: |-
-        Bernoulli's equation is:   
-         (note: rho is density; PSTAT is static pressure; PDYN is dynamic pressure; PTOT is total pressure)
-      explanation: ""
+      question: Which expression gives Bernoulli’s equation along a streamline for steady, incompressible flow at constant height? Here ρ is air density.
+      explanation: |-
+        Bernoulli’s equation expresses conservation of mechanical energy per unit volume. Along a streamline in steady, incompressible flow with negligible losses, the sum of static pressure, kinetic energy per unit volume and gravitational potential energy per unit volume is constant. At a fixed height the gravitational term is constant, giving
+
+        $$
+        p_s + \frac{1}{2}\rho V^2 = p_s + q = p_t = \text{constant}
+        $$
+
+        The speed V is the local air speed, represented by TAS in the options. IAS is an indication derived from the pitot-static pressure difference. Substituting dynamic pressure for static pressure repeats the dynamic term, and adding dynamic pressure to total pressure counts it twice.
       presets:
         - correctAnswers:
-            - text: PSTAT \+ ½rho × TAS2 \= constant
+            - text: p_s_ + ½ρ × TAS² = constant
           wrongAnswers:
-            - text: PSTAT \+ ½rho × IAS2 \= constant
-            - text: PDYN \+ ½rho × IAS2 \= constant
-            - text: PTOT \+ ½rho × TAS2 \= constant
-- id: QAOTP
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-817105
-    - BGS-810063
-    - BGS-810060
-    - AVEXAM-316
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.01.01.12
-  templates:
-    - type: simple
-      question: "Total pressure is: (rho = density)"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: static pressure plus dynamic pressure.
-          wrongAnswers:
-            - text: is ½ rho V².
-            - text: static pressure minus dynamic pressure.
-            - text: measured at a small hole in a surface, parallel to the local stream.
+            - text: p_s_ + ½ρ × IAS² = constant
+            - text: q + ½ρ × TAS² = constant
+            - text: p_t_ + ½ρ × TAS² = constant
 - id: QZKGP
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QVBUS
   externalQuestionIds:
     - ATPLQ-811230
     - ATPLQ-811358
@@ -406,14 +594,13 @@
     - ATPLQ-813310
     - ATPLQ-813959
     - ATPLQ-814116
-    - ATPLQ-814413
+    - ATPLQ-814564
     - ATPLQ-814930
     - ATPLQ-815088
     - ATPLQ-815156
     - ATPLQ-815715
     - ATPLQ-815872
     - ATPLQ-816187
-    - ATPLQ-816383
     - ATPLQ-816687
     - ATPLQ-816717
     - ATPLQ-816844
@@ -432,6 +619,7 @@
     - ATPLQ-819572
     - ATPLQ-819671
     - ATPLQ-819700
+    - AVEXAM-13841
     - AVEXAM-19443
     - AVEXAM-32419
     - AVEXAM-34779
@@ -441,10 +629,12 @@
     - AVEXAM-44855
     - AVEXAM-45153
     - AVEXAM-53224
+    - AVEXAM-54343
     - AVEXAM-5466
     - AVEXAM-54901
     - AVEXAM-54919
     - AVEXAM-55455
+    - AVEXAM-56734
     - AVEXAM-58245
     - AVEXAM-59697
     - AVEXAM-60094
@@ -460,6 +650,8 @@
     - AVEXAM-8867
     - AVEXAM-9113
     - AVEXAM-96682
+    - BGS-810003
+    - BGS-810006
     - BGS-810012
     - BGS-810013
     - BGS-810014
@@ -467,16 +659,22 @@
     - BGS-810018
     - BGS-810019
     - BGS-810020
+    - BGS-810021
     - BGS-810022
+    - BGS-810023
+    - BGS-810024
     - BGS-810025
     - BGS-810026
     - BGS-810027
     - BGS-810028
     - BGS-810029
+    - BGS-810030
+    - BGS-810031
     - BGS-810032
     - BGS-810033
     - BGS-810034
     - BGS-810035
+    - BGS-810036
     - BGS-810037
     - BGS-810038
     - BGS-810039
@@ -486,52 +684,20 @@
     - BGS-810043
     - BGS-810044
     - BGS-810045
-    - ATPLQ-818443
-    - AVEXAM-42602
-    - AVEXAM-63388
-    - AVEXAM-25003
-    - AVEXAM-6983
-    - AVEXAM-13841
-    - BGS-810036
-    - AVEXAM-56734
-    - BGS-810003
-  annexes: []
+    - BGS-810046
+  annexes:
+    - id: AJXV
   learningObjectiveIds:
     - 081.01.01.01.13
   templates:
     - type: one-two
       question: Considering subsonic incompressible airflow through a Venturi, which statement is correct?
       explanation: |-
-        ### TLDR
+        In steady, incompressible flow, the mass passing each section per second is the same. The throat has the smallest cross-sectional area, so continuity requires the highest speed there.
 
-        In a venturi...
+        ![Airflow through a Venturi showing the longest velocity arrows at the narrowest section and lower static pressure at the throat.](annex:AJXV:lg)
 
-        - **Total Pressure remains constant**, and...
-        - **Mass flow remains constant** (for incompressible flows). Therefore...
-        - **Speed increases at the throat**, therefore...
-        - **Dynamic pressure increases at the throat**, therefore...
-        - **Static pressure decreases at the throat**
-
-        # Long Explanation
-
-        The Bernoulli's principle states that in a fluid flow, an increase in velocity
-        results in a decrease in pressure, and vice versa. This principle is commonly
-        used to explain the behavior of fluids in motion, such as in the case of an
-        airplane wing or a Venturi tube.
-        The formula for total pressure in a fluid flow is the sum of dynamic pressure
-        and static pressure. Dynamic pressure is the pressure due to the motion of the
-        fluid, while static pressure is the pressure of the fluid when it is at rest.
-        The total pressure is important to consider in fluid flow calculations, as it
-        is a measure of the energy contained in the fluid.
-
-        When a fluid flows through a Venturi tube, the constriction in the tube causes
-        the velocity of the fluid to increase, according to the Bernoulli's principle.
-        This increase in velocity results in a decrease in static pressure in the
-        throat of the tube. However, the total pressure of the fluid remains constant
-        throughout the tube. Therefore, as the velocity increases, the static
-        pressure decreases to maintain the constant total pressure. This phenomenon
-        is used in many applications, such as in carburetors for gasoline engines
-        or in fluid metering devices.
+        For a horizontal Venturi with negligible losses, Bernoulli’s equation gives p_t_ = p_s_ + ½ρV², constant along a streamline. As the tube narrows, speed and dynamic pressure rise and static pressure falls. In the widening section the flow slows, dynamic pressure falls and static pressure recovers. Total pressure stays constant in this idealised flow.
       pairs:
         - right:
             - The dynamic pressure in the throat is higher than in the undisturbed airflow.
@@ -543,11 +709,11 @@
             - The static pressure in the throat is higher than in the undisturbed airflow.
         - right: []
           wrong:
-            - The dynamic pressure in the throat is same than in the undisturbed airflow.
+            - The dynamic pressure in the throat is the same as in the undisturbed airflow.
         - right:
             - The total pressure in the throat is the same as in the undisturbed airflow.
           wrong:
-            - The static pressure in the throat is the same than in the undisturbed airflow.
+            - The static pressure in the throat is the same as in the undisturbed airflow.
         - right: []
           wrong:
             - The total pressure in the throat is higher than in the undisturbed airflow.
@@ -556,11 +722,16 @@
             - The total pressure in the throat is lower than in the undisturbed airflow.
     - type: simple
       question: |-
-        Considering subsonic incompressible airflow through a Venturi, which statement is correct? 
-         
-        I. The dynamic pressure in the undisturbed airflow is higher than in the throat. 
+        For steady, incompressible airflow through an ideal horizontal Venturi, assess these statements.
+
+        I. The dynamic pressure in the undisturbed airflow is higher than in the throat.
         II. The total pressure in the undisturbed airflow is higher than in the throat.
-      explanation: ""
+      explanation: |-
+        In steady, incompressible flow, the mass passing each section per second is the same. The throat has the smallest cross-sectional area, so continuity requires the highest speed there.
+
+        ![Airflow through a Venturi showing the longest velocity arrows at the narrowest section and lower static pressure at the throat.](annex:AJXV:lg)
+
+        For a horizontal Venturi with negligible losses, Bernoulli’s equation gives p_t_ = p_s_ + ½ρV², constant along a streamline. As the tube narrows, speed and dynamic pressure rise and static pressure falls. In the widening section the flow slows, dynamic pressure falls and static pressure recovers. Total pressure stays constant in this idealised flow.
       presets:
         - correctAnswers:
             - text: I is incorrect, II is incorrect.
@@ -570,22 +741,64 @@
             - text: I is correct, II is incorrect.
     - type: simple
       question: |-
-        Considering subsonic incompressible airflow through a Venturi, which statements are correct or incorrect?
+        For steady, incompressible airflow through an ideal horizontal Venturi, assess these statements.
 
-         The static pressure in the throat is lower than in the undisturbed airflow.
-         The speed of the airflow in the throat is lower than in the undisturbed airflow.
-      explanation: ""
+        I. The static pressure in the throat is lower than in the undisturbed airflow.
+        II. The speed in the throat is lower than in the undisturbed airflow.
+      explanation: |-
+        In steady, incompressible flow, the mass passing each section per second is the same. The throat has the smallest cross-sectional area, so continuity requires the highest speed there.
+
+        ![Airflow through a Venturi showing the longest velocity arrows at the narrowest section and lower static pressure at the throat.](annex:AJXV:lg)
+
+        For a horizontal Venturi with negligible losses, Bernoulli’s equation gives p_t_ = p_s_ + ½ρV², constant along a streamline. As the tube narrows, speed and dynamic pressure rise and static pressure falls. In the widening section the flow slows, dynamic pressure falls and static pressure recovers. Total pressure stays constant in this idealised flow.
       presets:
         - correctAnswers:
-            - text: 1) is correct, 2) is incorrect.
+            - text: I is correct, II is incorrect.
           wrongAnswers:
-            - text: 1) is incorrect, 2) is correct.
-            - text: 1) is correct, 2) is correct.
-            - text: 1) is incorrect, 2) is incorrect.
+            - text: I is incorrect, II is correct.
+            - text: I is correct, II is correct.
+            - text: I is incorrect, II is incorrect.
+    - type: simple
+      question: Which statement about static pressure in a horizontal tube with steady, incompressible airflow and negligible losses is correct?
+      explanation: |-
+        In steady, incompressible flow, the mass passing each section per second is the same. The throat has the smallest cross-sectional area, so continuity requires the highest speed there.
+
+        ![Airflow through a Venturi showing the longest velocity arrows at the narrowest section and lower static pressure at the throat.](annex:AJXV:lg)
+
+        For a horizontal Venturi with negligible losses, Bernoulli’s equation gives p_t_ = p_s_ + ½ρV², constant along a streamline. As the tube narrows, speed and dynamic pressure rise and static pressure falls. In the widening section the flow slows, dynamic pressure falls and static pressure recovers. Total pressure stays constant in this idealised flow.
+      presets:
+        - correctAnswers:
+            - text: It decreases as the tube diameter decreases.
+            - text: It increases as the tube diameter increases.
+          wrongAnswers:
+            - text: It increases as the tube diameter decreases.
+            - text: It is independent of the tube diameter.
+            - text: It equals total pressure plus dynamic pressure.
+            - text: It always equals the pressure measured by a pitot opening facing the flow.
+    - type: simple
+      question: |-
+        For steady, incompressible airflow through an ideal horizontal Venturi, assess these statements.
+
+        I. The static pressure in the undisturbed airflow is the same as in the throat.
+        II. The speed in the undisturbed airflow is lower than in the throat.
+      explanation: |-
+        In steady, incompressible flow, the mass passing each section per second is the same. The throat has the smallest cross-sectional area, so continuity requires the highest speed there.
+
+        ![Airflow through a Venturi showing the longest velocity arrows at the narrowest section and lower static pressure at the throat.](annex:AJXV:lg)
+
+        For a horizontal Venturi with negligible losses, Bernoulli’s equation gives p_t_ = p_s_ + ½ρV², constant along a streamline. As the tube narrows, speed and dynamic pressure rise and static pressure falls. In the widening section the flow slows, dynamic pressure falls and static pressure recovers. Total pressure stays constant in this idealised flow.
+      presets:
+        - correctAnswers:
+            - text: I is incorrect, II is correct.
+          wrongAnswers:
+            - text: I is correct, II is incorrect.
+            - text: I is correct, II is correct.
+            - text: I is incorrect, II is incorrect.
 - id: QLKQI
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QLTUK
   externalQuestionIds:
     - ATPLQ-816727
     - AVEXAM-36769
@@ -595,26 +808,21 @@
     - 081.01.01.01.15
   templates:
     - type: simple
-      question: |-
-        Given:
-
-        p = pressure   
-         rho = density   
-         T = absolute temperature
-
-        The relationship between pressure, density and absolute temperature of a given mass of air can be expressed as follows:
-      explanation: ""
+      question: Which expression is constant for air of fixed composition, where p is absolute pressure, ρ is density and T is absolute temperature?
+      explanation: |-
+        From the ideal gas law, pV = mRT. Substitute ρ = m/V to get p = ρRT. Rearranging gives p/(ρT) = R, where R is the specific gas constant for air.
       presets:
         - correctAnswers:
-            - text: p / (rho × T) = constant
+            - text: p / (ρ × T)
           wrongAnswers:
-            - text: p × T / rho = constant
-            - text: p × rho / T = constant
-            - text: rho / ( T × p) = constant
+            - text: p × T / ρ
+            - text: p × ρ / T
+            - text: ρ / (T × p)
 - id: QHBKO
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QLTUK
   externalQuestionIds:
     - ATPLQ-817725
   annexes:
@@ -623,29 +831,25 @@
     - 081.01.01.01.16
   templates:
     - type: simple
-      question: "According to the equation of continuity, the constant mass flow in a stream tube is dependent on the following for a low subsonic flow, assuming that the air is incompressible:"
+      question: For steady, incompressible flow through a stream tube, which quantities determine the mass flow rate when density is fixed?
       explanation: |-
-        In steady flow, the same mass passes each cross-section of a stream tube per second. 
-        
-        The mass flow rate is 
-        
-        > ṁ = ρAV
-      
-        where **ρ** is air density, **A** is the cross-sectional area and **V** is the mean speed through that section. 
-        
-        For low subsonic flow, the air is incompressible and density is constant. 
-        Therefore, the mass flow rate is proportional to the **velocity of the air and cross-sectional area of the stream tube**.
+        The same mass crosses each stream-tube section per second in steady flow. The mass flow rate ṁ equals density ρ multiplied by cross-sectional area A and mean flow speed V.
 
-        > ṁ ~ AV
+        $$
+        \text{ṁ} &= \rho A V \\
+        \rho_1 A_1 V_1 &= \rho_2 A_2 V_2
+        $$
 
-        ![Flow through two pipe sections: the smaller area has a higher air speed.](annex:ACFV:lg)
+        For incompressible flow, the density is constant, so the product AV is the same at every section. As a result, the speed is higher where the section is smaller.
+
+        ![Flow through two pipe sections showing higher air speed in the smaller section.](annex:ACFV:lg)
       presets:
         - correctAnswers:
-            - text: Velocity of the air and cross-sectional area of the stream tube
+            - text: Flow speed and cross-sectional area
           wrongAnswers:
-            - text: Velocity of the air only
-            - text: Mass of the air only
-            - text: Density of the air only
+            - text: Flow speed alone
+            - text: Cross-sectional area alone
+            - text: Density alone
 - id: QLYHL
   subjectId: "081"
   chapterId: "081.01"
@@ -653,6 +857,7 @@
     - QLTUK
   externalQuestionIds:
     - ATPLQ-813400
+    - BGS-810053
   annexes: []
   learningObjectiveIds:
     - 081.01.01.01.16
@@ -670,42 +875,143 @@
 - id: QVBUS
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QZKGP
   externalQuestionIds:
+    - ATPLQ-811388
+    - ATPLQ-812172
+    - ATPLQ-812389
+    - ATPLQ-813144
+    - ATPLQ-813459
+    - ATPLQ-814342
+    - ATPLQ-814627
+    - ATPLQ-814901
+    - ATPLQ-815215
+    - ATPLQ-815274
+    - ATPLQ-815902
+    - ATPLQ-815941
+    - ATPLQ-816383
+    - ATPLQ-816972
+    - ATPLQ-817317
+    - ATPLQ-817659
+    - ATPLQ-818140
+    - ATPLQ-818443
     - ATPLQ-818640
-    - BGS-811441
+    - ATPLQ-818728
+    - ATPLQ-819166
+    - ATPLQ-819415
+    - AVEXAM-11706
+    - AVEXAM-14379
+    - AVEXAM-14705
+    - AVEXAM-16670
+    - AVEXAM-20614
+    - AVEXAM-23
+    - AVEXAM-24113
+    - AVEXAM-28286
+    - AVEXAM-32214
+    - AVEXAM-32455
+    - AVEXAM-326
+    - AVEXAM-37243
     - AVEXAM-43477
+    - AVEXAM-4662
+    - AVEXAM-53512
+    - AVEXAM-55528
+    - AVEXAM-59451
+    - AVEXAM-60395
+    - AVEXAM-63493
+    - AVEXAM-67136
+    - AVEXAM-69849
+    - AVEXAM-70123
+    - AVEXAM-73773
+    - AVEXAM-75293
+    - AVEXAM-75919
+    - AVEXAM-76470
+    - AVEXAM-76563
+    - AVEXAM-776
+    - AVEXAM-78566
+    - AVEXAM-91793
+    - AVEXAM-94228
+    - AVEXAM-95107
+    - AVEXAM-96934
+    - AVEXAM-97566
+    - BGS-810005
+    - BGS-810016
+    - BGS-811421
     - BGS-811435
+    - BGS-811441
     - BGS-811444
+    - BGS-811448
+    - BGS-811456
   annexes: []
   learningObjectiveIds:
     - 081.01.01.02.03
+    - 081.01.02.01.02
   templates:
     - type: simple
-      question: Select the correct statement in regard to a steady subsonic airflow.
-      explanation: ""
+      question: Select the correct statement about steady, incompressible airflow at constant height with negligible losses.
+      explanation: |-
+        A stream tube narrows as its streamlines converge and widens as they diverge. For steady, incompressible flow, continuity keeps AV constant within the tube. Speed increases in the narrowing section and decreases in the widening section. At the same height and with negligible losses, Bernoulli’s equation keeps static pressure plus dynamic pressure constant along a streamline. Static pressure therefore falls where speed rises and rises where speed falls.
       presets:
         - correctAnswers:
             - text: Velocity increases as streamlines converge.
+            - text: Velocity decreases as streamlines diverge.
+            - text: Static pressure increases as streamlines diverge.
+            - text: Static pressure decreases as streamlines converge.
           wrongAnswers:
             - text: Static pressure increases as streamlines converge.
             - text: Velocity does not change as streamlines converge.
             - text: Static pressure does not change as streamlines converge.
+            - text: Velocity increases as streamlines diverge.
+            - text: Static pressure decreases as streamlines diverge.
+            - text: Static pressure does not change as streamlines diverge.
+    - type: one-two
+      question: For a steady, incompressible stream at constant height with negligible losses, which statements about convergence or divergence are correct?
+      explanation: |-
+        A stream tube narrows as its streamlines converge and widens as they diverge. For steady, incompressible flow, continuity keeps AV constant within the tube. Speed increases in the narrowing section and decreases in the widening section. At the same height and with negligible losses, Bernoulli’s equation keeps static pressure plus dynamic pressure constant along a streamline. Static pressure therefore falls where speed rises and rises where speed falls.
+      pairs:
+        - right:
+            - Velocity increases as streamlines converge.
+          wrong:
+            - Velocity decreases as streamlines converge.
+        - right:
+            - Velocity decreases as streamlines diverge.
+          wrong:
+            - Velocity increases as streamlines diverge.
+        - right:
+            - Static pressure increases as streamlines diverge.
+          wrong:
+            - Static pressure decreases as streamlines diverge.
+        - right:
+            - Static pressure decreases as streamlines converge.
+          wrong:
+            - Static pressure increases as streamlines converge.
+    - type: simple
+      question: Near an aerofoil, low-speed airflow follows a stream tube whose streamlines converge. Neglecting changes in height and losses, how do the local speed and static pressure change?
+      explanation: |-
+        A stream tube narrows as its streamlines converge and widens as they diverge. For steady, incompressible flow, continuity keeps AV constant within the tube. Speed increases in the narrowing section and decreases in the widening section. At the same height and with negligible losses, Bernoulli’s equation keeps static pressure plus dynamic pressure constant along a streamline. Static pressure therefore falls where speed rises and rises where speed falls.
+      presets:
+        - correctAnswers:
+            - text: Speed increases and static pressure decreases.
+          wrongAnswers:
+            - text: Speed decreases and static pressure increases.
+            - text: Speed increases and static pressure increases.
+            - text: Speed decreases and static pressure decreases.
 - id: QQYKY
   subjectId: "081"
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815330
-    - BGS-810175
     - AVEXAM-62048
+    - BGS-810175
   annexes: []
   learningObjectiveIds:
     - 081.01.01.02.04
   templates:
     - type: simple
       question: "The fundamental difference between the aerodynamic characteristics of two and three-dimensional flow is that, in a three-dimensional flow about a wing:"
-      explanation: ""
+      explanation: |-
+        In a two-dimensional model, the aerofoil section extends indefinitely along the span and the flow is the same at every spanwise position. Air flows from leading edge to trailing edge and can turn around the aerofoil within the chordwise plane. On a finite lifting wing, air can also move along the span. Near the tips, air flows outwards along the underside and curls towards the lower-pressure upper surface. It therefore has a spanwise velocity component in addition to the chordwise one.
       presets:
         - correctAnswers:
             - text: a spanwise component exists in addition to the chordwise speed component.
@@ -782,8 +1088,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-817773
-    - BGS-810074
     - AVEXAM-44029
+    - BGS-810074
   annexes: []
   learningObjectiveIds:
     - 081.01.01.03.02
@@ -850,8 +1156,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818954
-    - BGS-810085
     - AVEXAM-92241
+    - BGS-810085
   annexes: []
   learningObjectiveIds:
     - 081.01.01.03.06
@@ -872,10 +1178,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-816128
-    - AVEXAM-83915
-    - BGS-810079
-    - BGS-810078
     - AVEXAM-47211
+    - AVEXAM-83915
+    - BGS-810078
+    - BGS-810079
   annexes: []
   learningObjectiveIds:
     - 081.01.01.03.07
@@ -942,8 +1248,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818856
-    - BGS-810087
     - AVEXAM-80249
+    - BGS-810087
   annexes: []
   learningObjectiveIds:
     - 081.01.01.04.06
@@ -1032,8 +1338,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815127
-    - BGS-810095
     - AVEXAM-92828
+    - BGS-810095
   annexes: []
   learningObjectiveIds:
     - 081.01.01.05.06
@@ -1054,9 +1360,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-811614
+    - ATPLQ-812399
     - AVEXAM-58388
     - BGS-810091
-    - ATPLQ-812399
   annexes: []
   learningObjectiveIds:
     - 081.01.01.05.07
@@ -1088,8 +1394,8 @@
   externalQuestionIds:
     - ATPLQ-813370
     - AVEXAM-39470
-    - BGS-811352
     - BGS-810097
+    - BGS-811352
   annexes: []
   learningObjectiveIds:
     - 081.01.01.05.08
@@ -1160,10 +1466,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815437
-    - BGS-810089
-    - BGS-810071
     - AVEXAM-62363
     - AVEXAM-83225
+    - BGS-810071
+    - BGS-810089
   annexes: []
   learningObjectiveIds:
     - 081.01.01.05.12
@@ -1178,93 +1484,6 @@
             - text: flight path angle.
             - text: glide angle.
             - text: angle of attack.
-- id: QLYWS
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-815274
-    - AVEXAM-63493
-    - BGS-811421
-    - ATPLQ-817317
-    - AVEXAM-75293
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.02.01.02
-  templates:
-    - type: simple
-      question: Assuming incompressible flow, when considering streamlines in the vicinity of an aerofoil, which of the following answers is correct?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Converging streamlines indicate that the speed of the flow is increasing and that the static pressure is decreasing.
-          wrongAnswers:
-            - text: Converging streamlines indicate that the speed of the flow is decreasing and that the static pressure is increasing.
-            - text: Diverging streamlines indicate that the speed of the flow is increasing and that the static pressure is increasing.
-            - text: Diverging streamlines indicate that the speed of the flow is decreasing and that the static pressure is decreasing.
-    - type: simple
-      question: "Considering streamlines over an aerofoil, which of the following is correct:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Streamlines converge over the top, pressure decreases.
-          wrongAnswers:
-            - text: Streamlines diverge over the top.
-            - text: Streamlines diverge over the bottom of the wing.
-            - text: Streamlines diverge over the the bottom,pressure increases.
-- id: QSKCB
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-816972
-    - AVEXAM-76563
-    - AVEXAM-91793
-    - AVEXAM-326
-    - AVEXAM-75317
-    - AVEXAM-67136
-    - BGS-810016
-    - AVEXAM-4662
-    - AVEXAM-24113
-    - AVEXAM-16670
-    - AVEXAM-96934
-    - AVEXAM-78566
-    - AVEXAM-32455
-    - AVEXAM-76470
-    - AVEXAM-23
-    - AVEXAM-37243
-    - AVEXAM-32214
-    - AVEXAM-60395
-    - AVEXAM-70123
-    - AVEXAM-14705
-    - AVEXAM-59451
-    - AVEXAM-11706
-    - AVEXAM-69849
-    - AVEXAM-94228
-    - AVEXAM-73773
-    - AVEXAM-28286
-    - AVEXAM-95107
-    - AVEXAM-53877
-    - AVEXAM-75919
-    - AVEXAM-97566
-    - AVEXAM-55528
-    - AVEXAM-776
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.02.01.02
-  templates:
-    - type: one-two
-      question: Which of these statements about a steady subsonic flow are correct or incorrect?
-      explanation: ""
-      pairs:
-        - right:
-            - The velocity decreases as the streamlines diverge.
-          wrong:
-            - The velocity increases as the streamlines diverge.
-        - right:
-            - The static pressure does not change as the streamlines diverge.
-          wrong:
-            - The static pressure changes as the streamlines diverge.
 - id: QZCFD
   subjectId: "081"
   chapterId: "081.01"
@@ -1320,9 +1539,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818102
+    - AVEXAM-22021
     - BGS-810067
     - BGS-811483
-    - AVEXAM-22021
   annexes: []
   learningObjectiveIds:
     - 081.01.02.02.01
@@ -1343,8 +1562,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-819080
-    - BGS-812361
     - AVEXAM-43056
+    - BGS-812361
   annexes: []
   learningObjectiveIds:
     - 081.01.02.02.02
@@ -1434,9 +1653,9 @@
   externalQuestionIds:
     - ATPLQ-815601
     - AVEXAM-14656
-    - BGS-812581
-    - AVEXAM-89411
     - AVEXAM-1699
+    - AVEXAM-89411
+    - BGS-812581
   annexes: []
   learningObjectiveIds:
     - 081.01.02.03.01
@@ -1457,18 +1676,18 @@
   relatedQuestionIds:
     - QXVHS
   externalQuestionIds:
-    - ATPLQ-815333
-    - BGS-810118
-    - AVEXAM-81674
-    - AVEXAM-91370
-    - AVEXAM-12980
     - ATPLQ-813075
-    - AVEXAM-87102
-    - BGS-810116
-    - AVEXAM-53400
-    - BGS-811489
-    - BGS-810117
+    - ATPLQ-815333
     - ATPLQ-819111
+    - AVEXAM-12980
+    - AVEXAM-53400
+    - AVEXAM-81674
+    - AVEXAM-87102
+    - AVEXAM-91370
+    - BGS-810116
+    - BGS-810117
+    - BGS-810118
+    - BGS-811489
   annexes: []
   learningObjectiveIds:
     - 081.01.02.04.01
@@ -1528,8 +1747,8 @@
   externalQuestionIds:
     - ATPLQ-817089
     - AVEXAM-48122
-    - BGS-810115
     - BGS-810114
+    - BGS-810115
   annexes: []
   learningObjectiveIds:
     - 081.01.02.04.01
@@ -1550,10 +1769,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818146
-    - BGS-810272
-    - BGS-810261
-    - AVEXAM-86490
     - AVEXAM-58834
+    - AVEXAM-86490
+    - BGS-810261
+    - BGS-810272
   annexes: []
   learningObjectiveIds:
     - 081.01.02.06.01
@@ -1626,11 +1845,11 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812497
-    - BGS-810126
-    - BGS-810125
-    - AVEXAM-36386
     - ATPLQ-818955
+    - AVEXAM-36386
     - AVEXAM-84162
+    - BGS-810125
+    - BGS-810126
   annexes: []
   learningObjectiveIds:
     - 081.01.02.09.02
@@ -1665,16 +1884,16 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-817926
+    - ATPLQ-814168
+    - ATPLQ-815429
     - ATPLQ-816345
-    - AVEXAM-14307
+    - ATPLQ-817926
     - ATPLQ-818487
+    - AVEXAM-14307
+    - AVEXAM-26184
+    - AVEXAM-66034
     - AVEXAM-79112
     - BGS-812327
-    - AVEXAM-26184
-    - ATPLQ-815429
-    - ATPLQ-814168
-    - AVEXAM-66034
     - BGS-812402
     - BGS-812571
   annexes: []
@@ -1925,9 +2144,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812158
-    - BGS-812183
     - ATPLQ-819757
     - AVEXAM-27410
+    - BGS-812183
   annexes: []
   learningObjectiveIds:
     - 081.01.03.02.05
@@ -1953,14 +2172,14 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-811369
     - ATPLQ-814233
+    - AVEXAM-34755
     - AVEXAM-69110
-    - BGS-811555
     - AVEXAM-69160
     - BGS-810138
-    - ATPLQ-811369
-    - AVEXAM-34755
     - BGS-811512
+    - BGS-811555
   annexes: []
   learningObjectiveIds:
     - 081.01.03.03.01
@@ -2014,9 +2233,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812489
-    - BGS-812748
-    - BGS-812229
     - AVEXAM-61626
+    - BGS-812229
+    - BGS-812748
   annexes:
     - id: ARRA
   learningObjectiveIds:
@@ -2116,8 +2335,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815883
-    - BGS-811532
     - AVEXAM-55050
+    - BGS-811532
   annexes: []
   learningObjectiveIds:
     - 081.01.04.02.03
@@ -2137,115 +2356,115 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-811122
+    - ATPLQ-811339
+    - ATPLQ-811563
+    - ATPLQ-811593
+    - ATPLQ-811720
+    - ATPLQ-811867
+    - ATPLQ-812407
+    - ATPLQ-812565
     - ATPLQ-812878
-    - BGS-811515
-    - BGS-810628
-    - BGS-810627
-    - BGS-810629
-    - BGS-810185
-    - AVEXAM-7497
-    - AVEXAM-49975
-    - BGS-810188
-    - AVEXAM-79078
-    - AVEXAM-19314
-    - AVEXAM-23178
-    - AVEXAM-32475
-    - AVEXAM-63246
-    - AVEXAM-66625
-    - BGS-810179
-    - AVEXAM-67655
-    - AVEXAM-52641
-    - AVEXAM-80552
-    - AVEXAM-88828
-    - AVEXAM-80142
-    - AVEXAM-83202
-    - BGS-810190
-    - AVEXAM-24240
-    - AVEXAM-7811
-    - BGS-810178
-    - AVEXAM-25491
-    - AVEXAM-7722
-    - AVEXAM-51425
-    - AVEXAM-81034
-    - BGS-810183
-    - BGS-810197
-    - BGS-810192
-    - BGS-810180
-    - BGS-810626
-    - BGS-810625
-    - BGS-811701
-    - BGS-810200
-    - BGS-810195
-    - BGS-810187
-    - BGS-810196
-    - BGS-810182
-    - BGS-811520
-    - BGS-811516
-    - BGS-811513
+    - ATPLQ-813152
     - ATPLQ-813155
-    - AVEXAM-99900
-    - AVEXAM-90975
-    - AVEXAM-1976
-    - AVEXAM-87985
-    - AVEXAM-12742
-    - AVEXAM-38619
-    - AVEXAM-86329
-    - AVEXAM-40450
-    - AVEXAM-1748
-    - AVEXAM-63509
-    - AVEXAM-66116
-    - AVEXAM-89647
-    - AVEXAM-13467
-    - AVEXAM-71502
-    - AVEXAM-11439
-    - AVEXAM-42541
-    - AVEXAM-56614
-    - AVEXAM-64801
-    - AVEXAM-86289
-    - AVEXAM-94671
-    - AVEXAM-76040
-    - AVEXAM-32915
+    - ATPLQ-813192
+    - ATPLQ-813349
+    - ATPLQ-813663
+    - ATPLQ-813850
+    - ATPLQ-814321
+    - ATPLQ-814635
+    - ATPLQ-815106
+    - ATPLQ-815293
     - ATPLQ-815607
     - ATPLQ-816078
-    - BGS-810624
-    - ATPLQ-819894
+    - ATPLQ-816391
+    - ATPLQ-817049
+    - ATPLQ-817353
+    - ATPLQ-817834
+    - ATPLQ-818138
+    - ATPLQ-818678
     - ATPLQ-818806
-    - ATPLQ-811339
+    - ATPLQ-819109
+    - ATPLQ-819149
+    - ATPLQ-819894
+    - AVEXAM-11439
+    - AVEXAM-12742
+    - AVEXAM-13467
+    - AVEXAM-1748
+    - AVEXAM-19314
+    - AVEXAM-1976
+    - AVEXAM-23178
+    - AVEXAM-24240
+    - AVEXAM-25491
+    - AVEXAM-32475
+    - AVEXAM-32915
+    - AVEXAM-38619
+    - AVEXAM-40450
+    - AVEXAM-42541
+    - AVEXAM-49975
+    - AVEXAM-51425
+    - AVEXAM-52641
+    - AVEXAM-56614
+    - AVEXAM-63246
+    - AVEXAM-63509
+    - AVEXAM-64801
+    - AVEXAM-66116
+    - AVEXAM-66625
+    - AVEXAM-67655
+    - AVEXAM-71502
+    - AVEXAM-7497
+    - AVEXAM-76040
+    - AVEXAM-7722
+    - AVEXAM-7811
+    - AVEXAM-79078
+    - AVEXAM-80142
+    - AVEXAM-80552
+    - AVEXAM-81034
+    - AVEXAM-83202
+    - AVEXAM-86289
+    - AVEXAM-86329
+    - AVEXAM-87985
+    - AVEXAM-88828
+    - AVEXAM-89647
+    - AVEXAM-90975
+    - AVEXAM-94671
+    - AVEXAM-99900
+    - BGS-810178
+    - BGS-810179
+    - BGS-810180
+    - BGS-810181
+    - BGS-810182
+    - BGS-810183
+    - BGS-810184
+    - BGS-810185
+    - BGS-810186
+    - BGS-810187
+    - BGS-810188
+    - BGS-810189
+    - BGS-810190
+    - BGS-810191
+    - BGS-810192
+    - BGS-810193
+    - BGS-810194
+    - BGS-810195
+    - BGS-810196
+    - BGS-810197
     - BGS-810198
     - BGS-810199
-    - BGS-810193
+    - BGS-810200
     - BGS-810201
     - BGS-810202
-    - ATPLQ-813663
-    - ATPLQ-819109
-    - ATPLQ-818138
-    - ATPLQ-817049
-    - ATPLQ-811867
-    - ATPLQ-813192
-    - ATPLQ-819149
-    - ATPLQ-812407
-    - ATPLQ-815293
-    - ATPLQ-813152
-    - ATPLQ-813850
-    - ATPLQ-815106
-    - ATPLQ-817834
-    - ATPLQ-814321
-    - ATPLQ-812565
-    - ATPLQ-811122
-    - ATPLQ-817353
-    - ATPLQ-816391
-    - ATPLQ-813349
-    - ATPLQ-814635
-    - ATPLQ-811593
-    - ATPLQ-811563
-    - BGS-810186
-    - BGS-810194
-    - BGS-810191
-    - BGS-810184
-    - BGS-810189
-    - BGS-810181
-    - ATPLQ-818678
-    - ATPLQ-811720
+    - BGS-810624
+    - BGS-810625
+    - BGS-810626
+    - BGS-810627
+    - BGS-810628
+    - BGS-810629
+    - BGS-811513
+    - BGS-811515
+    - BGS-811516
+    - BGS-811520
+    - BGS-811701
   annexes: []
   learningObjectiveIds:
     - 081.01.04.02.04
@@ -2390,12 +2609,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-818352
-    - BGS-810253
-    - AVEXAM-12137
     - ATPLQ-815418
-    - BGS-810220
+    - ATPLQ-818352
+    - AVEXAM-12137
     - AVEXAM-31164
+    - BGS-810220
+    - BGS-810253
   annexes: []
   learningObjectiveIds:
     - 081.01.04.03.01
@@ -2516,17 +2735,17 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-814880
-    - AVEXAM-84989
     - AVEXAM-23773
     - AVEXAM-52155
-    - BGS-811538
+    - AVEXAM-60330
+    - AVEXAM-64482
+    - AVEXAM-84989
     - BGS-810223
     - BGS-810229
     - BGS-810235
-    - AVEXAM-64482
-    - AVEXAM-60330
-    - BGS-810241
     - BGS-810236
+    - BGS-810241
+    - BGS-811538
     - BGS-811541
     - BGS-811543
   annexes: []
@@ -2551,12 +2770,12 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812616
-    - AVEXAM-90166
-    - BGS-810250
     - ATPLQ-812905
     - ATPLQ-814662
-    - BGS-810208
     - AVEXAM-50844
+    - AVEXAM-90166
+    - BGS-810208
+    - BGS-810250
   annexes: []
   learningObjectiveIds:
     - 081.01.04.03.05
@@ -2689,9 +2908,9 @@
     - QHWCE
   externalQuestionIds:
     - ATPLQ-815353
-    - AVEXAM-30675
-    - AVEXAM-28634
     - ATPLQ-819054
+    - AVEXAM-28634
+    - AVEXAM-30675
     - AVEXAM-37809
   annexes: []
   learningObjectiveIds:
@@ -2778,8 +2997,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815163
-    - BGS-812386
     - AVEXAM-86142
+    - BGS-812386
   annexes: []
   learningObjectiveIds:
     - 081.01.04.03.11
@@ -2939,9 +3158,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-814882
-    - BGS-811539
     - AVEXAM-30648
     - AVEXAM-45230
+    - BGS-811539
   annexes: []
   learningObjectiveIds:
     - 081.01.04.03.15
@@ -3066,9 +3285,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-814859
-    - BGS-812680
     - BGS-812641
     - BGS-812642
+    - BGS-812680
   annexes: []
   learningObjectiveIds:
     - 081.01.05.02.03
@@ -3131,8 +3350,8 @@
     - QCAVR
   externalQuestionIds:
     - ATPLQ-814685
-    - BGS-812206
     - AVEXAM-17772
+    - BGS-812206
   annexes: []
   learningObjectiveIds:
     - 081.01.05.02.04
@@ -3152,10 +3371,10 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-815187
-    - AVEXAM-75593
     - ATPLQ-813838
+    - ATPLQ-815187
     - AVEXAM-12136
+    - AVEXAM-75593
     - BGS-812371
   annexes: []
   learningObjectiveIds:
@@ -3189,8 +3408,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812340
-    - BGS-811556
     - AVEXAM-62651
+    - BGS-811556
   annexes: []
   learningObjectiveIds:
     - 081.01.05.03.01
@@ -3400,16 +3619,16 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-817361
-    - AVEXAM-75043
-    - BGS-810316
-    - AVEXAM-87057
-    - BGS-810315
-    - ATPLQ-817480
     - ATPLQ-811140
+    - ATPLQ-817361
+    - ATPLQ-817480
     - AVEXAM-61849
-    - AVEXAM-90030
+    - AVEXAM-75043
     - AVEXAM-807
+    - AVEXAM-87057
+    - AVEXAM-90030
+    - BGS-810315
+    - BGS-810316
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.01
@@ -3495,11 +3714,11 @@
     - ATPLQ-811053
     - AVEXAM-2310
     - AVEXAM-4572
-    - BGS-812697
-    - BGS-812665
-    - BGS-812561
     - AVEXAM-6312
     - AVEXAM-70224
+    - BGS-812561
+    - BGS-812665
+    - BGS-812697
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.01
@@ -3521,9 +3740,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-816476
+    - AVEXAM-57876
     - AVEXAM-74042
     - BGS-812389
-    - AVEXAM-57876
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.01
@@ -3544,55 +3763,55 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818582
-    - AVEXAM-61375
-    - AVEXAM-43613
-    - AVEXAM-25942
-    - AVEXAM-46806
-    - AVEXAM-53131
-    - AVEXAM-50925
     - AVEXAM-1027
     - AVEXAM-11385
-    - AVEXAM-96863
-    - AVEXAM-92393
-    - AVEXAM-80702
-    - AVEXAM-24256
     - AVEXAM-1330
-    - AVEXAM-46761
-    - AVEXAM-42184
-    - AVEXAM-23307
-    - AVEXAM-16893
-    - AVEXAM-71263
-    - AVEXAM-3369
-    - AVEXAM-49115
-    - AVEXAM-42657
-    - AVEXAM-56424
-    - AVEXAM-1698
-    - AVEXAM-66691
-    - AVEXAM-45199
-    - AVEXAM-36687
-    - AVEXAM-51252
-    - AVEXAM-32636
-    - AVEXAM-99577
-    - AVEXAM-51131
     - AVEXAM-13951
-    - AVEXAM-21942
-    - AVEXAM-68034
-    - AVEXAM-91997
-    - AVEXAM-34168
-    - AVEXAM-45478
     - AVEXAM-14315
-    - AVEXAM-34531
+    - AVEXAM-16893
+    - AVEXAM-1698
     - AVEXAM-20239
-    - AVEXAM-84698
-    - AVEXAM-82125
-    - AVEXAM-83889
-    - AVEXAM-5306
+    - AVEXAM-21942
+    - AVEXAM-23307
+    - AVEXAM-24256
+    - AVEXAM-25942
+    - AVEXAM-32636
     - AVEXAM-33540
-    - AVEXAM-64075
-    - AVEXAM-53756
+    - AVEXAM-3369
+    - AVEXAM-34168
+    - AVEXAM-34531
+    - AVEXAM-36687
+    - AVEXAM-42184
+    - AVEXAM-42657
+    - AVEXAM-43613
+    - AVEXAM-45199
+    - AVEXAM-45478
     - AVEXAM-46571
-    - AVEXAM-85583
+    - AVEXAM-46761
+    - AVEXAM-46806
+    - AVEXAM-49115
+    - AVEXAM-50925
+    - AVEXAM-51131
+    - AVEXAM-51252
+    - AVEXAM-5306
+    - AVEXAM-53131
+    - AVEXAM-53756
+    - AVEXAM-56424
+    - AVEXAM-61375
+    - AVEXAM-64075
+    - AVEXAM-66691
+    - AVEXAM-68034
+    - AVEXAM-71263
+    - AVEXAM-80702
+    - AVEXAM-82125
     - AVEXAM-83641
+    - AVEXAM-83889
+    - AVEXAM-84698
+    - AVEXAM-85583
+    - AVEXAM-91997
+    - AVEXAM-92393
+    - AVEXAM-96863
+    - AVEXAM-99577
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.01
@@ -3621,9 +3840,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - AVEXAM-48035
+    - AVEXAM-49375
     - AVEXAM-62801
     - AVEXAM-94760
-    - AVEXAM-49375
     - AVEXAM-97384
   annexes: []
   learningObjectiveIds:
@@ -3671,8 +3890,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-819349
-    - BGS-812702
     - BGS-812590
+    - BGS-812702
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.02
@@ -3739,25 +3958,25 @@
     - QHWCE
     - QKNMS
   externalQuestionIds:
-    - ATPLQ-818544
-    - AVEXAM-13837
-    - AVEXAM-73684
-    - AVEXAM-4842
-    - AVEXAM-35553
-    - BGS-812569
-    - AVEXAM-20134
-    - BGS-811580
-    - BGS-810314
-    - BGS-811577
-    - BGS-810311
-    - BGS-810313
-    - AVEXAM-85956
     - ATPLQ-812311
     - ATPLQ-814067
     - ATPLQ-818268
-    - BGS-812765
+    - ATPLQ-818544
     - AVEXAM-10682
+    - AVEXAM-13837
+    - AVEXAM-20134
+    - AVEXAM-35553
+    - AVEXAM-4842
+    - AVEXAM-73684
+    - AVEXAM-85956
+    - BGS-810311
+    - BGS-810313
+    - BGS-810314
     - BGS-811561
+    - BGS-811577
+    - BGS-811580
+    - BGS-812569
+    - BGS-812765
   annexes: []
   learningObjectiveIds:
     - 081.01.06.01.02
@@ -3803,8 +4022,8 @@
     - QWUEN
   externalQuestionIds:
     - ATPLQ-812782
-    - BGS-811566
     - AVEXAM-44050
+    - BGS-811566
   annexes: []
   learningObjectiveIds:
     - 081.01.06.04.01
@@ -3846,10 +4065,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-813857
-    - BGS-812384
-    - BGS-812194
-    - AVEXAM-42179
     - ATPLQ-815717
+    - AVEXAM-42179
+    - BGS-812194
+    - BGS-812384
   annexes: []
   learningObjectiveIds:
     - 081.01.06.04.02
@@ -3897,12 +4116,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-815571
-    - BGS-811593
-    - AVEXAM-2835
-    - ATPLQ-817101
-    - ATPLQ-811861
     - ATPLQ-811086
+    - ATPLQ-811861
+    - ATPLQ-815571
+    - ATPLQ-817101
+    - AVEXAM-2835
+    - BGS-811593
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -3977,8 +4196,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-811210
-    - BGS-812607
     - AVEXAM-70514
+    - BGS-812607
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -3999,10 +4218,10 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-815997
-    - BGS-812764
     - ATPLQ-813489
+    - ATPLQ-815997
     - AVEXAM-80285
+    - BGS-812764
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -4091,20 +4310,20 @@
   relatedQuestionIds:
     - QXOWN
   externalQuestionIds:
+    - ATPLQ-812058
+    - ATPLQ-812842
     - ATPLQ-813337
+    - ATPLQ-816572
     - AVEXAM-15699
-    - BGS-811586
-    - AVEXAM-45546
-    - BGS-811590
-    - BGS-810324
-    - AVEXAM-94326
     - AVEXAM-27567
+    - AVEXAM-45546
     - AVEXAM-70391
     - AVEXAM-78104
-    - ATPLQ-812842
-    - ATPLQ-812058
+    - AVEXAM-94326
+    - BGS-810324
+    - BGS-811586
+    - BGS-811590
     - BGS-812195
-    - ATPLQ-816572
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -4197,13 +4416,13 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-813357
     - ATPLQ-818260
     - AVEXAM-66873
-    - BGS-810322
     - AVEXAM-86660
+    - BGS-810322
     - BGS-810323
     - BGS-811584
-    - ATPLQ-813357
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -4416,10 +4635,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-819358
+    - AVEXAM-4010
     - AVEXAM-48384
     - BGS-810321
     - BGS-812834
-    - AVEXAM-4010
   annexes: []
   learningObjectiveIds:
     - 081.01.07.01.01
@@ -4516,8 +4735,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815024
-    - AVEXAM-65804
     - AVEXAM-11005
+    - AVEXAM-65804
   annexes:
     - id: AYWZ
   learningObjectiveIds:
@@ -4607,12 +4826,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-811394
     - ATPLQ-818636
+    - AVEXAM-54924
     - AVEXAM-69899
     - BGS-810434
-    - ATPLQ-811394
     - BGS-810441
-    - AVEXAM-54924
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.01
@@ -4672,8 +4891,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-816379
-    - BGS-810438
     - AVEXAM-50548
+    - BGS-810438
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.02
@@ -4695,9 +4914,9 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815133
-    - BGS-811596
-    - BGS-810153
     - AVEXAM-56839
+    - BGS-810153
+    - BGS-811596
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.04
@@ -4740,10 +4959,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812179
+    - AVEXAM-15208
     - AVEXAM-46716
     - BGS-810427
     - BGS-810453
-    - AVEXAM-15208
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.04
@@ -4810,8 +5029,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812562
-    - BGS-810428
     - AVEXAM-96566
+    - BGS-810428
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.06
@@ -4831,12 +5050,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-814624
-    - BGS-812218
-    - AVEXAM-28952
-    - AVEXAM-32285
     - ATPLQ-811136
     - ATPLQ-812490
+    - ATPLQ-814624
+    - AVEXAM-28952
+    - AVEXAM-32285
+    - BGS-812218
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.07
@@ -4912,10 +5131,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-811035
-    - BGS-812430
     - AVEXAM-21051
-    - AVEXAM-61379
     - AVEXAM-43649
+    - AVEXAM-61379
+    - BGS-812430
   annexes: []
   learningObjectiveIds:
     - 081.01.09.01.09
@@ -5025,8 +5244,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-811493
-    - BGS-812381
     - AVEXAM-26937
+    - BGS-812381
   annexes: []
   learningObjectiveIds:
     - 081.01.09.02.04
@@ -5046,8 +5265,8 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-815854
     - ATPLQ-813860
+    - ATPLQ-815854
     - BGS-812411
   annexes:
     - id: AWKP
@@ -5079,8 +5298,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-819602
-    - BGS-812220
     - AVEXAM-89802
+    - BGS-812220
     - BGS-812892
   annexes: []
   learningObjectiveIds:
@@ -5102,8 +5321,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-812345
-    - BGS-812221
     - AVEXAM-76720
+    - BGS-812221
   annexes: []
   learningObjectiveIds:
     - 081.01.09.02.07
@@ -5124,8 +5343,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-818322
-    - BGS-812728
     - AVEXAM-18954
+    - BGS-812728
   annexes: []
   learningObjectiveIds:
     - 081.01.09.03.02
@@ -5146,11 +5365,11 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-811624
-    - BGS-810459
-    - AVEXAM-60693
     - ATPLQ-817360
-    - AVEXAM-15455
     - ATPLQ-817543
+    - AVEXAM-15455
+    - AVEXAM-60693
+    - BGS-810459
     - BGS-811640
   annexes: []
   learningObjectiveIds:
@@ -5181,12 +5400,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
-    - ATPLQ-813979
-    - AVEXAM-88027
-    - BGS-810639
-    - ATPLQ-814589
     - ATPLQ-812223
+    - ATPLQ-813979
+    - ATPLQ-814589
+    - AVEXAM-88027
     - BGS-810638
+    - BGS-810639
   annexes: []
   learningObjectiveIds:
     - 081.01.09.03.02
@@ -5365,10 +5584,10 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-816332
-    - BGS-812872
     - ATPLQ-819118
-    - BGS-810318
     - AVEXAM-16199
+    - BGS-810318
+    - BGS-812872
   annexes: []
   learningObjectiveIds:
     - 081.01.10.02.04
@@ -5427,8 +5646,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-817368
-    - BGS-812364
     - AVEXAM-40135
+    - BGS-812364
   annexes: []
   learningObjectiveIds:
     - 081.01.12.01.01
@@ -5450,8 +5669,8 @@
     - QZYWD
   externalQuestionIds:
     - ATPLQ-814915
-    - AVEXAM-57606
     - AVEXAM-26854
+    - AVEXAM-57606
     - BGS-812574
   annexes: []
   learningObjectiveIds:
@@ -5476,8 +5695,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-816980
-    - BGS-811322
     - AVEXAM-1194
+    - BGS-811322
   annexes: []
   learningObjectiveIds:
     - 081.01.12.01.02
@@ -5519,8 +5738,8 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-815411
-    - BGS-812433
     - AVEXAM-98701
+    - BGS-812433
   annexes: []
   learningObjectiveIds:
     - 081.01.12.01.03
@@ -5544,8 +5763,8 @@
     - ATPLQ-814438
     - AVEXAM-38638
     - AVEXAM-43690
-    - BGS-811281
     - BGS-810260
+    - BGS-811281
   annexes: []
   learningObjectiveIds:
     - 081.01.12.02.02

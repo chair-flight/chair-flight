@@ -13,7 +13,7 @@ import type {
 import type { QuestionBankName } from "../../libs/core/schemas/question-bank-name";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/core/schemas/question-bank-raw-question-annex-annotation";
 
-type Tab = "info" | "navigation" | "variants";
+type Tab = "info" | "navigation";
 type Result = "correct" | "wrong" | null;
 type Answer = string | null;
 

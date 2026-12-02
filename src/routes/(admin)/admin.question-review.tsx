@@ -15,6 +15,7 @@ import { QuestionViewerHeader } from "../../libs/ui/components/base/question-vie
 import { Public } from "../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
+import { cn } from "../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
 import type { FC } from "react";
 
@@ -107,6 +108,19 @@ const AdminQuestionReviewPage: FC = () => {
                 <QuestionViewerBody.Aside tab="info" title="Explanation">
                   <QuestionExplanation {...viewer.questionExplanation} />
                   <Markdown>{details}</Markdown>
+                  {viewer.variants.variants.length > 1 && (
+                    <>
+                      <h3
+                        className={cn(
+                          "m-0 text-xs font-semibold tracking-wider text-muted",
+                          "uppercase",
+                        )}
+                      >
+                        Variants
+                      </h3>
+                      <QuestionVariantCards {...viewer.variants} />
+                    </>
+                  )}
                 </QuestionViewerBody.Aside>
                 <QuestionViewerBody.Aside
                   tab="navigation"
@@ -114,9 +128,6 @@ const AdminQuestionReviewPage: FC = () => {
                   compact
                 >
                   <QuestionNavigation {...viewer.navigation} />
-                </QuestionViewerBody.Aside>
-                <QuestionViewerBody.Aside tab="variants" title="Variants">
-                  <QuestionVariantCards {...viewer.variants} />
                 </QuestionViewerBody.Aside>
               </QuestionViewerBody>
             </div>
