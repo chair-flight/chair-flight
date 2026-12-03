@@ -1,5 +1,5 @@
 import { Breadcrumbs } from "../../../libs/ui/components/base/breadcrumbs";
-import { App } from "../../../libs/ui/components/containers/app";
+import { App } from "../../../libs/ui/components/elements/app";
 import { BookIcon } from "../../../libs/ui/components/icons/book-icon";
 import { HelpIcon } from "../../../libs/ui/components/icons/help-icon";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
@@ -7,7 +7,7 @@ import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
-export const ContainersAppStory: Story = () => (
+export const ElementsAppStory: Story = () => (
   <>
     <StoryBlock title="Default">
       <div
@@ -43,7 +43,7 @@ export const ContainersAppStory: Story = () => (
   </>
 );
 
-ContainersAppStory.title = "App";
-ContainersAppStory.about =
+ElementsAppStory.title = "App";
+ElementsAppStory.about =
   "The sidebar, header and scrolling main area around every module.";
-ContainersAppStory.group = "Containers";
+ElementsAppStory.group = "Elements";

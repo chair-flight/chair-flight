@@ -1,5 +1,5 @@
 import { getTestScore } from "../../../libs/core/tests/get-test-score";
-import { TestReviewer } from "../../../libs/ui/components/tests/test-reviewer";
+import { TestReviewer } from "../../../libs/ui/components/elements/test-reviewer";
 import { StoryBlock } from "../-components/story-block";
 import { STORY_TEST_FINISHED } from "../-mock-data/design-system-mock-data";
 import type { Story } from "../../../libs/ui/types/story";
@@ -25,7 +25,7 @@ const TEST = {
 };
 const RESULT = getTestScore(TEST);
 
-export const TestsTestReviewerStory: Story = () => (
+export const ElementsTestReviewerStory: Story = () => (
   <StoryBlock title="Finished test">
     <div className="overflow-hidden rounded-lg border border-rule">
       <TestReviewer
@@ -39,7 +39,7 @@ export const TestsTestReviewerStory: Story = () => (
   </StoryBlock>
 );
 
-TestsTestReviewerStory.title = "Test reviewer";
-TestsTestReviewerStory.about =
+ElementsTestReviewerStory.title = "Test reviewer";
+ElementsTestReviewerStory.about =
   "The results and question filters of a finished test.";
-TestsTestReviewerStory.group = "Tests";
+ElementsTestReviewerStory.group = "Elements";

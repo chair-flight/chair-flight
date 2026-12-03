@@ -10,7 +10,7 @@ import { questionBankNameSchema } from "../../libs/schemas/content/question-bank
 import { Button } from "../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
 import { Public } from "../../libs/ui/components/containers/public";
-import { TestMaker } from "../../libs/ui/components/tests/test-maker";
+import { TestMaker } from "../../libs/ui/components/elements/test-maker";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
@@ -18,7 +18,7 @@ import { useTypeRatingQuestionBankMetadata } from "../-hooks/use-type-rating-que
 import { buildQuestionBankTest } from "../-server-functions/tests/build-question-bank-test";
 import type { FC, ReactNode } from "react";
 import type { Test } from "../../libs/schemas/app/test";
-import type { TestMakerConfig } from "../../libs/ui/components/tests/test-maker";
+import type { TestMakerConfig } from "../../libs/ui/components/elements/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });
 

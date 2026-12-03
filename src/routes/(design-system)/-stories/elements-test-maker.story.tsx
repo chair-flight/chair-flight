@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { TestMaker } from "../../../libs/ui/components/tests/test-maker";
+import { TestMaker } from "../../../libs/ui/components/elements/test-maker";
 import { cn } from "../../../libs/ui/utils/cn";
 import { StoryBlock } from "../-components/story-block";
 import { STORY_SUBJECTS } from "../-mock-data/design-system-mock-data";
-import type { TestMakerConfig } from "../../../libs/ui/components/tests/test-maker";
+import type { TestMakerConfig } from "../../../libs/ui/components/elements/test-maker";
 import type { Story } from "../../../libs/ui/types/story";
 
-export const TestsTestMakerStory: Story = () => {
+export const ElementsTestMakerStory: Story = () => {
   const [config, setConfig] = useState<TestMakerConfig>();
 
   return (
@@ -35,7 +35,7 @@ export const TestsTestMakerStory: Story = () => {
   );
 };
 
-TestsTestMakerStory.title = "Test maker";
-TestsTestMakerStory.about =
+ElementsTestMakerStory.title = "Test maker";
+ElementsTestMakerStory.about =
   "The form that configures a new test: mode, subject, chapters, size.";
-TestsTestMakerStory.group = "Tests";
+ElementsTestMakerStory.group = "Elements";
