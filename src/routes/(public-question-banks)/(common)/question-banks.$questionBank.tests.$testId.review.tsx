@@ -1,13 +1,12 @@
 import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import { getTestScore } from "../../../libs/core/tests/get-test-score";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { Modal } from "../../../libs/ui/components/base/modal";
-import { Public } from "../../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { QuestionViewer } from "../../../libs/ui/components/elements/question-viewer";
 import { TestReviewer } from "../../../libs/ui/components/elements/test-reviewer";
-import { TestNotFound } from "../../../libs/ui/components/tests/test-not-found";
+import { cn } from "../../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { useTestAnnex } from "../../-hooks/use-test-annex";
 import { buildPageHead } from "../../-utils/build-page-head";
@@ -30,63 +29,54 @@ const TestReview: FC<{
   const current =
     questionIndex === undefined ? undefined : test.questions[questionIndex];
 
-  const openQuestion = useCallback((index: number) => {
+  const openQuestion = (index: number) => {
     setTab("question");
     setQuestionIndex(index);
-  }, []);
-  const closeQuestion = useCallback(() => setQuestionIndex(undefined), []);
+  };
+  const closeQuestion = () => setQuestionIndex(undefined);
 
-  const onNavigation = useCallback<ReviewNavigation["onNavigation"]>(
-    (target) => {
-      const index =
-        typeof target === "number"
-          ? target
-          : (questionIndex ?? 0) + (target === "previous" ? -1 : 1);
-      if (index >= 0 && index < test.questions.length) setQuestionIndex(index);
-    },
-    [questionIndex, test.questions.length],
-  );
+  const onNavigation: ReviewNavigation["onNavigation"] = (target) => {
+    const index =
+      typeof target === "number"
+        ? target
+        : (questionIndex ?? 0) + (target === "previous" ? -1 : 1);
+    if (index >= 0 && index < test.questions.length) setQuestionIndex(index);
+  };
 
-  const navigation = useMemo<ReviewNavigation>(
-    () => ({
-      currentQuestionIndex: questionIndex ?? 0,
-      totalQuestions: test.questions.length,
-      statuses: test.questions.map((item) =>
-        item.selectedOptionId === item.correctOptionId ? "correct" : "wrong",
-      ),
-      flags: test.questions.map((item) => item.flagged),
-      onNavigation,
-    }),
-    [onNavigation, questionIndex, test.questions],
-  );
-  const result = useMemo(() => getTestScore(test), [test]);
-  const goBack = useMemo(
-    () => ({ label: "Back to test review", onClick: closeQuestion }),
-    [closeQuestion],
-  );
-  const information = useMemo(
-    () => ({ explanation: current?.explanation }),
-    [current],
-  );
-  const question = useMemo(
-    () => ({
-      question: current?.question ?? "",
-      title: current?.templateId,
-      options: current?.options ?? [],
-      explanation: current?.explanation,
-      annexes: current?.annexes,
-      selectedOptionId: current?.selectedOptionId,
-      correctOptionId: current?.correctOptionId,
-      showResult: true,
-      disabled: true,
-      onOptionClick: noop,
-      onAnnexClick,
-    }),
-    [current, onAnnexClick],
-  );
+  const navigation: ReviewNavigation = {
+    currentQuestionIndex: questionIndex ?? 0,
+    totalQuestions: test.questions.length,
+    statuses: test.questions.map((item) =>
+      item.selectedOptionId === item.correctOptionId ? "correct" : "wrong",
+    ),
+    flags: test.questions.map((item) => item.flagged),
+    onNavigation,
+  };
+  const result = getTestScore(test);
+  const goBack = { label: "Back to test review", onClick: closeQuestion };
+  const information = { explanation: current?.explanation };
+  const question = {
+    question: current?.question ?? "",
+    title: current?.templateId,
+    options: current?.options ?? [],
+    explanation: current?.explanation,
+    annexes: current?.annexes,
+    selectedOptionId: current?.selectedOptionId,
+    correctOptionId: current?.correctOptionId,
+    showResult: true,
+    disabled: true,
+    onOptionClick: noop,
+    onAnnexClick,
+  };
 
   return (
-    <Public.Main className="overflow-hidden">
+    <main
+      data-scroll-reset
+      className={cn(
+        "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+        "overflow-hidden",
+      )}
+    >
       <div
         hidden={Boolean(current)}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
@@ -115,7 +105,7 @@ const TestReview: FC<{
           <QuestionAnnexViewer {...annexViewer} />
         </Modal>
       )}
-    </Public.Main>
+    </main>
   );
 };
 
@@ -124,7 +114,7 @@ const TestReviewPage: FC = () => {
   const [{ tests }] = usePublicUserLocalData();
   const test = tests.find((item) => item.id === params.testId);
 
-  if (!test) return <TestNotFound />;
+  if (!test) throw notFound();
   if (test.questionBank !== params.questionBank || test.status !== "finished") {
     return (
       <Navigate
@@ -143,7 +133,6 @@ export const Route = createFileRoute(
 )({
   component: TestReviewPage,
   ssr: false,
-  notFoundComponent: TestNotFound,
   loader: async ({ params }) => {
     const { data: questionBank } = questionBankNameSchema.safeParse(
       params.questionBank,

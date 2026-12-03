@@ -1,3 +1,4 @@
+import { notFound } from "@tanstack/react-router";
 import { Button } from "../../libs/ui/components/base/button";
 import { Dialog } from "../../libs/ui/components/base/dialog";
 import { Modal } from "../../libs/ui/components/base/modal";
@@ -7,8 +8,7 @@ import { QuestionNavigation } from "../../libs/ui/components/base/question-navig
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
-import { QUESTION_BANK_BACKGROUNDS } from "../../libs/ui/components/outlines/question-bank-backgrounds";
-import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
+import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
 import { useTestViewer } from "../-hooks/use-test-viewer";
 import type { FC } from "react";
@@ -33,13 +33,11 @@ export const TestAttempt: FC<{
   const { exitDialog, timeUpDialog } = viewer;
   const exam = test.mode === "exam";
 
-  const Background = QUESTION_BANK_BACKGROUNDS[test.questionBank];
-
-  if (!viewer.isReady) return <TestNotFound />;
+  if (!viewer.isReady) throw notFound();
 
   return (
     <div className="fixed inset-0 flex flex-col bg-canvas text-ink">
-      <Background
+      <PageBackground1
         className={cn(
           "pointer-events-none fixed inset-0 -z-10 size-full",
           "text-accent opacity-[0.24]",

@@ -3,125 +3,110 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { Button } from "../../../libs/ui/components/base/button";
+import { PublicFooter } from "../../../libs/ui/components/base/public-footer";
 import { PublicHeader } from "../../../libs/ui/components/base/public-header";
-import { Public } from "../../../libs/ui/components/containers/public";
-import { BookIcon } from "../../../libs/ui/components/icons/book-icon";
-import { ClockIcon } from "../../../libs/ui/components/icons/clock-icon";
+import { CreateNewTestIcon } from "../../../libs/ui/components/icons/create-new-test-icon";
 import { LearningObjectiveIcon } from "../../../libs/ui/components/icons/learning-objective-icon";
-import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
+import { MyTestsIcon } from "../../../libs/ui/components/icons/my-tests-icon";
+import { SubjectsIcon } from "../../../libs/ui/components/icons/subjects-icon";
 import { GraphicAirplaneCessna172Side } from "../../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
-import { PageBackground3 } from "../../../libs/ui/components/outlines/page-background-3";
+import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
-
-const QUESTION_BANK = "ppl_a";
 
 const ButtonLink = createLink(Button);
 
 const getPplHomePageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
-    const index = await QuestionBanks.get(QUESTION_BANK);
+    const index = await QuestionBanks.get("ppl_a");
     return {
       shortTitle: index.shortTitle,
       subtitle: index.subtitle,
       title: index.title,
       description: index.description,
-      breadcrumbs: [{ label: index.shortTitle }],
       omniSearch: {
-        scope: QUESTION_BANK,
-        index: [
-          {
-            section: index.shortTitle,
-            items: [
-              { text: "Home", href: `/question-banks/${QUESTION_BANK}` },
-              {
-                text: "Subjects",
-                href: `/question-banks/${QUESTION_BANK}/content`,
-              },
-              {
-                text: "Learning objectives",
-                href: `/question-banks/${QUESTION_BANK}/learning-objectives`,
-              },
-              {
-                text: "Create a test",
-                href: `/question-banks/${QUESTION_BANK}/tests/new`,
-              },
-            ],
-          },
-        ],
+        scope: "ppl_a",
       } satisfies StaticDataRouteOption["omniSearch"],
     };
   });
 
 const PplHomePage: FC = () => {
-  const { shortTitle, subtitle, breadcrumbs } = Route.useLoaderData();
+  const { shortTitle, subtitle } = Route.useLoaderData();
 
   return (
-    <Public background={PageBackground3}>
+    <div className="isolate flex min-h-dvh flex-col pt-10">
+      <PageBackground1
+        className={cn(
+          "pointer-events-none fixed inset-x-0 -inset-y-40 -z-1 w-full",
+          "h-[calc(100%+20rem)]",
+          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+          "mask-[radial-gradient(ellipse_at_50%_48%,rgb(0_0_0/0.5)_13%,rgb(0_0_0/0.59)_30%,#000_58%)]",
+        )}
+      />
       <PublicHeader
+        showGithubLink
         showThemeButton
         showOmniSearchButton
-        breadcrumbs={breadcrumbs}
+        breadcrumbs={[{ label: shortTitle }]}
+        className="fixed inset-x-0 top-0 z-10"
       />
-      <Public.Main>
-        <div
-          className={cn(
-            "mx-auto flex w-full max-w-md flex-1 flex-col justify-center",
-            "gap-2 p-2",
-          )}
+      <main
+        className={cn(
+          "mx-auto flex w-full max-w-md flex-1 flex-col justify-center",
+          "gap-2 p-2",
+        )}
+      >
+        <div className="mb-4 flex flex-col items-center gap-4 text-center">
+          <GraphicAirplaneCessna172Side
+            className={cn(
+              "aspect-1020/410 w-full text-accent",
+              "**:stroke-[1.25px] **:[vector-effect:non-scaling-stroke]",
+            )}
+          />
+          <h1 className="m-0 text-4xl font-bold tracking-tighter md:text-5xl">
+            {shortTitle} <span className="text-brand">{subtitle}</span>
+          </h1>
+        </div>
+        <ButtonLink
+          to="/question-banks/$questionBank/tests/new"
+          params={{ questionBank: "ppl_a" }}
+          variant="primary"
+          size="large"
         >
-          <div className="mb-4 flex flex-col items-center gap-4 text-center">
-            <GraphicAirplaneCessna172Side
-              className={cn(
-                "aspect-1020/410 w-full text-accent",
-                "**:stroke-[1.25px] **:[vector-effect:non-scaling-stroke]",
-              )}
-            />
-            <h1 className="m-0 text-4xl font-bold tracking-tighter md:text-5xl">
-              {shortTitle} <span className="text-brand">{subtitle}</span>
-            </h1>
-          </div>
-          <ButtonLink
-            to="/question-banks/$questionBank/tests/new"
-            params={{ questionBank: QUESTION_BANK }}
-            variant="primary"
-            size="large"
-          >
-            <PlayIcon size={20} />
-            New test
+          <CreateNewTestIcon size={20} />
+          New test
+        </ButtonLink>
+        <div className="grid grid-cols-2 gap-2">
+          <ButtonLink to="/question-banks/ppl_a/subjects" size="large">
+            <SubjectsIcon size={20} />
+            Subjects
           </ButtonLink>
-          <div className="grid grid-cols-2 gap-2">
-            <ButtonLink
-              to="/question-banks/$questionBank/content"
-              params={{ questionBank: QUESTION_BANK }}
-              size="large"
-            >
-              <BookIcon size={20} />
-              Subjects
-            </ButtonLink>
-            <ButtonLink
-              to="/question-banks/$questionBank/tests"
-              params={{ questionBank: QUESTION_BANK }}
-              size="large"
-            >
-              <ClockIcon size={20} />
-              Tests
-            </ButtonLink>
-          </div>
           <ButtonLink
-            to="/question-banks/$questionBank/learning-objectives"
-            params={{ questionBank: QUESTION_BANK }}
+            to="/question-banks/$questionBank/tests"
+            params={{ questionBank: "ppl_a" }}
             size="large"
           >
-            <LearningObjectiveIcon size={20} />
-            Learning objectives
+            <MyTestsIcon size={20} />
+            Tests
           </ButtonLink>
         </div>
-      </Public.Main>
-    </Public>
+        <ButtonLink to="/question-banks/ppl_a/learning-objectives" size="large">
+          <LearningObjectiveIcon size={20} />
+          Learning objectives
+        </ButtonLink>
+      </main>
+      <PublicFooter
+        links={[
+          { to: "/", label: "Home" },
+          { to: "/blog", label: "Blog" },
+          { to: "/terms", label: "Terms" },
+          { to: "/privacy", label: "Privacy" },
+        ]}
+      />
+    </div>
   );
 };
 
@@ -134,6 +119,6 @@ export const Route = createFileRoute(
     buildPageHead({
       title: `${loaderData?.title} · Chair Flight`,
       description: loaderData?.description,
-      path: `/question-banks/${QUESTION_BANK}`,
+      path: "/question-banks/ppl_a",
     }),
 });

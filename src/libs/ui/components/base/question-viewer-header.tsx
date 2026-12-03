@@ -74,7 +74,10 @@ export const QuestionViewerHeader: FC<{
       className={cn(
         "@container w-full",
         !fullWidth &&
-          "mx-auto max-w-3xl px-2 pt-2 min-[1280px]:px-4 min-[1280px]:pt-4",
+          cn(
+            "mx-auto max-w-3xl min-[512px]:px-2 min-[512px]:pt-2",
+            "min-[1280px]:px-4 min-[1280px]:pt-4",
+          ),
       )}
     >
       <header

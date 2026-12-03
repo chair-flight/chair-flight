@@ -9,11 +9,9 @@ import { z } from "zod/mini";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { PublicHeader } from "../../../libs/ui/components/base/public-header";
-import { Public } from "../../../libs/ui/components/containers/public";
-import { QUESTION_BANK_BACKGROUNDS } from "../../../libs/ui/components/outlines/question-bank-backgrounds";
+import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
+import { cn } from "../../../libs/ui/utils/cn";
 import { useMergedBreadcrumbs } from "../../-hooks/use-merged-breadcrumbs";
-import { useMergedMatchData } from "../../-hooks/use-merged-match-data";
-import type { ComponentProps } from "react";
 
 const getQuestionBankPageData = createServerFn({ method: "GET" })
   .validator(z.object({ questionBank: z.string() }))
@@ -24,43 +22,37 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
     const qb = await QuestionBanks.get(validation.data);
 
     return {
-      publicHeader: {
-        showThemeButton: true,
-        showOmniSearchButton: true,
-      },
       omniSearch: {
         scope: qb.id,
-        index: [
-          {
-            section: qb.shortTitle,
-            items: [
-              { text: "Home", href: `/question-banks/${qb.id}` },
-              {
-                text: "Create a test",
-                href: `/question-banks/${qb.id}/tests/new`,
-              },
-            ],
-          },
-        ],
       },
     } satisfies {
-      publicHeader: ComponentProps<typeof PublicHeader>;
       omniSearch: StaticDataRouteOption["omniSearch"];
     };
   });
 
 const QuestionBankPage = () => {
-  const headerOptions =
-    useMergedMatchData<ComponentProps<typeof PublicHeader>>("publicHeader");
   const breadcrumbs = useMergedBreadcrumbs();
-  const { questionBank } = Route.useParams();
-  const name = questionBankNameSchema.parse(questionBank);
 
   return (
-    <Public background={QUESTION_BANK_BACKGROUNDS[name]}>
-      <PublicHeader {...headerOptions} breadcrumbs={breadcrumbs} />
+    <div
+      className={cn(
+        "relative isolate flex h-dvh flex-col overflow-hidden",
+        "bg-canvas text-ink",
+      )}
+    >
+      <PageBackground1
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-10 size-full",
+          "text-accent opacity-[0.24]",
+        )}
+      />
+      <PublicHeader
+        showThemeButton
+        showOmniSearchButton
+        breadcrumbs={breadcrumbs}
+      />
       <Outlet />
-    </Public>
+    </div>
   );
 };
 

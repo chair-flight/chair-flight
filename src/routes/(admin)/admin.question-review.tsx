@@ -1,6 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useMemo } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
@@ -13,7 +12,6 @@ import { QuestionNavigation } from "../../libs/ui/components/base/question-navig
 import { QuestionVariantCards } from "../../libs/ui/components/base/question-variant-cards";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
-import { Public } from "../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
@@ -69,16 +67,13 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
 const AdminQuestionReviewPage: FC = () => {
   const { questionBank, questions, missing } = Route.useLoaderData();
 
-  const questionViewer = useMemo(
-    () => ({
-      questionBank,
-      contentChapter: questions[0]?.question.chapterId ?? "",
-      questions: questions.map((item) => item.question),
-      learningObjectives: [],
-      annexes: questions.flatMap((item) => item.annexes),
-    }),
-    [questionBank, questions],
-  );
+  const questionViewer = {
+    questionBank,
+    contentChapter: questions[0]?.question.chapterId ?? "",
+    questions: questions.map((item) => item.question),
+    learningObjectives: [],
+    annexes: questions.flatMap((item) => item.annexes),
+  };
 
   const viewer = useQuestionsViewer(
     { questionViewer },
@@ -87,13 +82,29 @@ const AdminQuestionReviewPage: FC = () => {
   const details = questions[viewer.questionIndex]?.details ?? "";
 
   return (
-    <Public background={PageBackground1}>
+    <div
+      className={cn(
+        "relative isolate flex h-dvh flex-col overflow-hidden",
+        "bg-canvas text-ink",
+      )}
+    >
+      <PageBackground1
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-10 size-full",
+          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+        )}
+      />
       <PublicHeader
-        maxContentSize="7xl"
         showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Question review" }]}
       />
-      <Public.Main className="overflow-y-hidden!">
+      <main
+        data-scroll-reset
+        className={cn(
+          "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+          "overflow-y-hidden!",
+        )}
+      >
         {questions.length === 0 ? (
           <p className="m-0 p-12 text-center text-sm text-muted">
             No questions to review. Pass ?questions=QABCD,QEFGH.
@@ -138,8 +149,8 @@ const AdminQuestionReviewPage: FC = () => {
             </Modal>
           </div>
         )}
-      </Public.Main>
-    </Public>
+      </main>
+    </div>
   );
 };
 

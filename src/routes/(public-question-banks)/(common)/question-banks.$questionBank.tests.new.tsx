@@ -9,7 +9,6 @@ import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { Button } from "../../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../../libs/ui/components/base/slider-with-input";
-import { Public } from "../../../libs/ui/components/containers/public";
 import { TestMaker } from "../../../libs/ui/components/elements/test-maker";
 import { cn } from "../../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
@@ -433,7 +432,10 @@ const EasaCreateTestPage: FC<{
   };
 
   return (
-    <Public.Main>
+    <main
+      data-scroll-reset
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+    >
       <TestMaker
         subjects={subjects}
         wide
@@ -441,7 +443,7 @@ const EasaCreateTestPage: FC<{
         error={error}
         onSubmit={createNewTest}
       />
-    </Public.Main>
+    </main>
   );
 };
 
@@ -455,7 +457,10 @@ const TypeRatingCreateTestPage: FC<{
   const { chapter } = Route.useSearch();
 
   return (
-    <Public.Main>
+    <main
+      data-scroll-reset
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+    >
       <TypeRatingTestBuilder
         key={chapter}
         chapters={chapters}
@@ -463,7 +468,7 @@ const TypeRatingCreateTestPage: FC<{
         presetChapterId={chapter}
         questionBank={questionBank}
       />
-    </Public.Main>
+    </main>
   );
 };
 

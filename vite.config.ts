@@ -28,15 +28,13 @@ const questionBankPages = [
 		{ path: `/question-banks/${bank}` },
 		{ path: `/question-banks/${bank}/tests/new` },
 	]),
-	...["atpl_a"].map((bank) => ({
-		path: `/question-banks/${bank}/content`,
-	})),
 	...["a320", "b737"].map((bank) => ({
 		path: `/question-banks/${bank}/chapters`,
 	})),
-	...["atpl_a", "ppl_a"].map((bank) => ({
-		path: `/question-banks/${bank}/learning-objectives`,
-	})),
+	...["atpl_a", "ppl_a"].flatMap((bank) => [
+		{ path: `/question-banks/${bank}/subjects` },
+		{ path: `/question-banks/${bank}/learning-objectives` },
+	]),
 ];
 
 export default defineConfig({

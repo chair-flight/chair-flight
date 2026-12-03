@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { cn } from "../../utils/cn";
 import type { FC } from "react";
 
@@ -31,13 +31,13 @@ export const VariantsDemoStack: FC<{
   const [shownIndex, setShownIndex] = useState(activeIndex);
   const [leavingIndex, setLeavingIndex] = useState<number>();
 
-  const selectNext = useCallback(() => {
+  const selectNext = () => {
     onSelect((activeIndex + 1) % variants.length);
-  }, [onSelect, activeIndex, variants.length]);
+  };
 
-  const clearLeavingIndex = useCallback(() => {
+  const clearLeavingIndex = () => {
     setLeavingIndex(undefined);
-  }, []);
+  };
 
   if (shownIndex !== activeIndex) {
     setShownIndex(activeIndex);

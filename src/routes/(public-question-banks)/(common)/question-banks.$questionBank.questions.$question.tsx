@@ -12,7 +12,6 @@ import { QuestionMultipleChoice } from "../../../libs/ui/components/base/questio
 import { QuestionVariantCards } from "../../../libs/ui/components/base/question-variant-cards";
 import { QuestionViewerBody } from "../../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../../libs/ui/components/base/question-viewer-header";
-import { Public } from "../../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { cn } from "../../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../../-hooks/use-questions-viewer";
@@ -97,7 +96,13 @@ const QuestionPage: FC = () => {
   }, [search.breadcrumbs, navigate]);
 
   return (
-    <Public.Main className="overflow-y-hidden!">
+    <main
+      data-scroll-reset
+      className={cn(
+        "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+        "overflow-y-hidden!",
+      )}
+    >
       <div className="flex h-full min-h-0 flex-col">
         <QuestionViewerHeader {...viewer.viewerHeader} />
         <div className="min-h-0 flex-1">
@@ -130,7 +135,7 @@ const QuestionPage: FC = () => {
       <Modal {...viewer.annexModal}>
         <QuestionAnnexViewer {...viewer.annexViewer} />
       </Modal>
-    </Public.Main>
+    </main>
   );
 };
 

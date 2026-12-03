@@ -1,5 +1,4 @@
-import { createFileRoute, Navigate } from "@tanstack/react-router";
-import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
+import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { buildPageHead } from "../-utils/build-page-head";
 import { TestAttempt } from "./-test-attempt";
@@ -10,7 +9,7 @@ const TestStudyPage: FC = () => {
   const [{ tests }, { updateTest }] = usePublicUserLocalData();
   const test = tests.find((item) => item.id === params.testId);
 
-  if (!test) return <TestNotFound />;
+  if (!test) throw notFound();
   if (test.questionBank !== params.questionBank) {
     return (
       <Navigate

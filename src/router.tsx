@@ -26,13 +26,6 @@ declare module "@tanstack/react-router" {
   interface StaticDataRouteOption {
     omniSearch?: {
       scope?: "atpl_a" | "ppl_a" | "b737" | "a320";
-      index?: {
-        section: string;
-        items: {
-          text: string;
-          href: string;
-        }[];
-      }[];
     };
   }
 }

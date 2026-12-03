@@ -1,30 +1,24 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { getLearningObjectiveQuestionCounts } from "../../../libs/core/question-bank/get-learning-objective-question-counts";
 import { filterLearningObjectiveIds } from "../../../libs/core/search/filter-learning-objective-ids";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { Input } from "../../../libs/ui/components/base/input";
-import { Public } from "../../../libs/ui/components/containers/public";
+import { PublicHeader } from "../../../libs/ui/components/base/public-header";
 import { LearningObjectivesTable } from "../../../libs/ui/components/elements/learning-objectives-table";
+import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
+import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
+import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
-const paramsSchema = z.object({
-  questionBank: questionBankNameSchema,
-});
-
-type ParamsType = z.infer<typeof paramsSchema>;
-
-const getLearningObjectivesPageData = createServerFn({ method: "GET" })
-  .validator(paramsSchema)
+const getPplLearningObjectivesPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
-  .handler(async ({ data }) => {
-    const { questionBank } = data;
-    const qb = await QuestionBanks.get(questionBank);
+  .handler(async () => {
+    const qb = await QuestionBanks.get("ppl_a");
     const { learningObjectives } = qb;
     if (learningObjectives.length === 0) throw notFound();
     const questionCounts = getLearningObjectiveQuestionCounts(
@@ -40,7 +34,6 @@ const getLearningObjectivesPageData = createServerFn({ method: "GET" })
     const { shortTitle, title, description } = qb;
 
     return {
-      questionBank,
       title,
       description,
       items,
@@ -49,36 +42,25 @@ const getLearningObjectivesPageData = createServerFn({ method: "GET" })
         {
           label: shortTitle,
           link: {
-            to: `/question-banks/${questionBank}` as const,
+            to: "/question-banks/ppl_a" as const,
           },
         },
         { label: "Learning Objectives" },
       ],
+      omniSearch: {
+        scope: "ppl_a",
+      } satisfies StaticDataRouteOption["omniSearch"],
     };
   });
 
-const LearningObjectivesPage: FC = () => {
+const PplLearningObjectivesPage: FC = () => {
   const navigate = Route.useNavigate();
   const { q = "" } = Route.useSearch();
-  const { questionBank, items, courses } = Route.useLoaderData();
+  const { items, courses, breadcrumbs } = Route.useLoaderData();
   const [draft, setDraft] = useState(q);
   const requestedSearch = useRef(q);
 
-  const linkedItems = useMemo(
-    () =>
-      items.map((item) => ({
-        ...item,
-        link: {
-          to: "/question-banks/$questionBank/content/$contentId" as const,
-          params: { questionBank, contentId: item.id },
-        },
-      })),
-    [items, questionBank],
-  );
-  const filteredItems = useMemo(
-    () => filterLearningObjectiveIds(items, q),
-    [items, q],
-  );
+  const filteredItems = filterLearningObjectiveIds(items, q);
 
   useEffect(() => {
     if (q === requestedSearch.current) return;
@@ -99,42 +81,65 @@ const LearningObjectivesPage: FC = () => {
   }, [draft, q, navigate]);
 
   return (
-    <Public.Main className="overflow-hidden">
-      <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
-        <div className="flex-none p-3">
-          <Input
-            label="Search"
-            hideLabel
-            type="search"
-            placeholder="Search Learning Objectives..."
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-          />
+    <div
+      className={cn(
+        "relative isolate flex h-dvh flex-col overflow-hidden",
+        "bg-canvas text-ink",
+      )}
+    >
+      <PageBackground1
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-10 size-full",
+          "text-accent opacity-[0.24]",
+        )}
+      />
+      <PublicHeader
+        showThemeButton
+        showOmniSearchButton
+        breadcrumbs={breadcrumbs}
+      />
+      <main
+        data-scroll-reset
+        className={cn(
+          "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
+          "overflow-hidden",
+        )}
+      >
+        <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
+          <div className="flex-none p-3">
+            <Input
+              label="Search"
+              hideLabel
+              type="search"
+              placeholder="Search Learning Objectives..."
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+          </div>
+          <div className="min-h-0 flex-1 px-3 pb-3">
+            <LearningObjectivesTable
+              items={items}
+              filterItems={filteredItems}
+              highlight={q.replace(/parent:\S+/gi, "").trim()}
+              courses={courses}
+            />
+          </div>
         </div>
-        <div className="min-h-0 flex-1 px-3 pb-3">
-          <LearningObjectivesTable
-            items={linkedItems}
-            filterItems={filteredItems}
-            highlight={q.replace(/parent:\S+/gi, "").trim()}
-            courses={courses}
-          />
-        </div>
-      </div>
-    </Public.Main>
+      </main>
+    </div>
   );
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(common)/question-banks/$questionBank/learning-objectives",
+  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/learning-objectives",
 )({
-  component: LearningObjectivesPage,
+  component: PplLearningObjectivesPage,
   validateSearch: z.object({ q: z.optional(z.string()) }),
-  loader: ({ params }) =>
-    getLearningObjectivesPageData({ data: params as ParamsType }),
-  head: ({ loaderData, params }) =>
+  loader: () => getPplLearningObjectivesPageData(),
+  head: ({ loaderData }) =>
     buildPageHead({
       title: `Learning objectives · ${loaderData?.title}`,
       description: loaderData?.description,
-      path: `/question-banks/${params.questionBank}/learning-objectives`,
+      path: "/question-banks/ppl_a/learning-objectives",
     }),
 });

@@ -6,7 +6,7 @@ export const useMergedBreadcrumbs = () =>
     select: (matches) => {
       const items = matches.flatMap<Breadcrumb>((match) =>
         isMatch(match, "loaderData.breadcrumbs") && match.loaderData
-          ? (match.loaderData.breadcrumbs as Breadcrumb[])
+          ? match.loaderData.breadcrumbs
           : [],
       );
       return items.map<Breadcrumb>((item, index) =>

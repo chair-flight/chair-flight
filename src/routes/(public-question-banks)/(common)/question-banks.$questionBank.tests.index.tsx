@@ -1,4 +1,4 @@
-import { createFileRoute, createLink } from "@tanstack/react-router";
+import { createFileRoute, createLink, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
 import {
@@ -10,8 +10,7 @@ import { getTestScore } from "../../../libs/core/tests/get-test-score";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { Button } from "../../../libs/ui/components/base/button";
-import { ButtonCard } from "../../../libs/ui/components/base/button-card";
-import { Public } from "../../../libs/ui/components/containers/public";
+import { cn } from "../../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
@@ -76,7 +75,10 @@ const TestsPage: FC = () => {
     .toReversed();
 
   return (
-    <Public.Main>
+    <main
+      data-scroll-reset
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+    >
       <div className="mx-auto flex w-full max-w-xl flex-col gap-4 p-4 sm:p-8">
         <div className="flex items-center justify-between gap-4">
           <h1 className="m-0 text-2xl font-bold sm:text-3xl">Your tests</h1>
@@ -95,27 +97,44 @@ const TestsPage: FC = () => {
         ) : (
           <ul className="m-0 flex list-none flex-col p-0 md:gap-3">
             {bankTests.map((test) => (
-              <ButtonCard
+              <li
                 key={test.id}
-                label={
-                  test.status === "finished"
+                className={cn(
+                  "relative flex items-center gap-4 rounded-xl border border-rule",
+                  "bg-paper/80 p-4 backdrop-blur-sm outline-1 -outline-offset-1",
+                  "outline-transparent hover:outline-accent",
+                  "max-md:rounded-none max-md:border-t-0 max-md:first:rounded-t-xl",
+                  "max-md:first:border-t max-md:last:rounded-b-xl",
+                )}
+              >
+                <span className="font-mono text-xs text-accent tabular-nums">
+                  {test.status === "finished"
                     ? "Review"
                     : test.mode === "exam"
                       ? "Open exam"
-                      : "Continue"
-                }
-                title={test.title}
-                subtitle={describeTest(test)}
-                link={{
-                  to: "/question-banks/$questionBank/tests/$testId",
-                  params: { questionBank, testId: test.id },
-                }}
-              />
+                      : "Continue"}
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <Link
+                    to="/question-banks/$questionBank/tests/$testId"
+                    params={{ questionBank, testId: test.id }}
+                    className={cn(
+                      "truncate text-sm font-semibold text-ink no-underline",
+                      "after:absolute after:inset-0 after:content-['']",
+                    )}
+                  >
+                    {test.title}
+                  </Link>
+                  <span className="text-xs text-muted">
+                    {describeTest(test)}
+                  </span>
+                </div>
+              </li>
             ))}
           </ul>
         )}
       </div>
-    </Public.Main>
+    </main>
   );
 };
 

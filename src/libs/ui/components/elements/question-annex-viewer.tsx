@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useAnnexDimensions } from "../../hooks/use-annex-dimensions";
 import { useKeyboardShortcuts } from "../../hooks/use-keyboard-shortcuts";
 import { cn } from "../../utils/cn";
@@ -216,8 +216,7 @@ export const QuestionAnnexViewer: FC<{
   const zoomAtCenter = (factor: number) =>
     zoomAt(factor, viewport.width / 2, viewport.height / 2);
 
-  const wheelHandlerRef = useRef((_event: WheelEvent) => {});
-  wheelHandlerRef.current = (event) => {
+  const zoomOnWheel = useEffectEvent((event: WheelEvent) => {
     event.preventDefault();
     const bounds = viewportRef.current?.getBoundingClientRect();
     if (!bounds) return;
@@ -227,7 +226,7 @@ export const QuestionAnnexViewer: FC<{
       event.clientX - bounds.left,
       event.clientY - bounds.top,
     );
-  };
+  });
 
   useEffect(() => {
     const element = viewportRef.current;
@@ -239,7 +238,7 @@ export const QuestionAnnexViewer: FC<{
       }),
     );
     observer.observe(element);
-    const handleWheel = (event: WheelEvent) => wheelHandlerRef.current(event);
+    const handleWheel = (event: WheelEvent) => zoomOnWheel(event);
     element.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
       observer.disconnect();
