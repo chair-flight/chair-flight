@@ -2,33 +2,31 @@ import { OmniSearchDialog } from "../../../libs/ui/components/base/omni-search-d
 import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
-const INDEX = [
-  {
-    section: "ATPL Theory",
-    items: [
-      { text: "Browse subjects", href: "/question-banks/atpl_a" },
-      { text: "Create a test", href: "/question-banks/atpl_a/tests/new" },
-    ],
-  },
-  {
-    section: "Chair Flight",
-    items: [
-      { text: "Blog", href: "/blog" },
-      { text: "About", href: "/about" },
-    ],
-  },
-];
-
 export const BaseOmniSearchDialogStory: Story = () => (
   <>
-    <StoryBlock title="Index — editable input and removable scope">
-      <OmniSearchDialog searchScope="ATPL Theory" index={INDEX} />
+    <StoryBlock title="Empty">
+      <OmniSearchDialog searchScope="ATPL" />
     </StoryBlock>
-    <StoryBlock title="Results — each resource has its own icon">
+    <StoryBlock title="Results">
       <OmniSearchDialog
-        index={INDEX}
         searchValue="lift"
         results={[
+          {
+            type: "chapter",
+            id: "081.01",
+            info: "ATPL · Chapter",
+            href: "#chapter",
+            text: "Lift",
+            terms: ["lift"],
+          },
+          {
+            type: "tests-page",
+            id: "Tests",
+            info: "ATPL",
+            href: "#tests",
+            text: "Resume and review your tests.",
+            terms: [],
+          },
           {
             type: "question",
             id: "QABCD",
@@ -57,12 +55,12 @@ export const BaseOmniSearchDialogStory: Story = () => (
       />
     </StoryBlock>
     <StoryBlock title="Nothing found">
-      <OmniSearchDialog index={INDEX} searchValue="unmatched" results={[]} />
+      <OmniSearchDialog searchValue="unmatched" results={[]} />
     </StoryBlock>
   </>
 );
 
 BaseOmniSearchDialogStory.title = "Omni search dialog";
 BaseOmniSearchDialogStory.about =
-  "Search index, results and empty states without a modal.";
+  "Empty, results and nothing-found states without a modal.";
 BaseOmniSearchDialogStory.group = "Base";

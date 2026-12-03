@@ -6,7 +6,8 @@ export const Modal: FC<{
   open: boolean;
   onClose: () => void;
   children: ReactNode;
-}> = ({ open, onClose, children }) => {
+  className?: string;
+}> = ({ open, onClose, children, className }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export const Modal: FC<{
         "m-auto w-fit overflow-hidden rounded-xl border border-rule bg-paper",
         "max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] p-0 text-ink",
         "backdrop:bg-black/60",
+        className,
       )}
     >
       {open && children}

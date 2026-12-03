@@ -1,6 +1,6 @@
 import { isMatch, useMatches, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { searchContentIndex } from "../../libs/core/search/search-content-index";
 import { getContentSearchIndex } from "../../libs/providers/content-search-index";
@@ -9,8 +9,16 @@ import { Modal } from "../../libs/ui/components/base/modal";
 import { OmniSearchDialog } from "../../libs/ui/components/base/omni-search-dialog";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
+import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC, MouseEvent } from "react";
+
+const SCOPE_LABELS = {
+  atpl_a: "ATPL",
+  ppl_a: "PPL",
+  a320: "A320",
+  b737: "B737",
+} as const;
 
 const searchOmniContent = createServerFn({ method: "GET" })
   .validator(
@@ -38,10 +46,10 @@ const SearchSession: FC<{
         .findLast((config) => config !== undefined),
   });
 
+  const scope = initial?.scope;
   const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
-  const [scope, setScope] = useState(initial?.scope);
   const [active, setActive] = useState<number>();
   const [responseKey, setResponseKey] = useState<string>();
   const [items, setItems] = useState<
@@ -50,7 +58,6 @@ const SearchSession: FC<{
   const [failed, setFailed] = useState(false);
   const searchKey = query.trim();
   const key = JSON.stringify([scope, searchKey]);
-  const index = initial?.index ?? [];
   const results = searchKey ? (responseKey === key ? items : []) : undefined;
 
   const status = (() => {
@@ -60,66 +67,51 @@ const SearchSession: FC<{
     return undefined;
   })();
 
-  const changeQuery = useCallback((value: string) => {
+  const changeQuery = (value: string) => {
     setQuery(value);
     setActive(undefined);
-  }, []);
+  };
 
-  const removeScope = useCallback(() => {
-    setScope(undefined);
-    setActive(undefined);
+  const followLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    )
+      return;
+    event.preventDefault();
+    const href = event.currentTarget.getAttribute("href");
+    if (!href) return;
+    onClose();
+    void router.navigate({ href });
+  };
+
+  const moveActive = (direction: 1 | -1) => {
+    const links =
+      container.current?.querySelectorAll<HTMLAnchorElement>(
+        "[data-omni-link]",
+      );
+    if (!links?.length) return false;
+    const next =
+      active === undefined
+        ? direction === 1
+          ? 0
+          : links.length - 1
+        : (active + direction + links.length) % links.length;
+    setActive(next);
+    links[next]?.scrollIntoView({ block: "nearest" });
     container.current?.querySelector("input")?.focus();
-  }, []);
+  };
 
-  const followLink = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>) => {
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        event.button !== 0
-      )
-        return;
-      event.preventDefault();
-      const href = event.currentTarget.getAttribute("href");
-      if (!href) return;
-      onClose();
-      void router.navigate({ href });
-    },
-    [onClose, router],
-  );
-
-  const moveActive = useCallback(
-    (direction: 1 | -1) => {
-      const links =
-        container.current?.querySelectorAll<HTMLAnchorElement>(
-          "[data-omni-link]",
-        );
-      if (!links?.length) return false;
-      const next =
-        active === undefined
-          ? direction === 1
-            ? 0
-            : links.length - 1
-          : (active + direction + links.length) % links.length;
-      setActive(next);
-      links[next]?.scrollIntoView({ block: "nearest" });
-      container.current?.querySelector("input")?.focus();
-    },
-    [active],
-  );
-
-  const openActive = useCallback(
-    (event: globalThis.KeyboardEvent) => {
-      if (!(event.target instanceof HTMLInputElement) || active === undefined)
-        return false;
-      container.current
-        ?.querySelectorAll<HTMLAnchorElement>("[data-omni-link]")
-        [active]?.click();
-    },
-    [active],
-  );
+  const openActive = (event: globalThis.KeyboardEvent) => {
+    if (!(event.target instanceof HTMLInputElement) || active === undefined)
+      return false;
+    container.current
+      ?.querySelectorAll<HTMLAnchorElement>("[data-omni-link]")
+      [active]?.click();
+  };
 
   useKeyboardShortcuts(
     {
@@ -167,13 +159,11 @@ const SearchSession: FC<{
   return (
     <div ref={container}>
       <OmniSearchDialog
-        index={index}
         results={results}
         status={status}
-        searchScope={scope}
+        searchScope={scope && SCOPE_LABELS[scope]}
         activeIndex={active}
         onSearchValueChange={changeQuery}
-        onSearchScopeChange={removeScope}
         onCloseButtonClick={onClose}
         onLinkClick={followLink}
       />
@@ -196,7 +186,16 @@ export const OmniSearch: FC = () => {
   }, [open, close]);
 
   return (
-    <Modal open={isOpen} onClose={close}>
+    <Modal
+      open={isOpen}
+      onClose={close}
+      className={cn(
+        "sm:mt-[calc((100dvh-min(38rem,85dvh))/2)]",
+        "backdrop:bg-black/40! backdrop:backdrop-blur-sm",
+        "max-sm:m-0 max-sm:max-h-dvh max-sm:max-w-full",
+        "max-sm:rounded-none max-sm:border-0",
+      )}
+    >
       {isOpen && <SearchSession onClose={close} />}
     </Modal>
   );

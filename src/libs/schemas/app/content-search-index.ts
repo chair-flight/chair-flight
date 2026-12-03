@@ -1,7 +1,17 @@
 import type { QuestionBankName } from "../content/question-bank-name";
 
 export type ContentSearchResult = {
-  type: "question" | "learning-objective" | "blog-post";
+  type:
+    | "chapter"
+    | "site-page"
+    | "subjects-page"
+    | "chapters-page"
+    | "tests-page"
+    | "create-test-page"
+    | "learning-objectives-page"
+    | "question"
+    | "learning-objective"
+    | "blog-post";
   id: string;
   info: string;
   text: string;

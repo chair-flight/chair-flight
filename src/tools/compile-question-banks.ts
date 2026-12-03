@@ -2,7 +2,8 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import * as YAML from "yaml";
 import { z } from "zod/mini";
-import { getQuestionAnnexIds } from "../libs/core/question-bank/get-question-annex-ids.ts";
+import { countQuestionTemplateVariants } from "../libs/core/question-bank/count-question-template-variants.ts";
+import { hasQuestionAnnex } from "../libs/core/question-bank/has-question-annex.ts";
 import { ANNEX_REFERENCE } from "../libs/core/question-bank/resolve-question-templates.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/content/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/content/question-bank-raw-metadata.ts";
@@ -180,13 +181,18 @@ export const compileQuestionBanks = async () => {
       }
 
       const questions = entries.map(({ question }) => {
+        const numberOfVariants = question.templates.reduce(
+          (sum, template) => sum + countQuestionTemplateVariants(template),
+          0,
+        );
         const automaticTags = [
-          ...(getQuestionAnnexIds(question).length > 0 ? ["has-annex"] : []),
+          ...(hasQuestionAnnex(question) ? ["has-annex"] : []),
           ...(question.templates.some(
             (template) => template.explanation.trim() !== "",
           )
             ? ["has-explanation"]
             : []),
+          ...(numberOfVariants > 1 ? ["has-variants"] : []),
         ];
         return {
           ...question,

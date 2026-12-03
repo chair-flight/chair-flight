@@ -100,7 +100,7 @@ One `simple` template whose stem and explanation use variables, with one preset 
 ## Tags
 
 - Every question has `tags` in its YAML (a lowercase kebab-case list). It is optional and defaults to `[]`; manual tags are for now left empty.
-- The compiler adds two tags automatically: `has-annex` (the question lists an annex) and `has-explanation` (at least one template has a non-empty explanation). Never write these by hand.
+- The compiler adds three tags automatically: `has-annex` (an annex shows with the question: the stem refers to it, or it is attached because neither stem nor explanation does; explanation-only annexes do not count), `has-explanation` (at least one template has a non-empty explanation) and `has-variants` (the question has more than one variant). Never write these by hand.
 - The app's question search filters by tag with `tags:<name>` (for example `tags:has-annex`). Several `tags:` filters must all match.
 
 ## Explanations

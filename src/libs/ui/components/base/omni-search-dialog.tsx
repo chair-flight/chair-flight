@@ -1,10 +1,15 @@
-import { useCallback, useId, useState } from "react";
+import { useId, useState } from "react";
 import { cn } from "../../utils/cn";
 import { BlogPostIcon } from "../icons/blog-post-icon";
+import { ChaptersIcon } from "../icons/chapters-icon";
 import { CloseIcon } from "../icons/close-icon";
+import { CreateNewTestIcon } from "../icons/create-new-test-icon";
 import { LearningObjectiveIcon } from "../icons/learning-objective-icon";
+import { LinkIcon } from "../icons/link-icon";
+import { MyTestsIcon } from "../icons/my-tests-icon";
 import { QuestionIcon } from "../icons/question-icon";
 import { SearchIcon } from "../icons/search-icon";
+import { SubjectsIcon } from "../icons/subjects-icon";
 import { ButtonIcon } from "./button-icon";
 import { Kbd } from "./kbd";
 import type { ChangeEvent, FC, KeyboardEvent, MouseEvent } from "react";
@@ -31,12 +36,18 @@ export const OmniSearchDialog: FC<{
   searchPlaceholder?: string;
   searchScope?: string;
   searchValue?: string;
-  index: {
-    section: string;
-    items: { text: string; href: string }[];
-  }[];
   results?: {
-    type: "question" | "learning-objective" | "blog-post";
+    type:
+      | "chapter"
+      | "site-page"
+      | "subjects-page"
+      | "chapters-page"
+      | "tests-page"
+      | "create-test-page"
+      | "learning-objectives-page"
+      | "question"
+      | "learning-objective"
+      | "blog-post";
     id: string;
     info: string;
     href: string;
@@ -47,7 +58,6 @@ export const OmniSearchDialog: FC<{
   showFooter?: boolean;
   activeIndex?: number;
   onSearchValueChange?: (value: string) => void;
-  onSearchScopeChange?: (value: string) => void;
   onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
   onCloseButtonClick?: () => void;
   onLinkClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
@@ -55,62 +65,56 @@ export const OmniSearchDialog: FC<{
   searchPlaceholder = "Search Chair Flight…",
   searchScope,
   searchValue = "",
-  index,
   results,
   status,
   showFooter = true,
   activeIndex,
   onSearchValueChange,
-  onSearchScopeChange,
   onKeyDown,
   onCloseButtonClick,
   onLinkClick,
 }) => {
   const [value, setValue] = useState(searchValue);
-  const [scope, setScope] = useState(searchScope);
+  const [isExpanded, setExpanded] = useState(Boolean(searchValue.trim()));
   const id = useId();
   const visibleResults = results?.slice(0, 20);
-  const links = visibleResults ?? index.flatMap((section) => section.items);
   const selectedClass = "rounded bg-accent-soft outline outline-accent/40";
 
-  const change = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setValue(event.target.value);
-      onSearchValueChange?.(event.target.value);
-    },
-    [onSearchValueChange],
-  );
-
-  const removeScope = useCallback(() => {
-    setScope(undefined);
-    onSearchScopeChange?.("");
-  }, [onSearchScopeChange]);
+  const change = (event: ChangeEvent<HTMLInputElement>) => {
+    setValue(event.target.value);
+    if (event.target.value.trim()) setExpanded(true);
+    onSearchValueChange?.(event.target.value);
+  };
 
   return (
     <search
       aria-label="Search Chair Flight"
       onKeyDown={onKeyDown}
       className={cn(
-        "flex h-[min(38rem,85dvh)] w-[min(44rem,calc(100vw-1rem))]",
-        "flex-col overflow-hidden bg-paper text-ink",
+        "flex w-[min(44rem,calc(100vw-1rem))] flex-col overflow-hidden",
+        "bg-paper text-ink max-sm:h-dvh max-sm:w-screen",
+        isExpanded && "sm:h-[min(38rem,85dvh)]",
       )}
     >
-      <div className="flex shrink-0 items-center gap-2 border-b border-rule p-2">
-        <SearchIcon size={20} className="shrink-0 text-muted" />
-        {scope && (
-          <button
-            type="button"
-            onClick={removeScope}
-            className={cn(
-              "flex shrink-0 items-center gap-1 rounded border border-accent/25",
-              "bg-accent-soft px-2 py-1 text-xs text-accent",
-            )}
-            aria-label={`Remove ${scope} scope`}
-          >
-            {scope}
-            <CloseIcon size={12} />
-          </button>
+      <div
+        className={cn(
+          "flex shrink-0 items-center gap-2 border-b border-rule p-2",
+          "max-sm:h-10 max-sm:py-0",
+          !isExpanded && "sm:border-b-0",
         )}
+      >
+        {searchScope && (
+          <span
+            className={cn(
+              "-my-2 -ml-2 flex shrink-0 items-center self-stretch border-r",
+              "border-rule bg-ink/5 px-4 text-xs font-semibold text-muted",
+              "max-sm:my-0 max-sm:px-3",
+            )}
+          >
+            {searchScope}
+          </span>
+        )}
+        <SearchIcon size={20} className="shrink-0 text-muted" />
         <input
           value={value}
           onChange={change}
@@ -118,13 +122,13 @@ export const OmniSearchDialog: FC<{
           aria-label="Search"
           aria-controls={`${id}-links`}
           aria-activedescendant={
-            activeIndex !== undefined && links[activeIndex]
+            activeIndex !== undefined && visibleResults?.[activeIndex]
               ? `${id}-${activeIndex}`
               : undefined
           }
           autoComplete="off"
           maxLength={200}
-          className="min-w-0 flex-1 bg-transparent py-2 outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2 outline-none max-sm:py-0"
         />
         <ButtonIcon label="Close search" onClick={onCloseButtonClick}>
           <CloseIcon />
@@ -132,7 +136,10 @@ export const OmniSearchDialog: FC<{
       </div>
       <div
         id={`${id}-links`}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"
+        className={cn(
+          "min-h-0 flex-1 overflow-y-auto overscroll-contain p-2",
+          !isExpanded && "sm:hidden",
+        )}
       >
         {status ? (
           <p role="status" className="p-8 text-center text-sm text-muted">
@@ -143,6 +150,13 @@ export const OmniSearchDialog: FC<{
             <div className="grid gap-2">
               {visibleResults.map((result, i) => {
                 const Icon = {
+                  chapter: ChaptersIcon,
+                  "site-page": LinkIcon,
+                  "subjects-page": SubjectsIcon,
+                  "chapters-page": ChaptersIcon,
+                  "tests-page": MyTestsIcon,
+                  "create-test-page": CreateNewTestIcon,
+                  "learning-objectives-page": LearningObjectiveIcon,
                   question: QuestionIcon,
                   "learning-objective": LearningObjectiveIcon,
                   "blog-post": BlogPostIcon,
@@ -186,48 +200,17 @@ export const OmniSearchDialog: FC<{
             </p>
           )
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2">
-            {index.map((section, sectionIndex) => (
-              <section key={section.section}>
-                <h2 className="m-0 mb-2 text-xs font-bold text-muted">
-                  {section.section}
-                </h2>
-                <div className="flex flex-col items-start gap-2 pl-2">
-                  {section.items.map((item, itemIndex) => {
-                    const i =
-                      index
-                        .slice(0, sectionIndex)
-                        .reduce((sum, group) => sum + group.items.length, 0) +
-                      itemIndex;
-                    return (
-                      <a
-                        key={item.href}
-                        id={`${id}-${i}`}
-                        href={item.href}
-                        data-omni-link
-                        onClick={onLinkClick}
-                        aria-current={activeIndex === i ? "true" : undefined}
-                        className={cn(
-                          "text-sm text-accent no-underline underline-offset-4",
-                          "hover:underline",
-                          activeIndex === i && selectedClass,
-                        )}
-                      >
-                        {item.text}
-                      </a>
-                    );
-                  })}
-                </div>
-              </section>
-            ))}
-          </div>
+          <p className="p-8 text-center text-sm text-muted">
+            Search Chair Flight
+          </p>
         )}
       </div>
       {showFooter && (
         <footer
           className={cn(
             "flex shrink-0 flex-wrap items-center gap-4 border-t border-rule",
-            "p-2 text-xs text-muted",
+            "p-2 text-xs text-muted pointer-coarse:hidden",
+            !isExpanded && "sm:hidden",
           )}
         >
           <span>
