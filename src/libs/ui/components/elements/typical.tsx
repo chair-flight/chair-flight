@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { FC } from "react";
 
 type Frame = { text: string; delay: number | null };
@@ -25,7 +25,7 @@ export const Typical: FC<{
   steps: (string | number)[];
   className?: string;
 }> = ({ steps, className }) => {
-  const frames = useMemo(() => buildFrames(steps), [steps]);
+  const frames = buildFrames(steps);
   const [frame, setFrame] = useState((steps[0] as string).length - 1);
 
   useEffect(() => {

@@ -1,7 +1,8 @@
 import { existsSync, readdirSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
 import { nitro } from "nitro/vite";
 import { type BuildEnvironmentOptions, defineConfig } from "vite";
 import { contentAssetsPlugin } from "./src/tools/vite-content-assets.ts";
@@ -57,5 +58,6 @@ export default defineConfig({
 		}),
 		nitro(),
 		viteReact(),
+		babel({ presets: [reactCompilerPreset()] }),
 	],
 });

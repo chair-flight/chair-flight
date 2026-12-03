@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
@@ -81,228 +81,164 @@ export const useTestViewer = (
         ? Math.min(optionFocus, Math.max(lastOptionIndex, 0))
         : 0;
 
-  const toggleTab = useCallback(
-    (tab: Tab) => switchTo(currentTab === tab ? undefined : tab),
-    [currentTab, switchTo],
-  );
+  const toggleTab = (tab: Tab) =>
+    switchTo(currentTab === tab ? undefined : tab);
 
-  const toggleInfo = useCallback(() => toggleTab("info"), [toggleTab]);
-  const toggleNavigation = useCallback(
-    () => toggleTab("navigation"),
-    [toggleTab],
-  );
+  const toggleInfo = () => toggleTab("info");
+  const toggleNavigation = () => toggleTab("navigation");
 
-  const previousQuestion = useCallback(
-    () => goToQuestion("previous"),
-    [goToQuestion],
-  );
-  const nextQuestion = useCallback(() => goToQuestion("next"), [goToQuestion]);
+  const previousQuestion = () => goToQuestion("previous");
+  const nextQuestion = () => goToQuestion("next");
 
-  const selectQuestion = useCallback(
-    (index: number) => {
-      goToQuestion(index);
-      if (!isDesktop()) switchTo(undefined);
-    },
-    [goToQuestion, switchTo],
-  );
+  const selectQuestion = (index: number) => {
+    goToQuestion(index);
+    if (!isDesktop()) switchTo(undefined);
+  };
 
-  const selectQuestionFromDialog = useCallback(
-    (index: number) => {
-      goToQuestion(index);
-      switchTo(undefined);
-      exitDialog.close();
-    },
-    [goToQuestion, switchTo, exitDialog.close],
-  );
+  const selectQuestionFromDialog = (index: number) => {
+    goToQuestion(index);
+    switchTo(undefined);
+    exitDialog.close();
+  };
 
-  const selectOptionByIndex = useCallback(
-    (index: number) => {
-      const option = current?.options[index];
-      if (!option || optionsLocked) return;
-      selectOption(option.id);
-    },
-    [current, optionsLocked, selectOption],
-  );
+  const selectOptionByIndex = (index: number) => {
+    const option = current?.options[index];
+    if (!option || optionsLocked) return;
+    selectOption(option.id);
+  };
 
-  const moveOptionFocus = useCallback(
-    (offset: number) => {
-      const next =
-        focusedOption === undefined
-          ? 0
-          : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
-      setOptionFocus(next);
-      setOptionFocusQuestion(currentQuestionIndex);
-    },
-    [focusedOption, lastOptionIndex, currentQuestionIndex],
-  );
+  const moveOptionFocus = (offset: number) => {
+    const next =
+      focusedOption === undefined
+        ? 0
+        : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
+    setOptionFocus(next);
+    setOptionFocusQuestion(currentQuestionIndex);
+  };
 
-  const revealExplanation = useCallback(() => {
+  const revealExplanation = () => {
     if (!current) return;
     setRevealedQuestionIds((ids) => [...ids, current.questionId]);
-  }, [current]);
+  };
 
-  const cycleOptionFocus = useCallback(
-    (offset: number) => {
-      const count = lastOptionIndex + 1;
-      const base = focusedOption ?? (offset > 0 ? -1 : 0);
-      setOptionFocus((base + offset + count) % count);
-      setOptionFocusQuestion(currentQuestionIndex);
-    },
-    [focusedOption, lastOptionIndex, currentQuestionIndex],
-  );
+  const cycleOptionFocus = (offset: number) => {
+    const count = lastOptionIndex + 1;
+    const base = focusedOption ?? (offset > 0 ? -1 : 0);
+    setOptionFocus((base + offset + count) % count);
+    setOptionFocusQuestion(currentQuestionIndex);
+  };
 
-  const shortcutInformation = useCallback(() => {
+  const shortcutInformation = () => {
     if (shortcutsDisabled || !showInformationTab) return;
     toggleInfo();
-  }, [shortcutsDisabled, showInformationTab, toggleInfo]);
+  };
 
-  const shortcutNavigation = useCallback(() => {
+  const shortcutNavigation = () => {
     if (shortcutsDisabled) return;
     toggleNavigation();
-  }, [shortcutsDisabled, toggleNavigation]);
+  };
 
-  const shortcutFlag = useCallback(() => {
+  const shortcutFlag = () => {
     if (shortcutsDisabled) return;
     toggleFlag();
-  }, [shortcutsDisabled, toggleFlag]);
+  };
 
-  const shortcutOption1 = useCallback(() => {
+  const shortcutOption1 = () => {
     if (shortcutsDisabled) return;
     selectOptionByIndex(0);
-  }, [shortcutsDisabled, selectOptionByIndex]);
+  };
 
-  const shortcutOption2 = useCallback(() => {
+  const shortcutOption2 = () => {
     if (shortcutsDisabled) return;
     selectOptionByIndex(1);
-  }, [shortcutsDisabled, selectOptionByIndex]);
+  };
 
-  const shortcutOption3 = useCallback(() => {
+  const shortcutOption3 = () => {
     if (shortcutsDisabled) return;
     selectOptionByIndex(2);
-  }, [shortcutsDisabled, selectOptionByIndex]);
+  };
 
-  const shortcutOption4 = useCallback(() => {
+  const shortcutOption4 = () => {
     if (shortcutsDisabled) return;
     selectOptionByIndex(3);
-  }, [shortcutsDisabled, selectOptionByIndex]);
+  };
 
-  const shortcutArrowUp = useCallback(() => {
+  const shortcutArrowUp = () => {
     if (shortcutsDisabled) return;
     if (gridNavigationEnabled)
       return selectQuestion(currentQuestionIndex - GRID_ROW_SIZE);
     if (!optionNavigationEnabled) return;
     moveOptionFocus(-1);
-  }, [
-    shortcutsDisabled,
-    gridNavigationEnabled,
-    selectQuestion,
-    currentQuestionIndex,
-    optionNavigationEnabled,
-    moveOptionFocus,
-  ]);
+  };
 
-  const shortcutArrowDown = useCallback(() => {
+  const shortcutArrowDown = () => {
     if (shortcutsDisabled) return;
     if (gridNavigationEnabled)
       return selectQuestion(currentQuestionIndex + GRID_ROW_SIZE);
     if (!optionNavigationEnabled) return;
     moveOptionFocus(1);
-  }, [
-    shortcutsDisabled,
-    gridNavigationEnabled,
-    selectQuestion,
-    currentQuestionIndex,
-    optionNavigationEnabled,
-    moveOptionFocus,
-  ]);
+  };
 
-  const shortcutArrowLeft = useCallback(() => {
+  const shortcutArrowLeft = () => {
     if (shortcutsDisabled) return;
     previousQuestion();
-  }, [shortcutsDisabled, previousQuestion]);
+  };
 
-  const shortcutArrowRight = useCallback(() => {
+  const shortcutArrowRight = () => {
     if (shortcutsDisabled) return;
     nextQuestion();
-  }, [shortcutsDisabled, nextQuestion]);
+  };
 
-  const shortcutTab = useCallback(() => {
+  const shortcutTab = () => {
     if (shortcutsDisabled || !optionNavigationEnabled) return;
     cycleOptionFocus(1);
-  }, [shortcutsDisabled, optionNavigationEnabled, cycleOptionFocus]);
+  };
 
-  const shortcutShiftTab = useCallback(() => {
+  const shortcutShiftTab = () => {
     if (shortcutsDisabled || !optionNavigationEnabled) return;
     cycleOptionFocus(-1);
-  }, [shortcutsDisabled, optionNavigationEnabled, cycleOptionFocus]);
+  };
 
-  const shortcutEnter = useCallback(() => {
+  const shortcutEnter = () => {
     if (shortcutsDisabled || !optionNavigationEnabled) return;
     if (focusedOption === undefined) return;
     selectOptionByIndex(focusedOption);
-  }, [
-    shortcutsDisabled,
-    optionNavigationEnabled,
-    focusedOption,
-    selectOptionByIndex,
-  ]);
+  };
 
-  const shortcuts = useMemo(
-    () => ({
-      i: shortcutInformation,
-      e: shortcutInformation,
-      n: shortcutNavigation,
-      f: shortcutFlag,
-      "1": shortcutOption1,
-      "2": shortcutOption2,
-      "3": shortcutOption3,
-      "4": shortcutOption4,
-      a: shortcutOption1,
-      b: shortcutOption2,
-      c: shortcutOption3,
-      d: shortcutOption4,
-      arrowup: shortcutArrowUp,
-      arrowdown: shortcutArrowDown,
-      arrowleft: shortcutArrowLeft,
-      arrowright: shortcutArrowRight,
-      enter: shortcutEnter,
-      " ": shortcutEnter,
-      tab: shortcutTab,
-      "shift+tab": shortcutShiftTab,
-    }),
-    [
-      shortcutInformation,
-      shortcutNavigation,
-      shortcutFlag,
-      shortcutOption1,
-      shortcutOption2,
-      shortcutOption3,
-      shortcutOption4,
-      shortcutArrowUp,
-      shortcutArrowDown,
-      shortcutArrowLeft,
-      shortcutArrowRight,
-      shortcutEnter,
-      shortcutTab,
-      shortcutShiftTab,
-    ],
-  );
+  const shortcuts = {
+    i: shortcutInformation,
+    e: shortcutInformation,
+    n: shortcutNavigation,
+    f: shortcutFlag,
+    "1": shortcutOption1,
+    "2": shortcutOption2,
+    "3": shortcutOption3,
+    "4": shortcutOption4,
+    a: shortcutOption1,
+    b: shortcutOption2,
+    c: shortcutOption3,
+    d: shortcutOption4,
+    arrowup: shortcutArrowUp,
+    arrowdown: shortcutArrowDown,
+    arrowleft: shortcutArrowLeft,
+    arrowright: shortcutArrowRight,
+    enter: shortcutEnter,
+    " ": shortcutEnter,
+    tab: shortcutTab,
+    "shift+tab": shortcutShiftTab,
+  };
 
-  const navigationItems = useMemo(
-    () =>
-      questions.map((item) => ({
-        id: item.questionId,
-        flagged: item.flagged,
-        status: !item.selectedOptionId
-          ? ("unanswered" as const)
-          : !showAnswerResult
-            ? ("answered" as const)
-            : item.selectedOptionId === item.correctOptionId
-              ? ("correct" as const)
-              : ("wrong" as const),
-      })),
-    [questions, showAnswerResult],
-  );
+  const navigationItems = questions.map((item) => ({
+    id: item.questionId,
+    flagged: item.flagged,
+    status: !item.selectedOptionId
+      ? ("unanswered" as const)
+      : !showAnswerResult
+        ? ("answered" as const)
+        : item.selectedOptionId === item.correctOptionId
+          ? ("correct" as const)
+          : ("wrong" as const),
+  }));
 
   useKeyboardShortcuts(shortcuts);
 

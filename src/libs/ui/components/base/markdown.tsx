@@ -1,4 +1,4 @@
-import { createElement, useMemo } from "react";
+import { createElement } from "react";
 import { cn } from "../../utils/cn";
 import { parseMarkdown } from "../../utils/parse-markdown";
 import { Highlight } from "../base/highlight";
@@ -86,7 +86,7 @@ export const Markdown: FC<{
   annexes = [],
   onAnnexClick,
 }) => {
-  const nodes = useMemo(() => parseMarkdown(children), [children]);
+  const nodes = parseMarkdown(children);
   return (
     <div
       className={cn(

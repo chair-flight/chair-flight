@@ -40,11 +40,13 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## React components
 
+- `vite.config.ts` runs the React Compiler.
 - Use separate `useState` calls for distinct values, even when updated together. Objects represent domain entities only; repeated items use arrays or indexes.
-- Wrap callbacks defined in hooks or components in `useCallback` and derived objects passed down in `useMemo`.
+- The React Compiler memoizes components and hooks, so don't add `useMemo`, `useCallback` or `memo`. Code the compiler skips (the virtualized learning objectives table) memoizes by hand. `@babel/core` stays on 7: with 8 the compiler skips any function with a defaulted prop.
+- The compiler can't handle `finally` or ref writes during render; use `useEffectEvent` for listeners that need the latest values.
 - Use `FC` with inline props. Keep caller types private and inline single-use types. Put one object type member per line.
 - Boolean React props use names like `open` and `disabled`. Plain values and hook returns keep `is`, as in `isOpen`.
-- Order component bodies as state, memoised values and callbacks, plain JS, effect hooks (including effect-only custom hooks), then return.
+- Order component bodies as state, plain JS and callbacks, effect hooks (including effect-only custom hooks), then return.
 - Extract only non-trivial logic or logic reused across files.
 
 ## Names
@@ -85,10 +87,10 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Edit YAML in `content/question-bank-<bank>/`. For format changes, update `libs/core/content/question-bank-raw-*.ts` first, then the YAML and compiler.
 - `tools/compile-question-banks.ts` validates YAML and references, selects the latest learning-objective version and writes `QuestionBankFile` to the ignored `generated/question-banks/<bank>/index.json`. Regenerate it from YAML.
 - `tools/vite-content-assets.ts` compiles at dev startup, on bank YAML changes and during builds. It serves annexes at `/content/annexes/<bank>/` in dev and copies them to `public/content/annexes/` for builds.
-- `QuestionBanks.get(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, resolves annexes and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
+- `QuestionBanks.get(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, checks annex references and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
+- Schemas live in `libs/schemas/`. `content/` holds what is authored or compiled from `content/` (question bank files, blog posts); `app/` holds data the app derives and never writes to content (tests, question annexes, generated multiple-choice questions, the question bank index, the search index). Put a new schema in the folder matching where its data originates.
 
 ## OmniSearch
 
-- Schemas live in `libs/schemas/`. `content/` holds what is authored or compiled from `content/` (question bank files, blog posts); `app/` holds data the app derives and never writes to content (tests, question annexes, generated multiple-choice questions, the question bank index, the search index). Put a new schema in the folder matching where its data originates.
 - `providers/content-search-index.ts` caches the shared index; `core/search/create-content-index.ts` and `search-content-index.ts` build and search it independently of routes and UI.
 - `OmniSearchDialog` is uncontrolled UI; `routes/-components/omni-search.tsx` owns modal state, shortcuts and navigation. Use the nearest route’s `loaderData.omniSearch` or `staticData.omniSearch` configuration directly, preferring loader data on the same route; never infer scope or filter the index from route context.

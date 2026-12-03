@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import type { QuestionAnnex } from "../../libs/schemas/app/question-annex";
 
@@ -9,29 +9,20 @@ export const useTestAnnex = () => {
     editable: boolean;
   }>({ editable: false });
 
-  const onAnnexClick = useCallback(
-    (annex: QuestionAnnex, editable: boolean) => {
-      setSelection({ annex, editable });
-      open();
-    },
-    [open],
-  );
+  const onAnnexClick = (annex: QuestionAnnex, editable: boolean) => {
+    setSelection({ annex, editable });
+    open();
+  };
 
-  const annexModal = useMemo(
-    () => ({ open: isOpen, onClose: close }),
-    [close, isOpen],
-  );
-  const annexViewer = useMemo(
-    () => ({
-      href: selection.annex?.href ?? "",
-      width: selection.annex?.width,
-      height: selection.annex?.height,
-      annotations: selection.annex?.annotations,
-      editable: selection.editable,
-      onClose: close,
-    }),
-    [close, selection],
-  );
+  const annexModal = { open: isOpen, onClose: close };
+  const annexViewer = {
+    href: selection.annex?.href ?? "",
+    width: selection.annex?.width,
+    height: selection.annex?.height,
+    annotations: selection.annex?.annotations,
+    editable: selection.editable,
+    onClose: close,
+  };
 
   return { annexModal, annexViewer, onAnnexClick };
 };

@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "../../utils/cn";
 import { CloseIcon } from "../icons/close-icon";
 import type { FC } from "react";
@@ -157,11 +151,11 @@ const ToastList: FC = () => {
     getToastItems,
   );
   const [heights, setHeights] = useState<Record<number, number>>({});
-  const reportHeight = useCallback((id: number, height: number) => {
+  const reportHeight = (id: number, height: number) => {
     setHeights((previous) =>
       previous[id] === height ? previous : { ...previous, [id]: height },
     );
-  }, []);
+  };
 
   return (
     <div

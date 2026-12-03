@@ -3,18 +3,18 @@ import type { QuestionBankIndex } from "../schemas/app/question-bank-index.ts";
 import type { QuestionBankFile } from "../schemas/content/question-bank-file.ts";
 import type { QuestionBankName } from "../schemas/content/question-bank-name.ts";
 
-export class QuestionBanks {
-  private static indexes = import.meta.glob<QuestionBankFile>(
+class QuestionBankProvider {
+  private readonly indexes = import.meta.glob<QuestionBankFile>(
     "/generated/question-banks/*/index.json",
     { import: "default" },
   );
 
-  private static readonly questionBanks = new Map<
+  private readonly questionBanks = new Map<
     QuestionBankName,
     Promise<QuestionBankIndex>
   >();
 
-  public static get(questionBank: QuestionBankName) {
+  public get(questionBank: QuestionBankName) {
     const cached = this.questionBanks.get(questionBank);
     if (cached) return cached;
 
@@ -27,3 +27,5 @@ export class QuestionBanks {
     return loaded;
   }
 }
+
+export const QuestionBanks = new QuestionBankProvider();

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { z } from "zod/mini";
 import { testSchema } from "../../libs/schemas/app/test";
 import { Toaster } from "../../libs/ui/components/base/toaster";
@@ -91,7 +91,7 @@ const usePublicUserLocalData = () => {
     readStoredText,
     getServerSnapshot,
   );
-  const data = useMemo(() => parseStoredData(text), [text]);
+  const data = parseStoredData(text);
 
   useEffect(() => {
     if (data || text === null) return;
