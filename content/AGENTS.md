@@ -11,7 +11,7 @@ code rules in [`src/AGENTS.md`](../src/AGENTS.md).
 - Graphics: no labels; title, subtitle only for critical info; no explainer text unless asked.
 - Markdown tables are aligned in source.
 - YAML in `content/` is the source of truth; `metadata.yaml` ids (`subjects[].id`, chapter ids) are quoted strings, and question `subjectId` and `chapterId` must match them.
-- A320 and B737 are one course (`TYPE_RATING`) and officially single-subject: `metadata.yaml` has exactly one subject (id = the bank name) whose chapters are the systems. Chapter ids are `<bank>.NN` (`b737.01`, `a320.01`, like ATPL's `010.01`), in `metadata.yaml` and in every question's `chapterId`. Question files are `<subject>.<chapter>.yaml` (`a320.01.yaml`) and every question carries that `subjectId` and `chapterId`. The UI presents the two differently.
+- A320 and B737 are one course (`TYPE_RATING`) and officially single-subject: `metadata.yaml` has exactly one subject (id = the bank name) whose chapters are the systems. Chapter ids are a bare two-digit `NN` (`01`, `15`), with no bank prefix, in `metadata.yaml` and in every question's `chapterId`. Question files are still named `<bank>.NN.yaml` (`a320.01.yaml`); nothing reads the file name and every question carries that `subjectId` and `chapterId`. The UI presents the two differently.
 - Ids: `Q` + 4 random uppercase letters; annexes `A` + 3 letters. Check uniqueness across all banks.
 
 ## Vocabulary
