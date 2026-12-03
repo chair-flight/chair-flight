@@ -12,7 +12,7 @@ export const getRouter = () => {
     if (!pathChanged || typeof document === "undefined") return;
     window.scrollTo({ top: 0 });
     document.querySelectorAll("[data-scroll-reset]").forEach((element) => {
-      element.scrollTo({ top: 0 });
+      element.scrollTo({ top: 0, behavior: "instant" });
     });
   });
 

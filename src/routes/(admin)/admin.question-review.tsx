@@ -15,6 +15,7 @@ import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewe
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { Public } from "../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
+import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
@@ -86,7 +87,7 @@ const AdminQuestionReviewPage: FC = () => {
   const details = questions[viewer.questionIndex]?.details ?? "";
 
   return (
-    <Public>
+    <Public background={PageBackground1}>
       <PublicHeader
         showBreadcrumbs
         showLogo

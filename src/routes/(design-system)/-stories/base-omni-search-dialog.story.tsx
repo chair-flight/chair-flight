@@ -6,7 +6,7 @@ const INDEX = [
   {
     section: "ATPL Theory",
     items: [
-      { text: "Browse subjects", href: "/question-banks/atpl_a/content" },
+      { text: "Browse subjects", href: "/question-banks/atpl_a" },
       { text: "Create a test", href: "/question-banks/atpl_a/tests/new" },
     ],
   },

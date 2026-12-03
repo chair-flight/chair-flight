@@ -5,7 +5,7 @@ import { z } from "zod/mini";
 import { formatIsoDateAsDate } from "../../libs/base/format-values";
 import { Button } from "../../libs/ui/components/base/button";
 import { Markdown } from "../../libs/ui/components/base/markdown";
-import { AirplaneCessna172 } from "../../libs/ui/components/outlines/airplane-cessna-172";
+import { GraphicAirplaneCessna172Side } from "../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
@@ -56,7 +56,7 @@ const BlogPostPage: FC = () => {
               className="absolute inset-0 size-full object-cover"
             />
           ) : (
-            <AirplaneCessna172
+            <GraphicAirplaneCessna172Side
               className={cn(
                 "absolute inset-x-[10%] bottom-[10%] w-[80%] text-brand",
                 "opacity-30",

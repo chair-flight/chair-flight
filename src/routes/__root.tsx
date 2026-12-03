@@ -51,7 +51,7 @@ export const Route = createRootRoute({
           section: "ATPL Theory",
           items: [
             {
-              text: "Browse content",
+              text: "Browse subjects",
               href: "/question-banks/atpl_a/content",
             },
             {
@@ -72,7 +72,7 @@ export const Route = createRootRoute({
           section: "PPL Theory",
           items: [
             {
-              text: "Browse content",
+              text: "Browse subjects",
               href: "/question-banks/ppl_a/content",
             },
             {

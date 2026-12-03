@@ -6,25 +6,22 @@ import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-i
 import { MoonIcon } from "../../libs/ui/components/icons/moon-icon";
 import { SunIcon } from "../../libs/ui/components/icons/sun-icon";
 import { GraphicLostFlightChart } from "../../libs/ui/components/outlines/graphic-lost-flight-chart";
+import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC } from "react";
-
-const BACKGROUND_GRADIENT = [
-  "radial-gradient(ellipse at 5% 15%,",
-  "color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%)",
-  ", radial-gradient(ellipse at 95% 85%,",
-  "color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%)",
-].join(" ");
 
 const ButtonLink = createLink(Button);
 
 export const NotFoundPage: FC = () => {
   return (
-    <div
-      className="relative isolate flex min-h-dvh flex-col bg-canvas text-ink"
-      style={{ backgroundImage: BACKGROUND_GRADIENT }}
-    >
+    <div className="relative isolate flex min-h-dvh flex-col bg-canvas text-ink">
+      <PageBackground1
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-1 size-full",
+          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+        )}
+      />
       <header
         className={cn(
           "relative z-20 flex h-10 flex-none items-center border-b",

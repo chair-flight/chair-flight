@@ -8,20 +8,19 @@ export const CardWithOutline: FC<{
   title: string;
   detail: string;
   outline: FC<{ className?: string }>;
-  outlinePosition: "bottom" | "bottom-right";
   link: LinkProps;
-}> = ({ kind, title, detail, outline: Outline, outlinePosition, link }) => {
+}> = ({ kind, title, detail, outline: Outline, link }) => {
   return (
     <Link
       {...link}
       className={cn(
         "group relative isolate flex h-40 flex-col overflow-hidden md:h-64",
-        "rounded-xl border border-rule bg-paper/80 p-5 text-ink md:p-6",
-        "no-underline backdrop-blur transition-colors",
-        "hover:border-brand",
+        "rounded-xl border border-accent/40 p-5 text-ink shadow-md md:p-6",
+        "bg-paper no-underline transition hover:border-accent hover:shadow-xl",
+        "motion-safe:hover:-translate-y-1",
       )}
     >
-      <span className="text-xs font-medium tracking-widest text-muted">
+      <span className="text-xs font-semibold tracking-widest text-accent">
         {kind.toUpperCase()}
       </span>
       <span className="mt-1 text-2xl font-semibold tracking-tight">
@@ -29,19 +28,13 @@ export const CardWithOutline: FC<{
       </span>
       <Outline
         className={cn(
-          "pointer-events-none absolute -z-1 text-brand opacity-50",
-          "transition-opacity group-hover:opacity-80",
-          {
-            "bottom-right":
-              "bottom-8 md:bottom-12 right-4 w-[67%] md:w-[84%] aspect-1020/410",
-            bottom: "bottom-4 left-[4%] w-[92%] aspect-326/118",
-          }[outlinePosition],
+          "pointer-events-none absolute -z-1 text-accent opacity-85",
+          "transition-opacity group-hover:opacity-100",
+          "**:stroke-[0.75px] **:[vector-effect:non-scaling-stroke]",
+          "right-4 bottom-8 aspect-1020/410 w-[60%] md:bottom-12 md:w-[84%]",
         )}
       />
-      <span className="mt-auto flex items-center justify-between">
-        <span className="text-sm text-muted">{detail}</span>
-        <span className="text-sm font-medium text-brand">Open →</span>
-      </span>
+      <span className="mt-auto text-sm text-muted">{detail}</span>
     </Link>
   );
 };

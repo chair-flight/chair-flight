@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { BackgroundForPublic } from "../../../libs/ui/components/backgrounds/background-for-public";
 import { Button } from "../../../libs/ui/components/base/button";
 import { PublicHeader } from "../../../libs/ui/components/base/public-header";
 import { Public } from "../../../libs/ui/components/containers/public";
+import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { FC } from "react";
@@ -55,8 +55,7 @@ export const ContainersPublicStory: Story = () => (
           "transform-[translateZ(0)]",
         )}
       >
-        <Public>
-          <BackgroundForPublic />
+        <Public background={PageBackground1}>
           <PublicHeader
             showBreadcrumbs
             showLogo

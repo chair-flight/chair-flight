@@ -171,6 +171,7 @@ export const useQuestionsViewer = (
 
   const changeVariant = useCallback(
     (nextVariant: number) => {
+      setShakes((previous) => previous + 1);
       setVariants((previous) => previous.with(questionIndex, nextVariant));
       clearAnswer();
       showQuestionOnMobile();
@@ -458,7 +459,7 @@ export const useQuestionsViewer = (
           }
         : undefined,
     },
-    viewerBody: { currentTab, onTabChange: switchTo },
+    viewerBody: { currentTab, onTabChange: switchTo, shakes },
     questionMultipleChoice: {
       title: bankQuestion?.id,
       question: generatedQuestion?.question ?? "",

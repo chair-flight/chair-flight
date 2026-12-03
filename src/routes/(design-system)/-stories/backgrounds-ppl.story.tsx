@@ -1,12 +1,17 @@
-import { BackgroundForPplQuestionBank } from "../../../libs/ui/components/backgrounds/background-for-ppl-question-bank";
+import { PageBackground3 } from "../../../libs/ui/components/outlines/page-background-3";
+import { cn } from "../../../libs/ui/utils/cn";
 import type { Story } from "../../../libs/ui/types/story";
 
 export const BackgroundsPplStory: Story = () => (
   <div className="pointer-events-none fixed inset-0 z-0">
-    <BackgroundForPplQuestionBank className="opacity-30" />
+    <PageBackground3
+      className={cn(
+        "absolute inset-0 -z-1 size-full text-accent opacity-[0.24]",
+      )}
+    />
   </div>
 );
 
 BackgroundsPplStory.title = "PPL";
-BackgroundsPplStory.about = "Pattern and aircraft behind the PPL pages.";
+BackgroundsPplStory.about = "Pattern behind the PPL pages.";
 BackgroundsPplStory.group = "Backgrounds";

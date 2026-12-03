@@ -26,10 +26,12 @@ type AsideElement = ReactElement<{
 const QuestionViewerBodyRoot = <T extends string>({
   currentTab,
   onTabChange,
+  shakes = 0,
   children,
 }: {
   currentTab: T | undefined;
   onTabChange: (tab: T | undefined) => void;
+  shakes?: number;
   children: ReactNode;
 }) => {
   const [renderedTab, setRenderedTab] = useState<T | undefined>(undefined);
@@ -97,7 +99,12 @@ const QuestionViewerBodyRoot = <T extends string>({
           "lg:overflow-y-auto lg:overscroll-contain",
         )}
       >
-        {main}
+        <div
+          key={shakes}
+          className={cn(shakes > 0 && "motion-safe:animate-shake")}
+        >
+          {main}
+        </div>
       </div>
       {aside && (
         <>

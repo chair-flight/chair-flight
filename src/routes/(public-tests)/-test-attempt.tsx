@@ -7,7 +7,9 @@ import { QuestionNavigation } from "../../libs/ui/components/base/question-navig
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
+import { QUESTION_BANK_BACKGROUNDS } from "../../libs/ui/components/outlines/question-bank-backgrounds";
 import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
+import { cn } from "../../libs/ui/utils/cn";
 import { useTestViewer } from "../-hooks/use-test-viewer";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/app/test";
@@ -31,10 +33,18 @@ export const TestAttempt: FC<{
   const { exitDialog, timeUpDialog } = viewer;
   const exam = test.mode === "exam";
 
+  const Background = QUESTION_BANK_BACKGROUNDS[test.questionBank];
+
   if (!viewer.isReady) return <TestNotFound />;
 
   return (
     <div className="fixed inset-0 flex flex-col bg-canvas text-ink">
+      <Background
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-10 size-full",
+          "text-accent opacity-[0.24]",
+        )}
+      />
       <QuestionViewerHeader fullWidth {...viewer.viewerHeader} />
       <div className="min-h-0 flex-1">
         <QuestionViewerBody {...viewer.viewerBody}>

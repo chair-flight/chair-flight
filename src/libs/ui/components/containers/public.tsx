@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { cn } from "../../utils/cn";
+import { Logo } from "../base/logo";
+import { PageBackground1 } from "../outlines/page-background-1";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC, ReactNode } from "react";
 
@@ -14,17 +16,25 @@ type NavEntry = {
 };
 
 const Root: FC<{
+  background: FC<{ className?: string }>;
   children: ReactNode;
-}> = ({ children }) => {
+}> = ({ background: Background, children }) => {
   return (
     <div
       className={cn(
         "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas",
-        "bg-[radial-gradient(ellipse_at_5%_15%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_55%),radial-gradient(ellipse_at_95%_85%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%)]",
-        "text-ink",
+        "bg-canvas text-ink",
       )}
     >
+      <Background
+        className={cn(
+          "pointer-events-none fixed inset-0 -z-10 size-full",
+          "text-accent",
+          Background === PageBackground1
+            ? "opacity-[0.48] max-sm:opacity-[0.38]"
+            : "opacity-[0.24]",
+        )}
+      />
       {children}
     </div>
   );
@@ -101,60 +111,83 @@ const Main: FC<{
   );
 };
 
-const BackgroundContainer: FC<{
-  className?: string;
-  children: ReactNode;
-}> = ({ className, children }) => (
-  <div
-    className={cn(
-      "pointer-events-none fixed inset-x-0 top-8 bottom-0 lg:top-10",
-      "isolate overflow-hidden bg-accent/10",
-      className,
-    )}
-  >
-    {children}
-  </div>
+const Footer: FC = () => (
+  <footer className="flex-none border-t border-rule">
+    <div
+      className={cn(
+        "mx-auto grid w-full max-w-4xl grid-cols-2 gap-6 px-4 py-8",
+        "text-sm md:grid-cols-4",
+        "[&_a]:text-muted [&_a]:no-underline",
+        "[&_a:hover]:text-accent [&_a:hover]:underline",
+        "[&_h3]:m-0 [&_h3]:mb-2 [&_h3]:text-xs [&_h3]:font-semibold",
+        "[&_h3]:tracking-widest [&_h3]:uppercase",
+        "[&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:flex-col",
+        "[&_ul]:gap-1.5 [&_ul]:p-0",
+      )}
+    >
+      <div className="flex flex-col gap-2">
+        <span className="flex items-center gap-2 font-semibold">
+          <Logo />
+          Chair Flight
+        </span>
+        <span className="text-xs text-muted">
+          Built by students for students.
+        </span>
+      </div>
+      <nav aria-label="Modules">
+        <h3>Modules</h3>
+        <ul>
+          <li>
+            <Link to="/question-banks/atpl_a">ATPL</Link>
+          </li>
+          <li>
+            <Link to="/question-banks/ppl_a">PPL</Link>
+          </li>
+          <li>
+            <Link to="/question-banks/a320">A320</Link>
+          </li>
+          <li>
+            <Link to="/question-banks/b737">B737</Link>
+          </li>
+          <li>
+            <Link to="/question-banks">All modules</Link>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-label="Chair Flight">
+        <h3>Chair Flight</h3>
+        <ul>
+          <li>
+            <Link to="/about">About us</Link>
+          </li>
+          <li>
+            <Link to="/blog">Blog</Link>
+          </li>
+          <li>
+            <a
+              href="https://github.com/chair-flight/chair-flight"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h3>Legal</h3>
+        <ul>
+          <li>
+            <Link to="/terms">Terms of service</Link>
+          </li>
+          <li>
+            <Link to="/privacy">Privacy</Link>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
 );
-
-const SectionA: FC<{
-  id?: string;
-  children: ReactNode;
-}> = ({ id, children }) => (
-  <section id={id} className="relative flex min-h-full shrink-0 flex-col">
-    {children}
-  </section>
-);
-
-const SectionB: FC<{
-  id?: string;
-  children: ReactNode;
-}> = ({ id, children }) => (
-  <section
-    id={id}
-    className={cn(
-      "relative flex min-h-full shrink-0 flex-col justify-center",
-      "bg-canvas/85",
-    )}
-  >
-    {children}
-  </section>
-);
-
-const Footer: FC = () => {
-  return (
-    <footer className="flex flex-none justify-center gap-5 px-4 py-4 text-xs">
-      <Link to="/about" className="text-accent no-underline hover:underline">
-        About
-      </Link>
-      <Link to="/terms" className="text-accent no-underline hover:underline">
-        Terms of service
-      </Link>
-      <Link to="/privacy" className="text-accent no-underline hover:underline">
-        Privacy
-      </Link>
-    </footer>
-  );
-};
 
 const HamburgerMenu: FC<{
   open: boolean;
@@ -219,9 +252,6 @@ const SidebarNav: FC<{
 
 export const Public = Object.assign(Root, {
   Main,
-  BackgroundContainer,
-  SectionA,
-  SectionB,
   Footer,
   HamburgerMenu,
   SidebarNav,
