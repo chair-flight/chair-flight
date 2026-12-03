@@ -151,8 +151,12 @@ const ContentQuestionsPage: FC = () => {
         question: question.previews[0]?.question ?? "",
         answer: question.previews[0]?.answer ?? "",
         numberOfVariants: question.numberOfVariants,
+        link: {
+          to: "/question-banks/$questionBank/questions/$question" as const,
+          params: { questionBank, question: question.id },
+        },
       })),
-    [questions],
+    [questions, questionBank],
   );
   const visibleQuestions = useMemo(() => {
     if (!query.trim()) return questions;
@@ -163,7 +167,6 @@ const ContentQuestionsPage: FC = () => {
     }));
     const { items } = searchQuestions({
       allQuestions: previews,
-      candidates: previews,
       query,
       limit: previews.length,
     });
@@ -335,11 +338,11 @@ const ContentQuestionsPage: FC = () => {
       </div>
       <div className="min-h-0 flex-1">
         <QuestionsTable
-          items={questionItems}
-          filterItems={visibleQuestionIds}
+          items={questionItems.filter((item) =>
+            visibleQuestionIds.includes(item.id),
+          )}
           highlight={highlight}
           showAnswers={showAnswers}
-          onSelect={openViewer}
         />
       </div>
       {study.isOpen && (

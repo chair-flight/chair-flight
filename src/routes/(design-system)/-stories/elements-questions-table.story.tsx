@@ -1,5 +1,5 @@
 import { QuestionsTable } from "../../../libs/ui/components/elements/questions-table";
-import { StoryBlock } from "../-components/story-block";
+import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
 const ITEMS = [
@@ -8,18 +8,21 @@ const ITEMS = [
     question: "What is the standard sea level **pressure**?",
     answer: "1013.25 hPa",
     numberOfVariants: 2,
+    link: STORY_LINK,
   },
   {
     id: "ABC-0002",
     question: "Which layer of the atmosphere contains most of the weather?",
     answer: "The troposphere",
     numberOfVariants: 1,
+    link: STORY_LINK,
   },
   {
     id: "ABC-0003",
     question: "What happens to temperature with height in the troposphere?",
     answer: "It decreases",
     numberOfVariants: 3,
+    link: STORY_LINK,
   },
 ];
 

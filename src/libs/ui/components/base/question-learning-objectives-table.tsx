@@ -1,14 +1,11 @@
-import { Link } from "@tanstack/react-router";
 import { cn } from "../../utils/cn";
 import { Markdown } from "./markdown";
-import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
 
 export const QuestionLearningObjectivesTable: FC<{
   learningObjectives: {
     id: string;
     text?: string;
-    link: LinkProps;
   }[];
 }> = ({ learningObjectives }) => {
   if (learningObjectives.length === 0) return null;
@@ -24,16 +21,8 @@ export const QuestionLearningObjectivesTable: FC<{
           key={item.id}
           className="col-span-full grid grid-cols-subgrid items-baseline"
         >
-          <Link
-            {...item.link}
-            className={cn(
-              "col-span-full grid grid-cols-subgrid items-baseline",
-              "text-ink no-underline hover:text-accent",
-            )}
-          >
-            <span className="font-mono text-xs font-semibold">{item.id}</span>
-            {item.text ? <Markdown>{item.text}</Markdown> : <span />}
-          </Link>
+          <span className="font-mono text-xs font-semibold">{item.id}</span>
+          {item.text ? <Markdown>{item.text}</Markdown> : <span />}
         </li>
       ))}
     </ul>

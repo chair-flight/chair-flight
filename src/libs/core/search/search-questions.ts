@@ -119,25 +119,26 @@ const rankQuestions = <T extends SearchableQuestion>(
 
 export const searchQuestions = <T extends SearchableQuestion>({
   allQuestions,
-  candidates,
+  tags = [],
   query,
   field = "all",
   offset = 0,
   limit = PAGE_SIZE,
 }: {
-  allQuestions: SearchableQuestion[];
-  candidates: T[];
+  allQuestions: T[];
+  tags?: string[];
   query: string;
   field?: "all" | "id" | "text";
   offset?: number;
   limit?: number;
 }) => {
-  const requiredTags = [...query.matchAll(TAG_FILTER)].map(([, tag]) =>
+  const queryTags = [...query.matchAll(TAG_FILTER)].map(([, tag]) =>
     (tag ?? "").toLowerCase(),
   );
+  const requiredTags = [...tags, ...queryTags];
   const text = query.replace(TAG_FILTER, " ").trim();
-  const tagged = candidates.filter((candidate) =>
-    requiredTags.every((tag) => candidate.tags?.includes(tag)),
+  const tagged = allQuestions.filter((question) =>
+    requiredTags.every((tag) => question.tags?.includes(tag)),
   );
   const run = (value: string) => rankQuestions(tagged, value, field);
   const matches = run(text);
