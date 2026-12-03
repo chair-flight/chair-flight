@@ -1,7 +1,7 @@
 import { getRandomShuffler } from "../../base/random.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
-export const generateQuestionForDefinition = (
+export const generateQuestionMultipleChoiceFromTemplateDefinition = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "definition" }>,
   variant: number,
   seed: string,

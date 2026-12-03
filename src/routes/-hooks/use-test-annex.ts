@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { parseAnnexHref } from "../../libs/core/question-templates/parse-annotated-annex-href";
+import { parseAnnexHref } from "../../libs/core/question-generation/parse-annotated-annex-href";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 
 export const useTestAnnex = () => {

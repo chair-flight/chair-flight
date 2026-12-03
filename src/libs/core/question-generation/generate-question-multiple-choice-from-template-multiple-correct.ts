@@ -18,7 +18,7 @@ const getSubsets = (size: number) =>
     ),
   );
 
-export const generateQuestionForMultipleCorrect = (
+export const generateQuestionMultipleChoiceFromTemplateMultipleCorrect = (
   template: Extract<
     QuestionBankRawQuestionTemplate,
     { type: "multiple-correct" }

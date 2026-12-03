@@ -12,7 +12,7 @@ const ONE_TWO_OPTIONS = [
   { text: "One is incorrect, two is incorrect", first: false, second: false },
 ];
 
-export const generateQuestionForOneTwo = (
+export const generateQuestionMultipleChoiceFromTemplateOneTwo = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "one-two" }>,
   variant: number,
   seed: string,

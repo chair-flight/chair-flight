@@ -1,4 +1,4 @@
-import { countTemplateVariants } from "../question-templates/count-template-variants";
+import { countQuestionTemplateVariants } from "../question-bank/count-question-template-variants";
 import type { ContentSearchIndex } from "../../schemas/app/content-search-index";
 import type { QuestionBankIndex } from "../../schemas/app/question-bank-index";
 import type { BlogPost } from "../../schemas/content/blog-post";
@@ -13,10 +13,13 @@ export const createContentIndex = (
         question.templates.flatMap((template, templateIndex) => {
           const start = question.templates
             .slice(0, templateIndex)
-            .reduce((sum, item) => sum + countTemplateVariants(item), 0);
+            .reduce(
+              (sum, item) => sum + countQuestionTemplateVariants(item),
+              0,
+            );
           const previews = question.previews.slice(
             start,
-            start + countTemplateVariants(template),
+            start + countQuestionTemplateVariants(template),
           );
           return previews.map((preview, previewIndex) => ({
             type: "question" as const,

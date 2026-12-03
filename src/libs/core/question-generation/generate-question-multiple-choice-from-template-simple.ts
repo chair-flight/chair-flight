@@ -6,7 +6,7 @@ import {
 import { fillTemplate } from "./fill-template.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
-export const generateQuestionForSimple = (
+export const generateQuestionMultipleChoiceFromTemplateSimple = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "simple" }>,
   variant: number,
   seed: string,

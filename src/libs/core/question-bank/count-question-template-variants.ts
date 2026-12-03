@@ -1,6 +1,6 @@
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
-export const countTemplateVariants = (
+export const countQuestionTemplateVariants = (
   template: QuestionBankRawQuestionTemplate,
 ) => {
   switch (template.type) {

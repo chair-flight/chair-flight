@@ -1,6 +1,6 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
-import { countTemplateVariants } from "../question-templates/count-template-variants.ts";
-import { generateQuestion } from "../question-templates/generate-question.ts";
+import { countQuestionTemplateVariants } from "../question-bank/count-question-template-variants.ts";
+import { generateQuestionMultipleChoice } from "../question-generation/generate-question-multiple-choice.ts";
 import type { Test } from "../../schemas/app/test.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
@@ -36,15 +36,12 @@ export const createTestQuestion = ({
 }): Test["questions"][number] => {
   const random = getRandomGenerator(`${seed}-variant`);
   const variantCount = templates.reduce(
-    (s, t) => s + countTemplateVariants(t),
+    (s, t) => s + countQuestionTemplateVariants(t),
     0,
   );
   const variant = forcedVariant ?? Math.floor(random() * variantCount) + 1;
-  const { annexes: generatedAnnexes, ...question } = generateQuestion(
-    templates,
-    variant,
-    seed,
-  );
+  const { annexes: generatedAnnexes, ...question } =
+    generateQuestionMultipleChoice(templates, variant, seed);
   const templateAnnexPaths = collectAnnexPaths(templates, new Set());
   const questionAnnexPaths = collectAnnexPaths(
     [question.question, question.options],

@@ -1,4 +1,4 @@
-import { generateQuestionPreviews } from "../question-templates/generate-question-previews.ts";
+import { generateQuestionPreviews } from "../question-generation/generate-question-previews.ts";
 import { resolveQuestionTemplates } from "./resolve-question-templates.ts";
 import type { QuestionBankIndex } from "../../schemas/app/question-bank-index.ts";
 import type { QuestionBankFile } from "../../schemas/content/question-bank-file.ts";

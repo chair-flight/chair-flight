@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getRandomId } from "../../libs/base/random";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
-import { parseAnnexHref } from "../../libs/core/question-templates/parse-annotated-annex-href";
+import { parseAnnexHref } from "../../libs/core/question-generation/parse-annotated-annex-href";
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";

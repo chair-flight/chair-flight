@@ -1,4 +1,4 @@
-import { parseAnnotatedAnnexHref } from "../../../core/question-templates/parse-annotated-annex-href";
+import { parseAnnotatedAnnexHref } from "../../../core/question-generation/parse-annotated-annex-href";
 import { cn } from "../../utils/cn";
 import { AnnexCanvas } from "./annex-canvas";
 import type { FC } from "react";

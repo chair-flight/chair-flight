@@ -1,4 +1,4 @@
-import { buildAnnotatedAnnexHref } from "../../../libs/core/question-templates/build-annotated-annex-href";
+import { buildAnnotatedAnnexHref } from "../../../libs/core/question-generation/build-annotated-annex-href";
 import { MarkdownImage } from "../../../libs/ui/components/base/markdown-image";
 import { StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
