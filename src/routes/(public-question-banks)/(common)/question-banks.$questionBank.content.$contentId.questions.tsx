@@ -22,11 +22,11 @@ import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/questi
 import { QuestionsTable } from "../../../libs/ui/components/elements/questions-table";
 import { MoreIcon } from "../../../libs/ui/components/icons/more-icon";
 import { useDisclose } from "../../../libs/ui/hooks/use-disclose";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
 import { ContentHeading } from "../../-components/-content-heading";
 import { ContentStudyDialog } from "../../-components/-content-study-dialog";
 import { useQuestionsViewer } from "../../-hooks/use-questions-viewer";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { ChangeEvent, FC } from "react";
 
 const contentLayoutRoute = getRouteApi(

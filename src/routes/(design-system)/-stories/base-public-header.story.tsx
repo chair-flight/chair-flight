@@ -6,24 +6,22 @@ export const BasePublicHeaderStory: Story = () => (
   <div className="flex max-w-3xl flex-col gap-6">
     <StoryBlock title="Home">
       <div className="rounded-lg border border-rule">
+        <PublicHeader showGithubLink showOmniSearchButton showThemeButton />
+      </div>
+    </StoryBlock>
+    <StoryBlock title="One breadcrumb">
+      <div className="rounded-lg border border-rule">
         <PublicHeader
-          showLogo
-          showQuickLinks
-          quickLinks={[
-            { label: "Blog", to: STORY_LINK.to },
-            { label: "Question Banks", to: STORY_LINK.to },
-          ]}
           showGithubLink
           showOmniSearchButton
           showThemeButton
+          breadcrumbs={[{ label: "Blog" }]}
         />
       </div>
     </StoryBlock>
-    <StoryBlock title="Breadcrumbs">
+    <StoryBlock title="Two breadcrumbs">
       <div className="rounded-lg border border-rule">
         <PublicHeader
-          showBreadcrumbs
-          showLogo
           showGithubLink
           showOmniSearchButton
           showThemeButton
@@ -34,11 +32,36 @@ export const BasePublicHeaderStory: Story = () => (
         />
       </div>
     </StoryBlock>
+    <StoryBlock title="Three breadcrumbs">
+      <div className="rounded-lg border border-rule">
+        <PublicHeader
+          showOmniSearchButton
+          showThemeButton
+          breadcrumbs={[
+            { label: "737", link: STORY_LINK },
+            { label: "Chapters", link: STORY_LINK },
+            { label: "Air Systems", mono: true },
+          ]}
+        />
+      </div>
+    </StoryBlock>
+    <StoryBlock title="Four breadcrumbs">
+      <div className="rounded-lg border border-rule">
+        <PublicHeader
+          showOmniSearchButton
+          showThemeButton
+          breadcrumbs={[
+            { label: "ATPL", link: STORY_LINK },
+            { label: "Subjects", link: STORY_LINK },
+            { label: "010", link: STORY_LINK },
+            { label: "010.01", mono: true },
+          ]}
+        />
+      </div>
+    </StoryBlock>
     <StoryBlock title="Menu">
       <div className="rounded-lg border border-rule">
         <PublicHeader
-          showBreadcrumbs
-          showLogo
           showHamburgerMenu
           showOmniSearchButton
           showThemeButton

@@ -3,7 +3,7 @@ import type { ComponentProps, FC } from "react";
 
 export const BUTTON_DEFAULT_VARIANT_CLASS = cn(
   "border-rule-strong bg-paper text-ink",
-  "enabled:hover:border-accent enabled:hover:text-accent",
+  "not-disabled:hover:border-accent not-disabled:hover:text-accent",
 );
 
 export const Button: FC<
@@ -29,13 +29,16 @@ export const Button: FC<
     size === "large" && "h-12 rounded-lg px-6 text-base",
     variant === "default" && BUTTON_DEFAULT_VARIANT_CLASS,
     variant === "primary" &&
-      "border-brand bg-brand text-white enabled:hover:opacity-90",
+      "border-brand bg-brand text-white not-disabled:hover:opacity-90",
     variant === "danger" &&
-      "border-danger bg-danger text-white enabled:hover:opacity-90",
+      "border-danger bg-danger text-white not-disabled:hover:opacity-90",
     variant === "success" &&
-      "border-success bg-success text-white enabled:hover:opacity-90",
+      "border-success bg-success text-white not-disabled:hover:opacity-90",
     variant === "warning" &&
-      cn("border-warning bg-paper text-warning", "enabled:hover:opacity-80"),
+      cn(
+        "border-warning bg-paper text-warning",
+        "not-disabled:hover:opacity-80",
+      ),
     className,
   );
 

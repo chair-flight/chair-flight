@@ -10,7 +10,7 @@ import { questionBankNameSchema } from "../../../libs/schemas/content/question-b
 import { Input } from "../../../libs/ui/components/base/input";
 import { Public } from "../../../libs/ui/components/containers/public";
 import { LearningObjectivesTable } from "../../../libs/ui/components/elements/learning-objectives-table";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
 
 const paramsSchema = z.object({

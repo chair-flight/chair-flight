@@ -13,7 +13,7 @@ import { Public } from "../../../libs/ui/components/containers/public";
 import { QUESTION_BANK_BACKGROUNDS } from "../../../libs/ui/components/outlines/question-bank-backgrounds";
 import { useMergedBreadcrumbs } from "../../-hooks/use-merged-breadcrumbs";
 import { useMergedMatchData } from "../../-hooks/use-merged-match-data";
-import type { PublicHeaderOptions } from "../../../libs/ui/components/base/public-header";
+import type { ComponentProps } from "react";
 
 const getQuestionBankPageData = createServerFn({ method: "GET" })
   .validator(z.object({ questionBank: z.string() }))
@@ -25,11 +25,8 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
 
     return {
       publicHeader: {
-        showBreadcrumbs: true,
-        showLogo: true,
         showThemeButton: true,
         showOmniSearchButton: true,
-        maxSize: "6xl",
       },
       omniSearch: {
         scope: qb.id,
@@ -47,13 +44,14 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
         ],
       },
     } satisfies {
-      publicHeader: PublicHeaderOptions;
+      publicHeader: ComponentProps<typeof PublicHeader>;
       omniSearch: StaticDataRouteOption["omniSearch"];
     };
   });
 
 const QuestionBankPage = () => {
-  const headerOptions = useMergedMatchData<PublicHeaderOptions>("publicHeader");
+  const headerOptions =
+    useMergedMatchData<ComponentProps<typeof PublicHeader>>("publicHeader");
   const breadcrumbs = useMergedBreadcrumbs();
   const { questionBank } = Route.useParams();
   const name = questionBankNameSchema.parse(questionBank);

@@ -16,9 +16,9 @@ import { QuestionViewerHeader } from "../../libs/ui/components/base/question-vie
 import { Public } from "../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
-import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
+import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const getQuestionReviewData = createServerFn({ method: "GET" })
@@ -89,8 +89,7 @@ const AdminQuestionReviewPage: FC = () => {
   return (
     <Public background={PageBackground1}>
       <PublicHeader
-        showBreadcrumbs
-        showLogo
+        maxContentSize="7xl"
         showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Question review" }]}
       />

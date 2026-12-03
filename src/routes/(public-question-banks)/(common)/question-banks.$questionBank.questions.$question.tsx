@@ -14,9 +14,9 @@ import { QuestionViewerBody } from "../../../libs/ui/components/base/question-vi
 import { QuestionViewerHeader } from "../../../libs/ui/components/base/question-viewer-header";
 import { Public } from "../../../libs/ui/components/containers/public";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../../-hooks/use-questions-viewer";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
 
 const paramsSchema = z.object({

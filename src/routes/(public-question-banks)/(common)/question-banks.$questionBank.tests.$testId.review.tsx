@@ -8,9 +8,9 @@ import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/questi
 import { QuestionViewer } from "../../../libs/ui/components/elements/question-viewer";
 import { TestReviewer } from "../../../libs/ui/components/elements/test-reviewer";
 import { TestNotFound } from "../../../libs/ui/components/tests/test-not-found";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { useTestAnnex } from "../../-hooks/use-test-annex";
+import { buildPageHead } from "../../-utils/build-page-head";
 import { getTestsPageData } from "./question-banks.$questionBank.tests.index";
 import type { ComponentProps, FC } from "react";
 import type { Test } from "../../../libs/schemas/app/test";

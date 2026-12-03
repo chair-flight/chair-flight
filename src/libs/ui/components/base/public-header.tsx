@@ -9,46 +9,29 @@ import { SunIcon } from "../icons/sun-icon";
 import { Breadcrumbs } from "./breadcrumbs";
 import { ButtonIcon } from "./button-icon";
 import { Logo } from "./logo";
-import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
 import type { Breadcrumb } from "./breadcrumbs";
 
-export type PublicHeaderOptions = {
-  showBreadcrumbs?: boolean;
-  showLogo?: boolean;
-  showQuickLinks?: boolean;
-  quickLinks?: {
-    label: string;
-    to: LinkProps["to"];
-  }[];
+export const PublicHeader: FC<{
   showGithubLink?: boolean;
   showHamburgerMenu?: boolean;
   showOmniSearchButton?: boolean;
   showThemeButton?: boolean;
-  maxSize?: "6xl" | "7xl";
-};
-
-export const PublicHeader: FC<
-  PublicHeaderOptions & {
-    breadcrumbs?: Breadcrumb[];
-    className?: string;
-  }
-> = ({
-  showBreadcrumbs = false,
-  showLogo = false,
-  showQuickLinks = false,
-  quickLinks = [],
+  maxContentSize?: "6xl" | "7xl";
+  breadcrumbs?: Breadcrumb[];
+  className?: string;
+}> = ({
   showGithubLink = false,
   showHamburgerMenu = false,
   showOmniSearchButton = false,
   showThemeButton = false,
   breadcrumbs = [],
-  maxSize = "7xl",
+  maxContentSize = "6xl",
   className,
 }) => {
-  const hasBreadcrumbs = showBreadcrumbs && breadcrumbs.length > 0;
-  const hasQuickLinks = showQuickLinks && quickLinks.length > 0;
-  const actuallyShowQuickLinks = hasQuickLinks && !hasBreadcrumbs;
+  // Below md, a trail of three or more takes the logo's place.
+  const hasBreadcrumbs = breadcrumbs.length > 0;
+  const hasLongTrail = breadcrumbs.length > 2;
 
   return (
     <header
@@ -61,40 +44,29 @@ export const PublicHeader: FC<
       <div
         className={cn(
           "mx-auto flex w-full min-w-0 items-center gap-3 sm:gap-6",
-          maxSize === "6xl" && "max-w-6xl",
-          maxSize === "7xl" && "max-w-7xl",
+          maxContentSize === "6xl" && "max-w-6xl",
+          maxContentSize === "7xl" && "max-w-7xl",
         )}
       >
-        {showLogo && (
-          <Link
-            aria-label="Chair Flight home"
-            to="/"
+        <Link
+          aria-label="Chair Flight home"
+          to="/"
+          className={cn(
+            "flex items-center gap-2 text-ink no-underline",
+            "max-lg:min-h-8 max-lg:min-w-8",
+            hasLongTrail && "max-md:hidden",
+          )}
+        >
+          <Logo />
+          <span
             className={cn(
-              "flex items-center gap-2 text-ink no-underline",
-              "max-lg:min-h-8 max-lg:min-w-8",
+              "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
+              hasBreadcrumbs && "max-md:hidden",
             )}
           >
-            <Logo />
-            <span
-              className={cn(
-                "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
-                hasBreadcrumbs && "max-md:hidden",
-              )}
-            >
-              Chair Flight
-            </span>
-          </Link>
-        )}
-        {actuallyShowQuickLinks &&
-          quickLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="text-sm font-medium text-ink no-underline hover:text-accent"
-            >
-              {link.label}
-            </Link>
-          ))}
+            Chair Flight
+          </span>
+        </Link>
         {hasBreadcrumbs && <Breadcrumbs items={breadcrumbs} />}
 
         <div className="flex flex-none items-center lg:gap-1 ml-auto">
@@ -119,18 +91,17 @@ export const PublicHeader: FC<
                 aria-keyshortcuts="Meta+K Control+K"
                 title="Search (⌘K / Ctrl+K)"
                 className={cn(
-                  "mr-2 flex h-8 w-56 cursor-pointer items-center gap-2",
-                  "rounded-xl border-0 bg-rule/50 px-3 text-left",
-                  "text-sm text-muted hover:bg-rule max-lg:hidden",
+                  "mr-2 flex h-7 w-56 cursor-pointer items-center gap-2",
+                  "rounded-md border-0 bg-canvas px-2 text-left text-xs",
+                  "text-muted transition-colors hover:text-ink max-lg:hidden",
                   "focus-visible:outline-1 focus-visible:-outline-offset-2",
                 )}
                 onClick={() => {
                   window.dispatchEvent(new Event(GLOBAL_EVENTS.omniSearchOpen));
                 }}
               >
-                <SearchIcon className="size-4 flex-none" />
-                <span className="flex-1">Search...</span>
-                <kbd className="font-mono text-[11px]">⌘K</kbd>
+                <SearchIcon className="size-3.5 flex-none" />
+                <span className="flex-1">Search…</span>
               </button>
             </>
           )}

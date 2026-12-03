@@ -57,8 +57,6 @@ export const ContainersPublicStory: Story = () => (
       >
         <Public background={PageBackground1}>
           <PublicHeader
-            showBreadcrumbs
-            showLogo
             showGithubLink
             showThemeButton
             breadcrumbs={[

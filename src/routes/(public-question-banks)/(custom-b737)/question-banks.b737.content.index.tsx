@@ -23,8 +23,8 @@ import { B737LandingGear } from "../../../libs/ui/components/outlines/b737-14-la
 import { B737WarningSystems } from "../../../libs/ui/components/outlines/b737-15-warning-systems";
 import { GraphicAirplaneBoeing737Top } from "../../../libs/ui/components/outlines/graphic-airplane-boeing-737-top";
 import { PageBackground5 } from "../../../libs/ui/components/outlines/page-background-5";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { CSSProperties, FC } from "react";
 
@@ -342,9 +342,6 @@ const Boeing737ContentPage: FC = () => {
   return (
     <Public background={PageBackground5}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

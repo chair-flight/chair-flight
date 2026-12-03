@@ -10,8 +10,8 @@ import { ClockIcon } from "../../../libs/ui/components/icons/clock-icon";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { GraphicAirplaneBoeing737Front } from "../../../libs/ui/components/outlines/graphic-airplane-boeing-737-front";
 import { PageBackground5 } from "../../../libs/ui/components/outlines/page-background-5";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
@@ -57,9 +57,6 @@ const Boeing737HomePage: FC = () => {
   return (
     <Public background={PageBackground5}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

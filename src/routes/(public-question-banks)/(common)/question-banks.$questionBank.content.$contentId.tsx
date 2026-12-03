@@ -12,11 +12,11 @@ import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { Public } from "../../../libs/ui/components/containers/public";
 import { useDisclose } from "../../../libs/ui/hooks/use-disclose";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../../libs/ui/utils/global-events";
-import type { FC } from "react";
-import type { PublicHeaderOptions } from "../../../libs/ui/components/base/public-header";
+import { buildPageHead } from "../../-utils/build-page-head";
+import type { ComponentProps, FC } from "react";
+import type { PublicHeader } from "../../../libs/ui/components/base/public-header";
 
 const TABS = [
   {
@@ -156,7 +156,9 @@ export const Route = createFileRoute(
     });
     return {
       ...data,
-      publicHeader: { showHamburgerMenu: true } satisfies PublicHeaderOptions,
+      publicHeader: { showHamburgerMenu: true } satisfies ComponentProps<
+        typeof PublicHeader
+      >,
     };
   },
   head: ({ loaderData, params }) =>

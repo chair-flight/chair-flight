@@ -10,8 +10,8 @@ import { ClockIcon } from "../../../libs/ui/components/icons/clock-icon";
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { GraphicAirplaneAirbus320Front } from "../../../libs/ui/components/outlines/graphic-airplane-airbus-320-front";
 import { PageBackground4 } from "../../../libs/ui/components/outlines/page-background-4";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
@@ -57,9 +57,6 @@ const Airbus320HomePage: FC = () => {
   return (
     <Public background={PageBackground4}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

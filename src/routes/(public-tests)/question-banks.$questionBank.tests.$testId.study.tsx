@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
-import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
+import { buildPageHead } from "../-utils/build-page-head";
 import { TestAttempt } from "./-test-attempt";
 import type { FC } from "react";
 

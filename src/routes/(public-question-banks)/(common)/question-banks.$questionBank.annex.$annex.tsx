@@ -7,7 +7,7 @@ import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
 import { questionBankRawQuestionAnnexAnnotationSchema as annotationSchema } from "../../../libs/schemas/content/question-bank-raw-question-annex-annotation";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/schemas/content/question-bank-raw-question-annex-annotation";
 

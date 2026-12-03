@@ -29,8 +29,8 @@ import { AtplRadioNavigation } from "../../../libs/ui/components/outlines/subjec
 import { AtplOperationalProcedures } from "../../../libs/ui/components/outlines/subject-atpl-070-operational-procedures";
 import { AtplPrinciplesOfFlight } from "../../../libs/ui/components/outlines/subject-atpl-081-principles-of-flight";
 import { AtplCommunications } from "../../../libs/ui/components/outlines/subject-atpl-090-communications";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { CSSProperties, FC } from "react";
 import type { Breadcrumb } from "../../../libs/ui/components/base/breadcrumbs";
@@ -200,9 +200,6 @@ const AtplContentPage: FC = () => {
   return (
     <Public background={PageBackground2}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

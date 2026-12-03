@@ -11,8 +11,8 @@ import { LearningObjectiveIcon } from "../../../libs/ui/components/icons/learnin
 import { PlayIcon } from "../../../libs/ui/components/icons/play-icon";
 import { GraphicAirplaneTecnamP2006tSide } from "../../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
 import { PageBackground2 } from "../../../libs/ui/components/outlines/page-background-2";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
@@ -62,9 +62,6 @@ const AtplHomePage: FC = () => {
   return (
     <Public background={PageBackground2}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

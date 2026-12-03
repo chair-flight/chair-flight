@@ -12,8 +12,8 @@ import { questionBankNameSchema } from "../../../libs/schemas/content/question-b
 import { Button } from "../../../libs/ui/components/base/button";
 import { ButtonCard } from "../../../libs/ui/components/base/button-card";
 import { Public } from "../../../libs/ui/components/containers/public";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
 import type { Test } from "../../../libs/schemas/app/test";
 

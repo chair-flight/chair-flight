@@ -7,13 +7,13 @@ export const ButtonIcon: FC<
     children: ReactNode;
     label: string;
     active?: boolean;
-    variant?: "default" | "ghost";
+    variant?: "default" | "borderless";
   }
 > = ({
   children,
   label,
   active,
-  variant = "ghost",
+  variant = "borderless",
   type = "button",
   className,
   ...props

@@ -27,8 +27,8 @@ import { A320Doors } from "../../../libs/ui/components/outlines/chapter-a320-18-
 import { A320PowerPlant } from "../../../libs/ui/components/outlines/chapter-a320-19-power-plant";
 import { GraphicAirplaneAirbus320Top } from "../../../libs/ui/components/outlines/graphic-airplane-airbus-320-top";
 import { PageBackground4 } from "../../../libs/ui/components/outlines/page-background-4";
-import { buildPageHead } from "../../../libs/ui/utils/build-page-head";
 import { cn } from "../../../libs/ui/utils/cn";
+import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { CSSProperties, FC } from "react";
 
@@ -375,9 +375,6 @@ const Airbus320ContentPage: FC = () => {
   return (
     <Public background={PageBackground4}>
       <PublicHeader
-        maxSize="6xl"
-        showBreadcrumbs
-        showLogo
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}
