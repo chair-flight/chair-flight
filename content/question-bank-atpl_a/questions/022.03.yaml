@@ -648,20 +648,24 @@
     - ATPLQ-223862
     - ATPLQ-223933
     - ATPLQ-224718
+    - ATPLQ-224916
     - ATPLQ-225472
     - ATPLQ-227032
+    - ATPLQ-227229
+    - ATPLQ-227817
     - ATPLQ-228789
     - ATPLQ-229086
     - ATPLQ-229419
+    - AVEXAM-2583
     - AVEXAM-12417
     - AVEXAM-13996
     - AVEXAM-19132
     - AVEXAM-19529
     - AVEXAM-24139
-    - AVEXAM-2583
     - AVEXAM-28547
     - AVEXAM-34259
     - AVEXAM-38712
+    - AVEXAM-40928
     - AVEXAM-45592
     - AVEXAM-51214
     - AVEXAM-64637
@@ -674,6 +678,7 @@
     - BGS-220249
     - BGS-220254
     - BGS-220255
+    - BGS-220256
     - BGS-220257
     - BGS-220258
     - BGS-220259
@@ -682,62 +687,207 @@
     - BGS-220270
     - BGS-220271
     - BGS-220272
+    - BGS-222021
     - BGS-222025
     - BGS-222602
-  annexes: []
+  annexes:
+    - id: compass-acceleration
+      annexId: AMJX
+      annotations: []
   learningObjectiveIds:
     - 022.03.03.01.02
   templates:
     - type: simple
-      question: "When an aircraft on a westerly heading in the northern hemisphere accelerates, the effect of the acceleration error causes the magnetic compass to:"
-      explanation: On a westerly heading in the northern hemisphere, acceleration makes the compass indicate a turn towards the north (accelerate north). Deceleration gives a turn towards the south.
+      question: "When an aircraft on {{heading}} heading in the {{hemisphere}} hemisphere {{accelerates}}, the effect of the acceleration error causes the magnetic compass to:"
+      explanation: |-
+        For the Northern Hemisphere, remember **ANDS**: Accelerate North, Decelerate South. In the Southern Hemisphere it is reversed: **SAND**, South Accelerate, North Decelerate.
+
+        {{effect}}
+
+        {{reason}}
+
+        ![Apparent compass turns during acceleration and deceleration on eastbound and westbound headings in both hemispheres](annex:compass-acceleration:lg)
       presets:
-        - correctAnswers:
-            - text: indicate a turn towards the north.
+        - variables:
+            heading: a westerly
+            hemisphere: northern
+            accelerates: accelerates
+            effect: "An aircraft heading west that accelerates in the northern hemisphere will experience an apparent turn towards the **north**."
+            reason: "The compass card turns opposite to the apparent heading change. From west towards north is an apparent clockwise turn, so the card turns **anti-clockwise**."
+          correctAnswers:
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
           wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: show no apparent turn.
             - text: lag behind the turning rate of the aircraft.
-            - text: indicate a turn towards the south.
-            - text: to turn faster than the actual turning rate of the aircraft.
-    - type: simple
-      question: "In the northern hemisphere, during a take-off run in a westerly direction, a direct reading magnetic compass indicates:"
-      explanation: "The acceleration error of a direct reading compass appears on east and west headings. In the northern hemisphere, accelerating gives an apparent turn towards the north, and decelerating towards the south (ANDS: accelerate north, decelerate south)."
-      presets:
-        - correctAnswers:
-            - text: an apparent turn to the north.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a westerly
+            hemisphere: northern
+            accelerates: decelerates
+            effect: "An aircraft heading west that decelerates in the northern hemisphere will experience an apparent turn towards the **south**."
+            reason: "The compass card turns opposite to the apparent heading change. From west towards south is an apparent anti-clockwise turn, so the card turns **clockwise**."
+          correctAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
           wrongAnswers:
-            - text: turn left
-            - text: an apparent turn to the south.
-            - text: no apparent turn.
-    - type: simple
-      question: "When accelerating on an easterly heading in the Northern hemisphere, the compass card of a direct reading magnetic compass turns:"
-      explanation: On an easterly heading, acceleration gives an apparent turn towards the north in the northern hemisphere. The card turns clockwise, opposite to the apparent heading change from east towards north.
-      presets:
-        - correctAnswers:
-            - text: clockwise indicating an apparent turn toward the North.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a westerly
+            hemisphere: southern
+            accelerates: accelerates
+            effect: "An aircraft heading west that accelerates in the southern hemisphere will experience an apparent turn towards the **south**."
+            reason: "The compass card turns opposite to the apparent heading change. From west towards south is an apparent anti-clockwise turn, so the card turns **clockwise**."
+          correctAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
           wrongAnswers:
-            - text: anti-clockwise indicating an apparent turn toward the North.
-            - text: clockwise indicating an apparent turn toward the South.
-            - text: anti-clockwise indicating an apparent turn toward the South.
-    - type: simple
-      question: "When decelerating on a westerly heading in the Northern hemisphere, the compass card of a direct reading magnetic compass turns:"
-      explanation: Decelerating on a westerly heading in the northern hemisphere gives an apparent turn toward the south (decelerate south). The card turns clockwise, opposite to the apparent heading change from west to south.
-      presets:
-        - correctAnswers:
-            - text: clockwise giving an apparent turn toward the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a westerly
+            hemisphere: southern
+            accelerates: decelerates
+            effect: "An aircraft heading west that decelerates in the southern hemisphere will experience an apparent turn towards the **north**."
+            reason: "The compass card turns opposite to the apparent heading change. From west towards north is an apparent clockwise turn, so the card turns **anti-clockwise**."
+          correctAnswers:
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
           wrongAnswers:
-            - text: clockwise giving an apparent turn towards the north.
-            - text: anti-clockwise giving an apparent turn towards the north.
-            - text: anti-clockwise giving an apparent turn towards the south.
-    - type: simple
-      question: "When accelerating on a westerly heading in the northern hemisphere, the compass card of a direct reading magnetic compass will turn:"
-      explanation: Accelerating on a westerly heading in the northern hemisphere gives an apparent turn towards the north. The card turns anticlockwise, opposite to the apparent heading change from west to north.
-      presets:
-        - correctAnswers:
-            - text: anti-clockwise giving an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: an easterly
+            hemisphere: northern
+            accelerates: accelerates
+            effect: "An aircraft heading east that accelerates in the northern hemisphere will experience an apparent turn towards the **north**."
+            reason: "The compass card turns opposite to the apparent heading change. From east towards north is an apparent anti-clockwise turn, so the card turns **clockwise**."
+          correctAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
           wrongAnswers:
-            - text: anti-clockwise giving an apparent turn towards the south.
-            - text: clockwise giving an apparent turn towards the south.
-            - text: clockwise giving an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: an easterly
+            hemisphere: northern
+            accelerates: decelerates
+            effect: "An aircraft heading east that decelerates in the northern hemisphere will experience an apparent turn towards the **south**."
+            reason: "The compass card turns opposite to the apparent heading change. From east towards south is an apparent clockwise turn, so the card turns **anti-clockwise**."
+          correctAnswers:
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: an easterly
+            hemisphere: southern
+            accelerates: accelerates
+            effect: "An aircraft heading east that accelerates in the southern hemisphere will experience an apparent turn towards the **south**."
+            reason: "The compass card turns opposite to the apparent heading change. From east towards south is an apparent clockwise turn, so the card turns **anti-clockwise**."
+          correctAnswers:
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: an easterly
+            hemisphere: southern
+            accelerates: decelerates
+            effect: "An aircraft heading east that decelerates in the southern hemisphere will experience an apparent turn towards the **north**."
+            reason: "The compass card turns opposite to the apparent heading change. From east towards north is an apparent anti-clockwise turn, so the card turns **clockwise**."
+          correctAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+          wrongAnswers:
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: show no apparent turn.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a northerly
+            hemisphere: northern
+            accelerates: accelerates
+            effect: "An aircraft heading north that accelerates in the northern hemisphere will experience **no apparent turn**."
+            reason: "The acceleration error only appears on easterly and westerly headings. On northerly and southerly headings, a change of speed causes no apparent turn."
+          correctAnswers:
+            - text: show no apparent turn.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a northerly
+            hemisphere: southern
+            accelerates: decelerates
+            effect: "An aircraft heading north that decelerates in the southern hemisphere will experience **no apparent turn**."
+            reason: "The acceleration error only appears on easterly and westerly headings. On northerly and southerly headings, a change of speed causes no apparent turn."
+          correctAnswers:
+            - text: show no apparent turn.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a southerly
+            hemisphere: northern
+            accelerates: decelerates
+            effect: "An aircraft heading south that decelerates in the northern hemisphere will experience **no apparent turn**."
+            reason: "The acceleration error only appears on easterly and westerly headings. On northerly and southerly headings, a change of speed causes no apparent turn."
+          correctAnswers:
+            - text: show no apparent turn.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
+        - variables:
+            heading: a southerly
+            hemisphere: southern
+            accelerates: accelerates
+            effect: "An aircraft heading south that accelerates in the southern hemisphere will experience **no apparent turn**."
+            reason: "The acceleration error only appears on easterly and westerly headings. On northerly and southerly headings, a change of speed causes no apparent turn."
+          correctAnswers:
+            - text: show no apparent turn.
+          wrongAnswers:
+            - text: turn its card clockwise, indicating an apparent turn towards the north.
+            - text: turn its card clockwise, indicating an apparent turn towards the south.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the north.
+            - text: turn its card anti-clockwise, indicating an apparent turn towards the south.
+            - text: lag behind the turning rate of the aircraft.
+            - text: turn faster than the actual turning rate of the aircraft.
 - id: QPFJJ
   subjectId: "022"
   chapterId: "022.03"
@@ -826,30 +976,6 @@
             - text: 170°
             - text: 190°
             - text: 150°
-- id: QZBMV
-  subjectId: "022"
-  chapterId: "022.03"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-224916
-    - ATPLQ-227229
-    - AVEXAM-40928
-    - BGS-220256
-    - BGS-222021
-  annexes: []
-  learningObjectiveIds:
-    - 022.03.03.01.02
-  templates:
-    - type: simple
-      question: "In the northern hemisphere, during an acceleration in an easterly direction, the direct reading compass indicates:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: a decrease in heading.
-          wrongAnswers:
-            - text: an increase in heading.
-            - text: a heading of East.
-            - text: an apparent turn to the South.
 - id: QDGZM
   subjectId: "022"
   chapterId: "022.03"
