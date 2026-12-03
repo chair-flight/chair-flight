@@ -1,0 +1,223 @@
+import type { FC, SVGProps } from "react";
+
+export const B737AutomaticFlight: FC<SVGProps<SVGSVGElement>> = (props) => {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 160 160"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <rect
+        x="11"
+        y="51"
+        width="138"
+        height="58"
+        rx="3"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.035"
+      />
+      <rect
+        x="19"
+        y="62"
+        width="29"
+        height="10"
+        rx="1"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.11"
+      />
+      <rect
+        x="64"
+        y="62"
+        width="29"
+        height="10"
+        rx="1"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.11"
+      />
+      <rect
+        x="109"
+        y="62"
+        width="29"
+        height="10"
+        rx="1"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.11"
+      />
+      <text
+        x="34"
+        y="59"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="5"
+      >
+        IAS/MACH
+      </text>
+      <text
+        x="79"
+        y="59"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="5"
+      >
+        HEADING
+      </text>
+      <text
+        x="124"
+        y="59"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="5"
+      >
+        ALTITUDE
+      </text>
+      <text
+        x="34"
+        y="70"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="8"
+      >
+        250
+      </text>
+      <text
+        x="79"
+        y="70"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="8"
+      >
+        130
+      </text>
+      <text
+        x="124"
+        y="70"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="8"
+      >
+        37000
+      </text>
+      <circle cx="79" cy="84" r="10" strokeWidth="1" />
+      <circle
+        cx="34"
+        cy="84"
+        r="6.7"
+        strokeWidth="1.4"
+        fill="currentColor"
+        fillOpacity="0.09"
+      />
+      <path d="M30.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
+      <circle
+        cx="79"
+        cy="84"
+        r="6.7"
+        strokeWidth="1.4"
+        fill="currentColor"
+        fillOpacity="0.09"
+      />
+      <path d="M75.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
+      <circle
+        cx="124"
+        cy="84"
+        r="6.7"
+        strokeWidth="1.4"
+        fill="currentColor"
+        fillOpacity="0.09"
+      />
+      <path d="M120.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
+      <rect
+        x="23"
+        y="96"
+        width="23"
+        height="9"
+        rx="0.8"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.07"
+      />
+      <rect
+        x="68"
+        y="96"
+        width="23"
+        height="9"
+        rx="0.8"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.07"
+      />
+      <rect
+        x="113"
+        y="96"
+        width="23"
+        height="9"
+        rx="0.8"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.07"
+      />
+      <text
+        x="34"
+        y="102.5"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="4.8"
+      >
+        SPEED
+      </text>
+      <text
+        x="79"
+        y="102.5"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="4.8"
+      >
+        HDG SEL
+      </text>
+      <text
+        x="124"
+        y="102.5"
+        textAnchor="middle"
+        fill="currentColor"
+        stroke="none"
+        fontFamily="Arial, sans-serif"
+        fontWeight="700"
+        fontSize="4.8"
+      >
+        ALT HLD
+      </text>
+    </svg>
+  );
+};
