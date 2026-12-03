@@ -4,6 +4,8 @@ import { Markdown } from "../../libs/ui/components/base/markdown";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
+import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const PrivacyPage: FC = () => (
   <div
@@ -70,5 +72,8 @@ export const Route = createFileRoute("/(public)/_public/privacy")({
       path: "/privacy",
     }),
   component: PrivacyPage,
-  staticData: { header: { breadcrumb: { label: "Privacy" } } },
+  loader: () => ({
+    publicHeader: { showBreadcrumbs: true } satisfies PublicHeaderOptions,
+    breadcrumbs: [{ label: "Privacy" }] satisfies Breadcrumb[],
+  }),
 });

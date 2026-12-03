@@ -4,6 +4,8 @@ import { Markdown } from "../../libs/ui/components/base/markdown";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
+import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const AboutPage: FC = () => (
   <div
@@ -47,7 +49,10 @@ const AboutPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_public/about")({
   component: AboutPage,
-  staticData: { header: { breadcrumb: { label: "About" } } },
+  loader: () => ({
+    publicHeader: { showBreadcrumbs: true } satisfies PublicHeaderOptions,
+    breadcrumbs: [{ label: "About" }] satisfies Breadcrumb[],
+  }),
   head: () =>
     buildPageHead({
       title: "About · Chair Flight",

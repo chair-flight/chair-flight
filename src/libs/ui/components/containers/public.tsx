@@ -1,18 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { cn } from "../../utils/cn";
-import { GLOBAL_EVENTS } from "../../utils/global-events";
-import { Breadcrumbs } from "../base/breadcrumbs";
-import { ButtonIcon } from "../base/button-icon";
-import { Logo } from "../base/logo";
-import { GithubIcon } from "../icons/github-icon";
-import { MenuIcon } from "../icons/menu-icon";
-import { MoonIcon } from "../icons/moon-icon";
-import { SearchIcon } from "../icons/search-icon";
-import { SunIcon } from "../icons/sun-icon";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC, ReactNode } from "react";
-import type { Breadcrumb } from "../base/breadcrumbs";
 
 type NavEntry = {
   id: string;
@@ -93,119 +83,6 @@ const NavList: FC<{
     ))}
   </ul>
 );
-
-const Header: FC<{
-  showBlogLink?: boolean;
-  breadcrumbs?: Breadcrumb[];
-  showGithubLink?: boolean;
-  showHamburgerMenu?: boolean;
-  onHamburgerToggle?: () => void;
-  showOmniSearchButton?: boolean;
-  showThemeButton?: boolean;
-}> = ({
-  showBlogLink = false,
-  breadcrumbs,
-  showGithubLink = false,
-  showHamburgerMenu = false,
-  onHamburgerToggle,
-  showOmniSearchButton = false,
-  showThemeButton = false,
-}) => {
-  return (
-    <header
-      className={cn(
-        "relative z-20 flex min-h-10 flex-none items-center gap-3 border-b",
-        "border-rule bg-paper px-2 lg:px-4 sm:gap-6",
-      )}
-    >
-      <Link
-        aria-label="Chair Flight home"
-        to="/"
-        className={cn(
-          "flex items-center gap-2 text-ink no-underline",
-          "max-lg:min-h-8 max-lg:min-w-8",
-        )}
-      >
-        <Logo />
-        <span
-          className={cn(
-            "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
-            breadcrumbs && "max-md:hidden",
-          )}
-        >
-          Chair Flight
-        </span>
-      </Link>
-      {showBlogLink && (
-        <Link
-          to="/blog"
-          className="text-sm font-medium text-ink no-underline hover:text-accent"
-        >
-          Blog
-        </Link>
-      )}
-      {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-      {!breadcrumbs && <span className="flex-1" />}
-      <div className="flex flex-none items-center lg:gap-1">
-        {showGithubLink && (
-          <a
-            aria-label="GitHub"
-            href="https://github.com/chair-flight/chair-flight"
-            target="_blank"
-            rel="noreferrer"
-            className={cn(
-              "inline-flex size-8 flex-none items-center justify-center rounded-md",
-              "text-ink hover:text-accent [&_svg]:size-4",
-              "focus-visible:outline-1 focus-visible:-outline-offset-2",
-            )}
-          >
-            <GithubIcon />
-          </a>
-        )}
-        {showHamburgerMenu && (
-          <ButtonIcon
-            label="Menu"
-            className="md:hidden"
-            onClick={
-              onHamburgerToggle ??
-              (() => {
-                window.dispatchEvent(
-                  new Event(GLOBAL_EVENTS.hamburguerMenuOpen),
-                );
-              })
-            }
-          >
-            <MenuIcon />
-          </ButtonIcon>
-        )}
-        {showOmniSearchButton && (
-          <ButtonIcon
-            label="Search Chair Flight"
-            aria-haspopup="dialog"
-            aria-keyshortcuts="Meta+K Control+K"
-            title="Search (⌘K / Ctrl+K)"
-            onClick={() => {
-              window.dispatchEvent(new Event(GLOBAL_EVENTS.omniSearchOpen));
-            }}
-          >
-            <SearchIcon />
-          </ButtonIcon>
-        )}
-        {showThemeButton && (
-          <ButtonIcon
-            label="Switch Light / Dark mode"
-            onClick={() => {
-              window.dispatchEvent(new Event(GLOBAL_EVENTS.themeToggle));
-            }}
-          >
-            <SunIcon className="in-data-[theme=dark]:hidden" />
-            <MoonIcon className="hidden in-data-[theme=dark]:block" />
-          </ButtonIcon>
-        )}
-      </div>
-    </header>
-  );
-};
 
 const Main: FC<{
   className?: string;
@@ -341,7 +218,6 @@ const SidebarNav: FC<{
 );
 
 export const Public = Object.assign(Root, {
-  Header,
   Main,
   BackgroundContainer,
   SectionA,

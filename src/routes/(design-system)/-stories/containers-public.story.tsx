@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BackgroundForPublic } from "../../../libs/ui/components/backgrounds/background-for-public";
 import { Button } from "../../../libs/ui/components/base/button";
+import { PublicHeader } from "../../../libs/ui/components/base/public-header";
 import { Public } from "../../../libs/ui/components/containers/public";
 import { cn } from "../../../libs/ui/utils/cn";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
@@ -56,14 +57,15 @@ export const ContainersPublicStory: Story = () => (
       >
         <Public>
           <BackgroundForPublic />
-          <Public.Header
-            showBlogLink
+          <PublicHeader
+            showBreadcrumbs
+            showLogo
+            showGithubLink
+            showThemeButton
             breadcrumbs={[
               { label: "Blog", link: STORY_LINK },
               { label: "Post title" },
             ]}
-            showGithubLink
-            showThemeButton
           />
           <Public.Main>
             <p className="m-0 flex-1 p-6 text-center text-sm text-muted">

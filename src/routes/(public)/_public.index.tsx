@@ -5,6 +5,7 @@ import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-i
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const ButtonLink = createLink(Button);
 
@@ -41,6 +42,11 @@ const HomePage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_public/")({
   component: HomePage,
-  staticData: { header: { showBlogLink: true } },
+  loader: () => ({
+    publicHeader: {
+      showQuickLinks: true,
+      quickLinks: [{ label: "Blog", to: "/blog" }],
+    } satisfies PublicHeaderOptions,
+  }),
   head: () => buildPageHead({ title: "Chair Flight", path: "/" }),
 });

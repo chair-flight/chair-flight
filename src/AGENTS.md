@@ -72,6 +72,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Name page components after their route file with a `Page` suffix (`ContentPage`). Append `Data` to the page’s server function (`ContentPageData`). Export it if nested pages reuse it.
 - Order `createFileRoute` options as `component`, one-line data options such as `validateSearch`, one-line functions, `loader`, then `head`.
 - Set complete page metadata with `buildPageHead`.
+- Configure the public header from loader data: `publicHeader` (`PublicHeaderOptions`) is shallow-merged down the matches, children overriding parents. `breadcrumbs` (`Breadcrumb[]`) stack in match order. Layout pages read both with `useMergedMatchData` and `useMergedBreadcrumbs` and pass them to `PublicHeader`. `quickLinks` share the breadcrumb slot and are hidden when `showBreadcrumbs` is on.
 - Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
 - Every route using `staticFunctionMiddleware` must be visited during prerendering for every supported parameter combination. Keep `vite.config.ts` pages in sync so production navigation can fetch the generated static server-function cache.
 - Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).

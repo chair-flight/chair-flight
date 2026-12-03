@@ -10,6 +10,7 @@ import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
 import type { BlogPost } from "../../libs/schemas/content/blog-post";
+import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
 
 const ButtonLink = createLink(Button);
 
@@ -97,7 +98,10 @@ export const Route = createFileRoute("/(public)/_public/blog/$postId")({
   component: BlogPostPage,
   loader: async ({ params }) => {
     const post = await getBlogPostPageData({ data: params });
-    return { ...post, header: { breadcrumb: { label: post.title } } };
+    return {
+      ...post,
+      breadcrumbs: [{ label: post.title }] satisfies Breadcrumb[],
+    };
   },
   head: ({ loaderData, params }) =>
     buildPageHead({

@@ -4,6 +4,8 @@ import { Markdown } from "../../libs/ui/components/base/markdown";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
+import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const TermsPage: FC = () => (
   <div
@@ -85,7 +87,10 @@ const TermsPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_public/terms")({
   component: TermsPage,
-  staticData: { header: { breadcrumb: { label: "Terms of service" } } },
+  loader: () => ({
+    publicHeader: { showBreadcrumbs: true } satisfies PublicHeaderOptions,
+    breadcrumbs: [{ label: "Terms of service" }] satisfies Breadcrumb[],
+  }),
   head: () =>
     buildPageHead({
       title: "Terms of service · Chair Flight",

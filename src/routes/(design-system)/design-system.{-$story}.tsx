@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Logo } from "../../libs/ui/components/base/logo";
@@ -78,10 +78,6 @@ const DesignSystemPage: FC = () => {
     );
   };
 
-  if (storyId && !STORIES.some(({ id }) => id === storyId)) {
-    return <Navigate to="/design-system/{-$story}" replace />;
-  }
-
   return (
     <div
       className={cn(
@@ -100,6 +96,7 @@ const DesignSystemPage: FC = () => {
         <div className="flex items-center justify-between gap-2 md:mb-4">
           <Link
             to="/design-system/{-$story}"
+            params={{ story: undefined }}
             className={cn(
               "flex items-center gap-2 text-[15px] font-bold text-ink",
               "no-underline",
@@ -284,5 +281,14 @@ export const Route = createFileRoute(
   head: () => ({
     meta: [{ title: "Design system" }, { name: "robots", content: "noindex" }],
   }),
+  beforeLoad: ({ params }) => {
+    if (params.story && !STORIES.some(({ id }) => id === params.story)) {
+      throw redirect({
+        to: "/design-system/{-$story}",
+        params: { story: undefined },
+        replace: true,
+      });
+    }
+  },
   component: DesignSystemPage,
 });

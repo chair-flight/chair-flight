@@ -10,6 +10,8 @@ import { AirplaneTecnamP2006t } from "../../libs/ui/components/outlines/airplane
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
+import type { Breadcrumb } from "../../libs/ui/components/base/breadcrumbs";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const KEYS = ["atpl_a", "ppl_a", "a320", "b737"] as const;
 
@@ -70,8 +72,14 @@ const QuestionBanksPage: FC = () => {
 
 export const Route = createFileRoute("/(public)/_public/question-banks")({
   component: QuestionBanksPage,
-  staticData: { header: { breadcrumb: { label: "Question Banks" } } },
-  loader: () => getQuestionBanksPageData(),
+  loader: async () => {
+    const data = await getQuestionBanksPageData();
+    return {
+      ...data,
+      publicHeader: { showBreadcrumbs: true } satisfies PublicHeaderOptions,
+      breadcrumbs: [{ label: "Question Banks" }] satisfies Breadcrumb[],
+    };
+  },
   head: () =>
     buildPageHead({
       title: "Chair Flight · Question Banks",

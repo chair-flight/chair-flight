@@ -15,6 +15,7 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC } from "react";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const TABS = [
   {
@@ -134,11 +135,15 @@ export const Route = createFileRoute(
   "/(public-question-banks)/question-banks/$questionBank/content/$contentId",
 )({
   component: ContentLayoutPage,
-  staticData: { header: { showHamburgerMenu: true } },
-  loader: ({ params }) =>
-    getContentPageData({
+  loader: async ({ params }) => {
+    const data = await getContentPageData({
       data: paramsSchema.parse(params),
-    }),
+    });
+    return {
+      ...data,
+      publicHeader: { showHamburgerMenu: true } satisfies PublicHeaderOptions,
+    };
+  },
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${params.contentId} · ${loaderData?.shortTitle}`,

@@ -6,6 +6,7 @@ import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Markdown } from "../../libs/ui/components/base/markdown";
 import { Modal } from "../../libs/ui/components/base/modal";
+import { PublicHeader } from "../../libs/ui/components/base/public-header";
 import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
 import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
@@ -86,7 +87,9 @@ const AdminQuestionReviewPage: FC = () => {
 
   return (
     <Public>
-      <Public.Header
+      <PublicHeader
+        showBreadcrumbs
+        showLogo
         showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Question review" }]}
       />

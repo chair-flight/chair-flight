@@ -8,8 +8,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
+import { PublicHeader } from "../../libs/ui/components/base/public-header";
 import { Public } from "../../libs/ui/components/containers/public";
-import { PublicHeader } from "../-components/public-header";
+import { useMergedBreadcrumbs } from "../-hooks/use-merged-breadcrumbs";
+import { useMergedMatchData } from "../-hooks/use-merged-match-data";
+import type { PublicHeaderOptions } from "../../libs/ui/components/base/public-header";
 
 const getQuestionBankPageData = createServerFn({ method: "GET" })
   .validator(z.object({ questionBank: z.string() }))
@@ -20,7 +23,8 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
     const qb = await QuestionBanks.get(validation.data);
 
     return {
-      header: {
+      publicHeader: {
+        showBreadcrumbs: true,
         showLogo: true,
         showThemeButton: true,
         showOmniSearchButton: true,
@@ -44,13 +48,19 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
           },
         ],
       },
-    } satisfies StaticDataRouteOption;
+    } satisfies {
+      publicHeader: PublicHeaderOptions;
+      omniSearch: StaticDataRouteOption["omniSearch"];
+    };
   });
 
 const QuestionBankPage = () => {
+  const headerOptions = useMergedMatchData<PublicHeaderOptions>("publicHeader");
+  const breadcrumbs = useMergedBreadcrumbs();
+
   return (
     <Public>
-      <PublicHeader />
+      <PublicHeader {...headerOptions} breadcrumbs={breadcrumbs} />
       <Outlet />
     </Public>
   );
