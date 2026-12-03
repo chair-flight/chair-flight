@@ -98,7 +98,7 @@ export const QuestionViewer: FC<{
   question: ComponentProps<typeof QuestionMultipleChoice>;
   annexModal: { open: boolean; onClose: () => void };
   annexViewer: ComponentProps<typeof QuestionAnnexViewer>;
-  onAnnexClick?: (href: string) => void;
+  onAnnexClick?: ComponentProps<typeof QuestionMultipleChoice>["onAnnexClick"];
   goBack?: { label?: string; onClick: () => void };
   linkToQuestion?: LinkProps;
   shuffle?: {
@@ -550,7 +550,11 @@ export const QuestionViewer: FC<{
                     <section className="py-6 first:pt-0 last:pb-0">
                       <SectionTitle>Explanation</SectionTitle>
                       {information.explanation ? (
-                        <Markdown renderAnnexes onAnnexClick={onAnnexClick}>
+                        <Markdown
+                          renderAnnexes
+                          annexes={question.annexes}
+                          onAnnexClick={onAnnexClick}
+                        >
                           {information.explanation}
                         </Markdown>
                       ) : (
@@ -599,6 +603,7 @@ export const QuestionViewer: FC<{
                                   >
                                     <Markdown
                                       renderAnnexes
+                                      annexes={question.annexes}
                                       onAnnexClick={onAnnexClick}
                                     >
                                       {item.question.replace(
@@ -655,6 +660,7 @@ export const QuestionViewer: FC<{
                                 {item.text ? (
                                   <Markdown
                                     renderAnnexes
+                                    annexes={question.annexes}
                                     onAnnexClick={onAnnexClick}
                                   >
                                     {item.text}
@@ -688,6 +694,7 @@ export const QuestionViewer: FC<{
                                 <span className="min-w-0">
                                   <Markdown
                                     renderAnnexes
+                                    annexes={question.annexes}
                                     onAnnexClick={onAnnexClick}
                                   >
                                     {item.text ?? ""}
@@ -705,7 +712,11 @@ export const QuestionViewer: FC<{
                         className="py-6 first:pt-0 last:pb-0"
                       >
                         <SectionTitle>{note.title}</SectionTitle>
-                        <Markdown renderAnnexes onAnnexClick={onAnnexClick}>
+                        <Markdown
+                          renderAnnexes
+                          annexes={question.annexes}
+                          onAnnexClick={onAnnexClick}
+                        >
                           {note.content}
                         </Markdown>
                       </section>

@@ -103,7 +103,7 @@ const parseInline = (text: string): MarkdownNode[] => {
             : html !== undefined
               ? { tag: "raw", html: sanitiseHtml(html) }
               : target !== undefined && bang
-                ? isSafeTarget(target)
+                ? target.startsWith("annex:") || isSafeTarget(target)
                   ? { tag: "img", props: { src: target, alt: label ?? "" } }
                   : (label ?? "")
                 : target !== undefined && !isSafeTarget(target)

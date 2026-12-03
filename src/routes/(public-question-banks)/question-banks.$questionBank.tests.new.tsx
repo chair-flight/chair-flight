@@ -5,7 +5,7 @@ import { useState } from "react";
 import { z } from "zod/mini";
 import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
 import { startExam } from "../../libs/core/tests/start-exam";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Button } from "../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
@@ -41,8 +41,7 @@ const startEasaTest = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const db = getQuestionBankDb();
-    const index = await db.getQuestionBank(data.questionBank);
+    const index = await QuestionBanks.get(data.questionBank);
     const { learningObjectives } = index;
     const subject = index.subjectsMap.get(data.subject);
     if (!subject) throw new Error("Subject not found.");
@@ -77,7 +76,7 @@ const startTypeRatingTest = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
-    const index = await getQuestionBankDb().getQuestionBank(data.questionBank);
+    const index = await QuestionBanks.get(data.questionBank);
     return buildQuestionBankTest({
       questionBank: data.questionBank,
       mode: data.mode,
@@ -354,8 +353,7 @@ const getNewTestPageData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank } = data;
 
-    const db = getQuestionBankDb();
-    const index = await db.getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     const breadcrumbs = [
       {
         label: index.shortTitle,

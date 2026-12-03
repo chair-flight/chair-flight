@@ -5,7 +5,7 @@ import { z } from "zod/mini";
 import { countUnique } from "../../libs/base/arrays";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { getQuestionsInScope } from "../../libs/core/question-bank/get-questions-in-scope";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Button } from "../../libs/ui/components/base/button";
 import { ButtonStat } from "../../libs/ui/components/base/button-stat";
@@ -27,7 +27,7 @@ const getContentHomePageData = createServerFn({ method: "GET" })
   .validator(paramsSchema)
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     const objective = index.learningObjectivesMap.get(contentId);
     const questions = getQuestionsInScope(index, contentId);
     const questionCount = questions.length;
@@ -99,7 +99,7 @@ const getContentStudyQuestions = createServerFn({ method: "GET" })
   .validator(paramsSchema)
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     const questions = getQuestionsInScope(index, contentId);
     const annexIds = questions.flatMap(getQuestionAnnexIds);
     const annexes = index.annexes.filter((annex) =>

@@ -1,11 +1,18 @@
 import { getRandomShuffler } from "../../base/random.ts";
+import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
-export const generateQuestionMultipleChoiceFromTemplateDefinition = (
-  template: Extract<QuestionBankRawQuestionTemplate, { type: "definition" }>,
-  variant: number,
-  seed: string,
-) => {
+export const generateQuestionMultipleChoiceFromTemplateDefinition = ({
+  templateId,
+  template,
+  variant,
+  seed,
+}: {
+  templateId: string;
+  template: Extract<QuestionBankRawQuestionTemplate, { type: "definition" }>;
+  variant: number;
+  seed: string;
+}): QuestionMultipleChoice => {
   const shuffle = getRandomShuffler(seed);
   const correctOption = template.options[variant - 1];
   const otherOptions = template.options.filter(
@@ -18,8 +25,8 @@ export const generateQuestionMultipleChoiceFromTemplateDefinition = (
         /annex:\{\{term\}\}((?::(?:sm|md|lg|editable))*)/g,
         (_, modifiers: string) =>
           modifiers
-            ? `${correctOption.term}#${modifiers.slice(1)}`
-            : correctOption.term,
+            ? `annex:${correctOption.term}#${modifiers.slice(1)}`
+            : `annex:${correctOption.term}`,
       )
       .replace("{{term}}", correctOption.term)
       .replace("{term}", correctOption.term);
@@ -38,11 +45,14 @@ export const generateQuestionMultipleChoiceFromTemplateDefinition = (
     "| --- | --- |",
     ...template.options.map(
       (option) =>
-        `| ${withAnnexes ? `![](${option.term})` : option.term} | ${option.definition} |`,
+        `| ${withAnnexes ? `![](annex:${option.term})` : option.term} | ${option.definition} |`,
     ),
   ].join("\n");
   return {
-    questionType: "multiple-choice" as const,
+    templateId,
+    variant,
+    seed,
+    type: "multiple-choice",
     question: fillTerm(template.question),
     explanation: fillTerm(template.explanation).replace("{table}", table),
     correctOptionId: correctOption.id,
@@ -50,6 +60,6 @@ export const generateQuestionMultipleChoiceFromTemplateDefinition = (
       { id: correctOption.id, text: correctOption.definition },
       ...wrongOptions,
     ]),
-    annexes: [] as string[],
+    annexes: [],
   };
 };

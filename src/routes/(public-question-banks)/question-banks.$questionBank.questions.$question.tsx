@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Modal } from "../../libs/ui/components/base/modal";
 import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
@@ -31,8 +31,7 @@ const getQuestionPageData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank } = data;
 
-    const db = getQuestionBankDb();
-    const index = await db.getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     const question = index.questionsMap.get(data.question);
     if (!question) throw notFound();
 

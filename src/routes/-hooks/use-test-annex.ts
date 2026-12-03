@@ -1,14 +1,17 @@
 import { useCallback, useMemo, useState } from "react";
-import { parseAnnexHref } from "../../libs/core/question-generation/parse-annotated-annex-href";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
+import type { QuestionAnnex } from "../../libs/schemas/app/question-annex";
 
 export const useTestAnnex = () => {
   const { isOpen, open, close } = useDisclose();
-  const [href, setHref] = useState("");
+  const [selection, setSelection] = useState<{
+    annex?: QuestionAnnex;
+    editable: boolean;
+  }>({ editable: false });
 
   const onAnnexClick = useCallback(
-    (nextHref: string) => {
-      setHref(nextHref);
+    (annex: QuestionAnnex, editable: boolean) => {
+      setSelection({ annex, editable });
       open();
     },
     [open],
@@ -19,8 +22,15 @@ export const useTestAnnex = () => {
     [close, isOpen],
   );
   const annexViewer = useMemo(
-    () => ({ ...parseAnnexHref(href), onClose: close }),
-    [close, href],
+    () => ({
+      href: selection.annex?.href ?? "",
+      width: selection.annex?.width,
+      height: selection.annex?.height,
+      annotations: selection.annex?.annotations,
+      editable: selection.editable,
+      onClose: close,
+    }),
+    [close, selection],
   );
 
   return { annexModal, annexViewer, onAnnexClick };

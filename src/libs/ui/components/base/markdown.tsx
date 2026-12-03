@@ -4,6 +4,7 @@ import { parseMarkdown } from "../../utils/parse-markdown";
 import { Highlight } from "../base/highlight";
 import { MarkdownImage } from "../base/markdown-image";
 import type { FC, ReactNode } from "react";
+import type { QuestionAnnex } from "../../../schemas/app/question-annex";
 import type { MarkdownNode } from "../../utils/parse-markdown";
 
 const renderNode = (
@@ -11,7 +12,8 @@ const renderNode = (
   highlight: string | string[] | undefined,
   key: number,
   renderAnnexes: boolean,
-  onAnnexClick?: (href: string) => void,
+  annexes: QuestionAnnex[],
+  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void,
 ): ReactNode => {
   if (typeof node === "string") {
     return (
@@ -31,8 +33,9 @@ const renderNode = (
     return <span key={key}>[annex]</span>;
 
   if (node.tag === "img") {
-    const href = node.props?.src;
-    const modifiers = href?.split("#")[1]?.split(":") ?? [];
+    const [reference, fragment = ""] = (node.props?.src ?? "").split("#");
+    const annexId = reference.replace(/^annex:/, "");
+    const modifiers = fragment.split(":");
     const size = modifiers.includes("lg")
       ? "lg"
       : modifiers.includes("md")
@@ -42,9 +45,10 @@ const renderNode = (
     return (
       <MarkdownImage
         key={key}
-        href={href}
+        annex={annexes.find((annex) => annex.id === annexId)}
         alt={node.props?.alt}
         size={size}
+        editable={modifiers.includes("editable")}
         onClick={onAnnexClick}
       />
     );
@@ -56,6 +60,7 @@ const renderNode = (
       node.tag === "code" ? undefined : highlight,
       index,
       renderAnnexes,
+      annexes,
       onAnnexClick,
     ),
   );
@@ -69,7 +74,8 @@ export const Markdown: FC<{
   question?: boolean;
   large?: boolean;
   renderAnnexes?: boolean;
-  onAnnexClick?: (href: string) => void;
+  annexes?: QuestionAnnex[];
+  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
 }> = ({
   children,
   className,
@@ -77,6 +83,7 @@ export const Markdown: FC<{
   question,
   large,
   renderAnnexes = false,
+  annexes = [],
   onAnnexClick,
 }) => {
   const nodes = useMemo(() => parseMarkdown(children), [children]);
@@ -123,7 +130,14 @@ export const Markdown: FC<{
       )}
     >
       {nodes.map((node, index) =>
-        renderNode(node, highlight, index, renderAnnexes, onAnnexClick),
+        renderNode(
+          node,
+          highlight,
+          index,
+          renderAnnexes,
+          annexes,
+          onAnnexClick,
+        ),
       )}
     </div>
   );

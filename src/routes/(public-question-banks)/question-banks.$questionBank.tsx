@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Public } from "../../libs/ui/components/containers/public";
 import { PublicHeader } from "../-components/public-header";
@@ -17,8 +17,7 @@ const getQuestionBankPageData = createServerFn({ method: "GET" })
     const validation = questionBankNameSchema.safeParse(data.questionBank);
     if (validation.error) throw notFound();
 
-    const db = await getQuestionBankDb();
-    const qb = await db.getQuestionBank(validation.data);
+    const qb = await QuestionBanks.get(validation.data);
 
     return {
       header: {

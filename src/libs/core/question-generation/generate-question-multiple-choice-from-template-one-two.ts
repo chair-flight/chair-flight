@@ -3,6 +3,7 @@ import {
   getRandomId,
   getRandomShuffler,
 } from "../../base/random.ts";
+import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 const ONE_TWO_OPTIONS = [
@@ -12,11 +13,17 @@ const ONE_TWO_OPTIONS = [
   { text: "One is incorrect, two is incorrect", first: false, second: false },
 ];
 
-export const generateQuestionMultipleChoiceFromTemplateOneTwo = (
-  template: Extract<QuestionBankRawQuestionTemplate, { type: "one-two" }>,
-  variant: number,
-  seed: string,
-) => {
+export const generateQuestionMultipleChoiceFromTemplateOneTwo = ({
+  templateId,
+  template,
+  variant,
+  seed,
+}: {
+  templateId: string;
+  template: Extract<QuestionBankRawQuestionTemplate, { type: "one-two" }>;
+  variant: number;
+  seed: string;
+}): QuestionMultipleChoice => {
   const shuffle = getRandomShuffler(seed);
   const random = getRandomGenerator(seed);
   const [pairIndexes] = template.pairs
@@ -44,7 +51,10 @@ export const generateQuestionMultipleChoiceFromTemplateOneTwo = (
       option.second === statements[1].correct,
   }));
   return {
-    questionType: "multiple-choice" as const,
+    templateId,
+    variant,
+    seed,
+    type: "multiple-choice",
     question: [
       template.question,
       `1) ${statements[0].text}`,
@@ -53,6 +63,6 @@ export const generateQuestionMultipleChoiceFromTemplateOneTwo = (
     explanation: template.explanation,
     correctOptionId: options.find((option) => option.correct)?.id ?? "",
     options: options.map(({ id, text }) => ({ id, text })),
-    annexes: [] as string[],
+    annexes: [],
   };
 };

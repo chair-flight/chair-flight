@@ -349,6 +349,7 @@ export const useTestViewer = (
       title: showQuestionTitle ? current?.templateId : undefined,
       question: current?.question ?? "",
       options: current?.options ?? [],
+      explanation: current?.explanation,
       annexes: current?.annexes,
       selectedOptionId: current?.selectedOptionId,
       focusedOptionIndex: focusedOption,
@@ -362,6 +363,7 @@ export const useTestViewer = (
     questionExplanation: {
       explanation: current?.explanation,
       obscured: explanationObscured,
+      annexes: current?.annexes,
       onReveal: revealExplanation,
       onAnnexClick: annex.onAnnexClick,
     },

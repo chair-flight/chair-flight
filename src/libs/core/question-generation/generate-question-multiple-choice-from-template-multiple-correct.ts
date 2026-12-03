@@ -3,6 +3,7 @@ import {
   getRandomId,
   getRandomShuffler,
 } from "../../base/random.ts";
+import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 const formatNumbers = (numbers: number[]) => {
@@ -18,14 +19,20 @@ const getSubsets = (size: number) =>
     ),
   );
 
-export const generateQuestionMultipleChoiceFromTemplateMultipleCorrect = (
+export const generateQuestionMultipleChoiceFromTemplateMultipleCorrect = ({
+  templateId,
+  template,
+  variant,
+  seed,
+}: {
+  templateId: string;
   template: Extract<
     QuestionBankRawQuestionTemplate,
     { type: "multiple-correct" }
-  >,
-  variant: number,
-  seed: string,
-) => {
+  >;
+  variant: number;
+  seed: string;
+}): QuestionMultipleChoice => {
   const shuffle = getRandomShuffler(seed);
   const random = getRandomGenerator(seed);
   const statements = shuffle(
@@ -52,7 +59,10 @@ export const generateQuestionMultipleChoiceFromTemplateMultipleCorrect = (
     correct: numbers === correctNumbers,
   }));
   return {
-    questionType: "multiple-choice" as const,
+    templateId,
+    variant,
+    seed,
+    type: "multiple-choice",
     question: [
       template.question,
       ...statements.map(
@@ -62,6 +72,6 @@ export const generateQuestionMultipleChoiceFromTemplateMultipleCorrect = (
     explanation: template.explanation,
     correctOptionId: options.find((option) => option.correct)?.id ?? "",
     options: options.map(({ id, text }) => ({ id, text })),
-    annexes: [] as string[],
+    annexes: [],
   };
 };

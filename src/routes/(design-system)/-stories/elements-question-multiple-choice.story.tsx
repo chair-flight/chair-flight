@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { buildAnnotatedAnnexHref } from "../../../libs/core/question-generation/build-annotated-annex-href";
 import { QuestionMultipleChoice } from "../../../libs/ui/components/base/question-multiple-choice";
 import { StoryBlock } from "../-components/story-block";
+import type { QuestionAnnex } from "../../../libs/schemas/app/question-annex";
 import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = [
@@ -11,7 +11,8 @@ const OPTIONS = [
   { id: "d", text: "1000 psi" },
 ];
 
-const ANNOTATED_HREF = buildAnnotatedAnnexHref({
+const ANNEX: QuestionAnnex = {
+  id: "annotated",
   href: "/content/annexes/atpl_a/APIJ.svg",
   width: 1285,
   height: 1540,
@@ -19,7 +20,7 @@ const ANNOTATED_HREF = buildAnnotatedAnnexHref({
     { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
     { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
   ],
-});
+};
 
 export const ElementsQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
@@ -30,7 +31,7 @@ export const ElementsQuestionMultipleChoiceStory: Story = () => {
         <QuestionMultipleChoice
           question="What is the flight crew maximum oxygen pressure for the first flight of the day?"
           options={OPTIONS}
-          annexes={[ANNOTATED_HREF]}
+          annexes={[ANNEX]}
           selectedOptionId={selected}
           correctOptionId="b"
           showResult={Boolean(selected)}

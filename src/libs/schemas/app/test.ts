@@ -1,6 +1,8 @@
 import { z } from "zod/mini";
 import { questionBankNameSchema } from "../content/question-bank-name.ts";
+import { questionAnnexSchema } from "./question-annex.ts";
 import type { QuestionBankName } from "../content/question-bank-name.ts";
+import type { QuestionAnnex } from "./question-annex.ts";
 
 export type Test = {
   id: string;
@@ -23,10 +25,9 @@ export type Test = {
     seed: string;
     variant: number;
     variantCount?: number;
-    questionType: "multiple-choice" | "true-or-false";
     question: string;
     explanation: string;
-    annexes: string[];
+    annexes: QuestionAnnex[];
     options: {
       id: string;
       text: string;
@@ -56,10 +57,9 @@ export const testSchema = z.object({
       seed: z.string(),
       variant: z.number(),
       variantCount: z.optional(z.number()),
-      questionType: z.enum(["multiple-choice", "true-or-false"]),
       question: z.string(),
       explanation: z.string(),
-      annexes: z.array(z.string()),
+      annexes: z.array(questionAnnexSchema),
       options: z.array(z.object({ id: z.string(), text: z.string() })),
     }),
   ),

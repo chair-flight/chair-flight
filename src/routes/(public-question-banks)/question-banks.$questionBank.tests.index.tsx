@@ -7,7 +7,7 @@ import {
 } from "../../libs/base/format-values";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Button } from "../../libs/ui/components/base/button";
 import { ButtonCard } from "../../libs/ui/components/base/button-card";
@@ -24,7 +24,7 @@ export const getTestsPageData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank } = data;
 
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
 
     return {
       breadcrumbs: [

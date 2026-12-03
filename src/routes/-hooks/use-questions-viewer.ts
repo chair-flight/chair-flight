@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getRandomId } from "../../libs/base/random";
-import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
-import { parseAnnexHref } from "../../libs/core/question-generation/parse-annotated-annex-href";
+import { getQuestionAnnexes } from "../../libs/core/question-bank/get-question-annexes";
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
+import type { QuestionAnnex } from "../../libs/schemas/app/question-annex";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
@@ -66,7 +66,10 @@ export const useQuestionsViewer = (
   );
   const [shakes, setShakes] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [annexHref, setAnnexHref] = useState("");
+  const [selectedAnnex, setSelectedAnnex] = useState<{
+    annex?: QuestionAnnex;
+    editable: boolean;
+  }>({ editable: false });
   const [drawingsByAnnex, setDrawingsByAnnex] = useState<
     Record<string, Annotation[]>
   >({});
@@ -90,23 +93,24 @@ export const useQuestionsViewer = (
   const selectedOptionId = answers[questionIndex] ?? null;
   const variantCount = bankQuestion?.numberOfVariants ?? 0;
 
-  const questionAnnexHrefs = useMemo(() => {
-    const annexIds = bankQuestion ? getQuestionAnnexIds(bankQuestion) : [];
-    return annexes
-      .filter((annex) => annexIds.includes(annex.id))
-      .map((annex) => annex.href);
-  }, [bankQuestion, annexes]);
+  const questionAnnexes = useMemo(
+    () =>
+      bankQuestion
+        ? getQuestionAnnexes(bankQuestion, questionBank, annexes)
+        : [],
+    [bankQuestion, questionBank, annexes],
+  );
 
   const generatedQuestion = useMemo(() => {
     if (!bankQuestion) return null;
     return createTestQuestion({
       id: bankQuestion.id,
       templates: bankQuestion.templates,
-      annexes: questionAnnexHrefs,
+      annexes: questionAnnexes,
       seed,
       forcedVariant: variant,
     });
-  }, [bankQuestion, questionAnnexHrefs, seed, variant]);
+  }, [bankQuestion, questionAnnexes, seed, variant]);
 
   const lastOptionIndex = (generatedQuestion?.options.length ?? 0) - 1;
   const optionNavigationEnabled =
@@ -247,8 +251,8 @@ export const useQuestionsViewer = (
   );
 
   const onAnnexClick = useCallback(
-    (href: string) => {
-      setAnnexHref(href);
+    (annex: QuestionAnnex, editable: boolean) => {
+      setSelectedAnnex({ annex, editable });
       annexModal.open();
     },
     [annexModal.open],
@@ -256,10 +260,10 @@ export const useQuestionsViewer = (
 
   const onDrawingsChange = useCallback(
     (drawings: Annotation[]) => {
-      const key = `${bankQuestion?.id}|${annexHref}`;
+      const key = `${bankQuestion?.id}|${selectedAnnex.annex?.id}`;
       setDrawingsByAnnex((previous) => ({ ...previous, [key]: drawings }));
     },
-    [bankQuestion, annexHref],
+    [bankQuestion, selectedAnnex],
   );
 
   const shortcutShuffle = useCallback(() => {
@@ -459,6 +463,7 @@ export const useQuestionsViewer = (
       title: bankQuestion?.id,
       question: generatedQuestion?.question ?? "",
       options: generatedQuestion?.options ?? [],
+      explanation: generatedQuestion?.explanation,
       annexes: generatedQuestion?.annexes,
       selectedOptionId: selectedOptionId ?? undefined,
       focusedOptionIndex: focusedOption,
@@ -471,6 +476,7 @@ export const useQuestionsViewer = (
     },
     questionExplanation: {
       explanation: generatedQuestion?.explanation,
+      annexes: generatedQuestion?.annexes,
       onAnnexClick,
     },
     learningObjectives,
@@ -490,8 +496,13 @@ export const useQuestionsViewer = (
     },
     annexModal: { open: annexModal.isOpen, onClose: annexModal.close },
     annexViewer: {
-      ...parseAnnexHref(annexHref),
-      drawings: drawingsByAnnex[`${bankQuestion?.id}|${annexHref}`],
+      href: selectedAnnex.annex?.href ?? "",
+      width: selectedAnnex.annex?.width,
+      height: selectedAnnex.annex?.height,
+      annotations: selectedAnnex.annex?.annotations,
+      editable: selectedAnnex.editable,
+      drawings:
+        drawingsByAnnex[`${bankQuestion?.id}|${selectedAnnex.annex?.id}`],
       onDrawingsChange,
       onClose: annexModal.close,
     },

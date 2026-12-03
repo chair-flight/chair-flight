@@ -10,6 +10,7 @@ import { ChevronLeftIcon } from "../icons/chevron-left-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import type { FC } from "react";
+import type { QuestionAnnex } from "../../../schemas/app/question-annex";
 
 const ScoreCircle: FC<{ score: number; passed: boolean }> = ({
   score,
@@ -100,6 +101,7 @@ type ReviewedQuestion = {
   templateId: string;
   question: string;
   explanation: string;
+  annexes: QuestionAnnex[];
   selectedOptionId?: string;
   correctOptionId: string;
   flagged?: boolean;
@@ -122,7 +124,7 @@ export const TestReviewer: FC<{
   };
   chapters?: { id: string; text: string }[];
   questionLearningObjectives?: Record<string, string[]>;
-  onAnnexClick?: (href: string) => void;
+  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
   onOpenQuestion: (index: number) => void;
 }> = ({
   test,
@@ -347,7 +349,11 @@ export const TestReviewer: FC<{
                     </span>
                   )}
                 </div>
-                <Markdown renderAnnexes onAnnexClick={onAnnexClick}>
+                <Markdown
+                  renderAnnexes
+                  annexes={question.annexes}
+                  onAnnexClick={onAnnexClick}
+                >
                   {question.question}
                 </Markdown>
                 <AnswerBox kind="correct" text={correctOption?.text ?? ""} />
@@ -359,7 +365,11 @@ export const TestReviewer: FC<{
                 )}
                 <div className="border-t border-rule pt-3">
                   {question.explanation ? (
-                    <Markdown renderAnnexes onAnnexClick={onAnnexClick}>
+                    <Markdown
+                      renderAnnexes
+                      annexes={question.annexes}
+                      onAnnexClick={onAnnexClick}
+                    >
                       {question.explanation}
                     </Markdown>
                   ) : (

@@ -8,7 +8,7 @@ import {
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 import { z } from "zod/mini";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Public } from "../../libs/ui/components/containers/public";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
@@ -43,7 +43,7 @@ const getContentPageData = createServerFn({ method: "GET" })
   .validator(paramsSchema)
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
 
     const subject = index.subjectsMap.get(contentId);
     const chapter = index.chaptersMap.get(contentId);

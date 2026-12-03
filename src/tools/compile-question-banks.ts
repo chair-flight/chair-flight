@@ -141,40 +141,32 @@ export const compileQuestionBanks = async () => {
           }
         }
         const annexEntryIds = new Set<string>();
-        const plainAnnexIds = new Set<string>();
-        const localAnnexNames = new Set<string>();
         for (const annex of question.annexes) {
-          const baseId = "base" in annex ? annex.base : annex.id;
           if (annexEntryIds.has(annex.id)) {
             errors.push(`${question.id} lists annex ${annex.id} twice.`);
           }
           annexEntryIds.add(annex.id);
-          if (!annexIds.has(baseId)) {
-            errors.push(`${question.id} lists missing annex ${baseId}.`);
+          if (!annexIds.has(annex.annexId)) {
+            errors.push(`${question.id} lists missing annex ${annex.annexId}.`);
           }
-          ("base" in annex ? localAnnexNames : plainAnnexIds).add(annex.id);
         }
         const annexIdsUsedInTemplates = new Set<string>();
         for (const template of question.templates) {
           if (template.type !== "definition") continue;
           if (!template.question.includes("annex:{{term}}")) continue;
           for (const option of template.options) {
-            if (!annexIds.has(option.term)) {
-              errors.push(`${question.id} uses missing annex ${option.term}.`);
-            }
             annexIdsUsedInTemplates.add(option.term);
           }
         }
-        JSON.stringify(question.templates, (key, value) => {
-          if (typeof value !== "string" || key === "explanation") return value;
-          if (key === "annex" && value) annexIdsUsedInTemplates.add(value);
+        JSON.stringify(question.templates, (_, value) => {
+          if (typeof value !== "string") return value;
           for (const [, , id] of value.matchAll(ANNEX_REFERENCE)) {
-            if (!localAnnexNames.has(id)) annexIdsUsedInTemplates.add(id);
+            annexIdsUsedInTemplates.add(id);
           }
           return value;
         });
         for (const id of annexIdsUsedInTemplates) {
-          if (!plainAnnexIds.has(id)) {
+          if (!annexEntryIds.has(id)) {
             errors.push(
               `${question.id} uses annex ${id} missing from annexes.`,
             );

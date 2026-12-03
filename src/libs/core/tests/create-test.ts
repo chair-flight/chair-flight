@@ -1,5 +1,6 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
 import { createTestQuestion } from "./create-test-question.ts";
+import type { QuestionAnnex } from "../../schemas/app/question-annex.ts";
 import type { Test } from "../../schemas/app/test.ts";
 import type { QuestionBankName } from "../../schemas/content/question-bank-name.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
@@ -19,7 +20,7 @@ export const createTest = ({
   durationInMinutes: number;
   templates: {
     id: string;
-    annexes: string[];
+    annexes: QuestionAnnex[];
     templates: QuestionBankRawQuestionTemplate[];
   }[];
 }): Test => {

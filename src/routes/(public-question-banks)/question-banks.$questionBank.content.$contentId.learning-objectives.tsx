@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { z } from "zod/mini";
 import { getLearningObjectiveFamily } from "../../libs/core/question-bank/get-learning-objective-family";
 import { getLearningObjectiveQuestionCounts } from "../../libs/core/question-bank/get-learning-objective-question-counts";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { LearningObjectivesTable } from "../../libs/ui/components/elements/learning-objectives-table";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
@@ -24,7 +24,7 @@ const getContentLearningObjectives = createServerFn({ method: "GET" })
   .validator(paramsSchema)
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     if (!index.learningObjectivesMap.has(contentId)) throw notFound();
 
     const questionCounts = getLearningObjectiveQuestionCounts(

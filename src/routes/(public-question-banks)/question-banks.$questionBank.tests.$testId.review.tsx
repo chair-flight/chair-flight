@@ -73,6 +73,7 @@ const TestReview: FC<{
       question: current?.question ?? "",
       title: current?.templateId,
       options: current?.options ?? [],
+      explanation: current?.explanation,
       annexes: current?.annexes,
       selectedOptionId: current?.selectedOptionId,
       correctOptionId: current?.correctOptionId,

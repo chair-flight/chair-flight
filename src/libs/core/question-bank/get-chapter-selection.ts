@@ -1,9 +1,5 @@
-import { getEasaModuleOverview } from "./get-easa-module-overview.ts";
-import type {
-  QuestionBankIndex,
-  QuestionBankLearningObjective,
-} from "../../schemas/app/question-bank-index.ts";
-import type { QuestionBankName } from "../../schemas/content/question-bank-name.ts";
+import { getLearningObjectiveQuestionCounts } from "./get-learning-objective-question-counts.ts";
+import type { QuestionBankIndex } from "../../schemas/app/question-bank-index.ts";
 
 type Chapter = {
   id: string;
@@ -13,12 +9,8 @@ type Chapter = {
   chapters?: Chapter[];
 };
 
-export const getChapterSelection = (
-  questionBank: QuestionBankName,
-  index: QuestionBankIndex,
-  learningObjectives: QuestionBankLearningObjective[],
-): Chapter[] => {
-  if (questionBank === "a320" || questionBank === "b737") {
+export const getChapterSelection = (index: QuestionBankIndex): Chapter[] => {
+  if (index.id === "a320" || index.id === "b737") {
     return index.chapters.map((chapter) => ({
       id: chapter.id,
       label: chapter.id,
@@ -29,9 +21,8 @@ export const getChapterSelection = (
     }));
   }
 
-  const overview = getEasaModuleOverview(index, learningObjectives, 2);
-  if (questionBank === "ppl_a") {
-    return overview.subjects.map((subject) => ({
+  if (index.id === "ppl_a") {
+    return index.subjects.map((subject) => ({
       id: subject.id,
       label: subject.id,
       title: subject.longName,
@@ -41,21 +32,36 @@ export const getChapterSelection = (
     }));
   }
 
-  return overview.subjects
-    .filter((subject) => subject.chapters.length > 0)
-    .map((subject) => ({
-      id: subject.id,
-      label: subject.id,
-      title: subject.longName,
-      numberOfQuestions: subject.chapters.reduce(
-        (total, chapter) => total + chapter.numberOfQuestions,
-        0,
-      ),
-      chapters: subject.chapters.map((chapter) => ({
-        id: chapter.id,
-        label: chapter.id.split(".").slice(1).join("."),
-        title: chapter.name,
-        numberOfQuestions: chapter.numberOfQuestions,
-      })),
-    }));
+  const questionCounts = getLearningObjectiveQuestionCounts(
+    index,
+    index.learningObjectives,
+  );
+  const chapters = index.chapters
+    .map((chapter) => ({
+      id: chapter.id,
+      subject: chapter.subject,
+      label: chapter.id.split(".").slice(1).join("."),
+      title: chapter.title,
+      numberOfQuestions: questionCounts[chapter.id] ?? 0,
+    }))
+    .filter((chapter) => chapter.numberOfQuestions > 0)
+    .toSorted((a, b) => (a.id < b.id ? -1 : 1));
+
+  return index.subjects
+    .map((subject) => {
+      const subjectChapters = chapters
+        .filter((chapter) => chapter.subject === subject.id)
+        .map(({ subject: _, ...chapter }) => chapter);
+      return {
+        id: subject.id,
+        label: subject.id,
+        title: subject.longName,
+        numberOfQuestions: subjectChapters.reduce(
+          (total, chapter) => total + chapter.numberOfQuestions,
+          0,
+        ),
+        chapters: subjectChapters,
+      };
+    })
+    .filter((subject) => subject.chapters.length > 0);
 };

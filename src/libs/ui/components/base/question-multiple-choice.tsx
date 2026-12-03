@@ -1,9 +1,11 @@
+import { isAnnexReferenced } from "../../../core/question-bank/is-annex-referenced";
 import { cn } from "../../utils/cn";
 import { CheckIcon } from "../icons/check-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { Markdown } from "./markdown";
 import { MarkdownImage } from "./markdown-image";
 import type { FC } from "react";
+import type { QuestionAnnex } from "../../../schemas/app/question-annex";
 
 export const QuestionMultipleChoice: FC<{
   title?: string;
@@ -12,7 +14,8 @@ export const QuestionMultipleChoice: FC<{
     id: string;
     text: string;
   }[];
-  annexes?: string[];
+  explanation?: string;
+  annexes?: QuestionAnnex[];
   selectedOptionId?: string;
   focusedOptionIndex?: number | null;
   correctOptionId?: string;
@@ -20,11 +23,12 @@ export const QuestionMultipleChoice: FC<{
   disabled?: boolean;
   flagged?: boolean;
   onOptionClick: (optionId: string) => void;
-  onAnnexClick?: (href: string) => void;
+  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
 }> = ({
   title,
   question,
   options,
+  explanation = "",
   annexes = [],
   selectedOptionId,
   focusedOptionIndex,
@@ -35,8 +39,9 @@ export const QuestionMultipleChoice: FC<{
   onOptionClick,
   onAnnexClick,
 }) => {
+  const shownText = `${question}\n${explanation}`;
   const attachedAnnexes = annexes.filter(
-    (href) => !question.includes(`(${href.split("?")[0]}`),
+    (annex) => !isAnnexReferenced(annex.id, shownText),
   );
 
   return (
@@ -65,6 +70,7 @@ export const QuestionMultipleChoice: FC<{
           question
           large
           renderAnnexes
+          annexes={annexes}
           className="text-ink!"
           onAnnexClick={onAnnexClick}
         >
@@ -72,8 +78,12 @@ export const QuestionMultipleChoice: FC<{
         </Markdown>
         {attachedAnnexes.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-3">
-            {attachedAnnexes.map((href) => (
-              <MarkdownImage key={href} href={href} onClick={onAnnexClick} />
+            {attachedAnnexes.map((annex) => (
+              <MarkdownImage
+                key={annex.id}
+                annex={annex}
+                onClick={onAnnexClick}
+              />
             ))}
           </div>
         )}

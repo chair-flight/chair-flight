@@ -9,10 +9,7 @@ import type { QuestionBankRawSubject } from "../content/question-bank-raw-subjec
 export type QuestionBankSubject = QuestionBankRawSubject;
 export type QuestionBankChapter = QuestionBankRawChapter;
 export type QuestionBankLearningObjective = QuestionBankRawLearningObjective;
-
-export type QuestionBankAnnex = QuestionBankRawAnnex & {
-  href: string;
-};
+export type QuestionBankAnnex = QuestionBankRawAnnex;
 
 export type QuestionBankQuestion = QuestionBankRawQuestion & {
   numberOfVariants: number;
@@ -34,7 +31,6 @@ export type QuestionBankIndex = {
   chapters: QuestionBankChapter[];
   learningObjectives: QuestionBankLearningObjective[];
   questions: QuestionBankQuestion[];
-  annexesMap: Map<string, QuestionBankAnnex>;
   subjectsMap: Map<string, QuestionBankSubject>;
   chaptersMap: Map<string, QuestionBankChapter>;
   learningObjectivesMap: Map<string, QuestionBankLearningObjective>;

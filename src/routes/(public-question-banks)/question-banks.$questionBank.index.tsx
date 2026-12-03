@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { z } from "zod/mini";
 import { getChapterSelection } from "../../libs/core/question-bank/get-chapter-selection";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { BackgroundForAirbus320QuestionBank } from "../../libs/ui/components/backgrounds/background-for-airbus-320-question-bank";
 import { BackgroundForAtplQuestionBank } from "../../libs/ui/components/backgrounds/background-for-atpl-question-bank";
@@ -34,16 +34,14 @@ const getQuestionBankHomePageData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank } = data;
 
-    const db = getQuestionBankDb();
-    const index = await db.getQuestionBank(questionBank);
-    const los = index.learningObjectives;
+    const index = await QuestionBanks.get(questionBank);
     return {
       questionBank,
       shortTitle: index.shortTitle,
       subtitle: index.subtitle,
       title: index.title,
       description: index.description,
-      chapters: getChapterSelection(questionBank, index, los),
+      chapters: getChapterSelection(index),
       breadcrumbs: [
         {
           label: index.shortTitle,
@@ -148,25 +146,10 @@ const QuestionBankHomePage: FC = () => {
               }[questionBank]
             }
             chapters={chapters}
-            getLink={(chapterId) =>
-              questionBank === "ppl_a"
-                ? {
-                    to: "/question-banks/$questionBank/content/$contentId",
-                    params: {
-                      questionBank,
-
-                      contentId: chapterId,
-                    },
-                  }
-                : {
-                    to: "/question-banks/$questionBank/content/$contentId",
-                    params: {
-                      questionBank,
-
-                      contentId: chapterId,
-                    },
-                  }
-            }
+            getLink={(chapterId) => ({
+              to: "/question-banks/$questionBank/content/$contentId",
+              params: { questionBank, contentId: chapterId },
+            })}
           />
           {(questionBank === "atpl_a" || questionBank === "ppl_a") && (
             <>

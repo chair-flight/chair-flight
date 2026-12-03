@@ -1,7 +1,7 @@
-import { parseAnnotatedAnnexHref } from "../../../core/question-generation/parse-annotated-annex-href";
 import { cn } from "../../utils/cn";
 import { AnnexCanvas } from "./annex-canvas";
 import type { FC } from "react";
+import type { QuestionAnnex } from "../../../schemas/app/question-annex";
 
 const WRAPPER_CLASS_NAMES = {
   sm: "mr-2 inline-block align-top",
@@ -16,12 +16,13 @@ const SIZE_CLASS_NAMES = {
 };
 
 export const MarkdownImage: FC<{
-  href?: string;
+  annex?: QuestionAnnex;
   alt?: string;
   size?: keyof typeof SIZE_CLASS_NAMES;
-  onClick?: (href: string) => void;
-}> = ({ href, alt, size = "sm", onClick }) => {
-  if (!href)
+  editable?: boolean;
+  onClick?: (annex: QuestionAnnex, editable: boolean) => void;
+}> = ({ annex, alt, size = "sm", editable = false, onClick }) => {
+  if (!annex)
     return (
       <span className={WRAPPER_CLASS_NAMES[size]}>
         <div
@@ -38,13 +39,12 @@ export const MarkdownImage: FC<{
       </span>
     );
 
-  const annotated = parseAnnotatedAnnexHref(href);
   const canvas = (
     <AnnexCanvas
-      href={annotated?.href ?? href.split("#")[0].split("?")[0]}
-      width={annotated?.width}
-      height={annotated?.height}
-      annotations={annotated?.annotations}
+      href={annex.href}
+      width={annex.width}
+      height={annex.height}
+      annotations={annex.annotations}
       alt={alt}
       crop={size === "sm"}
       className={SIZE_CLASS_NAMES[size]}
@@ -60,7 +60,7 @@ export const MarkdownImage: FC<{
         "cursor-zoom-in border-0 bg-transparent p-0",
         WRAPPER_CLASS_NAMES[size],
       )}
-      onClick={() => onClick(href)}
+      onClick={() => onClick(annex, editable)}
     >
       {canvas}
     </button>

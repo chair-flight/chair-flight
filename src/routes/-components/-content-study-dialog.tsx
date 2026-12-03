@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import { getRandomId, getRandomShuffler } from "../../libs/base/random";
-import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
+import { getQuestionAnnexes } from "../../libs/core/question-bank/get-question-annexes";
 import { createTest } from "../../libs/core/tests/create-test";
 import { Button } from "../../libs/ui/components/base/button";
 import { Modal } from "../../libs/ui/components/base/modal";
@@ -53,9 +53,6 @@ export const ContentStudyDialog: FC<{
         setStudyError("No questions match this scope.");
         return;
       }
-      const hrefsByAnnexId = new Map(
-        studyScope.annexes.map((annex) => [annex.id, annex.href]),
-      );
       const test = createTest({
         questionBank,
         mode: "study",
@@ -65,8 +62,10 @@ export const ContentStudyDialog: FC<{
         templates: picked.map((question) => ({
           id: question.id,
           templates: question.templates,
-          annexes: getQuestionAnnexIds(question).flatMap(
-            (annexId) => hrefsByAnnexId.get(annexId) ?? [],
+          annexes: getQuestionAnnexes(
+            question,
+            questionBank,
+            studyScope.annexes,
           ),
         })),
       });

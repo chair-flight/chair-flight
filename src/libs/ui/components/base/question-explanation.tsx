@@ -2,13 +2,15 @@ import { cn } from "../../utils/cn";
 import { Button } from "./button";
 import { Markdown } from "./markdown";
 import type { FC } from "react";
+import type { QuestionAnnex } from "../../../schemas/app/question-annex";
 
 export const QuestionExplanation: FC<{
   explanation?: string;
   obscured?: boolean;
   onReveal?: () => void;
-  onAnnexClick?: (href: string) => void;
-}> = ({ explanation, obscured, onReveal, onAnnexClick }) => {
+  annexes?: QuestionAnnex[];
+  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
+}> = ({ explanation, obscured, onReveal, annexes, onAnnexClick }) => {
   if (!explanation)
     return <p className="m-0 text-sm text-muted">No explanation yet.</p>;
   return (
@@ -21,7 +23,7 @@ export const QuestionExplanation: FC<{
           obscured && "pointer-events-none blur-sm select-none",
         )}
       >
-        <Markdown renderAnnexes onAnnexClick={onAnnexClick}>
+        <Markdown renderAnnexes annexes={annexes} onAnnexClick={onAnnexClick}>
           {explanation}
         </Markdown>
       </div>

@@ -6,13 +6,8 @@ import type { QuestionBankFile } from "../../schemas/content/question-bank-file.
 export const getQuestionBankIndexFromRaw = (
   file: QuestionBankFile,
 ): QuestionBankIndex => {
-  const annexes = file.annexes.map((annex) => ({
-    ...annex,
-    href: `/content/annexes/${file.id}/${annex.id}.${annex.format}`,
-  }));
-  const annexHrefs = new Map(annexes.map((a) => [a.id, a.href]));
   const questions = file.questions.map((question) => {
-    const templates = resolveQuestionTemplates(question, annexHrefs);
+    const templates = resolveQuestionTemplates(question);
     const previews = generateQuestionPreviews(templates);
     return {
       ...question,
@@ -23,9 +18,7 @@ export const getQuestionBankIndexFromRaw = (
   });
   return {
     ...file,
-    annexes,
     questions,
-    annexesMap: new Map(annexes.map((i) => [i.id, i])),
     subjectsMap: new Map(file.subjects.map((i) => [i.id, i])),
     chaptersMap: new Map(file.chapters.map((i) => [i.id, i])),
     learningObjectivesMap: new Map(

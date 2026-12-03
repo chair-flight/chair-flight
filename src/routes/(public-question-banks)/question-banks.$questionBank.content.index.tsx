@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { z } from "zod/mini";
 import { getChapterSelection } from "../../libs/core/question-bank/get-chapter-selection";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Public } from "../../libs/ui/components/containers/public";
 import { ChapterSelection } from "../../libs/ui/components/elements/chapter-selection";
@@ -22,15 +22,13 @@ const getQuestionBankContentPageData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { questionBank } = data;
 
-    const db = getQuestionBankDb();
-    const index = await db.getQuestionBank(questionBank);
-    const { learningObjectives } = index;
+    const index = await QuestionBanks.get(questionBank);
     const { shortTitle, title, description } = index;
     return {
       questionBank,
       title,
       description,
-      chapters: getChapterSelection(questionBank, index, learningObjectives),
+      chapters: getChapterSelection(index),
       breadcrumbs: [
         {
           label: shortTitle,

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { CardWithOutline } from "../../libs/ui/components/base/card-with-outline";
 import { AirplaneAirbus320 } from "../../libs/ui/components/outlines/airplane-airbus-320";
 import { AirplaneBoeing737 } from "../../libs/ui/components/outlines/airplane-boeing-737";
@@ -23,8 +23,7 @@ const OUTLINES = {
 const getQuestionBanksPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
-    const db = getQuestionBankDb();
-    const indexes = await Promise.all(KEYS.map((n) => db.getQuestionBank(n)));
+    const indexes = await Promise.all(KEYS.map((n) => QuestionBanks.get(n)));
     const questionBanks = indexes.map((index, position) => ({
       name: KEYS[position],
       shortTitle: index.shortTitle,

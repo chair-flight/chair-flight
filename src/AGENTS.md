@@ -82,10 +82,10 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## Content pipeline
 
-- Edit YAML in `content/question-bank-<bank>/`. For format changes, update `libs/schemas/content/question-bank-raw-*.ts` first, then the YAML and compiler.
+- Edit YAML in `content/question-bank-<bank>/`. For format changes, update `libs/core/content/question-bank-raw-*.ts` first, then the YAML and compiler.
 - `tools/compile-question-banks.ts` validates YAML and references, selects the latest learning-objective version and writes `QuestionBankFile` to the ignored `generated/question-banks/<bank>/index.json`. Regenerate it from YAML.
 - `tools/vite-content-assets.ts` compiles at dev startup, on bank YAML changes and during builds. It serves annexes at `/content/annexes/<bank>/` in dev and copies them to `public/content/annexes/` for builds.
-- `getQuestionBankDb().getQuestionBank(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, resolves annexes and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
+- `QuestionBanks.get(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, resolves annexes and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
 
 ## OmniSearch
 

@@ -4,13 +4,15 @@ import { generateQuestionMultipleChoiceFromTemplateMultipleCorrect } from "./gen
 import { generateQuestionMultipleChoiceFromTemplateOneTwo } from "./generate-question-multiple-choice-from-template-one-two.ts";
 import { generateQuestionMultipleChoiceFromTemplateSimple } from "./generate-question-multiple-choice-from-template-simple.ts";
 import { generateQuestionMultipleChoiceFromTemplateTrueOrFalse } from "./generate-question-multiple-choice-from-template-true-or-false.ts";
+import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 export const generateQuestionMultipleChoice = (
+  templateId: string,
   templates: QuestionBankRawQuestionTemplate[],
   variant: number,
   seed: string,
-) => {
+): QuestionMultipleChoice => {
   const templateIndex = templates.findIndex((_, index) => {
     const total = templates
       .slice(0, index + 1)
@@ -18,39 +20,38 @@ export const generateQuestionMultipleChoice = (
     return total >= variant;
   });
   const template = templates[templateIndex];
-  variant -= templates
-    .slice(0, templateIndex)
-    .reduce((s, t) => s + countQuestionTemplateVariants(t), 0);
+  const templateVariant =
+    variant -
+    templates
+      .slice(0, templateIndex)
+      .reduce((s, t) => s + countQuestionTemplateVariants(t), 0);
+  const input = { templateId, variant: templateVariant, seed };
+
   switch (template.type) {
     case "simple":
-      return generateQuestionMultipleChoiceFromTemplateSimple(
+      return generateQuestionMultipleChoiceFromTemplateSimple({
+        ...input,
         template,
-        variant,
-        seed,
-      );
+      });
     case "true-or-false":
-      return generateQuestionMultipleChoiceFromTemplateTrueOrFalse(
+      return generateQuestionMultipleChoiceFromTemplateTrueOrFalse({
+        ...input,
         template,
-        variant,
-        seed,
-      );
+      });
     case "one-two":
-      return generateQuestionMultipleChoiceFromTemplateOneTwo(
+      return generateQuestionMultipleChoiceFromTemplateOneTwo({
+        ...input,
         template,
-        variant,
-        seed,
-      );
+      });
     case "definition":
-      return generateQuestionMultipleChoiceFromTemplateDefinition(
+      return generateQuestionMultipleChoiceFromTemplateDefinition({
+        ...input,
         template,
-        variant,
-        seed,
-      );
+      });
     case "multiple-correct":
-      return generateQuestionMultipleChoiceFromTemplateMultipleCorrect(
+      return generateQuestionMultipleChoiceFromTemplateMultipleCorrect({
+        ...input,
         template,
-        variant,
-        seed,
-      );
+      });
   }
 };

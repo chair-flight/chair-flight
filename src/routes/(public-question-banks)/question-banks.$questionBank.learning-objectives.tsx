@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { getLearningObjectiveQuestionCounts } from "../../libs/core/question-bank/get-learning-objective-question-counts";
 import { filterLearningObjectiveIds } from "../../libs/core/search/filter-learning-objective-ids";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Input } from "../../libs/ui/components/base/input";
 import { Public } from "../../libs/ui/components/containers/public";
@@ -24,8 +24,7 @@ const getLearningObjectivesPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async ({ data }) => {
     const { questionBank } = data;
-    const db = getQuestionBankDb();
-    const qb = await db.getQuestionBank(questionBank);
+    const qb = await QuestionBanks.get(questionBank);
     const { learningObjectives } = qb;
     if (learningObjectives.length === 0) throw notFound();
     const questionCounts = getLearningObjectiveQuestionCounts(

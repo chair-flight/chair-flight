@@ -1,7 +1,7 @@
 import { createContentIndex } from "../core/search/create-content-index";
 import { blogPostSchema } from "../schemas/content/blog-post";
 import { questionBankNameSchema } from "../schemas/content/question-bank-name";
-import { getQuestionBankDb } from "./question-bank-db";
+import { QuestionBanks } from "./question-bank-db";
 import type { ContentSearchIndex } from "../schemas/app/content-search-index";
 import type { BlogPost } from "../schemas/content/blog-post";
 
@@ -15,9 +15,7 @@ class ContentSearchIndexProvider {
   public getIndex() {
     if (this.index) return this.index;
     const banks = Promise.all(
-      questionBankNameSchema.options.map((bank) =>
-        getQuestionBankDb().getQuestionBank(bank),
-      ),
+      questionBankNameSchema.options.map((bank) => QuestionBanks.get(bank)),
     );
     const posts = Promise.all(
       Object.values(POSTS).map(async (load) => {

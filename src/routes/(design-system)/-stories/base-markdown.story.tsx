@@ -1,17 +1,27 @@
-import { buildAnnotatedAnnexHref } from "../../../libs/core/question-generation/build-annotated-annex-href";
 import { Markdown } from "../../../libs/ui/components/base/markdown";
 import { StoryBlock } from "../-components/story-block";
+import type { QuestionAnnex } from "../../../libs/schemas/app/question-annex";
 import type { Story } from "../../../libs/ui/types/story";
 
-const ANNOTATED_HREF = buildAnnotatedAnnexHref({
-  href: "/content/annexes/atpl_a/APIJ.svg",
-  width: 1285,
-  height: 1540,
-  annotations: [
-    { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
-    { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
-  ],
-});
+const ANNEXES: QuestionAnnex[] = [
+  {
+    id: "annotated",
+    href: "/content/annexes/atpl_a/APIJ.svg",
+    width: 1285,
+    height: 1540,
+    annotations: [
+      { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
+      { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
+    ],
+  },
+  {
+    id: "plain",
+    href: "/content/annexes/atpl_a/APIJ.svg",
+    width: 1285,
+    height: 1540,
+    annotations: [],
+  },
+];
 
 const TEXT = `Plain text with **bold**, *italic*, _underscore italic_, **bold with *italic* inside**, \`inline code\` and a [link](https://example.com). Stall speed is V_S1g_, water is H_2_O (also H<sub>2</sub>O) and area is m<sup>2</sup>.
 
@@ -77,8 +87,8 @@ const SEARCH =
   "Pressure is **pressure** again, inside `pressure` it stays plain.";
 
 const IMAGES = `
-![Annotated annex](${ANNOTATED_HREF})
-![Plain image](/content/annexes/atpl_a/APIJ.svg)
+![Annotated annex](annex:annotated)
+![Plain image](annex:plain)
 `;
 
 export const BaseMarkdownStory: Story = () => (
@@ -111,7 +121,9 @@ export const BaseMarkdownStory: Story = () => (
       <Markdown large>{TEXT}</Markdown>
     </StoryBlock>
     <StoryBlock title="Images">
-      <Markdown renderAnnexes>{IMAGES}</Markdown>
+      <Markdown renderAnnexes annexes={ANNEXES}>
+        {IMAGES}
+      </Markdown>
     </StoryBlock>
   </div>
 );

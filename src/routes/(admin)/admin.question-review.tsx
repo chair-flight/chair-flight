@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { useMemo } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Markdown } from "../../libs/ui/components/base/markdown";
 import { Modal } from "../../libs/ui/components/base/modal";
 import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
@@ -23,11 +23,10 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
   .validator(z.object({ questionIds: z.array(z.string()) }))
   .handler(async ({ data }) => {
     if (!import.meta.env.DEV) throw notFound();
-    const db = getQuestionBankDb();
     const indexes = await Promise.all(
       (["atpl_a", "b737", "a320", "ppl_a"] as const).map(
         async (questionBank) => {
-          const index = await db.getQuestionBank(questionBank);
+          const index = await QuestionBanks.get(questionBank);
           return { questionBank, index };
         },
       ),

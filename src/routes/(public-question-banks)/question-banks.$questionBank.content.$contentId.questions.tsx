@@ -6,7 +6,7 @@ import { formatQuestionPreviewAsMarkdown } from "../../libs/base/format-values";
 import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { getQuestionsInScope } from "../../libs/core/question-bank/get-questions-in-scope";
 import { searchQuestions } from "../../libs/core/search/search-questions";
-import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Input } from "../../libs/ui/components/base/input";
@@ -49,7 +49,7 @@ const getContentQuestions = createServerFn({ method: "GET" })
   .validator(paramsSchema)
   .handler(async ({ data }) => {
     const { questionBank, contentId } = data;
-    const index = await getQuestionBankDb().getQuestionBank(questionBank);
+    const index = await QuestionBanks.get(questionBank);
     const questions = getQuestionsInScope(index, contentId);
     const annexIds = questions.flatMap(getQuestionAnnexIds);
     const annexes = index.annexes.filter((annex) =>

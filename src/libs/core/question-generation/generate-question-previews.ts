@@ -11,7 +11,12 @@ export const generateQuestionPreviews = (
       (_, index) => {
         try {
           const { question, options, correctOptionId } =
-            generateQuestionMultipleChoice([template], index + 1, "preview");
+            generateQuestionMultipleChoice(
+              "preview",
+              [template],
+              index + 1,
+              "preview",
+            );
           const answer =
             options.find((o) => o.id === correctOptionId)?.text ?? "";
           return { question, answer };

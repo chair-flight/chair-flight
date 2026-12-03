@@ -78,7 +78,6 @@ const createTest = (
       correctOptionId: "o0",
       seed: "story",
       variant: 1,
-      questionType: "multiple-choice" as const,
       question: item.question,
       explanation: item.explanation,
       annexes: [],

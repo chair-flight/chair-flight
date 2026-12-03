@@ -1,14 +1,19 @@
-import { buildAnnotatedAnnexHref } from "../../../libs/core/question-generation/build-annotated-annex-href";
 import { MarkdownImage } from "../../../libs/ui/components/base/markdown-image";
 import { StoryBlock } from "../-components/story-block";
+import type { QuestionAnnex } from "../../../libs/schemas/app/question-annex";
 import type { Story } from "../../../libs/ui/types/story";
 
-const PLAIN_HREF = "/content/annexes/atpl_a/APIJ.svg";
-
-const ANNOTATED_HREF = buildAnnotatedAnnexHref({
-  href: PLAIN_HREF,
+const PLAIN_ANNEX: QuestionAnnex = {
+  id: "plain",
+  href: "/content/annexes/atpl_a/APIJ.svg",
   width: 1285,
   height: 1540,
+  annotations: [],
+};
+
+const ANNOTATED_ANNEX: QuestionAnnex = {
+  ...PLAIN_ANNEX,
+  id: "annotated",
   annotations: [
     {
       type: "line",
@@ -29,27 +34,27 @@ const ANNOTATED_HREF = buildAnnotatedAnnexHref({
       strokeWidth: 4,
     },
   ],
-});
+};
 
 export const BaseMarkdownImageStory: Story = () => (
   <>
     <StoryBlock title="Small">
-      <MarkdownImage href={PLAIN_HREF} size="sm" />
+      <MarkdownImage annex={PLAIN_ANNEX} size="sm" />
     </StoryBlock>
     <StoryBlock title="Medium">
-      <MarkdownImage href={PLAIN_HREF} size="md" />
+      <MarkdownImage annex={PLAIN_ANNEX} size="md" />
     </StoryBlock>
     <StoryBlock title="Large">
-      <MarkdownImage href={PLAIN_HREF} size="lg" />
+      <MarkdownImage annex={PLAIN_ANNEX} size="lg" />
     </StoryBlock>
     <StoryBlock title="Annotated">
       <div className="flex flex-wrap items-start gap-4">
-        <MarkdownImage href={ANNOTATED_HREF} size="sm" />
-        <MarkdownImage href={ANNOTATED_HREF} size="md" />
+        <MarkdownImage annex={ANNOTATED_ANNEX} size="sm" />
+        <MarkdownImage annex={ANNOTATED_ANNEX} size="md" />
       </div>
     </StoryBlock>
     <StoryBlock title="Clickable">
-      <MarkdownImage href={PLAIN_HREF} size="sm" onClick={() => {}} />
+      <MarkdownImage annex={PLAIN_ANNEX} size="sm" onClick={() => {}} />
     </StoryBlock>
     <StoryBlock title="Missing">
       <div className="flex flex-wrap items-start gap-4">
