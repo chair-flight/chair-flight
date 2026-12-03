@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -37,6 +38,8 @@ const questionBankPages = [
 	]),
 ];
 
+const BUILD_ID = Date.now().toString(36);
+
 export default defineConfig({
 	resolve: { tsconfigPaths: true },
 	// Env files are loaded by the package.json scripts (`node --env-file`), so
@@ -51,6 +54,12 @@ export default defineConfig({
 		tailwindcss(),
 		tanstackStart({
 			pages: [...blogPostPages, ...questionBankPages],
+			serverFns: {
+				generateFunctionId: ({ filename, functionName }) =>
+					createHash("sha256")
+						.update(`${BUILD_ID}--${filename}--${functionName}`)
+						.digest("hex"),
+			},
 			prerender: {
 				enabled: true,
 				crawlLinks: false,
