@@ -1,5 +1,5 @@
 import { getExamDeadline } from "./get-exam-deadline.ts";
-import type { Test } from "../schemas/test.ts";
+import type { Test } from "../../schemas/app/test.ts";
 
 export const updateTestProgress = (
   test: Test,

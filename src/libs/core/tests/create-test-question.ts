@@ -1,8 +1,8 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
 import { countTemplateVariants } from "../question-templates/count-template-variants.ts";
 import { generateQuestion } from "../question-templates/generate-question.ts";
-import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
-import type { Test } from "../schemas/test.ts";
+import type { Test } from "../../schemas/app/test.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 const ANNEX_PATH_PATTERN = /\/content\/annexes\/[^\s)#?"'\]\\]+/g;
 

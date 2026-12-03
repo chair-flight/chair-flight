@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { z } from "zod/mini";
-import { testSchema } from "../../libs/core/schemas/test";
+import { testSchema } from "../../libs/schemas/app/test";
 import { Toaster } from "../../libs/ui/components/base/toaster";
 import { IS_RUNNING_ON_SERVER } from "../../libs/ui/utils/where-are-we";
-import type { Test } from "../../libs/core/schemas/test";
+import type { Test } from "../../libs/schemas/app/test";
 
 const MAX_TESTS = 10;
 const STORAGE_KEY = "chair-flight-public-user-local-data";

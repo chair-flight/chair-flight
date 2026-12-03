@@ -5,7 +5,7 @@ import { formatIsoDateAsDate } from "../../libs/base/format-values";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { cn } from "../../libs/ui/utils/cn";
 import type { FC } from "react";
-import type { BlogPostSummary } from "../../libs/core/schemas/blog-post";
+import type { BlogPostSummary } from "../../libs/schemas/content/blog-post";
 
 const BLOG_INDEX = import.meta.glob<BlogPostSummary[]>(
   "/generated/blog/index.json",

@@ -2,7 +2,7 @@ import { getLearningObjectiveQuestionCounts } from "./get-learning-objective-que
 import type {
   QuestionBankIndex,
   QuestionBankLearningObjective,
-} from "../schemas/question-bank-index.ts";
+} from "../../schemas/app/question-bank-index.ts";
 
 export const getEasaModuleOverview = (
   index: QuestionBankIndex,

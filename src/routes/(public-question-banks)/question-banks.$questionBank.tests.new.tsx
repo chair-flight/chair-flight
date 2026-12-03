@@ -4,9 +4,9 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useState } from "react";
 import { z } from "zod/mini";
 import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
-import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { startExam } from "../../libs/core/tests/start-exam";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Button } from "../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
 import { Public } from "../../libs/ui/components/containers/public";
@@ -17,7 +17,7 @@ import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { useTypeRatingQuestionBankMetadata } from "../-hooks/use-type-rating-question-bank-metada";
 import { buildQuestionBankTest } from "../-server-functions/tests/build-question-bank-test";
 import type { FC, ReactNode } from "react";
-import type { Test } from "../../libs/core/schemas/test";
+import type { Test } from "../../libs/schemas/app/test";
 import type { TestMakerConfig } from "../../libs/ui/components/tests/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });

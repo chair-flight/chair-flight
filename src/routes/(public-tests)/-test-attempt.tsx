@@ -10,7 +10,7 @@ import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-
 import { TestNotFound } from "../../libs/ui/components/tests/test-not-found";
 import { useTestViewer } from "../-hooks/use-test-viewer";
 import type { FC } from "react";
-import type { Test } from "../../libs/core/schemas/test";
+import type { Test } from "../../libs/schemas/app/test";
 
 export const TestAttempt: FC<{
   test: Test;

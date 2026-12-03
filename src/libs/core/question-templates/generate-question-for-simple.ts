@@ -4,7 +4,7 @@ import {
   getRandomShuffler,
 } from "../../base/random.ts";
 import { fillTemplate } from "./fill-template.ts";
-import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 export const generateQuestionForSimple = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "simple" }>,

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useSyncExternalStore } from "react";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
-import type { Test } from "../../libs/core/schemas/test";
+import type { Test } from "../../libs/schemas/app/test";
 
 export const useTestSession = (
   test: Test,

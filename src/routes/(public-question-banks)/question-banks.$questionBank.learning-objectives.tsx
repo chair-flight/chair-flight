@@ -4,9 +4,9 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { getLearningObjectiveQuestionCounts } from "../../libs/core/question-bank/get-learning-objective-question-counts";
-import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { filterLearningObjectiveIds } from "../../libs/core/search/filter-learning-objective-ids";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Input } from "../../libs/ui/components/base/input";
 import { Public } from "../../libs/ui/components/containers/public";
 import { LearningObjectivesTable } from "../../libs/ui/components/elements/learning-objectives-table";

@@ -82,13 +82,13 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## Content pipeline
 
-- Edit YAML in `content/question-bank-<bank>/`. For format changes, update `libs/core/content/question-bank-raw-*.ts` first, then the YAML and compiler.
+- Edit YAML in `content/question-bank-<bank>/`. For format changes, update `libs/schemas/content/question-bank-raw-*.ts` first, then the YAML and compiler.
 - `tools/compile-question-banks.ts` validates YAML and references, selects the latest learning-objective version and writes `QuestionBankFile` to the ignored `generated/question-banks/<bank>/index.json`. Regenerate it from YAML.
 - `tools/vite-content-assets.ts` compiles at dev startup, on bank YAML changes and during builds. It serves annexes at `/content/annexes/<bank>/` in dev and copies them to `public/content/annexes/` for builds.
 - `getQuestionBankDb().getQuestionBank(name)` in `libs/providers/question-bank-db.ts` loads the JSON and caches the in-memory `QuestionBankIndex`. `libs/core/question-bank/get-question-bank-index-from-raw.ts` builds maps, resolves annexes and generates variant previews. In-memory search lives in `libs/core/search/search-questions.ts`.
 
 ## OmniSearch
 
-- Blog schemas live alongside question-bank schemas in `libs/core/content/blog-post.ts`.
+- Schemas live in `libs/schemas/`. `content/` holds what is authored or compiled from `content/` (question bank files, blog posts); `app/` holds data the app derives and never writes to content (tests, question annexes, generated multiple-choice questions, the question bank index, the search index). Put a new schema in the folder matching where its data originates.
 - `providers/content-search-index.ts` caches the shared index; `core/search/create-content-index.ts` and `search-content-index.ts` build and search it independently of routes and UI.
 - `OmniSearchDialog` is uncontrolled UI; `routes/-components/omni-search.tsx` owns modal state, shortcuts and navigation. Use the nearest route’s `loaderData.omniSearch` or `staticData.omniSearch` configuration directly, preferring loader data on the same route; never infer scope or filter the index from route context.

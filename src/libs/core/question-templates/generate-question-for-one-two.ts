@@ -3,7 +3,7 @@ import {
   getRandomId,
   getRandomShuffler,
 } from "../../base/random.ts";
-import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 const ONE_TWO_OPTIONS = [
   { text: "One is correct, two is correct", first: true, second: true },

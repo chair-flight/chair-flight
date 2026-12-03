@@ -5,17 +5,17 @@ import {
   formatEpochAsDate,
   formatMillisecondsAsClock,
 } from "../../libs/base/format-values";
-import { questionBankNameSchema } from "../../libs/core/schemas/question-bank-name";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { getQuestionBankDb } from "../../libs/providers/question-bank-db";
+import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
 import { Button } from "../../libs/ui/components/base/button";
 import { ButtonCard } from "../../libs/ui/components/base/button-card";
 import { Public } from "../../libs/ui/components/containers/public";
 import { buildPageHead } from "../../libs/ui/utils/build-page-head";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import type { FC } from "react";
-import type { Test } from "../../libs/core/schemas/test";
+import type { Test } from "../../libs/schemas/app/test";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });
 

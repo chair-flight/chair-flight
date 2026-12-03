@@ -1,7 +1,7 @@
 import type {
   ContentSearchIndex,
   ContentSearchResult,
-} from "../schemas/content-search-index";
+} from "../../schemas/app/content-search-index";
 
 export const searchContentIndex = ({
   index,

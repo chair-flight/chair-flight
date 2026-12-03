@@ -1,9 +1,9 @@
-import { blogPostSchema } from "../core/schemas/blog-post";
-import { questionBankNameSchema } from "../core/schemas/question-bank-name";
 import { createContentIndex } from "../core/search/create-content-index";
+import { blogPostSchema } from "../schemas/content/blog-post";
+import { questionBankNameSchema } from "../schemas/content/question-bank-name";
 import { getQuestionBankDb } from "./question-bank-db";
-import type { BlogPost } from "../core/schemas/blog-post";
-import type { ContentSearchIndex } from "../core/schemas/content-search-index";
+import type { ContentSearchIndex } from "../schemas/app/content-search-index";
+import type { BlogPost } from "../schemas/content/blog-post";
 
 const POSTS = import.meta.glob<BlogPost>("/generated/blog/posts/*.json", {
   import: "default",

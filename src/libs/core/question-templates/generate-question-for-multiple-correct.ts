@@ -3,7 +3,7 @@ import {
   getRandomId,
   getRandomShuffler,
 } from "../../base/random.ts";
-import type { QuestionBankRawQuestionTemplate } from "../schemas/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
 
 const formatNumbers = (numbers: number[]) => {
   if (numbers.length === 0) return "None";

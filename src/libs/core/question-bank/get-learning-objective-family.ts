@@ -1,7 +1,7 @@
 import type {
   QuestionBankIndex,
   QuestionBankLearningObjective,
-} from "../schemas/question-bank-index.ts";
+} from "../../schemas/app/question-bank-index.ts";
 
 const getAncestors = (
   index: QuestionBankIndex,

@@ -2,7 +2,7 @@ import { useId } from "react";
 import { useAnnexDimensions } from "../../hooks/use-annex-dimensions";
 import { cn } from "../../utils/cn";
 import type { FC } from "react";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../core/schemas/question-bank-raw-question-annex-annotation";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../schemas/content/question-bank-raw-question-annex-annotation";
 
 const renderAnnotation = (
   annotation: Annotation,
