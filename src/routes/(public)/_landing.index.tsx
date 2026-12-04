@@ -52,7 +52,12 @@ const HomePage: FC = () => {
         showThemeButton
         className="fixed top-0 left-0 right-0 z-10"
       />
-      <main className="fixed inset-0 isolate flex flex-col pb-16.5">
+      <main
+        className={cn(
+          "fixed inset-0 isolate flex flex-col pb-16.5",
+          "bg-[radial-gradient(ellipse_at_5%_15%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_55%),radial-gradient(ellipse_at_95%_85%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%)]",
+        )}
+      >
         <PageBackground1
           className={cn(
             "pointer-events-none absolute inset-0 -z-1 size-full",
@@ -70,28 +75,29 @@ const HomePage: FC = () => {
           >
             <GraphicTurbofan
               className={cn(
-                "absolute top-1/20 left-1/20 w-[48vmin] -translate-1/2",
-                "max-sm:top-[10%] max-sm:left-[18%] max-sm:w-48",
+                "absolute top-1/20 left-1/20 w-[77vmin] -translate-1/2",
+                "max-sm:top-[10%] max-sm:left-[18%] max-sm:w-[39svh]",
               )}
             />
             <GraphicPropeller
               className={cn(
-                "absolute top-1/20 right-1/20 w-[43vmin] translate-x-1/2",
+                "absolute top-1/20 right-1/20 w-[68vmin] translate-x-1/2",
                 "-translate-y-1/2 rotate-28 max-sm:top-[10%]",
-                "max-sm:right-[18%] max-sm:w-44",
+                "max-sm:right-[18%] max-sm:w-[34svh]",
               )}
             />
             <GraphicWing
               className={cn(
-                "absolute bottom-1/20 left-1/20 w-[64vmin] -translate-x-1/2",
-                "translate-y-1/2 -rotate-18 max-sm:bottom-[10%]",
-                "max-sm:left-[22%] max-sm:w-64",
+                "absolute bottom-[calc(5%+--spacing(15))] left-1/20 w-[78vmin]",
+                "-translate-x-1/2 translate-y-1/2 -rotate-18 max-sm:left-[22%]",
+                "max-sm:bottom-[calc(10%+--spacing(15))] max-sm:w-[36svh]",
               )}
             />
             <GraphicYoke
               className={cn(
-                "absolute right-1/20 bottom-1/20 w-[48vmin] translate-1/2",
-                "-rotate-12 max-sm:right-[18%] max-sm:bottom-[10%] max-sm:w-44",
+                "absolute right-1/20 bottom-[calc(5%+--spacing(15))] w-[63vmin]",
+                "translate-1/2 -rotate-12 max-sm:right-[18%] max-sm:w-[34svh]",
+                "max-sm:bottom-[calc(10%+--spacing(15))]",
               )}
             />
           </div>
