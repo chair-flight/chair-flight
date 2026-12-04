@@ -43,3 +43,27 @@ ElementsTestReviewerStory.title = "Test reviewer";
 ElementsTestReviewerStory.about =
   "The results and question filters of a finished test.";
 ElementsTestReviewerStory.group = "Elements";
+ElementsTestReviewerStory.snippet = `<TestReviewer
+  test={{
+    finishedAtEpochMs: 1767225600000,
+    timeSpentInMs: 600000,
+    questions: [
+      {
+        questionId: "QCJDM",
+        templateId: "v1",
+        question: "What is lift?",
+        explanation: "Lift is an aerodynamic force.",
+        annexes: [],
+        selectedOptionId: "a",
+        correctOptionId: "a",
+        flagged: false,
+        options: [{ id: "a", text: "A force" }],
+      },
+    ],
+  }}
+  result={{ correctAnswers: 1, score: 100, passed: true }}
+  chapters={[{ id: "010.01", text: "ICAO" }]}
+  questionLearningObjectives={{ QCJDM: ["010.01.01"] }}
+  onAnnexClick={(annex, editable) => {}}
+  onOpenQuestion={(index) => {}}
+/>`;

@@ -21,3 +21,4 @@ export const BasePublicFooterStory: Story = () => (
 BasePublicFooterStory.title = "Public footer";
 BasePublicFooterStory.about = "A one-line row of links under a public page.";
 BasePublicFooterStory.group = "Base";
+BasePublicFooterStory.snippet = `<PublicFooter links={[{ to: "/question-banks", label: "Question banks" }]} />`;

@@ -26,3 +26,10 @@ BaseSliderWithInputStory.title = "Slider with input";
 BaseSliderWithInputStory.about =
   "A number field and a range slider kept in sync.";
 BaseSliderWithInputStory.group = "Base";
+BaseSliderWithInputStory.snippet = `<SliderWithInput
+  value={20}
+  min={1}
+  max={100}
+  disabled={false}
+  onChange={(value) => {}}
+/>`;

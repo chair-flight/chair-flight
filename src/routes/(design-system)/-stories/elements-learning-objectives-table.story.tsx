@@ -42,3 +42,22 @@ ElementsLearningObjectivesTableStory.title = "Learning objectives table";
 ElementsLearningObjectivesTableStory.about =
   "Learning objectives as a collapsible, searchable tree.";
 ElementsLearningObjectivesTableStory.group = "Elements";
+ElementsLearningObjectivesTableStory.snippet = `<LearningObjectivesTable
+  items={[
+    {
+      id: "010.01",
+      parentId: null,
+      level: 1,
+      text: "International law",
+      items: ["Chicago Convention"],
+      source: "EASA",
+      courses: ["atpl"],
+      numberOfQuestions: 12,
+      link: STORY_LINK,
+    },
+  ]}
+  courses={[{ id: "atpl", text: "ATPL(A)" }]}
+  highlight="law"
+  filterItems={["010.01"]}
+  loading={false}
+/>`;

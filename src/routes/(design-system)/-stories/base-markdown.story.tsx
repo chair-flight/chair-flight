@@ -131,3 +131,14 @@ export const BaseMarkdownStory: Story = () => (
 BaseMarkdownStory.title = "Markdown";
 BaseMarkdownStory.about = "Rendered markdown for trusted content.";
 BaseMarkdownStory.group = "Base";
+BaseMarkdownStory.snippet = `<Markdown
+  className="max-w-xl"
+  highlight="lift"
+  question={false}
+  large={false}
+  renderAnnexes={true}
+  annexes={[]}
+  onAnnexClick={(annex, editable) => {}}
+>
+  **Lift** acts at right angles to the airflow.
+</Markdown>`;

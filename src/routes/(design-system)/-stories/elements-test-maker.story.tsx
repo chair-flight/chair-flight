@@ -39,3 +39,26 @@ ElementsTestMakerStory.title = "Test maker";
 ElementsTestMakerStory.about =
   "The form that configures a new test: mode, subject, chapters, size.";
 ElementsTestMakerStory.group = "Elements";
+ElementsTestMakerStory.snippet = `<TestMaker
+  subjects={[
+    {
+      id: "010",
+      shortName: "Air law",
+      numberOfExamQuestions: 44,
+      chapters: [
+        {
+          id: "010.01",
+          text: "ICAO",
+          numberOfQuestions: 40,
+          sections: [
+            { id: "010.01.01", text: "Chicago", numberOfQuestions: 12 },
+          ],
+        },
+      ],
+    },
+  ]}
+  submitting={false}
+  error=""
+  wide={true}
+  onSubmit={({ mode, subject, learningObjectiveIds, numberOfQuestions }) => {}}
+/>`;

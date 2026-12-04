@@ -79,3 +79,12 @@ BasePublicHeaderStory.title = "Public header";
 BasePublicHeaderStory.about =
   "The top bar of the public pages, with breadcrumbs and actions.";
 BasePublicHeaderStory.group = "Base";
+BasePublicHeaderStory.snippet = `<PublicHeader
+  showGithubLink={true}
+  showHamburgerMenu={true}
+  showOmniSearchButton={true}
+  showThemeButton={true}
+  maxContentSize="7xl"
+  breadcrumbs={[{ label: "737", link: STORY_LINK }]}
+  className="sticky top-0"
+/>`;

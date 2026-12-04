@@ -69,3 +69,16 @@ BaseMarkdownImageStory.title = "Markdown image";
 BaseMarkdownImageStory.about =
   "An annex image as shown in markdown: sizes, annotations, clickable and missing states.";
 BaseMarkdownImageStory.group = "Base";
+BaseMarkdownImageStory.snippet = `<MarkdownImage
+  annex={{
+    id: "annex-1",
+    href: "/content/annexes/b737/annex-1.png",
+    width: 1200,
+    height: 800,
+    annotations: [],
+  }}
+  alt="Fuel panel"
+  size="md"
+  editable={false}
+  onClick={(annex, editable) => {}}
+/>`;

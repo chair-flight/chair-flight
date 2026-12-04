@@ -38,3 +38,9 @@ BaseToasterStory.title = "Toaster";
 BaseToasterStory.about =
   "A short message that appears at the bottom and clears itself.";
 BaseToasterStory.group = "Base";
+BaseToasterStory.snippet = `<Toaster />;
+
+Toaster.toast("Link copied");
+Toaster.success("Answer recorded");
+Toaster.error("Could not save");
+Toaster.dismiss(id);`;

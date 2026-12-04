@@ -44,3 +44,16 @@ BaseNestedCheckboxSelectStory.title = "Nested checkbox select";
 BaseNestedCheckboxSelectStory.about =
   "Parent checkboxes that expand to their children, with a mixed state.";
 BaseNestedCheckboxSelectStory.group = "Base";
+BaseNestedCheckboxSelectStory.snippet = `<NestedCheckboxSelect
+  items={[
+    {
+      id: "010",
+      label: "Air law",
+      subLabel: "120 questions",
+      children: [{ id: "010.01", label: "ICAO", subLabel: "40 questions" }],
+    },
+  ]}
+  values={["010.01"]}
+  className="max-h-80"
+  onChange={(values) => {}}
+/>`;

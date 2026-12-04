@@ -32,3 +32,11 @@ BaseDialogStory.title = "Dialog";
 BaseDialogStory.about =
   "A titled panel with a close button and optional footer.";
 BaseDialogStory.group = "Base";
+BaseDialogStory.snippet = `<Dialog
+  title="Leave exam"
+  size="md"
+  footer={<Button variant="primary">Confirm</Button>}
+  onClose={() => {}}
+>
+  Your answers are saved.
+</Dialog>`;

@@ -55,3 +55,18 @@ ElementsQuestionsTableStory.title = "Questions table";
 ElementsQuestionsTableStory.about =
   "Questions with censorable answers, highlight and filtering.";
 ElementsQuestionsTableStory.group = "Elements";
+ElementsQuestionsTableStory.snippet = `<QuestionsTable
+  items={[
+    {
+      id: "QCJDM",
+      question: "What is lift?",
+      answer: "A force",
+      numberOfVariants: 3,
+      link: STORY_LINK,
+    },
+  ]}
+  highlight="lift"
+  filterItems={["QCJDM"]}
+  loading={false}
+  showAnswers={true}
+/>`;

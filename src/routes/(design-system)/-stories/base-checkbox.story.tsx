@@ -65,3 +65,10 @@ BaseCheckboxStory.title = "Checkbox";
 BaseCheckboxStory.about =
   "A checkbox with checked, indeterminate and disabled states.";
 BaseCheckboxStory.group = "Base";
+BaseCheckboxStory.snippet = `<Checkbox
+  checked={true}
+  indeterminate={false}
+  disabled={false}
+  className="disabled:cursor-default"
+  onChange={(event) => {}}
+/>`;

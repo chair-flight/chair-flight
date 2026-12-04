@@ -39,3 +39,10 @@ BaseVariantsDemoStackStory.title = "Variants demo stack";
 BaseVariantsDemoStackStory.about =
   "A controlled deck of question variants. Text wrapped in ** is highlighted.";
 BaseVariantsDemoStackStory.group = "Base";
+BaseVariantsDemoStackStory.snippet = `<VariantsDemoStack
+  title="Compass errors"
+  variants={[{ question: "What is lift?", answer: "A force" }]}
+  activeIndex={0}
+  onSelect={(index) => {}}
+  className="max-w-md"
+/>`;

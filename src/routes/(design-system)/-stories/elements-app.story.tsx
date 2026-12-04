@@ -47,3 +47,9 @@ ElementsAppStory.title = "App";
 ElementsAppStory.about =
   "The sidebar, header and scrolling main area around every module.";
 ElementsAppStory.group = "Elements";
+ElementsAppStory.snippet = `<App
+  sidebar={[{ label: "Home", icon: HomeIcon, link: STORY_LINK, exact: true }]}
+  breadcrumbs={<Breadcrumbs items={[{ label: "Backoffice" }]} />}
+>
+  Page content
+</App>`;

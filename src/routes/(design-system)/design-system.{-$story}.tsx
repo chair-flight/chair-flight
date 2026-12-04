@@ -1,4 +1,4 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ButtonIcon } from "../../libs/ui/components/base/button-icon";
 import { Logo } from "../../libs/ui/components/base/logo";
@@ -9,35 +9,30 @@ import { MoonIcon } from "../../libs/ui/components/icons/moon-icon";
 import { SunIcon } from "../../libs/ui/components/icons/sun-icon";
 import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
+import { CodeSnippets } from "./-components/code-snippets";
 import type { FC } from "react";
 import type { Story } from "../../libs/ui/types/story";
 
-const GROUPS: Story["group"][] = [
-  "Foundations",
-  "Base",
-  "Elements",
-  "Containers",
-  "Tests",
-  "SVG",
-  "Backgrounds",
-];
+const GROUPS: Story["group"][] = ["Foundations", "Base", "Elements", "SVG"];
 
 const STORY_MODULES = import.meta.glob<Record<string, unknown>>(
   "./-stories/*.story.tsx",
   { eager: true },
 );
 
-const STORIES = Object.entries(STORY_MODULES).flatMap(([file, module]) =>
-  Object.values(module)
-    .filter(
-      (value): value is Story =>
-        typeof value === "function" && "group" in value,
-    )
-    .map((story) => ({
-      id: file.replace("./-stories/", "").replace(".story.tsx", ""),
-      story,
-    })),
-);
+const STORIES = Object.entries(STORY_MODULES)
+  .flatMap(([file, module]) =>
+    Object.values(module)
+      .filter(
+        (value): value is Story =>
+          typeof value === "function" && "group" in value,
+      )
+      .map((story) => ({
+        id: file.replace("./-stories/", "").replace(".story.tsx", ""),
+        story,
+      })),
+  )
+  .toSorted((a, b) => a.story.title.localeCompare(b.story.title));
 
 const COLLAPSED_GROUPS_KEY = "design-system-collapsed-groups";
 
@@ -77,6 +72,16 @@ const DesignSystemPage: FC = () => {
         : [...previous, title],
     );
   };
+
+  if (storyId && !currentStory) {
+    return (
+      <Navigate
+        to="/design-system/{-$story}"
+        params={{ story: undefined }}
+        replace
+      />
+    );
+  }
 
   return (
     <div
@@ -204,7 +209,7 @@ const DesignSystemPage: FC = () => {
       </aside>
       <main
         data-scroll-reset
-        className="md:overflow-y-auto md:overscroll-y-contain"
+        className="min-w-0 md:overflow-y-auto md:overscroll-y-contain"
       >
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6">
           {currentStory ? (
@@ -218,6 +223,9 @@ const DesignSystemPage: FC = () => {
                 </p>
               </header>
               <currentStory.story />
+              {currentStory.story.snippet && (
+                <CodeSnippets snippet={currentStory.story.snippet} />
+              )}
             </>
           ) : (
             <>
@@ -281,14 +289,5 @@ export const Route = createFileRoute(
   head: () => ({
     meta: [{ title: "Design system" }, { name: "robots", content: "noindex" }],
   }),
-  beforeLoad: ({ params }) => {
-    if (params.story && !STORIES.some(({ id }) => id === params.story)) {
-      throw redirect({
-        to: "/design-system/{-$story}",
-        params: { story: undefined },
-        replace: true,
-      });
-    }
-  },
   component: DesignSystemPage,
 });

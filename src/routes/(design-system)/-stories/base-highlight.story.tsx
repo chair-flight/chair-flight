@@ -32,3 +32,6 @@ export const BaseHighlightStory: Story = () => (
 BaseHighlightStory.title = "Highlight";
 BaseHighlightStory.about = "Text with the matching search words marked.";
 BaseHighlightStory.group = "Base";
+BaseHighlightStory.snippet = `<Highlight highlight={["lift", "drag"]}>
+  Lift acts at right angles to the airflow, drag along it.
+</Highlight>`;

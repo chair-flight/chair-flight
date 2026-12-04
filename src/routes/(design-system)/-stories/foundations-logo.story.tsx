@@ -12,5 +12,6 @@ export const FoundationsLogoStory: Story = () => (
 );
 
 FoundationsLogoStory.title = "Logo";
-FoundationsLogoStory.about = "The brand mark.";
+FoundationsLogoStory.about = "It's a plane. It looks cute. Don't over use it";
 FoundationsLogoStory.group = "Foundations";
+FoundationsLogoStory.snippet = `<Logo className="size-12" />`;

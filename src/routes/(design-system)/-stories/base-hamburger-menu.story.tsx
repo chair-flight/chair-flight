@@ -56,3 +56,24 @@ export const BaseHamburgerMenuStory: Story = () => {
 BaseHamburgerMenuStory.title = "Hamburger menu";
 BaseHamburgerMenuStory.about = "A bottom sheet of section links.";
 BaseHamburgerMenuStory.group = "Base";
+BaseHamburgerMenuStory.snippet = `<HamburgerMenu
+  open={true}
+  onClose={() => {}}
+  entries={[
+    {
+      type: "link",
+      label: "Practice questions",
+      icon: PracticeQuestionsIcon,
+      link: STORY_LINK,
+      disabled: false,
+    },
+    { type: "divider" },
+    {
+      type: "checkbox",
+      label: "Show answers",
+      checked: true,
+      onChange: () => {},
+      disabled: false,
+    },
+  ]}
+/>`;

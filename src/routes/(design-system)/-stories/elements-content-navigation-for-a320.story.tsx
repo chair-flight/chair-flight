@@ -66,3 +66,9 @@ ElementsContentNavigationForA320Story.title = "Content navigation for A320";
 ElementsContentNavigationForA320Story.about =
   "The 19 A320 chapters around the top-view aircraft. Hover a chapter to see the systems it covers. Shown from xl up; narrower screens get a plain list.";
 ElementsContentNavigationForA320Story.group = "Elements";
+ElementsContentNavigationForA320Story.snippet = `<ContentNavigationForA320
+  chapters={[
+    { id: "24", label: "Electrical power", numberOfQuestions: 28, to: STORY_LINK },
+  ]}
+  className="max-w-6xl"
+/>`;

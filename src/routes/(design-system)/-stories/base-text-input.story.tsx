@@ -40,3 +40,13 @@ export const BaseTextInputStory: Story = () => {
 BaseTextInputStory.title = "Text input";
 BaseTextInputStory.about = "A text field with optional tag pills inside.";
 BaseTextInputStory.group = "Base";
+BaseTextInputStory.snippet = `<TextInput
+  label="Filter questions"
+  type="search"
+  placeholder="Filter questions"
+  defaultValue="fuel"
+  tags={[{ id: "has-annex", label: "with annexes", className: "md:hidden" }]}
+  onTagClick={(id) => {}}
+  onTagCrossClick={(id) => {}}
+  onChange={(event) => {}}
+/>`;

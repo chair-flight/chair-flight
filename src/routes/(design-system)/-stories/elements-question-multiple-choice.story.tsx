@@ -47,3 +47,18 @@ ElementsQuestionMultipleChoiceStory.title = "Question multiple choice";
 ElementsQuestionMultipleChoiceStory.about =
   "A question with options; pick one to see the result.";
 ElementsQuestionMultipleChoiceStory.group = "Elements";
+ElementsQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
+  title="QCJDM"
+  question="What is lift?"
+  options={[{ id: "a", text: "A force" }]}
+  explanation="Lift is an aerodynamic force."
+  annexes={[]}
+  selectedOptionId="a"
+  focusedOptionIndex={0}
+  correctOptionId="a"
+  showResult={true}
+  disabled={false}
+  flagged={false}
+  onOptionClick={(optionId) => {}}
+  onAnnexClick={(annex, editable) => {}}
+/>`;

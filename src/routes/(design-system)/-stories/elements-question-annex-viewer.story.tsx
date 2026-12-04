@@ -44,3 +44,13 @@ ElementsQuestionAnnexViewerStory.title = "Question annex viewer";
 ElementsQuestionAnnexViewerStory.about =
   "The annex viewer: fit, zoom and drawing tools.";
 ElementsQuestionAnnexViewerStory.group = "Elements";
+ElementsQuestionAnnexViewerStory.snippet = `<QuestionAnnexViewer
+  href="/content/annexes/b737/annex-1.png"
+  width={1200}
+  height={800}
+  editable={true}
+  annotations={[]}
+  drawings={[]}
+  onDrawingsChange={(drawings) => {}}
+  onClose={() => {}}
+/>`;

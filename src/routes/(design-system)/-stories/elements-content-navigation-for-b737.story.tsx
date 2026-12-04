@@ -92,3 +92,9 @@ ElementsContentNavigationForB737Story.title = "Content navigation for B737";
 ElementsContentNavigationForB737Story.about =
   "The 15 737 chapters around the top-view aircraft. Hover a chapter to see the systems it covers. Shown from xl up; narrower screens get a plain list.";
 ElementsContentNavigationForB737Story.group = "Elements";
+ElementsContentNavigationForB737Story.snippet = `<ContentNavigationForB737
+  chapters={[
+    { id: "12", label: "Fuel", numberOfQuestions: 28, to: STORY_LINK },
+  ]}
+  className="max-w-6xl"
+/>`;

@@ -56,3 +56,9 @@ ElementsContentNavigationForPplAStory.title = "Content navigation for PPL(A)";
 ElementsContentNavigationForPplAStory.about =
   "The 9 PPL(A) subjects around the flight scene. Hover a subject to see its line and feature. Shown from xl up; narrower screens get a plain list.";
 ElementsContentNavigationForPplAStory.group = "Elements";
+ElementsContentNavigationForPplAStory.snippet = `<ContentNavigationForPplA
+  chapters={[
+    { id: "01", label: "Air law", numberOfQuestions: 28, to: STORY_LINK },
+  ]}
+  className="max-w-6xl"
+/>`;

@@ -24,10 +24,7 @@ export const BaseBreadcrumbsStory: Story = () => (
         />
       </div>
     </StoryBlock>
-    <StoryBlock
-      title="Long trail"
-      note="Below the sm breakpoint the middle crumbs collapse into …"
-    >
+    <StoryBlock title="Long trail">
       <div
         className={cn(
           "flex h-12 items-center rounded-lg border border-rule bg-paper",
@@ -61,3 +58,12 @@ export const BaseBreadcrumbsStory: Story = () => (
 BaseBreadcrumbsStory.title = "Breadcrumbs";
 BaseBreadcrumbsStory.about = "The trail of parent pages in the header.";
 BaseBreadcrumbsStory.group = "Base";
+BaseBreadcrumbsStory.snippet = `<Breadcrumbs
+  items={[
+    { label: "ATPL", link: STORY_LINK },
+    { label: "Questions", link: STORY_LINK },
+    { label: "010", link: STORY_LINK },
+    { label: "010.11", link: STORY_LINK },
+    { label: "QCJDM", mono: true },
+  ]}
+/>`;

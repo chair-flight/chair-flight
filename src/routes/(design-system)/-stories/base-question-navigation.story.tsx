@@ -41,3 +41,15 @@ BaseQuestionNavigationStory.title = "Question navigation";
 BaseQuestionNavigationStory.about =
   "A grid of question numbers coloured by status.";
 BaseQuestionNavigationStory.group = "Base";
+BaseQuestionNavigationStory.snippet = `<QuestionNavigation
+  items={[
+    {
+      id: "q1",
+      number: 1,
+      status: "correct",
+      flagged: true,
+    },
+  ]}
+  currentIndex={0}
+  onSelect={(index) => {}}
+/>`;

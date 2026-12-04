@@ -46,3 +46,16 @@ BaseCardForContentNavigationStory.title = "Card for content navigation";
 BaseCardForContentNavigationStory.about =
   "A content link with an icon, id, title and label.";
 BaseCardForContentNavigationStory.group = "Base";
+BaseCardForContentNavigationStory.snippet = `const CardForContentNavigationLink = createLink(CardForContentNavigation);
+
+<CardForContentNavigationLink
+  id="12"
+  title="Fuel"
+  label="28 questions"
+  icon={B737Fuel}
+  orientation="left"
+  size="compact"
+  className="max-w-xs"
+  to="/question-banks/b737/chapters/$chapter"
+  params={{ chapter: "12" }}
+/>`;

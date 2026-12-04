@@ -42,3 +42,15 @@ BaseButtonStory.title = "Button";
 BaseButtonStory.about =
   "Outline and solid buttons with variants, sizes, and icons.";
 BaseButtonStory.group = "Base";
+BaseButtonStory.snippet = `<Button
+  variant="primary"
+  size="medium"
+  href="/question-banks"
+  disabled={false}
+  type="button"
+  className="w-full"
+  onClick={() => {}}
+>
+  <PlayIcon size={20} />
+  Start
+</Button>`;

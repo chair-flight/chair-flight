@@ -76,3 +76,36 @@ ElementsQuestionViewerStory.title = "Question viewer";
 ElementsQuestionViewerStory.about =
   "A question with optional navigation, explanation and variants.";
 ElementsQuestionViewerStory.group = "Elements";
+ElementsQuestionViewerStory.snippet = `<QuestionViewer
+  tab="question"
+  onTabChange={(tab) => {}}
+  question={{
+    question: "What is lift?",
+    options: [{ id: "a", text: "A force" }],
+    onOptionClick: (optionId) => {},
+  }}
+  annexModal={{ open: false, onClose: () => {} }}
+  annexViewer={{ href: "/content/annexes/b737/annex-1.png" }}
+  onAnnexClick={(annex, editable) => {}}
+  goBack={{ label: "Back", onClick: () => {} }}
+  linkToQuestion={STORY_LINK}
+  shuffle={{ count: 3, onShuffle: () => {} }}
+  navigation={{
+    currentQuestionIndex: 0,
+    totalQuestions: 20,
+    statuses: ["correct"],
+    flags: [true],
+    onNavigation: (target) => {},
+  }}
+  information={{
+    explanation: "Lift is an aerodynamic force.",
+    variants: {
+      items: [{ variant: 1, question: "What is lift?", correctText: "A force" }],
+      selectedVariant: 1,
+      onVariantChange: (variant) => {},
+    },
+    links: [{ label: "010.01", text: "ICAO", link: STORY_LINK }],
+    relatedQuestions: [{ label: "QABCD", text: "Drag", link: STORY_LINK }],
+    notes: [{ title: "Note", content: "Check the units." }],
+  }}
+/>`;

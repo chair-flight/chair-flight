@@ -18,3 +18,4 @@ BaseAnnunciatorLightStory.title = "Annunciator light";
 BaseAnnunciatorLightStory.about =
   "A lit cockpit light, one or two lines, in five colours.";
 BaseAnnunciatorLightStory.group = "Base";
+BaseAnnunciatorLightStory.snippet = `<AnnunciatorLight label="MASTER CAUTION" colour="amber" />`;

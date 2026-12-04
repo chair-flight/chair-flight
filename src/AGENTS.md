@@ -62,6 +62,7 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 - Prefer domain props like `type="wallet"` over column lists or flags.
 - Text links should not be underlined. underline on hover.
 - Add a design-system story for each new UI component unless told otherwise.
+- Component stories have one `snippet` showing the whole API with every parameter, without comments. Keep it current with the component.
 - Keep dialogs the same size across content and loading states. Scroll inside a fixed-height body.
 - Use `createLink` at page level. Use `Link` for text links.
 - Markdown body uses 400 weight at 80% ink and 13 px (14 px for questions). Headings use 700. Bold uses 800 at full ink (70% from muted to ink in quotes) and stays distinct in dark mode.

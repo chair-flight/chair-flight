@@ -66,3 +66,13 @@ BaseQuestionViewerBodyStory.title = "Question viewer body";
 BaseQuestionViewerBodyStory.about =
   "The question column with a sliding aside or mobile drawer.";
 BaseQuestionViewerBodyStory.group = "Base";
+BaseQuestionViewerBodyStory.snippet = `<QuestionViewerBody
+  currentTab="info"
+  onTabChange={(tab) => {}}
+  shakes={0}
+>
+  <QuestionViewerBody.Main>Question</QuestionViewerBody.Main>
+  <QuestionViewerBody.Aside tab="info" title="Explanation" compact={false}>
+    Explanation
+  </QuestionViewerBody.Aside>
+</QuestionViewerBody>`;

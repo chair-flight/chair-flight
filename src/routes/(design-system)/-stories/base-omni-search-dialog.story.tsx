@@ -64,3 +64,25 @@ BaseOmniSearchDialogStory.title = "Omni search dialog";
 BaseOmniSearchDialogStory.about =
   "Empty, results and nothing-found states without a modal.";
 BaseOmniSearchDialogStory.group = "Base";
+BaseOmniSearchDialogStory.snippet = `<OmniSearchDialog
+  searchPlaceholder="Search"
+  searchScope="B737"
+  searchValue="fuel"
+  results={[
+    {
+      type: "chapter",
+      id: "12",
+      info: "B737",
+      href: "/question-banks/b737/chapters/12",
+      text: "Fuel",
+      terms: ["fuel"],
+    },
+  ]}
+  status="1 result"
+  showFooter={true}
+  activeIndex={0}
+  onSearchValueChange={(value) => {}}
+  onKeyDown={(event) => {}}
+  onCloseButtonClick={() => {}}
+  onLinkClick={(event) => {}}
+/>`;

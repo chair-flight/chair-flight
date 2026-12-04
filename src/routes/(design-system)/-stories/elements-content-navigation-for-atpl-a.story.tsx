@@ -70,3 +70,9 @@ ElementsContentNavigationForAtplAStory.title = "Content navigation for ATPL(A)";
 ElementsContentNavigationForAtplAStory.about =
   "The 13 ATPL(A) subjects around the flight scene. Hover a subject to see its line and feature. Shown from xl up; narrower screens get a plain list.";
 ElementsContentNavigationForAtplAStory.group = "Elements";
+ElementsContentNavigationForAtplAStory.snippet = `<ContentNavigationForAtplA
+  chapters={[
+    { id: "010", label: "Air law", numberOfQuestions: 28, to: STORY_LINK },
+  ]}
+  className="max-w-6xl"
+/>`;

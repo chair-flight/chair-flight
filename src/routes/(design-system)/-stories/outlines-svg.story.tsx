@@ -8,15 +8,12 @@ import { GraphicAirplaneCessna172Side } from "../../../libs/ui/components/outlin
 import { GraphicAirplaneTecnamP2006tSide } from "../../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
 import { GraphicAtplFlightScene } from "../../../libs/ui/components/outlines/graphic-atpl-flight-scene";
 import { GraphicLostFlightChart } from "../../../libs/ui/components/outlines/graphic-lost-flight-chart";
+import { GraphicPplFlightScene } from "../../../libs/ui/components/outlines/graphic-ppl-flight-scene";
 import { GraphicPropeller } from "../../../libs/ui/components/outlines/graphic-propeller";
 import { GraphicTurbofan } from "../../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../../libs/ui/components/outlines/graphic-wing";
 import { GraphicYoke } from "../../../libs/ui/components/outlines/graphic-yoke";
 import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
-import { PageBackground2 } from "../../../libs/ui/components/outlines/page-background-2";
-import { PageBackground3 } from "../../../libs/ui/components/outlines/page-background-3";
-import { PageBackground4 } from "../../../libs/ui/components/outlines/page-background-4";
-import { PageBackground5 } from "../../../libs/ui/components/outlines/page-background-5";
 import { StoryBlock } from "../-components/story-block";
 import type { FC } from "react";
 import type { Story } from "../../../libs/ui/types/story";
@@ -46,17 +43,17 @@ export const OutlinesSvgStory: Story = () => (
         <StoryBlock title="Airbus A320-200 · side view">
           <GraphicAirplaneAirbus320Side className="w-full text-accent" />
         </StoryBlock>
-        <StoryBlock title="Airbus A320-200 · front view">
-          <GraphicAirplaneAirbus320Front className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="Airbus A320neo · top view">
-          <GraphicAirplaneAirbus320Top className="mx-auto max-h-80 w-full text-accent" />
-        </StoryBlock>
         <StoryBlock title="Boeing 737-800 · side view">
           <GraphicAirplaneBoeing737Side className="w-full text-accent" />
         </StoryBlock>
+        <StoryBlock title="Airbus A320-200 · front view">
+          <GraphicAirplaneAirbus320Front className="w-full text-accent" />
+        </StoryBlock>
         <StoryBlock title="Boeing 737-800 · front view">
           <GraphicAirplaneBoeing737Front className="w-full text-accent" />
+        </StoryBlock>
+        <StoryBlock title="Airbus A320neo · top view">
+          <GraphicAirplaneAirbus320Top className="mx-auto max-h-80 w-full text-accent" />
         </StoryBlock>
         <StoryBlock title="Boeing 737-800 · top view">
           <GraphicAirplaneBoeing737Top className="mx-auto max-h-80 w-full text-accent" />
@@ -87,23 +84,14 @@ export const OutlinesSvgStory: Story = () => (
         <StoryBlock title="ATPL flight scene">
           <GraphicAtplFlightScene className="mx-auto block h-96 text-accent" />
         </StoryBlock>
+        <StoryBlock title="PPL flight scene">
+          <GraphicPplFlightScene className="mx-auto block h-96 text-accent" />
+        </StoryBlock>
         <StoryBlock title="Lost flight chart">
           <GraphicLostFlightChart className="w-full text-accent" />
         </StoryBlock>
         <StoryBlock title="Page background 1">
-          <PageBackground1 className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="Page background 2">
-          <PageBackground2 className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="Page background 3">
-          <PageBackground3 className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="Page background 4">
-          <PageBackground4 className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="Page background 5">
-          <PageBackground5 className="w-full text-accent" />
+          <PageBackground1 className="aspect-3/2 h-auto w-full text-accent" />
         </StoryBlock>
       </div>
     </section>

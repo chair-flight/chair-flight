@@ -41,3 +41,8 @@ BaseQuestionVariantCardsStory.title = "Question variant cards";
 BaseQuestionVariantCardsStory.about =
   "Selectable cards previewing each variant of a question.";
 BaseQuestionVariantCardsStory.group = "Base";
+BaseQuestionVariantCardsStory.snippet = `<QuestionVariantCards
+  variants={[{ variant: 1, question: "What is lift?", answer: "A force" }]}
+  selectedVariant={1}
+  onVariantChange={(variant) => {}}
+/>`;

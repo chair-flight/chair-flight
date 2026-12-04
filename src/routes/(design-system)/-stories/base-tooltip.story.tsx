@@ -30,3 +30,8 @@ BaseTooltipStory.title = "Tooltip";
 BaseTooltipStory.about =
   "A label that shows on hover or keyboard focus, with an optional shortcut.";
 BaseTooltipStory.group = "Base";
+BaseTooltipStory.snippet = `<Tooltip label="Shuffle" shortcut="S" className="ml-auto">
+  <ButtonIcon label="Shuffle">
+    <RefreshIcon />
+  </ButtonIcon>
+</Tooltip>`;

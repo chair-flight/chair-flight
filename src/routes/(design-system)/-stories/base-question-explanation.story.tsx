@@ -28,3 +28,10 @@ BaseQuestionExplanationStory.title = "Question explanation";
 BaseQuestionExplanationStory.about =
   "The explanation markdown, or a placeholder when empty.";
 BaseQuestionExplanationStory.group = "Base";
+BaseQuestionExplanationStory.snippet = `<QuestionExplanation
+  explanation="Lift acts at right angles to the airflow."
+  obscured={true}
+  onReveal={() => {}}
+  annexes={[]}
+  onAnnexClick={(annex, editable) => {}}
+/>`;

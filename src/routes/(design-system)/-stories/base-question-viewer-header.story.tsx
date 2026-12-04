@@ -126,3 +126,24 @@ BaseQuestionViewerHeaderStory.title = "Question viewer header";
 BaseQuestionViewerHeaderStory.about =
   "Back link, title, time and question navigation bar.";
 BaseQuestionViewerHeaderStory.group = "Base";
+BaseQuestionViewerHeaderStory.snippet = `<QuestionViewerHeader
+  fullWidth={true}
+  backButton={STORY_LINK}
+  title="QCJDM"
+  time={{ hours: 1, minutes: 30, seconds: 0, warning: false }}
+  openQuestion={STORY_LINK}
+  link={{ copied: false, onCopy: () => {} }}
+  shuffle={{ count: 3, onShuffle: () => {} }}
+  flag={{ flagged: true, onToggle: () => {} }}
+  infoPanel={{ open: false, onToggle: () => {} }}
+  questionNavigation={{
+    currentIndex: 0,
+    total: 20,
+    open: false,
+    onToggle: () => {},
+    onPrevious: () => {},
+    onNext: () => {},
+  }}
+  exitReady={false}
+  onExit={() => {}}
+/>`;

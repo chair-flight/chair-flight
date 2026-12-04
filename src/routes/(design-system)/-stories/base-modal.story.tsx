@@ -24,3 +24,8 @@ export const BaseModalStory: Story = () => {
 BaseModalStory.title = "Modal";
 BaseModalStory.about = "A dimmed overlay that shows whatever it wraps.";
 BaseModalStory.group = "Base";
+BaseModalStory.snippet = `<Modal open={true} onClose={() => {}} className="p-4">
+  <Dialog title="Title" onClose={() => {}}>
+    Body
+  </Dialog>
+</Modal>`;

@@ -15,3 +15,7 @@ export const ElementsTypicalStory: Story = () => (
 ElementsTypicalStory.title = "Typical";
 ElementsTypicalStory.about = "The typewriter headline.";
 ElementsTypicalStory.group = "Elements";
+ElementsTypicalStory.snippet = `<Typical
+  steps={["Cleared to land", 1000, "Cleared for takeoff", 1000]}
+  className="text-2xl"
+/>`;

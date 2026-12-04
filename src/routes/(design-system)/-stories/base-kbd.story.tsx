@@ -23,3 +23,4 @@ export const BaseKbdStory: Story = () => (
 BaseKbdStory.title = "Keyboard key";
 BaseKbdStory.about = "A key displayed in a keyboard shortcut.";
 BaseKbdStory.group = "Base";
+BaseKbdStory.snippet = `<Kbd>Esc</Kbd>`;
