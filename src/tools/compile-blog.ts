@@ -1,7 +1,7 @@
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import * as YAML from "yaml";
-import { blogPostSchema } from "../libs/schemas/content/blog-post";
+import { blogPostSchema } from "../libs/schemas/content/blog-post.ts";
 
 const COVER_MATCH = /^cover\.(jpg|png|webp)$/;
 const FRONT_MATTER_MATCH = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
