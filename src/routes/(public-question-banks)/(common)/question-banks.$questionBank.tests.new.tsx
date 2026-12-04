@@ -13,6 +13,7 @@ import { TestMaker } from "../../../libs/ui/components/elements/test-maker";
 import { cn } from "../../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { useTypeRatingQuestionBankMetadata } from "../../-hooks/use-type-rating-question-bank-metada";
+import { recordAnalyticsEvent } from "../../-server-functions/record-analytics-event";
 import { buildQuestionBankTest } from "../../-server-functions/tests/build-question-bank-test";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC, ReactNode } from "react";
@@ -180,6 +181,19 @@ const TypeRatingTestBuilder: FC<{
         },
       });
       addNewTest(startExam(test));
+      recordAnalyticsEvent({
+        name: "created-test",
+        payload: {
+          testId: test.id,
+          questionBank,
+          createdAtEpochMs: test.createdAtEpochMs,
+          mode,
+          subject: effectiveScope === "all" ? null : chapterId,
+          learningObjectiveIds: [],
+          numberOfQuestions: test.questions.length,
+          durationInMs: test.durationInMs,
+        },
+      });
       await navigate({
         to: "/question-banks/$questionBank/tests/$testId",
         params: { questionBank, testId: test.id },
@@ -421,6 +435,19 @@ const EasaCreateTestPage: FC<{
     try {
       const test = await startEasaTest({ data: { questionBank, ...config } });
       addNewTest(startExam(test));
+      recordAnalyticsEvent({
+        name: "created-test",
+        payload: {
+          testId: test.id,
+          questionBank,
+          createdAtEpochMs: test.createdAtEpochMs,
+          mode: config.mode,
+          subject: config.subject,
+          learningObjectiveIds: config.learningObjectiveIds,
+          numberOfQuestions: test.questions.length,
+          durationInMs: test.durationInMs,
+        },
+      });
       await navigate({
         to: "/question-banks/$questionBank/tests/$testId",
         params: { questionBank, testId: test.id },

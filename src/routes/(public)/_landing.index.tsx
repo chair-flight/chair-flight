@@ -300,6 +300,7 @@ const HomePage: FC = () => {
               <span>© {new Date().getFullYear()} Chair Flight</span>
               <Link to="/terms">Terms of service</Link>
               <Link to="/privacy">Privacy</Link>
+              <Link to="/analytics">Analytics</Link>
             </div>
           </div>
         </div>

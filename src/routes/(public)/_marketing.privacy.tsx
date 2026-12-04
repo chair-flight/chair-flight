@@ -41,7 +41,7 @@ const PrivacyPage: FC = () => (
           Privacy
         </h1>
         <Markdown className="text-base leading-7">{dedent`
-        Last updated: 16 November 2026.
+        Last updated: 4 December 2026.
 
         Chair Flight is built to collect as little as possible. The short version:
         **we do not use tracking or advertising cookies, and we do not sell
@@ -56,15 +56,19 @@ const PrivacyPage: FC = () => (
 
         ## What we keep
 
-        Aggregate statistics about how the service is used, such as which pages
-        are visited and how many tests are created. We use them only to improve
-        Chair Flight.
+        Statistics about how the service is used, such as which pages are
+        visited and how many tests are created and completed. We use them only to
+        improve Chair Flight.
+
+        The [analytics page](/analytics) lists every event we record and the
+        data kept with it.
 
         ## What stays on your device
 
-        Your theme preference and the test you are currently taking are stored in
-        your browser, using local storage. This information never leaves your
-        device, and you can remove it at any time by clearing your browser data.
+        Your theme preference and your tests, including the answers you choose,
+        are stored in your browser, using local storage. Your theme preference
+        and your answers are not part of our statistics. You can remove this
+        information at any time by clearing your browser data.
 
         ## Hosting
 

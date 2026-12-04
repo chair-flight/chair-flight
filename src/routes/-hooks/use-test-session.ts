@@ -1,6 +1,8 @@
 import { useRef, useSyncExternalStore } from "react";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
+import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
+import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
 import type { Test } from "../../libs/schemas/app/test";
 
 export const useTestSession = (
@@ -63,6 +65,12 @@ export const useTestSession = (
     if (nextTest === test) return;
     persistTest(nextTest);
     studyStartedAt.current = now;
+    if (nextTest.status !== "finished") return;
+    const { score } = getTestScore(nextTest);
+    recordAnalyticsEvent({
+      name: "finished-test",
+      payload: { testId: nextTest.id, score },
+    });
   };
 
   const goToQuestion = (target: "previous" | "next" | number) => {

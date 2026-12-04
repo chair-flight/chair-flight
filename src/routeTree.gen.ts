@@ -9,10 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
 import { Route as designSystemDesignSystemChar123StoryChar125RouteImport } from './routes/(design-system)/design-system.{-$story}'
 import { Route as publicLandingIndexRouteImport } from './routes/(public)/_landing.index'
 import { Route as publicMarketingAboutRouteImport } from './routes/(public)/_marketing.about'
+import { Route as publicMarketingAnalyticsRouteImport } from './routes/(public)/_marketing.analytics'
 import { Route as publicMarketingPrivacyRouteImport } from './routes/(public)/_marketing.privacy'
 import { Route as publicMarketingTermsRouteImport } from './routes/(public)/_marketing.terms'
 import { Route as publicQuestionBanksIndexRouteImport } from './routes/(public)/question-banks.index'
@@ -52,6 +54,11 @@ import { Route as publicQuestionBankscustomAtpl_aQuestionBanksAtpl_aSubjectsSubj
 import { Route as publicQuestionBankscustomPpl_aQuestionBanksPpl_aSubjectsSubjectChapterIndexRouteImport } from './routes/(public-question-banks)/(custom-ppl_a)/question-banks.ppl_a.subjects.$subject.$chapter.index'
 import { Route as publicQuestionBankscustomPpl_aQuestionBanksPpl_aSubjectsSubjectChapterQuestionViewerRouteImport } from './routes/(public-question-banks)/(custom-ppl_a)/question-banks.ppl_a.subjects.$subject.$chapter.question-viewer'
 
+const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
+  id: '/(admin)/admin/analytics',
+  path: '/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const adminAdminQuestionReviewRoute =
   adminAdminQuestionReviewRouteImport.update({
     id: '/(admin)/admin/question-review',
@@ -74,6 +81,12 @@ const publicMarketingAboutRoute = publicMarketingAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const publicMarketingAnalyticsRoute =
+  publicMarketingAnalyticsRouteImport.update({
+    id: '/(public)/_marketing/analytics',
+    path: '/analytics',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const publicMarketingPrivacyRoute = publicMarketingPrivacyRouteImport.update({
   id: '/(public)/_marketing/privacy',
   path: '/privacy',
@@ -366,9 +379,11 @@ const publicQuestionBankscustomPpl_aQuestionBanksPpl_aSubjectsSubjectChapterQues
   )
 
 export interface FileRoutesByFullPath {
+  '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
+  '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
   '/': typeof publicLandingIndexRoute
@@ -410,9 +425,11 @@ export interface FileRoutesByFullPath {
   '/question-banks/ppl_a/subjects/$subject/$chapter/': typeof publicQuestionBankscustomPpl_aQuestionBanksPpl_aSubjectsSubjectChapterIndexRoute
 }
 export interface FileRoutesByTo {
+  '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
+  '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
   '/': typeof publicLandingIndexRoute
@@ -451,9 +468,11 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/(design-system)/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/(public)/_marketing/about': typeof publicMarketingAboutRoute
+  '/(public)/_marketing/analytics': typeof publicMarketingAnalyticsRoute
   '/(public)/_marketing/privacy': typeof publicMarketingPrivacyRoute
   '/(public)/_marketing/terms': typeof publicMarketingTermsRoute
   '/(public)/_landing/': typeof publicLandingIndexRoute
@@ -497,9 +516,11 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/admin/analytics'
     | '/admin/question-review'
     | '/design-system/{-$story}'
     | '/about'
+    | '/analytics'
     | '/privacy'
     | '/terms'
     | '/'
@@ -541,9 +562,11 @@ export interface FileRouteTypes {
     | '/question-banks/ppl_a/subjects/$subject/$chapter/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/admin/analytics'
     | '/admin/question-review'
     | '/design-system/{-$story}'
     | '/about'
+    | '/analytics'
     | '/privacy'
     | '/terms'
     | '/'
@@ -581,9 +604,11 @@ export interface FileRouteTypes {
     | '/question-banks/ppl_a/subjects/$subject/$chapter'
   id:
     | '__root__'
+    | '/(admin)/admin/analytics'
     | '/(admin)/admin/question-review'
     | '/(design-system)/design-system/{-$story}'
     | '/(public)/_marketing/about'
+    | '/(public)/_marketing/analytics'
     | '/(public)/_marketing/privacy'
     | '/(public)/_marketing/terms'
     | '/(public)/_landing/'
@@ -626,9 +651,11 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
   adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
   designSystemDesignSystemChar123StoryChar125Route: typeof designSystemDesignSystemChar123StoryChar125Route
   publicMarketingAboutRoute: typeof publicMarketingAboutRoute
+  publicMarketingAnalyticsRoute: typeof publicMarketingAnalyticsRoute
   publicMarketingPrivacyRoute: typeof publicMarketingPrivacyRoute
   publicMarketingTermsRoute: typeof publicMarketingTermsRoute
   publicLandingIndexRoute: typeof publicLandingIndexRoute
@@ -658,6 +685,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(admin)/admin/analytics': {
+      id: '/(admin)/admin/analytics'
+      path: '/admin/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof adminAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(admin)/admin/question-review': {
       id: '/(admin)/admin/question-review'
       path: '/admin/question-review'
@@ -684,6 +718,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof publicMarketingAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/_marketing/analytics': {
+      id: '/(public)/_marketing/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof publicMarketingAnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/_marketing/privacy': {
@@ -1070,10 +1111,12 @@ const publicQuestionBankscustomPpl_aQuestionBanksPpl_aSubjectsSubjectChapterRout
   )
 
 const rootRouteChildren: RootRouteChildren = {
+  adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
   adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
   designSystemDesignSystemChar123StoryChar125Route:
     designSystemDesignSystemChar123StoryChar125Route,
   publicMarketingAboutRoute: publicMarketingAboutRoute,
+  publicMarketingAnalyticsRoute: publicMarketingAnalyticsRoute,
   publicMarketingPrivacyRoute: publicMarketingPrivacyRoute,
   publicMarketingTermsRoute: publicMarketingTermsRoute,
   publicLandingIndexRoute: publicLandingIndexRoute,
