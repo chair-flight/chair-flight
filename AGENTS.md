@@ -1,6 +1,6 @@
 # chair-flight
 
-Aviation question bank app built with TanStack Start. Keep the AGENTS.md files current.
+Aviation question bank app built with TanStack Start. Do not update AGENTS.md unless told to do so.
 Before any task, read the AGENTS.md files that match it. This is mandatory, not optional.
 
 - Any code change: `src/AGENTS.md`.

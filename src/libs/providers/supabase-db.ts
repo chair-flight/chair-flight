@@ -10,7 +10,9 @@ class SupabaseDb {
   public readonly db;
 
   public constructor(connectionString: string) {
-    const pg = postgres(connectionString, {
+    const url = new URL(connectionString);
+    url.searchParams.delete("supa");
+    const pg = postgres(url.href, {
       prepare: false,
       max: this.poolSize,
       idle_timeout: this.idleTimeoutSeconds,
@@ -23,6 +25,6 @@ class SupabaseDb {
 let instance: SupabaseDb | null = null;
 
 export const getSupabaseDb = () => {
-  instance ??= new SupabaseDb(readEnv("DATABASE_URL"));
+  instance ??= new SupabaseDb(readEnv("POSTGRES_URL"));
   return instance.db;
 };

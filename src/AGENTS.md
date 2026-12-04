@@ -94,4 +94,4 @@ For content authoring and validation, see [content/AGENTS.md](../content/AGENTS.
 
 ## Analytics
 
-- do not create analytics events unless instructed to so. If instructed to so, update `/analytics`.
+- do not create analytics events unless instructed to do so. If instructed to so, update `/analytics`.
