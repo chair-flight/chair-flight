@@ -8,7 +8,6 @@ import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const getAnalyticsData = createServerFn({ method: "GET" }).handler(async () => {
-  if (!import.meta.env.DEV) throw notFound();
   const since = new Date();
   since.setUTCHours(0, 0, 0, 0);
   since.setUTCDate(since.getUTCDate() - 29);
