@@ -1,81 +1,6 @@
-# Contributing to chair-flight
+# Question bank guidelines
 
-chair-flight is an aviation question bank app built with TanStack Start.
-
-- [Code](#code)
-- [Question bank authoring](#question-bank-authoring)
-- [Source library](#source-library)
-- [Reviewing questions](#reviewing-questions)
-- [Validating question bank changes](#validating-question-bank-changes)
-- [Bank-specific guidance](#bank-specific-guidance) ([ATPL(A)](#atpla), [PPL(A)](#ppla), [A320](#a320), [B737](#b737))
-
-## Code
-
-### Code structure
-
-| Path                  | Purpose and boundaries                                                           |
-| --------------------- | -------------------------------------------------------------------------------- |
-| `content/`            | Question banks and blog posts. Read-only at runtime.                             |
-| `src/database/`       | Drizzle schema and migrations. No dependencies.                                  |
-| `src/libs/base/`      | Generic framework and JS utilities. No imports.                                  |
-| `src/libs/core/`      | Business logic. Imports base and external packages only.                         |
-| `src/libs/providers/` | External integrations only.                                                      |
-| `src/libs/ui/`        | React UI. May use base. Keep types independent of core and DB types.             |
-| `src/libs/ui/hooks/`  | UI hooks.                                                                        |
-| `src/libs/ui/utils/`  | UI utilities.                                                                    |
-| `src/routes/`         | Fetch via providers, transform in core, render with UI.                          |
-| `src/routes/-hooks/`  | Route-specific business hooks. May call providers and shape UI data.             |
-| `src/tools/`          | Scripts outside runtime. May use providers, core and base. Keep tool logic here. |
-| `src/slop/`           | Self-contained AI scripts with no dependencies.                                  |
-
-### Coding Guidelines
-
-- Use separate `import type` statements for types.
-- Use arrow functions. Classes are reserved for providers.
-- Add comments or docs only when asked.
-- Omit control-flow braces when the statement fits in 80 chars (`if (!id) return null;`).
-- Use braces for multiline bodies and explicit returns in multiline arrows.
-- An arrow function that doesn't fit on one line uses `{}` and `return`, with each condition named in a `const`.
-- For short functional handlers it's ok to use one letter var names (`questions.map((q) => q.id)`)
-- Avoid nested or parenthesised `await` chains. Name intermediates and parse separately from reads.
-- Keep inputs immutable. Build values with `map`, `filter`, `reduce` or `Array.from`. Prefer `toSorted` and don't use `let` unless authorized.
-- Wrap non-trivial Tailwind classes in `cn` and split at 80 chars. Use design-system sizes such as `size-8.5`.
-- Import `{ z }` from `zod/mini` and type schemas with `satisfies z.ZodMiniType<T>`.
-- Do not mix type imports with code imports in the same line.
-- Use kebab-case filenames and one main export named after the file. Keep helpers private. Constants and props types may also be exported. Exceptions include definition-only files, and repetitive utilities.
-- Order definitions as imports, types, constants, helpers, subcomponents, then main export. Define before use.
-- Avoid hasty abstractions, keep the code linear.
-- Prefer declarative code, do not create intermediate functions (one funciton per file is the default), do not spread code across files.
-- Do not create abstractions unless told to do so.
-- Do not create React components in ui/libs unless explecitely told to do so.
-- When creating React components in ui/libs add a story unless explicitely told not to do so.
-- Component stories have one `snippet` showing the whole API with every parameter, without comments. Keep it current with the component.
-- Project uses React Compiler. Do not use `useMemo` or `useCallback` unless told to do so.
-- Use separate `useState` calls for distinct values, even when updated together. Objects represent domain entities only; repeated items use arrays or indexes.
-- Use `FC` with inline props. Keep caller types private and inline single-use types. Put one object type member per line.
-- Boolean React props use names like `open` and `disabled`. Plain values and hook returns keep `is`, as in `isOpen`.
-- Order component bodies as state, plain JS and callbacks, effect hooks (including effect-only custom hooks), then return.
-- Use unique imperative function names (`calculateTimeAvailable`), declarative component names (`TimeAvailable`) and page names ending in `Page`.
-- Avoid adjacent capitals (`atplAirplane`). DB table names may keep `atpl_a_`.
-- Name formatters `format[Input]As[Output]` in `libs/base/format-values.ts`. Use `DD/MM/YY` for ShortDate and “2 February 1929” for LongDate.
-- Use descriptive variables except in one-line collection callbacks.
-- Do not create analytics events unless instructed to do so. If instructed to so, update `/analytics`.
-- Keep scratch work in untracked `.workdir/`.
-- Put repo AI scripts in `src/slop/<descriptive-name>`, one file per task (no imports, no abstractions). Extract into libs only when asked.
-- `/routes`: Use `createLink` at page level. Use `Link` for text links.
-- `/routes`: Name page components after their route file with a `Page` suffix (`ContentPage`). Append `Data` to the page’s server function (`getContentPageData`).
-- `/routes`: Always Set complete page metadata with `buildPageHead`.
-- `/routes`: Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
-- `/routes`: Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).
-- `/routes`: Do not abstract code into hooks or lib code unless explicitely told to do so.
-- Delete unused code.
-
-### UI
-
-- Default mobile gutters and content spacing to 8 px (`p-2`, `gap-2`).
-- Text links should not be underlined. underline on hover.
-- Keep dialogs the same size across content and loading states. Scroll inside a fixed-height body.
-- Extend `libs/ui/utils/convert-latex-as-mathml.ts` for missing LaTeX commands.
+Rules for work under `content/`: authoring, reviewing and validating question banks. Commands and paths are relative to the repository root.
 
 ## Question bank authoring
 
@@ -119,8 +44,9 @@ answerable from the same explanation.
 
 - `simple` accepts several correct answers and more than three wrong answers. Near-identical stems become one `simple` template with the union of correct answers and the non-overlapping wrong answers.
 - `definition`: `{term}` is substituted into the stem, so put the article in the term when needed (`an irreversible`, `A reversible`). Plausible distractors go in `fakeOptions`. The same pair under different stems are separate templates of one question. `{table}` in the explanation is replaced by the generated term table.
-- Annexes in a stem or explanation: `![alt](annex:ID)`, optionally sized `annex:ID:sm` (default), `:md` or `:lg` (full width). In a `definition` template make the annex the term: `term: ANLK` on each option and `![alt](annex:{{term}})` (or `annex:{{term}}:md`) in the stem; `{table}` then shows each image next to its meaning. Never add an `annex` field to an option.
-- A question lists every annex it uses, in stems and explanations, in `annexes`, shared by all its templates. An entry is `{ id: mjrt-chart-1, annexId: APIJ, annotations: [...] }`: `id` is a local name used in `![alt](annex:mjrt-chart-1:lg)`, `annexId` the annex in `metadata.yaml`, and `annotations` (default empty) drawn over it. The same annex may have several entries. In a `definition` template `term` is an entry `id`. Every annex in `metadata.yaml` has `id`, `format`, `width` and `height`: the SVG `viewBox` size or the raster pixel size of its file. Annotation coordinates use that space.
+- Annexes in a stem or explanation: `![alt](annex:ID)`, optionally sized `annex:ID:sm` (default), `:md` or `:lg` (the largest). In a `definition` template make the annex the term: `term: QHRLJ-ANLK` (an entry `id`) on each option and `![alt](annex:{{term}})` (or `annex:{{term}}:md`) in the stem; `{table}` then shows each image next to its meaning. Never add an `annex` field to an option.
+- Always reference an annex explicitly in every stem that needs it, as an image (`![Figure](annex:ID:md)`): an unreferenced entry in `annexes` is never shown, and a link `[text](annex:ID)` does not render. Pick the preview size by whether the reader has to open the side panel. `:sm` if they do anyway (charts, load sheets, multi-row flight logs and dense tables, anything to plot, measure or read off a curve) and for several annexes together. `:md` if the figure can be taken in at that size. `:lg` is very rare: only a medium-size annex that is unreadable at `:md` and can be completely digested at `:lg` without opening the panel.
+- A question lists every annex it uses, in stems and explanations, in `annexes`, shared by all its templates. An entry is `{ id: QVAOB-APIJ-1, annexId: APIJ, annotations: [...] }`: `id` is `<questionId>-<annexId>`, with `-1`, `-2`, … appended when the question uses that annex more than once, and is what `![alt](annex:QVAOB-APIJ-1:sm)` references; `annexId` the annex in `metadata.yaml`, and `annotations` (default empty) drawn over it. The same annex may have several entries. `/content/annexes/<bank>/<entry id>.svg` serves an entry as SVG (raster sources embedded) with its annotations drawn. Annotation text is literal, never `{{variables}}`: when the labels differ between presets, give each preset its own template, with its own entry referenced in its stem. In a `definition` template `term` is an entry `id`. Every annex in `metadata.yaml` has `id`, `format`, `width` and `height`: the SVG `viewBox` size or the raster pixel size of its file. Annotation coordinates use that space.
 - A wrong answer in a `simple` preset may carry a `mistake` (the reasoning that leads to it).
 
 ### Stems and answers
@@ -172,8 +98,8 @@ per set of values.
 
 ### Tags
 
-- Every question has `tags` in its YAML (a lowercase kebab-case list). It is optional and defaults to `[]`; manual tags are for now left empty.
-- The compiler adds three tags automatically: `has-annex` (an annex shows with the question: the stem refers to it, or it is attached because neither stem nor explanation does; explanation-only annexes do not count), `has-explanation` (at least one template has a non-empty explanation) and `has-variants` (the question has more than one variant). Never write these by hand.
+- Every question has `tags` in its YAML (a list; the only manual tag allowed is `hard`). It is optional and defaults to `[]`; manual tags are for now left empty.
+- The compiler adds three tags automatically: `has-annex` (a stem shows an image, `![…](…)`; explanation-only annexes do not count), `has-explanation` (at least one template has a non-empty explanation) and `has-variants` (the question has more than one variant). Never write these by hand.
 - The app's question search filters by tag with `tags:<name>` (for example `tags:has-annex`). Several `tags:` filters must all match.
 
 ### Explanations
@@ -258,11 +184,11 @@ objective. For answer verification, also use the relevant
 
 ## Validating question bank changes
 
-Run the compiler after editing bank content.
+Run the compiler for each bank you edited, replacing `atpl-a` with its name.
 
 ```bash
-node -e "import('./src/tools/compile-question-banks.ts')
-  .then(m=>m.compileQuestionBanks())
+node -e "import('./src/tools/compile-question-bank.ts')
+  .then(m=>m.compileQuestionBank('atpl-a'))
   .then(()=>console.log('compiled OK'))"
 ```
 
