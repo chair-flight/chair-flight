@@ -11,77 +11,152 @@
     - 071.04.01.01.01
   templates:
     - type: simple
-      question: According to EASA AIR OPS ORO.FC.995(B)(1) and (2) - additional requirements for commercial specialised operations and CAT operations, what is the period of validity of an operator proficiency check?
-      explanation: ""
+      question: Under ORO.FC.330, what is the validity period of an operator proficiency check for commercial specialised operations?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, ORO.FC.330(c), Recurrent training and checking — operator proficiency check
+
+        > (c) The validity period of the operator proficiency check shall be **12 calendar months**.
+
+        This check falls under Section 3 of Subpart FC. The six-calendar-month period in ORO.FC.230(b)(3) applies under the separate Section 2 rules for CAT operations.
       presets:
         - correctAnswers:
-            - text: 12 months
+            - text: 12 calendar months
           wrongAnswers:
-            - text: 18 months
-            - text: 6 months
-            - text: 24 months
+            - text: 18 calendar months
+            - text: 6 calendar months
+            - text: 24 calendar months
+- id: QADTX
+  subjectId: "070"
+  chapterId: "071.04"
+  relatedQuestionIds: []
+  externalQuestionIds:
+    - ATPLQ-711419
+    - BGS-700094
+  annexes: []
+  learningObjectiveIds:
+    - 071.04.01.01.01
+  templates:
+    - type: simple
+      question: During recurrent training and checking for a specialised operation, where are the specialised tasks to be covered by the operator proficiency check described?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, ORO.FC.330(a), Recurrent training and checking — operator proficiency check
+
+        > […] In the case of specialised operations, the recurrent training and checking shall cover the relevant aspects associated with the specialised tasks **described in the operations manual**.
+      presets:
+        - correctAnswers:
+            - text: Operations Manual
+          wrongAnswers:
+            - text: SMS Manual
+            - text: Training Manual
+            - text: Flight Manual
+- id: QSPBF
+  subjectId: "070"
+  chapterId: "071.04"
+  relatedQuestionIds: []
+  externalQuestionIds:
+    - ATPLQ-718081
+    - AVEXAM-87903
+    - BGS-700162
+    - ATPLQ-716054
+    - AVEXAM-52830
+    - BGS-700165
+  annexes: []
+  learningObjectiveIds:
+    - 071.04.01.01.01
+  templates:
+    - type: simple
+      question: |-
+        {{scenario}}
+
+        From which date is the 12-calendar-month validity period counted?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, ORO.FC.145(g), Provision of training, checking and assessment
+
+        > The validity periods required in this Subpart shall be counted **from the end of the month** in which the recency, training or check was completed.
+        >
+        > ### AMC1 ORO.FC.145(g)
+        >
+        > (a) When the recency, training or check is completed **within the last 3 months** of the validity period, the new validity period should be counted **from the original expiry date**.
+        >
+        > (b) When the recency, training or check is completed **before the last 3 months** of the validity period, the new validity period should be counted **from the end of the month** when the recency, training or check was completed and not from the original expiry date.
+
+        To summarize:
+
+        - First check: count 12 months from the last day of the check month.
+        - Revalidation within the final three months: add one year to the existing expiry date.
+        - Earlier revalidation: count 12 months from the last day of the check month.
+
+        {{workedExample}} The new check expires on **{{newExpiry}}**.
+      presets:
+        - variables:
+            scenario: A pilot completes their first operator proficiency check for commercial specialised operations on 15 May.
+            workedExample: The first check is on 15 May, so the 12 months are counted from 31 May.
+            newExpiry: 31 May the following year
+          correctAnswers:
+            - text: 31 May
+          wrongAnswers:
+            - text: 15 May
+            - text: 1 May
+            - text: 1 June
+        - variables:
+            scenario: A pilot completes their first operator proficiency check for commercial specialised operations on 16 February 2028.
+            workedExample: February 2028 has 29 days, so count the 12 months from 29 February 2028.
+            newExpiry: 28 February 2029
+          correctAnswers:
+            - text: 29 February 2028
+          wrongAnswers:
+            - text: 16 February 2028
+            - text: 28 February 2028
+            - text: 1 March 2028
+        - variables:
+            scenario: A pilot completes a recurrent operator proficiency check for commercial specialised operations on 30 May. The current check expires on 31 July.
+            workedExample: The check on 30 May is less than three months before the 31 July expiry. Add a year to 31 July.
+            newExpiry: 31 July the following year
+          correctAnswers:
+            - text: 31 July
+          wrongAnswers:
+            - text: 1 June
+            - text: 31 May
+            - text: 30 May
+        - variables:
+            scenario: A pilot completes a recurrent operator proficiency check for commercial specialised operations on 12 December 2026. The current check expires on 31 January 2027.
+            workedExample: The check on 12 December 2026 is less than three months before the 31 January 2027 expiry. Add a year to 31 January 2027.
+            newExpiry: 31 January 2028
+          correctAnswers:
+            - text: 31 January 2027
+          wrongAnswers:
+            - text: 12 December 2026
+            - text: 31 December 2026
+            - text: 1 January 2027
+        - variables:
+            scenario: A pilot completes a recurrent operator proficiency check for commercial specialised operations on 20 July 2026. The current check expires on 31 January 2027.
+            workedExample: 20 July 2026 is more than three months before 31 January 2027, so count the 12 months from 31 July 2026.
+            newExpiry: 31 July 2027
+          correctAnswers:
+            - text: 31 July 2026
+          wrongAnswers:
+            - text: 20 July 2026
+            - text: 1 August 2026
+            - text: 31 January 2027
+        - variables:
+            scenario: A pilot completes a recurrent operator proficiency check for commercial specialised operations on 9 April 2026. The current check expires on 30 September 2026.
+            workedExample: The check on 9 April 2026 is more than three months before 30 September 2026, so count the 12 months from 30 April 2026.
+            newExpiry: 30 April 2027
+          correctAnswers:
+            - text: 30 April 2026
+          wrongAnswers:
+            - text: 9 April 2026
+            - text: 1 May 2026
+            - text: 30 September 2026
 - id: QYQNF
   subjectId: "070"
   chapterId: "071.04"
   relatedQuestionIds:
-    - QMAJC
+    - QNLGV
   externalQuestionIds:
     - ATPLQ-705046
     - AVEXAM-30116
     - BGS-711953
-  annexes: []
-  learningObjectiveIds:
-    - 071.04.01.02.01
-  templates:
-    - type: simple
-      question: Consider the applicable operational requirements on task specialists' responsibilities. Task specialists' duties shall be specified...
-      explanation: |-
-        ### Regulation (EU) No 965/2012, SPO.GEN.106, Task specialists responsibilities
-
-        > (a) The task specialist shall be responsible for the proper execution of his/her duties. Task specialists’ duties shall **be specified in the SOP**. […]
-        >
-        > (d) The task specialist shall **report to the pilot-in-command**: (1) any fault, failure, malfunction or defect, which he/she believes may affect the airworthiness or safe operation of the aircraft, including emergency systems; and (2) any incident that was endangering, or could endanger, the safety of the operation.
-      presets:
-        - correctAnswers:
-            - text: In the SOPs (Standard Operating Procedures).​​​
-          wrongAnswers:
-            - text: On the AOC (Air Operator Certificate).
-            - text: In the TM (Training Manual).
-            - text: In the TSC (Task Specialists' Checklist).
-- id: QNLGV
-  subjectId: "070"
-  chapterId: "071.04"
-  relatedQuestionIds:
-    - QITVF
-  externalQuestionIds:
-    - ATPLQ-713028
-    - AVEXAM-36217
-    - BGS-712062
-  annexes: []
-  learningObjectiveIds:
-    - 071.04.01.02.01
-  templates:
-    - type: simple
-      question: "Consider the applicable operational requirements on task specialist's responsibilities. The task specialist shall report any fault, failure, malfunction or defect, which is believed to affect the safe operation of the aircraft, to:"
-      explanation: |-
-        ### Regulation (EU) No 965/2012, SPO.GEN.106, Task specialists responsibilities
-
-        > (a) The task specialist shall be responsible for the proper execution of his/her duties. Task specialists’ duties shall **be specified in the SOP**. […]
-        >
-        > (d) The task specialist shall **report to the pilot-in-command**: (1) any fault, failure, malfunction or defect, which he/she believes may affect the airworthiness or safe operation of the aircraft, including emergency systems; and (2) any incident that was endangering, or could endanger, the safety of the operation.
-      presets:
-        - correctAnswers:
-            - text: The pilot in command.
-          wrongAnswers:
-            - text: The competent authority.
-            - text: The Operator.
-            - text: EASA.
-- id: QMAJC
-  subjectId: "070"
-  chapterId: "071.04"
-  relatedQuestionIds:
-    - QYQNF
-  externalQuestionIds:
     - ATPLQ-718252
     - BGS-712179
   annexes: []
@@ -89,26 +164,45 @@
     - 071.04.01.02.01
   templates:
     - type: simple
-      question: "An operator has been contracted to provide photography for an Environmental Agency. A pilot from the operator is flying the aircraft and a task specialist is required to be on board. The responsibilies of the Task Operator are found in:"
-      explanation: |-
-        ### Regulation (EU) No 965/2012, SPO.GEN.106, Task specialists responsibilities
+      question: |-
+        {{scenario}}
 
-        > (a) The task specialist shall be responsible for the proper execution of his/her duties. Task specialists’ duties shall **be specified in the SOP**. […]
-        >
-        > (d) The task specialist shall **report to the pilot-in-command**: (1) any fault, failure, malfunction or defect, which he/she believes may affect the airworthiness or safe operation of the aircraft, including emergency systems; and (2) any incident that was endangering, or could endanger, the safety of the operation.
+        Where are the task specialist’s duties specified?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, SPO.GEN.106(a), Task specialists responsibilities
+
+        > (a) […] Task specialists’ duties shall be **specified in the SOP**.
+
+        Remember:
+
+        - Task specialists’ duties are **defined in the SOPs**.
+        - Task specialists report to the **Pilot in Command**.
       presets:
-        - correctAnswers:
-            - text: Standard operating procedures.
+        - variables:
+            scenario: An operator assigns a task specialist to a specialised flight.
+          correctAnswers:
+            - text: In the standard operating procedures (SOPs).
           wrongAnswers:
-            - text: Operations Manual of the Environmental Agency.
-            - text: Air operations, according to part SPO.
-            - text: Aircraft technical manual.
-- id: QITVF
+            - text: In the air operator certificate (AOC).
+            - text: In the training manual (TM).
+            - text: In the task specialist’s checklist (TSC).
+        - variables:
+            scenario: An environmental agency contracts an operator to carry out aerial photography. A pilot from the operator flies the aircraft with a task specialist on board.
+          correctAnswers:
+            - text: In the operator’s standard operating procedures.
+          wrongAnswers:
+            - text: In the environmental agency’s operations manual.
+            - text: In the Air Operations Regulation, Part-SPO.
+            - text: In the aircraft technical manual.
+- id: QNLGV
   subjectId: "070"
   chapterId: "071.04"
   relatedQuestionIds:
-    - QNLGV
+    - QYQNF
   externalQuestionIds:
+    - ATPLQ-713028
+    - AVEXAM-36217
+    - BGS-712062
     - ATPLQ-712349
     - AVEXAM-36587
     - BGS-712189
@@ -117,17 +211,37 @@
     - 071.04.01.02.01
   templates:
     - type: simple
-      question: You are the pilot of a calibration flight requiring a task specialist to be on board. The task specialist is aware of an incident that could endanger the safety of the operation. Who must he/she report this to?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, SPO.GEN.106, Task specialists responsibilities
+      question: |-
+        {{scenario}}
 
-        > (a) The task specialist shall be responsible for the proper execution of his/her duties. Task specialists’ duties shall **be specified in the SOP**. […]
+        Who must the task specialist report this to?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, SPO.GEN.106(d), Task specialists responsibilities
+
+        > (d) The task specialist shall report to the **pilot-in-command**:
         >
-        > (d) The task specialist shall **report to the pilot-in-command**: (1) any fault, failure, malfunction or defect, which he/she believes may affect the airworthiness or safe operation of the aircraft, including emergency systems; and (2) any incident that was endangering, or could endanger, the safety of the operation.
+        > (1) any fault, failure, malfunction or defect, which he/she believes may affect the airworthiness or safe operation of the aircraft, including emergency systems; and
+        >
+        > (2) any incident that was endangering, or could endanger, the safety of the operation.
+
+        Remember:
+
+        - Task specialists’ duties are **defined in the SOPs**.
+        - Task specialists report to the **Pilot in Command**.
       presets:
-        - correctAnswers:
-            - text: Pilot-in-command
+        - variables:
+            scenario: A task specialist becomes aware of a fault, failure, malfunction or defect that they believe may affect the safe operation of the aircraft.
+          correctAnswers:
+            - text: The pilot-in-command.
           wrongAnswers:
-            - text: Aircraft Operator
-            - text: Airport load controller
-            - text: Senior Cabin Crew Member
+            - text: The competent authority.
+            - text: The operator.
+            - text: EASA.
+        - variables:
+            scenario: During a calibration flight, a task specialist becomes aware of an incident that could endanger the safety of the operation.
+          correctAnswers:
+            - text: The pilot-in-command.
+          wrongAnswers:
+            - text: The aircraft operator.
+            - text: The airport load controller.
+            - text: The senior cabin crew member.
