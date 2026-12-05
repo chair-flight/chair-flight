@@ -1,6 +1,9 @@
 import { createFileRoute, getRouteApi, redirect } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import { Modal } from "../../../libs/ui/components/base/modal";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import { QuestionExplanation } from "../../../libs/ui/components/base/question-explanation";
 import { QuestionLearningObjectivesTable } from "../../../libs/ui/components/base/question-learning-objectives-table";
 import { QuestionMultipleChoice } from "../../../libs/ui/components/base/question-multiple-choice";
@@ -9,7 +12,6 @@ import { QuestionVariantCards } from "../../../libs/ui/components/base/question-
 import { QuestionViewerBody } from "../../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../../libs/ui/components/base/question-viewer-header";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../../-hooks/use-questions-viewer";
 import { buildPageHead } from "../../-utils/build-page-head";
@@ -65,22 +67,9 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
   );
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <main
-        data-scroll-reset
-        className="flex min-h-0 flex-1 flex-col overflow-hidden"
-      >
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageMain className="overflow-hidden">
         <div
           data-content-question-viewer
           className="flex min-h-0 flex-1 flex-col"
@@ -123,8 +112,8 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
             <QuestionAnnexViewer {...viewer.annexViewer} />
           </Modal>
         </div>
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

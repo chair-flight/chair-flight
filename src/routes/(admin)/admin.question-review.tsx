@@ -5,7 +5,10 @@ import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Markdown } from "../../libs/ui/components/base/markdown";
 import { Modal } from "../../libs/ui/components/base/modal";
-import { PublicHeader } from "../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { PageMain } from "../../libs/ui/components/base/page-main";
 import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
 import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
@@ -13,7 +16,6 @@ import { QuestionVariantCards } from "../../libs/ui/components/base/question-var
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
-import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
 import { useQuestionsViewer } from "../-hooks/use-questions-viewer";
 import { buildPageHead } from "../-utils/build-page-head";
@@ -82,29 +84,13 @@ const AdminQuestionReviewPage: FC = () => {
   const details = questions[viewer.questionIndex]?.details ?? "";
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Question review" }]}
       />
-      <main
-        data-scroll-reset
-        className={cn(
-          "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
-          "overflow-y-hidden!",
-        )}
-      >
+      <PageMain className="overflow-hidden">
         {questions.length === 0 ? (
           <p className="m-0 p-12 text-center text-sm text-muted">
             No questions to review. Pass ?questions=QABCD,QEFGH.
@@ -149,8 +135,8 @@ const AdminQuestionReviewPage: FC = () => {
             </Modal>
           </div>
         )}
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

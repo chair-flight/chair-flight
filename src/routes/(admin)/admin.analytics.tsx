@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getSupabaseAnalytics } from "../../libs/providers/supabase-db-analytics";
 import { AnalyticsTimeChart } from "../../libs/ui/components/base/analytics-time-chart";
-import { PublicHeader } from "../../libs/ui/components/base/public-header";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
 import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
@@ -32,12 +34,12 @@ const AdminAnalyticsPage: FC = () => {
   const { days } = Route.useLoaderData();
 
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas text-ink">
-      <PublicHeader
+    <PageContainer type="scroll">
+      <PageHeader
         showThemeButton
         breadcrumbs={[{ label: "Admin" }, { label: "Analytics" }]}
       />
-      <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 p-2 sm:p-8">
+      <PageMain className="max-w-5xl">
         <h1 className="m-0 text-2xl font-bold sm:text-3xl">Analytics</h1>
         <section
           className={cn(
@@ -59,8 +61,8 @@ const AdminAnalyticsPage: FC = () => {
             finished.
           </p>
         </section>
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

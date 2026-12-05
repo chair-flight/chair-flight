@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
 
-export const PublicFooter: FC<{
+export const PageFooter: FC<{
   links: {
     to: LinkProps["to"];
     label: string;

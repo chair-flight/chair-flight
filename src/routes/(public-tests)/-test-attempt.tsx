@@ -2,14 +2,14 @@ import { notFound } from "@tanstack/react-router";
 import { Button } from "../../libs/ui/components/base/button";
 import { Dialog } from "../../libs/ui/components/base/dialog";
 import { Modal } from "../../libs/ui/components/base/modal";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { QuestionExplanation } from "../../libs/ui/components/base/question-explanation";
 import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
-import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
-import { cn } from "../../libs/ui/utils/cn";
 import { useTestViewer } from "../-hooks/use-test-viewer";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
@@ -36,13 +36,8 @@ export const TestAttempt: FC<{
   if (!viewer.isReady) throw notFound();
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-canvas text-ink">
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
+    <PageContainer type="fixed-height">
+      <PageBackground />
       <QuestionViewerHeader fullWidth {...viewer.viewerHeader} />
       <div className="min-h-0 flex-1">
         <QuestionViewerBody {...viewer.viewerBody}>
@@ -115,6 +110,6 @@ export const TestAttempt: FC<{
           </p>
         </Dialog>
       </Modal>
-    </div>
+    </PageContainer>
   );
 };

@@ -2,10 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import { getPplASubjectIcon } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
 import { ChevronLeftIcon } from "../../../libs/ui/components/icons/chevron-left-icon";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
 import { cacheUntilNextBuild } from "../../-utils/http-responses";
@@ -63,27 +65,14 @@ const PplSubjectPage: FC = () => {
   const SubjectGraphic = getPplASubjectIcon(data.id);
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs}
       />
-      <main
-        data-scroll-reset
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
-      >
+      <PageMain className="px-2 lg:px-4">
         <div
           className={cn(
             "mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:py-8",
@@ -154,8 +143,8 @@ const PplSubjectPage: FC = () => {
             ))}
           </ul>
         </div>
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

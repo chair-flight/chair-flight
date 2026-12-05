@@ -8,9 +8,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
-import { cn } from "../../../libs/ui/utils/cn";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
 import { useMergedBreadcrumbs } from "../../-hooks/use-merged-breadcrumbs";
 
 const getQuestionBankPageData = createServerFn({ method: "GET" })
@@ -34,25 +34,15 @@ const QuestionBankPage = () => {
   const breadcrumbs = useMergedBreadcrumbs();
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}
       />
       <Outlet />
-    </div>
+    </PageContainer>
   );
 };
 

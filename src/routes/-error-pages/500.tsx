@@ -1,21 +1,21 @@
-import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
-import { cn } from "../../libs/ui/utils/cn";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageMain } from "../../libs/ui/components/base/page-main";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import type { FC } from "react";
 
 export const ErrorPage: FC<ErrorComponentProps> = () => {
   return (
-    <div className="mx-auto max-w-md p-10 text-center text-muted">
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-1 size-full",
-          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
-        )}
-      />
-      Something went wrong.{" "}
-      <a className="text-accent underline" href="/">
-        Go to the home page
-      </a>
-    </div>
+    <PageContainer type="scroll">
+      <PageBackground />
+      <PageMain className="text-center text-muted max-w-md">
+        <p className="m-0">
+          Something went wrong.{" "}
+          <a className="text-accent underline" href="/">
+            Go to the home page
+          </a>
+        </p>
+      </PageMain>
+    </PageContainer>
   );
 };

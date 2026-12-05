@@ -1,3 +1,4 @@
+import { BackgroundPattern1 } from "../../../libs/ui/components/outlines/background-pattern-1";
 import { GraphicAirplaneAirbus320Front } from "../../../libs/ui/components/outlines/graphic-airplane-airbus-320-front";
 import { GraphicAirplaneAirbus320Side } from "../../../libs/ui/components/outlines/graphic-airplane-airbus-320-side";
 import { GraphicAirplaneAirbus320Top } from "../../../libs/ui/components/outlines/graphic-airplane-airbus-320-top";
@@ -13,7 +14,6 @@ import { GraphicPropeller } from "../../../libs/ui/components/outlines/graphic-p
 import { GraphicTurbofan } from "../../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../../libs/ui/components/outlines/graphic-wing";
 import { GraphicYoke } from "../../../libs/ui/components/outlines/graphic-yoke";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { StoryBlock } from "../-components/story-block";
 import type { FC } from "react";
 import type { Story } from "../../../libs/ui/types/story";
@@ -90,8 +90,8 @@ export const OutlinesSvgStory: Story = () => (
         <StoryBlock title="Lost flight chart">
           <GraphicLostFlightChart className="w-full text-accent" />
         </StoryBlock>
-        <StoryBlock title="Page background 1">
-          <PageBackground1 className="aspect-3/2 h-auto w-full text-accent" />
+        <StoryBlock title="Background pattern 1">
+          <BackgroundPattern1 className="aspect-3/2 h-auto w-full text-accent" />
         </StoryBlock>
       </div>
     </section>

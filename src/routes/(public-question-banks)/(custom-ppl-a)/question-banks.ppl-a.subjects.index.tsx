@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import { ContentNavigationForPplA } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
@@ -42,27 +44,14 @@ const PplSubjectsPage: FC = () => {
   const { subjects, breadcrumbs } = Route.useLoaderData();
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}
       />
-      <main
-        data-scroll-reset
-        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
-      >
+      <PageMain>
         <section
           className={cn(
             "flex min-h-full shrink-0 flex-col justify-center overflow-hidden",
@@ -90,8 +79,8 @@ const PplSubjectsPage: FC = () => {
             />
           </div>
         </section>
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

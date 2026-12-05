@@ -5,10 +5,12 @@ import { z } from "zod/mini";
 import { formatIsoDateAsDate } from "../../libs/base/format-values";
 import { Button } from "../../libs/ui/components/base/button";
 import { Markdown } from "../../libs/ui/components/base/markdown";
-import { PublicFooter } from "../../libs/ui/components/base/public-footer";
-import { PublicHeader } from "../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageFooter } from "../../libs/ui/components/base/page-footer";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { PageMain } from "../../libs/ui/components/base/page-main";
 import { GraphicAirplaneCessna172Side } from "../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
-import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
 import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
@@ -33,16 +35,9 @@ const BlogPostPage: FC = () => {
   const post = Route.useLoaderData();
 
   return (
-    <div className="isolate flex min-h-dvh flex-col pt-10">
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-x-0 -inset-y-40 -z-1 w-full",
-          "h-[calc(100%+20rem)]",
-          "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
-          "mask-[radial-gradient(ellipse_at_50%_48%,rgb(0_0_0/0.5)_13%,rgb(0_0_0/0.59)_30%,#000_58%)]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="scroll">
+      <PageBackground />
+      <PageHeader
         showGithubLink
         showThemeButton
         showOmniSearchButton
@@ -52,12 +47,7 @@ const BlogPostPage: FC = () => {
         ]}
         className="fixed inset-x-0 top-0 z-10"
       />
-      <main
-        className={cn(
-          "mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-10",
-          "sm:py-16",
-        )}
-      >
+      <PageMain>
         <article
           className={cn(
             "flex flex-col gap-8 rounded-2xl border border-rule bg-paper/85",
@@ -111,8 +101,8 @@ const BlogPostPage: FC = () => {
             </ButtonLink>
           </div>
         </article>
-      </main>
-      <PublicFooter
+      </PageMain>
+      <PageFooter
         links={[
           { to: "/", label: "Home" },
           { to: "/blog", label: "Blog" },
@@ -120,7 +110,7 @@ const BlogPostPage: FC = () => {
           { to: "/privacy", label: "Privacy" },
         ]}
       />
-    </div>
+    </PageContainer>
   );
 };
 

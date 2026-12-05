@@ -7,10 +7,11 @@ import { getLearningObjectiveQuestionCounts } from "../../../libs/core/question-
 import { filterLearningObjectiveIds } from "../../../libs/core/search/filter-learning-objective-ids";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { Input } from "../../../libs/ui/components/base/input";
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import { LearningObjectivesTable } from "../../../libs/ui/components/elements/learning-objectives-table";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
-import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
@@ -81,32 +82,16 @@ const AtplLearningObjectivesPage: FC = () => {
   }, [draft, q, navigate]);
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}
       />
-      <main
-        data-scroll-reset
-        className={cn(
-          "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain",
-          "overflow-hidden",
-        )}
-      >
-        <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
-          <div className="flex-none p-3">
+      <PageMain className="overflow-hidden p-2 sm:py-6 lg:px-4">
+        <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-2 sm:gap-3">
+          <div className="flex-none">
             <Input
               label="Search"
               hideLabel
@@ -125,8 +110,8 @@ const AtplLearningObjectivesPage: FC = () => {
             />
           </div>
         </div>
-      </main>
-    </div>
+      </PageMain>
+    </PageContainer>
   );
 };
 

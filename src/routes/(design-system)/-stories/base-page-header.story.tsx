@@ -1,17 +1,17 @@
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
 import type { Story } from "../../../libs/ui/types/story";
 
-export const BasePublicHeaderStory: Story = () => (
+export const BasePageHeaderStory: Story = () => (
   <div className="flex max-w-3xl flex-col gap-6">
     <StoryBlock title="Home">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader showGithubLink showOmniSearchButton showThemeButton />
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader showGithubLink showOmniSearchButton showThemeButton />
       </div>
     </StoryBlock>
     <StoryBlock title="One breadcrumb">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader
           showGithubLink
           showOmniSearchButton
           showThemeButton
@@ -20,8 +20,8 @@ export const BasePublicHeaderStory: Story = () => (
       </div>
     </StoryBlock>
     <StoryBlock title="Two breadcrumbs">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader
           showGithubLink
           showOmniSearchButton
           showThemeButton
@@ -33,8 +33,8 @@ export const BasePublicHeaderStory: Story = () => (
       </div>
     </StoryBlock>
     <StoryBlock title="Three breadcrumbs">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader
           showOmniSearchButton
           showThemeButton
           breadcrumbs={[
@@ -46,8 +46,8 @@ export const BasePublicHeaderStory: Story = () => (
       </div>
     </StoryBlock>
     <StoryBlock title="Four breadcrumbs">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader
           showOmniSearchButton
           showThemeButton
           breadcrumbs={[
@@ -60,8 +60,8 @@ export const BasePublicHeaderStory: Story = () => (
       </div>
     </StoryBlock>
     <StoryBlock title="Menu">
-      <div className="rounded-lg border border-rule">
-        <PublicHeader
+      <div className="transform-gpu border border-rule [&_header]:border-b-0">
+        <PageHeader
           showHamburgerMenu
           showOmniSearchButton
           showThemeButton
@@ -75,16 +75,15 @@ export const BasePublicHeaderStory: Story = () => (
   </div>
 );
 
-BasePublicHeaderStory.title = "Public header";
-BasePublicHeaderStory.about =
-  "The top bar of the public pages, with breadcrumbs and actions.";
-BasePublicHeaderStory.group = "Base";
-BasePublicHeaderStory.snippet = `<PublicHeader
+BasePageHeaderStory.title = "Page header";
+BasePageHeaderStory.about =
+  "The top bar of a page, with breadcrumbs and actions.";
+BasePageHeaderStory.group = "Base";
+BasePageHeaderStory.snippet = `<PageHeader
   showGithubLink={true}
   showHamburgerMenu={true}
   showOmniSearchButton={true}
   showThemeButton={true}
-  maxContentSize="7xl"
   breadcrumbs={[{ label: "737", link: STORY_LINK }]}
-  className="sticky top-0"
+  className="max-md:hidden"
 />`;

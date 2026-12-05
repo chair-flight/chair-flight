@@ -10,12 +10,14 @@ import { Button } from "../../../libs/ui/components/base/button";
 import { ButtonIcon } from "../../../libs/ui/components/base/button-icon";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
 import { HamburgerMenu } from "../../../libs/ui/components/base/hamburger-menu";
-import { PublicHeader } from "../../../libs/ui/components/base/public-header";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import { TextInput } from "../../../libs/ui/components/base/text-input";
 import { QuestionsTable } from "../../../libs/ui/components/elements/questions-table";
 import { MoreIcon } from "../../../libs/ui/components/icons/more-icon";
 import { PracticeQuestionsIcon } from "../../../libs/ui/components/icons/practice-questions-icon";
-import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { useDisclose } from "../../../libs/ui/hooks/use-disclose";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
@@ -80,28 +82,15 @@ const AtplChapterPage: FC = () => {
   }, [search.q]);
 
   return (
-    <div
-      className={cn(
-        "relative isolate flex h-dvh flex-col overflow-hidden pt-10",
-        "bg-canvas text-ink",
-      )}
-    >
-      <PageBackground1
-        className={cn(
-          "pointer-events-none fixed inset-0 -z-10 size-full",
-          "text-accent opacity-[0.24]",
-        )}
-      />
-      <PublicHeader
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs}
         className="fixed inset-x-0 top-0 z-10 will-change-transform"
       />
-      <main
-        data-scroll-reset
-        className="flex min-h-0 flex-1 flex-col overflow-hidden p-2 sm:p-6 lg:px-4"
-      >
+      <PageMain className="overflow-hidden p-2 sm:py-6 lg:px-4">
         <div
           className={cn(
             "mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col",
@@ -223,7 +212,7 @@ const AtplChapterPage: FC = () => {
             />
           </div>
         </div>
-      </main>
+      </PageMain>
       <HamburgerMenu
         open={menu.isOpen}
         onClose={menu.close}
@@ -255,7 +244,7 @@ const AtplChapterPage: FC = () => {
           },
         ]}
       />
-    </div>
+    </PageContainer>
   );
 };
 

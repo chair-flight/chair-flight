@@ -4,17 +4,17 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { Logo } from "../../libs/ui/components/base/logo";
-import { PublicHeader } from "../../libs/ui/components/base/public-header";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { Typical } from "../../libs/ui/components/elements/typical";
 import { BookIcon } from "../../libs/ui/components/icons/book-icon";
 import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
 import { ClockIcon } from "../../libs/ui/components/icons/clock-icon";
 import { QuestionIcon } from "../../libs/ui/components/icons/question-icon";
+import { BackgroundPattern1 } from "../../libs/ui/components/outlines/background-pattern-1";
 import { GraphicPropeller } from "../../libs/ui/components/outlines/graphic-propeller";
 import { GraphicTurbofan } from "../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../libs/ui/components/outlines/graphic-wing";
 import { GraphicYoke } from "../../libs/ui/components/outlines/graphic-yoke";
-import { PageBackground1 } from "../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import { buildPageHead } from "../-utils/build-page-head";
@@ -46,7 +46,7 @@ const HomePage: FC = () => {
 
   return (
     <div className="isolate [html:has(&)]:overscroll-y-none">
-      <PublicHeader
+      <PageHeader
         showGithubLink
         showOmniSearchButton
         showThemeButton
@@ -58,7 +58,7 @@ const HomePage: FC = () => {
           "bg-[radial-gradient(ellipse_at_5%_15%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_55%),radial-gradient(ellipse_at_95%_85%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%)]",
         )}
       >
-        <PageBackground1
+        <BackgroundPattern1
           className={cn(
             "pointer-events-none absolute inset-0 -z-1 size-full",
             "text-accent opacity-[0.48] max-sm:opacity-[0.38]",

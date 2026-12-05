@@ -1,7 +1,9 @@
 import { useId } from "react";
 import type { FC } from "react";
 
-export const PageBackground1: FC<{ className?: string }> = ({ className }) => {
+export const BackgroundPattern1: FC<{ className?: string }> = ({
+  className,
+}) => {
   const gridId = useId();
 
   return (
