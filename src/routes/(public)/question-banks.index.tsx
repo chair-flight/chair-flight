@@ -14,11 +14,11 @@ import { cn } from "../../libs/ui/utils/cn";
 import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
-const KEYS = ["atpl_a", "ppl_a", "a320", "b737"] as const;
+const KEYS = ["atpl-a", "ppl-a", "a320", "b737"] as const;
 
 const OUTLINES = {
-  atpl_a: GraphicAirplaneTecnamP2006tSide,
-  ppl_a: GraphicAirplaneCessna172Side,
+  "atpl-a": GraphicAirplaneTecnamP2006tSide,
+  "ppl-a": GraphicAirplaneCessna172Side,
   a320: GraphicAirplaneAirbus320Side,
   b737: GraphicAirplaneBoeing737Side,
 } as const;

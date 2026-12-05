@@ -26,7 +26,7 @@ export const ElementsQuestionAnnexViewerStory: Story = () => {
         </label>
         <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-rule">
           <QuestionAnnexViewer
-            href="/content/annexes/atpl_a/APIJ.svg"
+            href="/content/annexes/atpl-a/APIJ.svg"
             width={1285}
             height={1540}
             editable={editable}

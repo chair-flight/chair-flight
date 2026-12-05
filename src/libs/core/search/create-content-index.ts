@@ -37,8 +37,8 @@ const PAGES = {
 } as const;
 
 const BANK_PAGES = {
-  atpl_a: ["subjects", "tests", "create-test", "learning-objectives"],
-  ppl_a: ["subjects", "tests", "create-test", "learning-objectives"],
+  "atpl-a": ["subjects", "tests", "create-test", "learning-objectives"],
+  "ppl-a": ["subjects", "tests", "create-test", "learning-objectives"],
   a320: ["chapters", "tests", "create-test"],
   b737: ["chapters", "tests", "create-test"],
 } as const;
@@ -116,7 +116,7 @@ const createChapterEntries = (
       info: `${bank.shortTitle} · Chapter`,
       text: chapter.title,
       href:
-        bank.id === "atpl_a" || bank.id === "ppl_a"
+        bank.id === "atpl-a" || bank.id === "ppl-a"
           ? `/question-banks/${bank.id}/subjects/${chapter.subject}/${chapter.id.split(".")[1]}`
           : `/question-banks/${bank.id}/chapters/${chapter.id}`,
       searchText: `${chapter.id} ${chapter.title}`.toLowerCase(),
@@ -158,7 +158,7 @@ export const createContentIndex = (
       ...bank.learningObjectives
         .filter(
           (objective) =>
-            bank.id !== "atpl_a" || !bank.subjectsMap.has(objective.id),
+            bank.id !== "atpl-a" || !bank.subjectsMap.has(objective.id),
         )
         .map((objective) => ({
           type: "learning-objective" as const,

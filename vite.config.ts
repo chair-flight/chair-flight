@@ -25,14 +25,14 @@ const blogPostPages = readdirSync("content/blog")
 	.map((folder) => ({ path: `/blog/${folder}` }));
 
 const questionBankPages = [
-	...["atpl_a", "ppl_a", "b737", "a320"].flatMap((bank) => [
+	...["atpl-a", "ppl-a", "b737", "a320"].flatMap((bank) => [
 		{ path: `/question-banks/${bank}` },
 		{ path: `/question-banks/${bank}/tests/new` },
 	]),
 	...["a320", "b737"].map((bank) => ({
 		path: `/question-banks/${bank}/chapters`,
 	})),
-	...["atpl_a", "ppl_a"].flatMap((bank) => [
+	...["atpl-a", "ppl-a"].flatMap((bank) => [
 		{ path: `/question-banks/${bank}/subjects` },
 		{ path: `/question-banks/${bank}/learning-objectives` },
 	]),

@@ -15,10 +15,10 @@ import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
-const getAtplLearningObjectivesPageData = createServerFn({ method: "GET" })
+const getPplLearningObjectivesPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
-    const qb = await QuestionBanks.get("atpl_a");
+    const qb = await QuestionBanks.get("ppl-a");
     const { learningObjectives } = qb;
     if (learningObjectives.length === 0) throw notFound();
     const questionCounts = getLearningObjectiveQuestionCounts(
@@ -42,18 +42,18 @@ const getAtplLearningObjectivesPageData = createServerFn({ method: "GET" })
         {
           label: shortTitle,
           link: {
-            to: "/question-banks/atpl_a" as const,
+            to: "/question-banks/ppl-a" as const,
           },
         },
         { label: "Learning Objectives" },
       ],
       omniSearch: {
-        scope: "atpl_a",
+        scope: "ppl-a",
       } satisfies StaticDataRouteOption["omniSearch"],
     };
   });
 
-const AtplLearningObjectivesPage: FC = () => {
+const PplLearningObjectivesPage: FC = () => {
   const navigate = Route.useNavigate();
   const { q = "" } = Route.useSearch();
   const { items, courses, breadcrumbs } = Route.useLoaderData();
@@ -131,15 +131,15 @@ const AtplLearningObjectivesPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/learning-objectives",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/learning-objectives",
 )({
-  component: AtplLearningObjectivesPage,
+  component: PplLearningObjectivesPage,
   validateSearch: z.object({ q: z.optional(z.string()) }),
-  loader: () => getAtplLearningObjectivesPageData(),
+  loader: () => getPplLearningObjectivesPageData(),
   head: ({ loaderData }) =>
     buildPageHead({
       title: `Learning objectives · ${loaderData?.title}`,
       description: loaderData?.description,
-      path: "/question-banks/atpl_a/learning-objectives",
+      path: "/question-banks/ppl-a/learning-objectives",
     }),
 });

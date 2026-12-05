@@ -62,7 +62,7 @@ const createTest = (
     id: "story-test",
     title: "general navigation",
     mode: "exam",
-    questionBank: "atpl_a",
+    questionBank: "atpl-a",
     status: "started",
     createdAtEpochMs: Date.UTC(2026, 9, 4, 9, 30),
     startedAtEpochMs: Date.UTC(2026, 9, 4, 9, 31),

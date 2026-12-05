@@ -18,7 +18,7 @@ type Edit = {
 
 const writeMode = process.argv.includes("--write");
 const onlyFile = process.argv.find((argument) => argument.endsWith(".yaml"));
-const questionsDirectory = "content/question-bank-atpl_a/questions";
+const questionsDirectory = "content/question-bank-atpl-a/questions";
 const NUMBER = /((?:(?<![\w.)}])-)?\d+(?:\.\d+)?)/;
 const MACRO_REFERENCE = /\{\{(macro\d*)\}\}/g;
 const BOLD_ANSWER = "\\*\\*\\{\\{(\\w+)\\}\\}(?: ?([^*{}]+?))?\\*\\*";

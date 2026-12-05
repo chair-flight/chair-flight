@@ -7,10 +7,10 @@ import { searchQuestions } from "../../../libs/core/search/search-questions";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { cacheUntilNextBuild } from "../../-utils/http-responses";
 
-const getPplChapterData = createServerFn({ method: "GET" })
+const getAtplChapterData = createServerFn({ method: "GET" })
   .validator(z.object({ subject: z.string(), chapter: z.string() }))
   .handler(async ({ data }) => {
-    const index = await QuestionBanks.get("ppl_a");
+    const index = await QuestionBanks.get("atpl-a");
     const chapter = index.chapters.find(
       (c) => c.subject === data.subject && c.id.endsWith(`.${data.chapter}`),
     );
@@ -40,17 +40,17 @@ const getPplChapterData = createServerFn({ method: "GET" })
       breadcrumbs: [
         {
           label: index.shortTitle,
-          link: { to: "/question-banks/ppl_a" as const },
+          link: { to: "/question-banks/atpl-a" as const },
         },
         {
           label: "Subjects",
-          link: { to: "/question-banks/ppl_a/subjects" as const },
+          link: { to: "/question-banks/atpl-a/subjects" as const },
         },
         {
           label: data.subject,
           mono: true,
           link: {
-            to: "/question-banks/ppl_a/subjects/$subject" as const,
+            to: "/question-banks/atpl-a/subjects/$subject" as const,
             params: { subject: data.subject },
           },
         },
@@ -65,7 +65,7 @@ const getPplChapterData = createServerFn({ method: "GET" })
 const QUESTIONS_CACHE: Record<
   string,
   {
-    data: Awaited<ReturnType<typeof getPplChapterData>>;
+    data: Awaited<ReturnType<typeof getAtplChapterData>>;
     index: {
       id: string;
       tags: string[];
@@ -76,9 +76,9 @@ const QUESTIONS_CACHE: Record<
 > = {};
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/$chapter",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter",
 )({
-  staticData: { omniSearch: { scope: "ppl_a" } },
+  staticData: { omniSearch: { scope: "atpl-a" } },
   validateSearch: z.object({
     q: z.catch(z.optional(z.coerce.string()), undefined),
     tags: z.catch(z.optional(z.string()), undefined),
@@ -88,7 +88,7 @@ export const Route = createFileRoute(
     const isServer = import.meta.env.SSR;
     const key = `${params.subject}.${params.chapter}`;
     const cached = isServer ? undefined : QUESTIONS_CACHE[key];
-    const data = cached?.data ?? (await getPplChapterData({ data: params }));
+    const data = cached?.data ?? (await getAtplChapterData({ data: params }));
 
     QUESTIONS_CACHE[key] = {
       data: data,

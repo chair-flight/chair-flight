@@ -22,7 +22,7 @@ const searchSchema = z.object({
 });
 
 const chapterRoute = getRouteApi(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/subjects/$subject/$chapter",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter",
 );
 
 const AtplChapterQuestionViewerPage: FC = () => {
@@ -33,7 +33,7 @@ const AtplChapterQuestionViewerPage: FC = () => {
   const navigate = Route.useNavigate();
 
   const visibleQuestionViewer = {
-    questionBank: "atpl_a" as const,
+    questionBank: "atpl-a" as const,
     contentChapter: id,
     questions: visibleQuestions.map(({ question }) => question),
     learningObjectives,
@@ -44,7 +44,7 @@ const AtplChapterQuestionViewerPage: FC = () => {
 
   const exit = () => {
     navigate({
-      to: "/question-banks/atpl_a/subjects/$subject/$chapter",
+      to: "/question-banks/atpl-a/subjects/$subject/$chapter",
       params: { subject, chapter },
       search: { q, tags },
     });
@@ -130,7 +130,7 @@ const AtplChapterQuestionViewerPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/subjects/$subject/$chapter/question-viewer",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer",
 )({
   component: AtplChapterQuestionViewerPage,
   validateSearch: searchSchema,
@@ -148,7 +148,7 @@ export const Route = createFileRoute(
 
     if (!initialQuestion) {
       throw redirect({
-        to: "/question-banks/atpl_a/subjects/$subject/$chapter",
+        to: "/question-banks/atpl-a/subjects/$subject/$chapter",
         params,
         search: deps,
         replace: true,
@@ -161,6 +161,6 @@ export const Route = createFileRoute(
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/atpl_a/subjects/${params.subject}/${params.chapter}/question-viewer`,
+      path: `/question-banks/atpl-a/subjects/${params.subject}/${params.chapter}/question-viewer`,
     }),
 });

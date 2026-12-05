@@ -5,7 +5,7 @@ import * as YAML from "yaml";
 
 const CENTRAL_DIRECTORY_ENTRY = 0x02014b50;
 const EXTERNAL_FOLDER = process.argv[2] ?? ".external";
-const OUTPUT_FOLDER = "content/question-bank-atpl_a/learning-objectives";
+const OUTPUT_FOLDER = "content/question-bank-atpl-a/learning-objectives";
 
 const COURSE_COLUMNS = {
   "ATPL(A)": "ATPL_A",
@@ -730,7 +730,7 @@ const rowsByVersion = versions.map((_version, index) => {
 });
 
 await fs.mkdir(OUTPUT_FOLDER, { recursive: true });
-const subjectConfigFile = "content/question-bank-atpl_a/metadata.yaml";
+const subjectConfigFile = "content/question-bank-atpl-a/metadata.yaml";
 const subjectConfig = YAML.parse(
   await fs.readFile(subjectConfigFile, "utf-8").catch(() => "{}"),
 ) as object;

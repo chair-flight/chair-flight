@@ -26,8 +26,8 @@ const getHomePageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
     const questionBanks = await Promise.all([
-      QuestionBanks.get("ppl_a"),
-      QuestionBanks.get("atpl_a"),
+      QuestionBanks.get("ppl-a"),
+      QuestionBanks.get("atpl-a"),
       QuestionBanks.get("a320"),
       QuestionBanks.get("b737"),
     ]);
@@ -239,10 +239,10 @@ const HomePage: FC = () => {
                   <h3>Question Banks</h3>
                   <ul>
                     <li>
-                      <Link to="/question-banks/atpl_a">ATPL</Link>
+                      <Link to="/question-banks/atpl-a">ATPL</Link>
                     </li>
                     <li>
-                      <Link to="/question-banks/ppl_a">PPL</Link>
+                      <Link to="/question-banks/ppl-a">PPL</Link>
                     </li>
                     <li>
                       <Link to="/question-banks/a320">A320</Link>

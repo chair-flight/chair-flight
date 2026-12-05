@@ -3,18 +3,18 @@ import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { PublicHeader } from "../../../libs/ui/components/base/public-header";
-import { ContentNavigationForPplA } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
+import { ContentNavigationForAtplA } from "../../../libs/ui/components/elements/content-navigation-for-atpl-a";
 import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
-import type { PplAContentNavigationSubjectId } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
+import type { AtplAContentNavigationSubjectId } from "../../../libs/ui/components/elements/content-navigation-for-atpl-a";
 
-const getPplSubjectsPageData = createServerFn({ method: "GET" })
+const getAtplSubjectsPageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
-    const index = await QuestionBanks.get("ppl_a");
+    const index = await QuestionBanks.get("atpl-a");
     return {
       title: index.title,
       description: index.description,
@@ -28,17 +28,17 @@ const getPplSubjectsPageData = createServerFn({ method: "GET" })
       breadcrumbs: [
         {
           label: index.shortTitle,
-          link: { to: "/question-banks/ppl_a" as const },
+          link: { to: "/question-banks/atpl-a" as const },
         },
         { label: "Subjects" },
       ],
       omniSearch: {
-        scope: "ppl_a",
+        scope: "atpl-a",
       } satisfies StaticDataRouteOption["omniSearch"],
     };
   });
 
-const PplSubjectsPage: FC = () => {
+const AtplSubjectsPage: FC = () => {
   const { subjects, breadcrumbs } = Route.useLoaderData();
 
   return (
@@ -77,13 +77,13 @@ const PplSubjectsPage: FC = () => {
             >
               Subjects
             </h1>
-            <ContentNavigationForPplA
+            <ContentNavigationForAtplA
               chapters={subjects.map((subject) => ({
-                id: subject.id as PplAContentNavigationSubjectId,
+                id: subject.id as AtplAContentNavigationSubjectId,
                 label: subject.title,
                 numberOfQuestions: subject.numberOfQuestions,
                 to: {
-                  to: "/question-banks/ppl_a/subjects/$subject",
+                  to: "/question-banks/atpl-a/subjects/$subject",
                   params: { subject: subject.id },
                 },
               }))}
@@ -96,14 +96,14 @@ const PplSubjectsPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/",
 )({
-  component: PplSubjectsPage,
-  loader: () => getPplSubjectsPageData(),
+  component: AtplSubjectsPage,
+  loader: () => getAtplSubjectsPageData(),
   head: ({ loaderData }) =>
     buildPageHead({
       title: `Subjects · ${loaderData?.title} · Chair Flight`,
       description: loaderData?.description,
-      path: "/question-banks/ppl_a/subjects",
+      path: "/question-banks/atpl-a/subjects",
     }),
 });

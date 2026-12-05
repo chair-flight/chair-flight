@@ -13,7 +13,7 @@ const OPTIONS = [
 
 const ANNEX: QuestionAnnex = {
   id: "annotated",
-  href: "/content/annexes/atpl_a/APIJ.svg",
+  href: "/content/annexes/atpl-a/APIJ.svg",
   width: 1285,
   height: 1540,
   annotations: [

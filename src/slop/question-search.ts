@@ -7,7 +7,7 @@ const dbPath = `${externalDir}/question-search.sqlite`;
 const externalBankDir = `${externalDir}/other-banks/question-bank-atpl`;
 const seenWindowStart = "2025-11-22";
 const oldBanks = ["atpl", "a320", "b737"];
-const contentBanks = ["atpl_a", "ppl_a", "a320", "b737"];
+const contentBanks = ["atpl-a", "ppl-a", "a320", "b737"];
 
 const stopWords = new Set(
   "the a an of in on at to is are was were be been by for from with as and or not no that this these those it its which what when where who whom how than then there their they them can may must shall will would should could does do did has have had into onto over under about between during after before above below up down out off if any all each both more most other some such only own same so too very also its their".split(
@@ -236,7 +236,7 @@ const loadExternalQuestions = (): Row[] =>
     });
 
 const loadLearningObjectives = (): Row[] => {
-  const dir = "content/question-bank-atpl_a/learning-objectives";
+  const dir = "content/question-bank-atpl-a/learning-objectives";
   const latest = readdirSync(dir)
     .filter((file) => /^v\d+\.yaml$/.test(file))
     .sort(
@@ -249,7 +249,7 @@ const loadLearningObjectives = (): Row[] => {
   return learningObjectives.map(
     (item): Row => ({
       src: "lo",
-      bank: "atpl_a",
+      bank: "atpl-a",
       id: item.id,
       chapter: chapterOf(item.id),
       los: item.id,

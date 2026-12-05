@@ -1,8 +1,8 @@
 import { z } from "zod/mini";
 
 export const questionBankNameSchema = z.enum([
-  "atpl_a",
-  "ppl_a",
+  "atpl-a",
+  "ppl-a",
   "b737",
   "a320",
 ]);

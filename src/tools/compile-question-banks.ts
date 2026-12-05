@@ -10,7 +10,7 @@ import { questionBankRawMetadataSchema } from "../libs/schemas/content/question-
 import { questionBankRawQuestionSchema } from "../libs/schemas/content/question-bank-raw-question.ts";
 import type { QuestionBankFile } from "../libs/schemas/content/question-bank-file.ts";
 
-const QUESTION_BANK_NAMES = ["atpl_a", "ppl_a", "b737", "a320"];
+const QUESTION_BANK_NAMES = ["atpl-a", "ppl-a", "b737", "a320"];
 
 export const compileQuestionBanks = async () => {
   await Promise.all(
@@ -67,7 +67,7 @@ export const compileQuestionBanks = async () => {
       const learningObjectives = learningObjectiveRevisions.filter(
         (revision) => {
           const isCurrentVersion = revision.version === currentVersion;
-          const isAeroplaneOnlyBank = questionBank === "atpl_a";
+          const isAeroplaneOnlyBank = questionBank === "atpl-a";
           const isAeroplane = revision.courses.some((c) => c.endsWith("_A"));
           return isCurrentVersion && (!isAeroplaneOnlyBank || isAeroplane);
         },

@@ -32,7 +32,7 @@ const TAG_FILTERS = [
 ];
 
 const chapterRoute = getRouteApi(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/subjects/$subject/$chapter",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter",
 );
 
 const AtplChapterPage: FC = () => {
@@ -123,7 +123,7 @@ const AtplChapterPage: FC = () => {
             </h1>
             <div className="hidden gap-2 md:flex">
               <ButtonLink
-                to="/question-banks/atpl_a/subjects/$subject/$chapter/question-viewer"
+                to="/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer"
                 params={{ subject, chapter }}
                 search={search}
                 disabled={data.questions.length === 0}
@@ -210,7 +210,7 @@ const AtplChapterPage: FC = () => {
                 answer: question.previews[variant - 1]?.answer ?? "",
                 numberOfVariants: question.numberOfVariants,
                 link: linkOptions({
-                  to: "/question-banks/atpl_a/subjects/$subject/$chapter/question-viewer",
+                  to: "/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer",
                   params: { subject, chapter },
                   search: {
                     ...search,
@@ -233,7 +233,7 @@ const AtplChapterPage: FC = () => {
             label: "Practice questions",
             icon: PracticeQuestionsIcon,
             link: {
-              to: "/question-banks/atpl_a/subjects/$subject/$chapter/question-viewer",
+              to: "/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer",
               params: { subject, chapter },
               search: search,
             },
@@ -260,7 +260,7 @@ const AtplChapterPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/subjects/$subject/$chapter/",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/",
 )({
   component: AtplChapterPage,
   validateSearch: z.object({
@@ -296,6 +296,6 @@ export const Route = createFileRoute(
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/atpl_a/subjects/${params.subject}/${params.chapter}`,
+      path: `/question-banks/atpl-a/subjects/${params.subject}/${params.chapter}`,
     }),
 });

@@ -6,7 +6,7 @@ import type { Story } from "../../../libs/ui/types/story";
 const ANNEXES: QuestionAnnex[] = [
   {
     id: "annotated",
-    href: "/content/annexes/atpl_a/APIJ.svg",
+    href: "/content/annexes/atpl-a/APIJ.svg",
     width: 1285,
     height: 1540,
     annotations: [
@@ -16,7 +16,7 @@ const ANNEXES: QuestionAnnex[] = [
   },
   {
     id: "plain",
-    href: "/content/annexes/atpl_a/APIJ.svg",
+    href: "/content/annexes/atpl-a/APIJ.svg",
     width: 1285,
     height: 1540,
     annotations: [],

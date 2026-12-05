@@ -31,7 +31,7 @@ const EXAM_QUESTIONS = 40;
 const startEasaTest = createServerFn({ method: "POST" })
   .validator(
     z.object({
-      questionBank: z.enum(["atpl_a", "ppl_a"]),
+      questionBank: z.enum(["atpl-a", "ppl-a"]),
       mode: z.enum(["study", "exam"]),
       subject: z.string().check(z.minLength(1)),
       learningObjectiveIds: z
@@ -421,7 +421,7 @@ const getNewTestPageData = createServerFn({ method: "GET" })
 type NewTestPageData = Awaited<ReturnType<typeof getNewTestPageData>>;
 
 const EasaCreateTestPage: FC<{
-  questionBank: "atpl_a" | "ppl_a";
+  questionBank: "atpl-a" | "ppl-a";
   subjects: Extract<NewTestPageData, { kind: "easa" }>["subjects"];
   addNewTest: (test: Test) => void;
 }> = ({ questionBank, subjects, addNewTest }) => {

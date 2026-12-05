@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { PublicHeader } from "../../../libs/ui/components/base/public-header";
-import { getPplASubjectIcon } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
+import { getAtplASubjectIcon } from "../../../libs/ui/components/elements/content-navigation-for-atpl-a";
 import { ChevronLeftIcon } from "../../../libs/ui/components/icons/chevron-left-icon";
 import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
@@ -12,10 +12,10 @@ import { cacheUntilNextBuild } from "../../-utils/http-responses";
 import type { StaticDataRouteOption } from "@tanstack/react-router";
 import type { FC } from "react";
 
-const getPplSubjectPageData = createServerFn({ method: "GET" })
+const getAtplSubjectPageData = createServerFn({ method: "GET" })
   .validator(z.object({ subject: z.string() }))
   .handler(async ({ data }) => {
-    const index = await QuestionBanks.get("ppl_a");
+    const index = await QuestionBanks.get("atpl-a");
     const subject = index.subjectsMap.get(data.subject);
     if (!subject) throw notFound();
 
@@ -44,23 +44,23 @@ const getPplSubjectPageData = createServerFn({ method: "GET" })
       breadcrumbs: [
         {
           label: index.shortTitle,
-          link: { to: "/question-banks/ppl_a" as const },
+          link: { to: "/question-banks/atpl-a" as const },
         },
         {
           label: "Subjects",
-          link: { to: "/question-banks/ppl_a/subjects" as const },
+          link: { to: "/question-banks/atpl-a/subjects" as const },
         },
         { label: subject.id, mono: true },
       ],
       omniSearch: {
-        scope: "ppl_a",
+        scope: "atpl-a",
       } satisfies StaticDataRouteOption["omniSearch"],
     });
   });
 
-const PplSubjectPage: FC = () => {
+const AtplSubjectPage: FC = () => {
   const data = Route.useLoaderData();
-  const SubjectGraphic = getPplASubjectIcon(data.id);
+  const SubjectGraphic = getAtplASubjectIcon(data.id);
 
   return (
     <div
@@ -90,7 +90,7 @@ const PplSubjectPage: FC = () => {
           )}
         >
           <Link
-            to="/question-banks/ppl_a/subjects"
+            to="/question-banks/atpl-a/subjects"
             className={cn(
               "flex items-center gap-1 self-start text-sm text-muted",
               "no-underline hover:text-accent",
@@ -136,7 +136,7 @@ const PplSubjectPage: FC = () => {
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <Link
-                    to="/question-banks/ppl_a/subjects/$subject/$chapter"
+                    to="/question-banks/atpl-a/subjects/$subject/$chapter"
                     params={{ subject: data.id, chapter: chapter.param }}
                     className={cn(
                       "truncate text-sm font-semibold text-ink no-underline",
@@ -160,14 +160,14 @@ const PplSubjectPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/",
+  "/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/subjects/$subject/",
 )({
-  component: PplSubjectPage,
+  component: AtplSubjectPage,
   remountDeps: ({ params }) => params,
-  loader: ({ params }) => getPplSubjectPageData({ data: params }),
+  loader: ({ params }) => getAtplSubjectPageData({ data: params }),
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${loaderData?.title ?? params.subject} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/ppl_a/subjects/${params.subject}`,
+      path: `/question-banks/atpl-a/subjects/${params.subject}`,
     }),
 });

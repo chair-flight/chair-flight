@@ -22,7 +22,7 @@ const searchSchema = z.object({
 });
 
 const chapterRoute = getRouteApi(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/$chapter",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter",
 );
 
 const PplChapterQuestionViewerPage: FC = () => {
@@ -33,7 +33,7 @@ const PplChapterQuestionViewerPage: FC = () => {
   const navigate = Route.useNavigate();
 
   const visibleQuestionViewer = {
-    questionBank: "ppl_a" as const,
+    questionBank: "ppl-a" as const,
     contentChapter: id,
     questions: visibleQuestions.map(({ question }) => question),
     learningObjectives,
@@ -44,7 +44,7 @@ const PplChapterQuestionViewerPage: FC = () => {
 
   const exit = () => {
     navigate({
-      to: "/question-banks/ppl_a/subjects/$subject/$chapter",
+      to: "/question-banks/ppl-a/subjects/$subject/$chapter",
       params: { subject, chapter },
       search: { q, tags },
     });
@@ -130,7 +130,7 @@ const PplChapterQuestionViewerPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/$chapter/question-viewer",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer",
 )({
   component: PplChapterQuestionViewerPage,
   validateSearch: searchSchema,
@@ -148,7 +148,7 @@ export const Route = createFileRoute(
 
     if (!initialQuestion) {
       throw redirect({
-        to: "/question-banks/ppl_a/subjects/$subject/$chapter",
+        to: "/question-banks/ppl-a/subjects/$subject/$chapter",
         params,
         search: deps,
         replace: true,
@@ -161,6 +161,6 @@ export const Route = createFileRoute(
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/ppl_a/subjects/${params.subject}/${params.chapter}/question-viewer`,
+      path: `/question-banks/ppl-a/subjects/${params.subject}/${params.chapter}/question-viewer`,
     }),
 });

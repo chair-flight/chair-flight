@@ -32,7 +32,7 @@ const TAG_FILTERS = [
 ];
 
 const chapterRoute = getRouteApi(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/$chapter",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter",
 );
 
 const PplChapterPage: FC = () => {
@@ -123,7 +123,7 @@ const PplChapterPage: FC = () => {
             </h1>
             <div className="hidden gap-2 md:flex">
               <ButtonLink
-                to="/question-banks/ppl_a/subjects/$subject/$chapter/question-viewer"
+                to="/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer"
                 params={{ subject, chapter }}
                 search={search}
                 disabled={data.questions.length === 0}
@@ -210,7 +210,7 @@ const PplChapterPage: FC = () => {
                 answer: question.previews[variant - 1]?.answer ?? "",
                 numberOfVariants: question.numberOfVariants,
                 link: linkOptions({
-                  to: "/question-banks/ppl_a/subjects/$subject/$chapter/question-viewer",
+                  to: "/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer",
                   params: { subject, chapter },
                   search: {
                     ...search,
@@ -233,7 +233,7 @@ const PplChapterPage: FC = () => {
             label: "Practice questions",
             icon: PracticeQuestionsIcon,
             link: {
-              to: "/question-banks/ppl_a/subjects/$subject/$chapter/question-viewer",
+              to: "/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer",
               params: { subject, chapter },
               search: search,
             },
@@ -260,7 +260,7 @@ const PplChapterPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-ppl_a)/question-banks/ppl_a/subjects/$subject/$chapter/",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/",
 )({
   component: PplChapterPage,
   validateSearch: z.object({
@@ -296,6 +296,6 @@ export const Route = createFileRoute(
   head: ({ loaderData, params }) =>
     buildPageHead({
       title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/ppl_a/subjects/${params.subject}/${params.chapter}`,
+      path: `/question-banks/ppl-a/subjects/${params.subject}/${params.chapter}`,
     }),
 });

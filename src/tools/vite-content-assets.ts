@@ -11,7 +11,7 @@ const IMAGE_TYPES: Record<string, string> = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
 };
-const BANK_FOLDER_MATCH = /^question-bank-[a-z0-9_]+$/;
+const BANK_FOLDER_MATCH = /^question-bank-[a-z0-9-]+$/;
 const BANK_SOURCE_MATCH = /^content[/\\]question-bank-.*\.yaml$/;
 const BLOG_SOURCE_MATCH = /^content[/\\]blog[/\\]/;
 

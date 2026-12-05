@@ -14,8 +14,8 @@ import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import type { FC, MouseEvent } from "react";
 
 const SCOPE_LABELS = {
-  atpl_a: "ATPL",
-  ppl_a: "PPL",
+  "atpl-a": "ATPL",
+  "ppl-a": "PPL",
   a320: "A320",
   b737: "B737",
 } as const;

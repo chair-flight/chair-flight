@@ -49,7 +49,7 @@ const getQuestionPageData = createServerFn({ method: "GET" })
       shortTitle: index.shortTitle,
       questionViewer: {
         questionBank,
-        contentChapter: questionBank === "ppl_a" ? subject.id : chapter.id,
+        contentChapter: questionBank === "ppl-a" ? subject.id : chapter.id,
         questions: [question],
         learningObjectives,
         annexes,

@@ -24,7 +24,7 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     if (!import.meta.env.DEV) throw notFound();
     const indexes = await Promise.all(
-      (["atpl_a", "b737", "a320", "ppl_a"] as const).map(
+      (["atpl-a", "b737", "a320", "ppl-a"] as const).map(
         async (questionBank) => {
           const index = await QuestionBanks.get(questionBank);
           return { questionBank, index };
@@ -56,7 +56,7 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
     });
     const firstMatch = entries.find(({ match }) => match)?.match;
     return {
-      questionBank: firstMatch?.questionBank ?? ("atpl_a" as const),
+      questionBank: firstMatch?.questionBank ?? ("atpl-a" as const),
       questions: found,
       missing: entries
         .filter(({ match }) => !match)

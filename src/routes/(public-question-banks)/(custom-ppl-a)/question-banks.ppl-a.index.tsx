@@ -9,7 +9,7 @@ import { CreateNewTestIcon } from "../../../libs/ui/components/icons/create-new-
 import { LearningObjectiveIcon } from "../../../libs/ui/components/icons/learning-objective-icon";
 import { MyTestsIcon } from "../../../libs/ui/components/icons/my-tests-icon";
 import { SubjectsIcon } from "../../../libs/ui/components/icons/subjects-icon";
-import { GraphicAirplaneTecnamP2006tSide } from "../../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
+import { GraphicAirplaneCessna172Side } from "../../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { PageBackground1 } from "../../../libs/ui/components/outlines/page-background-1";
 import { cn } from "../../../libs/ui/utils/cn";
 import { buildPageHead } from "../../-utils/build-page-head";
@@ -18,22 +18,22 @@ import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
 
-const getAtplHomePageData = createServerFn({ method: "GET" })
+const getPplHomePageData = createServerFn({ method: "GET" })
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
-    const index = await QuestionBanks.get("atpl_a");
+    const index = await QuestionBanks.get("ppl-a");
     return {
       shortTitle: index.shortTitle,
       subtitle: index.subtitle,
       title: index.title,
       description: index.description,
       omniSearch: {
-        scope: "atpl_a",
+        scope: "ppl-a",
       } satisfies StaticDataRouteOption["omniSearch"],
     };
   });
 
-const AtplHomePage: FC = () => {
+const PplHomePage: FC = () => {
   const { shortTitle, subtitle } = Route.useLoaderData();
 
   return (
@@ -60,7 +60,7 @@ const AtplHomePage: FC = () => {
         )}
       >
         <div className="mb-4 flex flex-col items-center gap-4 text-center">
-          <GraphicAirplaneTecnamP2006tSide
+          <GraphicAirplaneCessna172Side
             className={cn(
               "aspect-1020/410 w-full text-accent",
               "**:stroke-[1.25px] **:[vector-effect:non-scaling-stroke]",
@@ -72,7 +72,7 @@ const AtplHomePage: FC = () => {
         </div>
         <ButtonLink
           to="/question-banks/$questionBank/tests/new"
-          params={{ questionBank: "atpl_a" }}
+          params={{ questionBank: "ppl-a" }}
           variant="primary"
           size="large"
         >
@@ -80,23 +80,20 @@ const AtplHomePage: FC = () => {
           New test
         </ButtonLink>
         <div className="grid grid-cols-2 gap-2">
-          <ButtonLink to="/question-banks/atpl_a/subjects" size="large">
+          <ButtonLink to="/question-banks/ppl-a/subjects" size="large">
             <SubjectsIcon size={20} />
             Subjects
           </ButtonLink>
           <ButtonLink
             to="/question-banks/$questionBank/tests"
-            params={{ questionBank: "atpl_a" }}
+            params={{ questionBank: "ppl-a" }}
             size="large"
           >
             <MyTestsIcon size={20} />
             Tests
           </ButtonLink>
         </div>
-        <ButtonLink
-          to="/question-banks/atpl_a/learning-objectives"
-          size="large"
-        >
+        <ButtonLink to="/question-banks/ppl-a/learning-objectives" size="large">
           <LearningObjectiveIcon size={20} />
           Learning objectives
         </ButtonLink>
@@ -114,14 +111,14 @@ const AtplHomePage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(custom-atpl_a)/question-banks/atpl_a/",
+  "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/",
 )({
-  component: AtplHomePage,
-  loader: () => getAtplHomePageData(),
+  component: PplHomePage,
+  loader: () => getPplHomePageData(),
   head: ({ loaderData }) =>
     buildPageHead({
       title: `${loaderData?.title} · Chair Flight`,
       description: loaderData?.description,
-      path: "/question-banks/atpl_a",
+      path: "/question-banks/ppl-a",
     }),
 });
