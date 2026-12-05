@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { getTestScore } from "../../../libs/core/tests/get-test-score";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { Modal } from "../../../libs/ui/components/base/modal";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { QuestionViewer } from "../../../libs/ui/components/elements/question-viewer";
@@ -12,7 +12,7 @@ import { useTestAnnex } from "../../-hooks/use-test-annex";
 import { buildPageHead } from "../../-utils/build-page-head";
 import { getTestsPageData } from "./question-banks.$questionBank.tests.index";
 import type { ComponentProps, FC } from "react";
-import type { Test } from "../../../libs/schemas/app/test";
+import type { Test } from "../../../libs/schemas/tests/test";
 
 type ReviewNavigation = NonNullable<
   ComponentProps<typeof QuestionViewer>["navigation"]

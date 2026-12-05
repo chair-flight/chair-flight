@@ -17,7 +17,7 @@ import { UndoIcon } from "../icons/undo-icon";
 import { ZoomInIcon } from "../icons/zoom-in-icon";
 import { ZoomOutIcon } from "../icons/zoom-out-icon";
 import type { FC } from "react";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../schemas/content/question-bank-raw-question-annex-annotation";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 
 type Tool = "hand" | "pencil" | "line" | "circle";
 

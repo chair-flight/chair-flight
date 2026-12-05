@@ -1,9 +1,9 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
 import { createTestQuestion } from "./create-test-question.ts";
 import type { QuestionAnnex } from "../../schemas/app/question-annex.ts";
-import type { Test } from "../../schemas/app/test.ts";
-import type { QuestionBankName } from "../../schemas/content/question-bank-name.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
+import type { QuestionBankName } from "../../schemas/question-bank-raw/question-bank-name.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
+import type { Test } from "../../schemas/tests/test.ts";
 
 export const createTest = ({
   questionBank,

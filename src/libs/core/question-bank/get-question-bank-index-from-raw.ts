@@ -1,7 +1,7 @@
 import { generateQuestionPreviews } from "../question-generation/generate-question-previews.ts";
 import { resolveQuestionTemplates } from "./resolve-question-templates.ts";
-import type { QuestionBankIndex } from "../../schemas/app/question-bank-index.ts";
-import type { QuestionBankFile } from "../../schemas/content/question-bank-file.ts";
+import type { QuestionBankIndex } from "../../schemas/question-bank-index/question-bank-index.ts";
+import type { QuestionBankFile } from "../../schemas/question-bank-raw/question-bank-file.ts";
 
 export const getQuestionBankIndexFromRaw = (
   file: QuestionBankFile,

@@ -1,8 +1,8 @@
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../content/question-bank-name.ts";
-import { questionAnnexSchema } from "./question-annex.ts";
-import type { QuestionBankName } from "../content/question-bank-name.ts";
-import type { QuestionAnnex } from "./question-annex.ts";
+import { questionAnnexSchema } from "../app/question-annex.ts";
+import { questionBankNameSchema } from "../question-bank-raw/question-bank-name.ts";
+import type { QuestionAnnex } from "../app/question-annex.ts";
+import type { QuestionBankName } from "../question-bank-raw/question-bank-name.ts";
 
 export type Test = {
   id: string;

@@ -12,7 +12,7 @@ import { PageBackground1 } from "../../libs/ui/components/outlines/page-backgrou
 import { cn } from "../../libs/ui/utils/cn";
 import { useTestViewer } from "../-hooks/use-test-viewer";
 import type { FC } from "react";
-import type { Test } from "../../libs/schemas/app/test";
+import type { Test } from "../../libs/schemas/tests/test";
 
 export const TestAttempt: FC<{
   test: Test;

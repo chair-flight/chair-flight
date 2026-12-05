@@ -1,7 +1,7 @@
 import { countQuestionTemplateVariants } from "../question-bank/count-question-template-variants";
-import type { ContentSearchIndex } from "../../schemas/app/content-search-index";
-import type { QuestionBankIndex } from "../../schemas/app/question-bank-index";
-import type { BlogPost } from "../../schemas/content/blog-post";
+import type { BlogPost } from "../../schemas/blog/blog-post";
+import type { QuestionBankIndex } from "../../schemas/question-bank-index/question-bank-index";
+import type { ContentSearchIndex } from "../../schemas/search/content-search-index";
 
 const PAGES = {
   subjects: {

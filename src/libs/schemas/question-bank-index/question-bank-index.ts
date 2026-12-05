@@ -1,10 +1,10 @@
-import type { QuestionBankName } from "../content/question-bank-name.ts";
-import type { QuestionBankRawAnnex } from "../content/question-bank-raw-annex.ts";
-import type { QuestionBankRawChapter } from "../content/question-bank-raw-chapter.ts";
-import type { QuestionBankRawCourse } from "../content/question-bank-raw-course.ts";
-import type { QuestionBankRawLearningObjective } from "../content/question-bank-raw-learning-objective.ts";
-import type { QuestionBankRawQuestion } from "../content/question-bank-raw-question.ts";
-import type { QuestionBankRawSubject } from "../content/question-bank-raw-subject.ts";
+import type { QuestionBankName } from "../question-bank-raw/question-bank-name.ts";
+import type { QuestionBankRawAnnex } from "../question-bank-raw/question-bank-raw-annex.ts";
+import type { QuestionBankRawChapter } from "../question-bank-raw/question-bank-raw-chapter.ts";
+import type { QuestionBankRawCourse } from "../question-bank-raw/question-bank-raw-course.ts";
+import type { QuestionBankRawLearningObjective } from "../question-bank-raw/question-bank-raw-learning-objective.ts";
+import type { QuestionBankRawQuestion } from "../question-bank-raw/question-bank-raw-question.ts";
+import type { QuestionBankRawSubject } from "../question-bank-raw/question-bank-raw-subject.ts";
 
 export type QuestionBankSubject = QuestionBankRawSubject;
 export type QuestionBankChapter = QuestionBankRawChapter;

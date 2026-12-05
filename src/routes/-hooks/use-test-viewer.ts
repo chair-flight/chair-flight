@@ -5,7 +5,7 @@ import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
 import { useTestAnnex } from "./use-test-annex";
 import { useTestSession } from "./use-test-session";
-import type { Test } from "../../libs/schemas/app/test";
+import type { Test } from "../../libs/schemas/tests/test";
 
 type Tab = "info" | "navigation";
 

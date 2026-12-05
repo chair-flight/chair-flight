@@ -8,7 +8,7 @@ import { PageBackground1 } from "../../libs/ui/components/outlines/page-backgrou
 import { cn } from "../../libs/ui/utils/cn";
 import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
-import type { BlogPostSummary } from "../../libs/schemas/content/blog-post";
+import type { BlogPostSummary } from "../../libs/schemas/blog/blog-post";
 
 const BLOG_INDEX = import.meta.glob<BlogPostSummary[]>(
   "/generated/blog/index.json",

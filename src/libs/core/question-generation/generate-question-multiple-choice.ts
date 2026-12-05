@@ -5,7 +5,7 @@ import { generateQuestionMultipleChoiceFromTemplateOneTwo } from "./generate-que
 import { generateQuestionMultipleChoiceFromTemplateSimple } from "./generate-question-multiple-choice-from-template-simple.ts";
 import { generateQuestionMultipleChoiceFromTemplateTrueOrFalse } from "./generate-question-multiple-choice-from-template-true-or-false.ts";
 import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 export const generateQuestionMultipleChoice = (
   templateId: string,

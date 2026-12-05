@@ -3,7 +3,7 @@ import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
-import type { Test } from "../../libs/schemas/app/test";
+import type { Test } from "../../libs/schemas/tests/test";
 
 export const useTestSession = (
   test: Test,

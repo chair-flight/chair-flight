@@ -1,7 +1,7 @@
 import type {
   QuestionBankIndex,
   QuestionBankLearningObjective,
-} from "../../schemas/app/question-bank-index.ts";
+} from "../../schemas/question-bank-index/question-bank-index.ts";
 
 const cache = new WeakMap<QuestionBankIndex, Record<string, number>>();
 

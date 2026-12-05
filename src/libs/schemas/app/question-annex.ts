@@ -1,6 +1,6 @@
 import { z } from "zod/mini";
-import { questionBankRawQuestionAnnexAnnotationSchema } from "../content/question-bank-raw-question-annex-annotation.ts";
-import type { QuestionBankRawQuestionAnnexAnnotation } from "../content/question-bank-raw-question-annex-annotation.ts";
+import { questionBankRawQuestionAnnexAnnotationSchema } from "../question-bank-raw/question-bank-raw-question-annex-annotation.ts";
+import type { QuestionBankRawQuestionAnnexAnnotation } from "../question-bank-raw/question-bank-raw-question-annex-annotation.ts";
 
 export type QuestionAnnex = {
   id: string;

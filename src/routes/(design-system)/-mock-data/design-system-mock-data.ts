@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { Test } from "../../../libs/schemas/app/test";
+import type { Test } from "../../../libs/schemas/tests/test";
 import type { LearningObjectivesTable } from "../../../libs/ui/components/elements/learning-objectives-table";
 import type { TestMaker } from "../../../libs/ui/components/elements/test-maker";
 

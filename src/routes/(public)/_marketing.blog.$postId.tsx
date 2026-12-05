@@ -12,7 +12,7 @@ import { PageBackground1 } from "../../libs/ui/components/outlines/page-backgrou
 import { cn } from "../../libs/ui/utils/cn";
 import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
-import type { BlogPost } from "../../libs/schemas/content/blog-post";
+import type { BlogPost } from "../../libs/schemas/blog/blog-post";
 
 const ButtonLink = createLink(Button);
 

@@ -2,7 +2,7 @@ import { getEditDistance } from "./get-edit-distance";
 import type {
   ContentSearchIndex,
   ContentSearchResult,
-} from "../../schemas/app/content-search-index";
+} from "../../schemas/search/content-search-index";
 
 const vocabularies = new WeakMap<ContentSearchIndex, string[]>();
 

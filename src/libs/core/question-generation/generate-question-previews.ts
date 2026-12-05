@@ -1,6 +1,6 @@
 import { countQuestionTemplateVariants } from "../question-bank/count-question-template-variants.ts";
 import { generateQuestionMultipleChoice } from "./generate-question-multiple-choice.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 export const generateQuestionPreviews = (
   templates: QuestionBankRawQuestionTemplate[],

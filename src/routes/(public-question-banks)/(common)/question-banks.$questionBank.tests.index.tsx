@@ -8,13 +8,13 @@ import {
 import { getExamDeadline } from "../../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../../libs/core/tests/get-test-score";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { Button } from "../../../libs/ui/components/base/button";
 import { cn } from "../../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
-import type { Test } from "../../../libs/schemas/app/test";
+import type { Test } from "../../../libs/schemas/tests/test";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });
 

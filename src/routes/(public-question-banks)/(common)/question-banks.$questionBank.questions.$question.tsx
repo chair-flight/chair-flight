@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexIds } from "../../../libs/core/question-bank/get-question-annex-ids";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { Modal } from "../../../libs/ui/components/base/modal";
 import { QuestionExplanation } from "../../../libs/ui/components/base/question-explanation";
 import { QuestionLearningObjectivesTable } from "../../../libs/ui/components/base/question-learning-objectives-table";

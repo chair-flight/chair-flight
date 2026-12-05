@@ -3,8 +3,8 @@ import { countQuestionTemplateVariants } from "../question-bank/count-question-t
 import { isAnnexReferenced } from "../question-bank/is-annex-referenced.ts";
 import { generateQuestionMultipleChoice } from "../question-generation/generate-question-multiple-choice.ts";
 import type { QuestionAnnex } from "../../schemas/app/question-annex.ts";
-import type { Test } from "../../schemas/app/test.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
+import type { Test } from "../../schemas/tests/test.ts";
 
 export const createTestQuestion = ({
   id,

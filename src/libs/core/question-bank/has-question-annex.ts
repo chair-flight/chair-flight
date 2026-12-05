@@ -1,5 +1,5 @@
 import { isAnnexReferenced } from "./is-annex-referenced.ts";
-import type { QuestionBankRawQuestion } from "../../schemas/content/question-bank-raw-question.ts";
+import type { QuestionBankRawQuestion } from "../../schemas/question-bank-raw/question-bank-raw-question.ts";
 
 // Mirrors the question card: an annex shows with the question when the question
 // refers to it, or when the explanation does not claim it.

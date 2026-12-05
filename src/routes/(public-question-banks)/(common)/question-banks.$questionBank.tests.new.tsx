@@ -6,7 +6,7 @@ import { z } from "zod/mini";
 import { getEasaModuleOverview } from "../../../libs/core/question-bank/get-easa-module-overview";
 import { startExam } from "../../../libs/core/tests/start-exam";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { Button } from "../../../libs/ui/components/base/button";
 import { SliderWithInput } from "../../../libs/ui/components/base/slider-with-input";
 import { TestMaker } from "../../../libs/ui/components/elements/test-maker";
@@ -17,7 +17,7 @@ import { recordAnalyticsEvent } from "../../-server-functions/record-analytics-e
 import { buildQuestionBankTest } from "../../-server-functions/tests/build-question-bank-test";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC, ReactNode } from "react";
-import type { Test } from "../../../libs/schemas/app/test";
+import type { Test } from "../../../libs/schemas/tests/test";
 import type { TestMakerConfig } from "../../../libs/ui/components/elements/test-maker";
 
 const paramsSchema = z.object({ questionBank: questionBankNameSchema });

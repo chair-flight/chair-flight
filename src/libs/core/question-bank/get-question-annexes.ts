@@ -1,7 +1,7 @@
 import { getQuestionAnnexHref } from "./get-question-annex-href.ts";
 import type { QuestionAnnex } from "../../schemas/app/question-annex.ts";
-import type { QuestionBankRawAnnex } from "../../schemas/content/question-bank-raw-annex.ts";
-import type { QuestionBankRawQuestion } from "../../schemas/content/question-bank-raw-question.ts";
+import type { QuestionBankRawAnnex } from "../../schemas/question-bank-raw/question-bank-raw-annex.ts";
+import type { QuestionBankRawQuestion } from "../../schemas/question-bank-raw/question-bank-raw-question.ts";
 
 export const getQuestionAnnexes = (
   question: QuestionBankRawQuestion,

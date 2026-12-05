@@ -4,12 +4,12 @@ import { useState } from "react";
 import { z } from "zod/mini";
 import { getQuestionAnnexHref } from "../../../libs/core/question-bank/get-question-annex-href";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
-import { questionBankRawQuestionAnnexAnnotationSchema as annotationSchema } from "../../../libs/schemas/content/question-bank-raw-question-annex-annotation";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
+import { questionBankRawQuestionAnnexAnnotationSchema as annotationSchema } from "../../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { buildPageHead } from "../../-utils/build-page-head";
 import type { FC } from "react";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/schemas/content/question-bank-raw-question-annex-annotation";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 
 const paramsSchema = z.object({
   annex: z.string(),

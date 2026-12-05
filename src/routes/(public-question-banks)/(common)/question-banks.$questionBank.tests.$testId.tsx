@@ -5,7 +5,7 @@ import {
   redirect,
 } from "@tanstack/react-router";
 import { z } from "zod/mini";
-import { questionBankNameSchema } from "../../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { IS_RUNNING_ON_SERVER } from "../../../libs/ui/utils/where-are-we";
 import { getPublicUserLocalData } from "../../-hooks/use-public-user-local-data";
 import { buildPageHead } from "../../-utils/build-page-head";

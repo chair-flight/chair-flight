@@ -9,9 +9,9 @@ import type { QuestionAnnex } from "../../libs/schemas/app/question-annex";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
-} from "../../libs/schemas/app/question-bank-index";
-import type { QuestionBankName } from "../../libs/schemas/content/question-bank-name";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/content/question-bank-raw-question-annex-annotation";
+} from "../../libs/schemas/question-bank-index/question-bank-index";
+import type { QuestionBankName } from "../../libs/schemas/question-bank-raw/question-bank-name";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 
 type Tab = "info" | "navigation";
 type Result = "correct" | "wrong" | null;

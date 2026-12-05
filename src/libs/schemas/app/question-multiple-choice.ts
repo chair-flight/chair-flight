@@ -1,4 +1,4 @@
-import type { QuestionBankRawQuestionAnnexAnnotation } from "../content/question-bank-raw-question-annex-annotation.ts";
+import type { QuestionBankRawQuestionAnnexAnnotation } from "../question-bank-raw/question-bank-raw-question-annex-annotation.ts";
 
 export type QuestionMultipleChoice = {
   type: "multiple-choice";

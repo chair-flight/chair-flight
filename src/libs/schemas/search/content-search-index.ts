@@ -1,4 +1,4 @@
-import type { QuestionBankName } from "../content/question-bank-name";
+import type { QuestionBankName } from "../question-bank-raw/question-bank-name";
 
 export type ContentSearchResult = {
   type:

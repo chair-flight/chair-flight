@@ -2,8 +2,8 @@ import { getRandomId, getRandomShuffler } from "../../../libs/base/random";
 import { getQuestionAnnexes } from "../../../libs/core/question-bank/get-question-annexes";
 import { createTest } from "../../../libs/core/tests/create-test";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
-import type { Test } from "../../../libs/schemas/app/test";
-import type { QuestionBankName } from "../../../libs/schemas/content/question-bank-name";
+import type { QuestionBankName } from "../../../libs/schemas/question-bank-raw/question-bank-name";
+import type { Test } from "../../../libs/schemas/tests/test";
 
 export const buildQuestionBankTest = async ({
   questionBank,

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Checkbox } from "../../../libs/ui/components/base/checkbox";
 import { QuestionAnnexViewer } from "../../../libs/ui/components/elements/question-annex-viewer";
 import { StoryBlock } from "../-components/story-block";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/schemas/content/question-bank-raw-question-annex-annotation";
+import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import type { Story } from "../../../libs/ui/types/story";
 
 const ANNOTATIONS: Annotation[] = [

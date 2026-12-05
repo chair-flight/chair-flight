@@ -1,7 +1,7 @@
 import { getQuestionBankIndexFromRaw } from "../core/question-bank/get-question-bank-index-from-raw.ts";
-import type { QuestionBankIndex } from "../schemas/app/question-bank-index.ts";
-import type { QuestionBankFile } from "../schemas/content/question-bank-file.ts";
-import type { QuestionBankName } from "../schemas/content/question-bank-name.ts";
+import type { QuestionBankIndex } from "../schemas/question-bank-index/question-bank-index.ts";
+import type { QuestionBankFile } from "../schemas/question-bank-raw/question-bank-file.ts";
+import type { QuestionBankName } from "../schemas/question-bank-raw/question-bank-name.ts";
 
 class QuestionBankProvider {
   private readonly indexes = import.meta.glob<QuestionBankFile>(

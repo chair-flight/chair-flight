@@ -1,4 +1,4 @@
-import type { QuestionBankRawQuestion } from "../../schemas/content/question-bank-raw-question.ts";
+import type { QuestionBankRawQuestion } from "../../schemas/question-bank-raw/question-bank-raw-question.ts";
 
 export const ANNEX_REFERENCE =
   /(\]\()annex:(?!\{\{)([^)?}\s:]*)((?::(?:sm|md|lg|editable))*)/g;

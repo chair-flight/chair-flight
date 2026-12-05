@@ -4,7 +4,7 @@ import {
   getRandomShuffler,
 } from "../../base/random.ts";
 import type { QuestionMultipleChoice } from "../../schemas/app/question-multiple-choice.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/content/question-bank-raw-question-template.ts";
+import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 const MACRO_MATCH = /\{\{\s*([^{}]+?)\s*\}\}/g;
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
 import { searchContentIndex } from "../../libs/core/search/search-content-index";
 import { getContentSearchIndex } from "../../libs/providers/content-search-index";
-import { questionBankNameSchema } from "../../libs/schemas/content/question-bank-name";
+import { questionBankNameSchema } from "../../libs/schemas/question-bank-raw/question-bank-name";
 import { Modal } from "../../libs/ui/components/base/modal";
 import { OmniSearchDialog } from "../../libs/ui/components/base/omni-search-dialog";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
