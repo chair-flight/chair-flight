@@ -107,7 +107,9 @@ const SearchSession: FC<{
   };
 
   const openActive = (event: globalThis.KeyboardEvent) => {
-    if (!(event.target instanceof HTMLInputElement) || active === undefined) {
+    if (!(event.target instanceof HTMLInputElement)) return false;
+    if (active === undefined) {
+      if (window.matchMedia("(pointer: coarse)").matches) event.target.blur();
       return false;
     }
     container.current
