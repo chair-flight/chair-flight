@@ -32,16 +32,17 @@ export const PageHeader: FC<{
   const hasLongTrail = breadcrumbs.length > 2;
 
   return (
-    <div className={cn("h-10 flex-none", className)}>
+    <div className={cn("h-10 flex-none max-md:h-12", className)}>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 flex h-10 items-center border-b",
+          "fixed inset-x-0 top-0 z-40 flex h-10 items-center border-b max-md:h-12",
           "border-rule bg-paper px-2 will-change-transform lg:px-4",
         )}
       >
         <div
           className={cn(
             "mx-auto flex w-full min-w-0 items-center gap-3 sm:gap-6",
+            "max-md:[&_button]:size-10 max-md:[&_button_svg]:size-5",
             "max-w-6xl",
           )}
         >
@@ -54,7 +55,7 @@ export const PageHeader: FC<{
               hasLongTrail && "max-md:hidden",
             )}
           >
-            <Logo />
+            <Logo className="max-md:size-7" />
             <span
               className={cn(
                 "text-sm font-bold tracking-widest whitespace-nowrap uppercase",
@@ -114,6 +115,7 @@ export const PageHeader: FC<{
                 rel="noreferrer"
                 className={cn(
                   "inline-flex size-8 flex-none items-center justify-center rounded-md",
+                  "max-md:size-10 max-md:[&_svg]:size-5",
                   "text-ink hover:text-accent [&_svg]:size-4",
                   "focus-visible:outline-1 focus-visible:-outline-offset-2",
                 )}
