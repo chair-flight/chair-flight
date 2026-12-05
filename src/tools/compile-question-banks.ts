@@ -5,6 +5,7 @@ import { z } from "zod/mini";
 import { countQuestionTemplateVariants } from "../libs/core/question-bank/count-question-template-variants.ts";
 import { hasQuestionAnnex } from "../libs/core/question-bank/has-question-annex.ts";
 import { ANNEX_REFERENCE } from "../libs/core/question-bank/resolve-question-templates.ts";
+import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
 import { questionBankRawQuestionSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-question.ts";
@@ -219,12 +220,55 @@ export const compileQuestionBanks = async () => {
         questions,
       };
 
-      const target = path.join(outputFolder, "index.json");
-      const text = JSON.stringify(index);
-      const current = await fs.readFile(target, "utf-8").catch(() => "");
-      if (current === text) return;
-      await fs.mkdir(outputFolder, { recursive: true });
-      await fs.writeFile(target, text);
+      const annexesFolder = path.join(sourceFolder, "annexes");
+      const outputAnnexesFolder = path.join(outputFolder, "annexes");
+      const annexSvgs = (
+        await Promise.all(
+          questions.flatMap((question) =>
+            question.annexes.map(async ({ id, annexId, annotations }) => {
+              const annex = annexes.find((annex) => annex.id === annexId);
+              if (!annex) return [];
+              const { format, width, height } = annex;
+              const file = await fs
+                .readFile(path.join(annexesFolder, `${annexId}.${format}`))
+                .catch(() => undefined);
+              if (!file) return [];
+              const svg = generateAnnotatedSvg({
+                file,
+                format,
+                width,
+                height,
+                annotations,
+              });
+              return [
+                { file: path.join(outputAnnexesFolder, `${id}.svg`), svg },
+              ];
+            }),
+          ),
+        )
+      ).flat();
+
+      const outputs = [
+        {
+          file: path.join(outputFolder, "index.json"),
+          text: JSON.stringify(index),
+        },
+        ...annexSvgs.map(({ file, svg }) => ({ file, text: svg })),
+      ];
+
+      await fs.mkdir(outputAnnexesFolder, { recursive: true });
+      await Promise.all(
+        outputs.map(async ({ file, text }) => {
+          const current = await fs.readFile(file, "utf-8").catch(() => "");
+          if (current !== text) await fs.writeFile(file, text);
+        }),
+      );
+
+      const writtenFiles = new Set(outputs.map(({ file }) => file));
+      const staleFiles = (await fs.readdir(outputAnnexesFolder))
+        .map((fileName) => path.join(outputAnnexesFolder, fileName))
+        .filter((file) => !writtenFiles.has(file));
+      await Promise.all(staleFiles.map((file) => fs.rm(file)));
     }),
   );
 };

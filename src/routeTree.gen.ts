@@ -21,6 +21,7 @@ import { Route as publicQuestionBanksIndexRouteImport } from './routes/(public)/
 import { Route as publicMarketingBlogIndexRouteImport } from './routes/(public)/_marketing.blog.index'
 import { Route as publicMarketingBlogPostIdRouteImport } from './routes/(public)/_marketing.blog.$postId'
 import { Route as publicQuestionBankscommonQuestionBanksQuestionBankRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank'
+import { Route as apiContentAnnexesQuestionBankAnnexIdRouteImport } from './routes/(api)/content.annexes.$questionBank.$annexId'
 import { Route as publicQuestionBankscustomA320QuestionBanksA320IndexRouteImport } from './routes/(public-question-banks)/(custom-a320)/question-banks.a320.index'
 import { Route as publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRouteImport } from './routes/(public-question-banks)/(custom-atpl-a)/question-banks.atpl-a.index'
 import { Route as publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRouteImport } from './routes/(public-question-banks)/(custom-atpl-a)/question-banks.atpl-a.learning-objectives'
@@ -119,6 +120,12 @@ const publicQuestionBankscommonQuestionBanksQuestionBankRoute =
   publicQuestionBankscommonQuestionBanksQuestionBankRouteImport.update({
     id: '/(public-question-banks)/(common)/question-banks/$questionBank',
     path: '/question-banks/$questionBank',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const apiContentAnnexesQuestionBankAnnexIdRoute =
+  apiContentAnnexesQuestionBankAnnexIdRouteImport.update({
+    id: '/(api)/content/annexes/$questionBank/$annexId',
+    path: '/content/annexes/$questionBank/$annexId',
     getParentRoute: () => rootRouteImport,
   } as any)
 const publicQuestionBankscustomA320QuestionBanksA320IndexRoute =
@@ -391,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/$questionBank': typeof publicQuestionBankscommonQuestionBanksQuestionBankRouteWithChildren
   '/blog/': typeof publicMarketingBlogIndexRoute
+  '/content/annexes/$questionBank/$annexId': typeof apiContentAnnexesQuestionBankAnnexIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute
   '/question-banks/a320/': typeof publicQuestionBankscustomA320QuestionBanksA320IndexRoute
@@ -437,6 +445,7 @@ export interface FileRoutesByTo {
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/$questionBank': typeof publicQuestionBankscommonQuestionBanksQuestionBankRouteWithChildren
   '/blog': typeof publicMarketingBlogIndexRoute
+  '/content/annexes/$questionBank/$annexId': typeof apiContentAnnexesQuestionBankAnnexIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute
   '/question-banks/a320': typeof publicQuestionBankscustomA320QuestionBanksA320IndexRoute
@@ -480,6 +489,7 @@ export interface FileRoutesById {
   '/(public)/_marketing/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/(public-question-banks)/(common)/question-banks/$questionBank': typeof publicQuestionBankscommonQuestionBanksQuestionBankRouteWithChildren
   '/(public)/_marketing/blog/': typeof publicMarketingBlogIndexRoute
+  '/(api)/content/annexes/$questionBank/$annexId': typeof apiContentAnnexesQuestionBankAnnexIdRoute
   '/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute
   '/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute
   '/(public-question-banks)/(custom-a320)/question-banks/a320/': typeof publicQuestionBankscustomA320QuestionBanksA320IndexRoute
@@ -528,6 +538,7 @@ export interface FileRouteTypes {
     | '/blog/$postId'
     | '/question-banks/$questionBank'
     | '/blog/'
+    | '/content/annexes/$questionBank/$annexId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
     | '/question-banks/a320/'
@@ -574,6 +585,7 @@ export interface FileRouteTypes {
     | '/blog/$postId'
     | '/question-banks/$questionBank'
     | '/blog'
+    | '/content/annexes/$questionBank/$annexId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
     | '/question-banks/a320'
@@ -616,6 +628,7 @@ export interface FileRouteTypes {
     | '/(public)/_marketing/blog/$postId'
     | '/(public-question-banks)/(common)/question-banks/$questionBank'
     | '/(public)/_marketing/blog/'
+    | '/(api)/content/annexes/$questionBank/$annexId'
     | '/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/learning-objectives'
     | '/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/learning-objectives'
     | '/(public-question-banks)/(custom-a320)/question-banks/a320/'
@@ -663,6 +676,7 @@ export interface RootRouteChildren {
   publicMarketingBlogPostIdRoute: typeof publicMarketingBlogPostIdRoute
   publicQuestionBankscommonQuestionBanksQuestionBankRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankRouteWithChildren
   publicMarketingBlogIndexRoute: typeof publicMarketingBlogIndexRoute
+  apiContentAnnexesQuestionBankAnnexIdRoute: typeof apiContentAnnexesQuestionBankAnnexIdRoute
   publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute: typeof publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute
   publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute: typeof publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute
   publicQuestionBankscustomA320QuestionBanksA320IndexRoute: typeof publicQuestionBankscustomA320QuestionBanksA320IndexRoute
@@ -767,6 +781,13 @@ declare module '@tanstack/react-router' {
       path: '/question-banks/$questionBank'
       fullPath: '/question-banks/$questionBank'
       preLoaderRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(api)/content/annexes/$questionBank/$annexId': {
+      id: '/(api)/content/annexes/$questionBank/$annexId'
+      path: '/content/annexes/$questionBank/$annexId'
+      fullPath: '/content/annexes/$questionBank/$annexId'
+      preLoaderRoute: typeof apiContentAnnexesQuestionBankAnnexIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public-question-banks)/(custom-a320)/question-banks/a320/': {
@@ -1125,6 +1146,8 @@ const rootRouteChildren: RootRouteChildren = {
   publicQuestionBankscommonQuestionBanksQuestionBankRoute:
     publicQuestionBankscommonQuestionBanksQuestionBankRouteWithChildren,
   publicMarketingBlogIndexRoute: publicMarketingBlogIndexRoute,
+  apiContentAnnexesQuestionBankAnnexIdRoute:
+    apiContentAnnexesQuestionBankAnnexIdRoute,
   publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute:
     publicQuestionBankscustomAtplAQuestionBanksAtplALearningObjectivesRoute,
   publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute:
