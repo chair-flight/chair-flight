@@ -42,10 +42,11 @@ export const searchContentIndex = ({
   const ranked = index
     .filter((entry) => {
       if (scope && entry.scope !== scope) return false;
-      if (entry.type !== "chapter" && !entry.type.endsWith("-page"))
+      if (entry.type !== "chapter" && !entry.type.endsWith("-page")) {
         return spellings.every((options) =>
           options.some((option) => entry.searchText.includes(option)),
         );
+      }
       const words = entry.searchText.split(" ");
       return spellings.every((options) =>
         options.some((option) => words.some((word) => word.startsWith(option))),

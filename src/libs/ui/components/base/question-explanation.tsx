@@ -11,8 +11,9 @@ export const QuestionExplanation: FC<{
   annexes?: QuestionAnnex[];
   onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
 }> = ({ explanation, obscured, onReveal, annexes, onAnnexClick }) => {
-  if (!explanation)
+  if (!explanation) {
     return <p className="m-0 text-sm text-muted">No explanation yet.</p>;
+  }
   return (
     <div className="relative">
       <div

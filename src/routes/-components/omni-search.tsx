@@ -79,8 +79,9 @@ const SearchSession: FC<{
       event.shiftKey ||
       event.altKey ||
       event.button !== 0
-    )
+    ) {
       return;
+    }
     event.preventDefault();
     const href = event.currentTarget.getAttribute("href");
     if (!href) return;
@@ -106,8 +107,9 @@ const SearchSession: FC<{
   };
 
   const openActive = (event: globalThis.KeyboardEvent) => {
-    if (!(event.target instanceof HTMLInputElement) || active === undefined)
+    if (!(event.target instanceof HTMLInputElement) || active === undefined) {
       return false;
+    }
     container.current
       ?.querySelectorAll<HTMLAnchorElement>("[data-omni-link]")
       [active]?.click();

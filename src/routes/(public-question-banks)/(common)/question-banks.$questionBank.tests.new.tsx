@@ -502,7 +502,7 @@ const TypeRatingCreateTestPage: FC<{
 const CreateTestPage: FC = () => {
   const [, { addNewTest }] = usePublicUserLocalData();
   const data = Route.useLoaderData();
-  if (data.kind === "type-rating")
+  if (data.kind === "type-rating") {
     return (
       <TypeRatingCreateTestPage
         questionBank={data.questionBank}
@@ -510,6 +510,7 @@ const CreateTestPage: FC = () => {
         metadata={data.metadata}
       />
     );
+  }
   return (
     <EasaCreateTestPage
       questionBank={data.questionBank}

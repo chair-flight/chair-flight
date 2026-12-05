@@ -420,11 +420,12 @@ export const QuestionAnnexViewer: FC<{
         }}
         onPointerMove={(event) => {
           const pointers = pointersRef.current;
-          if (pointers.has(event.pointerId))
+          if (pointers.has(event.pointerId)) {
             pointers.set(event.pointerId, {
               x: event.clientX,
               y: event.clientY,
             });
+          }
           const pinch = pinchRef.current;
           if (pinch && pointers.size >= 2) {
             const [first, second] = [...pointers.values()];

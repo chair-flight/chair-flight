@@ -257,15 +257,17 @@ export const useQuestionsViewer = (
   const shortcutOption4 = () => selectOptionByIndex(3);
 
   const shortcutArrowUp = () => {
-    if (gridNavigationEnabled)
+    if (gridNavigationEnabled) {
       return goToQuestion(questionIndex - GRID_ROW_SIZE);
+    }
     if (!optionNavigationEnabled) return;
     moveOptionFocus(-1);
   };
 
   const shortcutArrowDown = () => {
-    if (gridNavigationEnabled)
+    if (gridNavigationEnabled) {
       return goToQuestion(questionIndex + GRID_ROW_SIZE);
+    }
     if (!optionNavigationEnabled) return;
     moveOptionFocus(1);
   };

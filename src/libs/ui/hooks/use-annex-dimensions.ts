@@ -27,7 +27,8 @@ export const useAnnexDimensions = (
     };
   }, [src, knownWidth, knownHeight]);
 
-  if (knownWidth && knownHeight)
+  if (knownWidth && knownHeight) {
     return { width: knownWidth, height: knownHeight };
+  }
   return loaded?.src === src ? loaded : undefined;
 };

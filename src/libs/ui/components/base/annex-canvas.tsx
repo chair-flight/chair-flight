@@ -116,7 +116,7 @@ export const AnnexCanvas: FC<{
     height,
   });
 
-  if (!dimensions)
+  if (!dimensions) {
     return (
       <img
         src={src}
@@ -124,6 +124,7 @@ export const AnnexCanvas: FC<{
         className={cn("block bg-white object-cover object-top", className)}
       />
     );
+  }
 
   return (
     <svg

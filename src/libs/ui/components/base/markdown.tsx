@@ -29,8 +29,9 @@ const renderNode = (
     );
   }
 
-  if (node.tag === "img" && !renderAnnexes)
+  if (node.tag === "img" && !renderAnnexes) {
     return <span key={key}>[annex]</span>;
+  }
 
   if (node.tag === "img") {
     const [reference, fragment = ""] = (node.props?.src ?? "").split("#");

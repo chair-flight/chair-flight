@@ -10,8 +10,9 @@ export const updateTestProgress = (
   if (test.status === "finished") return test;
   const examDeadline = test.mode === "exam" ? getExamDeadline(test) : undefined;
   const finishing = changes.status === "finished";
-  if (examDeadline !== undefined && now >= examDeadline && !finishing)
+  if (examDeadline !== undefined && now >= examDeadline && !finishing) {
     return test;
+  }
 
   const startedAtEpochMs =
     test.startedAtEpochMs ??

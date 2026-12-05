@@ -135,10 +135,12 @@ const parseRow = (
 ): { cells: string[]; next: number } => {
   const cell = parseSequence(tokens, start, ["&", "\\\\", "\\end"]);
   const nextCells = [...cells, cell.mathml];
-  if (tokens[cell.next] === "&")
+  if (tokens[cell.next] === "&") {
     return parseRow(tokens, cell.next + 1, nextCells);
-  if (tokens[cell.next] === "\\\\")
+  }
+  if (tokens[cell.next] === "\\\\") {
     return { cells: nextCells, next: cell.next + 1 };
+  }
   return { cells: nextCells, next: cell.next };
 };
 
@@ -245,8 +247,9 @@ const parseAtom = (tokens: string[], start: number): Parsed => {
         : `<mo>${escapeText(name)}</mo>`;
     return { mathml, next: start + 1 };
   }
-  if (/^\d/.test(token))
+  if (/^\d/.test(token)) {
     return { mathml: `<mn>${token}</mn>`, next: start + 1 };
+  }
   if (/^[a-zA-Z]$/.test(token)) {
     return { mathml: `<mi>${token}</mi>`, next: start + 1 };
   }

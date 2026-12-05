@@ -334,8 +334,9 @@ const build = () => {
     [`${a}|${b}|${kind}`, `${b}|${a}|${kind}`].forEach((key, index) => {
       if (linkKeys.has(key)) return;
       linkKeys.add(key);
-      if (index === 0) insertLink.run(a, b, kind);
-      else insertLink.run(b, a, kind);
+      if (index === 0) {
+        insertLink.run(a, b, kind);
+      } else insertLink.run(b, a, kind);
     });
   rows.forEach((row, index) => {
     const rowid = index + 1;
@@ -415,9 +416,9 @@ const parseFlags = (args: string[]) => {
   const flags = new Map<string, string>();
   const positional: string[] = [];
   for (let index = 0; index < args.length; index++) {
-    if (args[index].startsWith("--"))
+    if (args[index].startsWith("--")) {
       flags.set(args[index].slice(2), args[++index]);
-    else positional.push(args[index]);
+    } else positional.push(args[index]);
   }
   return { flags, positional };
 };
@@ -435,8 +436,9 @@ const formatRow = (row: QueryRow, reason = "") => {
 };
 
 const openDb = () => {
-  if (!existsSync(dbPath))
+  if (!existsSync(dbPath)) {
     throw new Error("run: node src/slop/question-search.ts build");
+  }
   return new DatabaseSync(dbPath, { readOnly: true });
 };
 
@@ -471,8 +473,9 @@ const keywordSearch = (
 const search = (args: string[]) => {
   const { flags, positional } = parseFlags(args);
   const db = openDb();
-  for (const row of keywordSearch(db, positional.join(" "), flags))
+  for (const row of keywordSearch(db, positional.join(" "), flags)) {
     console.log(formatRow(row));
+  }
 };
 
 const chapterList = (args: string[]) => {
@@ -685,8 +688,8 @@ const commands: Record<string, (args: string[]) => void> = {
   related,
   top: topClusters,
 };
-if (!commands[command])
+if (!commands[command]) {
   console.log(
     "usage: node src/slop/question-search.ts build | search <text> [--chapter 050.03] [--lo 050.03.01] [--src cf,old,ext] [--limit N] | chapter <050.03> [--src ext] | related <QID|externalUid>",
   );
-else commands[command](rest);
+} else commands[command](rest);

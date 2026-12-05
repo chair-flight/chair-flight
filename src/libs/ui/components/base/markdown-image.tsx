@@ -22,7 +22,7 @@ export const MarkdownImage: FC<{
   editable?: boolean;
   onClick?: (annex: QuestionAnnex, editable: boolean) => void;
 }> = ({ annex, alt, size = "sm", editable = false, onClick }) => {
-  if (!annex)
+  if (!annex) {
     return (
       <span className={WRAPPER_CLASS_NAMES[size]}>
         <div
@@ -38,6 +38,7 @@ export const MarkdownImage: FC<{
         </div>
       </span>
     );
+  }
 
   const canvas = (
     <AnnexCanvas
@@ -50,8 +51,9 @@ export const MarkdownImage: FC<{
       className={SIZE_CLASS_NAMES[size]}
     />
   );
-  if (!onClick)
+  if (!onClick) {
     return <span className={WRAPPER_CLASS_NAMES[size]}>{canvas}</span>;
+  }
   return (
     <button
       type="button"

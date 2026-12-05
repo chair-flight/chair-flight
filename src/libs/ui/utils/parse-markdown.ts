@@ -135,9 +135,9 @@ const parseInline = (text: string): MarkdownNode[] => {
     .filter((node) => node !== "")
     .reduce<MarkdownNode[]>((merged, node) => {
       const previous = merged.at(-1);
-      if (typeof node === "string" && typeof previous === "string")
+      if (typeof node === "string" && typeof previous === "string") {
         merged[merged.length - 1] = previous + node;
-      else merged.push(node);
+      } else merged.push(node);
       return merged;
     }, []);
 };

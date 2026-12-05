@@ -19,8 +19,9 @@ const getVocabulary = (allQuestions: SearchableQuestion[]) => {
   const vocabulary = new Map<string, number>();
   for (const { preview } of allQuestions) {
     for (const word of preview.toLowerCase().match(WORD_MATCH) ?? []) {
-      if (word.length >= 3)
+      if (word.length >= 3) {
         vocabulary.set(word, (vocabulary.get(word) ?? 0) + 1);
+      }
     }
   }
   vocabularies.set(allQuestions, vocabulary);

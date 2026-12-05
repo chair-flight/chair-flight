@@ -165,16 +165,18 @@ export const useTestViewer = (
 
   const shortcutArrowUp = () => {
     if (shortcutsDisabled) return;
-    if (gridNavigationEnabled)
+    if (gridNavigationEnabled) {
       return selectQuestion(currentQuestionIndex - GRID_ROW_SIZE);
+    }
     if (!optionNavigationEnabled) return;
     moveOptionFocus(-1);
   };
 
   const shortcutArrowDown = () => {
     if (shortcutsDisabled) return;
-    if (gridNavigationEnabled)
+    if (gridNavigationEnabled) {
       return selectQuestion(currentQuestionIndex + GRID_ROW_SIZE);
+    }
     if (!optionNavigationEnabled) return;
     moveOptionFocus(1);
   };

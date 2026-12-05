@@ -1,0 +1,15 @@
+language js
+
+or {
+    JsIfStatement(consequent = $body) as $statement,
+    JsElseClause(alternate = $body) as $statement,
+    JsForStatement(body = $body) as $statement,
+    JsForOfStatement(body = $body) as $statement,
+    JsForInStatement(body = $body) as $statement,
+    JsWhileStatement(body = $body) as $statement
+} where {
+    $statement <: r"(?s).*\n.*",
+    not $body <: JsBlockStatement(),
+    not $body <: JsIfStatement(),
+    register_diagnostic(span = $body, message = "Use braces unless the whole statement fits on one line.", severity = "error")
+}
