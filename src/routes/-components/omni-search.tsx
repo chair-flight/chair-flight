@@ -177,17 +177,43 @@ const SearchSession: FC<{
 
 export const OmniSearch: FC = () => {
   const { isOpen, open, close } = useDisclose();
+  const pageScrollY = useRef(0);
+  const isFullPage = isOpen && window.matchMedia("(width < 40rem)").matches;
 
-  useKeyboardShortcuts({ "mod+k": open });
+  useKeyboardShortcuts({
+    "mod+k": () => {
+      window.dispatchEvent(new Event(GLOBAL_EVENTS.omniSearchOpen));
+    },
+  });
 
   useEffect(() => {
-    window.addEventListener(GLOBAL_EVENTS.omniSearchOpen, open);
+    if (!isFullPage) return;
+    window.scrollTo(0, 0);
+    return () => window.scrollTo(0, pageScrollY.current);
+  }, [isFullPage]);
+
+  useEffect(() => {
+    const openSearch = () => {
+      if (!document.querySelector("[data-omni-page]")) {
+        pageScrollY.current = window.scrollY;
+      }
+      open();
+    };
+    window.addEventListener(GLOBAL_EVENTS.omniSearchOpen, openSearch);
     window.addEventListener(GLOBAL_EVENTS.omniSearchClose, close);
     return () => {
-      window.removeEventListener(GLOBAL_EVENTS.omniSearchOpen, open);
+      window.removeEventListener(GLOBAL_EVENTS.omniSearchOpen, openSearch);
       window.removeEventListener(GLOBAL_EVENTS.omniSearchClose, close);
     };
   }, [open, close]);
+
+  if (isFullPage) {
+    return (
+      <div data-omni-page>
+        <SearchSession onClose={close} />
+      </div>
+    );
+  }
 
   return (
     <Modal
@@ -196,8 +222,6 @@ export const OmniSearch: FC = () => {
       className={cn(
         "sm:mt-[calc((100dvh-min(38rem,85dvh))/2)]",
         "backdrop:bg-black/40! backdrop:backdrop-blur-sm",
-        "max-sm:m-0 max-sm:max-h-dvh max-sm:max-w-full",
-        "max-sm:rounded-none max-sm:border-0",
       )}
     >
       {isOpen && <SearchSession onClose={close} />}

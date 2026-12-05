@@ -170,3 +170,12 @@
     outline-offset: 2px;
   }
 }
+
+body:has(> [data-omni-page]) > :not([data-omni-page]) {
+  display: none;
+}
+
+html:has([data-omni-page]),
+body:has(> [data-omni-page]) {
+  @apply bg-paper;
+}

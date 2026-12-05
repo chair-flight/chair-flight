@@ -91,15 +91,19 @@ export const OmniSearchDialog: FC<{
       aria-label="Search Chair Flight"
       onKeyDown={onKeyDown}
       className={cn(
-        "flex w-[min(44rem,calc(100vw-1rem))] flex-col overflow-hidden",
-        "bg-paper text-ink max-sm:h-dvh max-sm:w-screen",
+        "flex w-[min(44rem,calc(100vw-1rem))] flex-col sm:overflow-hidden",
+        "bg-paper text-ink max-sm:min-h-dvh max-sm:w-full",
+        "in-data-omni-page:pt-12",
         isExpanded && "sm:h-[min(38rem,85dvh)]",
       )}
     >
       <div
         className={cn(
           "flex shrink-0 items-center gap-2 border-b border-rule p-2",
-          "max-sm:h-10 max-sm:py-0",
+          "max-sm:h-12 max-sm:py-0",
+          "in-data-omni-page:fixed in-data-omni-page:inset-x-0",
+          "in-data-omni-page:top-0 in-data-omni-page:z-10",
+          "in-data-omni-page:bg-paper",
           !isExpanded && "sm:border-b-0",
         )}
       >
@@ -130,14 +134,18 @@ export const OmniSearchDialog: FC<{
           maxLength={200}
           className="min-w-0 flex-1 bg-transparent py-2 outline-none max-sm:py-0"
         />
-        <ButtonIcon label="Close search" onClick={onCloseButtonClick}>
+        <ButtonIcon
+          label="Close search"
+          className="max-sm:size-10 max-sm:[&_svg]:size-5"
+          onClick={onCloseButtonClick}
+        >
           <CloseIcon />
         </ButtonIcon>
       </div>
       <div
         id={`${id}-links`}
         className={cn(
-          "min-h-0 flex-1 overflow-y-auto overscroll-contain p-2",
+          "min-h-0 flex-1 p-2 sm:overflow-y-auto sm:overscroll-contain",
           !isExpanded && "sm:hidden",
         )}
       >
