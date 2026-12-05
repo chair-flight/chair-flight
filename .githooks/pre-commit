@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+files=$(mktemp)
+trap 'rm -f "$files"' EXIT
+git diff --cached --name-only --diff-filter=ACMR -z >"$files"
+[ -s "$files" ] || exit 0
+
+if ! xargs -0 git diff --quiet -- <"$files"; then
+  echo "pre-commit: a staged file has unstaged changes. Stage or stash them." >&2
+  exit 1
+fi
+
+xargs -0 pnpm -s biome check --write --no-errors-on-unmatched \
+  --files-ignore-unknown=true <"$files"
+xargs -0 git add -- <"$files"

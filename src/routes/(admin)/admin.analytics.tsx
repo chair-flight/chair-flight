@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getSupabaseAnalytics } from "../../libs/providers/supabase-db-analytics";
 import { AnalyticsTimeChart } from "../../libs/ui/components/base/analytics-time-chart";
