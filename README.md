@@ -6,11 +6,12 @@ students.
 Chair Flight is built with TanStack Start, React, Tailwind, Drizzle
 and Supabase, and deployed to Vercel.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for code and question bank guidance.
+
 ## Develop
 
 ```sh
 pnpm install
-cp .env.example .env
 
 ## Create and run local environment
 pnpm supabase:start

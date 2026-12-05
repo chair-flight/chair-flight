@@ -1,9 +1,12 @@
 # chair-flight
 
-Aviation question bank app built with TanStack Start. Do not update AGENTS.md unless told to do so.
-Before any task, read the AGENTS.md files that match it. This is mandatory, not optional.
+Aviation question bank app built with TanStack Start.
 
-- Any code change: `src/AGENTS.md`.
-- Anything quesiton banks `content/AGENTS.md`, `content/question-bank-<bank>/AGENTS.md`, and `content/question-bank-<bank>/private.md`.
-- use `/.external` as a work directory for any content you download to use as a reference or sources.
-- use `/.workdir` for any code, or ephemeral projects that you develop that is not intended to end up in the remote.
+Read the relevant sections of [CONTRIBUTING.md](CONTRIBUTING.md) before working.
+
+- For code changes, read [Code](CONTRIBUTING.md#code).
+- For question bank edits, read [Question bank authoring](CONTRIBUTING.md#question-bank-authoring), the relevant [bank guidance](CONTRIBUTING.md#bank-specific-guidance), and [validation](CONTRIBUTING.md#validating-question-bank-changes).
+- For read-only lookups and answer verification, use [Reviewing questions](CONTRIBUTING.md#reviewing-questions).
+- Use `.external/` at the repository root for downloaded references and `.workdir/` for scratch work.
+- Align Markdown tables in source.
+- Edit `AGENTS.md` only when explicitly asked.
