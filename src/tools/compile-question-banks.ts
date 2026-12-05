@@ -65,7 +65,12 @@ export const compileQuestionBanks = async () => {
 
       const currentVersion = latestLearningObjectivesFile?.slice(0, -5);
       const learningObjectives = learningObjectiveRevisions.filter(
-        (revision) => revision.version === currentVersion,
+        (revision) => {
+          const isCurrentVersion = revision.version === currentVersion;
+          const isAeroplaneOnlyBank = questionBank === "atpl_a";
+          const isAeroplane = revision.courses.some((c) => c.endsWith("_A"));
+          return isCurrentVersion && (!isAeroplaneOnlyBank || isAeroplane);
+        },
       );
 
       const unsortedQuestionFiles = await fs

@@ -33,9 +33,9 @@ chair-flight is an aviation question bank app built with TanStack Start.
 - Use separate `import type` statements for types.
 - Use arrow functions. Classes are reserved for providers.
 - Add comments or docs only when asked.
-- Omit control-flow braces when the statement fits in 80 chars (`if (!id) return null;`). 
+- Omit control-flow braces when the statement fits in 80 chars (`if (!id) return null;`).
 - Use braces for multiline bodies and explicit returns in multiline arrows.
-- Do not do one liners unless they fit in one line (ie.: no line braking, use brackets).
+- An arrow function that doesn't fit on one line uses `{}` and `return`, with each condition named in a `const`.
 - For short functional handlers it's ok to use one letter var names (`questions.map((q) => q.id)`)
 - Avoid nested or parenthesised `await` chains. Name intermediates and parse separately from reads.
 - Keep inputs immutable. Build values with `map`, `filter`, `reduce` or `Array.from`. Prefer `toSorted` and don't use `let` unless authorized.
@@ -63,7 +63,7 @@ chair-flight is an aviation question bank app built with TanStack Start.
 - Keep scratch work in untracked `.workdir/`.
 - Put repo AI scripts in `src/slop/<descriptive-name>`, one file per task (no imports, no abstractions). Extract into libs only when asked.
 - `/routes`: Use `createLink` at page level. Use `Link` for text links.
-- `/routes`: Name page components after their route file with a `Page` suffix (`ContentPage`). Append `Data` to the page’s server function (`getContentPageData`). 
+- `/routes`: Name page components after their route file with a `Page` suffix (`ContentPage`). Append `Data` to the page’s server function (`getContentPageData`).
 - `/routes`: Always Set complete page metadata with `buildPageHead`.
 - `/routes`: Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
 - `/routes`: Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).
@@ -75,8 +75,7 @@ chair-flight is an aviation question bank app built with TanStack Start.
 - Default mobile gutters and content spacing to 8 px (`p-2`, `gap-2`).
 - Text links should not be underlined. underline on hover.
 - Keep dialogs the same size across content and loading states. Scroll inside a fixed-height body.
-- Extend `libs/ui/utils/convert-latex-as-mathml.ts` for missing LaTeX commands. 
-
+- Extend `libs/ui/utils/convert-latex-as-mathml.ts` for missing LaTeX commands.
 
 ## Question bank authoring
 
@@ -87,8 +86,8 @@ chair-flight is an aviation question bank app built with TanStack Start.
 
 ### Vocabulary
 
-| Term     | Meaning                                                                                                          |
-|----------|------------------------------------------------------------------------------------------------------------------|
+| Term     | Meaning                                                                                                         |
+| -------- | --------------------------------------------------------------------------------------------------------------- |
 | Question | One body of knowledge (a fact, a rule, a calculation method). Has an id, a chapter and learning objectives.     |
 | Template | One way of asking that knowledge: a stem, an explanation and its answers. A question has one or more templates. |
 | Variant  | What a student sees: a template with one preset (or one subset of options) applied. Shown as `?variant=N`.      |
@@ -111,7 +110,7 @@ answerable from the same explanation.
 ### Template types
 
 | Type               | Use for                                                                                   |
-|--------------------|-------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------- |
 | `simple`           | Everything else. One stem, correct answers and wrong answers, optionally several presets. |
 | `definition`       | Term-and-meaning pairs (reversible/irreversible, Air-ground/Air-to-ground).               |
 | `one-two`          | Pairs of statements where the student marks which are right and which are wrong.          |
@@ -326,7 +325,7 @@ status and unresolved questions. Read it when the task touches that work.
 - FAA PH: Principles of flight: https://www.faa.gov/sites/faa.gov/files/06_phak_ch4.pdf
 - FAA PH: Aerodynamics of FLgiht: https://www.faa.gov/sites/faa.gov/files/07_phak_ch5.pdf
 - FAA PH: Flight controls: https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf
-- FAA PH: Aircraft systems:  https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf
+- FAA PH: Aircraft systems: https://www.faa.gov/sites/faa.gov/files/09_phak_ch7.pdf
 - FAA PH: Flight Instruments: https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf
 - FAA PH: Weight And Balane: https://www.faa.gov/sites/faa.gov/files/12_phak_ch10.pdf
 - FAA PH: Aircraft Performance: https://www.faa.gov/sites/faa.gov/files/13_phak_ch11.pdf
