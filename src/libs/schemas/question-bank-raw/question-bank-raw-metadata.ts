@@ -11,6 +11,7 @@ export const questionBankRawMetadataSchema = z.strictObject({
   shortTitle: z.string(),
   subtitle: z.string(),
   description: z.string(),
+  "learning-objectives": z.optional(z.string()),
   annexes: z._default(z.array(questionBankRawAnnexSchema), []),
   courses: z._default(z.array(questionBankRawCourseSchema), []),
   subjects: z.array(questionBankRawSubjectSchema),
