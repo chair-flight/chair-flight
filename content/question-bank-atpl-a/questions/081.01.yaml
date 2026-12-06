@@ -1294,22 +1294,29 @@
 - id: QGVEI
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QRBSI
   externalQuestionIds:
     - ATPLQ-814156
     - AVEXAM-52875
   annexes:
     - id: ADML
       annexId: ADML
+      annotations:
+        - { type: text, x: 365, y: 221, text: "12.5 m", size: 23, anchor: middle, color: "#172533" }
+        - { type: text, x: 320, y: 104, text: "1.5 m", size: 23, anchor: middle, rotation: 90, color: "#172533" }
+        - { type: text, x: 25, y: 133, text: "1 m", size: 23, anchor: middle, rotation: 90, color: "#172533" }
   learningObjectiveIds:
     - 081.01.01.05.03
     - 081.01.01.05.04
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
-        Given the wing planform represented in the diagram and the following dimensions: Span 12.5 m Root chord 1.5 m Tip chord 1.0 m. The correct values of wing area and taper ratio or aspect ratio are:
+        Which pair of values is correct for the wing shown?
+
+        ![Tapered wing with a wingspan of 12.5 m, a root chord of 1.5 m and a tip chord of 1 m](annex:ADML:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1396,7 +1403,8 @@
 - id: QENYR
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QRBSI
   externalQuestionIds:
     - ATPLQ-813370
     - AVEXAM-39470
@@ -1419,32 +1427,105 @@
 - id: QRBSI
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QGVEI
+    - QENYR
   externalQuestionIds:
     - ATPLQ-811561
   annexes:
     - id: ADML
       annexId: ADML
+      annotations:
+        - { type: text, x: 365, y: 221, text: "{{span}} m", size: 23, anchor: middle, color: "#172533" }
+        - { type: text, x: 320, y: 104, text: "{{rootChord}} m", size: 23, anchor: middle, rotation: 90, color: "#172533" }
+        - { type: text, x: 25, y: 133, text: "{{tipChord}} m", size: 23, anchor: middle, rotation: 90, color: "#172533" }
   learningObjectiveIds:
     - 081.01.01.05.08
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Given the wing planform represented in the diagram, calculate the aspect ratio.
 
-        Given the wing planform represented in the diagram with the following dimensions, calculate the aspect ratio:
+        ![Tapered wing with a wingspan of {{span}} m, a root chord of {{rootChord}} m and a tip chord of {{tipChord}} m](annex:ADML:md)
+      explanation: |-
+        The mean geometric chord of this straight-tapered wing is the average of its root and tip chords. Multiply that average by the wingspan to find the gross wing area, then divide the wingspan squared by that area.
 
-        Wingspan: 12.5 m   
-         Tip chord: 1 m   
-         Root chord: 1.5 m
-      explanation: ""
+        $$
+        c_{\text{mean}} &= \frac{c_{\text{root}} + c_{\text{tip}}}{2} = \frac{ {{rootChord}}\ \text{m} + {{tipChord}}\ \text{m} }{2} = {{meanChord}}\ \text{m} \\
+        S &= b c_{\text{mean}} = {{span}}\ \text{m} \times {{meanChord}}\ \text{m} = {{area}}\ \text{m}^2 \\
+        \text{AR} &= \frac{b^2}{S} = \frac{({{span}}\ \text{m})^2}{ {{area}}\ \text{m}^2 } = \mathbf{ {{answer}} }
+        $$
+
+        ## Why the other answers are wrong
+
+        - **{{d1}}** uses the root chord in place of the mean geometric chord.
+        - **{{d2}}** uses the tip chord in place of the mean geometric chord.
+        - **{{d3}}** divides the span by the sum of the root and tip chords without averaging them.
       presets:
-        - correctAnswers:
+        - variables:
+            span: 12.5
+            rootChord: 1.5
+            tipChord: 1
+            meanChord: 1.25
+            area: 15.625
+            answer: 10
+            d1: 8.33
+            d2: 12.5
+            d3: 5
+          correctAnswers:
             - text: "10"
           wrongAnswers:
-            - text: "8.3"
+            - text: "8.33"
             - text: "12.5"
+            - text: "5"
+        - variables:
+            span: 16
+            rootChord: 2.5
+            tipChord: 1.5
+            meanChord: 2
+            area: 32
+            answer: 8
+            d1: 6.4
+            d2: 10.67
+            d3: 4
+          correctAnswers:
+            - text: "8"
+          wrongAnswers:
+            - text: "6.4"
+            - text: "10.67"
             - text: "4"
+        - variables:
+            span: 21
+            rootChord: 2
+            tipChord: 1.5
+            meanChord: 1.75
+            area: 36.75
+            answer: 12
+            d1: 10.5
+            d2: 14
+            d3: 6
+          correctAnswers:
+            - text: "12"
+          wrongAnswers:
+            - text: "10.5"
+            - text: "14"
+            - text: "6"
+        - variables:
+            span: 19
+            rootChord: 2.8
+            tipChord: 1.2
+            meanChord: 2
+            area: 38
+            answer: 9.5
+            d1: 6.79
+            d2: 15.83
+            d3: 4.75
+          correctAnswers:
+            - text: "9.5"
+          wrongAnswers:
+            - text: "6.79"
+            - text: "15.83"
+            - text: "4.75"
 - id: QCAXF
   subjectId: "081"
   chapterId: "081.01"
