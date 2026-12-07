@@ -368,7 +368,10 @@
             - text: 5500 kg
     - type: simple
       question: |-
-        Assume that the pilot decides to load 6500 kg of fuel and that the flight progresses with no unforeseen circumstances. The Operational Flight Plan includes the fuel figures listed below. What will be the Final Fuel on landing at the alternate aerodrome?
+        Assume that the pilot decides to load 6500 kg of fuel and that the flight progresses with no unforeseen circumstances.
+        The Operational Flight Plan includes the fuel figures listed below.
+
+        What will be the Final Fuel on landing at the alternate aerodrome?
 
         Trip Fuel: 4200 kg 
          
@@ -522,7 +525,8 @@
   templates:
     - type: simple
       question: |-
-        Determine the Take-off Mass for the following single engine aeroplane. Given:
+        Determine the Take-off Mass for the following single engine aeroplane.
+        Given:
 
         - Basic Empty Mass: {{bem}} lb
         - Pilot + front seat passenger: {{crew}} lb
@@ -642,7 +646,12 @@
     - 031.02.01.02.03
   templates:
     - type: simple
-      question: "An aeroplane is performance limited to a landing mass of {{lm}} kg. The Dry Operating Mass is {{dom}} kg. The Zero Fuel Mass is {{zfm}} kg. If the take-off mass is {{tom}} kg, the Traffic Load is:"
+      question: |-
+        An aeroplane is performance limited to a landing mass of {{lm}} kg.
+        The Dry Operating Mass is {{dom}} kg.
+        The Zero Fuel Mass is {{zfm}} kg.
+
+        If the take-off mass is {{tom}} kg, the Traffic Load is:
       explanation: |-
         The zero fuel mass is the dry operating mass plus the traffic load (payload). The traffic load is therefore the difference between ZFM and DOM; take-off and landing masses are not needed.
 
@@ -724,7 +733,8 @@
   templates:
     - type: simple
       question: |-
-        The basic empty mass of an aircraft is {{bem}} kg. The masses of the following items are:
+        The basic empty mass of an aircraft is {{bem}} kg.
+        The masses of the following items are:
 
         catering: {{catering}} kg
         safety and rescue material: nil
@@ -1671,7 +1681,10 @@
     - 031.02.01.02.04
   templates:
     - type: simple
-      question: For mass and balance purposes {{mass}} lb of Jet A-1 fuel needs to be drained before take-off. What is the volume of the drained fuel, in US gallons, if its specific gravity is {{sg}}?
+      question: |-
+        For mass and balance purposes {{mass}} lb of Jet A-1 fuel needs to be drained before take-off.
+
+        What is the volume of the drained fuel, in US gallons, if its specific gravity is {{sg}}?
       explanation: |-
         Volume is mass divided by density. 
 
@@ -1869,7 +1882,10 @@
     - 031.02.01.02.04
   templates:
     - type: simple
-      question: The maximum quantity of fuel that can be loaded into an aircraft's tanks is {{vol}} l. If the fuel density (specific gravity) is {{sg}}, what is the mass of fuel (in kg) which may be loaded?
+      question: |-
+        The maximum quantity of fuel that can be loaded into an aircraft's tanks is {{vol}} l.
+
+        If the fuel density (specific gravity) is {{sg}}, what is the mass of fuel (in kg) which may be loaded?
       explanation: |-
         Fuel mass is the volume multiplied by the density. With a specific gravity (relative to water at 1 kg/l) the density in kg/l is numerically equal to the SG.
 
@@ -1932,7 +1948,11 @@
             - text: 2000 kg
             - text: 550 kg
     - type: simple
-      question: The maximum fuel capacity of an aircraft is 1200 lb, and the pilot has to order fuel to fill up en route to the final destination. The pilot estimates landing at the fuelling point with 350 lb on board. How many 40 imperial gallon fuel drums must be ordered if the fuel supplier states a specific gravity of 0.78?
+      question: |-
+        The maximum fuel capacity of an aircraft is 1200 lb, and the pilot has to order fuel to fill up en route to the final destination.
+        The pilot estimates landing at the fuelling point with 350 lb on board.
+
+        How many 40 imperial gallon fuel drums must be ordered if the fuel supplier states a specific gravity of 0.78?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1942,7 +1962,10 @@
             - text: "5"
             - text: "142"
     - type: simple
-      question: The maximum quantity of fuel that can be loaded into an aircraft's tanks is given as 400 US gallons. If the fuel density (specific gravity) is given as 0.78 the mass of fuel which may be loaded is…
+      question: |-
+        The maximum quantity of fuel that can be loaded into an aircraft's tanks is given as 400 US gallons.
+
+        If the fuel density (specific gravity) is given as 0.78 the mass of fuel which may be loaded is…
       explanation: ""
       presets:
         - correctAnswers:
@@ -1969,7 +1992,11 @@
     - 031.02.01.02.04
   templates:
     - type: simple
-      question: You have just finished planning a flight and you require {{mass}} lb of fuel. The fuel tanker supplies fuel in US gallon with the specific gravity of {{sg}}. How many US gallons do you require?
+      question: |-
+        You have just finished planning a flight and you require {{mass}} lb of fuel.
+        The fuel tanker supplies fuel in US gallon with the specific gravity of {{sg}}.
+
+        How many US gallons do you require?
       explanation: |-
         Convert the required mass to kg (divide by 2.20462), divide by the fuel density to get litres, then divide by 3.78541 l per US gallon.
 
@@ -2197,7 +2224,10 @@
     - 031.02.01.02.04
   templates:
     - type: simple
-      question: The aircraft's fuel gauge is calibrated into litres and the required fuel that must be loaded is {{mass}} lb for the next flight. If the fuel truck supplies fuel in litres, how many litres are required, with a specific gravity of {{sg}} according to the operations manual?
+      question: |-
+        The aircraft's fuel gauge is calibrated into litres and the required fuel that must be loaded is {{mass}} lb for the next flight.
+
+        If the fuel truck supplies fuel in litres, how many litres are required, with a specific gravity of {{sg}} according to the operations manual?
       explanation: |-
         Volume = mass / density. The mass is given in lb, so first convert it to kg (divide by 2.20462), then divide by the density in kg/l (specific gravity x 1 kg/l) to obtain litres.
 
@@ -2263,9 +2293,9 @@
     - AVEXAM-49544
     - BGS-310782
   annexes:
-    - id: AVNC
+    - id: QTHXV-AVNC
       annexId: AVNC
-    - id: AJBM
+    - id: QTHXV-AJBM
       annexId: AJBM
   learningObjectiveIds:
     - 031.02.01.02.04
@@ -2282,6 +2312,8 @@
         The fuel density is {{dens}} kg/l.
 
         What is the maximum mass of fuel that can be loaded?
+
+        ![Figure 1](annex:QTHXV-AVNC:sm) ![Figure 2](annex:QTHXV-AJBM:sm)
       explanation: |-
         The usable volume is read from the figure and multiplied by the fuel density to get the mass.
 
@@ -2346,7 +2378,13 @@
     - type: simple
       question: |-
         Refer to figure. 
-        A pilot decides to load fuel only the inner and outer fuel tanks on both wings. For aerodynamic and mass and balance reasons, the middle tank will remain empty. With a fuel density of 0.8, what is the maximum amount of fuel that can be loaded?
+
+        A pilot decides to load fuel only the inner and outer fuel tanks on both wings.
+        For aerodynamic and mass and balance reasons, the middle tank will remain empty.
+
+        With a fuel density of 0.8, what is the maximum amount of fuel that can be loaded?
+
+        ![Figure 1](annex:QTHXV-AVNC:sm) ![Figure 2](annex:QTHXV-AJBM:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -2462,7 +2500,10 @@
     - 031.02.01.02.04
   templates:
     - type: simple
-      question: Following the acceptance of the Load Sheet and the Operational Flight Plan, the Commander decides to refuel the aircraft with {{vol}} US gallons at a specific gravity of {{sg}}. The fuel mass loaded on board is...
+      question: |-
+        Following the acceptance of the Load Sheet and the Operational Flight Plan, the Commander decides to refuel the aircraft with {{vol}} US gallons at a specific gravity of {{sg}}.
+
+        The fuel mass loaded on board is...
       explanation: |-
         Fuel mass = volume x specific gravity x density of water. With the volume in US gallons and the result wanted in lb, convert gallons to litres (x 3.78541), multiply by the specific gravity to get kg, then convert kg to lb (x 2.20462).
 
@@ -2574,7 +2615,11 @@
     - 031.02.03.01.03
   templates:
     - type: simple
-      question: A pilot is taking-off from an airport with a light aircraft which has a maximum structural take-off mass of 3 250 lb and 25 lb of taxi fuel can be added. It is a hot summer day and the maximum all up mass (MAUM) is 3 100 lb. What is the maximum ramp mass in these conditions?
+      question: |-
+        A pilot is taking-off from an airport with a light aircraft which has a maximum structural take-off mass of 3 250 lb and 25 lb of taxi fuel can be added.
+        It is a hot summer day and the maximum all up mass (MAUM) is 3 100 lb.
+
+        What is the maximum ramp mass in these conditions?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2691,7 +2736,10 @@
     - 031.02.02.02.01
   templates:
     - type: simple
-      question: Among the masses calculated for mass and balance calculations is also the Regulated Landing Mass. Which of the following statements best describes the regulated Landing mass?
+      question: |-
+        Among the masses calculated for mass and balance calculations is also the Regulated Landing Mass.
+
+        Which of the following statements best describes the regulated Landing mass?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2798,7 +2846,9 @@
   templates:
     - type: simple
       question: |-
-        A cargo airline is contracted to carry construction materials. A beam measuring 8 feet in length, with a constant density, is placed on supports with a total weight of 40 kg. The running loads for the sections of the hold where the beam will be placed are as follows:500–560 inches aft (5 feet): 5 kg per inch 
+        A cargo airline is contracted to carry construction materials.
+        A beam measuring 8 feet in length, with a constant density, is placed on supports with a total weight of 40 kg.
+        The running loads for the sections of the hold where the beam will be placed are as follows:500–560 inches aft (5 feet): 5 kg per inch
         561–578 inches aft (1.5 feet): 10 kg per inch 
         579–599 inches aft (20 inches): 3 kg per inchWhat is the maximum weight of the beam, considering the given specifications?
       explanation: ""
@@ -2811,7 +2861,8 @@
             - text: 928 kg
     - type: simple
       question: |-
-        A cargo airline carries construction materials including a beam that is 8 ft long with constant density and rests on supports weighing a total of 40 kg. The hold sections where it will be placed have these running loads:
+        A cargo airline carries construction materials including a beam that is 8 ft long with constant density and rests on supports weighing a total of 40 kg.
+        The hold sections where it will be placed have these running loads:
 
          
 
@@ -2982,7 +3033,9 @@
   templates:
     - type: simple
       question: |-
-        A flight has been made from London to Valencia carrying minimum fuel and maximum traffic load. On the return flight the fuel tanks are filled to capacity with {{fuel_l}} litres at a density of {{dens}} kg/l. Structural limits:
+        A flight has been made from London to Valencia carrying minimum fuel and maximum traffic load.
+        On the return flight the fuel tanks are filled to capacity with {{fuel_l}} litres at a density of {{dens}} kg/l.
+        Structural limits:
 
         - Maximum Ramp Mass {{mrm}} kg
         - Maximum Take-off Mass {{mtom}} kg
@@ -2993,7 +3046,8 @@
         - Trip fuel (Valencia to London) {{trip}} kg
         - Taxi fuel {{taxi}} kg
 
-        Landing mass at London is not performance limited. What is the maximum traffic load that can be carried from Valencia?
+        Landing mass at London is not performance limited.
+        What is the maximum traffic load that can be carried from Valencia?
       explanation: |-
         The fuel volume is converted into mass with the density; the take-off fuel is the block fuel minus taxi fuel. The traffic load is then limited by the lowest of the zero fuel, take-off (structural or performance), landing and ramp limits.
 
@@ -3393,7 +3447,8 @@
   templates:
     - type: simple
       question: |-
-        A revenue flight is planned for a transport aeroplane. Take-off mass is not airfield limited.
+        A revenue flight is planned for a transport aeroplane.
+        Take-off mass is not airfield limited.
 
         Data:
 
@@ -3407,7 +3462,8 @@
         - Standard mass per passenger {{pax_mass}} kg
         - Baggage per passenger {{bag}} kg
 
-        Traffic load is the maximum possible. Determine the maximum cargo load that may be carried without exceeding the limiting landing mass.
+        Traffic load is the maximum possible.
+        Determine the maximum cargo load that may be carried without exceeding the limiting landing mass.
       explanation: |-
         The landing mass is the dry operating mass plus the traffic load plus the fuel remaining at landing (contingency/final reserve and alternate fuel); taxi and trip fuel are burnt before landing. The cargo is what remains of the allowed landing mass after deducting the passengers, their baggage, the DOM and the landing fuel.
 
@@ -3555,7 +3611,8 @@
   templates:
     - type: simple
       question: |-
-        Determine the allowed mass for take-off for a medium range jet transport aeroplane (MRJT). Given:
+        Determine the allowed mass for take-off for a medium range jet transport aeroplane (MRJT).
+        Given:
 
         - Maximum Zero Fuel Mass (MZFM): {{mzfm}} kg
         - Maximum Take-off Mass (MTOM): {{mtom}} kg
@@ -3640,7 +3697,9 @@
   templates:
     - type: simple
       question: |-
-        A flight crew of a turbojet aeroplane prepares a Commercial Air Transport flight using the following information. Determine the allowed take-off mass for this flight:
+        A flight crew of a turbojet aeroplane prepares a Commercial Air Transport flight using the following information.
+
+        Determine the allowed take-off mass for this flight:
 
         - Maximum Take-Off Mass: {{mtom}} kg
         - Maximum Landing Mass: {{mlm}} kg
@@ -3871,7 +3930,7 @@
     - AVEXAM-75119
     - BGS-310290
   annexes:
-    - id: AKKW
+    - id: QQHPW-AKKW
       annexId: AKKW
   learningObjectiveIds:
     - 031.02.03.01.03
@@ -3882,6 +3941,8 @@
         Refer to figure.
 
         From the data contained in the attached appendix, the maximum allowable take-off mass and traffic load is respectively:
+
+        ![Figure](annex:QQHPW-AKKW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -4143,7 +4204,9 @@
   templates:
     - type: simple
       question: |-
-        During dispatch calculations, you want to calculate the maximum possible Traffic Load and carry as a minimum {{block}} kg of Block Fuel. Given the following information, what is the Allowed Traffic Load for your flight?
+        During dispatch calculations, you want to calculate the maximum possible Traffic Load and carry as a minimum {{block}} kg of Block Fuel.
+
+        Given the following information, what is the Allowed Traffic Load for your flight?
 
         - Maximum Take-off Mass: {{mtom}} kg
         - Maximum Zero Fuel Mass: {{mzfm}} kg
@@ -4235,13 +4298,17 @@
     - AVEXAM-85163
     - BGS-310645
   annexes:
-    - id: AGMM
+    - id: QEQQC-AGMM
       annexId: AGMM
   learningObjectiveIds:
     - 031.02.03.02.01
   templates:
     - type: simple
-      question: "Determine the maximum fuel that can be on board at the start of take-off (maximum permissible take-off fuel tankage), given: take-off mass limit {{tom}} kg, dry operating mass {{dom}} kg, traffic load {{tl}} kg and trip fuel {{trip}} kg. Landing is not limiting."
+      question: |-
+        Determine the maximum fuel that can be on board at the start of take-off (maximum permissible take-off fuel tankage), given: take-off mass limit {{tom}} kg, dry operating mass {{dom}} kg, traffic load {{tl}} kg and trip fuel {{trip}} kg.
+        Landing is not limiting.
+
+        ![Figure](annex:QEQQC-AGMM:md)
       explanation: |-
         Take-off mass = DOM + traffic load + take-off fuel. When take-off mass is the limit, the maximum fuel is whatever remains of the limiting take-off mass after the DOM and traffic load are deducted. The trip fuel only needs to fit within this amount.
 
@@ -4322,7 +4389,12 @@
     - 031.02.03.02.01
   templates:
     - type: simple
-      question: During the planning of a flight, the flight crew decides to start with a Block Fuel of 3130 lb in order to take-off with the Maximum Structural Take-Off Mass. On shut down from the previous flight, the fuel of the aircraft was 850 lb. The bowser calibrates fuel in litres. If the specific gravity of the fuel is 0.82, how many litres of fuel should the flight crew add?
+      question: |-
+        During the planning of a flight, the flight crew decides to start with a Block Fuel of 3130 lb in order to take-off with the Maximum Structural Take-Off Mass.
+        On shut down from the previous flight, the fuel of the aircraft was 850 lb.
+        The bowser calibrates fuel in litres.
+
+        If the specific gravity of the fuel is 0.82, how many litres of fuel should the flight crew add?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4332,7 +4404,11 @@
             - text: 1436 I
             - text: 2780 I
     - type: simple
-      question: A crew is planning a flight in a turbine-engined aircraft with Block Fuel of 3130 lb and a planned Take-Off Mass just below the Maximum Structural Take-Off Mass. On shut down the fuel was noted as 850 lb. The fuel bowser is calibrated in litres with a fuel specific gravity of 0.82. How much fuel, in litres, should the Commander request?
+      question: |-
+        A crew is planning a flight in a turbine-engined aircraft with Block Fuel of 3130 lb and a planned Take-Off Mass just below the Maximum Structural Take-Off Mass.
+        On shut down the fuel was noted as 850 lb.
+
+        The fuel bowser is calibrated in litres with a fuel specific gravity of 0.82. How much fuel, in litres, should the Commander request?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4342,7 +4418,11 @@
             - text: 2780 I
             - text: 1732 l
     - type: simple
-      question: During the planning of a flight, the flight crew decides to start with a Block Fuel of 3 163 lb in order to take off with the Maximum Structural Take-Off Mass. On shutdown from the previous flight, the fuel of the aircraft was 850 lb. If the specific gravity of the fuel is 0.82, how many litres of fuel should the flight crew add?
+      question: |-
+        During the planning of a flight, the flight crew decides to start with a Block Fuel of 3 163 lb in order to take off with the Maximum Structural Take-Off Mass.
+        On shutdown from the previous flight, the fuel of the aircraft was 850 lb.
+
+        If the specific gravity of the fuel is 0.82, how many litres of fuel should the flight crew add?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4363,7 +4443,9 @@
   templates:
     - type: simple
       question: |-
-        The dispatcher informs you that the Actual Traffic Load for your flight is {{tl}} kg. Given the following conditions, what is the maximum block fuel you can carry without exceeding the allowed take-off mass?
+        The dispatcher informs you that the Actual Traffic Load for your flight is {{tl}} kg.
+
+        Given the following conditions, what is the maximum block fuel you can carry without exceeding the allowed take-off mass?
 
         - Dry Operating Mass: {{dom}} kg
         - Maximum Zero Fuel Mass: {{mzfm}} kg
@@ -4487,14 +4569,19 @@
     - ATPLQ-318873
     - AVEXAM-57342
   annexes:
-    - id: ASRW
+    - id: QKPWD-ASRW
       annexId: ASRW
   learningObjectiveIds:
     - 031.02.03.02.01
   templates:
     - type: simple
       question: |-
-        Refer to the figure (CAP 696 file 4.12). A medium range twin jet transport is scheduled to operate from a departure airfield where conditions limit the take-off mass to {{tomlim}} kg. The destination airfield has a performance limited landing mass of {{mlm}} kg. The dry operating mass is {{dom}} kg (assume the zero fuel mass limit is not restrictive). Loading data:
+        Refer to the figure (CAP 696 file 4.12).
+
+        A medium range twin jet transport is scheduled to operate from a departure airfield where conditions limit the take-off mass to {{tomlim}} kg.
+        The destination airfield has a performance limited landing mass of {{mlm}} kg.
+        The dry operating mass is {{dom}} kg (assume the zero fuel mass limit is not restrictive).
+        Loading data:
 
         - Taxi fuel: {{taxi}} kg
         - Trip fuel: {{trip}} kg
@@ -4502,7 +4589,10 @@
         - Alternate fuel: {{alt}} kg
         - Traffic load: {{tl}} kg
 
-        Changes in trip fuel caused by changes in total mass may be disregarded. What is the maximum traffic load, in kg, that can be carried without exceeding any limit?
+        Changes in trip fuel caused by changes in total mass may be disregarded.
+        What is the maximum traffic load, in kg, that can be carried without exceeding any limit?
+
+        ![Figure](annex:QKPWD-ASRW:sm)
       explanation: |-
         The traffic load may not exceed what the take-off mass limit and the landing mass limit allow. At take-off the fuel on board is trip + reserves + alternate (taxi fuel is burnt before the take-off run); at landing only reserves + alternate remain. The smallest of the planned load and the two limit-derived loads governs.
 
@@ -4817,7 +4907,11 @@
             - text: 1984 kg
             - text: 185 kg
     - type: simple
-      question: The total mass limit of a light twin is equal to 3200 lb. The pilot weighs 200 lb and the combined mass of the passengers and their baggages is 850 lb. Assuming a Dry Operating Mass of 1742 lb, how much fuel can be loaded?
+      question: |-
+        The total mass limit of a light twin is equal to 3200 lb.
+        The pilot weighs 200 lb and the combined mass of the passengers and their baggages is 850 lb.
+
+        Assuming a Dry Operating Mass of 1742 lb, how much fuel can be loaded?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4827,7 +4921,11 @@
             - text: 608 kg
             - text: 311 kg
     - type: simple
-      question: The total mass limit of a light twin is equal to 4 200 lb. The combined mass of the pilot, passengers and the baggage is 850 lb, of which the pilot is 200 lb. Using a Dry Operating Mass of 1 742 lb, how much fuel can be loaded?
+      question: |-
+        The total mass limit of a light twin is equal to 4 200 lb.
+        The combined mass of the pilot, passengers and the baggage is 850 lb, of which the pilot is 200 lb.
+
+        Using a Dry Operating Mass of 1 742 lb, how much fuel can be loaded?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4848,7 +4946,10 @@
   templates:
     - type: simple
       question: |-
-        During pre-flight mass and balance calculations, {{tank}} kg of fuel has been decided for tankering purposes. Just before refuelling starts, the load controller reports a Last Minute Change (LMC) of +{{lmc}} kg. Calculate the maximum Block Fuel that can be carried, given:
+        During pre-flight mass and balance calculations, {{tank}} kg of fuel has been decided for tankering purposes.
+        Just before refuelling starts, the load controller reports a Last Minute Change (LMC) of +{{lmc}} kg.
+
+        Calculate the maximum Block Fuel that can be carried, given:
 
         - Dry Operating Mass: {{dom}} kg
         - Traffic Load before LMC: {{tl}} kg
@@ -4979,7 +5080,9 @@
         - Final reserve fuel: {{res}} kg
         - Traffic load: {{traffic}} kg
 
-        Fuel costs at the departure airfield are such that it is decided to load the maximum fuel quantity possible. The total fuel (ramp fuel) which may be safely loaded prior to departure is:
+        Fuel costs at the departure airfield are such that it is decided to load the maximum fuel quantity possible.
+
+        The total fuel (ramp fuel) which may be safely loaded prior to departure is:
       explanation: |-
         The ramp fuel is limited by both the take-off mass and the landing mass. The take-off limit allows (limiting TOM - DOM - traffic load) of fuel after taxi, and the landing limit allows (limiting LM - DOM - traffic load) of fuel at landing, to which the trip fuel and taxi fuel burned before landing must be added. The lower of the two values is the maximum ramp fuel. The zero fuel mass limit is not limiting here, since the actual zero fuel mass is below it.
 
@@ -5482,7 +5585,8 @@
         - Contingency and Final Reserve {{cont}} kg
         - Alternate {{alt}} kg
 
-        Take-off and landing mass are not performance limited. What is the maximum traffic load that can be carried?
+        Take-off and landing mass are not performance limited.
+        What is the maximum traffic load that can be carried?
       explanation: |-
         The traffic load is limited by the most restrictive of the structural limits: zero fuel mass, landing mass, take-off mass and ramp mass. Each limit is converted into a traffic load by deducting DOM and the fuel on board at that point; the smallest result applies.
 
@@ -5792,9 +5896,9 @@
     - AVEXAM-211
     - BGS-310192
   annexes:
-    - id: AKSG
+    - id: QZVNV-AKSG
       annexId: AKSG
-    - id: AMUY
+    - id: QZVNV-AMUY
       annexId: AMUY
   learningObjectiveIds:
     - 031.02.03.02.01
@@ -5815,6 +5919,8 @@
         The total passenger mass obtained from the standard mass table (figure) is {{pax_mass}} kg.
 
         What is the maximum cargo that may be loaded?
+
+        ![Figure 1](annex:QZVNV-AKSG:sm) ![Figure 2](annex:QZVNV-AMUY:sm)
       explanation: |-
         The take-off mass is DOM + fuel + traffic load, and the traffic load consists of passengers, baggage and cargo. The cargo is what remains of the maximum take-off mass after all other items are deducted.
 
@@ -5859,7 +5965,7 @@
     - BGS-310633
     - BGS-310638
   annexes:
-    - id: ASRW
+    - id: QZVPL-ASRW
       annexId: ASRW
   learningObjectiveIds:
     - 031.02.03.02.01
@@ -5877,6 +5983,8 @@
         - Alternate fuel: {{alt}} kg
 
         Using this data, as appropriate, calculate the maximum traffic load that can be carried.
+
+        ![Figure](annex:QZVPL-ASRW:sm)
       explanation: |-
         The traffic load is limited by three conditions: zero fuel mass (MZFM), take-off mass and landing mass. For each one the traffic load is the limit minus DOM minus the fuel that counts against it; the smallest result is the maximum traffic load. Take-off fuel = trip + contingency/final reserve + alternate; at landing the trip fuel has been burnt.
 
@@ -6020,7 +6128,11 @@
   templates:
     - type: simple
       question: |-
-        Before departure for a flight, the load controller presents to you cargo documents for boxes containing spare parts. These boxes have a total mass of {{boxes}} kg. If you accept all the boxes, given the following information, what will be the Underload/Overload? Give the underload in kg as a positive number (an overload would be negative).
+        Before departure for a flight, the load controller presents to you cargo documents for boxes containing spare parts.
+        These boxes have a total mass of {{boxes}} kg.
+
+        If you accept all the boxes, given the following information, what will be the Underload/Overload?
+        Give the underload in kg as a positive number (an overload would be negative).
 
         - Allowed Take-Off Mass: {{atom}} kg
         - Maximum Zero Fuel Mass: {{mzfm}} kg
@@ -6029,7 +6141,8 @@
         - Actual Traffic Load (without the boxes): {{tl}} kg
         - Take-off fuel: {{tofuel}} kg
 
-        Disregard changes in fuel due to the increase in Total Mass. Consider no restrictions on structural limits and Allowed Landing Mass.
+        Disregard changes in fuel due to the increase in Total Mass.
+        Consider no restrictions on structural limits and Allowed Landing Mass.
       explanation: |-
         The loaded aircraft must not exceed the allowed take-off mass. With the boxes added, the new zero fuel mass plus the take-off fuel gives the actual take-off mass; the difference to the allowed take-off mass is the underload (positive) or overload (negative). The MZFM is not the limiting value here, because the new ZFM stays below it.
 
@@ -6246,7 +6359,12 @@
             - text: 542 kg
             - text: 182 kg
     - type: simple
-      question: The allowed take-off mass is 4 300 kg. Operating mass, including crew and fuel, is 3 169 kg. The traffic load is 1 104 kg. What is the underload or overload?
+      question: |-
+        The allowed take-off mass is 4 300 kg.
+        Operating mass, including crew and fuel, is 3 169 kg.
+        The traffic load is 1 104 kg.
+
+        What is the underload or overload?
       explanation: Actual take-off mass is 3 169 + 1 104 = 4 273 kg. The loading margin is 4 300 − 4 273 = 27 kg.
       presets:
         - correctAnswers:
@@ -6268,7 +6386,8 @@
   templates:
     - type: simple
       question: |-
-        Prior to departure, the load controller informs the pilot about a LMC of 4763 kg loaded in the aft cargo compartment. Can the pilot accept it?Take-off fuel: 8000 kg 
+        Prior to departure, the load controller informs the pilot about a LMC of 4763 kg loaded in the aft cargo compartment.
+        Can the pilot accept it?Take-off fuel: 8000 kg
         Take-off CG: 44% 
         Take-off Mass: 60 000 kg 
         Underload: 5687 kg (bigger than the LMC) 
@@ -6363,7 +6482,7 @@
   externalQuestionIds:
     - ATPLQ-311236
   annexes:
-    - id: AXLX
+    - id: QNRAH-AXLX
       annexId: AXLX
   learningObjectiveIds:
     - 031.02.03.02.02
@@ -6371,7 +6490,9 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information, complete the appropriate sections of the load sheet and find the underload before LMC (Last Minute Change) for a Commercial Air Transport flight.
+        Refer to figure.
+
+        Given the following information, complete the appropriate sections of the load sheet and find the underload before LMC (Last Minute Change) for a Commercial Air Transport flight.
 
         - Maximum structural take-off mass: 65000 kg
         - Maximum structural landing mass: 61000 kg
@@ -6383,9 +6504,12 @@
         - Passengers: 50 M, 40 F, 5 CH, 2 INF
         - Other load: 2000 kg of baggage in compartment No. 1, and 500 kg of cargo in compartment No. 4
 
-        Use all-adult-standard masses for a scheduled flight. The infants are carried by two adults, altogether occupying two passenger seats.
+        Use all-adult-standard masses for a scheduled flight.
+        The infants are carried by two adults, altogether occupying two passenger seats.
 
         What is the underload before LMC?
+
+        ![Figure](annex:QNRAH-AXLX:md)
       explanation: |-
         The load sheet is completed with the standard masses from the figure. The underload is the margin left under the most limiting mass limit, before the last minute change.
 
@@ -6506,13 +6630,18 @@
     - AVEXAM-36112
     - BGS-310747
   annexes:
-    - id: AKSG
+    - id: QRSPQ-AKSG
       annexId: AKSG
   learningObjectiveIds:
     - 031.02.03.03.01
   templates:
     - type: simple
-      question: Refer to the figure. Which mass has to be used for a female passenger in an aircraft with {{seats}} passenger seats when standard masses are applied?
+      question: |-
+        Refer to the figure.
+
+        Which mass has to be used for a female passenger in an aircraft with {{seats}} passenger seats when standard masses are applied?
+
+        ![Figure](annex:QRSPQ-AKSG:md)
       explanation: |-
         The standard mass for a female passenger depends on the number of passenger seats, so read the value for the aircraft's seat count from the table in the figure.
 
@@ -6538,9 +6667,9 @@
     - ATPLQ-311993
     - AVEXAM-87654
   annexes:
-    - id: AXLX
+    - id: QHTNG-AXLX
       annexId: AXLX
-    - id: AKSG
+    - id: QHTNG-AKSG
       annexId: AKSG
   learningObjectiveIds:
     - 031.02.03.03.02
@@ -6548,7 +6677,10 @@
   templates:
     - type: simple
       question: |-
-        Refer to the figure. Complete the Last Minute Change (LMC) section of the load sheet and find the LMC TOTAL value. The LMC data:
+        Refer to the figure.
+
+        Complete the Last Minute Change (LMC) section of the load sheet and find the LMC TOTAL value.
+        The LMC data:
 
         - Two male and two female passengers embarked at seat row 7
         - Four pieces of baggage loaded in cargo compartment 5
@@ -6556,6 +6688,8 @@
         - A {{mail}}-kg mail box loaded in compartment 4
 
         Use male/female standard masses ({{male}} kg and {{female}} kg per passenger) and the standard mass per baggage piece ({{bag}} kg), all read from the load sheet table, for a domestic scheduled flight.
+
+        ![Figure 1](annex:QHTNG-AXLX:sm) ![Figure 2](annex:QHTNG-AKSG:sm)
       explanation: |-
         The LMC total is the sum of all masses loaded after the load sheet was completed minus all masses off-loaded.
 
@@ -6605,14 +6739,19 @@
     - BGS-310492
     - BGS-310780
   annexes:
-    - id: AKSG
+    - id: QVJNC-AKSG
       annexId: AKSG
   learningObjectiveIds:
     - 031.02.03.03.02
   templates:
     - type: simple
       question: |-
-        Refer to the figure. You are about to depart on a domestic commercial flight with an aircraft that has a capacity of 2 flight crew members and 10 passengers. Calculate the traffic load using the standard passenger and baggage masses from the annex. The flight crew is not part of the traffic load.
+        Refer to the figure.
+
+        You are about to depart on a domestic commercial flight with an aircraft that has a capacity of 2 flight crew members and 10 passengers.
+
+        Calculate the traffic load using the standard passenger and baggage masses from the annex.
+        The flight crew is not part of the traffic load.
 
         - Flight crew: {{crew_count}}, standard mass {{crew_mass}} kg each
         - Male passengers: {{male_count}}
@@ -6623,6 +6762,8 @@
         The standard masses of a male passenger, a female passenger and the hand baggage are read from the annex.
 
         What is the traffic load (kg)?
+
+        ![Figure](annex:QVJNC-AKSG:md)
       explanation: |-
         Traffic load is the mass of the passengers and their baggage. The flight crew is not included, so their mass is not added. Each passenger mass comes from the annex and is multiplied by the number of passengers of that type. The baggage is then added.
 
@@ -6664,10 +6805,15 @@
             - text: 343 kg
             - text: 449 kg
     - type: simple
-      question: "(Refer to Question Annex)
+      question: |-
+        (Refer to Question Annex)
 
+        During dispatch for a scheduled flight from London to Rome, you want to calculate the Traffic Load, in order to decide how much fuel you can carry.
+        Given the following information, calculate the Traffic Load by using the standard masses defined in the annex.
 
-        During dispatch for a scheduled flight from London to Rome, you want to calculate the Traffic Load, in order to decide how much fuel you can carry.\rGiven the following information, calculate the Traffic Load by using the standard masses defined in the annex.\rMale crew: 4\rFemale crew: 3\rMale passengers: 70\rFemale passengers: 35\rChild passengers: 10\rBaggage: 62 pieces\rCompany spare parts (non-revenue): 500 kg"
+        Male crew: 4Female crew: 3Male passengers: 70Female passengers: 35Child passengers: 10Baggage: 62 piecesCompany spare parts (non-revenue): 500 kg
+
+        ![Figure](annex:QVJNC-AKSG:md)
       explanation: ""
       presets:
         - correctAnswers:

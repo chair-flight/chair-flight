@@ -105,7 +105,10 @@
     - 033.03.01.01.01
   templates:
     - type: simple
-      question: During the pre-flight preparation, the pilot calculates a take-off fuel of {{usg}} US gallons. Considering a fuel density of {{dens}} lb per US gallon, this equals how many kilograms?
+      question: |-
+        During the pre-flight preparation, the pilot calculates a take-off fuel of {{usg}} US gallons.
+
+        Considering a fuel density of {{dens}} lb per US gallon, this equals how many kilograms?
       explanation: |-
         Multiplying the volume by the density in lb per US gallon gives the mass in pounds. Dividing by 2.2046 converts pounds to kilograms.
 
@@ -431,7 +434,8 @@
         - Fuel burn: {{vol}} l/h at a fuel density of {{rho_old}} kg/l
         - New fuel density: {{rho_new}} kg/l
 
-        Assume the same mass of fuel is burned per hour. What is the fuel burn in l/h at the new density?
+        Assume the same mass of fuel is burned per hour.
+        What is the fuel burn in l/h at the new density?
       explanation: |-
         The engine burns the same mass of fuel per hour. Volume is mass divided by density, so a denser fuel gives a smaller volume per hour and a less dense fuel gives a larger volume. The new volume flow is the old volume flow multiplied by the old density divided by the new density.
 
@@ -715,19 +719,25 @@
     - ATPLQ-332421
     - BGS-330248
   annexes:
-    - id: AVAT
+    - id: QFVNF-AVAT
       annexId: AVAT
   learningObjectiveIds:
     - 033.03.01.01.02
   templates:
     - type: simple
       question: |-
-        Refer to the climb chart in the figure. Given:
+        Refer to the climb chart in the figure.
+
+        Given:
 
         Brake release mass: 58 000 kg
         Temperature: ISA +15 °C
 
-        The chart reading at FL300 is {{fa}} kg and at the aerodrome elevation of 4000 ft is {{fb}} kg. The fuel required to climb from the aerodrome to FL300 is:
+        The chart reading at FL300 is {{fa}} kg and at the aerodrome elevation of 4000 ft is {{fb}} kg.
+
+        The fuel required to climb from the aerodrome to FL300 is:
+
+        ![Figure](annex:QFVNF-AVAT:sm)
       explanation: |-
         The climb chart gives cumulative fuel from sea level. The fuel needed from the aerodrome is the chart value at the top of climb minus the value at the aerodrome elevation.
 
@@ -784,7 +794,11 @@
     - AVEXAM-39654
     - AVEXAM-71909
     - BGS-330205
-  annexes: []
+  annexes:
+    - id: QNBBD-AKIC
+      annexId: AKIC
+    - id: QNBBD-AECO
+      annexId: AECO
   learningObjectiveIds:
     - 033.03.01.01.02
   templates:
@@ -798,6 +812,8 @@
         | ---- | -------- |
         | PA:  | 8 000 ft |
         | RPM: | 2 300    |
+
+        ![Figure](annex:QNBBD-AKIC:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -809,6 +825,7 @@
     - type: simple
       question: |-
         Refer to figure 033-03.
+
         Using the Power Setting Table, for the single engine aeroplane, determine the cruise TAS and fuel flow (lb/h) with full throttle and cruise lean mixture in the following conditions, given:
 
          
@@ -828,6 +845,8 @@
          Full throttle (21.0 in/Hg)
 
          2 100 RPM
+
+        ![Figure](annex:QNBBD-AECO:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -854,8 +873,10 @@
   templates:
     - type: simple
       question: |-
-        (For this question use annex 033-028 rev. 05.11.2004 or Flight Planning Manual MRJT 1 Figure 4.5.3.2).   
-        Find the FUEL FLOW for the twin jet aeroplane with regard to the following data. Given:
+        (For this question use annex 033-028 rev. 05.11.2004 or Flight Planning Manual MRJT 1 Figure 4.5.3.2).
+
+        Find the FUEL FLOW for the twin jet aeroplane with regard to the following data.
+        Given:
 
         MACH 0.74 cruise,   
         Flight level 310,   
@@ -897,6 +918,7 @@
     - type: simple
       question: |-
         (Refer to the image or Flight Planning Manual MRJT 1 Figure 4.4) 
+
         Given: twin jet aeroplane, Estimated mass on arrival at the alternate 50000 kg, Elevation at destination aerodrome 3500 ft, Elevation at alternate aerodrome aerodrome 30 ft Find: Final reserve fuel
       explanation: ""
       presets:
@@ -915,7 +937,8 @@
     - type: simple
       question: |-
         (Refer to the annex or Flight Planning Manual MRJT 1 Figure 4.3.6) 
-        Given: Twin jet aeroplane,  Dry operating mass: 35500 kg,  Traffic load: 14500 kg 
+
+        Given: Twin jet aeroplane,  Dry operating mass: 35500 kg,  Traffic load: 14500 kg
         Final reserve fuel: 1200 kg,  Distance to alternate: 95 NM   Tailwind component: 10 kt Find: Fuel required and trip time to alternate with simplified flight planning -ALTERNATE PLANNING-
       explanation: ""
       presets:
@@ -933,16 +956,19 @@
     - ATPLQ-331056
     - BGS-330249
   annexes:
-    - id: AQZV
+    - id: QTNUN-AQZV
       annexId: AQZV
   learningObjectiveIds:
     - 033.03.01.01.02
   templates:
     - type: simple
       question: |-
-        For this question use Flight Planning Manual MRJT 1 Figure 4.5.1 (annex 033-012). Given: brake release mass 62 000 kg, temperature ISA -15°C.
+        For this question use Flight Planning Manual MRJT 1 Figure 4.5.1 (annex 033-012).
+        Given: brake release mass 62 000 kg, temperature ISA -15°C.
 
         The fuel required for a climb from sea level to FL 330, read from the figure, is {{fuel}} kg.
+
+        ![Figure](annex:QTNUN-AQZV:sm)
       explanation: |-
         The climb fuel is read from the climb chart for the given brake release mass, temperature deviation and cruising level. The value read from the graph is {{fuel}} kg.
 
@@ -984,7 +1010,12 @@
     - 033.03.01.01.02
   templates:
     - type: simple
-      question: The minimum altitude for the route being flown is 7000 ft. Considering headwinds ranging from 9 to 16 knots, you need to determine the highest ground mileage per gallon of fuel. The true airspeeds (TAS) provided range between 169 and 175 knots, and the fuel flow is constant at 15.5 GPH at all altitudes. Which altitude provides the highest ground mileage per GPH?
+      question: |-
+        The minimum altitude for the route being flown is 7000 ft.
+        Considering headwinds ranging from 9 to 16 knots, you need to determine the highest ground mileage per gallon of fuel.
+        The true airspeeds (TAS) provided range between 169 and 175 knots, and the fuel flow is constant at 15.5 GPH at all altitudes.
+
+        Which altitude provides the highest ground mileage per GPH?
       explanation: ""
       presets:
         - correctAnswers:
@@ -994,7 +1025,12 @@
             - text: "8000 ft - TAS: 171 knots, Headwind: 12 knots"
             - text: "9000 ft - TAS: 169 knots, Headwind: 16 knots"
     - type: simple
-      question: The minimum altitude for the route being flown is 4 000 ft. Considering headwinds ranging from 3 to 9 kt between 4 000 ft and 8 000 ft, you need to determine the highest ground mileage per gallon of fuel. The provided True airspeeds (TAS) range between 172 and 182 kt, and the fuel flow is constant at 18 GPH at all altitudes. Which altitude provides the highest ground mileage per GPH?
+      question: |-
+        The minimum altitude for the route being flown is 4 000 ft.
+        Considering headwinds ranging from 3 to 9 kt between 4 000 ft and 8 000 ft, you need to determine the highest ground mileage per gallon of fuel.
+        The provided True airspeeds (TAS) range between 172 and 182 kt, and the fuel flow is constant at 18 GPH at all altitudes.
+
+        Which altitude provides the highest ground mileage per GPH?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1004,7 +1040,12 @@
             - text: "5 000 ft - TAS: 176 kt, Headwind: 4.5 kt"
             - text: "7 000 ft - TAS: 181 kt, Headwind: 7.5 kt"
     - type: simple
-      question: Due to headwinds from 9 to 16 knots, you want to determine the highest ground mileage per gallon of fuel. The minimum altitude for the route being flown is 4 000 ft. The true airspeeds (TAS) provided, range from 169 to 175 kt, and the fuel flow is constant at 15.5 GPH at all altitudes. The highest ground mileage per gallon of fuel is provided by which of the following combinations?
+      question: |-
+        Due to headwinds from 9 to 16 knots, you want to determine the highest ground mileage per gallon of fuel.
+        The minimum altitude for the route being flown is 4 000 ft.
+        The true airspeeds (TAS) provided, range from 169 to 175 kt, and the fuel flow is constant at 15.5 GPH at all altitudes.
+
+        The highest ground mileage per gallon of fuel is provided by which of the following combinations?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1318,7 +1359,10 @@
     - 033.03.01.01.03
   templates:
     - type: simple
-      question: Flight planning chart for an aeroplane, states that the time to reach FL190 at a given gross mass is 22 minutes and the distance travelled is 66 NM (no wind). What will be the distance travelled with a average head wind component of 35 kt?
+      question: |-
+        Flight planning chart for an aeroplane, states that the time to reach FL190 at a given gross mass is 22 minutes and the distance travelled is 66 NM (no wind).
+
+        What will be the distance travelled with a average head wind component of 35 kt?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1328,7 +1372,10 @@
             - text: 85 NM
             - text: 79 NM
     - type: simple
-      question: Flight planning chart for an aircraft states, that the time to reach the cruising level at a given gross mass is 36 minutes and the distance travelled is 157 NM (zero-wind). What will be the distance travelled with an average tailwind component of 60kt?
+      question: |-
+        Flight planning chart for an aircraft states, that the time to reach the cruising level at a given gross mass is 36 minutes and the distance travelled is 157 NM (zero-wind).
+
+        What will be the distance travelled with an average tailwind component of 60kt?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1338,7 +1385,10 @@
             - text: 128 NM
             - text: 157 NM
     - type: simple
-      question: Flight planning chart for an aeroplane, states that the time to reach FL 190 at a given gross mass is 22 minutes and the distance travelled is 66 NM (no wind).  What will be the distance travelled with a average head wind component of 35 kt?
+      question: |-
+        Flight planning chart for an aeroplane, states that the time to reach FL 190 at a given gross mass is 22 minutes and the distance travelled is 66 NM (no wind).
+
+        What will be the distance travelled with a average head wind component of 35 kt?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1348,7 +1398,10 @@
             - text: 79 NM
             - text: 85 NM
     - type: simple
-      question: Flight planning chart for an aircraft states, that the time to reach the cruising level at a given gross mass is 36 minutes and the distance travelled is 157 NM (zero-wind). What will be the distance travelled with an average tailwind component of 60 kt?
+      question: |-
+        Flight planning chart for an aircraft states, that the time to reach the cruising level at a given gross mass is 36 minutes and the distance travelled is 157 NM (zero-wind).
+
+        What will be the distance travelled with an average tailwind component of 60 kt?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1358,7 +1411,10 @@
             - text: 128 NM
             - text: 228 NM
     - type: simple
-      question: An aircraft flight planning chart states that the time to reach FL190 at a given gross mass is 22 minutes with a still air distance of 66 NM. What will be the distance travelled with an average headwind component of 35 kt?
+      question: |-
+        An aircraft flight planning chart states that the time to reach FL190 at a given gross mass is 22 minutes with a still air distance of 66 NM.
+
+        What will be the distance travelled with an average headwind component of 35 kt?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1377,7 +1433,7 @@
     - AVEXAM-32243
     - BGS-331124
   annexes:
-    - id: AIJW
+    - id: QTJZP-AIJW
       annexId: AIJW
   learningObjectiveIds:
     - 033.03.01.01.03
@@ -1386,7 +1442,12 @@
       question: |-
         Refer to figure.
 
-        The annex shows the fuel breakdown for a flight from VOGO (Goa) to EGCC (Manchester). The pilots decide to carry an extra 1500 kg of fuel due to weather at the destination. Using a fuel flow of 4.5 tonnes per hour, how much extra holding time in minutes will this extra fuel give at the destination of EGCC, if required?
+        The annex shows the fuel breakdown for a flight from VOGO (Goa) to EGCC (Manchester).
+        The pilots decide to carry an extra 1500 kg of fuel due to weather at the destination.
+
+        Using a fuel flow of 4.5 tonnes per hour, how much extra holding time in minutes will this extra fuel give at the destination of EGCC, if required?
+
+        ![Figure](annex:QTJZP-AIJW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1608,7 +1669,7 @@
     - ATPLQ-332637
     - BGS-330265
   annexes:
-    - id: ARJO
+    - id: QHPTH-ARJO
       annexId: ARJO
   learningObjectiveIds:
     - 033.03.01.01.04
@@ -1616,13 +1677,19 @@
   templates:
     - type: simple
       question: |-
-        Refer to the figure (Flight Planning Manual MRJT 1 Figure 4.3.5). The following apply:
+        Refer to the figure (Flight Planning Manual MRJT 1 Figure 4.3.5).
+
+        The following apply:
 
         Temperature: ISA +15°C
         Brake release mass: 62000 kg
         Trip time: {{trip_min}} min
 
-        The average fuel flow read from the figure for these conditions is {{flow}} kg/h. Calculate the trip fuel in kg.
+        The average fuel flow read from the figure for these conditions is {{flow}} kg/h.
+
+        Calculate the trip fuel in kg.
+
+        ![Figure](annex:QHPTH-ARJO:md)
       explanation: |-
         Trip fuel is the average fuel flow multiplied by the flight time. The flight time must be in hours, so the trip time in minutes is divided by 60. The fuel flow is read from the figure for the given temperature and mass.
 
@@ -1748,14 +1815,18 @@
     - ATPLQ-332680
     - BGS-331579
   annexes:
-    - id: AAML
+    - id: QTXMN-AAML
       annexId: AAML
   learningObjectiveIds:
     - 033.03.01.01.04
   templates:
     - type: simple
       question: |-
-        Refer to figure. A twin-engine jet aeroplane cruises at FL370. Given the following information, what is the fuel required for the remainder of the cruise time? Consider a constant aircraft mass of 52 500 kg for calculation purposes.
+        Refer to figure.
+
+        A twin-engine jet aeroplane cruises at FL370.
+        Given the following information, what is the fuel required for the remainder of the cruise time?
+        Consider a constant aircraft mass of 52 500 kg for calculation purposes.
 
         - Fuel flow read from the figure (at the given mass, FL370 and TAT): {{ff}} kg/h
         - True airspeed read from the figure: {{tas}} kt
@@ -1763,6 +1834,8 @@
         - Wind: {{wind}} kt head
 
         Give the answer in kg.
+
+        ![Figure](annex:QTXMN-AAML:md)
       explanation: |-
         The fuel burnt over a distance is the fuel flow multiplied by the time needed to fly it. With a headwind the ground speed is the true airspeed minus the headwind, so the time to the top-of-descent is the distance divided by that ground speed. The fuel flow and the TAS are read from the figure.
 
@@ -1835,7 +1908,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum fuel required at the destination airport for a flight from Munich to London Heathrow, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the minimum fuel required at the destination airport for a flight from Munich to London Heathrow, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip fuel: {{trip}} kg
         - Contingency fuel: {{cont}} kg
@@ -1936,7 +2010,12 @@
             - text: The remaining fuel should be at least the same as the amount which is required to reach at least two different aerodromes or operating sites where a safe landing can be made. One of them can be the aerodrome or operating site of departure.
             - text: The remaining fuel should be at least the same amount as the required fuel to return to the aerodrome or operating site of departure.
     - type: simple
-      question: During a commercial air transport IFR flight, the Commander receives an updated in-flight weather report. After recalculating, it's determined that the fuel expected to remain upon arrival at the destination is less than the Final Reserve Fuel (FRF). There's no need for a destination alternate aerodrome for this flight, and the Basic Fuel Scheme without variations is applicable. What would be the appropriate course of action for the Commander to take?
+      question: |-
+        During a commercial air transport IFR flight, the Commander receives an updated in-flight weather report.
+        After recalculating, it's determined that the fuel expected to remain upon arrival at the destination is less than the Final Reserve Fuel (FRF).
+        There's no need for a destination alternate aerodrome for this flight, and the Basic Fuel Scheme without variations is applicable.
+
+        What would be the appropriate course of action for the Commander to take?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1946,7 +2025,11 @@
             - text: Return to the departure aerodrome immediately.
             - text: Continue to the destination aerodrome as planned by using the FRF if it is sufficient to reach there.
     - type: simple
-      question: The Commander of a Commercial Air Transport IFR flight receives an in-flight meteorological update. Upon recalculation it is recognised that the expected fuel remaining on arrival at the destination is less than the Final Reserve Fuel. Which of the following is a correct action for the Commander to take?
+      question: |-
+        The Commander of a Commercial Air Transport IFR flight receives an in-flight meteorological update.
+        Upon recalculation it is recognised that the expected fuel remaining on arrival at the destination is less than the Final Reserve Fuel.
+
+        Which of the following is a correct action for the Commander to take?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2005,7 +2088,11 @@
     - 033.06.02.01.01
   templates:
     - type: simple
-      question: The flight crew has 1 hour flight time remaining of a 4 hours flight towards the destination aerodrome. The FMS displays the message DEST EFOB BELOW MIN and the Commander looks at the FMS data to see that there is an estimated 0.3 tonnes less fuel than required when arriving at the destination. Under NORMAL circumstances for a commercial Air transport flight with one destination alternate nominated, what is the minimum fuel to be expected on board when arriving at the destination aerodrome?
+      question: |-
+        The flight crew has 1 hour flight time remaining of a 4 hours flight towards the destination aerodrome.
+        The FMS displays the message DEST EFOB BELOW MIN and the Commander looks at the FMS data to see that there is an estimated 0.3 tonnes less fuel than required when arriving at the destination.
+
+        Under NORMAL circumstances for a commercial Air transport flight with one destination alternate nominated, what is the minimum fuel to be expected on board when arriving at the destination aerodrome?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2027,7 +2114,10 @@
     - 033.03.01.01.06
   templates:
     - type: simple
-      question: A pilot of a Commercial Air Transport operations company is planning to conduct an IFR flight from Departure aerodrome A, where a VOR approach can be only conducted with visibility below the landing minima, to a Destination aerodrome B above the planning minima but in IMC. Which considerations must be taken into account by the pilot during the pre-flight planning procedure, so as to determine the minimum fuel required, regarding that the above forecast conditions at both aerodromes are expected to remain the same?
+      question: |-
+        A pilot of a Commercial Air Transport operations company is planning to conduct an IFR flight from Departure aerodrome A, where a VOR approach can be only conducted with visibility below the landing minima, to a Destination aerodrome B above the planning minima but in IMC.
+
+        Which considerations must be taken into account by the pilot during the pre-flight planning procedure, so as to determine the minimum fuel required, regarding that the above forecast conditions at both aerodromes are expected to remain the same?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2038,8 +2128,12 @@
             - text: NO destination alternate aerodrome is required as the weather at the destination aerodrome is forecast to remain above the planning minima, avoiding the need for Alternate Fuel.
     - type: simple
       question: |-
-        A pilot is planning to conduct a Commercial Air Transport IFR flight between two aerodromes. The conditions at the aerodromes are as specified below and are forecast to remain the same.
-        What considerations must the pilot make when planning the flight and determining the minimum amount of fuel to carry? Departure aerodrome: VOR approach only and visibility below landing minima. Destination aerodrome: Above planning minima for the aerodrome but IMC.
+        A pilot is planning to conduct a Commercial Air Transport IFR flight between two aerodromes.
+        The conditions at the aerodromes are as specified below and are forecast to remain the same.
+
+        What considerations must the pilot make when planning the flight and determining the minimum amount of fuel to carry?
+        Departure aerodrome: VOR approach only and visibility below landing minima.
+        Destination aerodrome: Above planning minima for the aerodrome but IMC.
       explanation: ""
       presets:
         - correctAnswers:
@@ -2049,7 +2143,10 @@
             - text: The pilot must select two destination alternate aerodromes and carry sufficient Alternate Fuel to reach both aerodromes following an approach at the destination.
             - text: NO destination alternate aerodrome is required as the weather at the destination aerodrome is forecast to remain above the planning minima, avoiding the need for Alternate Fuel.
     - type: simple
-      question: A pilot from a Commercial Air Transport operations company intends to conduct an IFR flight from departure aerodrome A with adverse weather conditions (where a VOR approach is feasible only when visibility is above the landing minima, which is not the case), to a destination aerodrome B, which is above the planning minima but within IMC conditions. Which considerations, given that the forecast conditions at both aerodromes are anticipated to remain the same, must be taken into account by the pilot during the pre-flight planning procedure in order to determine the minimum fuel required?
+      question: |-
+        A pilot from a Commercial Air Transport operations company intends to conduct an IFR flight from departure aerodrome A with adverse weather conditions (where a VOR approach is feasible only when visibility is above the landing minima, which is not the case), to a destination aerodrome B, which is above the planning minima but within IMC conditions.
+
+        Which considerations, given that the forecast conditions at both aerodromes are anticipated to remain the same, must be taken into account by the pilot during the pre-flight planning procedure in order to determine the minimum fuel required?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2072,20 +2169,20 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information about a Commercial Air Transport IFR flight, what is the required taxi fuel?
+        Given the following information about a Commercial Air Transport IFR flight, what is the required taxi fuel?
 
         Expected taxi time: 6 min
         APU: ON for 7 min
-        Taxi fuel for these times, read from the figure (before the company minimum): {{taxi_fig}} kg (value read from the graph)
+        Taxi fuel for these times (before the company minimum): {{taxi_fig}} kg
         Company policy: for flight planning purposes, taxi fuel shall be calculated as at least {{min_taxi}} kg
 
         Give the required taxi fuel in kg.
       explanation: |-
-        The taxi fuel is the fuel burned during the taxi time plus the APU time, taken from the fuel-flow figure for the stated times. Company policy sets a minimum, so the larger of the two values is the required taxi fuel.
+        The taxi fuel is the fuel burned during the taxi time plus the APU time for the stated times. Company policy sets a minimum, so the larger of the two values is the required taxi fuel.
 
         **Solution**
 
-        Taxi fuel from the figure: {{taxi_fig}} kg
+        Taxi fuel for these times: {{taxi_fig}} kg
 
         Company minimum: {{min_taxi}} kg
 
@@ -2093,7 +2190,7 @@
 
         ## Why the other answers are wrong
         - **{{d1}} kg**: adds the company minimum to the calculated fuel instead of taking the larger value.
-        - **{{d2}} kg**: applies a 10% margin to the figure value, which is not required.
+        - **{{d2}} kg**: applies a 10% margin to the taxi fuel for these times, which is not required.
         - **{{d3}} kg**: subtracts the calculated fuel from the minimum.
         - **{{d4}} kg**: uses 150% of the company minimum.
       presets:
@@ -2146,20 +2243,24 @@
     - BGS-331145
     - BGS-331567
   annexes:
-    - id: AUSW
+    - id: QRWPJ-AUSW
       annexId: AUSW
   learningObjectiveIds:
     - 033.03.02.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information, what Taxi Fuel is required for a Commercial Air Transport flight?
+        Refer to figure.
+
+        Given the following information, what Taxi Fuel is required for a Commercial Air Transport flight?
 
         - Planned APU usage at the parking position: {{apu}} minutes prior to taxi
         - Planned taxi time: {{taxi}} minutes at both departure and destination aerodromes
 
         - Taxi fuel flow read from the figure: {{tf}} kg/h
         - APU fuel flow read from the figure: {{af}} kg/h
+
+        ![Figure](annex:QRWPJ-AUSW:sm)
       explanation: |-
         Taxi Fuel for flight planning covers the fuel burnt while taxiing out and the planned taxi at the destination, plus the fuel used by the APU at the parking position. Each is the time multiplied by the corresponding fuel flow, which is read from the figure.
 
@@ -2246,14 +2347,14 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information about a Commercial Air Transport flight, what is the required Taxi Fuel?
+        Given the following information about a Commercial Air Transport flight, what is the required Taxi Fuel?
 
         - Expected taxi time: {{taxi}} min
         - APU: ON for {{apu}} min
         - Company policy: for flight planning purposes, Taxi Fuel shall be calculated as at least {{minfuel}} kg
 
-        - Taxi fuel flow read from the figure: {{tf}} kg/h
-        - APU fuel flow read from the figure: {{af}} kg/h
+        - Taxi fuel flow: {{tf}} kg/h
+        - APU fuel flow: {{af}} kg/h
       explanation: |-
         The required Taxi Fuel is the planned taxi and APU consumption, but company policy sets a minimum. The larger of the two values is used.
 
@@ -2338,13 +2439,13 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information, what Taxi Fuel is required for a Commercial Air Transport flight?
+        Given the following information, what Taxi Fuel is required for a Commercial Air Transport flight?
 
         Planned taxi time: {{taxi}} minutes at both departure and destination aerodromes
 
-        Taxi fuel flow read from the figure: {{tf}} kg/h
+        Taxi fuel flow: {{tf}} kg/h
       explanation: |-
-        Taxi Fuel includes the fuel for taxiing at the departure aerodrome and the planned taxi at the destination aerodrome. It is the total taxi time multiplied by the taxi fuel flow from the figure.
+        Taxi Fuel includes the fuel for taxiing at the departure aerodrome and the planned taxi at the destination aerodrome. It is the total taxi time multiplied by the taxi fuel flow.
 
         **Solution**
 
@@ -2412,14 +2513,14 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Given the following information about a Commercial Air Transport IFR flight, what is the required Taxi Fuel?
+        Given the following information about a Commercial Air Transport IFR flight, what is the required Taxi Fuel?
 
         Expected taxi time: {{taxi}} min
         APU: OFF
 
-        Taxi fuel flow read from the figure: {{tf}} kg/h
+        Taxi fuel flow: {{tf}} kg/h
       explanation: |-
-        With the APU off, Taxi Fuel is just the expected taxi time multiplied by the taxi fuel flow from the figure.
+        With the APU off, Taxi Fuel is just the expected taxi time multiplied by the taxi fuel flow.
 
         **Solution**
 
@@ -2484,7 +2585,11 @@
     - 033.03.02.01.01
   templates:
     - type: simple
-      question: You're at the gate, prepared for departure, with 30 minutes of discretionary fuel onboard. ATC then advises that due to a runway closure, taxi time will be increased by 15 minutes. What is the appropriate course of action in this situation?
+      question: |-
+        You're at the gate, prepared for departure, with 30 minutes of discretionary fuel onboard.
+        ATC then advises that due to a runway closure, taxi time will be increased by 15 minutes.
+
+        What is the appropriate course of action in this situation?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2533,7 +2638,9 @@
     - 033.03.02.02.01
   templates:
     - type: multiple-correct
-      question: A Commercial Air Transport flight is planned without an alternate aerodrome. The Trip Fuel must include fuel for which of the following?
+      question: |-
+        A Commercial Air Transport flight is planned without an alternate aerodrome.
+        The Trip Fuel must include fuel for which of the following?
       explanation: ""
       options:
         - text: Taxi, take-off and climb
@@ -2574,7 +2681,8 @@
             - 4
     - type: simple
       question: |-
-        A Commercial Air Transport flight is planned without an alternate aerodrome. The Trip Fuel must include fuel for which of the following? 
+        A Commercial Air Transport flight is planned without an alternate aerodrome.
+        The Trip Fuel must include fuel for which of the following?
         1. Taxi, take-off and climb 
         2. Cruise and step climb/descent 
         3. Descent, approach and landing 
@@ -2632,7 +2740,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following data for the pre-flight calculations, determine the trip fuel required for a Commercial Air Transport flight. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        Given the following data for the pre-flight calculations, determine the trip fuel required for a Commercial Air Transport flight.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip distance: {{distance}} NM
         - TAS: {{tas}} kt
@@ -2707,7 +2816,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, determine the required trip fuel for a turbine-engine jet aircraft. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, determine the required trip fuel for a turbine-engine jet aircraft.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Taxi fuel: {{taxi}} kg
         - APU consumption: {{apu}} kg
@@ -2790,14 +2900,16 @@
     - AVEXAM-22111
     - AVEXAM-48683
   annexes:
-    - id: ACIK
+    - id: QHTZA-ACIK
       annexId: ACIK
   learningObjectiveIds:
     - 033.03.02.02.02
   templates:
     - type: simple
       question: |-
-        Refer to the figure (CAP 697 Figure 4.5.3.2, pressure altitude 37000 ft). Given the following information, determine the trip fuel required for a Commercial Air Transport flight.
+        Refer to the figure (CAP 697 Figure 4.5.3.2, pressure altitude 37000 ft).
+
+        Given the following information, determine the trip fuel required for a Commercial Air Transport flight.
 
         Ramp mass: 52500 kg
 
@@ -2816,6 +2928,8 @@
         Holding fuel consumption: 2400 kg per hour
 
         The cruise fuel read from the figure for 378 NAM and +20 kt wind is {{cruise_fuel}} kg.
+
+        ![Figure](annex:QHTZA-ACIK:sm)
       explanation: |-
         The trip fuel is the sum of the take-off and climb fuel, the cruise fuel read from the figure, the descent fuel and the approach and landing fuel. Taxi fuel, contingency fuel and alternate fuel are not part of the trip fuel.
 
@@ -2861,14 +2975,16 @@
     - AVEXAM-84729
     - BGS-331128
   annexes:
-    - id: AKVT
+    - id: QQBGF-AKVT
       annexId: AKVT
   learningObjectiveIds:
     - 033.03.02.02.02
   templates:
     - type: simple
       question: |-
-        Refer to figure or CAP file 4.3.1.a. Using the simplified Flight Planning Charts, given the following information:
+        Refer to figure or CAP file 4.3.1.a.
+
+        Using the simplified Flight Planning Charts, given the following information:
 
         - Trip distance: 300 NM
         - ISA deviation: +10 °C
@@ -2878,6 +2994,8 @@
         - Long Range Cruise
 
         Determine the fuel required.
+
+        ![Figure](annex:QQBGF-AKVT:sm)
       explanation: The simplified planning chart gives the trip fuel for the distance and wind, and the ISA deviation is taken from the same chart. The headwind increases the fuel needed, so the answer is the higher of the figures that fit the conditions.
       presets:
         - correctAnswers:
@@ -2904,14 +3022,15 @@
     - BGS-330238
     - BGS-330239
   annexes:
-    - id: AOOI
+    - id: QRIYL-AOOI
       annexId: AOOI
   learningObjectiveIds:
     - 033.03.02.02.02
   templates:
     - type: simple
       question: |-
-        (For this question use annex 033-054 rev. 05.11.2004.) The flight crew of a turbojet aeroplane prepares a flight using the following data:
+        (For this question use annex 033-054 rev. 05.11.2004.)
+        The flight crew of a turbojet aeroplane prepares a flight using the following data:
 
         - Flight level FL 370, Long Range (LR) cruise regime
         - Mass at brake release: 212 800 kg
@@ -2923,6 +3042,8 @@
         - No requested climb and descent correction of the fuel consumption
 
         What is the fuel consumption from take-off to landing?
+
+        ![Figure](annex:QRIYL-AOOI:md)
       explanation: The annex table gives the fuel used for the flight from take-off to landing, using the mass, distance, wind, anti-ice setting and cruise level. The anti-ice setting adds fuel to the total, so the answer is the one that includes it.
       presets:
         - correctAnswers:
@@ -2945,7 +3066,10 @@
     - 033.03.02.03.01
   templates:
     - type: simple
-      question: The pilot of a helicopter during the cruise phase is instructed by the ATC to adjust their routing, in order to avoid an airspace ahead, because of military activities, increasing the distance to be flown. The required fuel amount due to the increased flown distance is included in the...
+      question: |-
+        The pilot of a helicopter during the cruise phase is instructed by the ATC to adjust their routing, in order to avoid an airspace ahead, because of military activities, increasing the distance to be flown.
+
+        The required fuel amount due to the increased flown distance is included in the...
       explanation: ""
       presets:
         - correctAnswers:
@@ -3003,7 +3127,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following data for the pre-flight calculations, determine the Contingency Fuel for a Commercial Air Transport flight with a Performance Class A aeroplane. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        Given the following data for the pre-flight calculations, determine the Contingency Fuel for a Commercial Air Transport flight with a Performance Class A aeroplane.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip Fuel: {{trip}} lb
         - Alternate Fuel: {{alt}} lb
@@ -3091,7 +3216,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following data for the pre-flight calculations, determine the Contingency Fuel for a Commercial Air Transport flight from Paris to Barcelona. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        Given the following data for the pre-flight calculations, determine the Contingency Fuel for a Commercial Air Transport flight from Paris to Barcelona.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip Fuel: {{trip}} kg
         - Fuel flow at 1500 feet above destination aerodrome: {{ff}} kg/h
@@ -3177,7 +3303,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, what is the contingency fuel required for a twin-engined jet? For an IFR flight from the departure aerodrome A to the destination aerodrome B, the decision point procedure has to be applied, considering a Decision Point DP and an optional refuel destination C.
+        Given the following information, what is the contingency fuel required for a twin-engined jet?
+        For an IFR flight from the departure aerodrome A to the destination aerodrome B, the decision point procedure has to be applied, considering a Decision Point DP and an optional refuel destination C.
 
         - Distance from A to B: {{dab}} NM
         - Distance from A to C: {{dac}} NM
@@ -3316,7 +3443,9 @@
   templates:
     - type: simple
       question: |-
-        Given the following data for the pre-flight calculations, determine the required Alternate Fuel for a Commercial Air Transport flight. Assume the Basic Fuel Scheme WITHOUT variations applies. Extra Fuel and Discretionary Fuel are 0 kg.
+        Given the following data for the pre-flight calculations, determine the required Alternate Fuel for a Commercial Air Transport flight.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
+        Extra Fuel and Discretionary Fuel are 0 kg.
 
         - Fuel for a missed approach at destination: {{mad}} kg
         - Fuel for the climb to cruise level: {{climb}} kg
@@ -3410,7 +3539,11 @@
     - 033.03.02.03.04
   templates:
     - type: simple
-      question: A flight is performed without a destination alternate. The cruise fuel flow is 2500 kg/h, and the holding fuel flow is 2000 kg/h. What is the destination alternate fuel?
+      question: |-
+        A flight is performed without a destination alternate.
+        The cruise fuel flow is 2500 kg/h, and the holding fuel flow is 2000 kg/h.
+
+        What is the destination alternate fuel?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3420,7 +3553,10 @@
             - text: 1000 kg
             - text: 2000 kg
     - type: simple
-      question: A flight without a planned destination alternate has a cruise fuel consumption of 2 500 kg/h and a holding fuel consumption of 2 000 kg/h. What amount of fuel is allocated for the destination alternate?
+      question: |-
+        A flight without a planned destination alternate has a cruise fuel consumption of 2 500 kg/h and a holding fuel consumption of 2 000 kg/h.
+
+        What amount of fuel is allocated for the destination alternate?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3443,7 +3579,9 @@
   templates:
     - type: simple
       question: |-
-        Due to significant weather conditions in the vicinity of the destination aerodrome, the pilot of a Commercial Air Transport flight has to plan for two destination alternate aerodromes. Given the following information, what is the Alternate Fuel required?
+        Due to significant weather conditions in the vicinity of the destination aerodrome, the pilot of a Commercial Air Transport flight has to plan for two destination alternate aerodromes.
+
+        Given the following information, what is the Alternate Fuel required?
 
         - Average cruise fuel flow: {{ff}} kg/min
         - Fuel for missed approach: {{missed}} kg
@@ -3575,16 +3713,20 @@
     - BGS-330296
     - BGS-330684
   annexes:
-    - id: AXLB
+    - id: QRXKI-AXLB
       annexId: AXLB
   learningObjectiveIds:
     - 033.03.02.03.06
   templates:
     - type: simple
       question: |-
-        Consider the European regulations on air operations for Commercial Air Transport. Determine the Final Reserve Fuel for a turbine-engined aeroplane (30 minutes holding at 1500 ft above aerodrome elevation).
+        Consider the European regulations on air operations for Commercial Air Transport.
+
+        Determine the Final Reserve Fuel for a turbine-engined aeroplane (30 minutes holding at 1500 ft above aerodrome elevation).
 
         The holding fuel flow read from the figure for the given mass and conditions is {{ff}} kg/h.
+
+        ![Figure](annex:QRXKI-AXLB:md)
       explanation: |-
         Final reserve fuel for turbine-engined aeroplanes is the fuel for 30 minutes of holding at 1500 ft above aerodrome elevation in ISA conditions, at the estimated mass on arrival. The holding fuel flow is read from the figure.
 
@@ -3679,7 +3821,12 @@
     - 033.03.02.03.07
   templates:
     - type: simple
-      question: After an engine failure, the Commander of a Medium-Range Jet Transport (MRJT) aeroplane executes a drift-down procedure and stabilizes at a cruising altitude significantly below the normal cruising altitude. His/her decision to proceed to an adequate alternate, increases significantly the fuel consumption compared to the planned consumption. Although they have planned for Trip Fuel, Contingency Fuel, Alternate Fuel and Final Reserve Fuel, he/she has NOT included in the fuel planning a sufficient quantity for this engine-out situation. Which option is correct for the above scenario?
+      question: |-
+        After an engine failure, the Commander of a Medium-Range Jet Transport (MRJT) aeroplane executes a drift-down procedure and stabilizes at a cruising altitude significantly below the normal cruising altitude.
+        His/her decision to proceed to an adequate alternate, increases significantly the fuel consumption compared to the planned consumption.
+        Although they have planned for Trip Fuel, Contingency Fuel, Alternate Fuel and Final Reserve Fuel, he/she has NOT included in the fuel planning a sufficient quantity for this engine-out situation.
+
+        Which option is correct for the above scenario?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3709,7 +3856,9 @@
   templates:
     - type: simple
       question: |-
-        A large jet aeroplane is planning to depart for an isolated destination aerodrome, as a Commercial Air Transport operation. The flight time is 3 hours and the normal fuel consumption at cruise is 2648 kg per hour. The pre-flight calculation of usable fuel required for the flight includes the items listed below.
+        A large jet aeroplane is planning to depart for an isolated destination aerodrome, as a Commercial Air Transport operation.
+        The flight time is 3 hours and the normal fuel consumption at cruise is 2648 kg per hour.
+        The pre-flight calculation of usable fuel required for the flight includes the items listed below.
 
         Given the following fuel load, how much more fuel needs to be loaded to achieve the legal requirement for additional fuel.
 
@@ -3740,7 +3889,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, what is the additional fuel required? The Pre-determined Point PDP procedure has to be applied to a Commercial Air Transport flight under IFR for an aeroplane with turbine engines, from the departure aerodrome A to the destination aerodrome B, with one alternate aerodrome C.
+        Given the following information, what is the additional fuel required?
+        The Pre-determined Point PDP procedure has to be applied to a Commercial Air Transport flight under IFR for an aeroplane with turbine engines, from the departure aerodrome A to the destination aerodrome B, with one alternate aerodrome C.
 
         Distance from A to B: 1600 NM   
         Distance from A to C: 1350 NM   
@@ -3769,7 +3919,11 @@
     - 033.03.02.04.01
   templates:
     - type: simple
-      question: The commander of a commercial air transport flight has been scheduled for the same flight in three consecutive days. During the first two flights he/she notices that the actual payload is higher than anticipated, having as a consequence increased fuel consumption to the destination aerodrome. If during the pre-flight fuel calculation for the third day, the commander decides to anticipate a similar event by adding 500 kg of fuel, this should be added as part of the....
+      question: |-
+        The commander of a commercial air transport flight has been scheduled for the same flight in three consecutive days.
+        During the first two flights he/she notices that the actual payload is higher than anticipated, having as a consequence increased fuel consumption to the destination aerodrome.
+
+        If during the pre-flight fuel calculation for the third day, the commander decides to anticipate a similar event by adding 500 kg of fuel, this should be added as part of the....
       explanation: ""
       presets:
         - correctAnswers:
@@ -3792,7 +3946,10 @@
     - 033.03.02.04.01
   templates:
     - type: simple
-      question: During the pre-flight briefing process, the Pilot-in-Command of a Commercial Air Transport flight notices that a thunderstorm activity is predicted along the planned route, which may cause deviations of more than 50 NM from the route. To determine the minimum ramp fuel, what should the Pilot-in-Command do, provided that the above deviation will increase the distance to be flown?
+      question: |-
+        During the pre-flight briefing process, the Pilot-in-Command of a Commercial Air Transport flight notices that a thunderstorm activity is predicted along the planned route, which may cause deviations of more than 50 NM from the route.
+
+        To determine the minimum ramp fuel, what should the Pilot-in-Command do, provided that the above deviation will increase the distance to be flown?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3814,7 +3971,12 @@
     - 033.03.02.04.01
   templates:
     - type: simple
-      question: "The calculated fuel for a flight is 2 500 kg. However, due to expected delays during flight, the commander decides to order an additional 100 kg of fuel. Due to miscommunication, the refueling team provides only 2 500 kg. In such situation, the refueling team should:"
+      question: |-
+        The calculated fuel for a flight is 2 500 kg.
+        However, due to expected delays during flight, the commander decides to order an additional 100 kg of fuel.
+        Due to miscommunication, the refueling team provides only 2 500 kg.
+
+        In such situation, the refueling team should:
       explanation: ""
       presets:
         - correctAnswers:
@@ -3985,7 +4147,10 @@
             - text: 90000 lb
     - type: simple
       question: |-
-        A Commercial Air Transport operation is to be pre-positioned to a remote operating location in mountainous terrain. The commander wishes to take as much extra fuel as possible. Given the following information, determine the maximum amount of extra fuel (including the fuel penalty) that the commander can upload:
+        A Commercial Air Transport operation is to be pre-positioned to a remote operating location in mountainous terrain.
+        The commander wishes to take as much extra fuel as possible.
+
+        Given the following information, determine the maximum amount of extra fuel (including the fuel penalty) that the commander can upload:
 
         - MTOM: {{mtom}} lb
         - MLM: {{mlm}} lb
@@ -4431,7 +4596,8 @@
             - text: 9 209 kg.
     - type: simple
       question: |-
-        Given the following information for a Commercial Air Transport operation, calculate the maximum possible extra fuel to be uplifted if the commander wants to climb directly to the optimum altitude of 37 000 ft. The mass restriction at that altitude is {{restriction}} kg.
+        Given the following information for a Commercial Air Transport operation, calculate the maximum possible extra fuel to be uplifted if the commander wants to climb directly to the optimum altitude of 37 000 ft.
+        The mass restriction at that altitude is {{restriction}} kg.
 
         - Maximum zero fuel mass: {{mzfm}} kg
         - Actual zero fuel mass: {{zfm}} kg
@@ -4507,14 +4673,18 @@
     - BGS-331048
     - BGS-331478
   annexes:
-    - id: ACDW
+    - id: QCYIC-ACDW
       annexId: ACDW
   learningObjectiveIds:
     - 033.03.02.04.02
   templates:
     - type: simple
       question: |-
-        You are planning a trip from London Heathrow to St John's, Newfoundland and return. Fuel at St John's is much more expensive, so you want to tanker fuel. What is the maximum extra fuel the aircraft can carry? Assume a departure/destination fuel price ratio of 0.915.
+        You are planning a trip from London Heathrow to St John's, Newfoundland and return.
+        Fuel at St John's is much more expensive, so you want to tanker fuel.
+
+        What is the maximum extra fuel the aircraft can carry?
+        Assume a departure/destination fuel price ratio of 0.915.
 
         - MTOM: {{mtom}} kg
         - MLM: {{mlm}} kg
@@ -4522,6 +4692,8 @@
         - Fuel tank capacity: {{tank}} kg
         - Planned take-off fuel: {{tof}} kg
         - Planned trip fuel: {{trip}} kg
+
+        ![Figure](annex:QCYIC-ACDW:md)
       explanation: |-
         Extra fuel is limited by three things: the maximum take-off mass, the maximum landing mass (extra fuel is not burned on the way, so it adds to the landing mass) and the tank capacity. The smallest margin governs.
 
@@ -4974,7 +5146,8 @@
   templates:
     - type: simple
       question: |-
-        (Use the annex.) The flight crew of a turbojet aeroplane prepares a flight of 3 500 NM at FL 310, TAS 450 kt, headwind component 55 kt, planned take-off mass (without extra fuel) 180 000 kg.
+        (Use the annex.)
+        The flight crew of a turbojet aeroplane prepares a flight of 3 500 NM at FL 310, TAS 450 kt, headwind component 55 kt, planned take-off mass (without extra fuel) 180 000 kg.
 
         Fuel price at destination: {{price_dest}} $/l.
 
@@ -5036,7 +5209,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes what is the required take-off fuel for an IFR Commercial Air Transport flight with a turbine engine jet aircraft? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes what is the required take-off fuel for an IFR Commercial Air Transport flight with a turbine engine jet aircraft?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Taxi fuel (including APU usage): {{taxi}} kg
         - Fuel for the climb to cruise level: {{climb}} kg
@@ -5240,7 +5414,11 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the required fuel for a VFR Commercial Air Transport flight with reciprocating engines? Assume the Basic Fuel Scheme WITHOUT variations applies. No alternate selected and good weather expected. Extra fuel: 0 kg. Discretionary fuel: 0 kg.
+        For pre-flight planning purposes, what is the required fuel for a VFR Commercial Air Transport flight with reciprocating engines?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
+        No alternate selected and good weather expected.
+        Extra fuel: 0 kg.
+        Discretionary fuel: 0 kg.
 
         - Fuel flow: {{ff}} kg/h
         - Trip time: {{trip_time}} min
@@ -5318,7 +5496,8 @@
   templates:
     - type: simple
       question: |-
-        Calculate the minimum usable fuel required for a commercial air transport flight. Assume the Basic Fuel Scheme without variations applies.
+        Calculate the minimum usable fuel required for a commercial air transport flight.
+        Assume the Basic Fuel Scheme without variations applies.
 
         - Taxi time: {{taxi_min}} min, taxi fuel flow: {{taxi_ff}} kg/min
         - APU time: {{apu_min}} min, APU fuel flow: {{apu_ff}} kg/h
@@ -5437,7 +5616,9 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum take-off fuel required for a Commercial Air Transport flight in a jet aeroplane? A suitable airport has been nominated as the en-route alternate aerodrome. Assume the Basic Fuel Scheme without variations applies.
+        For pre-flight planning purposes, what is the minimum take-off fuel required for a Commercial Air Transport flight in a jet aeroplane?
+        A suitable airport has been nominated as the en-route alternate aerodrome.
+        Assume the Basic Fuel Scheme without variations applies.
 
         - Air distance: {{air}} NM
         - Estimated TAS: {{tas}} kt
@@ -5527,7 +5708,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes what is the total fuel required for a Commercial Air Transport flight with a multi-engined piston aircraft under IFR? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes what is the total fuel required for a Commercial Air Transport flight with a multi-engined piston aircraft under IFR?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip Fuel: {{trip}} litres
         - Destination Alternate Fuel: {{altf}} litres
@@ -5616,7 +5798,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, with no destination alternate, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, with no destination alternate, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         Estimated taxi time: 15 minutes at both departure and destination aerodromes  
         APU fuel flow: 115 kg/h  
@@ -5651,7 +5834,9 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum Block Fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, given the following information? The operator has nominated a suitable En-Route Alternate aerodrome. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the minimum Block Fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, given the following information?
+        The operator has nominated a suitable En-Route Alternate aerodrome.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Departure Taxi Fuel: {{taxi}} kg
         - Trip Fuel: {{trip}} kg
@@ -5772,7 +5957,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the required fuel for take-off for an IFR flight with a turbine engine jet aircraft? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the required fuel for take-off for an IFR flight with a turbine engine jet aircraft?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Taxi fuel (with APU usage included): {{taxi}} lb
         - Climb fuel: {{climb}} lb
@@ -5879,7 +6065,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         Estimated taxi time: {{tdep}} minutes at the departure aerodrome and {{tdest}} minutes at the destination aerodrome
         APU fuel flow: 115 kg/h
@@ -6015,7 +6202,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following data for the pre-flight calculations, determine the minimum fuel required to be on board a helicopter for an IFR Commercial Air Transport flight. Assume the Basic Fuel Scheme WITHOUT variations applies.
+        Given the following data for the pre-flight calculations, determine the minimum fuel required to be on board a helicopter for an IFR Commercial Air Transport flight.
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Trip Fuel: {{trip}} kg
         - Fuel to Alternate: {{alt}} kg
@@ -6162,7 +6350,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum take-off fuel required for the commercial air transport flight with Performance Class A aeroplanes, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the minimum take-off fuel required for the commercial air transport flight with Performance Class A aeroplanes, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         Fuel necessary for a jet aeroplane to fly IFR from the departure aerodrome to the destination aerodrome (trip fuel): {{trip}} kg
 
@@ -6257,7 +6446,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, with no destination alternate, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the total fuel required for the Commercial Air Transport flight in a Medium Range Jet Transport MRJT aeroplane, with no destination alternate, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         Estimated taxi time: {{taxit}} minutes at both departure and destination aerodromes
         APU fuel flow: 115 kg/h
@@ -6417,7 +6607,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum Ramp Fuel load for the Commercial Air Transport flight with a Jet aeroplane, given the following information? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes, what is the minimum Ramp Fuel load for the Commercial Air Transport flight with a Jet aeroplane, given the following information?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Standard taxi fuel: {{taxi}} kg
         - Average cruise consumption: {{cruise_ff}} kg/h
@@ -6523,7 +6714,8 @@
   templates:
     - type: simple
       question: |-
-        Determine the minimum planning fuel required for departure. Assume the Basic Fuel Scheme without variations applies and a destination alternate is required.
+        Determine the minimum planning fuel required for departure.
+        Assume the Basic Fuel Scheme without variations applies and a destination alternate is required.
 
         - Taxi fuel: {{taxi}} lb
         - Trip fuel: {{trip}} lb
@@ -6624,7 +6816,9 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes, what is the minimum Take-off Fuel required for the Commercial Air Transport flight in an MRJT aeroplane, given the following information? The operator has nominated a suitable En-Route Alternate aerodrome. Assume the Basic Fuel Scheme WITHOUT variations applies and ignore taxi fuel.
+        For pre-flight planning purposes, what is the minimum Take-off Fuel required for the Commercial Air Transport flight in an MRJT aeroplane, given the following information?
+        The operator has nominated a suitable En-Route Alternate aerodrome.
+        Assume the Basic Fuel Scheme WITHOUT variations applies and ignore taxi fuel.
 
         - Estimated flight time: {{tt}} min
         - Estimated flight time to alternate: {{ta}} min
@@ -6739,14 +6933,19 @@
     - ATPLQ-332404
     - BGS-331285
   annexes:
-    - id: ADHS
+    - id: QTULF-ADHS
       annexId: ADHS
   learningObjectiveIds:
     - 033.03.02.05.01
   templates:
     - type: simple
       question: |-
-        Refer to figure. For pre-flight planning, calculate the total fuel required for a Commercial Air Transport flight with a Performance Class A aeroplane. Assume the Basic Fuel Scheme WITHOUT variations applies, with contingency fuel of 5 % of the trip fuel and a final reserve of 30 minutes of holding fuel. The weather at the destination is forecast to be below the applicable minima, but two alternates with suitable weather have been chosen. The flight's payload means that minimum block fuel will be taken.
+        Refer to figure.
+
+        For pre-flight planning, calculate the total fuel required for a Commercial Air Transport flight with a Performance Class A aeroplane.
+        Assume the Basic Fuel Scheme WITHOUT variations applies, with contingency fuel of 5 % of the trip fuel and a final reserve of 30 minutes of holding fuel.
+        The weather at the destination is forecast to be below the applicable minima, but two alternates with suitable weather have been chosen.
+        The flight's payload means that minimum block fuel will be taken.
 
         - Taxi fuel: {{taxi}} kg
         - Trip fuel (read from the figure for 250 NGM, 50 kt headwind and an expected landing mass of 65 000 kg): {{trip_fuel}} kg
@@ -6756,6 +6955,8 @@
         - Additional, extra and discretionary fuel: 0 kg
 
         What is the total fuel required?
+
+        ![Figure](annex:QTULF-ADHS:md)
       explanation: |-
         The total is built up block by block: taxi fuel, trip fuel, contingency fuel, alternate fuel and final reserve. With two alternates, the smaller of the two alternate fuel figures is carried.
 
@@ -6803,7 +7004,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes what is the required block fuel for an IFR flight with a turbine engine jet aircraft? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes what is the required block fuel for an IFR flight with a turbine engine jet aircraft?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Taxi fuel (including APU usage): {{taxi}} kg
         - Fuel for the climb to cruise level: {{climb}} kg
@@ -6922,7 +7124,8 @@
   templates:
     - type: simple
       question: |-
-        For pre-flight planning purposes what is the block fuel required? Assume the Basic Fuel Scheme WITHOUT variations applies.
+        For pre-flight planning purposes what is the block fuel required?
+        Assume the Basic Fuel Scheme WITHOUT variations applies.
 
         - Taxi fuel: {{taxi}} kg
         - Trip fuel: {{trip}} kg
@@ -7147,10 +7350,10 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Assuming an average fuel flow of {{fuel_flow}} kg/h, complete the fuel log and determine the block fuel required by a jet aircraft to perform the Commercial Air Transport flight.
+        Assuming an average fuel flow of {{fuel_flow}} kg/h, complete the fuel log and determine the block fuel required by a jet aircraft to perform the Commercial Air Transport flight.
 
-        - Trip time (read from figure): {{flight_hours}} h
-        - Other fuel items in the fuel log (read from figure): {{other_fuel}} kg
+        - Trip time: {{flight_hours}} h
+        - Other fuel items in the fuel log: {{other_fuel}} kg
 
         What is the block fuel required, in kg?
       explanation: |-
@@ -7159,7 +7362,7 @@
         **Solution**
 
         - Trip fuel: $${{flight_hours}}\times {{fuel_flow}}$$ = {{macro2}} kg
-        - Block fuel: $$\text{Trip time (read from figure)}\times \text{Average fuel flow}+\text{Other fuel items (read from figure)} = {{flight_hours}}\times {{fuel_flow}}+{{other_fuel}} = \mathbf{ {{answer}}\ \text{kg} }$$
+        - Block fuel: $$\text{Trip time}\times \text{Average fuel flow}+\text{Other fuel items} = {{flight_hours}}\times {{fuel_flow}}+{{other_fuel}} = \mathbf{ {{answer}}\ \text{kg} }$$
 
         ## Why the other answers are wrong
 
@@ -7239,7 +7442,9 @@
   templates:
     - type: simple
       question: |-
-        A twin-engined turbojet is being operated for a Commercial Air Transport flight. The Reduced Contingency Fuel (RCF) procedure is being applied. Given the following information, find the minimum required Contingency Fuel.
+        A twin-engined turbojet is being operated for a Commercial Air Transport flight.
+        The Reduced Contingency Fuel (RCF) procedure is being applied.
+        Given the following information, find the minimum required Contingency Fuel.
 
         Route: from DEP to original destination A via decision point DP with optional refuel destination B.
 
@@ -7417,7 +7622,9 @@
   templates:
     - type: simple
       question: |-
-        A twin-engined turbojet is being operated for a Commercial Air Transport flight. The Reduced Contingency Fuel (RCF) procedure is being applied. Given the following information, find the sum of the minimum required Trip Fuel and Contingency Fuel.
+        A twin-engined turbojet is being operated for a Commercial Air Transport flight.
+        The Reduced Contingency Fuel (RCF) procedure is being applied.
+        Given the following information, find the sum of the minimum required Trip Fuel and Contingency Fuel.
 
         Route: from DEP to original destination A via decision point DP, with optional refuel destination B.
 
@@ -7529,7 +7736,10 @@
   templates:
     - type: simple
       question: |-
-        A flight is planned using the Reduced Contingency Fuel (RCF) procedure to increase the traffic load. A decision point (DP) is selected along the route and an aerodrome R is the optional refuelling destination. An En-Route Alternate aerodrome (ERA) for the optional refuel station is NOT available. Alternate fuel and Extra Fuel are NOT taken into account.
+        A flight is planned using the Reduced Contingency Fuel (RCF) procedure to increase the traffic load.
+        A decision point (DP) is selected along the route and an aerodrome R is the optional refuelling destination.
+        An En-Route Alternate aerodrome (ERA) for the optional refuel station is NOT available.
+        Alternate fuel and Extra Fuel are NOT taken into account.
 
         Calculate the minimum fuel required from the departure aerodrome to the destination, given:
 
@@ -7629,7 +7839,9 @@
   templates:
     - type: simple
       question: |-
-        A flight from aerodrome A to aerodrome B is planned using the Reduced Contingency Fuel Procedure. The decision point along the route is DP and aerodrome C is the optional refuelling destination. Given the following data calculate the minimum fuel required for the flight from A to B.
+        A flight from aerodrome A to aerodrome B is planned using the Reduced Contingency Fuel Procedure.
+        The decision point along the route is DP and aerodrome C is the optional refuelling destination.
+        Given the following data calculate the minimum fuel required for the flight from A to B.
 
         Taxi Fuel: 250 kg   
          Alternate Fuel: 2000 kg   
@@ -7679,7 +7891,8 @@
   templates:
     - type: simple
       question: |-
-        A commercial air transport flight is planned with the reduced contingency fuel procedure. No destination alternate is required and no extra fuel is carried.
+        A commercial air transport flight is planned with the reduced contingency fuel procedure.
+        No destination alternate is required and no extra fuel is carried.
 
         - Taxi fuel: {{taxi}} kg
         - Trip fuel to the decision point: {{trip_dp}} kg
@@ -7756,7 +7969,8 @@
             - text: 13405 kg
     - type: simple
       question: |-
-        Using the information given below, calculate the minimum required fuel for a Commercial Air Transport flight in accordance with Reduced Contingency Fuel procedure. An en-route alternate is available for the optional refuel destination and no destination alternate requirements exist for both destination aerodromes.
+        Using the information given below, calculate the minimum required fuel for a Commercial Air Transport flight in accordance with Reduced Contingency Fuel procedure.
+        An en-route alternate is available for the optional refuel destination and no destination alternate requirements exist for both destination aerodromes.
 
         Taxi Fuel: 220 kg 
          
@@ -7790,14 +8004,18 @@
     - AVEXAM-94481
     - BGS-330909
   annexes:
-    - id: AHDP
+    - id: QRIJX-AHDP
       annexId: AHDP
   learningObjectiveIds:
     - 033.03.03.01.02
   templates:
     - type: simple
       question: |-
-        Refer to figure. A twin-jet aeroplane is operated for a Commercial Air Transport flight. The Reduced Contingency Fuel (RCF) procedure is applied, with contingency fuel of 5% of the trip fuel. Given the following information, find the sum of the required trip fuel and contingency fuel.
+        Refer to figure.
+
+        A twin-jet aeroplane is operated for a Commercial Air Transport flight.
+        The Reduced Contingency Fuel (RCF) procedure is applied, with contingency fuel of 5% of the trip fuel.
+        Given the following information, find the sum of the required trip fuel and contingency fuel.
 
         - Distance DEP to DEST via DP (read from figure): {{dist}} NM
         - True airspeed: {{tas}} kt
@@ -7807,6 +8025,8 @@
         - Alternate fuel for alternate A: {{alt_a}} kg
 
         What is the sum of the required trip fuel and contingency fuel, in kg?
+
+        ![Figure](annex:QRIJX-AHDP:md)
       explanation: |-
         Trip fuel is the fuel burnt on the route. It follows from the distance, the groundspeed (true airspeed plus tailwind) and the fuel consumption. The reduced contingency fuel procedure adds 5% of the trip fuel as contingency. Alternate fuel is not part of this sum, so it is not added.
 
@@ -7881,7 +8101,9 @@
     - 033.03.03.02.01
   templates:
     - type: simple
-      question: A Commercial Air Transport operator has a fleet of turbine engine aeroplanes. For this operator, an isolated aerodrome is one for which the alternate and final fuel reserve required to the nearest adequate destination alternate aerodrome is more than the fuel to fly for
+      question: |-
+        A Commercial Air Transport operator has a fleet of turbine engine aeroplanes.
+        For this operator, an isolated aerodrome is one for which the alternate and final fuel reserve required to the nearest adequate destination alternate aerodrome is more than the fuel to fly for
       explanation: ""
       presets:
         - correctAnswers:
@@ -7899,18 +8121,23 @@
     - AVEXAM-76688
     - BGS-331219
   annexes:
-    - id: AXFW
+    - id: QKEIR-AXFW
       annexId: AXFW
   learningObjectiveIds:
     - 033.03.03.02.02
   templates:
     - type: simple
       question: |-
-        A Medium-Range Jet Aircraft is planned to perform a Commercial Air Transport flight to an isolated destination aerodrome. The nominated destination alternate must follow the isolated aerodrome procedure requirements. Using the annex, calculate the required Additional Fuel (ADDFU) for this flight, given:
+        A Medium-Range Jet Aircraft is planned to perform a Commercial Air Transport flight to an isolated destination aerodrome.
+        The nominated destination alternate must follow the isolated aerodrome procedure requirements.
+
+        Using the annex, calculate the required Additional Fuel (ADDFU) for this flight, given:
 
         - Average trip fuel flow: {{ff}} kg/h
         - Holding fuel flow: {{hold}} kg/h
         - Holding time required, read from the annex figure: {{ht}} h
+
+        ![Figure](annex:QKEIR-AXFW:sm)
       explanation: |-
         The additional fuel is the holding fuel flow multiplied by the holding time that the annex requires for the situation. The holding time is read from the figure; the calculation uses the holding fuel flow, not the trip fuel flow.
 
@@ -7965,7 +8192,9 @@
   templates:
     - type: simple
       question: |-
-        An aeroplane with reciprocating engines plans to depart for an isolated destination aerodrome (Commercial Air Transport). Calculate the minimum amount of fuel required (to the nearest 10 kg) overhead the isolated aerodrome.
+        An aeroplane with reciprocating engines plans to depart for an isolated destination aerodrome (Commercial Air Transport).
+
+        Calculate the minimum amount of fuel required (to the nearest 10 kg) overhead the isolated aerodrome.
 
         - Flight time: {{ft}} h
         - Top of climb to top of descent time: {{cr}} h
@@ -8052,7 +8281,9 @@
             - text: 380 kg
     - type: simple
       question: |-
-        An aeroplane with reciprocating engines is planning to depart for an isolated destination aerodrome, as a Commercial Air Transport operation. Calculate the minimum amount of fuel required when overhead the isolated aerodrome, considering the following details.
+        An aeroplane with reciprocating engines is planning to depart for an isolated destination aerodrome, as a Commercial Air Transport operation.
+
+        Calculate the minimum amount of fuel required when overhead the isolated aerodrome, considering the following details.
 
         Flight time: 2 hours and 45 minutes 
          
@@ -8092,7 +8323,9 @@
     - 033.03.03.02.02
   templates:
     - type: simple
-      question: You are planning an IFR flight where a destination alternate is not possible, what is the regulatory fuel overhead the destination? You must carry...
+      question: |-
+        You are planning an IFR flight where a destination alternate is not possible, what is the regulatory fuel overhead the destination?
+        You must carry...
       explanation: ""
       presets:
         - correctAnswers:
@@ -8102,7 +8335,10 @@
             - text: No additional fuel, but you need to double the contingency fuel.
             - text: No additional fuel and no contingency fuel.
     - type: simple
-      question: You determine that NO adequate alternate aerodrome close to your destination can be used for planning your IFR flight. In this case you are...
+      question: |-
+        You determine that NO adequate alternate aerodrome close to your destination can be used for planning your IFR flight.
+
+        In this case you are...
       explanation: ""
       presets:
         - correctAnswers:
@@ -8258,7 +8494,8 @@
             - text: 2 and 3
     - type: simple
       question: |-
-        Which of the following circumstances would be considered suitable for tankering? 1. The expected landing mass is the same as the maximum landing mass
+        Which of the following circumstances would be considered suitable for tankering? 1.
+        The expected landing mass is the same as the maximum landing mass
         2. The aircraft is unable to maintain MOCA with one engine inoperative
         3. There is no fuel available at the destination
       explanation: ""
@@ -8340,7 +8577,8 @@
             - text: 2 and 4
     - type: simple
       question: |-
-        The following sentences describe fuel tankering. Decide whether they are correct or incorrect.
+        The following sentences describe fuel tankering.
+        Decide whether they are correct or incorrect.
 
          Fuel tankering should be considered when the fuel price at the destination aerodrome is higher than at the departure aerodrome.
          Fuel tankering is considered suitable in case weather conditions at the destination aerodrome are below minima.
@@ -8362,7 +8600,7 @@
     - BGS-331165
     - BGS-331310
   annexes:
-    - id: AMQO
+    - id: QGXJN-AMQO
       annexId: AMQO
   learningObjectiveIds:
     - 033.03.03.04.02
@@ -8371,7 +8609,13 @@
       question: |-
         Refer to figure.
 
-        The figure depicts a fuel plan as created by a flight planning tool for a return flight LFPG-EIDW-LFPG. During the pre-flight preparations, the Operations Department calls the pilot and advises him/her to refuel at LFPG, due to some fuel-supply issues at EIDW. In order to reduce the environmental impact, the pilot will consider the least possible fuel tankering. What is the MINIMUM amount of fuel tankering to ensure the target fuel for EIDW-LFPG remains on board after landing at EIDW?
+        The figure depicts a fuel plan as created by a flight planning tool for a return flight LFPG-EIDW-LFPG.
+        During the pre-flight preparations, the Operations Department calls the pilot and advises him/her to refuel at LFPG, due to some fuel-supply issues at EIDW.
+        In order to reduce the environmental impact, the pilot will consider the least possible fuel tankering.
+
+        What is the MINIMUM amount of fuel tankering to ensure the target fuel for EIDW-LFPG remains on board after landing at EIDW?
+
+        ![Figure](annex:QGXJN-AMQO:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -8402,7 +8646,8 @@
   templates:
     - type: simple
       question: |-
-        For this question use annex 033-043 and 033-055 rev. 05.11.2004.
+        For this question use annex 033-043 and 033-055 rev.
+        05.11.2004.
 
         The flight crew of a turbojet aeroplane prepares a flight using the following data:
 
@@ -8413,7 +8658,9 @@
         - Initially planned take-off mass (without extra fuel on board): 195 000 kg
         - Fuel price: 0.28 Euro/l at departure, 0.26 Euro/l at destination
 
-        To maximise savings, the commander chooses to carry extra fuel in addition to that which is necessary. The optimum quantity of fuel which should be carried in addition to the prescribed quantity is:
+        To maximise savings, the commander chooses to carry extra fuel in addition to that which is necessary.
+
+        The optimum quantity of fuel which should be carried in addition to the prescribed quantity is:
       explanation: With the tailwind on this leg and the small price difference, the extra fuel burnt to carry the fuel is larger than the saving at the destination price. The annex therefore shows no saving, and the fuel transport operation is not recommended.
       presets:
         - correctAnswers:
@@ -8440,7 +8687,8 @@
   templates:
     - type: simple
       question: |-
-        For this question use annex 033-043 and 033-055 rev. 05.11.2004.
+        For this question use annex 033-043 and 033-055 rev.
+        05.11.2004.
 
         The flight crew of a turbojet aeroplane prepares a flight using the following data:
 
@@ -8451,7 +8699,9 @@
         - Initially planned take-off mass (without extra fuel on board): 180 000 kg
         - Fuel price: 0.30 Euro/l at departure, 0.27 Euro/l at destination
 
-        To maximise savings, the commander decides to carry extra fuel in addition to that which is necessary. Using the appended annex, the optimum quantity of fuel which should be carried in addition to the prescribed quantity is:
+        To maximise savings, the commander decides to carry extra fuel in addition to that which is necessary.
+
+        Using the appended annex, the optimum quantity of fuel which should be carried in addition to the prescribed quantity is:
       explanation: Carrying extra fuel only saves money if the fuel bought at the cheaper price covers the extra fuel burnt to carry it. With this distance, headwind and price difference, the annex gives no saving, so the fuel transport operation is not worthwhile.
       presets:
         - correctAnswers:
@@ -8484,7 +8734,9 @@
     - AVEXAM-9820
     - BGS-330323
     - BGS-330324
-  annexes: []
+  annexes:
+    - id: QTBXG-ACDW
+      annexId: ACDW
   learningObjectiveIds:
     - 033.03.03.04.02
   templates:
@@ -8501,6 +8753,8 @@
         Maximum tank capacity: 40 000 kg
 
         The additional fuel quantity will be:
+
+        ![Figure](annex:QTBXG-ACDW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -8512,12 +8766,15 @@
     - type: simple
       question: |-
         Refer to figures.
-        Assuming a departure/destination fuel price ratio of 0.92, the commander decides to optimize fuel tankering by using the following data:Cruise flight level: FL 350 
+
+        Assuming a departure/destination fuel price ratio of 0.92, the commander decides to optimize fuel tankering by using the following data:Cruise flight level: FL 350
         Air distance to be covered: 1 830 NM 
         Planned take-off mass: 190 000 kg (with a minimum prescribed fuel quantity of 30 000 kg that includes a trip fuel of 22 000 kg) 
         Maximum landing mass: 180 000 kg 
         Maximum take-off mass: 205 000 kg 
         Maximum tank capacity: 40 000 kgThe additional fuel quantity will be:
+
+        ![Figure](annex:QTBXG-ACDW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -8535,6 +8792,7 @@
     - type: simple
       question: |-
         Refer to figure.
+
         Due to operational requirements, fuel must be tankered on departure from the aerodrome.
         Given a departure/destination fuel price ratio of 0.93 and the provided data, determine the optimum amount of fuel that can be tankered:Cruise flight level: FL350
         Air distance to be covered: 2 000 NM
@@ -8542,6 +8800,8 @@
         Maximum Landing Mass: 170 000 kg
         Maximum Take-Off Mass: 210 000 kg
         Maximum tank capacity: 40 000 kg
+
+        ![Figure](annex:QTBXG-ACDW:md)
       explanation: ""
       presets:
         - correctAnswers:

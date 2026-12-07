@@ -19,7 +19,10 @@
   templates:
     - type: simple
       question: |-
-        You are departing for a flight with a planned landing fuel of {{lf}} kg. According to aircraft limitations, the centre tank fuel must be used prior to the wing tank fuel. Given the following information, the location of the CG on landing will be how many metres aft of the datum?
+        You are departing for a flight with a planned landing fuel of {{lf}} kg.
+        According to aircraft limitations, the centre tank fuel must be used prior to the wing tank fuel.
+
+        Given the following information, the location of the CG on landing will be how many metres aft of the datum?
 
         - Maximum Take-Off Mass: {{mtom}} kg
         - Actual Take-Off Mass: {{tom}} kg
@@ -114,7 +117,10 @@
     - 031.05.01.01.01
   templates:
     - type: simple
-      question: A loaded aircraft has its Centre of Gravity (CG) {{cg}} inches forward of the datum, and its mass is {{mass}} lb. If a last minute load of {{add}} lb is added {{arm}} inches aft of the datum, what is the new position of the CG?
+      question: |-
+        A loaded aircraft has its Centre of Gravity (CG) {{cg}} inches forward of the datum, and its mass is {{mass}} lb.
+
+        If a last minute load of {{add}} lb is added {{arm}} inches aft of the datum, what is the new position of the CG?
       explanation: |-
         The new CG is the total moment divided by the total mass. Taking distances aft of the datum as positive, a CG forward of the datum has a negative arm, so the initial moment is negative. A negative result means the CG is still forward of the datum.
 
@@ -215,7 +221,8 @@
       question: |-
         The standard configuration for a light aircraft is single pilot operations, which gives an aircraft's DOM of 3380 lb and a CG of 88.35 in. 
 
-        For a particular flight operation, and they are seated at arm position 85.5 in. Determine the new CG position:
+        For a particular flight operation, and they are seated at arm position 85.5 in.
+        Determine the new CG position:
       explanation: ""
       presets:
         - correctAnswers:
@@ -235,7 +242,7 @@
     - BGS-310654
     - BGS-310693
   annexes:
-    - id: AJCU
+    - id: QHPAJ-AJCU
       annexId: AJCU
   learningObjectiveIds:
     - 031.05.01.01.01
@@ -245,6 +252,8 @@
         Refer to figure.
 
         Where is the centre of gravity of the aeroplane in the diagram?
+
+        ![Figure](annex:QHPAJ-AJCU:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -256,7 +265,10 @@
     - type: simple
       question: |-
         Refer to figure. 
-         Calculate the loaded centre of gravity (CG) using the given information in the annex.
+
+        Calculate the loaded centre of gravity (CG) using the given information in the annex.
+
+        ![Figure](annex:QHPAJ-AJCU:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -268,7 +280,10 @@
     - type: simple
       question: |-
         (Refer to Annex) 
+
         Given the following information, calculate the loaded centre of gravity (cg).
+
+        ![Figure](annex:QHPAJ-AJCU:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -290,7 +305,10 @@
     - 031.05.01.01.01
   templates:
     - type: simple
-      question: The Basic Empty Mass (BEM) of a light aircraft used for aerial photography is {{bem}} lb and its Centre of Gravity is located {{cg}} inches aft of datum. What will be the new CG of the BEM, if a camera which weighs {{cam}} lb is installed {{arm}} in aft of datum?
+      question: |-
+        The Basic Empty Mass (BEM) of a light aircraft used for aerial photography is {{bem}} lb and its Centre of Gravity is located {{cg}} inches aft of datum.
+
+        What will be the new CG of the BEM, if a camera which weighs {{cam}} lb is installed {{arm}} in aft of datum?
       explanation: |-
         Installing equipment changes both the mass and the total moment. The new CG is the new total moment divided by the new total mass.
 
@@ -374,7 +392,10 @@
     - 031.05.01.01.01
   templates:
     - type: simple
-      question: The mass of an aircraft is {{mass}} kg and {{added}} kg of freight is added to a hold {{dist}} m aft of the present CG position. By how many metres does the CG move aft?
+      question: |-
+        The mass of an aircraft is {{mass}} kg and {{added}} kg of freight is added to a hold {{dist}} m aft of the present CG position.
+
+        By how many metres does the CG move aft?
       explanation: |-
         Adding a mass at a distance from the CG shifts the CG towards it by the added moment divided by the new total mass.
 
@@ -429,14 +450,16 @@
     - ATPLQ-312573
     - AVEXAM-65028
   annexes:
-    - id: AVKK
+    - id: QUDAV-AVKK
       annexId: AVKK
   learningObjectiveIds:
     - 031.05.01.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figure or CAP 696 Figure 2.5. During dispatch you perform mass and balance calculations. Given the following information, what is the zero fuel mass CG position, in inches aft of the datum?
+        Refer to figure or CAP 696 Figure 2.5. During dispatch you perform mass and balance calculations.
+
+        Given the following information, what is the zero fuel mass CG position, in inches aft of the datum?
 
         - Basic empty mass: {{bem}} lb
         - Basic empty mass moment: {{bemm}} in·lb
@@ -445,6 +468,8 @@
         - Block fuel: {{fuel}} lb, arm {{fuela}} in
 
         Disregard start-up and taxi fuel.
+
+        ![Figure](annex:QUDAV-AVKK:sm)
       explanation: |-
         The zero fuel mass (ZFM) is the basic empty mass plus the payload, without fuel. The ZFM CG is the sum of the moments divided by the ZFM.
 
@@ -520,14 +545,16 @@
     - BGS-310491
     - BGS-310661
   annexes:
-    - id: AQTS
+    - id: QSBBI-AQTS
       annexId: AQTS
   learningObjectiveIds:
     - 031.05.01.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure. Using the graph, and given the following parameters, what is the loaded Centre of Gravity (in m) of this aircraft?
+        Refer to figure.
+
+        Using the graph, and given the following parameters, what is the loaded Centre of Gravity (in m) of this aircraft?
 
         - BEM: {{bem}} kg
         - BEM CG: {{bem_cg}} m
@@ -536,6 +563,8 @@
         - Fuel: {{fuel}} kg
 
         The total moment of front pax, rear pax and fuel read from the graph is {{load_moment}} kg.m (value read from the figure).
+
+        ![Figure](annex:QSBBI-AQTS:md)
       explanation: |-
         The loaded CG is the total moment divided by the total mass. The moment of each load is read from the graph (mass versus moment), and the BEM moment is BEM times BEM CG.
 
@@ -606,14 +635,16 @@
     - AVEXAM-51645
     - BGS-310664
   annexes:
-    - id: ATKQ
+    - id: QXQSH-ATKQ
       annexId: ATKQ
   learningObjectiveIds:
     - 031.05.01.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure. Using the graph, and given the following parameters, what is the loaded Centre of Gravity (CG) of this aircraft (in m)?
+        Refer to figure.
+
+        Using the graph, and given the following parameters, what is the loaded Centre of Gravity (CG) of this aircraft (in m)?
 
         - BEM: {{bem}} kg
         - BEM CG: {{bem_cg}} m
@@ -622,6 +653,8 @@
         - Fuel: {{fuel}} kg
 
         The total moment of front pax, cargo and fuel read from the graph is {{load_moment}} kg.m (value read from the figure).
+
+        ![Figure](annex:QXQSH-ATKQ:md)
       explanation: |-
         The loaded CG is the total moment divided by the total mass. The moment of the loads is read from the graph, and the BEM moment is BEM times BEM CG.
 
@@ -857,80 +890,66 @@
     - AVEXAM-64003
     - BGS-310743
     - BGS-310863
-  annexes: []
+  annexes:
+    - id: QVYTJ-AFTZ
+      annexId: AFTZ
+    - id: QVYTJ-AHXC
+      annexId: AHXC
   learningObjectiveIds:
     - 031.05.01.03.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
-        The Dry Operating Index (DOI) calculation and basic index correction information from an aeroplane load and trim sheet are shown in the annex.
+        An aeroplane has a dry operating mass of {{ac_mass}} kg and a centre of gravity at {{mac_pct}}% MAC.
 
-        Calculate the DOI for an aeroplane mass of {{ac_mass}} kg and {{mac_pct}}% MAC, corrected for one additional crew member with a mass of {{mass}} kg.
+        What is its dry operating index after adding a {{mass}} kg crew member in zone G?
+        Round the result to one decimal place.
 
-        The uncorrected DOI read from the table is {{table_doi}} and the zone index of the crew member’s zone is {{zone_index}} per kg (both values read from the figure).
+        ![Dry operating index and zone corrections](annex:QVYTJ-AFTZ:md)
       explanation: |-
-        The DOI of the aeroplane is the table value for its mass and CG position, corrected by the index of any crew added: added mass times the zone index per kg.
-
-        **Solution**
-
-        Correction = {{macro1}}
+        Use the mass in thousands of kilograms and the CG as a percentage of MAC. Zone G adds 0.92 index units per 100 kg.
 
         $$
-        \text{Table DOI read from the figure}+\text{Mass of additional crew member}\times \text{Zone index per kg read from the figure} = {{table_doi}}+{{mass}}\times {{zone_index}} = \mathbf{ {{answer}} }
+        I = 100 + ({{mac_pct}} - 25) \times {{weight}} \times 0.029 + \frac{ {{mass}} }{100} \times 0.92 = \mathbf{ {{answer}} } \text{ (rounded)}
         $$
-
-        ## Why the other answers are wrong
-
-        - **{{d1}} **: the correction for the additional crew member is not applied.
-        - **{{d2}} **: the correction is subtracted instead of added.
-        - **{{d3}} **: the correction is applied twice.
-        - **{{d4}} **: the correction is multiplied by 10 (decimal slip).
       presets:
         - variables:
             ac_mass: 112600
+            weight: 112.6
             mac_pct: 30.7
             mass: 75
-            table_doi: 118.9
-            zone_index: 0.0053
-            macro1: 0.4
-            answer: 119.3
-            d1: 118.9
-            d2: 118.5
-            d3: 119.7
-            d4: 122.9
+            answer: "119.3"
           correctAnswers:
-            - text: "119.3 "
+            - text: "119.3"
           wrongAnswers:
-            - text: "118.9 "
-            - text: "119.7 "
-            - text: "122.9 "
-            - text: "118.5 "
+            - text: "118.6"
+            - text: "117.9"
+            - text: "120.0"
         - variables:
             ac_mass: 110800
+            weight: 110.8
             mac_pct: 31.6
             mass: 85
-            table_doi: 120
-            zone_index: 0.0047
-            macro1: 0.4
-            answer: 120.4
-            d1: 120
-            d2: 119.6
-            d3: 120.8
-            d4: 124
+            answer: "122.0"
           correctAnswers:
-            - text: "120.4 "
+            - text: "122.0"
           wrongAnswers:
-            - text: "120 "
-            - text: "120.8 "
-            - text: "124 "
-            - text: "119.6 "
+            - text: "121.2"
+            - text: "120.4"
+            - text: "122.8"
     - type: simple
       question: |-
-        Refer to figure. 
-        The annex shows the formula for calculating the Dry Operating Index (DOI) and any necessary Index corrections for an MRJT aeroplane. Using the following information, determine the correct DOI for the flight when one additional cabin crew is positioned at the AFT cabin door.Dry Operating Mass (DOM): 35 325 kg 
+        Refer to Figure.
+
+        The annex shows the formula for calculating the Dry Operating Index (DOI) and any necessary Index corrections for an MRJT aeroplane.
+        Using the following information, determine the correct DOI for the flight when one additional cabin crew is positioned at the AFT cabin door.
+
+        Dry Operating Mass (DOM): 35 325 kg
         Lcg (balance arm of the initial DOM): 658 in
+
+        ![MRJT index formula and operating mass corrections](annex:QVYTJ-AHXC:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -941,9 +960,14 @@
             - text: "45.5"
     - type: simple
       question: |-
-        The formula for calculating the Index and the Index corrections for an MRJT aeroplane are shown in the annex. Given the following information, determine the correct Dry Operating Index (DOI) for the flight when one additional cabin crew is positioned at the AFT cabin door. 
-        Dry Operating Mass (DOM): 35325 kg 
+        Refer to Figure.
+
+        The formula for calculating the Index and the Index corrections for an MRJT aeroplane are shown in the annex.
+        Given the following information, determine the correct Dry Operating Index (DOI) for the flight when one additional cabin crew is positioned at the AFT cabin door.
+        Dry Operating Mass (DOM): 35325 kg
         Lcg (balance arm of the initial DOM): 658 in
+
+        ![MRJT index formula and operating mass corrections](annex:QVYTJ-AHXC:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1083,7 +1107,11 @@
     - 031.05.02.01.01
   templates:
     - type: simple
-      question: The captain has received a calculated load sheet with his pre-flight package. The ground handler now hands over a final load sheet. In this scenario, which one does the captain have to use?
+      question: |-
+        The captain has received a calculated load sheet with his pre-flight package.
+        The ground handler now hands over a final load sheet.
+
+        In this scenario, which one does the captain have to use?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1142,7 +1170,7 @@
   externalQuestionIds:
     - ATPLQ-315967
   annexes:
-    - id: AIVA
+    - id: QSMYJ-AIVA
       annexId: AIVA
   learningObjectiveIds:
     - 031.05.02.02.01
@@ -1150,8 +1178,12 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure.   
-        An aircraft is loaded as indicated in the annex. What is the Gross Mass and the Centre of Gravity, WITHOUT the copilot?
+        Refer to figure.
+
+        An aircraft is loaded as indicated in the annex.
+        What is the Gross Mass and the Centre of Gravity, WITHOUT the copilot?
+
+        ![Figure](annex:QSMYJ-AIVA:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1261,7 +1293,8 @@
   templates:
     - type: simple
       question: |-
-        During dispatch, you perform the Mass and Balance calculations. Given the following information, calculate the Take-Off Mass CG in inches aft of the datum.
+        During dispatch, you perform the Mass and Balance calculations.
+        Given the following information, calculate the Take-Off Mass CG in inches aft of the datum.
 
         - Basic Empty Mass: {{bem}} lb
         - Basic Empty Mass Moment: {{bem_moment}} in.lb
@@ -1362,7 +1395,8 @@
             - text: 79.47 in
     - type: simple
       question: |-
-        During dispatch, you perform the Mass and Balance calculations. Given the following information, calculate the Zero Fuel Mass CG in inches aft of the datum.Basic Empty Mass: 2635 lb 
+        During dispatch, you perform the Mass and Balance calculations.
+        Given the following information, calculate the Zero Fuel Mass CG in inches aft of the datum.Basic Empty Mass: 2635 lb
         Basic Empty Mass Moment: 204 397.5 in.lb 
         Front Seat Occupant's Mass: 93 lb 
         Front Seat Occupant's Arm: 78 in 
@@ -1524,7 +1558,7 @@
     - AVEXAM-68788
     - BGS-310777
   annexes:
-    - id: AIVA
+    - id: QSLUQ-AIVA
       annexId: AIVA
   learningObjectiveIds:
     - 031.05.02.02.02
@@ -1533,7 +1567,10 @@
       question: |-
         Refer to figure. 
 
-        An aircraft is loaded as indicated in the annex. What is the Gross Mass and the Centre of Gravity, WITHOUT the Aft Passengers?
+        An aircraft is loaded as indicated in the annex.
+        What is the Gross Mass and the Centre of Gravity, WITHOUT the Aft Passengers?
+
+        ![Figure](annex:QSLUQ-AIVA:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1563,7 +1600,9 @@
   templates:
     - type: simple
       question: |-
-        Using the annex, determine the CG position and the moment at Basic Empty Mass. The CG position is...
+        Using the annex, determine the CG position and the moment at Basic Empty Mass.
+
+        The CG position is...
 
         | Item | Mass (lb) | Arm aft of datum (in) | Moment (in.lb) |
         | --- | ---: | ---: | ---: |
@@ -1649,7 +1688,7 @@
     - AVEXAM-73101
     - BGS-310543
   annexes:
-    - id: ASRW
+    - id: QOJUW-ASRW
       annexId: ASRW
   learningObjectiveIds:
     - 031.05.02.03.03
@@ -1659,6 +1698,8 @@
         Refer to figure.
 
         What is correct concerning the limit masses in the section 3 of the attached load sheet?
+
+        ![Figure](annex:QOJUW-ASRW:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1675,15 +1716,96 @@
     - ATPLQ-317290
     - AVEXAM-88516
     - BGS-310814
-  annexes: []
+  annexes:
+    - id: QXJDR-AQZL
+      annexId: AQZL
+      annotations:
+        - { type: "text", x: 105.76, y: 63.46, text: "3", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.61, y: 63.46, text: "5", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.47, y: 63.46, text: "6", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.32, y: 63.46, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.18, y: 63.46, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 105.76, y: 82.38, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.61, y: 82.38, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.47, y: 82.38, text: "7", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.32, y: 82.38, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.18, y: 82.38, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 201, y: 72.02, text: "5", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 208.86, y: 72.02, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 216.71, y: 72.02, text: "3", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 224.57, y: 72.02, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 232.42, y: 72.02, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 279.55, y: 72.02, text: "5", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 287.4, y: 72.02, text: "4", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 295.26, y: 72.02, text: "9", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 303.11, y: 72.02, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 310.96, y: 72.02, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 287.22, y: 81.93, text: "7", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 295.07, y: 81.93, text: "7", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 302.93, y: 81.93, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 310.78, y: 81.93, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 240.73, y: 100.4, text: "6", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 248.58, y: 100.4, text: "2", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 256.43, y: 100.4, text: "8", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 264.29, y: 100.4, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 272.14, y: 100.4, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.88, y: 220.23, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.74, y: 220.23, text: "9", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.59, y: 220.23, text: "2", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.45, y: 220.23, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.56, y: 228.79, text: "9", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.41, y: 228.79, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.27, y: 228.79, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.56, y: 237.8, text: "2", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.41, y: 237.8, text: "5", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.27, y: 237.8, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.88, y: 246.81, text: "3", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.74, y: 246.81, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.59, y: 246.81, text: "7", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.45, y: 246.81, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 105.76, y: 317.54, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.61, y: 317.54, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.47, y: 317.54, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.32, y: 317.54, text: "3", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.18, y: 317.54, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 105.76, y: 326.55, text: "1", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 113.61, y: 326.55, text: "4", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 121.47, y: 326.55, text: "2", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 129.32, y: 326.55, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 137.18, y: 326.55, text: "0", size: 6.9, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 49.78, y: 211.22, text: "80", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 63.78, y: 211.22, text: "50", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 77.77, y: 211.22, text: "6", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 167.6, y: 220.23, text: "600", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 167.15, y: 229.24, text: "400", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 202.36, y: 220.23, text: "1320", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 204.61, y: 229.24, text: "500", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 204.61, y: 237.8, text: "250", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 236.66, y: 220.23, text: "10920", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 238.47, y: 229.24, text: "210", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 165.79, y: 246.81, text: "1000", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 202.36, y: 246.81, text: "2070", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 236.21, y: 246.81, text: "11130", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 61.07, y: 300.42, text: "136", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 352.22, y: 113.47, text: "1000", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 352.22, y: 125.63, text: "2070", size: 6, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 137.34, text: "15", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 149.51, text: "15", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 161.67, text: "24", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 173.83, text: "24", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 186, text: "24", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 198.16, text: "18", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
+        - { type: "text", x: 356.28, y: 210.32, text: "16", size: 5.8, anchor: "middle", weight: "bold", color: "#0d33a6" }
   learningObjectiveIds:
     - 031.05.02.03.04
   templates:
     - type: simple
       question: |-
-        Refer to figure. 
-         
+        Refer to Figure.
+
         Based on the data provided in the annex, what is the underload before Last Minute Change (LMC)?
+
+        ![MRJT load and trim sheet](annex:QXJDR-AQZL:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1693,7 +1815,12 @@
             - text: 1500 kg
             - text: 1300 kg
     - type: simple
-      question: Please refer to the annex. Using the information in the annex, complete the appropriate sections of the load sheet and calculate how much the Underload before Last Minute Change ( LMC ) is, in kg.
+      question: |-
+        Refer to Figure.
+
+        Using the information in the annex, complete the appropriate sections of the load sheet and calculate how much the Underload before Last Minute Change ( LMC ) is, in kg.
+
+        ![MRJT load and trim sheet](annex:QXJDR-AQZL:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1704,8 +1831,11 @@
             - text: 12800 kg
     - type: simple
       question: |-
-        Refer to figure 031-103.
+        Refer to Figure.
+
         What is the underload value prior to Last Minute Change (LMC) as per the annex data?
+
+        ![MRJT load and trim sheet](annex:QXJDR-AQZL:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1722,7 +1852,7 @@
     - ATPLQ-319982
     - BGS-310550
   annexes:
-    - id: ARWI
+    - id: QLOSK-ARWI
       annexId: ARWI
   learningObjectiveIds:
     - 031.05.02.03.04
@@ -1731,7 +1861,11 @@
       question: |-
         Refer to figure.
 
-        Cross-check the information contained in the load/trim sheet of a Medium Range Jet Commercial Air Transport (MRJT) aeroplane. Which of the following masses/loads is correctly computed?
+        Cross-check the information contained in the load/trim sheet of a Medium Range Jet Commercial Air Transport (MRJT) aeroplane.
+
+        Which of the following masses/loads is correctly computed?
+
+        ![Figure](annex:QLOSK-ARWI:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1753,7 +1887,10 @@
     - 031.05.02.04.01
   templates:
     - type: simple
-      question: Prior to every Commercial Air Transport flight of a large aircraft, the Operator uses an electronic or a paper format trim sheet to determine the Centre of Gravity of the actual Zero Fuel Mass, Take-Off Mass and Landing Mass. What is the purpose of the trim sheet?
+      question: |-
+        Prior to every Commercial Air Transport flight of a large aircraft, the Operator uses an electronic or a paper format trim sheet to determine the Centre of Gravity of the actual Zero Fuel Mass, Take-Off Mass and Landing Mass.
+
+        What is the purpose of the trim sheet?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1770,13 +1907,18 @@
     - ATPLQ-315201
     - AVEXAM-21685
   annexes:
-    - id: ASRW
+    - id: QKPFH-ASRW
       annexId: ASRW
   learningObjectiveIds:
     - 031.05.02.04.02
   templates:
     - type: simple
-      question: Refer to the figure or CAP 696 file 4.12. The ZFM index is {{index}} and ZFM = {{zfm}} kg. Is the ZFM CG within the limit?
+      question: |-
+        Refer to the figure or CAP 696 file 4.12. The ZFM index is {{index}} and ZFM = {{zfm}} kg.
+
+        Is the ZFM CG within the limit?
+
+        ![Figure](annex:QKPFH-ASRW:sm)
       explanation: |-
         Plot the ZFM and its index on the CG envelope. The point lies outside the envelope, beyond the forward limit.
 
@@ -1802,15 +1944,18 @@
   externalQuestionIds:
     - ATPLQ-311117
   annexes:
-    - id: AAAU
+    - id: QPWTM-AAAU
       annexId: AAAU
   learningObjectiveIds:
     - 031.05.02.04.02
   templates:
     - type: simple
       question: |-
-        Refer to figure or CAP696 file 4.11\.   
-         Is the aircraft configuration within limits if it possesses a Zero Fuel Mass (ZFM) of 50 000 kg and its Center of Gravity (CG) is positioned at 28% of the Mean Aerodynamic Chord (MAC)?
+        Refer to figure or CAP696 file 4.11\.
+
+        Is the aircraft configuration within limits if it possesses a Zero Fuel Mass (ZFM) of 50 000 kg and its Center of Gravity (CG) is positioned at 28% of the Mean Aerodynamic Chord (MAC)?
+
+        ![Figure](annex:QPWTM-AAAU:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1829,13 +1974,18 @@
     - BGS-310296
     - BGS-310742
   annexes:
-    - id: ASCC
+    - id: QKQKS-ASCC
       annexId: ASCC
   learningObjectiveIds:
     - 031.05.02.04.03
   templates:
     - type: simple
-      question: Refer to figure. Using the data given in the load and trim sheet, determine from the following the correct values for the Take-off Mass and the position of the Centre of Gravity at that mass if the fuel index correction to be applied is given as -0.9.
+      question: |-
+        Refer to figure.
+
+        Using the data given in the load and trim sheet, determine from the following the correct values for the Take-off Mass and the position of the Centre of Gravity at that mass if the fuel index correction to be applied is given as -0.9.
+
+        ![Figure](annex:QKQKS-ASCC:md)
       explanation: |-
         The take-off mass and the centre of gravity are read from the load and trim sheet in the figure, with the fuel index correction of -0.9 applied.
 
@@ -1860,7 +2010,7 @@
     - BGS-310299
     - BGS-310856
   annexes:
-    - id: ALRA
+    - id: QPUYC-ALRA
       annexId: ALRA
   learningObjectiveIds:
     - 031.05.02.04.03
@@ -1874,6 +2024,8 @@
         The value read from the graph at the take-off index (ZFM index plus fuel index shift) is {{cgfig}} % MAC.
 
         Give the CG in % MAC.
+
+        ![Figure](annex:QPUYC-ALRA:md)
       explanation: |-
         The take-off index is the ZFM index shifted by the fuel index shift of -5.7. The CG in % MAC at take-off mass is read from the loading graph at that index and mass.
 
@@ -1912,21 +2064,26 @@
     - AVEXAM-52511
     - BGS-310741
   annexes:
-    - id: ADMS
+    - id: QQKBD-ADMS
       annexId: ADMS
   learningObjectiveIds:
     - 031.05.02.04.04
   templates:
     - type: simple
       question: |-
-        Refer to the figure (index chart). Given the following indexes and masses, determine the take-off CG position as % MAC.
+        Refer to the figure (index chart).
+
+        Given the following indexes and masses, determine the take-off CG position as % MAC.
 
         - Dry operating index and mass: {{doi}} and {{dom}} kg
         - Passenger load index and mass: {{pi}} and {{pm}} kg
         - Cargo load index and mass: {{ci}} and {{cm}} kg
         - Take-off fuel index and mass: {{fi}} and {{fm}} kg
 
-        The total index is the sum of the four indices. The CG in % MAC read from the chart at the total mass and total index is {{cgchart}}%.
+        The total index is the sum of the four indices.
+        The CG in % MAC read from the chart at the total mass and total index is {{cgchart}}%.
+
+        ![Figure](annex:QQKBD-ADMS:md)
       explanation: |-
         The total index is the sum of the dry operating index and the load indices. The total mass and the total index are then entered in the index chart of the load sheet, from which the CG in % MAC is read.
 
@@ -2000,7 +2157,7 @@
   externalQuestionIds:
     - ATPLQ-313292
   annexes:
-    - id: ARVD
+    - id: QCYCY-ARVD
       annexId: ARVD
   learningObjectiveIds:
     - 031.05.02.04.05
@@ -2010,6 +2167,8 @@
         Refer to figure.
 
         For the MRJT1 with a CG at 21% MAC, Flaps 5°, what is the stabiliser trim setting for take-off?
+
+        ![Figure](annex:QCYCY-ARVD:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -2025,14 +2184,15 @@
   externalQuestionIds:
     - ATPLQ-319376
   annexes:
-    - id: AMVH
+    - id: QFVLQ-AMVH
       annexId: AMVH
   learningObjectiveIds:
     - 031.05.02.04.05
   templates:
     - type: simple
       question: |-
-        Refer to figure.  
+        Refer to figure.
+
         The trim sheet for a twin-engined jet airplane is finalized using the following data:
 
         CG for Zero Fuel Mass: 30%  
@@ -2040,6 +2200,8 @@
         MAC CG for Landing Mass: 26%
 
         If the crew opts for flaps 15 for take-off, what would be the corresponding stabilizer trim setting?
+
+        ![Figure](annex:QFVLQ-AMVH:lg)
       explanation: ""
       presets:
         - correctAnswers:
@@ -2123,7 +2285,7 @@
     - AVEXAM-12365
     - BGS-310359
   annexes:
-    - id: AKHS
+    - id: QBRSX-AKHS
       annexId: AKHS
   learningObjectiveIds:
     - 031.05.02.04.07
@@ -2133,6 +2295,8 @@
         Refer to figure.
 
         Using the data given in the Load & Trim sheet, determine which of the following gives the correct values for the Zero Fuel Mass and position of the centre of gravity (% MAC) at that mass.
+
+        ![Figure](annex:QBRSX-AKHS:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -2266,7 +2430,8 @@
   templates:
     - type: simple
       question: |-
-        The flight crew by mistake sets the stabiliser trim to 4.0 and flaps 15\. Which of the following statements is correct regarding the effect this will have on the aeroplane during the take-off acceleration up to VR (rotation speed), given the following data?
+        The flight crew by mistake sets the stabiliser trim to 4.0 and flaps 15\.
+        Which of the following statements is correct regarding the effect this will have on the aeroplane during the take-off acceleration up to VR (rotation speed), given the following data?
 
         Forward CG limit: 6 % MAC   
          Aft CG limit: 34 % MAC   
@@ -2349,7 +2514,10 @@
     - 031.05.03.01.01
   templates:
     - type: simple
-      question: An aeroplane has a take-off mass of {{tom}} kg and its centre of gravity is located {{cg_cur}} m aft of the datum. Calculate the mass that must be moved aft by a distance of {{dist}} m in order to move the CG to {{cg_tgt}} m aft of the datum.
+      question: |-
+        An aeroplane has a take-off mass of {{tom}} kg and its centre of gravity is located {{cg_cur}} m aft of the datum.
+
+        Calculate the mass that must be moved aft by a distance of {{dist}} m in order to move the CG to {{cg_tgt}} m aft of the datum.
       explanation: |-
         Moving a mass over a distance changes the total moment, so the CG moves by (mass moved x distance) / total mass. Rearranged, the mass to move equals the total mass times the required CG shift divided by the distance over which it is moved.
 
@@ -2434,7 +2602,8 @@
   templates:
     - type: simple
       question: |-
-        Determine the mass that must be moved aft by a distance of {{dist}} m, in order to establish a CG at {{tgt}} m aft of the datum. Given:
+        Determine the mass that must be moved aft by a distance of {{dist}} m, in order to establish a CG at {{tgt}} m aft of the datum.
+        Given:
 
         - Current CG position: {{cur}} m aft of the datum
         - Actual Take-off Mass: {{mass}} kg
@@ -2627,7 +2796,13 @@
     - 031.05.03.01.01
   templates:
     - type: simple
-      question: A pallet of 1 500 kg needs to be removed from the cargo hold situated at the position of 1 650 cm. The new total mass after removal of the pallet will be 19 340 kg and the new CG at 1 270 cm. The CG forward CG limit is at 860 cm and the aft limit is at 1 360 cm. By mistake another package of 1 500 kg is removed from a position of 680 cm and the original pallet at 1 650 cm is left on board. What is the new CG?
+      question: |-
+        A pallet of 1 500 kg needs to be removed from the cargo hold situated at the position of 1 650 cm.
+        The new total mass after removal of the pallet will be 19 340 kg and the new CG at 1 270 cm.
+        The CG forward CG limit is at 860 cm and the aft limit is at 1 360 cm.
+        By mistake another package of 1 500 kg is removed from a position of 680 cm and the original pallet at 1 650 cm is left on board.
+
+        What is the new CG?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2638,7 +2813,10 @@
             - text: 15 cm aft of the aft CG limit.
     - type: simple
       question: |-
-        A pallet with a mass of 1 500 kg has to be removed from the cargo hold, which is located at 1 650 cm. The new total mass after removal of the pallet is 19 340 kg and the new CG is located at 1 270 cm. The forward CG limit is at 860 cm and the aft limit is at 1 360 cm. Due to a mistake, a different package of 1 500 kg is removed from a position of 680 cm and the original pallet at 1 650 cm is left on board.
+        A pallet with a mass of 1 500 kg has to be removed from the cargo hold, which is located at 1 650 cm.
+        The new total mass after removal of the pallet is 19 340 kg and the new CG is located at 1 270 cm.
+        The forward CG limit is at 860 cm and the aft limit is at 1 360 cm.
+        Due to a mistake, a different package of 1 500 kg is removed from a position of 680 cm and the original pallet at 1 650 cm is left on board.
 
 
 
@@ -2669,7 +2847,8 @@
 
         The aft CG limit is {{limit}} inches aft of the datum.
 
-        If the CG as loaded is {{cg}} inches aft of the datum, how many rows forward must two passengers move from the rear seat row to bring the CG on to the aft limit, if the seat pitch is {{pitch}} inches? (Assume a passenger mass of {{pax_mass}} kg each.)
+        If the CG as loaded is {{cg}} inches aft of the datum, how many rows forward must two passengers move from the rear seat row to bring the CG on to the aft limit, if the seat pitch is {{pitch}} inches?
+        (Assume a passenger mass of {{pax_mass}} kg each.)
       explanation: |-
         Moving mass forward shifts the CG by (moved mass x distance moved) / total mass. The CG must move from {{cg}} in to {{limit}} in, so the required shift is the difference. The distance each passenger moves is a whole number of rows times the seat pitch, so the number of rows is rounded up to make sure the CG ends up at or forward of the limit.
 
@@ -3035,7 +3214,12 @@
             - text: 0.048 m
             - text: 0.002 m
     - type: simple
-      question: When preparing for the flight, you note that the take-off CG is 8 cm beyond the CG limit. The aircraft weight is 7132 kg. A 302 kg container in the hold is moved to bring the CG within limits. What is the minimum value of this load shift to the aircraft?
+      question: |-
+        When preparing for the flight, you note that the take-off CG is 8 cm beyond the CG limit.
+        The aircraft weight is 7132 kg.
+        A 302 kg container in the hold is moved to bring the CG within limits.
+
+        What is the minimum value of this load shift to the aircraft?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3207,7 +3391,10 @@
     - 031.05.03.02.01
   templates:
     - type: simple
-      question: "An aeroplane has a total mass of {{mass}} kg with a CG at {{cg}} m aft of the datum line. Determine the amount of additional load to be loaded at station {{arm}} m aft of the datum line, to establish a new CG of {{newcg}} m aft of the datum line:"
+      question: |-
+        An aeroplane has a total mass of {{mass}} kg with a CG at {{cg}} m aft of the datum line.
+
+        Determine the amount of additional load to be loaded at station {{arm}} m aft of the datum line, to establish a new CG of {{newcg}} m aft of the datum line:
       explanation: |-
         Moments about the datum are conserved: the old moment plus the moment of the added load equals the new total mass times the new CG. Solving for the added mass x gives x = M (new CG - CG) / (arm - new CG).
 
@@ -3624,7 +3811,9 @@
     - 031.05.03.02.01
   templates:
     - type: simple
-      question: The mass of an aircraft is {{mass}} kg. If {{added}} kg is added to a cargo hold {{dist}} metres from the loaded Centre of Gravity (CG), by how many centimetres will the loaded CG move?
+      question: |-
+        The mass of an aircraft is {{mass}} kg.
+        If {{added}} kg is added to a cargo hold {{dist}} metres from the loaded Centre of Gravity (CG), by how many centimetres will the loaded CG move?
       explanation: |-
         Adding a mass at a distance from the CG shifts the CG towards it by the added moment divided by the new total mass (including the added mass).
 
@@ -3845,7 +4034,12 @@
             - text: -10.68 m
             - text: 4.31 m
     - type: simple
-      question: An aircraft is to carry a wild animal and has four small cargo bays available for an animal cage. The caged animal has a mass of 102.25 kg. Before loading the caged animal, the aircraft had an initial take-off mass of 6 850 kg and a CG positioned 10.2 m aft of the datum. To displace the CG to 10.3 m aft of datum, in which cargo bay position must the animal be loaded?
+      question: |-
+        An aircraft is to carry a wild animal and has four small cargo bays available for an animal cage.
+        The caged animal has a mass of 102.25 kg.
+        Before loading the caged animal, the aircraft had an initial take-off mass of 6 850 kg and a CG positioned 10.2 m aft of the datum.
+
+        To displace the CG to 10.3 m aft of datum, in which cargo bay position must the animal be loaded?
       explanation: ""
       presets:
         - correctAnswers:

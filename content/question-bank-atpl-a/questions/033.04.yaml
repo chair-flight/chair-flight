@@ -36,7 +36,8 @@
       question: |-
         From the information given in the following NOTAM, can a pilot expect a DME service if his/her track passes within 25 NM of Mildenhall at 12:00 UTC on the 27th of May?
 
-        Q) EGTT/QNNAS/IV/BO/AE/000/999/5222N00029E005 A) EGUN B) FROM: 15/05/27 10:13 C) TO: 15/06/05 16:00 E) MILDENHALL TACAN MLD CH 106X 115.900MHZ UNUSEABLE DUE TO SCHEDULED MAINTENANCE. EMERGENCY ONLY: TACAN CAN BE RETURNED TO SERVICE WITHIN 15 MINUTES.
+        Q) EGTT/QNNAS/IV/BO/AE/000/999/5222N00029E005 A) EGUN B) FROM: 15/05/27 10:13 C) TO: 15/06/05 16:00 E) MILDENHALL TACAN MLD CH 106X 115.900MHZ UNUSEABLE DUE TO SCHEDULED MAINTENANCE.
+        EMERGENCY ONLY: TACAN CAN BE RETURNED TO SERVICE WITHIN 15 MINUTES.
       explanation: ""
       presets:
         - correctAnswers:
@@ -150,16 +151,27 @@
   externalQuestionIds:
     - ATPLQ-332539
   annexes:
-    - id: AUAA
+    - id: QAKST-AUAA
       annexId: AUAA
   learningObjectiveIds:
     - 033.04.01.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure.  
-        According to NOTAM A7408/14, the approach frequency for
-      explanation: ""
+        According to NOTAM A7408/14, the approach frequency for…
+
+        ![Figure](annex:QAKST-AUAA:sm)
+      explanation: |-
+        NOTAM A7408/14 is read field by field:
+
+        - **A) LIRA**: the aerodrome concerned, Rome Ciampino. LIRR in the Q) line is the FIR (Roma), not an aerodrome.
+        - **C) PERM**: the change has no end date; it is permanent and will be incorporated into the AIP (AD 2 LIRA).
+        - **E)**: the approach unit, call sign "ROMA DIRECTOR", changes from 119.200 MHz to **131.250 MHz**. The second change, 124.800 MHz to 134.200 MHz, is for Roma ACC, not for approach.
+
+        ## Why the other answers are wrong
+
+        - **PERM airport**: PERM is the end-of-validity code in field C), not an aerodrome indicator.
+        - **134.200 MHz**: this is the new Roma ACC frequency, not the approach frequency.
       presets:
         - correctAnswers:
             - text: LIRA airport has changed permanently to 131.250 MHz.
@@ -235,7 +247,9 @@
   templates:
     - type: simple
       question: |-
-        During the planning stage of a flight to Paris Charles de Gaulle Airport, France you note the following NOTAM. What is the time period when GNSS is unavailable?
+        During the planning stage of a flight to Paris Charles de Gaulle Airport, France you note the following NOTAM.
+
+        What is the time period when GNSS is unavailable?
 
         Q) LFFF/QGWAU/I/BO/AE/000/999/4901N00232E250   
          A) LFPG B) 1910061815 C) 1910062315   
@@ -285,7 +299,9 @@
   templates:
     - type: simple
       question: |-
-        A pilot is planning a flight for 4th of December 2019 and checks the NOTAMs for his/her destination aerodrome Hamburg (EDDH). What is the relevance of the following NOTAM for the time from 1315Z to 1625Z?
+        A pilot is planning a flight for 4th of December 2019 and checks the NOTAMs for his/her destination aerodrome Hamburg (EDDH).
+
+        What is the relevance of the following NOTAM for the time from 1315Z to 1625Z?
 
         Q)EDWW/QGAAU/I/NBO/A/000/999/5338N00959E030   
          A)EDDH   
@@ -302,7 +318,9 @@
             - text: ABAS will NOT be available at Hamburg to use LPV minima.
     - type: simple
       question: |-
-        You are planning a flight for 4th of December 2019 and checks the NOTAMs for his/her destination aerodrome Hamburg (EDDH). What is the effect of the following NOTAM for the time of arrival 18:00 UTC?
+        You are planning a flight for 4th of December 2019 and checks the NOTAMs for his/her destination aerodrome Hamburg (EDDH).
+
+        What is the effect of the following NOTAM for the time of arrival 18:00 UTC?
 
         Q)EDWW/QGAAU/I/NBO/A/000/999/5338N00959E030 
          
@@ -337,7 +355,8 @@
   templates:
     - type: simple
       question: |-
-        During the planning stage of a flight to Paris Charles de Gaulle Airport, France, the pilot notes the following NOTAM. The time period when GBAS is NOT available is:
+        During the planning stage of a flight to Paris Charles de Gaulle Airport, France, the pilot notes the following NOTAM.
+        The time period when GBAS is NOT available is:
 
         Q) LFFF/QGWAU/I/BO/A/000/999/4901N00232E250 A) LFPG B) 0311271723C) 0311271754 E) BASIC GNSS UNAVBL FOR NPA 1901031723 TIL 1901031754 SBAS UNAVBL FOR APV 1901031731 TIL 1901031748 GBAS UNAVBL 1901031735 TIL 1901031746)
       explanation: ""
@@ -406,7 +425,10 @@
     - 033.04.01.04.01
   templates:
     - type: simple
-      question: During the pre-flight planning procedure of a Commercial Air Transport flight, the pilot reviews the serviceability of the GNSS via NOTAMs. What is the optimum decision, if, according to a NOTAM, fluctuations of the signal reception will take place during the RNP approach at the destination aerodrome at the time of arrival?
+      question: |-
+        During the pre-flight planning procedure of a Commercial Air Transport flight, the pilot reviews the serviceability of the GNSS via NOTAMs.
+
+        What is the optimum decision, if, according to a NOTAM, fluctuations of the signal reception will take place during the RNP approach at the destination aerodrome at the time of arrival?
       explanation: If a NOTAM warns of signal fluctuations during the RNP approach at the time of arrival, the optimum decision is to continue the flight and prepare another approach based on radio navigation aids as a back-up in case the GNSS signal is lost.
       presets:
         - correctAnswers:
@@ -480,7 +502,9 @@
     - 033.04.01.04.01
   templates:
     - type: simple
-      question: Before commencing an IFR flight to an airport which only has a single instrument approach procedure (and which requires GNSS), you read in a NOTAM that GNSS is (1)\_\_\_\_\_ at that location. As a result, (2)\_\_\_\_\_.
+      question: |-
+        Before commencing an IFR flight to an airport which only has a single instrument approach procedure (and which requires GNSS), you read in a NOTAM that GNSS is (1)\_\_\_\_\_ at that location.
+        As a result, (2)\_\_\_\_\_.
       explanation: ""
       presets:
         - correctAnswers:
@@ -502,7 +526,9 @@
     - 033.04.01.04.02
   templates:
     - type: simple
-      question: A NANU is an advisory message to inform users of a change in the (1) \_\_ constellation. These messages are released 72 hours in advance for (2) \_\_.
+      question: |-
+        A NANU is an advisory message to inform users of a change in the (1) \_\_ constellation.
+        These messages are released 72 hours in advance for (2) \_\_.
       explanation: ""
       presets:
         - correctAnswers:
@@ -562,14 +588,16 @@
     - AVEXAM-2056
     - BGS-330258
   annexes:
-    - id: AQSF
+    - id: QAFKR-AQSF
       annexId: AQSF
   learningObjectiveIds:
     - 033.04.02.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure or CAP697 file 4.3.1C. For a flight of {{distance}} nautical ground miles the following apply:
+        Refer to figure or CAP697 file 4.3.1C.
+
+        For a flight of {{distance}} nautical ground miles the following apply:
 
         - Head wind component: {{wind}} kt
         - Temperature: ISA {{temp_dev}}°C
@@ -577,6 +605,8 @@
         - Landing mass: {{landing_mass}} kg
 
         What is the minimum cruise level pressure altitude which may be planned?
+
+        ![Figure](annex:QAFKR-AQSF:sm)
       explanation: |-
         The minimum cruise level is read from the chart. It depends on the distance, the headwind, the temperature, the trip fuel available and the landing mass together.
 
@@ -611,14 +641,17 @@
     - ATPLQ-338572
     - BGS-331463
   annexes:
-    - id: AWOY
+    - id: QDONP-AWOY
       annexId: AWOY
   learningObjectiveIds:
     - 033.04.02.02.03
   templates:
     - type: simple
       question: |-
-        Refer to figure. After the pre-flight preparation, the flight plan log shown in the annex was completed, taking into account the meteorological conditions for the scheduled Estimated Time of Departure at 07:30 UTC. Due to the passage of a cold front, a delay of 3 hours is expected.
+        Refer to figure.
+
+        After the pre-flight preparation, the flight plan log shown in the annex was completed, taking into account the meteorological conditions for the scheduled Estimated Time of Departure at 07:30 UTC.
+        Due to the passage of a cold front, a delay of 3 hours is expected.
 
         Use the following values:
 
@@ -626,6 +659,8 @@
         - Time from WPT B to WPT C (read from figure): {{leg_time}} min
 
         What is the revised groundspeed between WPT B and WPT C, in knots?
+
+        ![Figure](annex:QDONP-AWOY:sm)
       explanation: |-
         The groundspeed is the distance covered over the ground divided by the time taken. The time is in minutes, so the distance is first multiplied by 60 to put the result in knots.
 
@@ -677,7 +712,7 @@
   externalQuestionIds:
     - ATPLQ-338186
   annexes:
-    - id: AWOY
+    - id: QLKEQ-AWOY
       annexId: AWOY
   learningObjectiveIds:
     - 033.04.02.02.03
@@ -691,6 +726,8 @@
         Due to unforeseen reasons, a delay of 3 hours is expected.
 
         What will be the revised groundspeed between WPT A and WPT B because of the expected delay?
+
+        ![Figure](annex:QLKEQ-AWOY:sm)
       explanation: The delay moves the flight into different wind conditions, which are read from the annex for the new time. The revised groundspeed is the value in the log for that changed wind, not the planned value.
       presets:
         - correctAnswers:
@@ -721,7 +758,9 @@
   templates:
     - type: simple
       question: |-
-        When reviewing the wind charts, you notice that the average wind in cruise will be a {{tw}} kt tailwind. Given the following data, what will be the flight time to destination?
+        When reviewing the wind charts, you notice that the average wind in cruise will be a {{tw}} kt tailwind.
+
+        Given the following data, what will be the flight time to destination?
 
         - Time to top of climb: {{cl}} min
         - Cruise leg: {{dist}} NM, TAS {{tas}} kt
@@ -812,7 +851,9 @@
             - text: 56 min
     - type: simple
       question: |-
-        When reviewing the wind charts, you notice that the average wind in cruise will be a {{hw}} kt headwind. Given the following data, what will be the flight time to destination?
+        When reviewing the wind charts, you notice that the average wind in cruise will be a {{hw}} kt headwind.
+
+        Given the following data, what will be the flight time to destination?
 
         - Time to top of climb: {{cl}} min
         - Cruise leg: {{dist}} NM, TAS {{tas}} kt
@@ -934,7 +975,11 @@
             - text: 1 hour 30 minutes
             - text: 2 hours 11 minutes
     - type: simple
-      question: You are flying at FL380, ISA -10 ºC, with a TAS of 460 kt and a headwind component of 25 kt. The cruise leg is 740 NM, the time for take-off and climb to TOC is 30 minutes and the time for descent, approach and landing to the destination aerodrome is 22 minutes. What's the total flight time?
+      question: |-
+        You are flying at FL380, ISA -10 ºC, with a TAS of 460 kt and a headwind component of 25 kt.
+        The cruise leg is 740 NM, the time for take-off and climb to TOC is 30 minutes and the time for descent, approach and landing to the destination aerodrome is 22 minutes.
+
+        What's the total flight time?
       explanation: ""
       presets:
         - correctAnswers:
@@ -944,7 +989,11 @@
             - text: 02:24
             - text: 02:29
     - type: simple
-      question: You are flying at FL380, ISA -10 ºC, with a TAS of 460 kt and a headwind component of 25 kt. The cruise leg is 740 NAM, the time for take-off and climb to TOC is 30 minutes and the time for descent, approach and landing to the destination aerodrome is 22 minutes. What's the total flight time?
+      question: |-
+        You are flying at FL380, ISA -10 ºC, with a TAS of 460 kt and a headwind component of 25 kt.
+        The cruise leg is 740 NAM, the time for take-off and climb to TOC is 30 minutes and the time for descent, approach and landing to the destination aerodrome is 22 minutes.
+
+        What's the total flight time?
       explanation: ""
       presets:
         - correctAnswers:
@@ -968,7 +1017,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information for a Commercial Air Transport flight, what is the time (in minutes) needed from the destination to the alternate aerodrome? Assume an operation with a Performance Class A aeroplane applying the Basic Fuel Scheme or with a helicopter (the basic fuel planning provisions are the same).
+        Given the following information for a Commercial Air Transport flight, what is the time (in minutes) needed from the destination to the alternate aerodrome?
+        Assume an operation with a Performance Class A aeroplane applying the Basic Fuel Scheme or with a helicopter (the basic fuel planning provisions are the same).
 
         - Missed approach at the destination: {{missed}} min
         - Climb to cruise level: {{climb}} min
@@ -1162,7 +1212,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, calculate the change in planned Trip Fuel when applying the updated meteorological conditions. Round up the calculation to the next full kilogram.
+        Given the following information, calculate the change in planned Trip Fuel when applying the updated meteorological conditions.
+        Round up the calculation to the next full kilogram.
 
         - Trip distance: {{dist}} NAM
         - Planned TAS: {{tas}} kt
@@ -1259,7 +1310,9 @@
     - 033.04.03.01.01
   templates:
     - type: simple
-      question: Which selection best describes a Point of Equal Time PET, or Critical Point, between the departure aerodrome and the destination where one destination alternate has been nominated? The PET is a track position from which it takes the same time to fly
+      question: |-
+        Which selection best describes a Point of Equal Time PET, or Critical Point, between the departure aerodrome and the destination where one destination alternate has been nominated?
+        The PET is a track position from which it takes the same time to fly
       explanation: ""
       presets:
         - correctAnswers:
@@ -1301,7 +1354,11 @@
     - 033.04.03.01.02
   templates:
     - type: simple
-      question: "Given: Distance A to B is 360 NM. Wind component A - B is -15 kt, Wind component B - A is +15 kt, TAS is 180 kt. What is the distance from the equal-time-point to B?"
+      question: |-
+        Given: Distance A to B is 360 NM.
+        Wind component A - B is -15 kt, Wind component B - A is +15 kt, TAS is 180 kt.
+
+        What is the distance from the equal-time-point to B?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1326,9 +1383,11 @@
   templates:
     - type: simple
       question: |-
-        A flight is planned over a distance of {{d}} NM. The TAS is {{tas}} kt and the wind gives a head wind component of {{hw}} kt on the outbound leg (so a tail wind of {{hw}} kt on the return).
+        A flight is planned over a distance of {{d}} NM.
+        The TAS is {{tas}} kt and the wind gives a head wind component of {{hw}} kt on the outbound leg (so a tail wind of {{hw}} kt on the return).
 
-        What is the distance from the departure point to the Point of Equal Time (PET)? Answer in NM.
+        What is the distance from the departure point to the Point of Equal Time (PET)?
+        Answer in NM.
       explanation: |-
         The PET is the point from which the flight time to the destination equals the flight time back to the departure. Outbound groundspeed is {{macro1}} kt (head wind), return groundspeed is {{macro2}} kt (tail wind). x = d × G_back / (G_out + G_back), and G_out + G_back = 2 × TAS.
 
@@ -1769,7 +1828,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft flies the following leg. Calculate the time at which the point of equal time (PET) is reached.
+        An aircraft flies the following leg.
+        Calculate the time at which the point of equal time (PET) is reached.
 
         - Departure time: {{dep_h}}:00
         - Leg distance: {{dist}} NM
@@ -2331,7 +2391,8 @@
         - Ground speed out: {{gso}} kt
         - Ground speed home: {{gsh}} kt
 
-        What is the time of the PSR from the departure point? Give the answer in minutes.
+        What is the time of the PSR from the departure point?
+        Give the answer in minutes.
       explanation: |-
         The point of safe return (PSR) is the point beyond which the aircraft no longer has enough safe endurance to fly back to the departure point. The outbound and homebound legs are flown at different ground speeds, so the endurance is shared in inverse proportion to them: the time out is the endurance multiplied by the home ground speed and divided by the sum of both ground speeds.
 

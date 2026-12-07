@@ -11,7 +11,9 @@
     - 031.06.01.01.01
   templates:
     - type: simple
-      question: Which of the following statements is accurate when comparing the attributes of pallets with those of containers? Pallets...
+      question: |-
+        Which of the following statements is accurate when comparing the attributes of pallets with those of containers?
+        Pallets...
       explanation: Pallets are flat platforms with a net, and can carry oversized items that do not fit into a container. Containers are more enclosed, protect the cargo, and both need load documentation.
       presets:
         - correctAnswers:
@@ -338,7 +340,9 @@
     - 031.06.02.01.01
   templates:
     - type: simple
-      question: A box weighing {{mass}} kg is loaded into the cargo compartment. Calculate the smallest required floor contact area of this box to avoid exceeding the maximum floor load of {{limit}} kg/m².
+      question: |-
+        A box weighing {{mass}} kg is loaded into the cargo compartment.
+        Calculate the smallest required floor contact area of this box to avoid exceeding the maximum floor load of {{limit}} kg/m².
       explanation: |-
         The floor load is the box mass divided by the area in contact with the floor. To stay within the limit, the contact area must be at least the mass divided by the maximum floor load.
 
@@ -440,7 +444,11 @@
             - text: A load of 400 kg in a crate with dimensions 1.4 m × 0.8 m × 0.8 m.
             - text: A load of 500 kg in a crate with dimensions 1.5 m × 1 m × 1 m.
     - type: simple
-      question: A box weighing 300 kg has a maximum running load capacity of 275 kg/m. Box dimensions are 1m x 1.5 m x 0.5 m (length x width x height). Which side of the box can be placed on the aircraft floor without exceeding the maximum running load capacity?
+      question: |-
+        A box weighing 300 kg has a maximum running load capacity of 275 kg/m.
+        Box dimensions are 1m x 1.5 m x 0.5 m (length x width x height).
+
+        Which side of the box can be placed on the aircraft floor without exceeding the maximum running load capacity?
       explanation: ""
       presets:
         - correctAnswers:
@@ -465,7 +473,9 @@
     - 031.06.02.01.01
   templates:
     - type: simple
-      question: "The structural limitation of a baggage compartment is {{limit}} lb/ft². A load has a mass of {{mass}} kg and has to be distributed over an area of at least:"
+      question: |-
+        The structural limitation of a baggage compartment is {{limit}} lb/ft².
+        A load has a mass of {{mass}} kg and has to be distributed over an area of at least:
       explanation: |-
         The floor loading limit is the maximum mass per unit of contact area, so the minimum area is the load mass divided by the limit. The limit must first be converted to metric units: 1 lb/ft² = 4.88243 kg/m².
 
@@ -561,7 +571,11 @@
     - 031.06.02.01.02
   templates:
     - type: simple
-      question: "The floor of a cargo hold is limited to {{limit}} N/m². It is planned to load a cubic container measuring {{side}} m on each side. Its maximum gross mass must not exceed (assume g = {{g}} m/s²):"
+      question: |-
+        The floor of a cargo hold is limited to {{limit}} N/m².
+        It is planned to load a cubic container measuring {{side}} m on each side.
+
+        Its maximum gross mass must not exceed (assume g = {{g}} m/s²):
       explanation: |-
         The floor limit is a force per unit area, so the maximum weight is the limit times the contact area (side squared). Dividing by g converts this weight in newtons into a mass in kilograms.
 
@@ -699,7 +713,9 @@
             - text: 4444 kg
             - text: 72 kg
     - type: simple
-      question: A cubic container has sides of {{side}} m. What is the maximum mass that can be loaded in this container without exceeding the maximum permissible floor load of {{limit}} kg/m²?
+      question: |-
+        A cubic container has sides of {{side}} m.
+        What is the maximum mass that can be loaded in this container without exceeding the maximum permissible floor load of {{limit}} kg/m²?
       explanation: |-
         A cubic container rests on a square face, so the floor contact area is the side squared. The maximum mass is the permissible floor load times this contact area.
 
@@ -755,7 +771,11 @@
             - text: 148.76 kg
             - text: 135.24 kg
     - type: simple
-      question: The maximum permissible floor loading of a cargo compartment is {{limit}} kg/m². A container of length {{length}} m, width {{width}} m and height {{height}} m is loaded in the compartment. What is the maximum mass of the container, including its contents, that does not exceed the floor loading?
+      question: |-
+        The maximum permissible floor loading of a cargo compartment is {{limit}} kg/m².
+        A container of length {{length}} m, width {{width}} m and height {{height}} m is loaded in the compartment.
+
+        What is the maximum mass of the container, including its contents, that does not exceed the floor loading?
       explanation: "The floor-contact area of the container is its length multiplied by its width, {{length}} × {{width}} = {{area}} m². The height does not affect the floor contact area. The maximum mass is the permissible floor loading multiplied by this area: {{limit}} × {{area}} = **{{answer}} kg**."
       presets:
         - variables:
@@ -782,7 +802,7 @@
     - BGS-310317
     - BGS-310325
   annexes:
-    - id: AVCZ
+    - id: QKPJT-AVCZ
       annexId: AVCZ
   learningObjectiveIds:
     - 031.06.02.01.02
@@ -796,6 +816,8 @@
         The maximum permitted distribution load intensity of the lower deck forward cargo compartment, read from the loading manual figure (CAP696 Figure 4.9), is {{max_int}} kg/m².
 
         Calculate how much mass may be added to the pallet (positive result) or must be off-loaded (negative result) to match this load intensity.
+
+        ![Figure](annex:QKPJT-AVCZ:md)
       explanation: |-
         The load intensity on the floor is the mass divided by the contact area, which for a pallet is the area of the ground supports, not of the platform. The maximum total mass is the load intensity limit times the contact area; the difference with the current mass is what may be added or must be removed.
 
@@ -846,7 +868,10 @@
     - 031.06.02.01.02
   templates:
     - type: simple
-      question: The maximum intensity floor loading for an aeroplane is given in the Flight Manual as {{limit}} kg per square metre. What is the maximum mass of a package which can be safely supported on a pallet with dimensions of {{length_cm}} cm by {{width_cm}} cm?
+      question: |-
+        The maximum intensity floor loading for an aeroplane is given in the Flight Manual as {{limit}} kg per square metre.
+
+        What is the maximum mass of a package which can be safely supported on a pallet with dimensions of {{length_cm}} cm by {{width_cm}} cm?
       explanation: |-
         The floor load limit is given per square metre, so the pallet dimensions must first be converted to metres (1 m² = 10 000 cm²). The maximum mass is the limit times the pallet area.
 
@@ -915,9 +940,9 @@
     - BGS-310678
     - BGS-310790
   annexes:
-    - id: AWTT
+    - id: QCQWR-AWTT
       annexId: AWTT
-    - id: AOZY
+    - id: QCQWR-AOZY
       annexId: AOZY
   learningObjectiveIds:
     - 031.06.02.01.02
@@ -929,6 +954,8 @@
         The maximum permissible floor load (distribution load intensity), read from the figure, is {{floor_load}} kg/m².
 
         Determine the maximum mass that can be loaded in the container.
+
+        ![Figure 1](annex:QCQWR-AWTT:sm) ![Figure 2](annex:QCQWR-AOZY:sm)
       explanation: |-
         The maximum floor load is a mass per unit area. Multiplying it by the container base area (length x width) gives the maximum mass that keeps the floor loading within limits; the height of the container is irrelevant.
 
@@ -990,7 +1017,9 @@
     - 031.06.02.01.02
   templates:
     - type: simple
-      question: A container is loaded so that its floor contact area is {{area}} m². Calculate the maximum mass of the container, given that the maximum permissible floor load of the cargo compartment is {{floor_load}} kg/m².
+      question: |-
+        A container is loaded so that its floor contact area is {{area}} m².
+        Calculate the maximum mass of the container, given that the maximum permissible floor load of the cargo compartment is {{floor_load}} kg/m².
       explanation: |-
         The floor load limit is a pressure-like limit in kg per square metre. The maximum mass is the limit multiplied by the area over which the load is spread.
 
@@ -1064,7 +1093,9 @@
     - 031.06.02.01.02
   templates:
     - type: simple
-      question: A container has a floor contact area of {{area}} m². Given that the maximum permissible floor load of the cargo compartment, which is {{limit}} kg/m², must be respected, what is the maximum mass that can be loaded in the container?
+      question: |-
+        A container has a floor contact area of {{area}} m².
+        Given that the maximum permissible floor load of the cargo compartment, which is {{limit}} kg/m², must be respected, what is the maximum mass that can be loaded in the container?
       explanation: |-
         The maximum permissible floor load is a mass per unit area. The maximum mass of the container is the limit times the floor contact area.
 
@@ -1132,7 +1163,9 @@
     - 031.06.02.01.02
   templates:
     - type: simple
-      question: "Which one of the following shipments can be loaded in a cargo compartment with a floor loading of 70 kg/m²? Shipment W: 500 kg on a pallet sized 2 m x 2 m Shipment X: 500 kg on a pallet sized 1 m x 1 m Shipment Y: 600 kg on a pallet sized 2 m x 2 m Shipment Z: 600 kg on a pallet sized 3 m x 3 m (All pallets are in direct contact with the cargo floor)."
+      question: |-
+        Which one of the following shipments can be loaded in a cargo compartment with a floor loading of 70 kg/m²?
+        Shipment W: 500 kg on a pallet sized 2 m x 2 m Shipment X: 500 kg on a pallet sized 1 m x 1 m Shipment Y: 600 kg on a pallet sized 2 m x 2 m Shipment Z: 600 kg on a pallet sized 3 m x 3 m (All pallets are in direct contact with the cargo floor).
       explanation: |-
         Floor loading is mass divided by pallet area:
 

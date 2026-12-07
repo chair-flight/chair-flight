@@ -11,7 +11,14 @@
     - 033.06.01.01.01
   templates:
     - type: simple
-      question: During the preparation of an IFR flight, the track indicated between two VOR stations on the IFR map is 137°. The applicable variation is 6°E. The reported wind is 210°/25 kt. The planned cruising speed for this leg is 175 kt. To keep the track, the wind correction angle is (1) _____. The corresponding groundspeed is (2) _____.
+      question: |-
+        During the preparation of an IFR flight, the track indicated between two VOR stations on the IFR map is 137°.
+        The applicable variation is 6°E.
+        The reported wind is 210°/25 kt.
+        The planned cruising speed for this leg is 175 kt.
+
+        To keep the track, the wind correction angle is (1) _____.
+        The corresponding groundspeed is (2) _____.
       explanation: ""
       presets:
         - correctAnswers:
@@ -21,7 +28,10 @@
             - text: (1) 14° to the left; (2) 181 kt
             - text: (1) 8° to the left; (2) 183 kt
     - type: simple
-      question: Given an IFR map with a track of 137° between two VOR stations, variation of 6°E, wind of 210° / 25 kt, and a planned cruising speed of 175 kt. What is the required wind correction angle (1) ___ to maintain track and the resulting ground speed (2) ___?
+      question: |-
+        Given an IFR map with a track of 137° between two VOR stations, variation of 6°E, wind of 210° / 25 kt, and a planned cruising speed of 175 kt.
+
+        What is the required wind correction angle (1) ___ to maintain track and the resulting ground speed (2) ___?
       explanation: ""
       presets:
         - correctAnswers:
@@ -43,7 +53,12 @@
     - 033.06.01.01.06
   templates:
     - type: one-two
-      question: An aircraft is flying along a true course of 276º and the actual wind is different than the forecast wind. The forecast wind is 240/15 and the actual wind is 290/25. The airspeed remains the same. Which statements are correct or incorrect?
+      question: |-
+        An aircraft is flying along a true course of 276º and the actual wind is different than the forecast wind.
+        The forecast wind is 240/15 and the actual wind is 290/25.
+        The airspeed remains the same.
+
+        Which statements are correct or incorrect?
       explanation: ""
       pairs:
         - right:
@@ -104,7 +119,11 @@
     - 033.06.01.01.01
   templates:
     - type: one-two
-      question: "A pilot has planned a track of 276° (T) taking into account the following forecast wind: 240°(T)/15 kt. But, during the cruise phase, he/she realizes that the actual wind is not as forecasted, but it is 290°(T)/25 kt. Which statement below is correct/incorrect, assuming that the actual airspeed is the same as the planned airspeed?"
+      question: |-
+        A pilot has planned a track of 276° (T) taking into account the following forecast wind: 240°(T)/15 kt.
+        But, during the cruise phase, he/she realizes that the actual wind is not as forecasted, but it is 290°(T)/25 kt.
+
+        Which statement below is correct/incorrect, assuming that the actual airspeed is the same as the planned airspeed?
       explanation: ""
       pairs:
         - right:
@@ -130,7 +149,8 @@
   templates:
     - type: simple
       question: |-
-        In order to follow the planned track, a pilot flies a True Heading of 040º, which was calculated for the forecast wind of 100°/40kt. The actual wind encountered at their altitude is 160°/40kt.
+        In order to follow the planned track, a pilot flies a True Heading of 040º, which was calculated for the forecast wind of 100°/40kt.
+        The actual wind encountered at their altitude is 160°/40kt.
 
         What will the in-flight track be?
       explanation: ""
@@ -160,7 +180,11 @@
     - 033.06.01.01.02
   templates:
     - type: simple
-      question: You are flying a constant compass heading of 252°. Variation is 22°E, deviation is 3°W and your INS is showing a drift of 9° right. True track is…
+      question: |-
+        You are flying a constant compass heading of 252°.
+        Variation is 22°E, deviation is 3°W and your INS is showing a drift of 9° right.
+
+        True track is…
       explanation: ""
       presets:
         - correctAnswers:
@@ -186,7 +210,8 @@
   templates:
     - type: simple
       question: |-
-        You are flying a heading of {{hdg}}° with a TAS of {{tas}} kt. The wind is from {{wd}}° at {{ws}} kt.
+        You are flying a heading of {{hdg}}° with a TAS of {{tas}} kt.
+        The wind is from {{wd}}° at {{ws}} kt.
 
         What will be your ground speed?
       explanation: |-
@@ -418,9 +443,11 @@
   templates:
     - type: simple
       question: |-
-        The planned flight time between two waypoints is {{tplan}} minutes, and the distance is {{dist}} NM. During the actual flight, the flight time between these waypoints is found to be {{tact}} minutes.
+        The planned flight time between two waypoints is {{tplan}} minutes, and the distance is {{dist}} NM.
+        During the actual flight, the flight time between these waypoints is found to be {{tact}} minutes.
 
-        How much lower is the actual groundspeed compared to the one that has been used for planning? Answer in kt.
+        How much lower is the actual groundspeed compared to the one that has been used for planning?
+        Answer in kt.
       explanation: |-
         Groundspeed is distance divided by time. Compute the planned and the actual groundspeed and subtract them. Times in minutes are converted to hours by multiplying the result by 60.
 
@@ -524,7 +551,11 @@
             - text: TAS is 151 kt; 33 NGM.
             - text: GS is 191 kt; 37 NGM.
     - type: simple
-      question: An aircraft descends from FL165 to an altitude of 3 000 ft. According to the descent table, the distance covered is 37 NM in 13 minutes. If the aircraft experiences a tailwind component of 20 kt and flies in ISA conditions, then its average TAS is ___ and the actual descent distance covered is ___.
+      question: |-
+        An aircraft descends from FL165 to an altitude of 3 000 ft.
+        According to the descent table, the distance covered is 37 NM in 13 minutes.
+
+        If the aircraft experiences a tailwind component of 20 kt and flies in ISA conditions, then its average TAS is ___ and the actual descent distance covered is ___.
       explanation: ""
       presets:
         - correctAnswers:
@@ -545,7 +576,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, what time deviation will be encountered on the leg? Give the delay in minutes (a negative value means an advance).
+        Given the following information, what time deviation will be encountered on the leg?
+        Give the delay in minutes (a negative value means an advance).
 
         - Reference leg time on the flight plan: {{ref}} minutes
         - Leg track: {{trk}}°
@@ -640,16 +672,22 @@
   externalQuestionIds:
     - ATPLQ-337233
   annexes:
-    - id: AYVV
+    - id: QNQBI-AYVV
       annexId: AYVV
   learningObjectiveIds:
     - 033.06.01.01.03
   templates:
     - type: simple
       question: |-
-        Refer to figure. The annex depicts a pilot's flight log from LPFR to LEMG, extracted by a flight planning software. When approaching VJF, the pilots feel abnormal airframe vibrations and reduce speed from VJF. Their IAS and TAS both decrease by 30 kt.
+        Refer to figure.
+
+        The annex depicts a pilot's flight log from LPFR to LEMG, extracted by a flight planning software.
+        When approaching VJF, the pilots feel abnormal airframe vibrations and reduce speed from VJF.
+        Their IAS and TAS both decrease by 30 kt.
 
         What will be the new time to cover the next two legs of their flight?
+
+        ![Figure](annex:QNQBI-AYVV:md)
       explanation: A lower speed makes each leg take longer, so both leg times go up. The new times follow from the old and new true airspeed of each leg, which the flight log gives. The option where both legs are longer by the right amount is correct. The others either shorten a leg or lengthen it by an amount that does not match the 30 kt reduction.
       presets:
         - correctAnswers:
@@ -665,16 +703,20 @@
   externalQuestionIds:
     - ATPLQ-331520
   annexes:
-    - id: AGJO
+    - id: QZJHE-AGJO
       annexId: AGJO
   learningObjectiveIds:
     - 033.06.01.01.04
   templates:
     - type: simple
       question: |-
-        Refer to the figure. If the actual time overhead waypoint 5 was {{t0}} UTC, determine the ETA at waypoint 7 (answer as hhmm UTC).
+        Refer to the figure.
+
+        If the actual time overhead waypoint 5 was {{t0}} UTC, determine the ETA at waypoint 7 (answer as hhmm UTC).
 
         The planned time from waypoint 5 to waypoint 7 read from the figure is {{leg}} min.
+
+        ![Figure](annex:QZJHE-AGJO:md)
       explanation: |-
         With a time overhead a known waypoint, later ETAs are found by adding the planned leg times (read from the flight plan figure) to the actual time at that waypoint.
 
@@ -749,7 +791,9 @@
     - 033.06.01.01.05
   templates:
     - type: simple
-      question: The purpose of the Receiver Autonomous Integrity Monitoring (RAIM) is to ensure the (1) _____ of the GNSS navigation signals. For the RAIM function, at least one additional (2) _____ needs to be available to determine with precision its actual position and known potential error.
+      question: |-
+        The purpose of the Receiver Autonomous Integrity Monitoring (RAIM) is to ensure the (1) _____ of the GNSS navigation signals.
+        For the RAIM function, at least one additional (2) _____ needs to be available to determine with precision its actual position and known potential error.
       explanation: ""
       presets:
         - correctAnswers:
@@ -759,7 +803,9 @@
             - text: (1) availability; (2) satellite
             - text: (1) availability; (2) receiver
     - type: simple
-      question: Receiver Autonomous Integrity Monitoring (RAIM) is a form of ABAS whereby a GNSS receiver processor determines the (1)_______ of the GNSS navigation signals. At least one additional (2) _______ needs to be available, for the receiver to perform the RAIM function.
+      question: |-
+        Receiver Autonomous Integrity Monitoring (RAIM) is a form of ABAS whereby a GNSS receiver processor determines the (1)_______ of the GNSS navigation signals.
+        At least one additional (2) _______ needs to be available, for the receiver to perform the RAIM function.
       explanation: ""
       presets:
         - correctAnswers:
@@ -769,7 +815,9 @@
             - text: (1) integrity; (2) receiver
             - text: (1) availability; (2) receiver
     - type: simple
-      question: The purpose of Receiver Autonomous Integrity Monitoring (RAIM) is to ensure the (1) ___ of the GNSS navigation signals. To enable the RAIM function, the presence of at least one additional (2) ___ is required to accurately determine its actual position and the known potential error.
+      question: |-
+        The purpose of Receiver Autonomous Integrity Monitoring (RAIM) is to ensure the (1) ___ of the GNSS navigation signals.
+        To enable the RAIM function, the presence of at least one additional (2) ___ is required to accurately determine its actual position and the known potential error.
       explanation: ""
       presets:
         - correctAnswers:
@@ -795,9 +843,12 @@
   templates:
     - type: simple
       question: |-
-        An aircraft is in cruising flight at FL {{fl}} with a ground speed of {{gs}} kt. The pilot intends to descend at {{rod}} ft/min to arrive overhead the VOR at {{alt}} ft (QNH {{qnh}} hPa). The TAS remains constant in the descent, the wind is negligible and the temperature is standard.
+        An aircraft is in cruising flight at FL {{fl}} with a ground speed of {{gs}} kt.
+        The pilot intends to descend at {{rod}} ft/min to arrive overhead the VOR at {{alt}} ft (QNH {{qnh}} hPa).
+        The TAS remains constant in the descent, the wind is negligible and the temperature is standard.
 
-        At which distance from the VOR should the pilot commence the descent? (Use 1 hPa = 30 ft and standard pressure 1013 hPa; answer in NM.)
+        At which distance from the VOR should the pilot commence the descent?
+        (Use 1 hPa = 30 ft and standard pressure 1013 hPa; answer in NM.)
       explanation: |-
         The descent distance is the time needed to lose the height multiplied by the ground speed. The height to lose is measured from the true altitude at cruise level: a flight level is flown on the standard setting (1013 hPa), so with QNH {{qnh}} hPa the aeroplane is {{macro1}} ft ({{macro2}} hPa × 30 ft/hPa) higher above the QNH datum than the flight level suggests.
 
@@ -994,7 +1045,9 @@
     - 033.06.01.02.01
   templates:
     - type: multiple-correct
-      question: Consider a Commercial Air Transport aeroplane flight. Which of the items listed below are the reasons given in the European Regulations on Air Operations for conducting and recording fuel checks at regular intervals?
+      question: |-
+        Consider a Commercial Air Transport aeroplane flight.
+        Which of the items listed below are the reasons given in the European Regulations on Air Operations for conducting and recording fuel checks at regular intervals?
       explanation: ""
       options:
         - text: To compare actual consumption with planned consumption.
@@ -1013,7 +1066,8 @@
             - 3
     - type: simple
       question: |-
-        Consider a Commercial Air Transport aeroplane flight. Which of the items listed below are the reasons given in the European Regulations on Air Operations for conducting and recording fuel checks at regular intervals?1. To compare actual consumption with planned consumption
+        Consider a Commercial Air Transport aeroplane flight.
+        Which of the items listed below are the reasons given in the European Regulations on Air Operations for conducting and recording fuel checks at regular intervals?1. To compare actual consumption with planned consumption
         2. To check the effect of operational impacts and ensure that at least the final reserve fuel will remain upon arrival at the destination
         3. To ensure fuel consumption remains as economical as possible
       explanation: ""
@@ -1036,7 +1090,10 @@
   templates:
     - type: simple
       question: |-
-        An aeroplane is performing a commercial air transport flight. Regular fuel checks performed approximately every 30 min as required by the operator. The flight follows the planned route and then flies at the Mach number as planned. The fuel measurements are accurate within +/- 20 kg and the fuel flow indicators show a constant 1340 kg/h per engine throughout.
+        An aeroplane is performing a commercial air transport flight.
+        Regular fuel checks performed approximately every 30 min as required by the operator.
+        The flight follows the planned route and then flies at the Mach number as planned.
+        The fuel measurements are accurate within +/- 20 kg and the fuel flow indicators show a constant 1340 kg/h per engine throughout.
 
         | Position | ETO | ATO | Required fuel | Actual fuel |
         | --- | --- | --- | --- | --- |
@@ -1069,7 +1126,13 @@
     - 033.06.01.02.03
   templates:
     - type: simple
-      question: An aircraft flies at a TAS of 380 kt. It flies from A to B and back to A. Distance AB is 480 NM. When going from A to B, it experiences a headwind componentof 60 kt. The wind remains constant. The duration of the flight will be
+      question: |-
+        An aircraft flies at a TAS of 380 kt.
+        It flies from A to B and back to A. Distance AB is 480 NM.
+        When going from A to B, it experiences a headwind componentof 60 kt.
+        The wind remains constant.
+
+        The duration of the flight will be
       explanation: ""
       presets:
         - correctAnswers:
@@ -1079,7 +1142,13 @@
             - text: 2 h 32 min.
             - text: 2 h 10 min.
     - type: simple
-      question: "An aeroplane flies at an airspeed of 380 kt. It flies from A to B and back to A. Distance AB = 480 NM. When going from A to B, it experiences a headwind component = 60 kt. The wind remains constant. The duration of the flight will be:"
+      question: |-
+        An aeroplane flies at an airspeed of 380 kt.
+        It flies from A to B and back to A. Distance AB = 480 NM.
+        When going from A to B, it experiences a headwind component = 60 kt.
+        The wind remains constant.
+
+        The duration of the flight will be:
       explanation: ""
       presets:
         - correctAnswers:
@@ -1100,7 +1169,10 @@
     - 033.06.01.02.03
   templates:
     - type: simple
-      question: Extra fuel is carried to account for foreseen situations that may require more fuel than originally planned. Which of the following scenarios justifies the addition of extra fuel?
+      question: |-
+        Extra fuel is carried to account for foreseen situations that may require more fuel than originally planned.
+
+        Which of the following scenarios justifies the addition of extra fuel?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1110,7 +1182,9 @@
             - text: Unanticipated runway closure at the destination.
             - text: Unexpected air traffic delays at the alternate airport.
     - type: simple
-      question: Extra fuel is carried for situations that may require more fuel than planned. Which scenario justifies adding extra fuel?
+      question: |-
+        Extra fuel is carried for situations that may require more fuel than planned.
+        Which scenario justifies adding extra fuel?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1126,14 +1200,25 @@
   externalQuestionIds:
     - AVEXAM-3193
     - BGS-330526
-  annexes: []
+  annexes:
+    - id: QZJVZ-AQKU
+      annexId: AQKU
   learningObjectiveIds:
     - 033.06.01.02.03
   templates:
     - type: simple
       question: |-
-        (Refer to the image)
-        True Air speed: 170 kt.  Wind in the area: 270°/40 kt.  According to the attached the navigation log, an aircraft performs a turn overhead BULEN to re-route to ARD via TGJ. The given wind conditions remaining constant. The fuel consumption during the turn is 20 litres. The total fuel consumption at position overhead ARD will be:
+        Refer to Figure.
+
+        True Air speed: 170 kt.
+        Wind in the area: 270°/40 kt.
+        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to re-route to ARD via TGJ.
+        The given wind conditions remaining constant.
+        The fuel consumption during the turn is 20 litres.
+
+        The total fuel consumption at position overhead ARD will be:
+
+        ![Navigation log from ARD to BULEN](annex:QZJVZ-AQKU:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1144,22 +1229,26 @@
             - text: 1 600 litres
     - type: simple
       question: |-
-        Refer to figure 033-88.
+        Refer to Figure.
 
-         
-         
-         True Air speed:
+        True Air speed:
          170 kt
-         
-         
+
+
          Wind in the area:
          270°/40 kt
-         
-         
 
 
 
-        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to reroute to ARD via TGJ. The given wind conditions remaining constant. The fuel consumption during the turn is 20 litres. The total fuel consumption at position overhead ARD will be:
+
+
+        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to reroute to ARD via TGJ.
+        The given wind conditions remaining constant.
+        The fuel consumption during the turn is 20 litres.
+
+        The total fuel consumption at position overhead ARD will be:
+
+        ![Navigation log from ARD to BULEN](annex:QZJVZ-AQKU:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1188,7 +1277,10 @@
   templates:
     - type: simple
       question: |-
-        A pilot plans to fly from airport A to airport B, {{dtot}} NM away. After flying for {{t}} min covering {{dfl}} NM, the fuel remaining is {{frem}} lb plus reserves. Assuming conditions remain unchanged, what will be the remaining fuel at airport B (in lb, plus reserves)?
+        A pilot plans to fly from airport A to airport B, {{dtot}} NM away.
+        After flying for {{t}} min covering {{dfl}} NM, the fuel remaining is {{frem}} lb plus reserves.
+
+        Assuming conditions remain unchanged, what will be the remaining fuel at airport B (in lb, plus reserves)?
 
         - Average TAS: {{tas}} kt
         - Headwind component: {{hw}} kt
@@ -1289,7 +1381,10 @@
             - text: 320 lb
     - type: simple
       question: |-
-        You have planned to fly from airport A to airport B, which is 460 NM away. After flying for 1 hour 11 minutes, covering 183 NM, your fuel remaining is 780 lb plus reserves. Given the following information, and assuming conditions remain the same, what will be the remaining fuel at airport B?
+        You have planned to fly from airport A to airport B, which is 460 NM away.
+        After flying for 1 hour 11 minutes, covering 183 NM, your fuel remaining is 780 lb plus reserves.
+
+        Given the following information, and assuming conditions remain the same, what will be the remaining fuel at airport B?
         Average TAS: 185 Kt
         Wind: 30 Kt headwind
         Trip Fuel: 1098 lb
@@ -1304,7 +1399,10 @@
             - text: 236 lb plus reserves.
     - type: simple
       question: |-
-        You have planned to fly from airport A to airport B, which is 460 NM away. After flying for 1 hour 20 minutes, covering 187 NM, your fuel remaining is 795 lb plus reserves. Given the following information, and assuming conditions remain the same, what will be the remaining fuel at airport B?
+        You have planned to fly from airport A to airport B, which is 460 NM away.
+        After flying for 1 hour 20 minutes, covering 187 NM, your fuel remaining is 795 lb plus reserves.
+
+        Given the following information, and assuming conditions remain the same, what will be the remaining fuel at airport B?
         Average TAS: 120 Kt
         Wind: 20 Kt tailwind
         Trip Fuel: 1314 lb
@@ -1332,7 +1430,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft planning to fly a total distance of {{total}} NM covers {{cov}} NM in {{el}} min, and its actual fuel remaining is {{fn}} l. Given the following information and assuming that the actual fuel consumption remains at the same rate, what will be the actual fuel remaining at destination?
+        An aircraft planning to fly a total distance of {{total}} NM covers {{cov}} NM in {{el}} min, and its actual fuel remaining is {{fn}} l.
+
+        Given the following information and assuming that the actual fuel consumption remains at the same rate, what will be the actual fuel remaining at destination?
 
         - Average TAS: {{tas}} kt
         - Average wind component: {{hw}} kt headwind
@@ -1418,7 +1518,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, calculate the actual fuel at the destination for a Commercial Air Transport flight (Performance Class A). Assume the actual fuel consumption is maintained at the same rate.
+        Given the following information, calculate the actual fuel at the destination for a Commercial Air Transport flight (Performance Class A).
+        Assume the actual fuel consumption is maintained at the same rate.
 
         - Total distance A to B: {{dtot}} NM
         - Fuel remaining after {{t}} min: {{frem}} US gal
@@ -1559,15 +1660,15 @@
     - BGS-330596
     - BGS-330682
   annexes:
-    - id: AABF
+    - id: QAKLE-AABF
       annexId: AABF
-    - id: ACET
+    - id: QAKLE-ACET
       annexId: ACET
-    - id: AHMY
+    - id: QAKLE-AHMY
       annexId: AHMY
-    - id: AJZQ
+    - id: QAKLE-AJZQ
       annexId: AJZQ
-    - id: AGJO
+    - id: QAKLE-AGJO
       annexId: AGJO
   learningObjectiveIds:
     - 033.06.01.02.03
@@ -1583,6 +1684,8 @@
         Provided that flight conditions and fuel consumption remain unchanged, what fuel remaining should be expected at the end of the direct leg?
 
         Fuel remaining and fuel flow are read from the Flight Log.
+
+        ![Figure 1](annex:QAKLE-AABF:sm) ![Figure 2](annex:QAKLE-ACET:sm) ![Figure 3](annex:QAKLE-AHMY:sm) ![Figure 4](annex:QAKLE-AJZQ:sm) ![Figure 5](annex:QAKLE-AGJO:sm)
       explanation: |-
         The fuel remaining at the end of the direct leg is the fuel remaining at its start minus the fuel burned during the leg, which is fuel flow multiplied by flight time.
 
@@ -1713,7 +1816,7 @@
     - BGS-330657
     - BGS-330683
   annexes:
-    - id: ALZO
+    - id: QEZRV-ALZO
       annexId: ALZO
   learningObjectiveIds:
     - 033.06.01.02.03
@@ -1725,6 +1828,8 @@
         Given: Planned and actual data as shown in the Flight Log excerpt.
 
         Provided that flight conditions on the leg GAMMA to DELTA remain unchanged and fuel consumption remains unchanged, what fuel remaining should be expected at waypoint DELTA?
+
+        ![Figure](annex:QEZRV-ALZO:md)
       explanation: The flight log shows planned remaining fuel of 5 690, 5 270, 4 970 and 4 430 kg, and actual remaining fuel of 5 690, 5 200 and 4 850 kg. The actual consumption is 490 kg against 420 kg planned, and 350 kg against 300 kg planned, which is 1.17 times the plan. The planned burn on GAMMA to DELTA is 540 kg, so the actual burn is about 630 kg, and 4 850 - 630 = 4 220 kg.
       presets:
         - correctAnswers:
@@ -1745,9 +1850,9 @@
     - BGS-330529
     - BGS-331593
   annexes:
-    - id: ALJS
+    - id: QGURP-ALJS
       annexId: ALJS
-    - id: ASYM
+    - id: QGURP-ASYM
       annexId: ASYM
   learningObjectiveIds:
     - 033.06.01.02.03
@@ -1759,6 +1864,8 @@
         Fuel remaining at waypoint GAMMA is {{fs}} kg, the fuel flow is {{ff}} kg/h and the leg time from GAMMA to DELTA is {{time}} min (all read from the Flight Log).
 
         Provided that flight conditions on the leg GAMMA to DELTA remain unchanged and fuel consumption remains unchanged, what fuel remaining should be expected at waypoint DELTA?
+
+        ![Figure 1](annex:QGURP-ALJS:sm) ![Figure 2](annex:QGURP-ASYM:sm)
       explanation: |-
         Fuel at the next waypoint equals the fuel at the previous waypoint minus fuel flow multiplied by leg time.
 
@@ -1829,7 +1936,7 @@
     - BGS-330687
     - BGS-330926
   annexes:
-    - id: AMRU
+    - id: QJBMI-AMRU
       annexId: AMRU
   learningObjectiveIds:
     - 033.06.01.02.03
@@ -1845,6 +1952,8 @@
         The actual ground speed on this leg will be {{gs}} kt.
 
         If all other flight parameters remain unchanged, what actual fuel remaining should be expected at waypoint GAMMA?
+
+        ![Figure](annex:QJBMI-AMRU:sm)
       explanation: |-
         The leg time is distance divided by actual ground speed. The fuel burned is the fuel flow times that time, and it is subtracted from the fuel at the start of the leg.
 
@@ -2124,7 +2233,8 @@
   templates:
     - type: simple
       question: |-
-        Calculate the estimated total fuel used from Beta to Delta. The fuel remaining at each waypoint was:
+        Calculate the estimated total fuel used from Beta to Delta.
+        The fuel remaining at each waypoint was:
 
         - Alpha: {{fa}} gallons (reference time)
         - Beta: {{fb}} gallons, {{tab}} min after Alpha
@@ -2225,7 +2335,8 @@
   templates:
     - type: simple
       question: |-
-        Calculate the estimated total fuel used from Alpha to Delta. The fuel remaining at each waypoint was:
+        Calculate the estimated total fuel used from Alpha to Delta.
+        The fuel remaining at each waypoint was:
 
         - Alpha: {{fa}} gallons (reference time)
         - Beta: {{fb}} gallons, {{tab}} min after Alpha
@@ -2590,7 +2701,10 @@
          
         Block fuel: 452 kg
 
-        Reserve fuel is 30% of the Planned Trip fuel. An airborne fuel check is performed at a waypoint from which the flight time remaining to reach the destination is 1 hour 50 minutes. How much fuel should remain on board to reach the destination from this waypoint?
+        Reserve fuel is 30% of the Planned Trip fuel.
+        An airborne fuel check is performed at a waypoint from which the flight time remaining to reach the destination is 1 hour 50 minutes.
+
+        How much fuel should remain on board to reach the destination from this waypoint?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2641,7 +2755,9 @@
     - ATPLQ-337587
     - AVEXAM-87056
     - BGS-331350
-  annexes: []
+  annexes:
+    - id: QYVTK-AAVK
+      annexId: AAVK
   learningObjectiveIds:
     - 033.06.01.02.03
   templates:
@@ -2656,6 +2772,8 @@
         What is the expected fuel remaining at TORDU?
 
         All Flight Log fuels are in kg.
+
+        ![Figure](annex:QYVTK-AAVK:sm)
       explanation: |-
         The expected fuel remaining is the fuel at the last known point minus the fuel burned since then (fuel flow multiplied by elapsed time).
 
@@ -2705,7 +2823,11 @@
             - text: 355 kg
             - text: 570 kg
     - type: simple
-      question: "(For this question use the image)\rIf the fuel flow in the cruise was exactly as the crew expected when planning the flight, what is the expected fuel remaining for the fuel check overhead TORDU at 1942?\rAll flight logs are in kg."
+      question: |-
+        (For this question use the image)If the fuel flow in the cruise was exactly as the crew expected when planning the flight, what is the expected fuel remaining for the fuel check overhead TORDU at 1942?
+        All flight logs are in kg.
+
+        ![Figure](annex:QYVTK-AAVK:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -2752,7 +2874,8 @@
             - text: 68 kg
     - type: simple
       question: |-
-        For a planned flight the calculated fuel is as listed below. How much fuel should remain after a flight time of 3 hours 15 minutes?
+        For a planned flight the calculated fuel is as listed below.
+        How much fuel should remain after a flight time of 3 hours 15 minutes?
 
         Trip Fuel: sufficient for a planned flight time of 4 hours 25 minutes 
          
@@ -2827,7 +2950,8 @@
       question: |-
         On a cross country flight from A to B, an aircraft has been consistently 2° off course since leaving A.
 
-        The distance between A and B is 90 NM. After 90 NM, how far will the aircraft have deviated from the planned course, if this error remains uncorrected?
+        The distance between A and B is 90 NM.
+        After 90 NM, how far will the aircraft have deviated from the planned course, if this error remains uncorrected?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2837,7 +2961,10 @@
             - text: 1.5 NM
             - text: 2.5 NM
     - type: simple
-      question: During a cross-country flight from position A to position B the aircraft is flying permanently 2° off course. If the total distance between A and B is 90 NM, what will be the deviation after 90 NM?
+      question: |-
+        During a cross-country flight from position A to position B the aircraft is flying permanently 2° off course.
+
+        If the total distance between A and B is 90 NM, what will be the deviation after 90 NM?
       explanation: ""
       presets:
         - correctAnswers:
@@ -2862,7 +2989,9 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, the pilot decides to fly with a TAS of {{tas2}} kt because of a stronger headwind than forecast. What will be the difference in fuel consumption between the planned and the actual conditions?
+        Given the following information, the pilot decides to fly with a TAS of {{tas2}} kt because of a stronger headwind than forecast.
+
+        What will be the difference in fuel consumption between the planned and the actual conditions?
 
         - Distance A-B: {{dist}} NM
         - Planned TAS: {{tas1}} kt
@@ -2956,7 +3085,9 @@
             - text: 7 kg
     - type: simple
       question: |-
-        A crew finds that the actual headwind is stronger than the forecast wind, and so flies at 140 kt TAS instead of the planned 130 kt TAS to minimise the delay to arrival. Determine the increase in fuel use for the flight leg, given:Fuel flow at 130 kt TAS: 162 kg/h 
+        A crew finds that the actual headwind is stronger than the forecast wind, and so flies at 140 kt TAS instead of the planned 130 kt TAS to minimise the delay to arrival.
+
+        Determine the increase in fuel use for the flight leg, given:Fuel flow at 130 kt TAS: 162 kg/h
          Fuel flow at 140 kt TAS: 188 kg/h 
          Forecast headwind component: 10 kt 
          Actual headwind component: 25 kt 
@@ -2992,7 +3123,8 @@
 
         The planned fuel flow is {{ff}} kg/h.
 
-        By how many kg/h is the actual fuel flow lower than planned? (Give the difference as a positive number.)
+        By how many kg/h is the actual fuel flow lower than planned?
+        (Give the difference as a positive number.)
       explanation: |-
         The planned trip fuel is the planned fuel flow times the planned flight time (distance / ground speed). The fuel used so far is the planned trip fuel minus the fuel remaining; dividing by the elapsed time gives the actual fuel flow.
 
@@ -3054,7 +3186,10 @@
             - text: 45 kg/h
             - text: 13 kg/h
     - type: simple
-      question: An aircraft flying a distance of 260 NM with a ground speed of 140 kt, after 40 minutes of flight a fuel amount of 46 kg is left in its tanks. If the planned fuel flow is 45 kg/h, what will be the difference between the planned and the actual fuel flow?
+      question: |-
+        An aircraft flying a distance of 260 NM with a ground speed of 140 kt, after 40 minutes of flight a fuel amount of 46 kg is left in its tanks.
+
+        If the planned fuel flow is 45 kg/h, what will be the difference between the planned and the actual fuel flow?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3082,18 +3217,27 @@
     - BGS-330831
     - BGS-330832
   annexes:
-    - id: AFUU
+    - id: QDYVZ-AFUU
       annexId: AFUU
   learningObjectiveIds:
     - 033.06.01.02.05
   templates:
     - type: simple
       question: |-
-        Refer to figure. An aeroplane uses its fuel by these rules: each engine always feeds from the inner tank on its side. The aft trim tank transfers all its content to the inner tanks when these hold less than 4 000 kg. The outer tanks transfer all their content to the inner tanks when the inner tanks hold less than 3 500 kg. The trim tank and outer tanks are full at the start.
+        Refer to figure.
 
-        During the flight, the trim tank transfer pump fails when the total fuel on board is {{total_fuel}} kg. The fuel still in the trim tank at that moment (read from the figure) is {{trim_fuel}} kg. The fuel consumption is {{consumption}} kg/min.
+        An aeroplane uses its fuel by these rules: each engine always feeds from the inner tank on its side.
+        The aft trim tank transfers all its content to the inner tanks when these hold less than 4 000 kg.
+        The outer tanks transfer all their content to the inner tanks when the inner tanks hold less than 3 500 kg.
+        The trim tank and outer tanks are full at the start.
+
+        During the flight, the trim tank transfer pump fails when the total fuel on board is {{total_fuel}} kg.
+        The fuel still in the trim tank at that moment (read from the figure) is {{trim_fuel}} kg.
+        The fuel consumption is {{consumption}} kg/min.
 
         What is the remaining endurance?
+
+        ![Figure](annex:QDYVZ-AFUU:md)
       explanation: |-
         Fuel in the trim tank cannot be transferred once its pump has failed, so it is not usable. The remaining endurance is the usable fuel divided by the fuel consumption, converted into hours and minutes.
 
@@ -3139,7 +3283,11 @@
   templates:
     - type: simple
       question: |-
-        A twin-engine piston aeroplane has two wing tanks with a capacity of {{wing}} litres each and a centre tank. A fuel pump ensures that the wing tanks are fed from the centre tank at a rate that they are always full. Fuel consumption is {{ff}} litres/h per engine. You depart with {{total}} litres of fuel on board. {{tf}} minutes into the flight, the fuel pump feeding the wing tanks from the centre tank fails (the centre tank still holds fuel at that moment).
+        A twin-engine piston aeroplane has two wing tanks with a capacity of {{wing}} litres each and a centre tank.
+        A fuel pump ensures that the wing tanks are fed from the centre tank at a rate that they are always full.
+        Fuel consumption is {{ff}} litres/h per engine.
+        You depart with {{total}} litres of fuel on board.
+        {{tf}} minutes into the flight, the fuel pump feeding the wing tanks from the centre tank fails (the centre tank still holds fuel at that moment).
 
         What is your endurance in hours?
       explanation: |-
@@ -3228,10 +3376,10 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure. Finish the endurance and fuel calculation and determine the ATC endurance for a twin jet aeroplane, with the help of the table provided.
+        Finish the endurance and fuel calculation and determine the ATC endurance for a twin jet aeroplane.
 
-        - Trip fuel (read from the figure): {{trip_fuel}} kg
-        - Fuel on board (read from the figure): {{fuel_on_board}} kg
+        - Trip fuel: {{trip_fuel}} kg
+        - Fuel on board: {{fuel_on_board}} kg
         - Contingency fuel: 5 % of the trip fuel
         - Fuel flow for extra fuel: {{extra_flow}} kg/h
 
@@ -3241,7 +3389,7 @@
 
         **Solution**
 
-        $$\frac{\text{Fuel on board (read from figure)}-1.05\times \text{Trip fuel (read from figure)}}{\text{Fuel flow for extra fuel}}\times 60 = \frac{30880-1.05\times 20000}{2400}\times 60$$ minutes = **{{answer}}**
+        $$\frac{\text{Fuel on board}-1.05\times \text{Trip fuel}}{\text{Fuel flow for extra fuel}}\times 60 = \frac{30880-1.05\times 20000}{2400}\times 60$$ minutes = **{{answer}}**
 
         ## Why the other answers are wrong
 
@@ -3288,7 +3436,9 @@
         - Final reserve fuel = {{frf}} lb
         - Taxi fuel = {{taxi}} lb
 
-        After a flight time of {{elapsed}} minutes the remaining fuel is {{remaining}} lb. Considering a constant fuel flow, the remaining flight time to fly to the destination, landing with the required reserve fuel is (in minutes):
+        After a flight time of {{elapsed}} minutes the remaining fuel is {{remaining}} lb.
+
+        Considering a constant fuel flow, the remaining flight time to fly to the destination, landing with the required reserve fuel is (in minutes):
       explanation: |-
         Fuel flow is constant, so fuel burned in flight is proportional to time. The fuel used in flight is block fuel minus taxi fuel minus remaining fuel; the fuel still usable to the destination is the remaining fuel minus alternate and final reserve.
 
@@ -3372,7 +3522,10 @@
             - text: 28 min
     - type: simple
       question: |-
-        During a flight the fuel indicators show that the remaining amount of fuel is 100 lb after 38 minutes.The total amount of fuel at take off was 160 lb. For the alternate fuel, 30 lb is necessary. The planned fuel for taxi is 13 lb. Final reserve fuel is estimated at 50 lb.
+        During a flight the fuel indicators show that the remaining amount of fuel is 100 lb after 38 minutes.The total amount of fuel at take off was 160 lb.
+        For the alternate fuel, 30 lb is necessary.
+        The planned fuel for taxi is 13 lb.
+        Final reserve fuel is estimated at 50 lb.
 
         If the fuel flow remains the same, how many minutes can be flown to the destination with the remaining fuel?
       explanation: ""
@@ -3391,19 +3544,24 @@
   externalQuestionIds:
     - ATPLQ-337790
   annexes:
-    - id: AFUU
+    - id: QSFXL-AFUU
       annexId: AFUU
   learningObjectiveIds:
     - 033.06.01.02.05
   templates:
     - type: simple
       question: |-
-        Refer to figure. The engines always feed from their own inner tank (left engine from the left inner tank, right engine from the right inner tank). During flight, when the total fuel quantity reaches 12 730 kg, the left hand transfer valve between the left outer and inner tanks fails to open.
+        Refer to figure.
+
+        The engines always feed from their own inner tank (left engine from the left inner tank, right engine from the right inner tank).
+        During flight, when the total fuel quantity reaches 12 730 kg, the left hand transfer valve between the left outer and inner tanks fails to open.
 
         - Fuel in the right inner tank at that moment (read from the figure): {{right_inner_fuel}} kg
         - Fuel flow of each engine: {{flow_per_engine}} kg/h
 
         What is the remaining endurance for the right engine?
+
+        ![Figure](annex:QSFXL-AFUU:md)
       explanation: |-
         The right engine only uses fuel from the right inner tank, so its endurance is the fuel in that tank divided by the engine's fuel flow. The fuel flow is given in kilograms per hour, so the result is converted into minutes.
 
@@ -3448,15 +3606,19 @@
   templates:
     - type: simple
       question: |-
-        A two-engine aircraft has three fuel tanks. At take-off the fuel on board is:
+        A two-engine aircraft has three fuel tanks.
+        At take-off the fuel on board is:
 
         - Centre tank: {{centre}} kg
         - Left wing tank: {{left}} kg
         - Right wing tank: {{right}} kg
 
-        A pump continuously transfers fuel from the centre tank to the wing tanks at {{pump}} kg/h. On the flight from A to B the fuel flow is {{flow}} kg/h. {{t}} minutes into the flight the centre tank pump fails.
+        A pump continuously transfers fuel from the centre tank to the wing tanks at {{pump}} kg/h.
+        On the flight from A to B the fuel flow is {{flow}} kg/h.
+        {{t}} minutes into the flight the centre tank pump fails.
 
-        From the point of the failure, how long can the aircraft fly? Give the answer in hours and minutes.
+        From the point of the failure, how long can the aircraft fly?
+        Give the answer in hours and minutes.
       explanation: |-
         The engines burn fuel from the wing tanks, and the pump keeps moving fuel from the centre tank into the wings. Until the pump fails, the wings gain what the pump transfers and lose what the engines burn. After the failure, the fuel left in the wing tanks is all that can be used, so the endurance is that fuel divided by the fuel flow.
 
@@ -3536,7 +3698,9 @@
   templates:
     - type: simple
       question: |-
-        Calculate the change in planned Trip Fuel with updated forecast meteorological conditions. By how many kg is the Trip Fuel reduced? (Give a positive number.)
+        Calculate the change in planned Trip Fuel with updated forecast meteorological conditions.
+        By how many kg is the Trip Fuel reduced?
+        (Give a positive number.)
 
         - Trip distance: {{dist}} NGM
         - Planned average trip TAS: {{tas}} kt
@@ -3676,7 +3840,8 @@
             - text: 60 kg less than originally planned.
     - type: simple
       question: |-
-        Given the following information, calculate the change in planned trip fuel when applying the updated meteorological conditions. Round up to the next full kilogram.
+        Given the following information, calculate the change in planned trip fuel when applying the updated meteorological conditions.
+        Round up to the next full kilogram.
 
         - Trip distance: {{dist}} NAM
         - Planned TAS: 150 kt
@@ -3746,7 +3911,8 @@
   templates:
     - type: simple
       question: |-
-        For a planned flight the calculated fuel is as listed below. How much fuel should be aboard to cover the rest of the flight, if the remaining flight time to destination is {{t_rem}} minutes?
+        For a planned flight the calculated fuel is as listed below.
+        How much fuel should be aboard to cover the rest of the flight, if the remaining flight time to destination is {{t_rem}} minutes?
 
         - Trip Fuel: sufficient for a planned flight time of {{t_trip}} minutes
         - Operator's specified Reserve Fuel: {{res_pct}}% of the planned Trip Fuel
@@ -3830,7 +3996,8 @@
             - text: 223 kg
     - type: simple
       question: |-
-        For a planned flight the calculated fuel is as listed below. How much fuel should be aboard, if the remaining flight time to destination is 1 hour 50 minutes?
+        For a planned flight the calculated fuel is as listed below.
+        How much fuel should be aboard, if the remaining flight time to destination is 1 hour 50 minutes?
 
         Trip Fuel: sufficient for a planned flight time of 5 hours 10 minutes 
          
@@ -3866,7 +4033,8 @@
   templates:
     - type: simple
       question: |-
-        For a planned flight the calculated fuel is as listed below. How much fuel should be aboard to cover the rest of the flight, if the remaining flight time to destination is {{remaining}} min?
+        For a planned flight the calculated fuel is as listed below.
+        How much fuel should be aboard to cover the rest of the flight, if the remaining flight time to destination is {{remaining}} min?
 
         - Trip fuel: sufficient for a planned flight time of {{planned}} min
         - Operator's specified reserve fuel: {{reserve}} % of the planned trip fuel
@@ -3948,7 +4116,7 @@
     - BGS-331243
     - BGS-331474
   annexes:
-    - id: AYVV
+    - id: QXTXT-AYVV
       annexId: AYVV
   learningObjectiveIds:
     - 033.06.01.02.06
@@ -3957,7 +4125,13 @@
       question: |-
         Refer to figure.
 
-        The annex depicts a pilot's flight plan/log from LPFR to LEMG extracted by a flight planning software. When approaching VJF, the pilots realizes abnormal airframe vibrations and reduces speed from VJF. When overhead Tarifa, the pilot calculates that according to the new speed, the flight time from Tarifa to LEMG will be 47 minutes. Taking into account the latest fuel flow after VJF, the fuel consumption will be...
+        The annex depicts a pilot's flight plan/log from LPFR to LEMG extracted by a flight planning software.
+        When approaching VJF, the pilots realizes abnormal airframe vibrations and reduces speed from VJF.
+        When overhead Tarifa, the pilot calculates that according to the new speed, the flight time from Tarifa to LEMG will be 47 minutes.
+
+        Taking into account the latest fuel flow after VJF, the fuel consumption will be...
+
+        ![Figure](annex:QXTXT-AYVV:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -3967,7 +4141,14 @@
             - text: lower since the lower speed gives a lower fuel flow which results in landing with 24 kg more fuel than planned in LEMG.
             - text: greater since the fuel flow has increased to 163 kg/h giving 120 kg fuel remaining when landing in LEMG.
     - type: simple
-      question: Please refer to the annex which shows a navigation log produced by a flight planning tool that is used by a pilotflying en-route from LPFR to LEMG. Between the waypoints VJF and Tarifa the aircraft suffers some airframe vibration forcing the pilot to reduce the IAS by 30 kt. This speed reduction results in the TAS changing by the same value for the remainder of the flight. What are the revised leg times?
+      question: |-
+        Please refer to the annex which shows a navigation log produced by a flight planning tool that is used by a pilotflying en-route from LPFR to LEMG.
+        Between the waypoints VJF and Tarifa the aircraft suffers some airframe vibration forcing the pilot to reduce the IAS by 30 kt.
+        This speed reduction results in the TAS changing by the same value for the remainder of the flight.
+
+        What are the revised leg times?
+
+        ![Figure](annex:QXTXT-AYVV:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -3988,21 +4169,29 @@
     - BGS-330822
     - BGS-331583
   annexes:
-    - id: AAML
+    - id: QYLXP-AAML
       annexId: AAML
   learningObjectiveIds:
     - 033.06.01.02.06
   templates:
     - type: simple
       question: |-
-        Refer to the figure. You are cruising at FL380 with a twin-engined jet aeroplane. ATC instructs you to reduce speed to Mach .754. Given:
+        Refer to the figure.
+
+        You are cruising at FL380 with a twin-engined jet aeroplane.
+        ATC instructs you to reduce speed to Mach .754.
+        Given:
 
         Distance to Top-of-Descent: {{dist}} NM
         Aircraft mass: 50 000 kg (constant)
         TAT: -42 °C
         Average wind component: {{tw}} kt tailwind
 
-        The TAS ({{tas}} kt) and total fuel flow ({{ff}} kg/h) at this Mach number are read from the figure. What fuel will you use for the remainder of the cruise?
+        The TAS ({{tas}} kt) and total fuel flow ({{ff}} kg/h) at this Mach number are read from the figure.
+
+        What fuel will you use for the remainder of the cruise?
+
+        ![Figure](annex:QYLXP-AAML:md)
       explanation: |-
         Ground speed is TAS plus the tailwind component. The time to the top of descent is distance divided by ground speed, and the fuel is that time multiplied by the fuel flow from the chart.
 
@@ -4058,7 +4247,16 @@
             - text: 694 kg
             - text: 757 kg
     - type: simple
-      question: "Please refer to the annex. You are cruising at FL370 with a twin-engined jet aeroplane. An in-flight fuel check reveals a higher consumption than planned. You do NOT suspect a fuel leak and decide to reduce the cruise speed initially to Long Range Cruise (LRC). Given the following information, what is the fuel you will use for the remainder of the cruise time? Distance to Top-of-Descent: 320 NM, Aircraft mass: 60000 kg, TAT: -22° C, Average wind component: 20 kt headwind Consider a constant aircraft mass of 60000 kg for calculation purposes."
+      question: |-
+        Please refer to the annex.
+        You are cruising at FL370 with a twin-engined jet aeroplane.
+        An in-flight fuel check reveals a higher consumption than planned.
+        You do NOT suspect a fuel leak and decide to reduce the cruise speed initially to Long Range Cruise (LRC).
+
+        Given the following information, what is the fuel you will use for the remainder of the cruise time?
+        Distance to Top-of-Descent: 320 NM, Aircraft mass: 60000 kg, TAT: -22° C, Average wind component: 20 kt headwind Consider a constant aircraft mass of 60000 kg for calculation purposes.
+
+        ![Figure](annex:QYLXP-AAML:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -4079,7 +4277,12 @@
     - 033.06.02.01.01
   templates:
     - type: simple
-      question: After an approach at your destination, the weather is found to be below limits, and you decide to divert to your alternate aerodrome. During initial climb you notice that the leading-edge devices are not completely retracted. After completing all necessary actions to deal with this abnormal condition, you check the FMS for ETA and fuel remaining at the diversion aerodrome. Based on the above, you can...
+      question: |-
+        After an approach at your destination, the weather is found to be below limits, and you decide to divert to your alternate aerodrome.
+        During initial climb you notice that the leading-edge devices are not completely retracted.
+        After completing all necessary actions to deal with this abnormal condition, you check the FMS for ETA and fuel remaining at the diversion aerodrome.
+
+        Based on the above, you can...
       explanation: ""
       presets:
         - correctAnswers:
@@ -4089,7 +4292,12 @@
             - text: NOT use any of the FMS time or fuel predictions.
             - text: Use both the FMS time and fuel predictions.
     - type: simple
-      question: After an approach at your destination, where the weather is below the limits, you decide to divert to the planned alternate. During the initial climb you notice that the leading-edge flaps are not fully retracted. After completing all required actions concerning this abnormal situation, you check your FMS for the ETA and fuel remaining at the diversion aerodrome. Based on the current situation...
+      question: |-
+        After an approach at your destination, where the weather is below the limits, you decide to divert to the planned alternate.
+        During the initial climb you notice that the leading-edge flaps are not fully retracted.
+        After completing all required actions concerning this abnormal situation, you check your FMS for the ETA and fuel remaining at the diversion aerodrome.
+
+        Based on the current situation...
       explanation: ""
       presets:
         - correctAnswers:
@@ -4112,7 +4320,11 @@
   templates:
     - type: simple
       question: |-
-        A flight has been diverted off the planned route due to bad weather. ATC clears the flight to re-join the planned route at TUSKA. The pilot wishes to decide early whether there is enough fuel to safely complete the flight, so the fuel is checked {{t}} minutes before the ETO TUSKA. Given the following data, what is the minimum fuel required at the time of the check to complete the planned flight?
+        A flight has been diverted off the planned route due to bad weather.
+        ATC clears the flight to re-join the planned route at TUSKA.
+        The pilot wishes to decide early whether there is enough fuel to safely complete the flight, so the fuel is checked {{t}} minutes before the ETO TUSKA.
+
+        Given the following data, what is the minimum fuel required at the time of the check to complete the planned flight?
 
         - Minimum fuel at TUSKA to complete the flight: {{fmin}} litres
         - Average fuel flow: {{ff}} kg/h
@@ -4201,7 +4413,10 @@
     - 033.06.02.01.01
   templates:
     - type: simple
-      question: The Commander of a Commercial Air Transport flight is required to carry out in flight fuel checks at regular intervals. The fuel must be managed so that the expected usable fuel remaining on arrival at the destination aerodrome, which is planned with a destination alternate, is NOT less than the required
+      question: |-
+        The Commander of a Commercial Air Transport flight is required to carry out in flight fuel checks at regular intervals.
+
+        The fuel must be managed so that the expected usable fuel remaining on arrival at the destination aerodrome, which is planned with a destination alternate, is NOT less than the required
       explanation: ""
       presets:
         - correctAnswers:
@@ -4265,14 +4480,15 @@
     - BGS-330271
     - BGS-330527
   annexes:
-    - id: AOXF
+    - id: QIGEP-AOXF
       annexId: AOXF
   learningObjectiveIds:
     - 033.06.02.01.02
   templates:
     - type: simple
       question: |-
-        (For this question use annex 033-103 rev. 05.11.2004 or Flight Planning Manual MRJT 1 Figure 4.7.3.) Given:
+        (For this question use annex 033-103 rev. 05.11.2004 or Flight Planning Manual MRJT 1 Figure 4.7.3.)
+        Given:
 
         - Distance to alternate: 950 NM
         - Head wind component: 20 kt
@@ -4280,6 +4496,8 @@
         - Diversion fuel available: 5 800 kg
 
         What is the minimum pressure altitude at which these conditions may be met?
+
+        ![Figure](annex:QIGEP-AOXF:sm)
       explanation: The diversion chart shows which pressure altitudes give enough fuel for the distance to the alternate with this wind and mass. Lower altitudes use more fuel, so the lowest altitude that still meets the fuel available is the answer.
       presets:
         - correctAnswers:
@@ -4305,6 +4523,8 @@
         Diversion fuel available: 4250 kg
 
         What is the minimum pressure altitude at which the above conditions may be met?
+
+        ![Figure](annex:QIGEP-AOXF:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -4316,7 +4536,10 @@
     - type: simple
       question: |-
         (Refer to the image or Flight Planning Manual MRJT 1 Figure 4.7.3) 
+
         Given: Diversion distance 650 NM Diversion pressure altitude 16 000 ft Mass at point of diversion 57 000 kg Head wind component 20 kt Temperature ISA + 15°C The diversion (a) fuel required and (b) time, are approximately :
+
+        ![Figure](annex:QIGEP-AOXF:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -4598,7 +4821,7 @@
     - BGS-330546
     - BGS-330548
   annexes:
-    - id: APTG
+    - id: QPRXD-APTG
       annexId: APTG
   learningObjectiveIds:
     - 033.06.02.01.03
@@ -4618,6 +4841,8 @@
         Final Reserve Fuel remains unchanged.
 
         What will be the estimated landing mass at the alternate airport (kg)?
+
+        ![Figure](annex:QPRXD-APTG:md)
       explanation: |-
         The landing mass at the alternate equals the mass at the balked landing minus the fuel burnt on the diversion. The fuel burnt is fuel flow times flight time, and the flight time must be converted to hours.
 
@@ -4715,22 +4940,30 @@
     - BGS-330655
     - BGS-330659
   annexes:
-    - id: ABLF
+    - id: QQPEO-ABLF
       annexId: ABLF
-    - id: AJGK
+    - id: QQPEO-AJGK
       annexId: AJGK
-    - id: AYRZ
+    - id: QQPEO-AYRZ
       annexId: AYRZ
-    - id: AQNM
+    - id: QQPEO-AQNM
       annexId: AQNM
   learningObjectiveIds:
     - 033.06.02.01.03
   templates:
     - type: simple
       question: |-
-        Refer to the figure. Planning data as shown in the Flight Log excerpt (Fuel Planning Section). After a balked landing at the destination airport, you have to divert to the alternate airport with the gear extended. The aircraft mass at the balked landing, read from the figure, is {{m0}} kg. The re-calculated flight time to the alternate due to the reduced speed is {{t_h}} h {{t_min}} min and the fuel flow will be {{ff}} kg/h. Final Reserve Fuel remains unchanged.
+        Refer to the figure.
+
+        Planning data as shown in the Flight Log excerpt (Fuel Planning Section).
+        After a balked landing at the destination airport, you have to divert to the alternate airport with the gear extended.
+        The aircraft mass at the balked landing, read from the figure, is {{m0}} kg.
+        The re-calculated flight time to the alternate due to the reduced speed is {{t_h}} h {{t_min}} min and the fuel flow will be {{ff}} kg/h.
+        Final Reserve Fuel remains unchanged.
 
         What will be the estimated landing mass at the alternate airport (kg)?
+
+        ![Figure 1](annex:QQPEO-ABLF:sm) ![Figure 2](annex:QQPEO-AJGK:sm) ![Figure 3](annex:QQPEO-AYRZ:sm) ![Figure 4](annex:QQPEO-AQNM:sm)
       explanation: |-
         The mass at the alternate is the mass at the balked landing minus the fuel burned during the diversion, which is the fuel flow times the flight time in hours.
 
@@ -4825,9 +5058,15 @@
       question: |-
         (For this question use annex 033-143 rev. 05.11.2004). 
          
-        Given: Planning data as shown in the Flight Log excerpt (Fuel Planning Section). After a balked landing at the destination airport, you have to divert to the alternate airport with the gear extended.
+        Given: Planning data as shown in the Flight Log excerpt (Fuel Planning Section).
+        After a balked landing at the destination airport, you have to divert to the alternate airport with the gear extended.
 
-        The re-calculated flight time to the alternate due to the reduced speed is 1 h 20 min and the fuel flow will be 720 kg/h. Final Reserve Fuel remains unchanged. What will be the estimated landing mass at the alternate airport?
+        The re-calculated flight time to the alternate due to the reduced speed is 1 h 20 min and the fuel flow will be 720 kg/h.
+        Final Reserve Fuel remains unchanged.
+
+        What will be the estimated landing mass at the alternate airport?
+
+        ![Figure 1](annex:QQPEO-ABLF:sm) ![Figure 2](annex:QQPEO-AJGK:sm) ![Figure 3](annex:QQPEO-AYRZ:sm) ![Figure 4](annex:QQPEO-AQNM:sm)
       explanation: ""
       presets:
         - correctAnswers:
