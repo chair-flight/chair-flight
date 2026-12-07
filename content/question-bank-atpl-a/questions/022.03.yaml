@@ -218,7 +218,11 @@
     - 022.03.02.01.05
   templates:
     - type: simple
-      question: An aircraft's compass heading is {{compass}}°. The deviation card indicates {{dev}}°W on northerly headings and the variation is {{var}}°W. What is the aircraft's true heading?
+      question: |-
+        An aircraft's compass heading is {{compass}}°.
+        The deviation card indicates {{dev}}°W on northerly headings and the variation is {{var}}°W.
+
+        What is the aircraft's true heading?
       explanation: |-
         True heading = compass heading + deviation + variation, where west is negative and east is positive. Both corrections are westerly here, so both are subtracted; the result is brought into the range 0-360° by adding 360°.
 
@@ -275,7 +279,11 @@
             - text: 11 °
             - text: 7 °
     - type: simple
-      question: An aircraft's compass reads 002°. The deviation card shows 2°E on northerly headings and the variation is 12°E. What is the aircraft's true heading?
+      question: |-
+        An aircraft's compass reads 002°.
+        The deviation card shows 2°E on northerly headings and the variation is 12°E.
+
+        What is the aircraft's true heading?
       explanation: ""
       presets:
         - correctAnswers:
@@ -595,7 +603,11 @@
             - text: -2 °
             - text: 8 °
     - type: simple
-      question: The magnetic heading is {{magnetic}}°. The compass deviation card says to steer {{compass}}°. What is the compass deviation?
+      question: |-
+        The magnetic heading is {{magnetic}}°.
+        The compass deviation card says to steer {{compass}}°.
+
+        What is the compass deviation?
       explanation: Magnetic heading minus compass heading gives the signed deviation. A positive difference is east and a negative difference is west.
       presets:
         - variables:
@@ -691,7 +703,7 @@
     - BGS-222025
     - BGS-222602
   annexes:
-    - id: compass-acceleration
+    - id: QQGZI-AMJX
       annexId: AMJX
       annotations: []
   learningObjectiveIds:
@@ -706,7 +718,7 @@
 
         {{reason}}
 
-        ![Apparent compass turns during acceleration and deceleration on eastbound and westbound headings in both hemispheres](annex:compass-acceleration:lg)
+        ![Apparent compass turns during acceleration and deceleration on eastbound and westbound headings in both hemispheres](annex:QQGZI-AMJX:sm)
       presets:
         - variables:
             heading: a westerly
@@ -951,7 +963,10 @@
     - 022.03.03.01.02
   templates:
     - type: simple
-      question: "A pilot wishes to turn left on to a northerly heading with 10° bank at a latitude of 50° North. Using a direct reading compass, in order to achieve this he must stop the turn on an approximate heading of:"
+      question: |-
+        A pilot wishes to turn left on to a northerly heading with 10° bank at a latitude of 50° North.
+
+        Using a direct reading compass, in order to achieve this he must stop the turn on an approximate heading of:
       explanation: ""
       presets:
         - correctAnswers:
@@ -967,7 +982,10 @@
             - text: 200°
             - text: 170°
     - type: simple
-      question: "A pilot wishes to turn right on to a southerly heading with 20° bank at a latitude of 20° North. Using a direct reading compass, in order to achieve this he must stop the turn on an approximate heading of:"
+      question: |-
+        A pilot wishes to turn right on to a southerly heading with 20° bank at a latitude of 20° North.
+
+        Using a direct reading compass, in order to achieve this he must stop the turn on an approximate heading of:
       explanation: ""
       presets:
         - correctAnswers:
@@ -999,7 +1017,10 @@
             - text: (1) Late (2) 040 to 320
             - text: (1) Late (2) 110 to 070
     - type: simple
-      question: When turning in the Northern hemisphere with a direct reading compass which option completes this statement correctly. Stop the turn (1) ___ when turning from (2) ___ to ___.
+      question: |-
+        When turning in the Northern hemisphere with a direct reading compass which option completes this statement correctly.
+
+        Stop the turn (1) ___ when turning from (2) ___ to ___.
       explanation: ""
       presets:
         - correctAnswers:
@@ -1030,7 +1051,9 @@
     - 022.03.03.01.02
   templates:
     - type: simple
-      question: During the taxi, a pilot notices that the magnetic compass heading decreases when turning left which is (1) ____ . Upon aligning on runway 27, the compass shows 290 degrees indicating that the compass (2) _____.
+      question: |-
+        During the taxi, a pilot notices that the magnetic compass heading decreases when turning left which is (1) ____ .
+        Upon aligning on runway 27, the compass shows 290 degrees indicating that the compass (2) _____.
       explanation: ""
       presets:
         - correctAnswers:
@@ -1040,7 +1063,9 @@
             - text: (1) Normal; (2) may still be used.
             - text: (1) Unusual; (2) Is unservicable.
     - type: simple
-      question: When a pilot is taxiing and the magnetic compass heading decreases upon turning left, this behavior is (1) ___. After aligning on runway 27 and getting a reading of 290 degrees, one can conclude that the compass (2) ___.
+      question: |-
+        When a pilot is taxiing and the magnetic compass heading decreases upon turning left, this behavior is (1) ___.
+        After aligning on runway 27 and getting a reading of 290 degrees, one can conclude that the compass (2) ___.
       explanation: ""
       presets:
         - correctAnswers:
@@ -1064,7 +1089,10 @@
     - 022.03.03.01.03
   templates:
     - type: simple
-      question: The pilot of an aircraft changes heading to the right, from {{h1}}° to {{h2}}°, taking the shortest way, and makes a rate-1 turn (3° per second). What is the duration of this manoeuvre, in seconds?
+      question: |-
+        The pilot of an aircraft changes heading to the right, from {{h1}}° to {{h2}}°, taking the shortest way, and makes a rate-1 turn (3° per second).
+
+        What is the duration of this manoeuvre, in seconds?
       explanation: |-
         A rate-1 turn is a turn at 3° per second, independent of the bank angle and TAS needed to achieve it. The duration is the heading change divided by the turn rate.
 
@@ -1295,7 +1323,9 @@
     - 022.03.04.01.02
   templates:
     - type: simple
-      question: The Navigation Display (ND) indicates the magnetic heading of the aircraft. The detector unit that senses the (1) \_\_\_\_\_ component of the Earth's magnetic field, is the (2) \_\_\_\_\_.
+      question: |-
+        The Navigation Display (ND) indicates the magnetic heading of the aircraft.
+        The detector unit that senses the (1) \_\_\_\_\_ component of the Earth's magnetic field, is the (2) \_\_\_\_\_.
       explanation: The flux valve senses the horizontal component of the earth's magnetic field, which gives the magnetic direction. The vertical component gives no direction information.
       presets:
         - correctAnswers:
