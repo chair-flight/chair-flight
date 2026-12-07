@@ -33,9 +33,11 @@
   templates:
     - type: simple
       question: |-
-        Your position is latitude {{lat}}° N, longitude {{lon}}° (east positive, west negative). The local mean time (LMT) at this position is {{lmt_h}}:{{lmt_m}}.
+        Your position is latitude {{lat}}° N, longitude {{lon}}° (east positive, west negative).
+        The local mean time (LMT) at this position is {{lmt_h}}:{{lmt_m}}.
 
-        What is the Coordinated Universal Time (UTC) at this moment? Give the answer as hh:mm.
+        What is the Coordinated Universal Time (UTC) at this moment?
+        Give the answer as hh:mm.
       explanation: |-
         Local Mean Time moves by 4 minutes for every degree of longitude. East of Greenwich the local clock is ahead of UTC, and west of Greenwich it is behind. To find UTC, take the longitude correction away from the local time, and keep the result within one day.
 
@@ -185,7 +187,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft flies between two positions. Determine the arc-to-time difference between them, given:
+        An aircraft flies between two positions.
+        Determine the arc-to-time difference between them, given:
 
         - Longitude of position A: {{lon_a}}° (east positive, west negative)
         - Longitude of position B: {{lon_b}}° (east positive, west negative)
@@ -284,7 +287,8 @@
         - Longitude: {{lon}}° (east positive, west negative)
         - Coordinated Universal Time (UTC): {{utc}} h (decimal hours, so 14.5 means 14:30)
 
-        What is the LMT? Give the answer as hh:mm.
+        What is the LMT?
+        Give the answer as hh:mm.
       explanation: |-
         Local Mean Time moves by 4 minutes for every degree of longitude. East of Greenwich the local clock is ahead of UTC, and west of Greenwich it is behind. Convert the UTC time into minutes, add the longitude correction, and keep the result within one day.
 
@@ -387,7 +391,11 @@
     - 061.05.01.02.01
   templates:
     - type: simple
-      question: Position "Elephant Point" is situated at 58°00’N, 135°30’W. Standard time for this location is listed in the Air Almanac as UTC -8\. If sunset occurs at 00:57 UTC on 21st January, what is the time of sunset in LMT?
+      question: |-
+        Position "Elephant Point" is situated at 58°00’N, 135°30’W.
+        Standard time for this location is listed in the Air Almanac as UTC -8\.
+
+        If sunset occurs at 00:57 UTC on 21st January, what is the time of sunset in LMT?
       explanation: ""
       presets:
         - correctAnswers:
@@ -410,7 +418,12 @@
     - 061.05.02.01.01
   templates:
     - type: simple
-      question: The headquarters (HQ) of an airline is located at Schiphol, Netherlands (52°19'N, 004°46'E, UTC+2 hours). One of its aircraft departs from Quito, Ecuador (00°08'S, 078°21'W, UTC-5 hours) at 22:30 ST on the 26th August local date and flies to Nairobi, Kenya (01°19'S, 036°56′E, UTC + 3 hours). The flight time is 11 hours 14 minutes. What is the Standard Time (ST) and local date at the airline HQ when the aircraft arrives at its destination?
+      question: |-
+        The headquarters (HQ) of an airline is located at Schiphol, Netherlands (52°19'N, 004°46'E, UTC+2 hours).
+        One of its aircraft departs from Quito, Ecuador (00°08'S, 078°21'W, UTC-5 hours) at 22:30 ST on the 26th August local date and flies to Nairobi, Kenya (01°19'S, 036°56′E, UTC + 3 hours).
+        The flight time is 11 hours 14 minutes.
+
+        What is the Standard Time (ST) and local date at the airline HQ when the aircraft arrives at its destination?
       explanation: ""
       presets:
         - correctAnswers:
@@ -456,7 +469,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft departs from an airport and, after a flight, lands at a destination airport. Determine the Local Mean Time (LMT) on landing, given:
+        An aircraft departs from an airport and, after a flight, lands at a destination airport.
+
+        Determine the Local Mean Time (LMT) on landing, given:
 
         - Departure time: {{dep_h}}:{{dep_m}} LMT
         - Longitude of departure airport: {{dep_lon}}° (east positive, west negative)
@@ -549,7 +564,11 @@
             - text: 13:15
             - text: 05:15
     - type: simple
-      question: An aircraft departs an airfield on the 170ºE meridian at 0130 LMT on the 11th February. It flies on an easterly heading and lands at an airfield on the 160ºW meridian after 3 hours. What is the LMT and the date on arrival at the destination airfield.
+      question: |-
+        An aircraft departs an airfield on the 170ºE meridian at 0130 LMT on the 11th February.
+        It flies on an easterly heading and lands at an airfield on the 160ºW meridian after 3 hours.
+
+        What is the LMT and the date on arrival at the destination airfield.
       explanation: ""
       presets:
         - correctAnswers:
@@ -664,7 +683,10 @@
     - 061.05.02.01.01
   templates:
     - type: simple
-      question: An aircraft takes-off from airport A (N33°56’, W118°24’) (UTC -7 hours) at 21:15 Standard Time on 17th of February and after a total flight of 15 hours and 25 minutes arrives at airport B (N22°18’, E113°55’) (UTC + 8 hours). What is the Standard Time (ST) and local date when arriving at aerodrome B?
+      question: |-
+        An aircraft takes-off from airport A (N33°56’, W118°24’) (UTC -7 hours) at 21:15 Standard Time on 17th of February and after a total flight of 15 hours and 25 minutes arrives at airport B (N22°18’, E113°55’) (UTC + 8 hours).
+
+        What is the Standard Time (ST) and local date when arriving at aerodrome B?
       explanation: ""
       presets:
         - correctAnswers:
@@ -676,6 +698,7 @@
     - type: simple
       question: |-
         An aircraft leaves departure aerodrome A (S33°57', E151°11') (UTC + 10 hours) at 09:30 Standard Time on the 15th July. 
+
         After a flight of 9 hours 40 minutes, what is the Standard Time (ST) and local date of arrival at aerodrome B (N21°25', W157°55') (UTC - 10 hours)?
       explanation: ""
       presets:
@@ -686,7 +709,11 @@
             - text: 15:10 ST, 16th July
             - text: 19:10 ST, 15th July
     - type: simple
-      question: An aircraft is flying on a westerly heading and crossing the international date line. It has to cover 15° of longitude to reach its destination aerodrome; its flight time will be equal to 2 hours. What is the ST of arrival when it departs on April 8th at 1200 ST?
+      question: |-
+        An aircraft is flying on a westerly heading and crossing the international date line.
+        It has to cover 15° of longitude to reach its destination aerodrome; its flight time will be equal to 2 hours.
+
+        What is the ST of arrival when it departs on April 8th at 1200 ST?
       explanation: ""
       presets:
         - correctAnswers:
@@ -735,7 +762,7 @@
     - AVEXAM-83091
     - BGS-610093
   annexes:
-    - id: AVMW
+    - id: QRQAL-AVMW
       annexId: AVMW
   learningObjectiveIds:
     - 061.05.02.01.01
@@ -743,8 +770,14 @@
   templates:
     - type: simple
       question: |-
-        Refer to figures.   
-         An aircraft takes off from Guam at 23:00 Standard Time on 30 April local date. After a flight of 11 hrs 15 min it lands at Los Angeles (California). What is the Standard Time and local date of arrival (assume summer time rules apply)?
+        Refer to figures.
+
+        An aircraft takes off from Guam at 23:00 Standard Time on 30 April local date.
+        After a flight of 11 hrs 15 min it lands at Los Angeles (California).
+
+        What is the Standard Time and local date of arrival (assume summer time rules apply)?
+
+        ![Figure](annex:QRQAL-AVMW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -755,9 +788,14 @@
             - text: 12:15 on 1 May.
     - type: simple
       question: |-
-        An aircraft leaves Guam (13°00'N 143°45E) at 20:00 Standard Time on the 30th April to fly to Los Angeles, California, USA, (33°50N 117°15W). The flight time is 11 hours 15 minutes. What is the Standard Time (ST) and date of arrival in Los Angeles?Consider the following:Guam is 10 hours different from UTC and does NOT keep daylight-saving time. 
+        An aircraft leaves Guam (13°00'N 143°45E) at 20:00 Standard Time on the 30th April to fly to Los Angeles, California, USA, (33°50N 117°15W).
+        The flight time is 11 hours 15 minutes.
+
+        What is the Standard Time (ST) and date of arrival in Los Angeles?Consider the following:Guam is 10 hours different from UTC and does NOT keep daylight-saving time.
         Los Angeles is 8 hours different from UTC and keeps daylight-saving time. 
         Assume daylight-saving time applies from the 11th March to the 4th November.
+
+        ![Figure](annex:QRQAL-AVMW:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -795,7 +833,11 @@
   externalQuestionIds:
     - ATPLQ-615670
     - BGS-610094
-  annexes: []
+  annexes:
+    - id: QXMEO-AVMW
+      annexId: AVMW
+    - id: QXMEO-ABCN
+      annexId: ABCN
   learningObjectiveIds:
     - 061.05.02.01.01
   templates:
@@ -804,6 +846,8 @@
         Refer to figures. 
          
         If the Standard Time (ST) in Queensland, Australia, is 06:00, what is the Standard Time in Hawaii, USA?
+
+        ![Figure 1](annex:QXMEO-AVMW:sm) ![Figure 2](annex:QXMEO-ABCN:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -815,7 +859,10 @@
     - type: simple
       question: |-
         (Refer to images) 
+
         When it is 0600 Standard Time in Queensland (Australia) the Standard Time in Hawaii (USA) is:
+
+        ![Figure 1](annex:QXMEO-AVMW:sm) ![Figure 2](annex:QXMEO-ABCN:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -835,7 +882,10 @@
     - 061.05.02.02.01
   templates:
     - type: simple
-      question: You are flying continuously during daylight on an eastbound track on the 12th of the month. What is the date after crossing the International Date Line?"
+      question: |-
+        You are flying continuously during daylight on an eastbound track on the 12th of the month.
+
+        What is the date after crossing the International Date Line?"
       explanation: ""
       presets:
         - correctAnswers:
@@ -857,7 +907,10 @@
     - 061.05.02.02.01
   templates:
     - type: simple
-      question: You are crossing the International Date Line on an eastbound direction during the sunlight period on the 10th of a month. Which date is it at your destination?
+      question: |-
+        You are crossing the International Date Line on an eastbound direction during the sunlight period on the 10th of a month.
+
+        Which date is it at your destination?
       explanation: ""
       presets:
         - correctAnswers:
@@ -875,15 +928,20 @@
     - ATPLQ-615623
     - BGS-611420
   annexes:
-    - id: AKIF
+    - id: QCZSR-AKIF
       annexId: AKIF
-    - id: ANLH
+    - id: QCZSR-ANLH
       annexId: ANLH
   learningObjectiveIds:
     - 061.05.03.01.01
   templates:
     - type: simple
-      question: Refer to the figures. What is the duration of evening civil twilight (ECT) at Guangzhou Balyon Airport, China (N23° 24', E113° 18') on the 11th October?
+      question: |-
+        Refer to the figures.
+
+        What is the duration of evening civil twilight (ECT) at Guangzhou Balyon Airport, China (N23° 24', E113° 18') on the 11th October?
+
+        ![Figure 1](annex:QCZSR-AKIF:sm) ![Figure 2](annex:QCZSR-ANLH:sm)
       explanation: |-
         Evening civil twilight is the time between sunset and the moment the sun is 6° below the horizon. Its duration is read from the civil twilight figure for the date and place.
 
@@ -915,9 +973,9 @@
     - AVEXAM-20915
     - BGS-611295
   annexes:
-    - id: AKIF
+    - id: QVLTB-AKIF
       annexId: AKIF
-    - id: ANLH
+    - id: QVLTB-ANLH
       annexId: ANLH
   learningObjectiveIds:
     - 061.05.03.01.01
@@ -927,6 +985,8 @@
         Refer to the figures.
 
         What is the duration of the Evening Civil Twilight (ECT) on the 11th of October 2017 at Jinzhou Xiaolin Zi Airport, China (N41°06', E121°04')?
+
+        ![Figure 1](annex:QVLTB-AKIF:sm) ![Figure 2](annex:QVLTB-ANLH:sm)
       explanation: Evening civil twilight lasts from sunset until the end of civil twilight. On 11 October at N40, sunset is 17:26 and the end of twilight is 17:54, which is 28 minutes. At N50, sunset is 17:17 and the end of twilight is 17:49, which is 32 minutes. N41° is close to N40°, so the duration is about 28 minutes.
       presets:
         - correctAnswers:
@@ -943,13 +1003,18 @@
   externalQuestionIds:
     - ATPLQ-616108
   annexes:
-    - id: AKIF
+    - id: QFIQK-AKIF
       annexId: AKIF
   learningObjectiveIds:
     - 061.05.03.01.01
   templates:
     - type: simple
-      question: Refer to figure. At what UTC time does the sunset occur on the 3rd of October 2017 at Bodo airport in Norway (N67°16', E014°22')?
+      question: |-
+        Refer to figure.
+
+        At what UTC time does the sunset occur on the 3rd of October 2017 at Bodo airport in Norway (N67°16', E014°22')?
+
+        ![Figure](annex:QFIQK-AKIF:md)
       explanation: |-
         Sunset is read from the sunset figure for the date and the latitude of Bodo. The figure gives the time directly, so no calculation is needed.
 
@@ -978,7 +1043,7 @@
     - ATPLQ-619398
     - BGS-611463
   annexes:
-    - id: AKIF
+    - id: QGPCJ-AKIF
       annexId: AKIF
   learningObjectiveIds:
     - 061.05.03.01.01
@@ -988,6 +1053,8 @@
         Refer to figure.
 
         At what UTC time does the sunset occur on the 19th of October 2017 at Bodo airport in Norway (N67°16', E014°22')?
+
+        ![Figure](annex:QGPCJ-AKIF:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1033,13 +1100,18 @@
     - AVEXAM-51814
     - BGS-611471
   annexes:
-    - id: ANLH
+    - id: QZJPQ-ANLH
       annexId: ANLH
   learningObjectiveIds:
     - 061.05.03.01.01
   templates:
     - type: simple
-      question: Refer to figure. At what UTC time is the end of the Evening Civil Twilight on the {{day}}th of October 2017 at Bodo airport in Norway (N67° 16', E014° 22')?
+      question: |-
+        Refer to figure.
+
+        At what UTC time is the end of the Evening Civil Twilight on the {{day}}th of October 2017 at Bodo airport in Norway (N67° 16', E014° 22')?
+
+        ![Figure](annex:QZJPQ-ANLH:md)
       explanation: "{{explanation}}"
       presets:
         - variables:
@@ -1196,7 +1268,11 @@
     - 061.05.03.01.02
   templates:
     - type: simple
-      question: Over a period of couple of days it is observed that the duration of the daylight is longer and the sun tends to rise earlier. Time of the year is not close to the equinoxes. Where could this happen?
+      question: |-
+        Over a period of couple of days it is observed that the duration of the daylight is longer and the sun tends to rise earlier.
+        Time of the year is not close to the equinoxes.
+
+        Where could this happen?
       explanation: ""
       presets:
         - correctAnswers:

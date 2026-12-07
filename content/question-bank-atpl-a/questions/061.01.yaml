@@ -405,7 +405,10 @@
             - text: 16°26'11"N
             - text: 85°15'23"S
     - type: simple
-      question: Aircraft A is at (26°35'25"N, 075°15'49"E) and aircraft B is at (18°24'15"S, 080°10'32"E). What is the difference in latitude between the two aircraft?
+      question: |-
+        Aircraft A is at (26°35'25"N, 075°15'49"E) and aircraft B is at (18°24'15"S, 080°10'32"E).
+
+        What is the difference in latitude between the two aircraft?
       explanation: ""
       presets:
         - correctAnswers:
@@ -471,7 +474,8 @@
         - Latitude of A: {{lat_a}}°
         - Latitude of B: {{lat_b}}°
 
-        What is the latitude change in decimal degrees? Give a positive number when B is south of A and a negative number when B is north of A.
+        What is the latitude change in decimal degrees?
+        Give a positive number when B is south of A and a negative number when B is north of A.
       explanation: |-
         Latitude is measured from the equator, north positive. The latitude change between two points on the same meridian is the difference of their latitudes. A positive result means the aircraft travels south.
 
@@ -1018,18 +1022,24 @@
     - AVEXAM-30489
     - BGS-611723
     - BGS-611752
-  annexes: []
+  annexes:
+    - id: QFMNY-AIYY
+      annexId: AIYY
   learningObjectiveIds:
     - 061.01.03.01.04
     - 061.01.03.01.07
   templates:
     - type: simple
       question: |-
+        Refer to Figure.
+
         Given the following criteria, what are the magnetic heading M and the compass heading C?
 
         True heading: 079° T   
          Variation: 7° W   
          Deviation: 3° E
+
+        ![Figure](annex:QFMNY-AIYY:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1043,6 +1053,8 @@
         Refer to figure. 
          
         When flying a magnetic heading of 210°, the deviation is (1) _____ and the compass heading you'll have to fly is (2) _____.
+
+        ![Figure](annex:QFMNY-AIYY:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1054,7 +1066,10 @@
     - type: simple
       question: |-
         See Image
+
         What is the deviation and what compass heading would you fly for a magnetic heading of 150°?
+
+        ![Figure](annex:QFMNY-AIYY:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1065,6 +1080,8 @@
             - text: Deviation is 2°W and heading is 152°(C).
     - type: simple
       question: |-
+        Refer to Figure.
+
         Given:
 
          
@@ -1087,6 +1104,8 @@
 
 
         What are the magnetic and compass headings?
+
+        ![Figure](annex:QFMNY-AIYY:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -1137,7 +1156,8 @@
   templates:
     - type: simple
       question: |-
-        An island appears on the airborne weather radar display. Given the following information, determine the true bearing of the aircraft from the island:
+        An island appears on the airborne weather radar display.
+        Given the following information, determine the true bearing of the aircraft from the island:
 
         - Island relative to the aircraft's longitudinal axis: {{left}}° to the left
         - Magnetic heading (MH): {{mh}}°
@@ -1473,7 +1493,9 @@
             - text: 48 °T
             - text: 32 °T
     - type: simple
-      question: An island appears 30° to the left of the aircraft's longitudinal axis. What is the true bearing of the aircraft from the island if at the time of observation the aircraft was on a magnetic heading of 276° with the magnetic variation 12°W?
+      question: |-
+        An island appears 30° to the left of the aircraft's longitudinal axis.
+        What is the true bearing of the aircraft from the island if at the time of observation the aircraft was on a magnetic heading of 276° with the magnetic variation 12°W?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1565,7 +1587,9 @@
             - text: 115 °T
             - text: 285 °T
     - type: simple
-      question: An island appears 45° to the right of the aircraft's longitudinal axis. What is the true bearing of the aircraft from the island if at the time of observation the aircraft was on a magnetic heading MH of 215° with the magnetic variation VAR 21°W?
+      question: |-
+        An island appears 45° to the right of the aircraft's longitudinal axis.
+        What is the true bearing of the aircraft from the island if at the time of observation the aircraft was on a magnetic heading MH of 215° with the magnetic variation VAR 21°W?
       explanation: ""
       presets:
         - correctAnswers:
@@ -1977,7 +2001,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, calculate the compass heading. Use a positive drift for drift left and a negative drift for drift right, a positive variation for west and a negative variation for east, and a positive deviation for east and a negative deviation for west.
+        Given the following information, calculate the compass heading.
+        Use a positive drift for drift left and a negative drift for drift right, a positive variation for west and a negative variation for east, and a positive deviation for east and a negative deviation for west.
 
         - True track: {{tt}}°
         - Drift: {{drift}}°
@@ -2084,7 +2109,10 @@
             - text: -1°
             - text: 0°
     - type: simple
-      question: "Given:   True Course from A to B = 090°,  TAS = 460 kt,  W/V = 360/100 kt,  Average variation = 10°E, Deviation = -2°.  Calculate the compass heading and GS."
+      question: |-
+        Given:   True Course from A to B = 090°,  TAS = 460 kt,  W/V = 360/100 kt,  Average variation = 10°E, Deviation = -2°.
+
+        Calculate the compass heading and GS.
       explanation: ""
       presets:
         - correctAnswers:
@@ -2112,7 +2140,9 @@
             - text: 36°E
             - text: 10°W
     - type: simple
-      question: "Given the following information, what is the compass heading? True track: 348° Drift: 17° left Variation: 32° W Deviation: 4° E"
+      question: |-
+        Given the following information, what is the compass heading?
+        True track: 348° Drift: 17° left Variation: 32° W Deviation: 4° E
       explanation: ""
       presets:
         - correctAnswers:
@@ -2235,7 +2265,8 @@
         - Headwind: {{hw}} kt
         - Tailwind: 10 kt
 
-        Consider a take-off from a runway with a heading of {{rwy}}° with the wind from {{wdir}}°. Using trigonometry, determine the maximum wind speed which keeps the crosswind component below the crosswind limit.
+        Consider a take-off from a runway with a heading of {{rwy}}° with the wind from {{wdir}}°.
+        Using trigonometry, determine the maximum wind speed which keeps the crosswind component below the crosswind limit.
 
         Give the answer in whole knots, rounded down.
       explanation: |-
@@ -3382,9 +3413,11 @@
   templates:
     - type: simple
       question: |-
-        An aircraft passes point A at 12:05 with a groundspeed of {{gs}} kt. The ETA at point B is 13:20. At 12:35 the aircraft is found to be {{offset}} NM left of the intended track.
+        An aircraft passes point A at 12:05 with a groundspeed of {{gs}} kt.
+        The ETA at point B is 13:20. At 12:35 the aircraft is found to be {{offset}} NM left of the intended track.
 
-        The pilot wants to fly direct to B from this point. By how many degrees must the track be changed to do this, using the 1 in 60 rule?
+        The pilot wants to fly direct to B from this point.
+        By how many degrees must the track be changed to do this, using the 1 in 60 rule?
       explanation: |-
         The 1 in 60 rule gives a quick estimate of the heading change needed to fly back to the intended track, from the offset and the distance still to be flown. The correction is made to the right, back towards the line to B.
 
@@ -3420,7 +3453,12 @@
     - 061.01.03.02.05
   templates:
     - type: simple
-      question: A pilot plans to fly from an accurate fix at 22:00z with a heading of 175°. The track is planned to fly directly overhead an aerodrome after 37 NM, then continue in the same direction for another 50 NM after that. At 22:14 the aircraft actually passes 5 NM to the right of the aerodrome. What should the pilot make the new heading to reach the next turning point 50 NM away, and what is their new ETA at that turning point?
+      question: |-
+        A pilot plans to fly from an accurate fix at 22:00z with a heading of 175°.
+        The track is planned to fly directly overhead an aerodrome after 37 NM, then continue in the same direction for another 50 NM after that.
+        At 22:14 the aircraft actually passes 5 NM to the right of the aerodrome.
+
+        What should the pilot make the new heading to reach the next turning point 50 NM away, and what is their new ETA at that turning point?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3433,7 +3471,9 @@
       question: |-
         Having turned over an accurate fix at 12:15, a pilot maintains a steady heading of 235° towards the next turning point 80 NM away. 
         At 12:27, the pilot passes over a railway line at 90° to the track, 40 NM from the last turning point.
-        At 12:33, the intended track should be 1 NM to the right of another railway line, but actually the aircraft is 3 NM to the left of it. What is the heading to reach the next turning point, and at what time will it be passed?
+        At 12:33, the intended track should be 1 NM to the right of another railway line, but actually the aircraft is 3 NM to the left of it.
+
+        What is the heading to reach the next turning point, and at what time will it be passed?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3455,7 +3495,8 @@
   templates:
     - type: simple
       question: |-
-        While proceeding en route, the aircraft reaches the half-way point between two waypoints. Given the following information:
+        While proceeding en route, the aircraft reaches the half-way point between two waypoints.
+        Given the following information:
 
         - Distance between the two waypoints: {{total}} NM
         - Position at the half-way point: {{xtk}} NM left of the desired track
@@ -3538,7 +3579,12 @@
     - 061.01.05.04.07
   templates:
     - type: simple
-      question: A pilot intends to fly a route from A to B, covering a distance of 80 NM and departing at 12:15\. The flight is planned with a heading of 235°. After 40 NM and at 12:27 the aircraft is crossing a railroad track, which runs 90° to the flight track. At 12:37 the pilot should be 1 nm left of the track but s/he is actually 3 NM to the right. What Heading should s/he fly to reach her/his intended destination and what will be the ETA?
+      question: |-
+        A pilot intends to fly a route from A to B, covering a distance of 80 NM and departing at 12:15\. The flight is planned with a heading of 235°.
+        After 40 NM and at 12:27 the aircraft is crossing a railroad track, which runs 90° to the flight track.
+        At 12:37 the pilot should be 1 nm left of the track but s/he is actually 3 NM to the right.
+
+        What Heading should s/he fly to reach her/his intended destination and what will be the ETA?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3552,6 +3598,7 @@
         A pilot plans to fly from an accurate fix at 22:00 with a heading of 175°. 
         After 37 NM, the planned track is overhead an aerodrome, continuing on the same track for another 50 NM.
         At 22:14 the aircraft actually passes 5 NM to the right of the aerodrome.
+
         What is the new heading and ETA for the next turning point 50 NM ahead?
       explanation: ""
       presets:
@@ -3562,7 +3609,10 @@
             - text: "Heading: 189°, ETA: 22:28."
             - text: "Heading: 167°, ETA: 22:28."
     - type: simple
-      question: An aircraft departs point A at 12:05 with a groundspeed of 140 kt and an ETA at point B of 13:20. At 12:35, the pilot notices a deviation of 7 NM left of the intended track. To fly direct to point B from this point, using the 1-in-60 rule, the pilot must alter the track...
+      question: |-
+        An aircraft departs point A at 12:05 with a groundspeed of 140 kt and an ETA at point B of 13:20. At 12:35, the pilot notices a deviation of 7 NM left of the intended track.
+
+        To fly direct to point B from this point, using the 1-in-60 rule, the pilot must alter the track...
       explanation: ""
       presets:
         - correctAnswers:
@@ -3584,7 +3634,11 @@
     - 061.01.03.02.05
   templates:
     - type: simple
-      question: You are flying from point A to B. Planned track 120°, Distance 130 NM and GS 240 kts. After 25 minutes of flying, you fix your position to be 6 NM left of planned track. Which of the following statements is correct?
+      question: |-
+        You are flying from point A to B. Planned track 120°, Distance 130 NM and GS 240 kts.
+        After 25 minutes of flying, you fix your position to be 6 NM left of planned track.
+
+        Which of the following statements is correct?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3731,7 +3785,11 @@
     - 061.01.03.02.05
   templates:
     - type: simple
-      question: The distance between A and B is 105 NM. At a distance of 15 NM from A the aircraft is 3 NM right of course. To reach destination B, the heading should be altered by…
+      question: |-
+        The distance between A and B is 105 NM.
+        At a distance of 15 NM from A the aircraft is 3 NM right of course.
+
+        To reach destination B, the heading should be altered by…
       explanation: ""
       presets:
         - correctAnswers:
@@ -3754,7 +3812,11 @@
     - 061.01.03.02.05
   templates:
     - type: simple
-      question: You are flying from point A to point B, a distance of 75 NM, on a heading of 288°. After 45 NM you have diverged 4° right off track. What heading correction should be made to reach position B?
+      question: |-
+        You are flying from point A to point B, a distance of 75 NM, on a heading of 288°.
+        After 45 NM you have diverged 4° right off track.
+
+        What heading correction should be made to reach position B?
       explanation: ""
       presets:
         - correctAnswers:
@@ -3764,7 +3826,11 @@
             - text: Left 8° onto 280°
             - text: Left 6° onto 282°
     - type: simple
-      question: You are flying from A to B and the ground distance is 78 NM. After 48 NM you notice a cross-track error angle of 4° to the right. In order to directly reach point B, by using the "1 in-60" rule, you will change your heading to the left by...
+      question: |-
+        You are flying from A to B and the ground distance is 78 NM.
+        After 48 NM you notice a cross-track error angle of 4° to the right.
+
+        In order to directly reach point B, by using the "1 in-60" rule, you will change your heading to the left by...
       explanation: ""
       presets:
         - correctAnswers:
@@ -3813,7 +3879,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft flies over a small lake located some degrees to the left of the planned track. Using the 1 in 60 rule, determine the drift angle.
+        An aircraft flies over a small lake located some degrees to the left of the planned track.
+        Using the 1 in 60 rule, determine the drift angle.
 
         - TAS: {{tas}} kt
         - Tailwind component: {{tw}} kt
@@ -4148,7 +4215,8 @@
   templates:
     - type: simple
       question: |-
-        Two aircraft depart from the same location on the parallel of latitude {{lat}}°N at {{dep}} UTC and fly in opposite directions along that parallel (a rhumb line track). Aircraft A flies east at {{va}} kt and aircraft B flies west at {{vb}} kt.
+        Two aircraft depart from the same location on the parallel of latitude {{lat}}°N at {{dep}} UTC and fly in opposite directions along that parallel (a rhumb line track).
+        Aircraft A flies east at {{va}} kt and aircraft B flies west at {{vb}} kt.
 
         At what time (UTC) will they meet again?
 
@@ -4224,7 +4292,11 @@
             - text: "0529"
             - text: "0841"
     - type: simple
-      question: Two aircraft set off at 1020 UTC from 87N, 000E/W at different groundspeeds. The aircraft heading west was flying at 160 Knots and the aircraft heading east was flying at 120 Knots. What time would they meet?
+      question: |-
+        Two aircraft set off at 1020 UTC from 87N, 000E/W at different groundspeeds.
+        The aircraft heading west was flying at 160 Knots and the aircraft heading east was flying at 120 Knots.
+
+        What time would they meet?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4350,7 +4422,8 @@
         - Point A: {{a_d}}° {{a_m}}' W
         - Point B: {{b_d}}° {{b_m}}' W
 
-        What is the distance flown along the parallel from A to B? Give the answer in NM.
+        What is the distance flown along the parallel from A to B?
+        Give the answer in NM.
       explanation: |-
         Along a parallel of latitude, the distance is the difference in longitude, in minutes of arc, multiplied by the cosine of the latitude. Both points are west of Greenwich, so the two longitudes are subtracted from each other.
 
@@ -4440,7 +4513,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft departs from position A 04°10’S, 178°22’W and flies northward following the meridian for 2950 NM. It then flies westward along the parallel of latitude for 382 NM to position B.
+        An aircraft departs from position A 04°10’S, 178°22’W and flies northward following the meridian for 2950 NM.
+        It then flies westward along the parallel of latitude for 382 NM to position B.
 
         What are the coordinates of position B?
       explanation: ""
@@ -4508,7 +4582,8 @@
         - Point A: {{a_d}}°{{a_m}}' N
         - Point B: {{b_d}}°{{b_m}}' S
 
-        What is the shortest distance between A and B? Give the answer in km.
+        What is the shortest distance between A and B?
+        Give the answer in km.
       explanation: |-
         Both points are on the same meridian, so the shortest distance is the latitude difference in minutes, where one minute equals one NM. Point A and point B are in opposite hemispheres, so their distances from the equator are added. The result is converted from NM to km at 1.852 km per NM.
 
@@ -4802,7 +4877,10 @@
     - 061.01.04.03.01
   templates:
     - type: simple
-      question: Consider the distance between any two geodetic lines of longitude (meridians) separated by 7° on the surface of the Earth ellipsoid. What happens to the distance between the meridians, when measured at the same latitude?
+      question: |-
+        Consider the distance between any two geodetic lines of longitude (meridians) separated by 7° on the surface of the Earth ellipsoid.
+
+        What happens to the distance between the meridians, when measured at the same latitude?
       explanation: ""
       presets:
         - correctAnswers:
@@ -4929,7 +5007,8 @@
         - Point A: {{lat_d}}°{{lat_m}}' N, {{a_d}}°{{a_m}}' W
         - Point B: {{lat_d}}°{{lat_m}}' N, {{b_d}}°{{b_m}}' W
 
-        What is the distance between A and B along the parallel? Give the answer in NM.
+        What is the distance between A and B along the parallel?
+        Give the answer in NM.
       explanation: |-
         Parallels of latitude are shorter than the equator: one minute of longitude along a parallel is only as long as one NM multiplied by the cosine of the latitude. The distance along a parallel is therefore the difference in longitude in minutes multiplied by the cosine of the latitude.
 
@@ -5008,7 +5087,8 @@
         - Point A: {{lat_d}}°{{lat_m}}' N, {{e_d}}°{{e_m}}' E
         - Point B: {{lat_d}}°{{lat_m}}' N, {{w_d}}°{{w_m}}' W
 
-        What is the distance between A and B along the parallel? Give the answer in NM.
+        What is the distance between A and B along the parallel?
+        Give the answer in NM.
       explanation: |-
         Along a parallel, the distance is the longitude difference in minutes multiplied by the cosine of the latitude. When the two points are on opposite sides of the Greenwich meridian, the east and west longitudes are added, because the longitude difference is the sum of their distances from the meridian.
 
@@ -5211,7 +5291,8 @@
         - Point A: {{a_d}}°{{a_m}}' N
         - Point B: {{b_d}}°{{b_m}}' S
 
-        What is the distance between A and B along the meridian? Give the answer in NM.
+        What is the distance between A and B along the meridian?
+        Give the answer in NM.
       explanation: |-
         Meridians are measured in latitude, and one minute of latitude equals one NM. The distance along a meridian is therefore the latitude difference in minutes. Point A and point B are in opposite hemispheres, so their distances from the equator are added.
 
@@ -5478,7 +5559,9 @@
     - 061.01.04.04.01
   templates:
     - type: simple
-      question: An aircraft is cruising at FL400 in zero wind conditions. What is the relationship between air distance and ground distance between two positions on the ground?
+      question: |-
+        An aircraft is cruising at FL400 in zero wind conditions.
+        What is the relationship between air distance and ground distance between two positions on the ground?
       explanation: ""
       presets:
         - correctAnswers:
@@ -5502,7 +5585,8 @@
   templates:
     - type: simple
       question: |-
-        Calculate the air distance travelled in {{time}} minutes, comparing to the ground distance travelled. Given:
+        Calculate the air distance travelled in {{time}} minutes, comparing to the ground distance travelled.
+        Given:
 
         - Ground speed: {{gs}} kt
         - True airspeed: {{tas}} kt
@@ -5611,7 +5695,8 @@
   templates:
     - type: simple
       question: |-
-        The ground distance that needs to be covered is {{gd}} NM. Given the following speeds, what is the respective air distance?
+        The ground distance that needs to be covered is {{gd}} NM.
+        Given the following speeds, what is the respective air distance?
 
         - TAS: {{tas}} kt
         - IAS: {{ias}} kt
@@ -6116,7 +6201,8 @@
   templates:
     - type: simple
       question: |-
-        Using a mechanical computer, determine the TAS of the aircraft. Given the following information:
+        Using a mechanical computer, determine the TAS of the aircraft.
+        Given the following information:
 
         - Altitude: {{altitude}} ft
         - QNH: {{qnh}} hPa
@@ -6189,7 +6275,8 @@
   templates:
     - type: simple
       question: |-
-        A pilot reduces their CAS from {{cas_before}} kt to {{cas_after}} kt. Determine the reduction in TAS, given:
+        A pilot reduces their CAS from {{cas_before}} kt to {{cas_after}} kt.
+        Determine the reduction in TAS, given:
 
         - Altitude: {{altitude}} ft
         - QNH: 1013 hPa
@@ -6657,7 +6744,11 @@
     - 061.01.05.01.01
   templates:
     - type: simple
-      question: An aircraft takes off at an aerodrome at sea level and climbs to its cruise altitude of FL120, considering ISA conditions. Its CAS during the climb is 140 kt and the QNH is 1013 hpa. The TAS to be considered for dead reckoning during the climb is...
+      question: |-
+        An aircraft takes off at an aerodrome at sea level and climbs to its cruise altitude of FL120, considering ISA conditions.
+        Its CAS during the climb is 140 kt and the QNH is 1013 hpa.
+
+        The TAS to be considered for dead reckoning during the climb is...
       explanation: ""
       presets:
         - correctAnswers:
@@ -6673,7 +6764,14 @@
             - text: 277 kt.
             - text: 265 kt.
     - type: simple
-      question: An aircraft departs from an airfield at sea level. Temperature and pressure during the climb are ISA. The plan is to climb to FL120. The CAS in the climb is 140 kt. Compressibility is negligible. The average TAS in the climb is…
+      question: |-
+        An aircraft departs from an airfield at sea level.
+        Temperature and pressure during the climb are ISA.
+        The plan is to climb to FL120.
+        The CAS in the climb is 140 kt.
+        Compressibility is negligible.
+
+        The average TAS in the climb is…
       explanation: ""
       presets:
         - correctAnswers:
@@ -7292,7 +7390,11 @@
     - 061.01.05.03.01
   templates:
     - type: simple
-      question: An aircraft is climbing to FL300 in ISA conditions with a constant Mach of 0.60\. At the initiation of the climb, the aircraft instruments indicate a TAS of 365 kt and a CAS of 264 kt. While climbing, the pilot checks again the speeds after some time. What will be the indications?
+      question: |-
+        An aircraft is climbing to FL300 in ISA conditions with a constant Mach of 0.60\. At the initiation of the climb, the aircraft instruments indicate a TAS of 365 kt and a CAS of 264 kt.
+        While climbing, the pilot checks again the speeds after some time.
+
+        What will be the indications?
       explanation: ""
       presets:
         - correctAnswers:
@@ -7312,7 +7414,10 @@
     - 061.01.05.03.01
   templates:
     - type: simple
-      question: The pilot of an aircraft during descent with constant CAS of 120 kt, observes a TAS of 135 kt at FL080\. What will be the TAS, if he/she checks again the instruments minutes later?
+      question: |-
+        The pilot of an aircraft during descent with constant CAS of 120 kt, observes a TAS of 135 kt at FL080\.
+
+        What will be the TAS, if he/she checks again the instruments minutes later?
       explanation: ""
       presets:
         - correctAnswers:
@@ -8102,7 +8207,8 @@
   templates:
     - type: simple
       question: |-
-        An aeroplane is climbing with a constant TAS of {{tas}} kt and a headwind component of {{hw}} kt. The rate of climb is {{roc}} ft/min.
+        An aeroplane is climbing with a constant TAS of {{tas}} kt and a headwind component of {{hw}} kt.
+        The rate of climb is {{roc}} ft/min.
 
         What climb gradient is achieved, in %?
       explanation: |-
@@ -8371,7 +8477,8 @@
   templates:
     - type: simple
       question: |-
-        A pilot flies from aerodrome A to aerodrome B and returns after a quick turn-around. The wind conditions are the same for both flights.
+        A pilot flies from aerodrome A to aerodrome B and returns after a quick turn-around.
+        The wind conditions are the same for both flights.
 
         - Average true airspeed for both flights: {{tas}} kt
         - Headwind component from A to B: {{hw}} kt
@@ -9281,7 +9388,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft overflies waypoint 1 and then waypoint 2. The distance between the two waypoints is measured on the chart.
+        An aircraft overflies waypoint 1 and then waypoint 2.
+        The distance between the two waypoints is measured on the chart.
 
         - Time from waypoint 1 to waypoint 2: {{time}} min
         - Measured distance on the chart: {{chart_cm}} cm
@@ -9348,7 +9456,11 @@
             - text: 2 kt
             - text: 22 kt
     - type: simple
-      question: An aircraft overflies waypoint 1 at 10:37 UTC and is overhead waypoint 2 at 10:59 UTC. The measured distance on the chart between the two waypoints is 21.4 cm. If 1 cm on the chart represents 5.91 km on the Earth, what Ground Speed has been flown between the two waypoints?
+      question: |-
+        An aircraft overflies waypoint 1 at 10:37 UTC and is overhead waypoint 2 at 10:59 UTC.
+        The measured distance on the chart between the two waypoints is 21.4 cm.
+
+        If 1 cm on the chart represents 5.91 km on the Earth, what Ground Speed has been flown between the two waypoints?
       explanation: ""
       presets:
         - correctAnswers:
@@ -9558,7 +9670,8 @@
       question: |-
         An aircraft flies with a ground speed of {{gs}} kt for {{time_min}} minutes.
 
-        What ground distance will be covered? Give the answer in NM.
+        What ground distance will be covered?
+        Give the answer in NM.
       explanation: |-
         The distance flown is the ground speed multiplied by the time flown. Ground speed is in knots (NM per hour), so the time must first be expressed in hours, which means dividing the minutes by 60.
 
@@ -9807,7 +9920,9 @@
             - text: 10:57 UTC
     - type: simple
       question: |-
-        An aircraft is flying a distance of 50 NM from A to B. After 15 minutes of flying with the planned TAS and TH the aircraft is 3 NM South of the intended track and 2.5 NM ahead of the dead reckoning position. Determine the approximate correction angle on the heading to reach destination B from this position, given:
+        An aircraft is flying a distance of 50 NM from A to B. After 15 minutes of flying with the planned TAS and TH the aircraft is 3 NM South of the intended track and 2.5 NM ahead of the dead reckoning position.
+
+        Determine the approximate correction angle on the heading to reach destination B from this position, given:
 
         True course in the flight log: 090° 
          
@@ -9823,7 +9938,10 @@
             - text: 15°
             - text: 12°
     - type: simple
-      question: An aircraft is planned to fly from position 'A' to position 'B', distance 480 NM at an average GS of 240 kt. It departs 'A' at 1000 UTC.After flying 150 NM along track from 'A', the aircraft is 2 MIN behind planned time.Using the actual GS experienced, what is the revised ETA at 'B' ?
+      question: |-
+        An aircraft is planned to fly from position 'A' to position 'B', distance 480 NM at an average GS of 240 kt.
+
+        It departs 'A' at 1000 UTC.After flying 150 NM along track from 'A', the aircraft is 2 MIN behind planned time.Using the actual GS experienced, what is the revised ETA at 'B' ?
       explanation: ""
       presets:
         - correctAnswers:
@@ -9833,7 +9951,11 @@
             - text: "1203"
             - text: "1153"
     - type: simple
-      question: An aircraft is planned to fly from position 'A' to position 'B', distance 320 NM, at an average GS of 180 kt. It departs 'A' at 12:00 UTC. After flying 70 NM along track from 'A', the aircraft is 3 MIN ahead of planned time.Using the actual GS experienced, what is the revised ETA at 'B'?
+      question: |-
+        An aircraft is planned to fly from position 'A' to position 'B', distance 320 NM, at an average GS of 180 kt.
+        It departs 'A' at 12:00 UTC.
+
+        After flying 70 NM along track from 'A', the aircraft is 3 MIN ahead of planned time.Using the actual GS experienced, what is the revised ETA at 'B'?
       explanation: ""
       presets:
         - correctAnswers:
@@ -10444,7 +10566,11 @@
             - text: -20 kt
             - text: +9 kt
     - type: simple
-      question: An aircraft flying from A to B (total distance 110 NM) departed from A at 09:55 UTC. The planned arrival time at B is 10:35 UTC. After 25 minutes of flight, the aircraft overflies waypoint C located 65 NM away from A. How much should the Groundspeed change when overhead C in order to reach point B at the planned arrival time?
+      question: |-
+        An aircraft flying from A to B (total distance 110 NM) departed from A at 09:55 UTC.
+        The planned arrival time at B is 10:35 UTC.
+
+        After 25 minutes of flight, the aircraft overflies waypoint C located 65 NM away from A. How much should the Groundspeed change when overhead C in order to reach point B at the planned arrival time?
       explanation: ""
       presets:
         - correctAnswers:
@@ -10466,7 +10592,11 @@
             - text: "- 9 kt"
             - text: + 70 kt
     - type: simple
-      question: An aircraft flying from A to B (total distance 110NM) departed from A at 09:55 UTC. The planned arrival time at B is 10:45 UTC. After 20 minutes of flight, the aircraft overflies waypoint C located 45 NM away from A. What ground speed should be flown as from C in order to reach point B at the planned arrival time?
+      question: |-
+        An aircraft flying from A to B (total distance 110NM) departed from A at 09:55 UTC.
+        The planned arrival time at B is 10:45 UTC.
+
+        After 20 minutes of flight, the aircraft overflies waypoint C located 45 NM away from A. What ground speed should be flown as from C in order to reach point B at the planned arrival time?
       explanation: ""
       presets:
         - correctAnswers:
@@ -10494,7 +10624,9 @@
       question: |-
         An aircraft is at FL{{fl}} and Mach {{mach}}, with an outside air temperature of {{oat}} °C and a headwind component of {{wind}} kt (a negative value is a tailwind).
 
-        It is required to reduce speed in order to cross a reporting point {{delay}} min later than planned. If the speed reduction is made {{dist}} NM from the reporting point, what Mach number is required?
+        It is required to reduce speed in order to cross a reporting point {{delay}} min later than planned.
+
+        If the speed reduction is made {{dist}} NM from the reporting point, what Mach number is required?
       explanation: |-
         The speed of sound depends on the outside air temperature. The groundspeed is the true airspeed minus the headwind. Crossing the same distance later means flying it at a lower groundspeed, so the new true airspeed is the new groundspeed plus the headwind.
 
@@ -10598,7 +10730,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft has a TAS of {{tas}} kt and a groundspeed of {{gs}} kt. It is estimated to cross a meridian in {{t_now}} minutes. ATC asks for a speed reduction so that it crosses the meridian in {{t_new}} minutes instead.
+        An aircraft has a TAS of {{tas}} kt and a groundspeed of {{gs}} kt.
+        It is estimated to cross a meridian in {{t_now}} minutes.
+        ATC asks for a speed reduction so that it crosses the meridian in {{t_new}} minutes instead.
 
         What is the approximate reduction in TAS required?
       explanation: |-
@@ -10700,7 +10834,9 @@
   templates:
     - type: simple
       question: |-
-        A flight crew is instructed by ATC to delay their arrival at the next waypoint by {{delay}} minutes. Calculate the new ground speed they must fly to achieve this.
+        A flight crew is instructed by ATC to delay their arrival at the next waypoint by {{delay}} minutes.
+
+        Calculate the new ground speed they must fly to achieve this.
 
         - Distance to go: {{dist}} NM
         - Level: {{alt}} ft
@@ -10790,7 +10926,8 @@
             - text: 185 kt
     - type: simple
       question: |-
-        ATC instructs you to arrive 5 minutes later than your ETA in your flight plan. Given the following conditions, what was the ground speed (GS) prior to the ATC instruction?Altitude: FL100 
+        ATC instructs you to arrive 5 minutes later than your ETA in your flight plan.
+        Given the following conditions, what was the ground speed (GS) prior to the ATC instruction?Altitude: FL100
         ISA: +10 
         CAS: 137 kt 
         Headwind Component (HWC): 20 kt
@@ -10816,12 +10953,14 @@
   templates:
     - type: simple
       question: |-
-        An aircraft follows a radial to a VOR/DME station. Given the following information:
+        An aircraft follows a radial to a VOR/DME station.
+        Given the following information:
 
         - At 10:00 the DME reads {{dme0}} NM
         - {{dt}} minutes later the DME reads {{dme1}} NM
 
-        What is the estimated time overhead the VOR/DME station? Give the answer as hh:mm.
+        What is the estimated time overhead the VOR/DME station?
+        Give the answer as hh:mm.
       explanation: |-
         When the aircraft flies straight towards the station, the DME distance falls at a steady rate. The rate is found from the two readings, and the distance still to go is divided by that rate to give the time left.
 
@@ -10987,7 +11126,11 @@
     - 061.01.05.04.07
   templates:
     - type: simple
-      question: "At 1000 your position is on the 310 radial at 40 nm from a VOR.\rAt 1015 your position from the same VOR is on the 040 radial, also at 40nm.\rWhat has been your magnetic track and groundspeed."
+      question: |-
+        At 1000 your position is on the 310 radial at 40 nm from a VOR.
+        At 1015 your position from the same VOR is on the 040 radial, also at 40nm.
+
+        What has been your magnetic track and groundspeed.
       explanation: ""
       presets:
         - correctAnswers:
@@ -11166,7 +11309,8 @@
         - Distance from the top of descent to the initial approach fix (IAF): {{dist}} NM
         - Level-off altitude at the IAF: {{alt_lo}} ft
 
-        What descent gradient (%) is required? Use 1 NM = 6 000 ft.
+        What descent gradient (%) is required?
+        Use 1 NM = 6 000 ft.
       explanation: |-
         The gradient is the height lost for every distance flown, shown as a percentage. A 6 % gradient loses 6 ft for every 100 ft flown. The distance is first changed into feet using 1 NM = 6 000 ft.
 
@@ -11244,7 +11388,10 @@
     - 061.01.05.06.01
   templates:
     - type: simple
-      question: The outer marker of an ILS with a 3° glide slope is located 4.6 NM from the threshold. Assuming a glide slope height of 50 ft above the threshold, the approximate height of an aircraft passing the outer marker is…
+      question: |-
+        The outer marker of an ILS with a 3° glide slope is located 4.6 NM from the threshold.
+
+        Assuming a glide slope height of 50 ft above the threshold, the approximate height of an aircraft passing the outer marker is…
       explanation: ""
       presets:
         - correctAnswers:
@@ -11266,7 +11413,10 @@
     - 061.01.05.06.01
   templates:
     - type: simple
-      question: An aircraft commences to descent from a Top of Descent at 35 000 ft and 75 NM from the Initial Approach Fix, at which it has to level-off at 7 500 feet altitude. What descent angle (º) is required to achieved the forementioned requirements?
+      question: |-
+        An aircraft commences to descent from a Top of Descent at 35 000 ft and 75 NM from the Initial Approach Fix, at which it has to level-off at 7 500 feet altitude.
+
+        What descent angle (º) is required to achieved the forementioned requirements?
       explanation: ""
       presets:
         - correctAnswers:
@@ -11391,7 +11541,11 @@
             - text: 1450 ft/min
             - text: 1750 ft/min
     - type: simple
-      question: An aircraft descends from FL250 to FL100. The rate of descent is 1 000 ft/min and the groundspeed is 360 kt. What distance will be covered during descent?
+      question: |-
+        An aircraft descends from FL250 to FL100.
+        The rate of descent is 1 000 ft/min and the groundspeed is 360 kt.
+
+        What distance will be covered during descent?
       explanation: ""
       presets:
         - correctAnswers:
@@ -11414,7 +11568,8 @@
   templates:
     - type: simple
       question: |-
-        A descending aircraft flies in a straight line towards a DME station. The data is:
+        A descending aircraft flies in a straight line towards a DME station.
+        The data is:
 
         - At DME {{dme_hi}} NM the altitude is {{alt_hi}} ft
         - At DME {{dme_lo}} NM the altitude is {{alt_lo}} ft
@@ -11499,7 +11654,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft must start its descent so that it crosses a VOR at a set altitude. Given the following information:
+        An aircraft must start its descent so that it crosses a VOR at a set altitude.
+        Given the following information:
 
         - Altitude at the start of descent: {{h0}} ft
         - Distance to the VOR at the start of descent: {{dist}} NM
@@ -11593,7 +11749,8 @@
         - Slope: {{slope}} %
         - Groundspeed: {{gs}} kt
 
-        What is the approximate rate of descent in ft/min? Use 1 NM = 6 000 ft.
+        What is the approximate rate of descent in ft/min?
+        Use 1 NM = 6 000 ft.
       explanation: |-
         At 1 kt the aircraft covers 1 NM every hour, which is 100 ft of ground every minute when 1 NM = 6 000 ft. On a slope of 1 %, you lose 1 ft for every 100 ft of ground, so the rate of descent in feet per minute is the groundspeed multiplied by the slope in per cent.
 
@@ -11669,7 +11826,8 @@
   templates:
     - type: simple
       question: |-
-        Given the following information, what is the rate of descent (ROD) for the final approach segment of the destination airport? Round the answer to the nearest 100 ft/min.
+        Given the following information, what is the rate of descent (ROD) for the final approach segment of the destination airport?
+        Round the answer to the nearest 100 ft/min.
 
         - Glide path angle: {{angle}}°
         - TAS: {{tas}} kt
@@ -12191,7 +12349,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft following a standard instrument departure must climb with a minimum gradient. Calculate the minimum vertical speed needed to meet it, given:
+        An aircraft following a standard instrument departure must climb with a minimum gradient.
+
+        Calculate the minimum vertical speed needed to meet it, given:
 
         - Minimum climb gradient: {{grad}} %
         - Average TAS: {{tas}} kt
@@ -12378,7 +12538,10 @@
     - 061.01.05.06.03
   templates:
     - type: simple
-      question: An aircraft following a standard instrument departure procedure, which requires a minimum climb gradient of 6%, climbs with an average TAS of 190 kt and experiences a headwind component of 15 kt. What is the minimum vertical speed (ft/min) required to comply with the minimum climb gradient requirements?
+      question: |-
+        An aircraft following a standard instrument departure procedure, which requires a minimum climb gradient of 6%, climbs with an average TAS of 190 kt and experiences a headwind component of 15 kt.
+
+        What is the minimum vertical speed (ft/min) required to comply with the minimum climb gradient requirements?
       explanation: ""
       presets:
         - correctAnswers:
@@ -12396,7 +12559,7 @@
     - BGS-611472
     - BGS-611663
   annexes:
-    - id: ALND
+    - id: QBQCE-ALND
       annexId: ALND
   learningObjectiveIds:
     - 061.01.06.01.01
@@ -12406,6 +12569,8 @@
         Refer to figure.
 
         What result of the sum of the vector A and B?
+
+        ![Figure](annex:QBQCE-ALND:md)
       explanation: ""
       presets:
         - correctAnswers:
@@ -12559,7 +12724,8 @@
         VAR = 11°E   
         TAS = 275 kt
 
-        Aircraft flies 48 NM in 10 MIN. Calculate the true W/V °?
+        Aircraft flies 48 NM in 10 MIN.
+        Calculate the true W/V °?
       explanation: ""
       presets:
         - correctAnswers:
@@ -12638,7 +12804,8 @@
 
 
 
-        The aircraft flies 57 NM in 15 min. Calculate the W/V in (T)...
+        The aircraft flies 57 NM in 15 min.
+        Calculate the W/V in (T)...
       explanation: ""
       presets:
         - correctAnswers:
@@ -12789,7 +12956,12 @@
     - 061.01.06.02.01
   templates:
     - type: simple
-      question: An aircraft tracks radial 200 inbound to a VOR station with a Magnetic Heading (MH) of 010°. After being overhead the VOR station the aircraft tracks radial 090 outbound with a MH of 080°. The TAS is 240 kt and the magnetic variation in the area is 5°W. What is the wind vector (T)?
+      question: |-
+        An aircraft tracks radial 200 inbound to a VOR station with a Magnetic Heading (MH) of 010°.
+        After being overhead the VOR station the aircraft tracks radial 090 outbound with a MH of 080°.
+        The TAS is 240 kt and the magnetic variation in the area is 5°W.
+
+        What is the wind vector (T)?
       explanation: ""
       presets:
         - correctAnswers:
@@ -13283,7 +13455,8 @@
   templates:
     - type: simple
       question: |-
-        Using mental dead reckoning, determine the true heading and the ground speed. Given:
+        Using mental dead reckoning, determine the true heading and the ground speed.
+        Given:
 
         Track: 260º(T)   
          TAS: 270 kt   
@@ -13493,7 +13666,8 @@
   templates:
     - type: simple
       question: |-
-        Determine the Wind Velocity (ºT), assuming ISA conditions. Given:
+        Determine the Wind Velocity (ºT), assuming ISA conditions.
+        Given:
 
         Cruising level: FL410   
         Magnetic heading: 130°   
@@ -13577,9 +13751,11 @@
             - text: 156°/20 kt
     - type: simple
       question: |-
-        Considering the following data, calculate the average wind direction and speed W/V. Maintaining a true heading of 052°, an aircraft overflies two fixes 34 NM apart from each other.
+        Considering the following data, calculate the average wind direction and speed W/V.
+        Maintaining a true heading of 052°, an aircraft overflies two fixes 34 NM apart from each other.
 
-        Average true direction from the first fix to the second one: 047° TAS of 130 kt is maintained. Time to fly between the two fixes: 13 minutes.
+        Average true direction from the first fix to the second one: 047° TAS of 130 kt is maintained.
+        Time to fly between the two fixes: 13 minutes.
       explanation: ""
       presets:
         - correctAnswers:
@@ -13589,7 +13765,11 @@
             - text: 246°/28 kt
             - text: 259°/30 kt
     - type: simple
-      question: An aircraft is maintaining a true heading of 052° and overflies two fixes 34 NM apart from each other 13minutes apart. The average true direction from the first fix to the second fix is 047° and the TAS of the aircraft is 130 kts. Calculate the average wind (W/V)
+      question: |-
+        An aircraft is maintaining a true heading of 052° and overflies two fixes 34 NM apart from each other 13minutes apart.
+        The average true direction from the first fix to the second fix is 047° and the TAS of the aircraft is 130 kts.
+
+        Calculate the average wind (W/V)
       explanation: ""
       presets:
         - correctAnswers:
@@ -13668,19 +13848,23 @@
     - ATPLQ-613619
     - AVEXAM-70826
     - BGS-611456
-  annexes: []
+  annexes:
+    - id: QNEFI-AOVK
+      annexId: AOVK
   learningObjectiveIds:
     - 061.01.07.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
         At 10:07 you make a note of your position (shown on the image) over the intersection of highways A3 and A92 (N48°49.0', E012°56.3"). Consider the DR positions DR-1 to DR-4 shown on the image. Given the following information, determine your DR position at 10:19.
 
-        TAS: 107 kt   
-         Wind: 110°/35 kt   
+        TAS: 107 kt
+         Wind: 110°/35 kt
          True heading: 130°
+
+        ![Dead reckoning positions near Deggendorf](annex:QNEFI-AOVK:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -13700,17 +13884,26 @@
     - AVEXAM-18942
     - AVEXAM-81107
     - BGS-611296
-  annexes: []
+  annexes:
+    - id: QTGGD-AOVK
+      annexId: AOVK
   learningObjectiveIds:
     - 061.01.07.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figure. At 10:07 you make a note of your position over the intersection of highways A3 and A92 (N48°49.0', E012°56.3'). Consider the DR positions DR-5 to DR-8 shown on the annex. Given the following information, determine your DR position at 10:19.
+        Refer to Figure.
+
+        At 10:07 you make a note of your position over the intersection of highways A3 and A92 (N48°49.0', E012°56.3').
+        Consider the DR positions DR-5 to DR-8 shown on the annex.
+
+        Given the following information, determine your DR position at 10:19.
 
         - TAS: 120 kt
         - Wind: 075°/40 kt
         - True heading: 085°
+
+        ![Dead reckoning positions near Deggendorf](annex:QTGGD-AOVK:sm)
       explanation: |-
         Dead reckoning moves the start position along the track made good, by the distance flown in the time elapsed. The track and ground speed come from the heading, the TAS and the wind.
 
@@ -13734,12 +13927,18 @@
             - text: DR-5 (N48°50.3', E013°12.0')
     - type: simple
       question: |-
+        Refer to Figure.
+
         Refer to figure or to the ED-4 chart from the Jeppesen GSPRM 2017.
-        At 10:07 you make a note of your position over the intersection of highways A3 and A92 (N48°49.0' E012°56.3'). Consider the DR positions DR-5 to DR-8 shown on the annex. Given the following information, determine your DR position at 10:16.Compass Heading: 084° 
-        Deviation: -3° 
-        Variation: 3°E 
-        Wind: Nil 
+        At 10:07 you make a note of your position over the intersection of highways A3 and A92 (N48°49.0' E012°56.3').
+        Consider the DR positions DR-5 to DR-8 shown on the annex.
+        Given the following information, determine your DR position at 10:16.Compass Heading: 084°
+        Deviation: -3°
+        Variation: 3°E
+        Wind: Nil
         GS: 104 kt
+
+        ![Dead reckoning positions near Deggendorf](annex:QTGGD-AOVK:sm)
       explanation: ""
       presets:
         - correctAnswers:
@@ -13789,7 +13988,11 @@
             - text: 1, 2 and 3
             - text: 1, 2 and 4
     - type: simple
-      question: Consider the following factors that determine the accuracy of a DR position: 1.  The flight time since the last position update.2.  The accuracy of the forecasted wind.3.  The accuracy of the TAS.4.  The accuracy of the steered heading. Using the list which of the above statements are correct ?
+      question: |-
+        Consider the following factors that determine the accuracy of a DR position: 1.
+        The flight time since the last position update.2.  The accuracy of the forecasted wind.3.  The accuracy of the TAS.4.  The accuracy of the steered heading.
+
+        Using the list which of the above statements are correct ?
       explanation: ""
       presets:
         - correctAnswers:
@@ -13972,7 +14175,8 @@
     - type: simple
       question: |-
         Calculate the average TAS for a climb from FL50 to FL170. 
-        The climb is performed with a constant CAS of 150 kt. OAT: ISA-20° C.
+        The climb is performed with a constant CAS of 150 kt.
+        OAT: ISA-20° C.
       explanation: ""
       presets:
         - correctAnswers:
@@ -14031,7 +14235,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft descends from FL{{top}} to FL{{bottom}} for the final approach. Calculate the average TAS during the descent, given:
+        An aircraft descends from FL{{top}} to FL{{bottom}} for the final approach.
+        Calculate the average TAS during the descent, given:
 
         - CAS: {{cas}} kt
         - Temperature: ISA {{dev}} °C
@@ -14113,7 +14318,10 @@
             - text: 142 kt
             - text: 159 kt
     - type: simple
-      question: An aircraft descends from its cruising level, FL320, to FL40 for commencing an approach. Calculate the average TAS during descent when CAS = 230 kts and OAT = ISA +10°C
+      question: |-
+        An aircraft descends from its cruising level, FL320, to FL40 for commencing an approach.
+
+        Calculate the average TAS during descent when CAS = 230 kts and OAT = ISA +10°C
       explanation: ""
       presets:
         - correctAnswers:
@@ -14166,9 +14374,12 @@
   templates:
     - type: simple
       question: |-
-        An aircraft will climb from an airport at an elevation of 3000 ft to a cruising altitude of 30 000 ft. Given the following information, which wind vector should be used to plan the climb?
+        An aircraft will climb from an airport at an elevation of 3000 ft to a cruising altitude of 30 000 ft.
 
-        The reported surface wind is 200º/22 kt. Both temperature and pressure are ISA.   
+        Given the following information, which wind vector should be used to plan the climb?
+
+        The reported surface wind is 200º/22 kt.
+        Both temperature and pressure are ISA.   
          The upper winds are:
 
         FL050: 210º/25 kt   
@@ -14201,8 +14412,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft is climbing from an airport at Mean Sea Level to an altitude of 21 000 ft.   
-         Determine the wind vector which should be used to plan the climb, given:
+        An aircraft is climbing from an airport at Mean Sea Level to an altitude of 21 000 ft.
+
+        Determine the wind vector which should be used to plan the climb, given:
 
         The reported surface wind is 030°/15 kt and it is in ISA conditions.   
          The upper winds are:   
@@ -14267,7 +14479,9 @@
   templates:
     - type: simple
       question: |-
-        A pilot is cruising at FL310, where the wind is 250°/60 kt. Forecast winds for the area of descent are listed below. The pilot plans to arrive at the initial approach fix at 3 000 feet.
+        A pilot is cruising at FL310, where the wind is 250°/60 kt.
+        Forecast winds for the area of descent are listed below.
+        The pilot plans to arrive at the initial approach fix at 3 000 feet.
 
         FL240: 270°/40 kt,   
          FL180: 300°/20 kt,   
@@ -14334,7 +14548,9 @@
             - text: 175°/30 kt
             - text: 200°/25 kt
     - type: simple
-      question: "For calculating the average ground speed during a descent from FL180 to FL80, which wind vector should a pilot use in their navigation log? The wind vectors are: FL50 - 250°/25 kt, FL100 - 250°/35 kt, FL180 - 280°/40 kt, and FL240 - 300°/80 kt."
+      question: |-
+        For calculating the average ground speed during a descent from FL180 to FL80, which wind vector should a pilot use in their navigation log?
+        The wind vectors are: FL50 - 250°/25 kt, FL100 - 250°/35 kt, FL180 - 280°/40 kt, and FL240 - 300°/80 kt.
       explanation: ""
       presets:
         - correctAnswers:
@@ -14345,7 +14561,8 @@
             - text: 270°/40 kt
     - type: simple
       question: |-
-        What is the wind vector that should be used to plan the average ground speed for a descent from FL180 to FL80? The following wind vectors are given.
+        What is the wind vector that should be used to plan the average ground speed for a descent from FL180 to FL80?
+        The following wind vectors are given.
 
         FL50 W/V: 250°/25 kt
 
@@ -14510,7 +14727,9 @@
   templates:
     - type: simple
       question: |-
-        An aircraft descends from FL180 to ground level with a constant TAS of {{tas}} kt. The TT in descent is {{tt}}°. The W/V at various flight levels in the area are given below.
+        An aircraft descends from FL180 to ground level with a constant TAS of {{tas}} kt.
+        The TT in descent is {{tt}}°.
+        The W/V at various flight levels in the area are given below.
 
         | FL | W/V |
         | --- | --- |
@@ -14909,7 +15128,8 @@
   templates:
     - type: simple
       question: |-
-        An aircraft climbs from pressure altitude {{start_pa}} ft to FL{{top_fl}}. The average conditions during the climb are:
+        An aircraft climbs from pressure altitude {{start_pa}} ft to FL{{top_fl}}.
+        The average conditions during the climb are:
 
         - TAS: {{tas}} kt
         - Headwind component: {{hw}} kt
@@ -15120,7 +15340,8 @@
   templates:
     - type: simple
       question: |-
-        You are on a VFR flight and the traffic circuit altitude of your destination has to be established {{extra}} NM before reaching the aerodrome. Given:
+        You are on a VFR flight and the traffic circuit altitude of your destination has to be established {{extra}} NM before reaching the aerodrome.
+        Given:
 
         - Ground speed: {{gs}} kt
         - Cruising altitude: {{alt1}} ft AMSL
@@ -15333,7 +15554,8 @@
         - Rate of climb: {{roc}} ft/min
         - Top of climb: FL{{top_fl}}
 
-        At what distance from the airport is the top of climb reached? Give the answer in NM.
+        At what distance from the airport is the top of climb reached?
+        Give the answer in NM.
       explanation: |-
         The distance is the ground speed multiplied by the time needed to climb. The time is the altitude gained divided by the rate of climb. The starting altitude must be the pressure altitude of the airport, which is its elevation corrected for the QNH: 30 ft for each hPa the QNH differs from the standard 1013 hPa. The headwind reduces the ground speed.
 
@@ -15414,12 +15636,14 @@
   templates:
     - type: simple
       question: |-
-        An aircraft is on the direct track to VOR 'X', {{dist}} NM away, at a groundspeed of {{gs}} kt. It is at {{alt_from}} ft at {{time_h}}:{{time_m}}, and it must cross VOR 'X' at {{alt_to}} ft.
+        An aircraft is on the direct track to VOR 'X', {{dist}} NM away, at a groundspeed of {{gs}} kt.
+        It is at {{alt_from}} ft at {{time_h}}:{{time_m}}, and it must cross VOR 'X' at {{alt_to}} ft.
 
         - Mean rate of descent: {{rod}} ft/min
         - Mean groundspeed during the descent: {{gs_desc}} kt
 
-        What is the latest time to commence descent? Give the answer as hh:mm.
+        What is the latest time to commence descent?
+        Give the answer as hh:mm.
       explanation: |-
         The aircraft must start its descent early enough to lose the height before it reaches the VOR. During the descent it still covers some distance at the descent groundspeed. The rest of the distance to the VOR is flown at the cruise groundspeed, and the time for it is added to the present time.
 
@@ -15705,7 +15929,8 @@
         - TAS: {{tas}} kt
         - Groundspeed: {{gs}} kt
 
-        What is the rate of descent, in ft/min? Round the answer to the nearest 10 ft/min.
+        What is the rate of descent, in ft/min?
+        Round the answer to the nearest 10 ft/min.
       explanation: |-
         The rate of descent is the height lost divided by the time taken. The two DME readings give the distance flown between the two points. Dividing that distance by the groundspeed gives the time in hours, which is then converted to minutes. The TAS is not needed, because the time is taken over the ground.
 
