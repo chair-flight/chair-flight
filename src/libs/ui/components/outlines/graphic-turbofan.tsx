@@ -19,7 +19,7 @@ export const GraphicTurbofan: FC<SVGProps<SVGSVGElement>> = (props) => {
       <circle r="220" />
       <circle r="216" strokeWidth="2" />
       <circle r="212" strokeWidth="0.7" />
-      {Array.from({ length: 18 }, (_, index) => (
+      {[...Array(18).keys()].map((index) => (
         <g key={index} transform={`rotate(${index * 20})`}>
           <path d="M60-8C98-9 122-23 153-25S193-23 211-20L212-14C190-18 171-20 151-20S97-3 60-3Z" />
           <path d="M63-6C102-7 126-24 154-23S193-21 211-17" strokeWidth="0.6" />

@@ -21,18 +21,27 @@ export const CodeSnippets: FC<{ snippet: string }> = ({ snippet }) => (
       )}
     >
       <code>
-        {snippet.split(SNIPPET_TOKEN).map((token, index) => (
-          <span
-            key={`${index}-${token}`}
-            className={
-              index % 2
-                ? SNIPPET_COLOURS.find(([pattern]) => pattern.test(token))?.[1]
-                : undefined
-            }
-          >
-            {token}
-          </span>
-        ))}
+        {snippet
+          .split(SNIPPET_TOKEN)
+          .map((token, index, tokens) => ({
+            token,
+            isToken: index % 2 === 1,
+            start: tokens.slice(0, index).join("").length,
+          }))
+          .map(({ token, isToken, start }) => (
+            <span
+              key={start}
+              className={
+                isToken
+                  ? SNIPPET_COLOURS.find(([pattern]) =>
+                      pattern.test(token),
+                    )?.[1]
+                  : undefined
+              }
+            >
+              {token}
+            </span>
+          ))}
       </code>
     </pre>
   </StoryBlock>

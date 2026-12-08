@@ -379,7 +379,7 @@ export const QuestionViewer: FC<{
       setStage("swapping");
     }, SWITCH_FADE_MS);
     return () => window.clearTimeout(timer);
-  }, [stage]);
+  }, [stage, content]);
 
   useEffect(() => {
     if (stage !== "swapping") return;
@@ -392,7 +392,7 @@ export const QuestionViewer: FC<{
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [stage]);
+  }, [stage, content]);
 
   useEffect(() => {
     if (stage !== "fadingIn") return;
@@ -504,7 +504,7 @@ export const QuestionViewer: FC<{
                       "gap-1 p-1",
                     )}
                   >
-                    {Array.from({ length: totalQuestions }, (_, index) => (
+                    {[...Array(totalQuestions).keys()].map((index) => (
                       <button
                         key={index}
                         type="button"

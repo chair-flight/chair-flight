@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getRandomId } from "../../libs/base/random";
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
@@ -330,9 +330,15 @@ export const useQuestionsViewer = (
     setQuestionIndex(findQuestionIndex(questions, initialQuestionId));
   }, [questions, initialQuestionId, initialVariants]);
 
+  const { close: closeAnnexModal } = annexModal;
+
+  const closedForQuestionIndex = useRef(questionIndex);
+
   useEffect(() => {
-    annexModal.close();
-  }, [questionIndex, annexModal.close]);
+    if (closedForQuestionIndex.current === questionIndex) return;
+    closedForQuestionIndex.current = questionIndex;
+    closeAnnexModal();
+  }, [questionIndex, closeAnnexModal]);
 
   useKeyboardShortcuts(shortcuts);
 

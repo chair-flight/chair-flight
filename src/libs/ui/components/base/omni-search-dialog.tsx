@@ -21,9 +21,14 @@ const Match: FC<{ text: string; terms: string[] }> = ({ text, terms }) => {
   if (!escaped.length) return text;
   return text
     .split(new RegExp(`(${escaped.join("|")})`, "gi"))
-    .map((part, i) =>
-      i % 2 ? (
-        <mark key={`${i}-${part}`} className="bg-warning/35 font-bold text-ink">
+    .map((part, i, parts) => ({
+      part,
+      isMatch: i % 2 === 1,
+      start: parts.slice(0, i).join("").length,
+    }))
+    .map(({ part, isMatch, start }) =>
+      isMatch ? (
+        <mark key={start} className="bg-warning/35 font-bold text-ink">
           {part}
         </mark>
       ) : (

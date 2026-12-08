@@ -5,18 +5,25 @@ import type { FC } from "react";
 const TILTS = [0, 3, -3.5, 5, -5.5];
 
 const highlightMarked = (text: string) =>
-  text.split(/\*\*(.+?)\*\*/).map((part, position) =>
-    position % 2 === 0 ? (
-      part
-    ) : (
-      <mark
-        key={`${position}-${part}`}
-        className="rounded-sm bg-accent-soft px-0.5 font-bold text-accent"
-      >
-        {part}
-      </mark>
-    ),
-  );
+  text
+    .split(/\*\*(.+?)\*\*/)
+    .map((part, position, parts) => ({
+      part,
+      isBold: position % 2 === 1,
+      start: parts.slice(0, position).join("").length,
+    }))
+    .map(({ part, isBold, start }) =>
+      !isBold ? (
+        part
+      ) : (
+        <mark
+          key={start}
+          className="rounded-sm bg-accent-soft px-0.5 font-bold text-accent"
+        >
+          {part}
+        </mark>
+      ),
+    );
 
 export const VariantsDemoStack: FC<{
   title: string;

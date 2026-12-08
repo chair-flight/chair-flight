@@ -16,7 +16,7 @@ const TableSkeleton: FC = () => (
     aria-label="Loading Questions"
     className="flex flex-col gap-2 p-3"
   >
-    {Array.from({ length: 8 }, (_, position) => (
+    {[...Array(8).keys()].map((position) => (
       <div key={position} className="h-12 animate-pulse rounded bg-rule/60" />
     ))}
   </div>

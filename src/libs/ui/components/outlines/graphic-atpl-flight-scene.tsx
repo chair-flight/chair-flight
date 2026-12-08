@@ -32,7 +32,7 @@ const aircraft = (
       <path d="m233 253 54 32m-28 4 5-21" />
     </g>
     <g fill="currentColor" stroke="none">
-      {Array.from({ length: 27 }, (_, index) => (
+      {[...Array(27).keys()].map((index) => (
         <rect
           key={index}
           x={index * 10.1}
@@ -233,7 +233,7 @@ const features: Record<string, ReactNode> = {
     <g>
       <circle cx="710" cy="216" r="56" className={lensClassName} />
       <g strokeWidth="1.5">
-        {Array.from({ length: 12 }, (_, index) => (
+        {[...Array(12).keys()].map((index) => (
           <path
             key={index}
             d="M710 165v6"

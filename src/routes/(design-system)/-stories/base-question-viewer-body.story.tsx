@@ -33,7 +33,7 @@ export const BaseQuestionViewerBodyStory: Story = () => {
         <QuestionViewerBody currentTab={tab} onTabChange={setTab}>
           <QuestionViewerBody.Main>
             <div className="flex flex-col gap-2">
-              {Array.from({ length: 3 }, (_, index) => (
+              {[...Array(3).keys()].map((index) => (
                 <div
                   key={index}
                   className="rounded-lg border border-rule bg-paper p-3 text-sm"

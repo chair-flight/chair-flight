@@ -28,6 +28,7 @@ const renderNode = (
         key={key}
         data-math-block
         className="my-3 *:mx-auto *:w-max"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: math is rendered to trusted HTML at parse time
         dangerouslySetInnerHTML={{ __html: node.html ?? "" }}
       />
     );
@@ -35,6 +36,7 @@ const renderNode = (
 
   if (node.tag === "raw") {
     return (
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: raw markdown HTML is rendered as written
       <span key={key} dangerouslySetInnerHTML={{ __html: node.html ?? "" }} />
     );
   }
@@ -153,7 +155,7 @@ export const Markdown: FC<{
     const observer = new ResizeObserver(fitMath);
     for (const block of blocks) observer.observe(block);
     return () => observer.disconnect();
-  }, [children]);
+  });
 
   return (
     <div

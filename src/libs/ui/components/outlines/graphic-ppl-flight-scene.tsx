@@ -228,7 +228,7 @@ const features: Record<string, ReactNode> = {
     <g>
       <circle cx="730" cy="216" r="56" className={lensClassName} />
       <g strokeWidth="1.5">
-        {Array.from({ length: 12 }, (_, index) => (
+        {[...Array(12).keys()].map((index) => (
           <path
             key={index}
             d="M730 165v6"

@@ -58,6 +58,24 @@ const PARENT_HEIGHT = 32;
 const LEAF_HEIGHT_ESTIMATE = 56;
 const MOBILE_ID_INDENT_REM = 0.375;
 const DESKTOP_ID_INDENT_REM = 0.5;
+const SKELETON_ROWS = [
+  { id: 0, depth: 0 },
+  { id: 1, depth: 1 },
+  { id: 2, depth: 2 },
+  { id: 3, depth: 2 },
+  { id: 4, depth: 2 },
+  { id: 5, depth: 1 },
+  { id: 6, depth: 2 },
+  { id: 7, depth: 2 },
+  { id: 8, depth: 3 },
+  { id: 9, depth: 3 },
+  { id: 10, depth: 2 },
+  { id: 11, depth: 1 },
+  { id: 12, depth: 2 },
+  { id: 13, depth: 2 },
+  { id: 14, depth: 0 },
+  { id: 15, depth: 1 },
+];
 const GRID_COLUMNS =
   "grid grid-cols-[var(--lo-id-width,10.5rem)_minmax(0,1fr)_5.5rem_5rem]";
 
@@ -178,8 +196,8 @@ const TableSkeleton: FC = () => (
         ),
       )}
     </div>
-    {[0, 1, 2, 2, 2, 1, 2, 2, 3, 3, 2, 1, 2, 2, 0, 1].map((depth, index) => (
-      <div key={index} className={cn(GRID_COLUMNS, "h-12 animate-pulse")}>
+    {SKELETON_ROWS.map(({ id, depth }) => (
+      <div key={id} className={cn(GRID_COLUMNS, "h-12 animate-pulse")}>
         <div
           className="flex items-center border-b border-rule"
           style={{ marginLeft: `${0.5 + depth * DESKTOP_ID_INDENT_REM}rem` }}
@@ -189,7 +207,7 @@ const TableSkeleton: FC = () => (
         <div className="flex items-center border-b border-rule pr-4">
           <div
             className="h-3 rounded bg-rule"
-            style={{ width: `${40 + ((index * 17) % 50)}%` }}
+            style={{ width: `${40 + ((id * 17) % 50)}%` }}
           />
         </div>
         <div className="flex items-center border-b border-rule">
@@ -466,13 +484,17 @@ export const LearningObjectivesTable: FC<{
     "mod+k mod+4": () => foldToLevel(4),
   });
 
+  const scrolledFilterKey = useRef(filterKey);
+
   useEffect(() => {
+    if (scrolledFilterKey.current === filterKey) return;
+    scrolledFilterKey.current = filterKey;
     scrollRef.current?.scrollTo({ top: 0 });
   }, [filterKey]);
 
   useEffect(() => {
     const scroller = scrollRef.current;
-    if (!scroller) return;
+    if (!scroller || loading) return;
 
     const showOnHover = (event: PointerEvent) => {
       if (event.pointerType === "mouse") {
