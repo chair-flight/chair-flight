@@ -45,16 +45,11 @@ const HomePage: FC = () => {
   const data = Route.useLoaderData();
 
   return (
-    <div className="isolate [html:has(&)]:overscroll-y-none">
-      <PageHeader
-        showGithubLink
-        showOmniSearchButton
-        showThemeButton
-        className="fixed top-0 left-0 right-0 z-10"
-      />
+    <div className="isolate">
+      <PageHeader showGithubLink showOmniSearchButton showThemeButton />
       <main
         className={cn(
-          "fixed inset-0 isolate flex flex-col pb-16.5",
+          "relative isolate flex min-h-[calc(100svh-7.5rem)] flex-col",
           "bg-[radial-gradient(ellipse_at_5%_15%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_55%),radial-gradient(ellipse_at_95%_85%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%)]",
         )}
       >
@@ -68,7 +63,7 @@ const HomePage: FC = () => {
         <div className="relative flex flex-1 flex-col overflow-hidden">
           <div
             className={cn(
-              "pointer-events-none absolute inset-x-0 top-12 bottom-0 -z-1",
+              "pointer-events-none absolute inset-0 -z-1",
               "mx-auto max-w-6xl",
               "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
             )}
@@ -138,9 +133,9 @@ const HomePage: FC = () => {
           </div>
         </div>
       </main>
-      <footer className="pointer-events-none relative">
-        <div className="flex h-dvh flex-col justify-end">
-          <div className="pointer-events-auto border-t border-rule bg-paper">
+      <footer className="relative">
+        <div>
+          <div className="border-t border-rule bg-paper">
             <ul
               className={cn(
                 "mx-auto my-0 grid w-full max-w-6xl list-none grid-cols-3",
@@ -207,7 +202,7 @@ const HomePage: FC = () => {
             </ul>
           </div>
         </div>
-        <div className="pointer-events-auto bg-paper">
+        <div className="bg-paper">
           <div
             className={cn(
               "mx-auto w-full max-w-7xl px-2 sm:px-10",
