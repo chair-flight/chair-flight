@@ -17,13 +17,13 @@ export const ElementsQuestionAnnexViewerStory: Story = () => {
   return (
     <StoryBlock title="Viewer">
       <div className="flex h-[calc(100dvh-14rem)] min-h-80 flex-col gap-3">
-        <label className="flex w-fit items-center gap-2 text-sm text-ink">
-          <Checkbox
-            checked={editable}
-            onChange={(event) => setEditable(event.target.checked)}
-          />
+        <Checkbox
+          labelClassName="flex w-fit items-center gap-2 text-sm text-ink"
+          checked={editable}
+          onChange={(event) => setEditable(event.target.checked)}
+        >
           Editable
-        </label>
+        </Checkbox>
         <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-rule">
           <QuestionAnnexViewer
             href="/content/annexes/atpl-a/APIJ.svg"

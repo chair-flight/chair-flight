@@ -13,47 +13,49 @@ export const BaseCheckboxStory: Story = () => {
     <div className="grid gap-6">
       <StoryBlock title="States">
         <div className="grid gap-3">
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox />
+          <Checkbox labelClassName="flex items-center gap-2 text-sm">
             Unchecked
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox defaultChecked />
+          </Checkbox>
+          <Checkbox
+            labelClassName="flex items-center gap-2 text-sm"
+            defaultChecked
+          >
             Checked
-          </label>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox disabled defaultChecked />
+          </Checkbox>
+          <Checkbox
+            labelClassName="flex items-center gap-2 text-sm"
+            disabled
+            defaultChecked
+          >
             Disabled
-          </label>
+          </Checkbox>
         </div>
       </StoryBlock>
       <StoryBlock title="Indeterminate">
         <div className="grid gap-2">
-          <label className="flex items-center gap-2 text-sm font-semibold">
-            <Checkbox
-              checked={all}
-              indeterminate={!all && checked.length > 0}
-              onChange={() => setChecked(all ? [] : OPTIONS)}
-            />
+          <Checkbox
+            labelClassName="flex items-center gap-2 text-sm font-semibold"
+            checked={all}
+            indeterminate={!all && checked.length > 0}
+            onChange={() => setChecked(all ? [] : OPTIONS)}
+          >
             All subjects
-          </label>
+          </Checkbox>
           {OPTIONS.map((option) => (
-            <label
+            <Checkbox
               key={option}
-              className="flex items-center gap-2 pl-6 text-sm"
+              labelClassName="flex items-center gap-2 pl-6 text-sm"
+              checked={checked.includes(option)}
+              onChange={() =>
+                setChecked(
+                  checked.includes(option)
+                    ? checked.filter((value) => value !== option)
+                    : [...checked, option],
+                )
+              }
             >
-              <Checkbox
-                checked={checked.includes(option)}
-                onChange={() =>
-                  setChecked(
-                    checked.includes(option)
-                      ? checked.filter((value) => value !== option)
-                      : [...checked, option],
-                  )
-                }
-              />
               {option}
-            </label>
+            </Checkbox>
           ))}
         </div>
       </StoryBlock>

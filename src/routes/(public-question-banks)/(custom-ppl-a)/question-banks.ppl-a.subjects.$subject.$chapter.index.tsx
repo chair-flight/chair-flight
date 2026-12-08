@@ -161,35 +161,33 @@ const PplChapterPage: FC = () => {
               {tagFilters.map(({ tag, label, count }) => {
                 const active = selectedTags.includes(tag);
                 return (
-                  <label
+                  <Checkbox
                     key={tag}
-                    className={cn(
+                    labelClassName={cn(
                       "flex cursor-pointer items-center gap-2",
                       "has-disabled:cursor-default has-disabled:opacity-50",
                     )}
+                    checked={active}
+                    disabled={count === 0 && !active}
+                    onChange={() => toggleTag(tag)}
+                    className="disabled:cursor-default"
                   >
-                    <Checkbox
-                      checked={active}
-                      disabled={count === 0 && !active}
-                      onChange={() => toggleTag(tag)}
-                      className="disabled:cursor-default"
-                    />
                     with {label.toLowerCase()}
                     <span className="text-xs text-muted tabular-nums">
                       {count}
                     </span>
-                  </label>
+                  </Checkbox>
                 );
               })}
             </fieldset>
             <span aria-hidden className="h-4 w-px bg-rule-strong" />
-            <label className="flex cursor-pointer items-center gap-2">
-              <Checkbox
-                checked={showAnswers.isOpen}
-                onChange={showAnswers.toggle}
-              />
+            <Checkbox
+              labelClassName="flex cursor-pointer items-center gap-2"
+              checked={showAnswers.isOpen}
+              onChange={showAnswers.toggle}
+            >
               show answers
-            </label>
+            </Checkbox>
           </div>
           <div className="min-h-0 flex-1">
             <QuestionsTable

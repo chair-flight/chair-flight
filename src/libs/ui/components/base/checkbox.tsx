@@ -3,20 +3,35 @@ import { cn } from "../../utils/cn";
 import type { ComponentProps, FC } from "react";
 
 export const Checkbox: FC<
-  Omit<ComponentProps<"input">, "type"> & { indeterminate?: boolean }
-> = ({ indeterminate = false, className, ...props }) => {
+  Omit<ComponentProps<"input">, "type"> & {
+    indeterminate?: boolean;
+    labelClassName?: string;
+  }
+> = ({
+  indeterminate = false,
+  className,
+  labelClassName,
+  children,
+  ...props
+}) => {
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = indeterminate;
   }, [indeterminate]);
 
+  const inputProps = {
+    type: "checkbox" as const,
+    className: cn("size-4 flex-none cursor-pointer accent-accent", className),
+    ...props,
+  };
+
+  if (children === undefined) return <input ref={ref} {...inputProps} />;
+
   return (
-    <input
-      ref={ref}
-      type="checkbox"
-      className={cn("size-4 flex-none cursor-pointer accent-accent", className)}
-      {...props}
-    />
+    <label className={labelClassName}>
+      <input ref={ref} {...inputProps} />
+      {children}
+    </label>
   );
 };

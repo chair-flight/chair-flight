@@ -303,18 +303,21 @@ export const TestMaker: FC<{
           title="Learning objectives"
           className="min-h-0 flex-1"
           aside={
-            <label className="flex cursor-pointer items-center gap-2 text-xs">
+            <Checkbox
+              labelClassName={cn(
+                "flex cursor-pointer flex-row-reverse items-center gap-2",
+                "text-xs",
+              )}
+              checked={allSelected}
+              indeterminate={!allSelected && someSelected}
+              onChange={() =>
+                setLearningObjectiveIds(
+                  allSelected ? [] : chapters.map((chapter) => chapter.id),
+                )
+              }
+            >
               select all
-              <Checkbox
-                checked={allSelected}
-                indeterminate={!allSelected && someSelected}
-                onChange={() =>
-                  setLearningObjectiveIds(
-                    allSelected ? [] : chapters.map((chapter) => chapter.id),
-                  )
-                }
-              />
-            </label>
+            </Checkbox>
           }
         >
           <div className="min-h-0 flex-1 overflow-auto overscroll-contain">

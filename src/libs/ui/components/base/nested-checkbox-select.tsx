@@ -71,23 +71,21 @@ export const NestedCheckboxSelect: FC<{
                 open && "border-b border-rule-strong",
               )}
             >
-              <label
-                className={cn(
+              <Checkbox
+                labelClassName={cn(
                   "flex min-w-0 flex-1 cursor-pointer items-center gap-3 p-2",
                   "sm:p-2.5",
                 )}
+                checked={parentChecked}
+                indeterminate={indeterminate}
+                onChange={() => {
+                  const next = { ...valueMap, [parent.id]: !parentChecked };
+                  for (const child of parent.children) next[child.id] = false;
+                  onChange(toArray(next));
+                }}
               >
-                <Checkbox
-                  checked={parentChecked}
-                  indeterminate={indeterminate}
-                  onChange={() => {
-                    const next = { ...valueMap, [parent.id]: !parentChecked };
-                    for (const child of parent.children) next[child.id] = false;
-                    onChange(toArray(next));
-                  }}
-                />
                 <ItemLabel label={parent.label} subLabel={parent.subLabel} />
-              </label>
+              </Checkbox>
               <button
                 type="button"
                 aria-label={open ? "Collapse" : "Expand"}
@@ -112,39 +110,37 @@ export const NestedCheckboxSelect: FC<{
               parent.children.map((child) => {
                 const childChecked = valueMap[child.id] ?? parentChecked;
                 return (
-                  <label
+                  <Checkbox
                     key={child.id}
-                    className={cn(
+                    labelClassName={cn(
                       "flex cursor-pointer items-center gap-3 p-2 pl-6",
                       "sm:p-2.5 sm:pl-8",
                     )}
+                    checked={childChecked}
+                    onChange={() => {
+                      const next = { ...valueMap };
+                      if (parentChecked) {
+                        next[parent.id] = false;
+                        for (const sibling of parent.children) {
+                          next[sibling.id] = true;
+                        }
+                      }
+                      next[child.id] = !childChecked;
+                      if (parent.children.every((c) => !!next[c.id])) {
+                        next[parent.id] = true;
+                        for (const sibling of parent.children) {
+                          next[sibling.id] = false;
+                        }
+                      }
+                      onChange(toArray(next));
+                    }}
                   >
-                    <Checkbox
-                      checked={childChecked}
-                      onChange={() => {
-                        const next = { ...valueMap };
-                        if (parentChecked) {
-                          next[parent.id] = false;
-                          for (const sibling of parent.children) {
-                            next[sibling.id] = true;
-                          }
-                        }
-                        next[child.id] = !childChecked;
-                        if (parent.children.every((c) => !!next[c.id])) {
-                          next[parent.id] = true;
-                          for (const sibling of parent.children) {
-                            next[sibling.id] = false;
-                          }
-                        }
-                        onChange(toArray(next));
-                      }}
-                    />
                     <ItemLabel
                       indented
                       label={child.label}
                       subLabel={child.subLabel}
                     />
-                  </label>
+                  </Checkbox>
                 );
               })}
           </div>

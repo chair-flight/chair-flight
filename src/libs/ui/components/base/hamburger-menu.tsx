@@ -59,6 +59,9 @@ export const HamburgerMenu: FC<{
     >
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {entries.map((entry, index) => {
+          const previous = entries[index - 1];
+          const previousLabel =
+            previous && "label" in previous ? previous.label : "start";
           const className = cn(
             "flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2",
             "text-sm font-medium text-ink no-underline hover:text-accent",
@@ -70,7 +73,7 @@ export const HamburgerMenu: FC<{
 
           if (entry.type === "divider") {
             return (
-              <li key={`divider-${index}`}>
+              <li key={`divider-after-${previousLabel}`}>
                 <hr className="mx-3 my-1 border-0 border-t border-rule" />
               </li>
             );
@@ -78,7 +81,7 @@ export const HamburgerMenu: FC<{
 
           if (entry.type === "link") {
             return (
-              <li key={`label-${index}`}>
+              <li key={`${entry.type}-${entry.label}`}>
                 <Link
                   {...entry.link}
                   disabled={entry.disabled}
@@ -94,16 +97,16 @@ export const HamburgerMenu: FC<{
 
           if (entry.type === "checkbox") {
             return (
-              <li key={`label-${index}`}>
-                <label className={className}>
-                  <Checkbox
-                    checked={entry.checked}
-                    disabled={entry.disabled}
-                    onChange={entry.onChange}
-                    className="disabled:cursor-default"
-                  />
+              <li key={`${entry.type}-${entry.label}`}>
+                <Checkbox
+                  labelClassName={className}
+                  checked={entry.checked}
+                  disabled={entry.disabled}
+                  onChange={entry.onChange}
+                  className="disabled:cursor-default"
+                >
                   {entry.label}
-                </label>
+                </Checkbox>
               </li>
             );
           }
