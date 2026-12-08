@@ -34,8 +34,9 @@ const AnnexPage: FC = () => {
   const [drawings, setDrawings] = useState<Annotation[]>([]);
 
   return (
-    <main className="grid min-h-0 flex-1 place-items-center bg-canvas">
+    <main className="h-dvh bg-canvas">
       <QuestionAnnexViewer
+        className="size-full"
         href={annex.href}
         editable={search.editable}
         annotations={search.annotations}
@@ -47,7 +48,7 @@ const AnnexPage: FC = () => {
 };
 
 export const Route = createFileRoute(
-  "/(public-question-banks)/(common)/question-banks/$questionBank/annex/$annex",
+  "/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex",
 )({
   component: AnnexPage,
   validateSearch: z.object({

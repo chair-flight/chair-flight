@@ -28,11 +28,11 @@ import { Route as publicQuestionBankscustomAtplAQuestionBanksAtplALearningObject
 import { Route as publicQuestionBankscustomB737QuestionBanksB737IndexRouteImport } from './routes/(public-question-banks)/(custom-b737)/question-banks.b737.index'
 import { Route as publicQuestionBankscustomPplAQuestionBanksPplAIndexRouteImport } from './routes/(public-question-banks)/(custom-ppl-a)/question-banks.ppl-a.index'
 import { Route as publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRouteImport } from './routes/(public-question-banks)/(custom-ppl-a)/question-banks.ppl-a.learning-objectives'
-import { Route as publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank.annex.$annex'
 import { Route as publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank.questions.$question'
 import { Route as publicQuestionBankscommonQuestionBanksQuestionBankTestsIndexRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank.tests.index'
 import { Route as publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank.tests.$testId'
 import { Route as publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRouteImport } from './routes/(public-question-banks)/(common)/question-banks.$questionBank.tests.new'
+import { Route as publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport } from './routes/(public-question-banks)/(common)/question-banks_.$questionBank.annex.$annex'
 import { Route as publicQuestionBankscustomA320QuestionBanksA320ChaptersIndexRouteImport } from './routes/(public-question-banks)/(custom-a320)/question-banks.a320.chapters.index'
 import { Route as publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRouteImport } from './routes/(public-question-banks)/(custom-a320)/question-banks.a320.chapters.$chapter'
 import { Route as publicQuestionBankscustomAtplAQuestionBanksAtplASubjectsIndexRouteImport } from './routes/(public-question-banks)/(custom-atpl-a)/question-banks.atpl-a.subjects.index'
@@ -168,15 +168,6 @@ const publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRoute =
       getParentRoute: () => rootRouteImport,
     } as any,
   )
-const publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute =
-  publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport.update(
-    {
-      id: '/annex/$annex',
-      path: '/annex/$annex',
-      getParentRoute: () =>
-        publicQuestionBankscommonQuestionBanksQuestionBankRoute,
-    } as any,
-  )
 const publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute =
   publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRouteImport.update(
     {
@@ -211,6 +202,14 @@ const publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute =
     getParentRoute: () =>
       publicQuestionBankscommonQuestionBanksQuestionBankRoute,
   } as any)
+const publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute =
+  publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport.update(
+    {
+      id: '/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex',
+      path: '/question-banks/$questionBank/annex/$annex',
+      getParentRoute: () => rootRouteImport,
+    } as any,
+  )
 const publicQuestionBankscustomA320QuestionBanksA320ChaptersIndexRoute =
   publicQuestionBankscustomA320QuestionBanksA320ChaptersIndexRouteImport.update(
     {
@@ -405,10 +404,10 @@ export interface FileRoutesByFullPath {
   '/question-banks/atpl-a/': typeof publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRoute
   '/question-banks/b737/': typeof publicQuestionBankscustomB737QuestionBanksB737IndexRoute
   '/question-banks/ppl-a/': typeof publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute
-  '/question-banks/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/question-banks/$questionBank/questions/$question': typeof publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute
   '/question-banks/$questionBank/tests/$testId': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteWithChildren
   '/question-banks/$questionBank/tests/new': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute
+  '/question-banks/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/question-banks/a320/chapters/$chapter': typeof publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRouteWithChildren
   '/question-banks/b737/chapters/$chapter': typeof publicQuestionBankscustomB737QuestionBanksB737ChaptersChapterRouteWithChildren
   '/question-banks/$questionBank/tests/$testId/exam': typeof publicTestsQuestionBanksQuestionBankTestsTestIdExamRoute
@@ -452,10 +451,10 @@ export interface FileRoutesByTo {
   '/question-banks/atpl-a': typeof publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRoute
   '/question-banks/b737': typeof publicQuestionBankscustomB737QuestionBanksB737IndexRoute
   '/question-banks/ppl-a': typeof publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute
-  '/question-banks/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/question-banks/$questionBank/questions/$question': typeof publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute
   '/question-banks/$questionBank/tests/$testId': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteWithChildren
   '/question-banks/$questionBank/tests/new': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute
+  '/question-banks/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/question-banks/$questionBank/tests/$testId/exam': typeof publicTestsQuestionBanksQuestionBankTestsTestIdExamRoute
   '/question-banks/$questionBank/tests/$testId/study': typeof publicTestsQuestionBanksQuestionBankTestsTestIdStudyRoute
   '/question-banks/$questionBank/tests': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsIndexRoute
@@ -496,10 +495,10 @@ export interface FileRoutesById {
   '/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/': typeof publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRoute
   '/(public-question-banks)/(custom-b737)/question-banks/b737/': typeof publicQuestionBankscustomB737QuestionBanksB737IndexRoute
   '/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/': typeof publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute
-  '/(public-question-banks)/(common)/question-banks/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/(public-question-banks)/(common)/question-banks/$questionBank/questions/$question': typeof publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute
   '/(public-question-banks)/(common)/question-banks/$questionBank/tests/$testId': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteWithChildren
   '/(public-question-banks)/(common)/question-banks/$questionBank/tests/new': typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute
+  '/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex': typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   '/(public-question-banks)/(custom-a320)/question-banks/a320/chapters/$chapter': typeof publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRouteWithChildren
   '/(public-question-banks)/(custom-b737)/question-banks/b737/chapters/$chapter': typeof publicQuestionBankscustomB737QuestionBanksB737ChaptersChapterRouteWithChildren
   '/(public-tests)/question-banks/$questionBank/tests/$testId/exam': typeof publicTestsQuestionBanksQuestionBankTestsTestIdExamRoute
@@ -545,10 +544,10 @@ export interface FileRouteTypes {
     | '/question-banks/atpl-a/'
     | '/question-banks/b737/'
     | '/question-banks/ppl-a/'
-    | '/question-banks/$questionBank/annex/$annex'
     | '/question-banks/$questionBank/questions/$question'
     | '/question-banks/$questionBank/tests/$testId'
     | '/question-banks/$questionBank/tests/new'
+    | '/question-banks/$questionBank/annex/$annex'
     | '/question-banks/a320/chapters/$chapter'
     | '/question-banks/b737/chapters/$chapter'
     | '/question-banks/$questionBank/tests/$testId/exam'
@@ -592,10 +591,10 @@ export interface FileRouteTypes {
     | '/question-banks/atpl-a'
     | '/question-banks/b737'
     | '/question-banks/ppl-a'
-    | '/question-banks/$questionBank/annex/$annex'
     | '/question-banks/$questionBank/questions/$question'
     | '/question-banks/$questionBank/tests/$testId'
     | '/question-banks/$questionBank/tests/new'
+    | '/question-banks/$questionBank/annex/$annex'
     | '/question-banks/$questionBank/tests/$testId/exam'
     | '/question-banks/$questionBank/tests/$testId/study'
     | '/question-banks/$questionBank/tests'
@@ -635,10 +634,10 @@ export interface FileRouteTypes {
     | '/(public-question-banks)/(custom-atpl-a)/question-banks/atpl-a/'
     | '/(public-question-banks)/(custom-b737)/question-banks/b737/'
     | '/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/'
-    | '/(public-question-banks)/(common)/question-banks/$questionBank/annex/$annex'
     | '/(public-question-banks)/(common)/question-banks/$questionBank/questions/$question'
     | '/(public-question-banks)/(common)/question-banks/$questionBank/tests/$testId'
     | '/(public-question-banks)/(common)/question-banks/$questionBank/tests/new'
+    | '/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex'
     | '/(public-question-banks)/(custom-a320)/question-banks/a320/chapters/$chapter'
     | '/(public-question-banks)/(custom-b737)/question-banks/b737/chapters/$chapter'
     | '/(public-tests)/question-banks/$questionBank/tests/$testId/exam'
@@ -683,6 +682,7 @@ export interface RootRouteChildren {
   publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRoute: typeof publicQuestionBankscustomAtplAQuestionBanksAtplAIndexRoute
   publicQuestionBankscustomB737QuestionBanksB737IndexRoute: typeof publicQuestionBankscustomB737QuestionBanksB737IndexRoute
   publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute: typeof publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute
+  publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRoute: typeof publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRouteWithChildren
   publicQuestionBankscustomB737QuestionBanksB737ChaptersChapterRoute: typeof publicQuestionBankscustomB737QuestionBanksB737ChaptersChapterRouteWithChildren
   publicTestsQuestionBanksQuestionBankTestsTestIdExamRoute: typeof publicTestsQuestionBanksQuestionBankTestsTestIdExamRoute
@@ -832,13 +832,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicQuestionBankscustomPplAQuestionBanksPplALearningObjectivesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(public-question-banks)/(common)/question-banks/$questionBank/annex/$annex': {
-      id: '/(public-question-banks)/(common)/question-banks/$questionBank/annex/$annex'
-      path: '/annex/$annex'
-      fullPath: '/question-banks/$questionBank/annex/$annex'
-      preLoaderRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport
-      parentRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankRoute
-    }
     '/(public-question-banks)/(common)/question-banks/$questionBank/questions/$question': {
       id: '/(public-question-banks)/(common)/question-banks/$questionBank/questions/$question'
       path: '/questions/$question'
@@ -866,6 +859,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/question-banks/$questionBank/tests/new'
       preLoaderRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRouteImport
       parentRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankRoute
+    }
+    '/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex': {
+      id: '/(public-question-banks)/(common)/question-banks_/$questionBank/annex/$annex'
+      path: '/question-banks/$questionBank/annex/$annex'
+      fullPath: '/question-banks/$questionBank/annex/$annex'
+      preLoaderRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(public-question-banks)/(custom-a320)/question-banks/a320/chapters/': {
       id: '/(public-question-banks)/(custom-a320)/question-banks/a320/chapters/'
@@ -1033,7 +1033,6 @@ const publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteWithChil
   )
 
 interface publicQuestionBankscommonQuestionBanksQuestionBankRouteChildren {
-  publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute
   publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute
   publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRouteWithChildren
   publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute: typeof publicQuestionBankscommonQuestionBanksQuestionBankTestsNewRoute
@@ -1042,8 +1041,6 @@ interface publicQuestionBankscommonQuestionBanksQuestionBankRouteChildren {
 
 const publicQuestionBankscommonQuestionBanksQuestionBankRouteChildren: publicQuestionBankscommonQuestionBanksQuestionBankRouteChildren =
   {
-    publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute:
-      publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute,
     publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute:
       publicQuestionBankscommonQuestionBanksQuestionBankQuestionsQuestionRoute,
     publicQuestionBankscommonQuestionBanksQuestionBankTestsTestIdRoute:
@@ -1160,6 +1157,8 @@ const rootRouteChildren: RootRouteChildren = {
     publicQuestionBankscustomB737QuestionBanksB737IndexRoute,
   publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute:
     publicQuestionBankscustomPplAQuestionBanksPplAIndexRoute,
+  publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute:
+    publicQuestionBankscommonQuestionBanksQuestionBankAnnexAnnexRoute,
   publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRoute:
     publicQuestionBankscustomA320QuestionBanksA320ChaptersChapterRouteWithChildren,
   publicQuestionBankscustomB737QuestionBanksB737ChaptersChapterRoute:

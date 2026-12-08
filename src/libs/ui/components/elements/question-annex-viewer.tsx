@@ -132,7 +132,9 @@ export const QuestionAnnexViewer: FC<{
   drawings?: Annotation[];
   onDrawingsChange?: (drawings: Annotation[]) => void;
   onClose?: () => void;
+  className?: string;
 }> = ({
+  className,
   href,
   width,
   height,
@@ -262,8 +264,9 @@ export const QuestionAnnexViewer: FC<{
     <div
       className={cn(
         "flex min-h-0 flex-col bg-canvas",
-        "h-[min(calc(100dvh-1rem),1080px)]",
-        "w-[min(calc(100vw-1rem),1920px)]",
+        !className && "h-[min(calc(100dvh-1rem),1080px)]",
+        !className && "w-[min(calc(100vw-1rem),1920px)]",
+        className,
       )}
     >
       <div
