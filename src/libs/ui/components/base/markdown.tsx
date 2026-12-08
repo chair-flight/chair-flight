@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, useLayoutEffect, useRef } from "react";
 import { cn } from "../../utils/cn";
 import { parseMarkdown } from "../../utils/parse-markdown";
 import { Highlight } from "../base/highlight";
@@ -19,6 +19,17 @@ const renderNode = (
       <Highlight key={key} highlight={highlight}>
         {node}
       </Highlight>
+    );
+  }
+
+  if (node.tag === "math-block") {
+    return (
+      <div
+        key={key}
+        data-math-block
+        className="my-3 *:mx-auto *:w-max"
+        dangerouslySetInnerHTML={{ __html: node.html ?? "" }}
+      />
     );
   }
 
@@ -114,25 +125,53 @@ export const Markdown: FC<{
   onAnnexClick,
 }) => {
   const nodes = parseMarkdown(children);
+  const markdownRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const blocks =
+      markdownRef.current?.querySelectorAll<HTMLDivElement>(
+        "[data-math-block]",
+      );
+    if (!blocks?.length) return;
+
+    const fitMath = () => {
+      for (const block of blocks) {
+        const math = block.querySelector<HTMLElement | MathMLElement>(
+          ":scope > *",
+        );
+        if (!math || !block.clientWidth) continue;
+        const zoom = Number(math.style.zoom) || 1;
+        const naturalWidth = math.getBoundingClientRect().width / zoom;
+        const fittedZoom = Math.min(1, block.clientWidth / naturalWidth);
+        if (Math.abs(fittedZoom - zoom) > 0.001) {
+          math.style.zoom = String(fittedZoom);
+        }
+      }
+    };
+
+    fitMath();
+    const observer = new ResizeObserver(fitMath);
+    for (const block of blocks) observer.observe(block);
+    return () => observer.disconnect();
+  }, [children]);
+
   return (
     <div
+      ref={markdownRef}
       className={cn(
         "text-ink/80 wrap-break-word",
         large
-          ? "text-base leading-6.5"
+          ? "text-base leading-5.5 md:leading-6.5"
           : "[:where(&)]:text-[13px] [:where(&)]:leading-5.5",
         "*:first:mt-0 *:last:mb-0",
         "[&_:is(h1,h2,h3,h4)]:mt-5 [&_:is(h1,h2,h3,h4)]:mb-2",
         "[&_:is(h1,h2,h3,h4)]:font-bold [&_:is(h1,h2,h3,h4)]:text-ink",
         "[&_h1]:text-lg [&_h2]:text-base [&_h3]:text-sm",
         "[&_:is(p,ul,ol,table,blockquote)]:my-3",
-        "[&_math[display=block]:not(.math-cell)]:my-3",
-        "[&_math[display=block]:not(.math-cell)]:max-w-full",
-        "[&_math[display=block]:not(.math-cell)]:overflow-x-auto",
-        "[&_.math-lines]:my-3 [&_.math-lines]:grid [&_.math-lines]:max-w-full",
+        "[&_.math-lines]:grid",
         "[&_.math-lines]:justify-center",
         "[&_.math-lines]:gap-x-[0.5em] [&_.math-lines]:gap-y-[1.5em]",
-        "[&_.math-lines]:items-baseline [&_.math-lines]:overflow-x-auto",
+        "[&_.math-lines]:items-baseline",
         "[&_.math-cell]:justify-self-start",
         "**:data-[columns='1']:grid-cols-[max-content]",
         "**:data-[columns='2']:grid-cols-[max-content_max-content]",
