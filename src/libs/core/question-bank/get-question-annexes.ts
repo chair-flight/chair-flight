@@ -12,5 +12,5 @@ export const getQuestionAnnexes = (
     if (!annex) return [];
     const { width, height } = annex;
     const href = `/content/annexes/${questionBank}/${id}.svg`;
-    return [{ id, href, width, height, annotations: [] }];
+    return [{ id, href, width, height }];
   });

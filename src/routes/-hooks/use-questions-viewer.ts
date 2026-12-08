@@ -5,13 +5,13 @@ import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
-import type { QuestionAnnex } from "../../libs/schemas/app/question-annex";
 import type {
   QuestionBankAnnex,
   QuestionBankQuestion,
 } from "../../libs/schemas/question-bank-index/question-bank-index";
 import type { QuestionBankName } from "../../libs/schemas/question-bank-raw/question-bank-name";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
+import type { Annex } from "../../libs/ui/types/annex";
 
 type Tab = "info" | "navigation";
 type Result = "correct" | "wrong" | null;
@@ -69,7 +69,7 @@ export const useQuestionsViewer = (
   const [shakes, setShakes] = useState(0);
   const [copied, setCopied] = useState(false);
   const [selectedAnnex, setSelectedAnnex] = useState<{
-    annex?: QuestionAnnex;
+    annex?: Annex;
     editable: boolean;
   }>({ editable: false });
   const [drawingsByAnnex, setDrawingsByAnnex] = useState<
@@ -216,7 +216,7 @@ export const useQuestionsViewer = (
     setOptionFocusQuestion(questionIndex);
   };
 
-  const onAnnexClick = (annex: QuestionAnnex, editable: boolean) => {
+  const onAnnexClick = (annex: Annex, editable: boolean) => {
     setSelectedAnnex({ annex, editable });
     annexModal.open();
   };
@@ -410,7 +410,6 @@ export const useQuestionsViewer = (
       href: selectedAnnex.annex?.href ?? "",
       width: selectedAnnex.annex?.width,
       height: selectedAnnex.annex?.height,
-      annotations: selectedAnnex.annex?.annotations,
       editable: selectedAnnex.editable,
       drawings:
         drawingsByAnnex[`${bankQuestion?.id}|${selectedAnnex.annex?.id}`],

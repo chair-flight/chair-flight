@@ -2,9 +2,8 @@ import { createElement } from "react";
 import { cn } from "../../utils/cn";
 import { parseMarkdown } from "../../utils/parse-markdown";
 import { Highlight } from "../base/highlight";
-import { MarkdownImage } from "../base/markdown-image";
 import type { FC, ReactNode } from "react";
-import type { QuestionAnnex } from "../../../schemas/app/question-annex";
+import type { Annex } from "../../types/annex";
 import type { MarkdownNode } from "../../utils/parse-markdown";
 
 const renderNode = (
@@ -12,8 +11,8 @@ const renderNode = (
   highlight: string | string[] | undefined,
   key: number,
   renderAnnexes: boolean,
-  annexes: QuestionAnnex[],
-  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void,
+  annexes: Annex[],
+  onAnnexClick?: (annex: Annex, editable: boolean) => void,
 ): ReactNode => {
   if (typeof node === "string") {
     return (
@@ -34,24 +33,51 @@ const renderNode = (
   }
 
   if (node.tag === "img") {
-    const [reference, fragment = ""] = (node.props?.src ?? "").split("#");
-    const annexId = reference.replace(/^annex:/, "");
-    const modifiers = fragment.split(":");
-    const size = modifiers.includes("lg")
-      ? "lg"
-      : modifiers.includes("md")
-        ? "md"
-        : "sm";
+    // `annex:<id>`, optionally followed by modifiers: `annex:<id>:lg:editable`.
+    const [, annexId, ...modifiers] = (node.props?.src ?? "").split(":");
+    const annex = annexes.find((annex) => annex.id === annexId);
+    if (!annex) return <span key={key}>[annex]</span>;
 
-    return (
-      <MarkdownImage
-        key={key}
-        annex={annexes.find((annex) => annex.id === annexId)}
-        alt={node.props?.alt}
-        size={size}
-        editable={modifiers.includes("editable")}
-        onClick={onAnnexClick}
+    const large = modifiers.includes("lg");
+    const medium = !large && modifiers.includes("md");
+    const small = !large && !medium;
+    const wrapperClassName = cn(
+      small ? "mr-2 inline-block align-top" : "block w-full",
+      medium && "max-w-xs",
+      large && "max-w-2xl",
+    );
+    const image = (
+      <img
+        src={annex.href}
+        alt={node.props?.alt ?? "Annex"}
+        width={annex.width}
+        height={annex.height}
+        className={cn(
+          "border border-rule bg-white",
+          small
+            ? "size-20 rounded-md object-cover object-top"
+            : "h-auto w-full",
+        )}
       />
+    );
+
+    if (!onAnnexClick) {
+      return (
+        <span key={key} className={wrapperClassName}>
+          {image}
+        </span>
+      );
+    }
+    return (
+      <button
+        key={key}
+        type="button"
+        aria-label="Open annex"
+        className={cn("cursor-zoom-in", wrapperClassName)}
+        onClick={() => onAnnexClick(annex, modifiers.includes("editable"))}
+      >
+        {image}
+      </button>
     );
   }
 
@@ -75,8 +101,8 @@ export const Markdown: FC<{
   question?: boolean;
   large?: boolean;
   renderAnnexes?: boolean;
-  annexes?: QuestionAnnex[];
-  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
+  annexes?: Annex[];
+  onAnnexClick?: (annex: Annex, editable: boolean) => void;
 }> = ({
   children,
   className,

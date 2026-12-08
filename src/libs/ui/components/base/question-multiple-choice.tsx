@@ -1,11 +1,9 @@
-import { isAnnexReferenced } from "../../../core/question-bank/is-annex-referenced";
 import { cn } from "../../utils/cn";
 import { CheckIcon } from "../icons/check-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { Markdown } from "./markdown";
-import { MarkdownImage } from "./markdown-image";
 import type { FC } from "react";
-import type { QuestionAnnex } from "../../../schemas/app/question-annex";
+import type { Annex } from "../../types/annex";
 
 export const QuestionMultipleChoice: FC<{
   title?: string;
@@ -14,8 +12,7 @@ export const QuestionMultipleChoice: FC<{
     id: string;
     text: string;
   }[];
-  explanation?: string;
-  annexes?: QuestionAnnex[];
+  annexes?: Annex[];
   selectedOptionId?: string;
   focusedOptionIndex?: number | null;
   correctOptionId?: string;
@@ -23,12 +20,11 @@ export const QuestionMultipleChoice: FC<{
   disabled?: boolean;
   flagged?: boolean;
   onOptionClick: (optionId: string) => void;
-  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
+  onAnnexClick?: (annex: Annex, editable: boolean) => void;
 }> = ({
   title,
   question,
   options,
-  explanation = "",
   annexes = [],
   selectedOptionId,
   focusedOptionIndex,
@@ -39,11 +35,6 @@ export const QuestionMultipleChoice: FC<{
   onOptionClick,
   onAnnexClick,
 }) => {
-  const shownText = `${question}\n${explanation}`;
-  const attachedAnnexes = annexes.filter(
-    (annex) => !isAnnexReferenced(annex.id, shownText),
-  );
-
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
       <div
@@ -76,17 +67,6 @@ export const QuestionMultipleChoice: FC<{
         >
           {question}
         </Markdown>
-        {attachedAnnexes.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-3">
-            {attachedAnnexes.map((annex) => (
-              <MarkdownImage
-                key={annex.id}
-                annex={annex}
-                onClick={onAnnexClick}
-              />
-            ))}
-          </div>
-        )}
       </div>
       <div className="flex flex-col gap-2">
         {options.map((option, index) => {

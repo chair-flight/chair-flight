@@ -4,12 +4,14 @@ import * as YAML from "yaml";
 import { z } from "zod/mini";
 import { countQuestionTemplateVariants } from "../libs/core/question-bank/count-question-template-variants.ts";
 import { hasQuestionAnnex } from "../libs/core/question-bank/has-question-annex.ts";
-import { ANNEX_REFERENCE } from "../libs/core/question-bank/resolve-question-templates.ts";
 import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
 import { questionBankRawQuestionSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-question.ts";
 import type { QuestionBankFile } from "../libs/schemas/question-bank-raw/question-bank-file.ts";
+
+const ANNEX_REFERENCE =
+  /(\]\()annex:(?!\{\{)([^)?}\s:]*)((?::(?:sm|md|lg|editable))*)/g;
 
 const QUESTION_BANK_NAMES = ["atpl-a", "ppl-a", "b737", "a320"];
 

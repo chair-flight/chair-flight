@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { QuestionMultipleChoice } from "../../../libs/ui/components/base/question-multiple-choice";
 import { StoryBlock } from "../-components/story-block";
-import type { QuestionAnnex } from "../../../libs/schemas/app/question-annex";
+import type { Annex } from "../../../libs/ui/types/annex";
 import type { Story } from "../../../libs/ui/types/story";
 
 const OPTIONS = [
@@ -11,25 +11,21 @@ const OPTIONS = [
   { id: "d", text: "1000 psi" },
 ];
 
-const ANNEX: QuestionAnnex = {
-  id: "annotated",
-  href: "/content/annexes/atpl-a/APIJ.svg",
+const ANNEX: Annex = {
+  id: "oxygen",
+  href: "/content/annexes/atpl-a/QVAOB-APIJ-1.svg",
   width: 1285,
   height: 1540,
-  annotations: [
-    { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
-    { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
-  ],
 };
 
-export const ElementsQuestionMultipleChoiceStory: Story = () => {
+export const BaseQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
 
   return (
-    <StoryBlock title="Question with an annotated annex">
+    <StoryBlock title="Question with an annex">
       <div className="max-w-2xl">
         <QuestionMultipleChoice
-          question="What is the flight crew maximum oxygen pressure for the first flight of the day?"
+          question={`What is the flight crew maximum oxygen pressure for the first flight of the day?\n\n![Figure](annex:${ANNEX.id}:md)`}
           options={OPTIONS}
           annexes={[ANNEX]}
           selectedOptionId={selected}
@@ -43,15 +39,14 @@ export const ElementsQuestionMultipleChoiceStory: Story = () => {
   );
 };
 
-ElementsQuestionMultipleChoiceStory.title = "Question multiple choice";
-ElementsQuestionMultipleChoiceStory.about =
+BaseQuestionMultipleChoiceStory.title = "Question multiple choice";
+BaseQuestionMultipleChoiceStory.about =
   "A question with options; pick one to see the result.";
-ElementsQuestionMultipleChoiceStory.group = "Elements";
-ElementsQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
+BaseQuestionMultipleChoiceStory.group = "Base";
+BaseQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
   title="QCJDM"
   question="What is lift?"
   options={[{ id: "a", text: "A force" }]}
-  explanation="Lift is an aerodynamic force."
   annexes={[]}
   selectedOptionId="a"
   focusedOptionIndex={0}

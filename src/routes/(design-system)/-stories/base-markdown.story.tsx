@@ -1,25 +1,14 @@
 import { Markdown } from "../../../libs/ui/components/base/markdown";
 import { StoryBlock } from "../-components/story-block";
-import type { QuestionAnnex } from "../../../libs/schemas/app/question-annex";
+import type { Annex } from "../../../libs/ui/types/annex";
 import type { Story } from "../../../libs/ui/types/story";
 
-const ANNEXES: QuestionAnnex[] = [
+const ANNEXES: Annex[] = [
   {
-    id: "annotated",
-    href: "/content/annexes/atpl-a/APIJ.svg",
+    id: "QVAOB-APIJ-1",
+    href: "/content/annexes/atpl-a/QVAOB-APIJ-1.svg",
     width: 1285,
     height: 1540,
-    annotations: [
-      { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
-      { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
-    ],
-  },
-  {
-    id: "plain",
-    href: "/content/annexes/atpl-a/APIJ.svg",
-    width: 1285,
-    height: 1540,
-    annotations: [],
   },
 ];
 
@@ -87,8 +76,13 @@ const SEARCH =
   "Pressure is **pressure** again, inside `pressure` it stays plain.";
 
 const IMAGES = `
-![Annotated annex](annex:annotated)
-![Plain image](annex:plain)
+![Small annex](annex:QVAOB-APIJ-1) ![Small annex](annex:QVAOB-APIJ-1)
+
+![Medium annex](annex:QVAOB-APIJ-1:md)
+
+![Large annex](annex:QVAOB-APIJ-1:lg)
+
+![Missing annex](annex:missing)
 `;
 
 export const BaseMarkdownStory: Story = () => (
@@ -122,6 +116,11 @@ export const BaseMarkdownStory: Story = () => (
     </StoryBlock>
     <StoryBlock title="Images">
       <Markdown renderAnnexes annexes={ANNEXES}>
+        {IMAGES}
+      </Markdown>
+    </StoryBlock>
+    <StoryBlock title="Clickable images">
+      <Markdown renderAnnexes annexes={ANNEXES} onAnnexClick={() => {}}>
         {IMAGES}
       </Markdown>
     </StoryBlock>

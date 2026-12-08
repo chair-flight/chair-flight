@@ -10,7 +10,7 @@ import { ChevronLeftIcon } from "../icons/chevron-left-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import type { FC } from "react";
-import type { QuestionAnnex } from "../../../schemas/app/question-annex";
+import type { Annex } from "../../types/annex";
 
 const ScoreCircle: FC<{ score: number; passed: boolean }> = ({
   score,
@@ -101,7 +101,7 @@ type ReviewedQuestion = {
   templateId: string;
   question: string;
   explanation: string;
-  annexes: QuestionAnnex[];
+  annexes: Annex[];
   selectedOptionId?: string;
   correctOptionId: string;
   flagged?: boolean;
@@ -124,7 +124,7 @@ export const TestReviewer: FC<{
   };
   chapters?: { id: string; text: string }[];
   questionLearningObjectives?: Record<string, string[]>;
-  onAnnexClick?: (annex: QuestionAnnex, editable: boolean) => void;
+  onAnnexClick?: (annex: Annex, editable: boolean) => void;
   onOpenQuestion: (index: number) => void;
 }> = ({
   test,
