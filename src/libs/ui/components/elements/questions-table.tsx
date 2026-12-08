@@ -59,7 +59,7 @@ export const QuestionsTable: FC<{
         className={cn(
           "hidden flex-none grid-cols-[5.5rem_1fr_5.5rem] overflow-hidden md:grid",
           "border-b border-rule text-xs font-semibold text-muted",
-          "[scrollbar-gutter:stable]",
+          "scrollbar-gutter-stable",
         )}
       >
         <span className="px-3 py-2">ID</span>
@@ -69,7 +69,7 @@ export const QuestionsTable: FC<{
       <div
         className={cn(
           "min-h-0 flex-1 overflow-y-auto overscroll-contain",
-          "[scrollbar-gutter:stable]",
+          "scrollbar-gutter-stable",
         )}
       >
         <table className="w-full border-collapse text-left text-sm max-md:block md:table-fixed">

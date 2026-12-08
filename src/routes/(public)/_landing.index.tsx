@@ -88,16 +88,16 @@ const HomePage: FC = () => {
             />
             <GraphicWing
               className={cn(
-                "absolute bottom-[calc(5%+--spacing(15))] left-1/20 w-[78vmin]",
+                "absolute bottom-[calc(5%+(--spacing(15)))] left-1/20 w-[78vmin]",
                 "-translate-x-1/2 translate-y-1/2 -rotate-18 max-sm:left-[22%]",
-                "max-sm:bottom-[calc(10%+--spacing(15))] max-sm:w-[36svh]",
+                "max-sm:bottom-[calc(10%+(--spacing(15)))] max-sm:w-[36svh]",
               )}
             />
             <GraphicYoke
               className={cn(
-                "absolute right-1/20 bottom-[calc(5%+--spacing(15))] w-[63vmin]",
+                "absolute right-1/20 bottom-[calc(5%+(--spacing(15)))] w-[63vmin]",
                 "translate-1/2 -rotate-12 max-sm:right-[18%] max-sm:w-[34svh]",
-                "max-sm:bottom-[calc(10%+--spacing(15))]",
+                "max-sm:bottom-[calc(10%+(--spacing(15)))]",
               )}
             />
           </div>

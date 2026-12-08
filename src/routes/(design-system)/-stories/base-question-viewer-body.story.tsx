@@ -29,7 +29,7 @@ export const BaseQuestionViewerBodyStory: Story = () => {
         ))}
         <Button onClick={() => setTab(undefined)}>close</Button>
       </div>
-      <div className="h-[560px] overflow-hidden rounded-lg border border-rule bg-canvas">
+      <div className="h-140 overflow-hidden rounded-lg border border-rule bg-canvas">
         <QuestionViewerBody currentTab={tab} onTabChange={setTab}>
           <QuestionViewerBody.Main>
             <div className="flex flex-col gap-2">
