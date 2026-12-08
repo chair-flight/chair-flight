@@ -18,7 +18,6 @@ const AnalyticsPage: FC = () => (
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "Analytics" }]}
-      className="fixed inset-x-0 top-0 z-10"
     />
     <PageMain>
       <article

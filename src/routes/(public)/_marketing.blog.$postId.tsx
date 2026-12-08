@@ -45,7 +45,6 @@ const BlogPostPage: FC = () => {
           { label: "Blog", link: { to: "/blog" } },
           { label: post.title },
         ]}
-        className="fixed inset-x-0 top-0 z-10"
       />
       <PageMain>
         <article

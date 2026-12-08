@@ -46,7 +46,6 @@ const AtplHomePage: FC = () => {
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[{ label: shortTitle }]}
-        className="fixed inset-x-0 top-0 z-10"
       />
       <PageMain className="max-w-md justify-center gap-2">
         <div className="mb-4 flex flex-col items-center gap-4 text-center">

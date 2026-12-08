@@ -50,7 +50,6 @@ const QuestionBanksPage: FC = () => {
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[{ label: "Question Banks" }]}
-        className="fixed inset-x-0 top-0 z-10"
       />
       <PageMain
         className={cn(

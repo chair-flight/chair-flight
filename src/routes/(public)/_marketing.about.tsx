@@ -18,7 +18,6 @@ const AboutPage: FC = () => (
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "About" }]}
-      className="fixed inset-x-0 top-0 z-10"
     />
     <PageMain>
       <article

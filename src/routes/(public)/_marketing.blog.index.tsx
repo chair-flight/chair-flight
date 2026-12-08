@@ -34,7 +34,6 @@ const BlogPage: FC = () => {
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[{ label: "Blog" }]}
-        className="fixed inset-x-0 top-0 z-10"
       />
       <PageMain>
         <h1 className="m-0 text-4xl font-bold tracking-tighter sm:text-5xl">

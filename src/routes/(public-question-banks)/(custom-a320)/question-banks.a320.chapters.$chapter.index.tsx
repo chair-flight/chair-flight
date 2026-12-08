@@ -88,7 +88,6 @@ const Airbus320ChapterPage: FC = () => {
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs}
-        className="fixed inset-x-0 top-0 z-10 will-change-transform"
       />
       <PageMain className="overflow-hidden p-2 sm:py-6 lg:px-4">
         <div
