@@ -96,7 +96,7 @@ const PplLearningObjectivesPage: FC = () => {
               onChange={(event) => setDraft(event.target.value)}
             />
           </div>
-          <div className="min-h-0 flex-1 px-3 pb-3">
+          <div className="min-h-0 flex-1 sm:px-3 sm:pb-3">
             <LearningObjectivesTable
               items={items}
               filterItems={filteredItems}
