@@ -262,8 +262,8 @@ export const QuestionAnnexViewer: FC<{
     <div
       className={cn(
         "flex min-h-0 flex-col bg-canvas",
-        "h-[min(calc(100dvh-1rem),1080px)] max-h-full",
-        "w-[min(calc(100vw-1rem),1920px)] max-w-full",
+        "h-[min(calc(100dvh-1rem),1080px)]",
+        "w-[min(calc(100vw-1rem),1920px)]",
       )}
     >
       <div

@@ -85,7 +85,7 @@ const QuestionViewerBodyRoot = <T extends string>({
     <div
       className={cn(
         "[--aside-width:clamp(24rem,40vw,32rem)]",
-        "lg:mx-auto lg:grid lg:h-full lg:max-w-7xl lg:transition-[grid-template-columns]",
+        "h-full lg:mx-auto lg:grid lg:max-w-7xl lg:transition-[grid-template-columns]",
         "lg:duration-250 lg:ease-out motion-reduce:transition-none",
         "lg:grid-rows-[minmax(0,1fr)]",
         open
@@ -95,8 +95,8 @@ const QuestionViewerBodyRoot = <T extends string>({
     >
       <div
         className={cn(
-          "min-w-0 p-2 min-[1280px]:p-4 lg:col-start-2 lg:min-h-0",
-          "lg:overflow-y-auto lg:overscroll-contain",
+          "min-w-0 p-2 min-[1280px]:p-4 max-lg:h-full lg:col-start-2",
+          "min-h-0 overflow-y-auto overscroll-contain",
         )}
       >
         <div
