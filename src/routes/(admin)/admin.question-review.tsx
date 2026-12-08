@@ -1,7 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod/mini";
-import { getQuestionAnnexIds } from "../../libs/core/question-bank/get-question-annex-ids";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Markdown } from "../../libs/ui/components/base/markdown";
 import { Modal } from "../../libs/ui/components/base/modal";
@@ -47,7 +46,7 @@ const getQuestionReviewData = createServerFn({ method: "GET" })
         question,
         id: question.id,
         annexes: match.index.annexes.filter((annex) =>
-          getQuestionAnnexIds(question).includes(annex.id),
+          question.annexIds.includes(annex.id),
         ),
         details: [
           `**Bank:** ${match.questionBank}`,

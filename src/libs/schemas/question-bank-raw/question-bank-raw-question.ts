@@ -2,6 +2,7 @@ import { z } from "zod/mini";
 import { questionBankRawQuestionAnnexSchema } from "./question-bank-raw-question-annex.ts";
 import { questionBankRawQuestionTemplateSchema } from "./question-bank-raw-question-template.ts";
 import type { QuestionBankRawQuestionAnnex } from "./question-bank-raw-question-annex.ts";
+import type { QuestionBankRawQuestionExplicitTags } from "./question-bank-raw-question-explicit-tags.ts";
 import type { QuestionBankRawQuestionTemplate } from "./question-bank-raw-question-template.ts";
 
 export type QuestionBankRawQuestion = {
@@ -11,7 +12,7 @@ export type QuestionBankRawQuestion = {
   learningObjectiveIds: string[];
   relatedQuestionIds: string[];
   externalQuestionIds: string[];
-  tags: string[];
+  tags: QuestionBankRawQuestionExplicitTags[];
   annexes: QuestionBankRawQuestionAnnex[];
   templates: QuestionBankRawQuestionTemplate[];
 };
@@ -24,9 +25,6 @@ export const questionBankRawQuestionSchema = z.strictObject({
   learningObjectiveIds: z._default(z.array(z.string()), []),
   relatedQuestionIds: z._default(z.array(z.string()), []),
   externalQuestionIds: z._default(z.array(z.string()), []),
-  tags: z._default(
-    z.array(z.string().check(z.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/))),
-    [],
-  ),
+  tags: z._default(z.array(z.literal("hard")), []),
   annexes: z._default(z.array(questionBankRawQuestionAnnexSchema), []),
 }) satisfies z.ZodMiniType<QuestionBankRawQuestion>;

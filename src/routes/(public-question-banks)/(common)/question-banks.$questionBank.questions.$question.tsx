@@ -2,7 +2,6 @@ import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 import { z } from "zod/mini";
-import { getQuestionAnnexIds } from "../../../libs/core/question-bank/get-question-annex-ids";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { Modal } from "../../../libs/ui/components/base/modal";
@@ -38,8 +37,9 @@ const getQuestionPageData = createServerFn({ method: "GET" })
     const chapter = index.chaptersMap.get(question.chapterId);
     if (!subject || !chapter) throw notFound();
 
-    const annexIds = getQuestionAnnexIds(question);
-    const annexes = index.annexes.filter((a) => annexIds.includes(a.id));
+    const annexes = index.annexes.filter((a) =>
+      question.annexIds.includes(a.id),
+    );
     const learningObjectives = question.learningObjectiveIds.map((id) => ({
       id,
       text: index.learningObjectivesMap.get(id)?.text ?? "",

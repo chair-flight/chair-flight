@@ -17,7 +17,7 @@ const getPplChapterData = createServerFn({ method: "GET" })
     if (!chapter) throw notFound();
 
     const questions = index.questions.filter((q) => q.chapterId === chapter.id);
-    const allAnnexIds = questions.flatMap((q) => q.annexes.map((a) => a.id));
+    const allAnnexIds = questions.flatMap((q) => q.annexIds);
     const uniqueAnnexIds = keepUnique(allAnnexIds);
     const annexes = index.annexes.filter((a) => uniqueAnnexIds.includes(a.id));
 
@@ -28,6 +28,8 @@ const getPplChapterData = createServerFn({ method: "GET" })
     const learningObjectives = learningObjectiveIds.map((id) => ({
       id,
       text: index.learningObjectivesMap.get(id)?.text ?? "",
+      items: index.learningObjectivesMap.get(id)?.items ?? [],
+      source: index.learningObjectivesMap.get(id)?.source ?? "",
     }));
 
     return cacheUntilNextBuild({
@@ -95,11 +97,17 @@ export const Route = createFileRoute(
       index:
         cached?.index ??
         data.questions.flatMap((question) =>
-          question.previews.map((preview, previewIndex) => ({
+          question.variants.map((variant) => ({
             id: question.id,
             tags: question.tags,
-            variant: previewIndex + 1,
-            preview: formatQuestionPreviewAsMarkdown(preview),
+            variant: variant.variantId,
+            preview: formatQuestionPreviewAsMarkdown({
+              question: variant.question,
+              answer: variant.options
+                .filter((o) => o.correct)
+                .map((o) => o.text)
+                .join(" / "),
+            }),
           })),
         ),
     };

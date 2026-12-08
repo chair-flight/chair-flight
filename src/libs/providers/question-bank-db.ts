@@ -1,6 +1,7 @@
-import { getQuestionBankIndexFromRaw } from "../core/question-bank/get-question-bank-index-from-raw.ts";
-import type { QuestionBankIndex } from "../schemas/question-bank-index/question-bank-index.ts";
-import type { QuestionBankFile } from "../schemas/question-bank-raw/question-bank-file.ts";
+import type {
+  QuestionBankFile,
+  QuestionBankIndex,
+} from "../schemas/question-bank-index/question-bank-index.ts";
 import type { QuestionBankName } from "../schemas/question-bank-raw/question-bank-name.ts";
 
 class QuestionBankProvider {
@@ -22,7 +23,17 @@ class QuestionBankProvider {
     const loader = this.indexes[file];
     if (!loader) throw new Error(`Missing generated content ${file}.`);
 
-    const loaded = loader().then(getQuestionBankIndexFromRaw);
+    const loaded = loader().then(
+      (index): QuestionBankIndex => ({
+        ...index,
+        subjectsMap: new Map(index.subjects.map((i) => [i.id, i])),
+        chaptersMap: new Map(index.chapters.map((i) => [i.id, i])),
+        learningObjectivesMap: new Map(
+          index.learningObjectives.map((i) => [i.id, i]),
+        ),
+        questionsMap: new Map(index.questions.map((i) => [i.id, i])),
+      }),
+    );
     this.questionBanks.set(questionBank, loaded);
     return loaded;
   }

@@ -2,7 +2,6 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { z } from "zod/mini";
-import { getQuestionAnnexHref } from "../../../libs/core/question-bank/get-question-annex-href";
 import { QuestionBanks } from "../../../libs/providers/question-bank-db";
 import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
 import { questionBankRawQuestionAnnexAnnotationSchema as annotationSchema } from "../../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
@@ -24,7 +23,7 @@ const getAnnexPageData = createServerFn({ method: "GET" })
     if (!annex) throw notFound();
 
     return {
-      href: getQuestionAnnexHref(data.questionBank, annex),
+      href: annex.href,
       description: annex.description,
     };
   });

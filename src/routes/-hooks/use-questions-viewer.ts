@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import { getRandomId } from "../../libs/base/random";
-import { getQuestionAnnexes } from "../../libs/core/question-bank/get-question-annexes";
 import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
-import type {
-  QuestionBankAnnex,
-  QuestionBankQuestion,
-} from "../../libs/schemas/question-bank-index/question-bank-index";
+import type { QuestionBankIndexAnnex } from "../../libs/schemas/question-bank-index/question-bank-index-annex";
+import type { QuestionBankIndexQuestion } from "../../libs/schemas/question-bank-index/question-bank-index-question";
 import type { QuestionBankName } from "../../libs/schemas/question-bank-raw/question-bank-name";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -25,7 +22,10 @@ const initVariants = (a: unknown[]) => Array.from(a, () => 1);
 const initFlags = (a: unknown[]) => Array.from(a, () => false);
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
-const findQuestionIndex = (questions: QuestionBankQuestion[], id?: string) =>
+const findQuestionIndex = (
+  questions: QuestionBankIndexQuestion[],
+  id?: string,
+) =>
   Math.max(
     questions.findIndex((question) => question.id === id),
     0,
@@ -40,9 +40,9 @@ export const useQuestionsViewer = (
     questionViewer: {
       questionBank: QuestionBankName;
       contentChapter: string;
-      questions: QuestionBankQuestion[];
+      questions: QuestionBankIndexQuestion[];
       learningObjectives: { id: string; text: string }[];
-      annexes: QuestionBankAnnex[];
+      annexes: QuestionBankIndexAnnex[];
     };
     initialQuestionId?: string;
     initialVariants?: number[];
@@ -93,16 +93,15 @@ export const useQuestionsViewer = (
   const seed = seeds[questionIndex] ?? "K";
   const variant = variants[questionIndex] ?? 1;
   const selectedOptionId = answers[questionIndex] ?? null;
-  const variantCount = bankQuestion?.numberOfVariants ?? 0;
+  const variantCount = bankQuestion?.variants.length ?? 0;
 
   const questionAnnexes = bankQuestion
-    ? getQuestionAnnexes(bankQuestion, questionBank, annexes)
+    ? annexes.filter((annex) => bankQuestion.annexIds.includes(annex.id))
     : [];
 
   const generatedQuestion = bankQuestion
     ? createTestQuestion({
-        id: bankQuestion.id,
-        templates: bankQuestion.templates,
+        question: bankQuestion,
         annexes: questionAnnexes,
         seed,
         forcedVariant: variant,
@@ -397,10 +396,10 @@ export const useQuestionsViewer = (
       onSelect: selectQuestion,
     },
     variants: {
-      variants: (bankQuestion?.previews ?? []).map((preview, index) => ({
+      variants: (bankQuestion?.variants ?? []).map((item, index) => ({
         variant: index + 1,
-        question: preview.question,
-        answer: preview.answer,
+        question: item.question,
+        answer: item.options.find((option) => option.correct)?.text ?? "",
       })),
       selectedVariant: variant,
       onVariantChange: changeVariant,

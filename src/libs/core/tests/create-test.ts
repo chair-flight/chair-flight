@@ -1,8 +1,8 @@
 import { getRandomGenerator, getRandomId } from "../../base/random.ts";
 import { createTestQuestion } from "./create-test-question.ts";
-import type { QuestionAnnex } from "../../schemas/app/question-annex.ts";
+import type { QuestionBankIndexAnnex } from "../../schemas/question-bank-index/question-bank-index-annex.ts";
+import type { QuestionBankIndexQuestion } from "../../schemas/question-bank-index/question-bank-index-question.ts";
 import type { QuestionBankName } from "../../schemas/question-bank-raw/question-bank-name.ts";
-import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 import type { Test } from "../../schemas/tests/test.ts";
 
 export const createTest = ({
@@ -19,9 +19,8 @@ export const createTest = ({
   seed: string;
   durationInMinutes: number;
   templates: {
-    id: string;
-    annexes: QuestionAnnex[];
-    templates: QuestionBankRawQuestionTemplate[];
+    question: QuestionBankIndexQuestion;
+    annexes: QuestionBankIndexAnnex[];
   }[];
 }): Test => {
   const random = getRandomGenerator(seed);

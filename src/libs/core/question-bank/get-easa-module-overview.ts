@@ -1,18 +1,11 @@
-import { getLearningObjectiveQuestionCounts } from "./get-learning-objective-question-counts.ts";
-import type {
-  QuestionBankIndex,
-  QuestionBankLearningObjective,
-} from "../../schemas/question-bank-index/question-bank-index.ts";
+import type { QuestionBankIndex } from "../../schemas/question-bank-index/question-bank-index.ts";
+import type { QuestionBankIndexLearningObjective } from "../../schemas/question-bank-index/question-bank-index-learning-objective.ts";
 
 export const getEasaModuleOverview = (
   index: QuestionBankIndex,
-  learningObjectives: QuestionBankLearningObjective[],
+  learningObjectives: QuestionBankIndexLearningObjective[],
   chapterDepth: number,
 ) => {
-  const questionCounts = getLearningObjectiveQuestionCounts(
-    index,
-    learningObjectives,
-  );
   const rows = learningObjectives
     .filter((item) => {
       const depth = item.id.split(".").length;
@@ -22,7 +15,7 @@ export const getEasaModuleOverview = (
       id: item.id,
       subject: item.subject,
       text: item.text,
-      numberOfQuestions: questionCounts[item.id] ?? 0,
+      numberOfQuestions: item.allQuestions.length,
     }))
     .toSorted((a, b) => (a.id < b.id ? -1 : 1));
 

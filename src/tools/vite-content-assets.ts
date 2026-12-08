@@ -1,8 +1,9 @@
 import { createReadStream } from "node:fs";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
+import { questionBankNameSchema } from "../libs/schemas/question-bank-raw/question-bank-name.ts";
 import { compileBlog } from "./compile-blog.ts";
-import { compileQuestionBanks } from "./compile-question-banks.ts";
+import { compileQuestionBank } from "./compile-question-bank.ts";
 import type { Plugin } from "vite";
 
 const IMAGE_TYPES: Record<string, string> = {
@@ -11,8 +12,8 @@ const IMAGE_TYPES: Record<string, string> = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
 };
-const BANK_FOLDER_MATCH = /^question-bank-[a-z0-9-]+$/;
-const BANK_SOURCE_MATCH = /^content[/\\]question-bank-.*\.yaml$/;
+
+const BANK_SOURCE_MATCH = /^content[/\\]question-bank-([^/\\]+)[/\\]/;
 const BLOG_SOURCE_MATCH = /^content[/\\]blog[/\\]/;
 
 export const contentAssetsPlugin = (): Plugin => {
@@ -27,46 +28,46 @@ export const contentAssetsPlugin = (): Plugin => {
     },
 
     configureServer: (server) => {
-      let timer: NodeJS.Timeout | undefined;
+      const timers = new Map<string, NodeJS.Timeout>();
 
       server.watcher.add("content");
+
       server.watcher.on("all", (_, changedFile) => {
         const relative = path.relative(process.cwd(), changedFile);
-        const isBankSource = BANK_SOURCE_MATCH.test(relative);
+        const bankMatch = BANK_SOURCE_MATCH.exec(relative);
+        const questionBank = questionBankNameSchema.safeParse(bankMatch?.[1]);
         const isBlogSource = BLOG_SOURCE_MATCH.test(relative);
-        if (!isBankSource && !isBlogSource) return;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          const compiling = isBankSource
-            ? compileQuestionBanks()
-            : compileBlog();
-          compiling.catch((error) => server.config.logger.error(error));
-        }, 200);
+        if (!questionBank.success && !isBlogSource) return;
+        const target = questionBank.success ? questionBank.data : "blog";
+        clearTimeout(timers.get(target));
+        timers.set(
+          target,
+          setTimeout(() => {
+            const compiling = questionBank.success
+              ? compileQuestionBank(questionBank.data)
+              : compileBlog();
+            compiling.catch((error) => server.config.logger.error(error));
+          }, 200),
+        );
       });
 
-      server.middlewares.use("/content", (request, response, next) => {
+      server.middlewares.use((request, response, next) => {
         const requestedPath = decodeURIComponent(
           (request.url ?? "").split("?")[0],
         );
+        if (!requestedPath.startsWith("/content/")) return next();
         const [kind, folder, fileName] = requestedPath
-          .replace(/^\/+/, "")
+          .replace(/^\/content\//, "")
           .split("/");
-        if (!kind || !folder || !fileName) return next();
+        if (kind !== "blog" || !folder || !fileName) return next();
         if (!(path.extname(fileName) in IMAGE_TYPES)) return next();
 
-        const bankFolder = `question-bank-${path.basename(folder)}`;
-        const isAnnex =
-          kind === "annexes" && BANK_FOLDER_MATCH.test(bankFolder);
-        const isBlog = kind === "blog";
-        if (!isAnnex && !isBlog) return next();
-        const file = isAnnex
-          ? path.join("content", bankFolder, "annexes", path.basename(fileName))
-          : path.join(
-              "content",
-              "blog",
-              path.basename(folder),
-              path.basename(fileName),
-            );
+        const file = path.join(
+          "content",
+          "blog",
+          path.basename(folder),
+          path.basename(fileName),
+        );
 
         const stream = createReadStream(file);
         stream.on("error", () => next());
@@ -88,27 +89,13 @@ export const contentAssetsPlugin = (): Plugin => {
         const publicFolder = path.join("public", "content");
         await fs.rm(publicFolder, { recursive: true, force: true });
 
-        const contentFolders = await fs.readdir("content");
-        const bankFolders = contentFolders.filter((folder) =>
-          BANK_FOLDER_MATCH.test(folder),
-        );
         const unsortedPostFolders = await fs
           .readdir(path.join("content", "blog"))
           .catch(() => []);
-        const imageFolders = [
-          ...bankFolders.map((folder) => ({
-            source: path.join("content", folder, "annexes"),
-            target: path.join(
-              publicFolder,
-              "annexes",
-              folder.replace("question-bank-", ""),
-            ),
-          })),
-          ...unsortedPostFolders.map((folder) => ({
-            source: path.join("content", "blog", folder),
-            target: path.join(publicFolder, "blog", folder),
-          })),
-        ];
+        const imageFolders = unsortedPostFolders.map((folder) => ({
+          source: path.join("content", "blog", folder),
+          target: path.join(publicFolder, "blog", folder),
+        }));
 
         await Promise.all(
           imageFolders.map(async ({ source, target }) => {
@@ -127,7 +114,10 @@ export const contentAssetsPlugin = (): Plugin => {
         );
       }
 
-      await Promise.all([compileQuestionBanks(), compileBlog()]);
+      await Promise.all([
+        ...questionBankNameSchema.options.map(compileQuestionBank),
+        compileBlog(),
+      ]);
     },
   };
 };

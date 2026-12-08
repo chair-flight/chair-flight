@@ -1,0 +1,264 @@
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
+import * as YAML from "yaml";
+import { z } from "zod/mini";
+import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
+import { getQuestionBankIndexQuestionFromRaw } from "../libs/core/question-bank-compilation/get-question-bank-index-question-from-raw.ts";
+import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
+import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
+import { questionBankRawQuestionSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-question.ts";
+import type { QuestionBankFile } from "../libs/schemas/question-bank-index/question-bank-index.ts";
+import type { QuestionBankIndexAnnex } from "../libs/schemas/question-bank-index/question-bank-index-annex.ts";
+import type { QuestionBankIndexLearningObjective } from "../libs/schemas/question-bank-index/question-bank-index-learning-objective.ts";
+import type { QuestionBankName } from "../libs/schemas/question-bank-raw/question-bank-name.ts";
+
+export const compileQuestionBank = async (
+  questionBank: QuestionBankName,
+): Promise<void> => {
+  const sourceFolder = path.join("content", `question-bank-${questionBank}`);
+  const metadataFile = path.join(sourceFolder, "metadata.yaml");
+  const questionsFolder = path.join(sourceFolder, "questions");
+  const annexesFolder = path.join(sourceFolder, "annexes");
+  const objectivesFolder = path.join(sourceFolder, "learning-objectives");
+  const outputFolder = path.join("generated", "question-banks", questionBank);
+  const outputIndexFile = path.join(outputFolder, "index.json");
+  const outputAnnexesFolder = path.join(outputFolder, "annexes");
+
+  const metadataText = await fs.readFile(metadataFile, "utf-8");
+  const metadataYaml = YAML.parse(metadataText);
+  const metadata = questionBankRawMetadataSchema.parse(metadataYaml);
+  const { courses, subjects, chapters } = metadata;
+
+  const losVersion = metadata["learning-objectives"];
+  const losFile = path.join(objectivesFolder, `${losVersion}.yaml`);
+  const losText = losVersion ? await fs.readFile(losFile, "utf-8") : "";
+
+  const losYaml = YAML.parse(losText) ?? [];
+  const losSchema = z.array(questionBankRawLearningObjectiveSchema);
+  const objectiveRevisions = losSchema.parse(losYaml);
+
+  const questionEntries = await fs
+    .readdir(questionsFolder, { recursive: true })
+    .catch(() => []);
+
+  const questionTextPromises = questionEntries
+    .filter((file) => file.endsWith(".yaml"))
+    .toSorted()
+    .map((f) => fs.readFile(path.join(questionsFolder, f), "utf-8"));
+
+  const questionTexts = await Promise.all(questionTextPromises);
+  const questionsYamls = questionTexts.flatMap((t) => YAML.parse(t));
+  const rawQuestionsSchema = z.array(questionBankRawQuestionSchema);
+  const rawQuestions = rawQuestionsSchema.parse(questionsYamls);
+
+  const annexFileNames = await fs.readdir(annexesFolder).catch(() => []);
+  const annexFilePromises = annexFileNames.map((f) =>
+    fs.readFile(path.join(annexesFolder, f)),
+  );
+
+  const annexBuffers = await Promise.all(annexFilePromises);
+  const annexFiles = new Map(
+    annexFileNames.map((f, i) => [f, annexBuffers[i]]),
+  );
+
+  if (metadata.id !== questionBank) {
+    throw new Error(`${questionBank} metadata has id ${metadata.id}.`);
+  }
+
+  const errors: string[] = [];
+
+  const annexes = new Map(metadata.annexes.map((annex) => [annex.id, annex]));
+  for (const { id, format } of metadata.annexes) {
+    const fileName = `${id}.${format}`;
+    if (!annexFiles.has(fileName)) {
+      errors.push(`Annex ${id} is missing its file ${fileName}.`);
+    }
+  }
+
+  const subjectIds = new Set(subjects.map(({ id }) => id));
+  const chapterIds = new Set<string>();
+  for (const { id, subject } of chapters) {
+    if (chapterIds.has(id)) errors.push(`Duplicate chapter ${id}.`);
+    chapterIds.add(id);
+    if (!subjectIds.has(subject)) {
+      errors.push(`Chapter ${id} uses missing subject ${subject}.`);
+    }
+  }
+
+  const rawObjectives = objectiveRevisions.filter((revision) => {
+    const isCurrentVersion = revision.version === losVersion;
+    const isAeroplaneOnlyBank = questionBank === "atpl-a";
+    const isAeroplane = revision.courses.some((c) => c.endsWith("_A"));
+    return isCurrentVersion && (!isAeroplaneOnlyBank || isAeroplane);
+  });
+  const objectiveIds = new Set(rawObjectives.map(({ id }) => id));
+
+  const allQuestionIds = new Set(rawQuestions.map(({ id }) => id));
+  const seenQuestionIds = new Set<string>();
+  for (const question of rawQuestions) {
+    const { id, subjectId, chapterId } = question;
+    if (seenQuestionIds.has(id)) errors.push(`Duplicate question ${id}.`);
+    seenQuestionIds.add(id);
+
+    const chapter = chapters.find((chapter) => chapter.id === chapterId);
+    if (!subjectIds.has(subjectId)) {
+      errors.push(`${id} uses missing subject ${subjectId}.`);
+    } else if (!chapter) {
+      errors.push(`${id} uses missing chapter ${chapterId}.`);
+    } else if (chapter.subject !== subjectId) {
+      errors.push(
+        `${id} uses chapter ${chapterId} outside subject ${subjectId}.`,
+      );
+    }
+
+    for (const relatedId of question.relatedQuestionIds) {
+      if (!allQuestionIds.has(relatedId)) {
+        errors.push(`${id} relates to missing question ${relatedId}.`);
+      }
+    }
+    for (const objectiveId of question.learningObjectiveIds) {
+      if (!objectiveIds.has(objectiveId)) {
+        errors.push(`${id} uses missing learning objective ${objectiveId}.`);
+      }
+    }
+
+    const annexEntryIds = new Set<string>();
+    for (const entry of question.annexes) {
+      if (annexEntryIds.has(entry.id)) {
+        errors.push(`${id} lists annex ${entry.id} twice.`);
+      }
+      annexEntryIds.add(entry.id);
+      if (!annexes.has(entry.annexId)) {
+        errors.push(`${id} lists missing annex ${entry.annexId}.`);
+      }
+      const entryIdMatch = new RegExp(`^${id}-${entry.annexId}(-[1-9]\\d*)?$`);
+      if (!entryIdMatch.test(entry.id)) {
+        errors.push(
+          `${id} annex ${entry.id} must be named ${id}-${entry.annexId}.`,
+        );
+      }
+    }
+
+    const definitionAnnexIds = question.templates.flatMap((template) =>
+      template.type === "definition" &&
+      template.question.includes("annex:{{term}}")
+        ? template.options.map(({ term }) => term)
+        : [],
+    );
+    const referencedAnnexIds = Array.from(
+      JSON.stringify(question.templates).matchAll(
+        /\]\(annex:(?!\{\{)([^)?}\s:]*)/g,
+      ),
+      ([, annexId]) => annexId,
+    );
+    for (const annexId of new Set([
+      ...definitionAnnexIds,
+      ...referencedAnnexIds,
+    ])) {
+      if (!annexEntryIds.has(annexId)) {
+        errors.push(`${id} uses annex ${annexId} missing from annexes.`);
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`Invalid ${questionBank} content:\n${errors.join("\n")}`);
+  }
+
+  const questions = rawQuestions.map(getQuestionBankIndexQuestionFromRaw);
+
+  const parentIds = new Map(
+    rawObjectives.map(({ id, parentId }) => [id, parentId]),
+  );
+  const getSelfAndAncestorIds = (id: string): string[] => {
+    const parentId = parentIds.get(id);
+    if (!parentId) return [id];
+    return [id, ...getSelfAndAncestorIds(parentId)];
+  };
+  const directQuestionIds = new Map<string, string[]>(
+    rawObjectives.map(({ id }) => [id, []]),
+  );
+  const coveredQuestionIds = new Map<string, string[]>(
+    rawObjectives.map(({ id }) => [id, []]),
+  );
+  for (const { id, learningObjectiveIds } of questions) {
+    for (const objectiveId of new Set(learningObjectiveIds)) {
+      directQuestionIds.get(objectiveId)?.push(id);
+    }
+    const coveredIds = learningObjectiveIds.flatMap(getSelfAndAncestorIds);
+    for (const objectiveId of new Set(coveredIds)) {
+      coveredQuestionIds.get(objectiveId)?.push(id);
+    }
+  }
+  const learningObjectives = rawObjectives.map(
+    (objective): QuestionBankIndexLearningObjective => ({
+      ...objective,
+      questions: directQuestionIds.get(objective.id) ?? [],
+      allQuestions: coveredQuestionIds.get(objective.id) ?? [],
+    }),
+  );
+
+  const compiledAnnexes = rawQuestions.flatMap((question) =>
+    question.annexes.flatMap(({ id, annexId, annotations }) => {
+      const annex = annexes.get(annexId);
+      const file = annexFiles.get(`${annexId}.${annex?.format}`);
+      if (!annex || !file) return [];
+      const { format, width, height, description } = annex;
+      const indexAnnex: QuestionBankIndexAnnex = {
+        id,
+        href: `/content/annexes/${questionBank}/${id}.svg`,
+        format: "svg",
+        width,
+        height,
+        description,
+      };
+      const svg = generateAnnotatedSvg({
+        file,
+        format,
+        width,
+        height,
+        annotations,
+      });
+      return [{ indexAnnex, svg }];
+    }),
+  );
+
+  const index: QuestionBankFile = {
+    id: questionBank,
+    title: metadata.title,
+    subtitle: metadata.subtitle,
+    shortTitle: metadata.shortTitle,
+    description: metadata.description,
+    annexes: compiledAnnexes.map(({ indexAnnex }) => indexAnnex),
+    courses,
+    subjects,
+    chapters,
+    learningObjectives,
+    questions,
+  };
+
+  const outputs = [
+    { file: outputIndexFile, text: JSON.stringify(index) },
+    ...compiledAnnexes.map(({ indexAnnex, svg }) => ({
+      file: path.join(outputAnnexesFolder, `${indexAnnex.id}.svg`),
+      text: svg,
+    })),
+  ];
+
+  await fs.mkdir(outputAnnexesFolder, { recursive: true });
+  await Promise.all(
+    outputs.map(async ({ file, text }) => {
+      const current = await fs.readFile(file, "utf-8").catch(() => "");
+      if (current !== text) await fs.writeFile(file, text);
+    }),
+  );
+
+  const writtenFiles = new Set(outputs.map(({ file }) => file));
+  const outputAnnexNames = await fs.readdir(outputAnnexesFolder);
+  await Promise.all(
+    outputAnnexNames
+      .map((fileName) => path.join(outputAnnexesFolder, fileName))
+      .filter((file) => !writtenFiles.has(file))
+      .map((file) => fs.rm(file)),
+  );
+};

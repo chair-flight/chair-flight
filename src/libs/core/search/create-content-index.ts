@@ -1,4 +1,3 @@
-import { countQuestionTemplateVariants } from "../question-bank/count-question-template-variants";
 import type { BlogPost } from "../../schemas/blog/blog-post";
 import type { QuestionBankIndex } from "../../schemas/question-bank-index/question-bank-index";
 import type { ContentSearchIndex } from "../../schemas/search/content-search-index";
@@ -130,30 +129,20 @@ export const createContentIndex = (
   const entries = [
     ...questionBanks.flatMap((bank) => [
       ...bank.questions.flatMap((question) =>
-        question.templates.flatMap((template, templateIndex) => {
-          const start = question.templates
-            .slice(0, templateIndex)
-            .reduce(
-              (sum, item) => sum + countQuestionTemplateVariants(item),
-              0,
-            );
-          const previews = question.previews.slice(
-            start,
-            start + countQuestionTemplateVariants(template),
-          );
-          return previews.map((preview, previewIndex) => ({
-            type: "question" as const,
-            scope: bank.id,
-            id: question.id,
-            info: `${bank.shortTitle} · ${question.chapterId}`,
-            text: `${preview.question} ${preview.answer} ${template.explanation}`,
-            href:
-              `/question-banks/${bank.id}/questions/${question.id}` +
-              (start + previewIndex > 0
-                ? `?variant=${start + previewIndex + 1}`
-                : ""),
-          }));
-        }),
+        question.variants.map((variant) => ({
+          type: "question" as const,
+          scope: bank.id,
+          id: question.id,
+          info: `${bank.shortTitle} · ${question.chapterId}`,
+          text: [
+            variant.question,
+            ...variant.options.filter((o) => o.correct).map((o) => o.text),
+            variant.explanation,
+          ].join(" "),
+          href:
+            `/question-banks/${bank.id}/questions/${question.id}` +
+            (variant.variantId > 1 ? `?variant=${variant.variantId}` : ""),
+        })),
       ),
       ...bank.learningObjectives
         .filter(

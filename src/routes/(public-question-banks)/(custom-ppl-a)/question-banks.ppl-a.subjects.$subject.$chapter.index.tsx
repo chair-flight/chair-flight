@@ -31,7 +31,7 @@ const TAG_FILTERS = [
   { tag: "has-annex", label: "Annexes" },
   { tag: "has-explanation", label: "Explanations" },
   { tag: "has-variants", label: "Variants" },
-];
+] as const;
 
 const chapterRoute = getRouteApi(
   "/(public-question-banks)/(custom-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter",
@@ -195,9 +195,13 @@ const PplChapterPage: FC = () => {
             <QuestionsTable
               items={data.visibleQuestions.map(({ question, variant }) => ({
                 id: question.id,
-                question: question.previews[variant - 1]?.question ?? "",
-                answer: question.previews[variant - 1]?.answer ?? "",
-                numberOfVariants: question.numberOfVariants,
+                question: question.variants[variant - 1]?.question ?? "",
+                answer:
+                  question.variants[variant - 1]?.options
+                    .filter((o) => o.correct)
+                    .map((o) => o.text)
+                    .join(" / ") ?? "",
+                numberOfVariants: question.variants.length,
                 link: linkOptions({
                   to: "/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer",
                   params: { subject, chapter },
