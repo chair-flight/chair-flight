@@ -336,7 +336,9 @@ const build = () => {
       linkKeys.add(key);
       if (index === 0) {
         insertLink.run(a, b, kind);
-      } else insertLink.run(b, a, kind);
+      } else {
+        insertLink.run(b, a, kind);
+      }
     });
   rows.forEach((row, index) => {
     const rowid = index + 1;
@@ -418,7 +420,9 @@ const parseFlags = (args: string[]) => {
   for (let index = 0; index < args.length; index++) {
     if (args[index].startsWith("--")) {
       flags.set(args[index].slice(2), args[++index]);
-    } else positional.push(args[index]);
+    } else {
+      positional.push(args[index]);
+    }
   }
   return { flags, positional };
 };
@@ -692,4 +696,6 @@ if (!commands[command]) {
   console.log(
     "usage: node src/slop/question-search.ts build | search <text> [--chapter 050.03] [--lo 050.03.01] [--src cf,old,ext] [--limit N] | chapter <050.03> [--src ext] | related <QID|externalUid>",
   );
-} else commands[command](rest);
+} else {
+  commands[command](rest);
+}
