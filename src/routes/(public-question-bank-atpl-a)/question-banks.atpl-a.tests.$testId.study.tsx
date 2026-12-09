@@ -1,6 +1,5 @@
-import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
-import { useRef, useState, useSyncExternalStore } from "react";
-import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
+import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { useRef, useState } from "react";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
 import { Button } from "../../libs/ui/components/base/button";
@@ -12,7 +11,7 @@ import { QuestionExplanation } from "../../libs/ui/components/base/question-expl
 import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
-import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
+import { StudySessionHeader } from "../../libs/ui/components/base/study-session-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
@@ -27,70 +26,67 @@ import type { Annex } from "../../libs/ui/types/annex";
 type Tab = "info" | "navigation";
 
 const GRID_ROW_SIZE = 10;
-const LOW_TIME_SECONDS = 5 * 60;
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
-const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
-
-const TestStudyAttempt: FC<{
-  test: Test;
-  persistTest: (test: Test) => void;
-}> = ({ test, persistTest }) => {
-  const showInformationTab = true;
-  const obscureExplanationUntilAnsweredOnMobile = false;
-  const obscureExplanationUntilAnsweredOnDesktop = true;
-  const showOpenQuestion = true;
-  const showAnswerResult = true;
-  const showQuestionTitle = true;
-  const showTimer = false;
-
+const TestStudyPage: FC = () => {
+  const params = Route.useParams();
+  const context = Route.useRouteContext();
+  const navigate = useNavigate();
+  const [{ tests }, { updateTest: persistTest }] = usePublicUserLocalData();
   const studyStartedAt = useRef(Date.now());
-  const examDeadline = test.mode === "exam" ? getExamDeadline(test) : undefined;
-  const activeDeadline = test.status === "finished" ? undefined : examDeadline;
-  const { durationInMs } = test;
-  const getSecondsRemaining = () => {
-    if (activeDeadline === undefined) return 0;
-    const remaining = Math.min(durationInMs, activeDeadline - Date.now());
-    return Math.max(0, Math.ceil(remaining / 1000));
-  };
+  const annexDisclose = useDisclose();
+  const exitDisclose = useDisclose();
+  const { currentTab, switchTo } = useTabs<Tab | undefined>(undefined);
+  const [selectedAnnex, setSelectedAnnex] = useState<Annex>();
+  const [annexEditable, setAnnexEditable] = useState(false);
+  const [optionFocus, setOptionFocus] = useState<number | null>(null);
+  const [optionFocusQuestion, setOptionFocusQuestion] = useState(0);
+  const [revealedQuestionIds, setRevealedQuestionIds] = useState<string[]>([]);
+  const onDesktop = useMediaQuery(DESKTOP_QUERY);
 
-  const subscribeToCountdown = (notify: () => void) => {
-    if (activeDeadline === undefined) return () => undefined;
-    const timeout: { id?: number } = {};
-    const scheduleNextSecond = () => {
-      window.clearTimeout(timeout.id);
-      const remaining = activeDeadline - Date.now();
-      if (remaining > 0) {
-        timeout.id = window.setTimeout(refresh, remaining % 1000 || 1000);
-      }
-    };
-    const refresh = () => {
-      scheduleNextSecond();
-      notify();
-    };
-    scheduleNextSecond();
-    window.addEventListener("focus", refresh);
-    window.addEventListener("pageshow", refresh);
-    document.addEventListener("visibilitychange", refresh);
-    return () => {
-      window.clearTimeout(timeout.id);
-      window.removeEventListener("focus", refresh);
-      window.removeEventListener("pageshow", refresh);
-      document.removeEventListener("visibilitychange", refresh);
-    };
-  };
-  const secondsRemaining = useSyncExternalStore(
-    subscribeToCountdown,
-    getSecondsRemaining,
-  );
+  const test = tests.find((item) => item.id === params.testId);
+  if (!test) throw notFound();
+  const { currentQuestionIndex, questions } = test;
+  const current = questions[currentQuestionIndex];
+  if (!current) throw notFound();
+
+  const total = questions.length;
+  const unansweredCount = questions.filter((q) => !q.selectedOptionId).length;
+  const allAnswered = unansweredCount === 0;
+  const revealAnswer = Boolean(current.selectedOptionId);
+  const explanationObscured =
+    onDesktop &&
+    !revealAnswer &&
+    !revealedQuestionIds.includes(current.questionId);
+  const optionCount = current.options.length;
+  const lastOptionIndex = Math.max(optionCount - 1, 0);
+  const gridNavigationEnabled = currentTab === "navigation";
+  const optionNavigationEnabled =
+    !gridNavigationEnabled && !revealAnswer && optionCount > 0;
+  const shortcutsDisabled = annexDisclose.isOpen || exitDisclose.isOpen;
+  const focusedOption =
+    optionFocus === null
+      ? undefined
+      : optionFocusQuestion === currentQuestionIndex
+        ? Math.min(optionFocus, lastOptionIndex)
+        : 0;
+  const navigationItems = questions.map((item) => ({
+    id: item.questionId,
+    flagged: item.flagged,
+    status: !item.selectedOptionId
+      ? ("unanswered" as const)
+      : item.selectedOptionId === item.correctOptionId
+        ? ("correct" as const)
+        : ("wrong" as const),
+  }));
 
   const updateTest = (
     changes: Pick<
       Partial<Test>,
       "questions" | "currentQuestionIndex" | "status"
     >,
-  ) => {
+  ): void => {
     const now = Date.now();
     const nextTest = updateTestProgress(
       test,
@@ -109,385 +105,218 @@ const TestStudyAttempt: FC<{
     });
   };
 
-  const goToQuestion = (target: "previous" | "next" | number) => {
+  const goToQuestion = (target: "previous" | "next" | number): void => {
     const index =
       typeof target === "number"
         ? target
-        : test.currentQuestionIndex + (target === "previous" ? -1 : 1);
-    if (index === test.currentQuestionIndex) return;
-    if (index < 0 || index >= test.questions.length) return;
+        : currentQuestionIndex + (target === "previous" ? -1 : 1);
+    if (index === currentQuestionIndex) return;
+    if (index < 0 || index >= total) return;
     updateTest({ currentQuestionIndex: index });
   };
 
-  const selectOption = (selectedOptionId: string) => {
-    const current = test.questions[test.currentQuestionIndex];
-    if (!current?.options.some(({ id }) => id === selectedOptionId)) return;
-    if (test.mode === "study" && current.selectedOptionId) return;
+  const selectOption = (selectedOptionId: string): void => {
+    if (revealAnswer) return;
     updateTest({
-      questions: test.questions.map((question, index) => {
-        if (index !== test.currentQuestionIndex) return question;
+      questions: questions.map((question, index) => {
+        if (index !== currentQuestionIndex) return question;
         return { ...question, selectedOptionId };
       }),
     });
   };
 
-  const toggleFlag = () => {
+  const toggleFlag = (): void => {
     updateTest({
-      questions: test.questions.map((question, index) => {
-        if (index !== test.currentQuestionIndex) return question;
+      questions: questions.map((question, index) => {
+        if (index !== currentQuestionIndex) return question;
         return { ...question, flagged: !question.flagged };
       }),
     });
   };
 
-  const finishTest = () => {
+  const finishTest = (): void => {
     updateTest({ status: "finished" });
+    navigate({
+      to: "/question-banks/atpl-a/tests/$testId/review",
+      params,
+      replace: true,
+    });
   };
 
-  const annexDisclose = useDisclose();
-  const [annexSelection, setAnnexSelection] = useState<{
-    annex?: Annex;
-    editable: boolean;
-  }>({ editable: false });
-
-  const onAnnexClick = (annex: Annex, editable: boolean) => {
-    setAnnexSelection({ annex, editable });
+  const onAnnexClick = (annex: Annex, editable: boolean): void => {
+    setSelectedAnnex(annex);
+    setAnnexEditable(editable);
     annexDisclose.open();
   };
-
-  const annexModal = {
-    open: annexDisclose.isOpen,
-    onClose: annexDisclose.close,
-  };
-  const annexViewer = {
-    href: annexSelection.annex?.href ?? "",
-    width: annexSelection.annex?.width,
-    height: annexSelection.annex?.height,
-    editable: annexSelection.editable,
-    onClose: annexDisclose.close,
-  };
-  const exitDisclose = useDisclose();
-  const { currentTab, switchTo } = useTabs<Tab | undefined>(undefined);
-  const [optionFocus, setOptionFocus] = useState<number | null>(null);
-  const [optionFocusQuestion, setOptionFocusQuestion] = useState(0);
-  const [revealedQuestionIds, setRevealedQuestionIds] = useState<string[]>([]);
-  const onDesktop = useMediaQuery(DESKTOP_QUERY);
-
-  const { currentQuestionIndex, questions } = test;
-  const current = questions[currentQuestionIndex];
-  const total = questions.length;
-  const expired = showTimer && secondsRemaining === 0;
-  const answered = questions.filter((item) => item.selectedOptionId).length;
-  const revealAnswer = showAnswerResult && Boolean(current?.selectedOptionId);
-  const optionsLocked = revealAnswer || expired;
-  const obscureUntilAnswered = onDesktop
-    ? obscureExplanationUntilAnsweredOnDesktop
-    : obscureExplanationUntilAnsweredOnMobile;
-  const explanationObscured =
-    obscureUntilAnswered &&
-    !current?.selectedOptionId &&
-    !revealedQuestionIds.includes(current?.questionId ?? "");
-  const lastOptionIndex = (current?.options.length ?? 0) - 1;
-  const optionNavigationEnabled =
-    currentTab !== "navigation" && !optionsLocked && lastOptionIndex >= 0;
-  const gridNavigationEnabled = currentTab === "navigation";
-  const shortcutsDisabled = annexModal.open || exitDisclose.isOpen || expired;
-  const focusedOption =
-    optionFocus === null
-      ? undefined
-      : optionFocusQuestion === currentQuestionIndex
-        ? Math.min(optionFocus, Math.max(lastOptionIndex, 0))
-        : 0;
 
   const toggleTab = (tab: Tab) =>
     switchTo(currentTab === tab ? undefined : tab);
 
-  const toggleInfo = () => toggleTab("info");
-  const toggleNavigation = () => toggleTab("navigation");
-
-  const previousQuestion = () => goToQuestion("previous");
-  const nextQuestion = () => goToQuestion("next");
-
-  const selectQuestion = (index: number) => {
-    goToQuestion(index);
-    if (!isDesktop()) switchTo(undefined);
+  const exit = (): void => {
+    const panelOpenOnMobile = !onDesktop && currentTab !== undefined;
+    if (panelOpenOnMobile) {
+      switchTo(undefined);
+      return;
+    }
+    exitDisclose.open();
   };
 
-  const selectQuestionFromDialog = (index: number) => {
+  const selectQuestion = (index: number): void => {
+    goToQuestion(index);
+    if (!onDesktop) switchTo(undefined);
+  };
+
+  const selectQuestionFromDialog = (index: number): void => {
     goToQuestion(index);
     switchTo(undefined);
     exitDisclose.close();
   };
 
-  const selectOptionByIndex = (index: number) => {
-    const option = current?.options[index];
-    if (!option || optionsLocked) return;
-    selectOption(option.id);
+  const selectOptionByIndex = (index: number): void => {
+    const option = current.options[index];
+    if (option) selectOption(option.id);
   };
 
-  const moveOptionFocus = (offset: number) => {
-    const next =
+  const revealExplanation = () =>
+    setRevealedQuestionIds((ids) => [...ids, current.questionId]);
+
+  const moveSelection = (offset: -1 | 1): void => {
+    if (gridNavigationEnabled) {
+      selectQuestion(currentQuestionIndex + offset * GRID_ROW_SIZE);
+      return;
+    }
+    if (!optionNavigationEnabled) return;
+    const nextFocus =
       focusedOption === undefined
         ? 0
         : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
-    setOptionFocus(next);
+    setOptionFocus(nextFocus);
     setOptionFocusQuestion(currentQuestionIndex);
   };
 
-  const revealExplanation = () => {
-    if (!current) return;
-    setRevealedQuestionIds((ids) => [...ids, current.questionId]);
-  };
-
-  const cycleOptionFocus = (offset: number) => {
-    const count = lastOptionIndex + 1;
+  const cycleOptionFocus = (offset: -1 | 1): void => {
     const base = focusedOption ?? (offset > 0 ? -1 : 0);
-    setOptionFocus((base + offset + count) % count);
+    setOptionFocus((base + offset + optionCount) % optionCount);
     setOptionFocusQuestion(currentQuestionIndex);
   };
 
-  const shortcutInformation = () => {
-    if (shortcutsDisabled || !showInformationTab) return;
-    toggleInfo();
-  };
-
-  const shortcutNavigation = () => {
-    if (shortcutsDisabled) return;
-    toggleNavigation();
-  };
-
-  const shortcutFlag = () => {
-    if (shortcutsDisabled) return;
-    toggleFlag();
-  };
-
-  const shortcutOption1 = () => {
-    if (shortcutsDisabled) return;
-    selectOptionByIndex(0);
-  };
-
-  const shortcutOption2 = () => {
-    if (shortcutsDisabled) return;
-    selectOptionByIndex(1);
-  };
-
-  const shortcutOption3 = () => {
-    if (shortcutsDisabled) return;
-    selectOptionByIndex(2);
-  };
-
-  const shortcutOption4 = () => {
-    if (shortcutsDisabled) return;
-    selectOptionByIndex(3);
-  };
-
-  const shortcutArrowUp = () => {
-    if (shortcutsDisabled) return;
-    if (gridNavigationEnabled) {
-      return selectQuestion(currentQuestionIndex - GRID_ROW_SIZE);
-    }
-    if (!optionNavigationEnabled) return;
-    moveOptionFocus(-1);
-  };
-
-  const shortcutArrowDown = () => {
-    if (shortcutsDisabled) return;
-    if (gridNavigationEnabled) {
-      return selectQuestion(currentQuestionIndex + GRID_ROW_SIZE);
-    }
-    if (!optionNavigationEnabled) return;
-    moveOptionFocus(1);
-  };
-
-  const shortcutArrowLeft = () => {
-    if (shortcutsDisabled) return;
-    previousQuestion();
-  };
-
-  const shortcutArrowRight = () => {
-    if (shortcutsDisabled) return;
-    nextQuestion();
-  };
-
-  const shortcutTab = () => {
-    if (shortcutsDisabled || !optionNavigationEnabled) return;
-    cycleOptionFocus(1);
-  };
-
-  const shortcutShiftTab = () => {
-    if (shortcutsDisabled || !optionNavigationEnabled) return;
-    cycleOptionFocus(-1);
-  };
-
-  const shortcutEnter = () => {
-    if (shortcutsDisabled || !optionNavigationEnabled) return;
-    if (focusedOption === undefined) return;
+  const selectFocusedOption = (): void => {
+    if (!optionNavigationEnabled || focusedOption === undefined) return;
     selectOptionByIndex(focusedOption);
   };
 
-  const shortcuts = {
-    i: shortcutInformation,
-    e: shortcutInformation,
-    n: shortcutNavigation,
-    f: shortcutFlag,
-    "1": shortcutOption1,
-    "2": shortcutOption2,
-    "3": shortcutOption3,
-    "4": shortcutOption4,
-    a: shortcutOption1,
-    b: shortcutOption2,
-    c: shortcutOption3,
-    d: shortcutOption4,
-    arrowup: shortcutArrowUp,
-    arrowdown: shortcutArrowDown,
-    arrowleft: shortcutArrowLeft,
-    arrowright: shortcutArrowRight,
-    enter: shortcutEnter,
-    " ": shortcutEnter,
-    tab: shortcutTab,
-    "shift+tab": shortcutShiftTab,
-  };
-
-  const navigationItems = questions.map((item) => ({
-    id: item.questionId,
-    flagged: item.flagged,
-    status: !item.selectedOptionId
-      ? ("unanswered" as const)
-      : !showAnswerResult
-        ? ("answered" as const)
-        : item.selectedOptionId === item.correctOptionId
-          ? ("correct" as const)
-          : ("wrong" as const),
-  }));
-
-  useKeyboardShortcuts(shortcuts);
-
-  const viewer = {
-    viewerHeader: {
-      title: test.title,
-      time: showTimer
-        ? {
-            hours: Math.floor(secondsRemaining / 3600),
-            minutes: Math.floor((secondsRemaining % 3600) / 60),
-            seconds: secondsRemaining % 60,
-            warning: secondsRemaining <= LOW_TIME_SECONDS,
-          }
-        : undefined,
-      flag: { flagged: current?.flagged ?? false, onToggle: toggleFlag },
-      infoPanel: showInformationTab
-        ? { open: currentTab === "info", onToggle: toggleInfo }
-        : undefined,
-      questionNavigation: {
-        currentIndex: currentQuestionIndex,
-        total,
-        open: currentTab === "navigation",
-        onToggle: toggleNavigation,
-        onPrevious: previousQuestion,
-        onNext: nextQuestion,
-      },
-      openQuestion:
-        showOpenQuestion && current
-          ? {
-              to: "/question-banks/atpl-a/questions/$question" as const,
-              params: {
-                question: current.templateId,
-              },
-            }
-          : undefined,
-      exitReady: total > 0 && answered === total,
-      onExit: exitDisclose.open,
-    },
-    viewerBody: { currentTab, onTabChange: switchTo },
-    questionMultipleChoice: {
-      title: showQuestionTitle ? current?.templateId : undefined,
-      question: current?.question ?? "",
-      options: current?.options ?? [],
-      explanation: current?.explanation,
-      annexes: current?.annexes,
-      selectedOptionId: current?.selectedOptionId,
-      focusedOptionIndex: focusedOption,
-      correctOptionId: current?.correctOptionId,
-      showResult: revealAnswer,
-      disabled: optionsLocked,
-      flagged: current?.flagged ?? false,
-      onOptionClick: selectOption,
-      onAnnexClick: onAnnexClick,
-    },
-    questionExplanation: {
-      explanation: current?.explanation,
-      obscured: explanationObscured,
-      annexes: current?.annexes,
-      onReveal: revealExplanation,
-      onAnnexClick: onAnnexClick,
-    },
-    navigation: {
-      items: navigationItems,
-      currentIndex: currentQuestionIndex,
-      onSelect: selectQuestion,
-    },
-    exitDialog: {
-      open: exitDisclose.isOpen && !expired,
-      onClose: exitDisclose.close,
-      onFinish: finishTest,
-      complete: total > 0 && answered === total,
-      unanswered: total - answered,
-      navigation: {
-        items: navigationItems,
-        currentIndex: currentQuestionIndex,
-        onSelect: selectQuestionFromDialog,
-      },
-    },
-    timeUpDialog: { open: expired, onFinish: finishTest },
-    annexModal: {
-      ...annexModal,
-      open: annexModal.open && !expired,
-    },
-    annexViewer,
-    isReady: Boolean(current),
-  };
-
-  const { exitDialog, timeUpDialog } = viewer;
-  const exam = test.mode === "exam";
-
-  if (!viewer.isReady) throw notFound();
+  useKeyboardShortcuts(
+    shortcutsDisabled
+      ? {}
+      : {
+          i: () => toggleTab("info"),
+          e: () => toggleTab("info"),
+          n: () => toggleTab("navigation"),
+          f: toggleFlag,
+          "1": () => selectOptionByIndex(0),
+          "2": () => selectOptionByIndex(1),
+          "3": () => selectOptionByIndex(2),
+          "4": () => selectOptionByIndex(3),
+          a: () => selectOptionByIndex(0),
+          b: () => selectOptionByIndex(1),
+          c: () => selectOptionByIndex(2),
+          d: () => selectOptionByIndex(3),
+          arrowup: () => moveSelection(-1),
+          arrowdown: () => moveSelection(1),
+          arrowleft: () => goToQuestion("previous"),
+          arrowright: () => goToQuestion("next"),
+          enter: selectFocusedOption,
+          " ": selectFocusedOption,
+          tab: () => optionNavigationEnabled && cycleOptionFocus(1),
+          "shift+tab": () => optionNavigationEnabled && cycleOptionFocus(-1),
+        },
+  );
 
   return (
     <PageContainer type="fixed-height">
       <PageBackground />
-      <QuestionViewerHeader fullWidth {...viewer.viewerHeader} />
+      <StudySessionHeader
+        breadcrumbs={context.breadcrumbs}
+        questionNavigation={{
+          currentIndex: currentQuestionIndex,
+          total,
+          open: currentTab === "navigation",
+          onToggle: () => toggleTab("navigation"),
+          onPrevious: () => goToQuestion("previous"),
+          onNext: () => goToQuestion("next"),
+        }}
+        exitButton={{ emphasize: allAnswered, onClick: exit }}
+      />
       <div className="min-h-0 flex-1">
-        <QuestionViewerBody {...viewer.viewerBody}>
+        <QuestionViewerBody currentTab={currentTab} onTabChange={switchTo}>
           <QuestionViewerBody.Main>
-            <QuestionMultipleChoice {...viewer.questionMultipleChoice} />
+            <QuestionMultipleChoice
+              title={current.templateId}
+              flagButton={{
+                active: current.flagged ?? false,
+                onClick: toggleFlag,
+              }}
+              explanationButton={{
+                active: currentTab === "info",
+                onClick: () => toggleTab("info"),
+              }}
+              question={current.question}
+              options={current.options}
+              annexes={current.annexes}
+              selectedOptionId={current.selectedOptionId}
+              focusedOptionIndex={focusedOption}
+              correctOptionId={current.correctOptionId}
+              showResult={revealAnswer}
+              disabled={revealAnswer}
+              flagged={current.flagged ?? false}
+              onOptionClick={selectOption}
+              onAnnexClick={onAnnexClick}
+            />
           </QuestionViewerBody.Main>
           <QuestionViewerBody.Aside tab="info" title="Explanation">
-            <QuestionExplanation {...viewer.questionExplanation} />
+            <QuestionExplanation
+              explanation={current.explanation}
+              obscured={explanationObscured}
+              annexes={current.annexes}
+              onReveal={revealExplanation}
+              onAnnexClick={onAnnexClick}
+            />
           </QuestionViewerBody.Aside>
           <QuestionViewerBody.Aside tab="navigation" title="Questions" compact>
-            <QuestionNavigation {...viewer.navigation} />
+            <QuestionNavigation
+              items={navigationItems}
+              currentIndex={currentQuestionIndex}
+              onSelect={selectQuestion}
+            />
           </QuestionViewerBody.Aside>
         </QuestionViewerBody>
       </div>
-      <Modal {...viewer.annexModal}>
-        <QuestionAnnexViewer {...viewer.annexViewer} />
+      <Modal open={annexDisclose.isOpen} onClose={annexDisclose.close}>
+        <QuestionAnnexViewer
+          href={selectedAnnex?.href ?? ""}
+          width={selectedAnnex?.width}
+          height={selectedAnnex?.height}
+          editable={annexEditable}
+          onClose={annexDisclose.close}
+        />
       </Modal>
-      <Modal open={exitDialog.open} onClose={exitDialog.onClose}>
+      <Modal open={exitDisclose.isOpen} onClose={exitDisclose.close}>
         <Dialog
-          title={exam ? "Leave exam" : "Leave study session"}
-          onClose={exitDialog.onClose}
+          title="Leave study session"
+          onClose={exitDisclose.close}
           footer={
             <div className="grid grid-cols-2 gap-2">
               <Button
                 size="medium"
-                variant={exitDialog.complete ? "default" : "primary"}
-                onClick={exitDialog.onClose}
+                variant={allAnswered ? "default" : "primary"}
+                onClick={exitDisclose.close}
               >
                 Keep going
               </Button>
               <Button
                 size="medium"
-                variant={exitDialog.complete ? "success" : "danger"}
-                onClick={exitDialog.onFinish}
+                variant={allAnswered ? "success" : "danger"}
+                onClick={finishTest}
               >
                 Finish test
               </Button>
@@ -496,76 +325,20 @@ const TestStudyAttempt: FC<{
         >
           <div className="flex flex-col gap-4 p-2 text-sm sm:p-4">
             <p className="m-0">
-              {exitDialog.complete
+              {allAnswered
                 ? "You have answered all questions."
-                : `Finishing this ${exam ? "exam" : "test"} early will mark ${exitDialog.unanswered} unanswered ${exitDialog.unanswered === 1 ? "question" : "questions"} as wrong.`}
+                : `Finishing this test early will mark ${unansweredCount} unanswered ${unansweredCount === 1 ? "question" : "questions"} as wrong.`}
             </p>
-            <QuestionNavigation {...exitDialog.navigation} />
+            <QuestionNavigation
+              items={navigationItems}
+              currentIndex={currentQuestionIndex}
+              onSelect={selectQuestionFromDialog}
+            />
             <p className="m-0">Are you sure you want to finish?</p>
           </div>
         </Dialog>
       </Modal>
-      <Modal open={timeUpDialog.open} onClose={timeUpDialog.onFinish}>
-        <Dialog
-          title="Time is up"
-          onClose={timeUpDialog.onFinish}
-          footer={
-            <div className="flex justify-end">
-              <Button
-                size="medium"
-                variant="primary"
-                onClick={timeUpDialog.onFinish}
-              >
-                See results
-              </Button>
-            </div>
-          }
-        >
-          <p className="m-0 p-2 text-sm sm:p-4">
-            The time for this exam has run out.
-          </p>
-        </Dialog>
-      </Modal>
     </PageContainer>
-  );
-};
-
-const TestStudyPage: FC = () => {
-  const params = Route.useParams();
-  const [{ tests }, { updateTest }] = usePublicUserLocalData();
-  const test = tests.find((item) => item.id === params.testId);
-
-  if (!test) throw notFound();
-  if (test.questionBank !== "atpl-a") {
-    return (
-      <Navigate
-        to={`/question-banks/${test.questionBank}/tests/$testId` as const}
-        params={{ testId: test.id }}
-        replace
-      />
-    );
-  }
-  if (test.status === "finished") {
-    return (
-      <Navigate
-        to="/question-banks/atpl-a/tests/$testId/review"
-        params={params}
-        replace
-      />
-    );
-  }
-  if (test.mode === "exam") {
-    return (
-      <Navigate
-        to="/question-banks/atpl-a/tests/$testId/exam"
-        params={params}
-        replace
-      />
-    );
-  }
-
-  return (
-    <TestStudyAttempt key={test.id} test={test} persistTest={updateTest} />
   );
 };
 
@@ -573,6 +346,5 @@ export const Route = createFileRoute(
   "/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/study",
 )({
   component: TestStudyPage,
-  ssr: false,
   head: () => ({ meta: [{ title: "Study session · Chair Flight" }] }),
 });

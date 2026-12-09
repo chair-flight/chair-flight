@@ -5,7 +5,9 @@ import {
   redirect,
 } from "@tanstack/react-router";
 import { z } from "zod/mini";
-import { IS_RUNNING_ON_SERVER } from "../../libs/ui/utils/where-are-we";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { getPublicUserLocalData } from "../-hooks/use-public-user-local-data";
 
 const paramsSchema = z.object({
@@ -16,11 +18,25 @@ export const Route = createFileRoute(
   "/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId",
 )({
   component: () => <Outlet />,
+  pendingComponent: () => (
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader showThemeButton />
+      <main className="flex min-h-0 flex-1 items-center justify-center">
+        <div
+          role="status"
+          aria-label="Loading test"
+          className="size-10 animate-spin rounded-full border-4 border-accent/20 border-t-accent"
+        />
+      </main>
+    </PageContainer>
+  ),
+  pendingMs: 0,
   ssr: false,
   preload: false,
-  beforeLoad: ({ params, matches }) => {
+  head: () => ({ meta: [{ title: "Test · Chair Flight" }] }),
+  beforeLoad: async ({ params, matches }) => {
     if (paramsSchema.safeParse(params).error) throw notFound();
-    if (IS_RUNNING_ON_SERVER) return;
 
     const { tests } = getPublicUserLocalData();
     const test = tests.find((t) => t.id === params.testId);
@@ -41,7 +57,6 @@ export const Route = createFileRoute(
         params,
       });
     }
-    if (test.status === "finished") return;
     if (test.mode === "study" && !matchedPath?.endsWith("/study")) {
       throw redirect({
         to: "/question-banks/atpl-a/tests/$testId/study",
@@ -54,6 +69,10 @@ export const Route = createFileRoute(
         params,
       });
     }
+
+    return {
+      test,
+      breadcrumbs: ["ATPL", test.title],
+    };
   },
-  head: () => ({ meta: [{ title: "Test · Chair Flight" }] }),
 });

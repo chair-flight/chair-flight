@@ -17,9 +17,7 @@ import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 import type { TestMakerConfig } from "../../libs/ui/components/elements/test-maker";
 
-const _MAX_QUESTIONS = 200;
-const _EXAM_QUESTIONS = 40;
-
+x;
 const startEasaTest = createServerFn({ method: "POST" })
   .validator(
     z.object({
