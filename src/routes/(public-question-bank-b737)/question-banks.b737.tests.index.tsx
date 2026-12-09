@@ -13,7 +13,6 @@ import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { cn } from "../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 
@@ -147,9 +146,5 @@ export const Route = createFileRoute(
   component: TestsPage,
   ssr: false,
   loader: () => getTestsPageData(),
-  head: () =>
-    buildPageHead({
-      title: "Tests · Chair Flight",
-      path: `/question-banks/b737/tests`,
-    }),
+  head: () => ({ meta: [{ title: "Tests · Chair Flight" }] }),
 });

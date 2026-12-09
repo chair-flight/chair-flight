@@ -19,7 +19,6 @@ import { GraphicWing } from "../../libs/ui/components/outlines/graphic-wing";
 import { GraphicYoke } from "../../libs/ui/components/outlines/graphic-yoke";
 import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
@@ -331,5 +330,5 @@ const HomePage: FC = () => {
 export const Route = createFileRoute("/(public)/_landing/")({
   component: HomePage,
   loader: () => getHomePageData(),
-  head: () => buildPageHead({ title: "Chair Flight", path: "/" }),
+  head: () => ({ meta: [{ title: "Chair Flight" }] }),
 });

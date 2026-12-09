@@ -5,7 +5,6 @@ import { z } from "zod/mini";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { questionBankRawQuestionAnnexAnnotationSchema as annotationSchema } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 
@@ -57,10 +56,24 @@ export const Route = createFileRoute(
     getAnnexPageData({
       data: paramsSchema.parse(params),
     }),
-  head: ({ params, loaderData }) =>
-    buildPageHead({
-      title: `Annex · ${params.annex}`,
-      image: loaderData?.href,
-      description: loaderData?.description,
-    }),
+  head: ({ params, loaderData }) => ({
+    meta: [
+      { title: `Annex · ${params.annex}` },
+      { name: "description", content: loaderData?.description },
+      ...(loaderData
+        ? [
+            {
+              property: "og:image",
+              content: new URL(loaderData.href, "https://www.chair-flight.com")
+                .href,
+            },
+            {
+              name: "twitter:image",
+              content: new URL(loaderData.href, "https://www.chair-flight.com")
+                .href,
+            },
+          ]
+        : []),
+    ],
+  }),
 });

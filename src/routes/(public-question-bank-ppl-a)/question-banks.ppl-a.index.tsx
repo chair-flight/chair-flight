@@ -14,7 +14,6 @@ import { MyTestsIcon } from "../../libs/ui/components/icons/my-tests-icon";
 import { SubjectsIcon } from "../../libs/ui/components/icons/subjects-icon";
 import { GraphicAirplaneCessna172Side } from "../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
@@ -95,10 +94,10 @@ export const Route = createFileRoute(
 )({
   component: PplHomePage,
   loader: () => getPplHomePageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/ppl-a",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

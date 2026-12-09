@@ -9,7 +9,6 @@ import { PageMain } from "../../libs/ui/components/base/page-main";
 import { getAtplASubjectIcon } from "../../libs/ui/components/elements/content-navigation-for-atpl-a";
 import { ChevronLeftIcon } from "../../libs/ui/components/icons/chevron-left-icon";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import { cacheUntilNextBuild } from "../-utils/http-responses";
 import type { FC } from "react";
 
@@ -150,9 +149,11 @@ export const Route = createFileRoute(
   component: AtplSubjectPage,
   remountDeps: ({ params }) => params,
   loader: ({ params }) => getAtplSubjectPageData({ data: params }),
-  head: ({ loaderData, params }) =>
-    buildPageHead({
-      title: `${loaderData?.title ?? params.subject} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/atpl-a/subjects/${params.subject}`,
-    }),
+  head: ({ loaderData, params }) => ({
+    meta: [
+      {
+        title: `${loaderData?.title ?? params.subject} · ${loaderData?.bankTitle} · Chair Flight`,
+      },
+    ],
+  }),
 });

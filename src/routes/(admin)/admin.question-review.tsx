@@ -22,7 +22,6 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -539,9 +538,5 @@ export const Route = createFileRoute("/(admin)/admin/question-review")({
       .filter(Boolean);
     return getQuestionReviewData({ data: { questionIds } });
   },
-  head: () =>
-    buildPageHead({
-      title: "Question review · Chair Flight",
-      path: "/admin/question-review",
-    }),
+  head: () => ({ meta: [{ title: "Question review · Chair Flight" }] }),
 });

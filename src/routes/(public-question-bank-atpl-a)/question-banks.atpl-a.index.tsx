@@ -14,7 +14,6 @@ import { MyTestsIcon } from "../../libs/ui/components/icons/my-tests-icon";
 import { SubjectsIcon } from "../../libs/ui/components/icons/subjects-icon";
 import { GraphicAirplaneTecnamP2006tSide } from "../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
@@ -98,10 +97,10 @@ export const Route = createFileRoute(
 )({
   component: AtplHomePage,
   loader: () => getAtplHomePageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/atpl-a",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

@@ -19,7 +19,6 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { QuestionBankIndexQuestion } from "../../libs/schemas/question-bank-index/question-bank-index-question";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
@@ -532,9 +531,11 @@ export const Route = createFileRoute(
     const { id, title, bankTitle } = loaderData;
     return { id, title, bankTitle };
   },
-  head: ({ loaderData, params }) =>
-    buildPageHead({
-      title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/ppl-a/subjects/${params.subject}/${params.chapter}/question-viewer`,
-    }),
+  head: ({ loaderData, params }) => ({
+    meta: [
+      {
+        title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
+      },
+    ],
+  }),
 });

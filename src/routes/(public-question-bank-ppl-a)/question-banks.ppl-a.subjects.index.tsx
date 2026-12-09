@@ -8,7 +8,6 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { ContentNavigationForPplA } from "../../libs/ui/components/elements/content-navigation-for-ppl-a";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { PplAContentNavigationSubjectId } from "../../libs/ui/components/elements/content-navigation-for-ppl-a";
 
@@ -85,10 +84,10 @@ export const Route = createFileRoute(
 )({
   component: PplSubjectsPage,
   loader: () => getPplSubjectsPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `Subjects · ${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/ppl-a/subjects",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `Subjects · ${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

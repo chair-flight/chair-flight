@@ -6,7 +6,6 @@ import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const getAnalyticsData = createServerFn({ method: "GET" }).handler(async () => {
@@ -69,9 +68,5 @@ const AdminAnalyticsPage: FC = () => {
 export const Route = createFileRoute("/(admin)/admin/analytics")({
   component: AdminAnalyticsPage,
   loader: () => getAnalyticsData(),
-  head: () =>
-    buildPageHead({
-      title: "Analytics · Chair Flight",
-      path: "/admin/analytics",
-    }),
+  head: () => ({ meta: [{ title: "Analytics · Chair Flight" }] }),
 });

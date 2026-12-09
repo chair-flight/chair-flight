@@ -8,7 +8,6 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { ContentNavigationForA320 } from "../../libs/ui/components/elements/content-navigation-for-a320";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { A320ContentNavigationChapterId } from "../../libs/ui/components/elements/content-navigation-for-a320";
 
@@ -86,10 +85,10 @@ export const Route = createFileRoute(
 )({
   component: Airbus320ChaptersPage,
   loader: () => getAirbus320ChaptersPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `Chapters · ${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/a320/chapters",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `Chapters · ${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

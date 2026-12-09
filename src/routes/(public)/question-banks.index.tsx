@@ -13,7 +13,6 @@ import { GraphicAirplaneBoeing737Side } from "../../libs/ui/components/outlines/
 import { GraphicAirplaneCessna172Side } from "../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { GraphicAirplaneTecnamP2006tSide } from "../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const KEYS = ["atpl-a", "ppl-a", "a320", "b737"] as const;
@@ -86,9 +85,5 @@ const QuestionBanksPage: FC = () => {
 export const Route = createFileRoute("/(public)/question-banks/")({
   component: QuestionBanksPage,
   loader: () => getQuestionBanksPageData(),
-  head: () =>
-    buildPageHead({
-      title: "Chair Flight · Question Banks",
-      path: "/question-banks",
-    }),
+  head: () => ({ meta: [{ title: "Chair Flight · Question Banks" }] }),
 });

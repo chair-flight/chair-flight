@@ -11,7 +11,6 @@ import { TestReviewer } from "../../libs/ui/components/elements/test-reviewer";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { cn } from "../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
-import { buildPageHead } from "../-utils/build-page-head";
 import { getTestsPageData } from "./question-banks.atpl-a.tests.index";
 import type { ComponentProps, FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
@@ -174,5 +173,5 @@ export const Route = createFileRoute(
       breadcrumbs: [...breadcrumbs, { label: params.testId, mono: true }],
     };
   },
-  head: () => buildPageHead({ title: "Test review · Chair Flight" }),
+  head: () => ({ meta: [{ title: "Test review · Chair Flight" }] }),
 });

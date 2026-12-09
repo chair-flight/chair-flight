@@ -20,7 +20,6 @@ import { MoreIcon } from "../../libs/ui/components/icons/more-icon";
 import { PracticeQuestionsIcon } from "../../libs/ui/components/icons/practice-questions-icon";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
@@ -283,9 +282,11 @@ export const Route = createFileRoute(
     const { id, title, bankTitle } = loaderData;
     return { id, title, bankTitle, selectedTags, filterPills };
   },
-  head: ({ loaderData, params }) =>
-    buildPageHead({
-      title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/atpl-a/subjects/${params.subject}/${params.chapter}`,
-    }),
+  head: ({ loaderData, params }) => ({
+    meta: [
+      {
+        title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
+      },
+    ],
+  }),
 });

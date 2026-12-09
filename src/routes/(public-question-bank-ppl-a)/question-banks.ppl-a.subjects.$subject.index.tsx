@@ -9,7 +9,6 @@ import { PageMain } from "../../libs/ui/components/base/page-main";
 import { getPplASubjectIcon } from "../../libs/ui/components/elements/content-navigation-for-ppl-a";
 import { ChevronLeftIcon } from "../../libs/ui/components/icons/chevron-left-icon";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import { cacheUntilNextBuild } from "../-utils/http-responses";
 import type { FC } from "react";
 
@@ -150,9 +149,11 @@ export const Route = createFileRoute(
   component: PplSubjectPage,
   remountDeps: ({ params }) => params,
   loader: ({ params }) => getPplSubjectPageData({ data: params }),
-  head: ({ loaderData, params }) =>
-    buildPageHead({
-      title: `${loaderData?.title ?? params.subject} · ${loaderData?.bankTitle} · Chair Flight`,
-      path: `/question-banks/ppl-a/subjects/${params.subject}`,
-    }),
+  head: ({ loaderData, params }) => ({
+    meta: [
+      {
+        title: `${loaderData?.title ?? params.subject} · ${loaderData?.bankTitle} · Chair Flight`,
+      },
+    ],
+  }),
 });

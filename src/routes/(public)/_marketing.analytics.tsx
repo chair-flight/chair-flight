@@ -7,7 +7,6 @@ import { PageFooter } from "../../libs/ui/components/base/page-footer";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const AnalyticsPage: FC = () => (
@@ -126,10 +125,13 @@ const AnalyticsPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_marketing/analytics")({
   component: AnalyticsPage,
-  head: () =>
-    buildPageHead({
-      title: "Analytics · Chair Flight",
-      description: "The events Chair Flight records and the data kept.",
-      path: "/analytics",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Analytics · Chair Flight" },
+      {
+        name: "description",
+        content: "The events Chair Flight records and the data kept.",
+      },
+    ],
+  }),
 });

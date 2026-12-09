@@ -7,7 +7,6 @@ import { PageFooter } from "../../libs/ui/components/base/page-footer";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const PrivacyPage: FC = () => (
@@ -85,10 +84,10 @@ const PrivacyPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_marketing/privacy")({
   component: PrivacyPage,
-  head: () =>
-    buildPageHead({
-      title: "Privacy · Chair Flight",
-      description: "How Chair Flight handles your data.",
-      path: "/privacy",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Privacy · Chair Flight" },
+      { name: "description", content: "How Chair Flight handles your data." },
+    ],
+  }),
 });

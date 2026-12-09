@@ -56,7 +56,7 @@ Rules for work under `src/`. Paths below are relative to the repository root.
 - Put repo AI scripts in `src/slop/<descriptive-name>`, one file per task (no imports, no abstractions). Extract into libs only when asked.
 - `/routes`: Use `createLink` at page level. Use `Link` for text links.
 - `/routes`: Name page components after their route file with a `Page` suffix (`ContentPage`). Append `Data` to the page’s server function (`getContentPageData`).
-- `/routes`: Always Set complete page metadata with `buildPageHead`.
+- `/routes`: Root `head` holds the metadata defaults. Each page's `head` returns only `meta` it overrides (title, description, ...); TanStack dedupes by `name`/`property`.
 - `/routes`: Keep server-only and design-system-only imports out of route files. Check the entry chunk with `vite build --sourcemap`.
 - `/routes`: Do not create ad-hoc react contexts to pass information across pages. Each page should be independent. If not, useLoaderData({ from: "parent Route" }).
 - `/routes`: Do not abstract code into hooks or lib code unless explicitely told to do so.

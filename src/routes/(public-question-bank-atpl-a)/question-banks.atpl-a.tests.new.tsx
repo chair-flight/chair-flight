@@ -13,7 +13,6 @@ import { TestMaker } from "../../libs/ui/components/elements/test-maker";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { buildQuestionBankTest } from "../-server-functions/build-question-bank-test";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 import type { TestMakerConfig } from "../../libs/ui/components/elements/test-maker";
@@ -172,6 +171,7 @@ export const Route = createFileRoute(
   component: CreateTestPage,
   validateSearch: z.object({ chapter: z.optional(z.string()) }),
   loader: () => getNewTestPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({ title: `New test · ${loaderData?.breadcrumbs[0]?.label}` }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `New test · ${loaderData?.breadcrumbs[0]?.label}` }],
+  }),
 });

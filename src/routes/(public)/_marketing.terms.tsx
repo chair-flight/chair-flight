@@ -7,7 +7,6 @@ import { PageFooter } from "../../libs/ui/components/base/page-footer";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const TermsPage: FC = () => (
@@ -102,10 +101,13 @@ const TermsPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_marketing/terms")({
   component: TermsPage,
-  head: () =>
-    buildPageHead({
-      title: "Terms of service · Chair Flight",
-      description: "The terms of service for using Chair Flight.",
-      path: "/terms",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Terms of service · Chair Flight" },
+      {
+        name: "description",
+        content: "The terms of service for using Chair Flight.",
+      },
+    ],
+  }),
 });

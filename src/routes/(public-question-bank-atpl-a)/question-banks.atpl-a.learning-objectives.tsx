@@ -11,7 +11,6 @@ import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { LearningObjectivesTable } from "../../libs/ui/components/elements/learning-objectives-table";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const getAtplLearningObjectivesPageData = createServerFn({ method: "GET" })
@@ -112,10 +111,10 @@ export const Route = createFileRoute(
   component: AtplLearningObjectivesPage,
   validateSearch: z.object({ q: z.optional(z.string()) }),
   loader: () => getAtplLearningObjectivesPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `Learning objectives · ${loaderData?.title}`,
-      description: loaderData?.description,
-      path: "/question-banks/atpl-a/learning-objectives",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `Learning objectives · ${loaderData?.title}` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

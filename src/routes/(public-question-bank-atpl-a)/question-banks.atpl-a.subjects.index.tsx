@@ -8,7 +8,6 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { ContentNavigationForAtplA } from "../../libs/ui/components/elements/content-navigation-for-atpl-a";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { AtplAContentNavigationSubjectId } from "../../libs/ui/components/elements/content-navigation-for-atpl-a";
 
@@ -85,10 +84,10 @@ export const Route = createFileRoute(
 )({
   component: AtplSubjectsPage,
   loader: () => getAtplSubjectsPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `Subjects · ${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/atpl-a/subjects",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `Subjects · ${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

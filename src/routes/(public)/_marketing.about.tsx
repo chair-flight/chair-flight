@@ -7,7 +7,6 @@ import { PageFooter } from "../../libs/ui/components/base/page-footer";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const AboutPage: FC = () => (
@@ -64,11 +63,13 @@ const AboutPage: FC = () => (
 
 export const Route = createFileRoute("/(public)/_marketing/about")({
   component: AboutPage,
-  head: () =>
-    buildPageHead({
-      title: "About · Chair Flight",
-      description:
-        "Who is behind Chair Flight, our mission statement and goals.",
-      path: "/about",
-    }),
+  head: () => ({
+    meta: [
+      { title: "About · Chair Flight" },
+      {
+        name: "description",
+        content: "Who is behind Chair Flight, our mission statement and goals.",
+      },
+    ],
+  }),
 });

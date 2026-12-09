@@ -20,7 +20,6 @@ import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { useTabs } from "../../libs/ui/hooks/use-tabs";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -573,5 +572,5 @@ export const Route = createFileRoute(
 )({
   component: TestExamPage,
   ssr: false,
-  head: () => buildPageHead({ title: "Exam · Chair Flight" }),
+  head: () => ({ meta: [{ title: "Exam · Chair Flight" }] }),
 });

@@ -14,7 +14,6 @@ import { cn } from "../../libs/ui/utils/cn";
 import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { buildQuestionBankTest } from "../-server-functions/build-question-bank-test";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC, ReactNode } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 
@@ -416,6 +415,7 @@ export const Route = createFileRoute(
   component: CreateTestPage,
   validateSearch: z.object({ chapter: z.optional(z.string()) }),
   loader: () => getNewTestPageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({ title: `New test · ${loaderData?.breadcrumbs[0]?.label}` }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `New test · ${loaderData?.breadcrumbs[0]?.label}` }],
+  }),
 });

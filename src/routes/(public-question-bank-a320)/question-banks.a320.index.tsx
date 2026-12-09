@@ -13,12 +13,11 @@ import { CreateNewTestIcon } from "../../libs/ui/components/icons/create-new-tes
 import { MyTestsIcon } from "../../libs/ui/components/icons/my-tests-icon";
 import { GraphicAirplaneAirbus320Front } from "../../libs/ui/components/outlines/graphic-airplane-airbus-320-front";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
 
-const getAirbus320HomePageData = createServerFn({ method: "GET" })
+const getAirbus320HomePageData = createServerFn()
   .middleware([staticFunctionMiddleware])
   .handler(async () => {
     const index = await QuestionBanks.get("a320");
@@ -89,11 +88,12 @@ export const Route = createFileRoute(
   "/(public-question-bank-a320)/question-banks/a320/",
 )({
   component: Airbus320HomePage,
+  server: {},
   loader: () => getAirbus320HomePageData(),
-  head: ({ loaderData }) =>
-    buildPageHead({
-      title: `${loaderData?.title} · Chair Flight`,
-      description: loaderData?.description,
-      path: "/question-banks/a320",
-    }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+    ],
+  }),
 });

@@ -8,7 +8,6 @@ import { PageFooter } from "../../libs/ui/components/base/page-footer";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { BlogPostSummary } from "../../libs/schemas/blog/blog-post";
 
@@ -117,11 +116,14 @@ const BlogPage: FC = () => {
 export const Route = createFileRoute("/(public)/_marketing/blog/")({
   component: BlogPage,
   loader: () => getBlogPageData(),
-  head: () =>
-    buildPageHead({
-      title: "Blog · Chair Flight",
-      description:
-        "News, new question banks and technical updates from Chair Flight.",
-      path: "/blog",
-    }),
+  head: () => ({
+    meta: [
+      { title: "Blog · Chair Flight" },
+      {
+        name: "description",
+        content:
+          "News, new question banks and technical updates from Chair Flight.",
+      },
+    ],
+  }),
 });

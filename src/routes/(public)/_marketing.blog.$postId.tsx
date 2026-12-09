@@ -12,7 +12,6 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { GraphicAirplaneCessna172Side } from "../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildPageHead } from "../-utils/build-page-head";
 import type { FC } from "react";
 import type { BlogPost } from "../../libs/schemas/blog/blog-post";
 
@@ -115,13 +114,26 @@ const BlogPostPage: FC = () => {
 
 export const Route = createFileRoute("/(public)/_marketing/blog/$postId")({
   component: BlogPostPage,
-  loader: ({ params }) => getBlogPostPageData({ data: params }),
-  head: ({ loaderData, params }) =>
-    buildPageHead({
-      title: `${loaderData?.title ?? "Blog"} · Chair Flight`,
-      description: loaderData?.description,
-      path: `/blog/${params.postId}`,
-      image: loaderData?.image ?? undefined,
-      type: "article",
-    }),
+  loader: ({ params: data }) => getBlogPostPageData({ data }),
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: `${loaderData?.title ?? "Blog"} · Chair Flight` },
+      { name: "description", content: loaderData?.description },
+      { property: "og:type", content: "article" },
+      ...(loaderData?.image
+        ? [
+            {
+              property: "og:image",
+              content: new URL(loaderData.image, "https://www.chair-flight.com")
+                .href,
+            },
+            {
+              name: "twitter:image",
+              content: new URL(loaderData.image, "https://www.chair-flight.com")
+                .href,
+            },
+          ]
+        : []),
+    ],
+  }),
 });

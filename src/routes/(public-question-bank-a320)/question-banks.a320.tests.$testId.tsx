@@ -7,7 +7,6 @@ import {
 import { z } from "zod/mini";
 import { IS_RUNNING_ON_SERVER } from "../../libs/ui/utils/where-are-we";
 import { getPublicUserLocalData } from "../-hooks/use-public-user-local-data";
-import { buildPageHead } from "../-utils/build-page-head";
 
 const paramsSchema = z.object({
   testId: z.string().check(z.minLength(1)),
@@ -56,5 +55,5 @@ export const Route = createFileRoute(
       });
     }
   },
-  head: () => buildPageHead({ title: "Test · Chair Flight" }),
+  head: () => ({ meta: [{ title: "Test · Chair Flight" }] }),
 });

@@ -17,7 +17,6 @@ import { THEME_SCRIPT } from "../libs/ui/utils/theme";
 import { OmniSearch } from "./-components/omni-search";
 import { NotFoundPage } from "./-error-pages/404";
 import { ErrorPage } from "./-error-pages/500";
-import { buildPageHead } from "./-utils/build-page-head";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 
@@ -44,17 +43,51 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   errorComponent: ErrorPage,
   notFoundComponent: NotFoundPage,
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
-      { charSet: "utf-8" },
+      {
+        charSet: "utf-8",
+      },
       {
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      ...buildPageHead({ title: "Chair Flight" }).meta,
-      { name: "theme-color", content: "#0b6bcb" },
+      {
+        title: "Chair Flight",
+      },
+      {
+        name: "description",
+        content:
+          "Chair Flight is a community driven aviation question bank built by students for students.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Chair Flight" },
+      {
+        property: "og:url",
+        content: `https://www.chair-flight.com${matches.at(-1)?.pathname}`,
+      },
+      {
+        property: "og:image",
+        content: "https://www.chair-flight.com/images/social/chair-flight.png",
+      },
+      {
+        name: "twitter:card",
+        content: "summary_large_image",
+      },
+      {
+        name: "twitter:image",
+        content: "https://www.chair-flight.com/images/social/chair-flight.png",
+      },
+      {
+        name: "theme-color",
+        content: "#0b6bcb",
+      },
     ],
     links: [
+      {
+        rel: "canonical",
+        href: `https://www.chair-flight.com${matches.at(-1)?.pathname}`,
+      },
       ...[figtree400, figtree500, figtree600, figtree700].map((href) => {
         return {
           rel: "preload",
