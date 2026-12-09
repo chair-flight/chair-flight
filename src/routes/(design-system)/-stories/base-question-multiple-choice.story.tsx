@@ -20,12 +20,23 @@ const ANNEX: Annex = {
 
 export const BaseQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
+  const [flagged, setFlagged] = useState(false);
+  const [explanationOpen, setExplanationOpen] = useState(false);
 
   return (
     <StoryBlock title="Question with an annex">
       <div className="max-w-2xl">
         <QuestionMultipleChoice
           question={`What is the flight crew maximum oxygen pressure for the first flight of the day?\n\n![Figure](annex:${ANNEX.id}:md)`}
+          title="QCJDM"
+          flagButton={{
+            active: flagged,
+            onClick: () => setFlagged((previous) => !previous),
+          }}
+          explanationButton={{
+            active: explanationOpen,
+            onClick: () => setExplanationOpen((previous) => !previous),
+          }}
           options={OPTIONS}
           annexes={[ANNEX]}
           selectedOptionId={selected}
@@ -45,6 +56,8 @@ BaseQuestionMultipleChoiceStory.about =
 BaseQuestionMultipleChoiceStory.group = "Base";
 BaseQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
   title="QCJDM"
+  flagButton={{ active: false, onClick: () => {} }}
+  explanationButton={{ active: false, onClick: () => {} }}
   question="What is lift?"
   options={[{ id: "a", text: "A force" }]}
   annexes={[]}

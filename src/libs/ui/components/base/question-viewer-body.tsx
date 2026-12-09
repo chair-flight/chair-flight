@@ -1,7 +1,7 @@
-import { Children, isValidElement, useEffect, useState } from "react";
+import { Children, isValidElement, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useMediaQuery } from "../../hooks/use-media-query";
 import { cn } from "../../utils/cn";
-import { CloseIcon } from "../icons/close-icon";
-import { ButtonIcon } from "./button-icon";
 import type { ReactElement, ReactNode } from "react";
 
 const PANEL_MS = 250;
@@ -34,9 +34,24 @@ const QuestionViewerBodyRoot = <T extends string>({
   shakes?: number;
   children: ReactNode;
 }) => {
+  const onDesktop = useMediaQuery("(min-width: 1024px)");
+  const sheetTouch = useRef<{ y: number; atTop: boolean }>(undefined);
   const [renderedTab, setRenderedTab] = useState<T | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const [contentIn, setContentIn] = useState(false);
+
+  useEffect(() => {
+    if (onDesktop || !open) {
+      return;
+    }
+    const closeOnPullDown = () => {
+      if (window.scrollY < -24) {
+        onTabChange(undefined);
+      }
+    };
+    window.addEventListener("scroll", closeOnPullDown, { passive: true });
+    return () => window.removeEventListener("scroll", closeOnPullDown);
+  }, [onDesktop, open, onTabChange]);
 
   useEffect(() => {
     if (currentTab === undefined) {
@@ -81,6 +96,24 @@ const QuestionViewerBodyRoot = <T extends string>({
       (element as AsideElement).props.tab === renderedTab,
   );
 
+  const hasAside = elements.some((element) => element.type === Aside);
+
+  const panel = aside && (
+    <div
+      className={cn(
+        "flex flex-col gap-4 text-left transition-[opacity,transform]",
+        aside.props.compact && "lg:max-w-98.75",
+        "duration-125 ease-out motion-reduce:transition-none",
+        contentIn ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0",
+      )}
+    >
+      <h2 className="m-0 text-xs font-semibold tracking-wider text-muted uppercase">
+        {aside.props.title}
+      </h2>
+      {aside.props.children}
+    </div>
+  );
+
   return (
     <div
       className={cn(
@@ -106,75 +139,73 @@ const QuestionViewerBodyRoot = <T extends string>({
           {main}
         </div>
       </div>
-      {aside && (
-        <>
-          <button
-            type="button"
-            aria-label="Close panel"
-            tabIndex={-1}
-            onClick={() => onTabChange(undefined)}
-            className={cn(
-              "fixed inset-0 z-40 cursor-pointer border-0 bg-black/50 p-0",
-              "transition-opacity duration-250 lg:hidden",
-              open ? "opacity-100" : "pointer-events-none opacity-0",
-            )}
+      {aside && onDesktop && (
+        <aside
+          inert={!open}
+          aria-label={aside.props.title}
+          className="relative col-start-3 min-h-0 overflow-hidden bg-transparent"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-4 left-0 w-px bg-rule"
           />
-          <aside
-            inert={!open}
-            aria-label={aside.props.title}
+          <div
             className={cn(
-              "z-50 bg-paper",
-              "max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:left-10",
-              "max-lg:shadow-xl max-lg:transition-transform",
-              "max-lg:duration-250 max-lg:ease-out",
-              open ? "max-lg:translate-x-0" : "max-lg:translate-x-full",
-              "lg:relative lg:z-auto lg:col-start-3 lg:min-h-0",
-              "lg:overflow-hidden lg:bg-transparent",
+              "h-full w-(--aside-width) overflow-y-auto overscroll-contain p-2",
+              "min-[1280px]:p-4",
             )}
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-4 left-0 hidden w-px bg-rule lg:block"
-            />
-            <div
+            {panel}
+          </div>
+        </aside>
+      )}
+      {hasAside &&
+        !onDesktop &&
+        createPortal(
+          <div
+            data-sheet
+            onTouchStart={(event) => {
+              sheetTouch.current = {
+                y: event.touches[0]?.clientY ?? 0,
+                atTop: window.scrollY <= 2,
+              };
+            }}
+            onTouchMove={(event) => {
+              const start = sheetTouch.current;
+              const y = event.touches[0]?.clientY ?? 0;
+              if (start?.atTop && window.scrollY <= 2 && y - start.y > 60) {
+                sheetTouch.current = undefined;
+                onTabChange(undefined);
+              }
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Close panel"
+              tabIndex={-1}
+              onClick={() => onTabChange(undefined)}
               className={cn(
-                "h-full overflow-y-auto overscroll-contain p-2",
-                "min-[1280px]:p-4 lg:w-(--aside-width)",
+                "fixed inset-0 z-40 cursor-pointer border-0 bg-black/50 p-0",
+                "transition-opacity duration-250",
+                open ? "opacity-100" : "pointer-events-none opacity-0",
               )}
-            >
-              <div
+            />
+            {aside && (
+              <aside
+                inert={!open}
+                aria-label={aside.props.title}
                 className={cn(
-                  "flex flex-col gap-4 text-left transition-[opacity,transform]",
-                  aside.props.compact && "lg:max-w-98.75",
-                  "duration-125 ease-out motion-reduce:transition-none",
-                  contentIn
-                    ? "translate-x-0 opacity-100"
-                    : "translate-x-6 opacity-0",
+                  "relative z-50 mt-[50lvh] min-h-[50lvh] rounded-t-xl bg-paper p-2",
+                  "shadow-[0_-8px_24px_rgb(0_0_0/0.25),0_20lvh_0_0_var(--color-paper)] transition-transform duration-250 ease-out",
+                  open ? "translate-y-0" : "translate-y-full",
                 )}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h2
-                    className={cn(
-                      "m-0 text-xs font-semibold tracking-wider text-muted",
-                      "uppercase",
-                    )}
-                  >
-                    {aside.props.title}
-                  </h2>
-                  <ButtonIcon
-                    label="Close panel"
-                    className="lg:hidden"
-                    onClick={() => onTabChange(undefined)}
-                  >
-                    <CloseIcon />
-                  </ButtonIcon>
-                </div>
-                {aside.props.children}
-              </div>
-            </div>
-          </aside>
-        </>
-      )}
+                {panel}
+              </aside>
+            )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

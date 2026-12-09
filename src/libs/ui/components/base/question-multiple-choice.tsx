@@ -1,12 +1,17 @@
 import { cn } from "../../utils/cn";
 import { CheckIcon } from "../icons/check-icon";
 import { CloseIcon } from "../icons/close-icon";
+import { FlagIcon } from "../icons/flag-icon";
+import { InfoModeIcon } from "../icons/info-mode-icon";
+import { ButtonIcon } from "./button-icon";
 import { Markdown } from "./markdown";
 import type { FC } from "react";
 import type { Annex } from "../../types/annex";
 
 export const QuestionMultipleChoice: FC<{
   title?: string;
+  explanationButton?: { onClick: () => void; active?: boolean };
+  flagButton?: { onClick: () => void; active?: boolean };
   question: string;
   options: {
     id: string;
@@ -23,6 +28,8 @@ export const QuestionMultipleChoice: FC<{
   onAnnexClick?: (annex: Annex, editable: boolean) => void;
 }> = ({
   title,
+  explanationButton,
+  flagButton,
   question,
   options,
   annexes = [],
@@ -52,9 +59,39 @@ export const QuestionMultipleChoice: FC<{
             )}
           />
         )}
-        {title && (
-          <div className="mb-1 font-mono text-[10px] leading-none text-ink">
-            {title}
+        {(title || explanationButton || flagButton) && (
+          <div className="mb-1 flex min-h-6 items-center justify-between gap-2">
+            <div className="font-mono text-[10px] leading-none text-ink">
+              {title}
+            </div>
+            <div className="relative z-10 -my-1 flex items-center">
+              {explanationButton && (
+                <ButtonIcon
+                  label="Explanation"
+                  aria-pressed={explanationButton.active}
+                  className={cn(
+                    explanationButton.active &&
+                      "[&_rect]:fill-accent [&_rect]:stroke-accent [&_path]:stroke-white",
+                  )}
+                  onClick={explanationButton.onClick}
+                >
+                  <InfoModeIcon />
+                </ButtonIcon>
+              )}
+              {flagButton && (
+                <ButtonIcon
+                  label="Flag question"
+                  aria-pressed={flagButton.active}
+                  className={cn(
+                    flagButton.active &&
+                      "text-amber-500! [&_svg]:fill-current enabled:hover:text-amber-500",
+                  )}
+                  onClick={flagButton.onClick}
+                >
+                  <FlagIcon />
+                </ButtonIcon>
+              )}
+            </div>
           </div>
         )}
         <Markdown
@@ -120,7 +157,7 @@ export const QuestionMultipleChoice: FC<{
                 {state === "wrong" && <CloseIcon size={10} strokeWidth={3.5} />}
               </span>
               <span className="flex-1">{option.text}</span>
-              <span className="flex-none text-xs text-muted/70">
+              <span className="flex-none text-xs text-muted/70 max-lg:hidden">
                 {index + 1}
               </span>
             </button>

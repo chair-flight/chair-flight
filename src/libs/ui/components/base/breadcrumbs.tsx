@@ -9,6 +9,7 @@ export type Breadcrumb = {
   label: string;
   mono?: boolean;
   link?: LinkProps;
+  onClick?: () => void;
 };
 
 export const Breadcrumbs: FC<{ items: Breadcrumb[] }> = ({ items }) => {
@@ -82,6 +83,18 @@ export const Breadcrumbs: FC<{ items: Breadcrumb[] }> = ({ items }) => {
               >
                 {item.label}
               </Link>
+            ) : item.onClick ? (
+              <button
+                type="button"
+                onClick={item.onClick}
+                className={cn(
+                  className,
+                  "cursor-pointer border-0 bg-transparent p-0 text-left",
+                  "hover:text-accent",
+                )}
+              >
+                {item.label}
+              </button>
             ) : (
               <span
                 className={className}

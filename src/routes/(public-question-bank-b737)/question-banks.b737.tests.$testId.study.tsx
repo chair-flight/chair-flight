@@ -1,8 +1,10 @@
 import { createFileRoute, Navigate, notFound } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { Dialog } from "../../libs/ui/components/base/dialog";
 import { Modal } from "../../libs/ui/components/base/modal";
@@ -12,7 +14,7 @@ import { QuestionExplanation } from "../../libs/ui/components/base/question-expl
 import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-multiple-choice";
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
-import { QuestionViewerHeader } from "../../libs/ui/components/base/question-viewer-header";
+import { StudySessionHeader } from "../../libs/ui/components/base/study-session-header";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
@@ -27,20 +29,27 @@ import type { Annex } from "../../libs/ui/types/annex";
 type Tab = "info" | "navigation";
 
 const GRID_ROW_SIZE = 10;
-const LOW_TIME_SECONDS = 5 * 60;
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
 
+export const getTestStudyPageData = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const index = await QuestionBanks.get("b737");
+
+    return { shortTitle: index.shortTitle };
+  },
+);
+
 const TestStudyAttempt: FC<{
   test: Test;
   persistTest: (test: Test) => void;
 }> = ({ test, persistTest }) => {
+  const { shortTitle } = Route.useLoaderData();
   const showInformationTab = true;
   const obscureExplanationUntilAnsweredOnMobile = false;
   const obscureExplanationUntilAnsweredOnDesktop = true;
-  const showOpenQuestion = true;
   const showAnswerResult = true;
   const showQuestionTitle = true;
   const showTimer = false;
@@ -205,6 +214,15 @@ const TestStudyAttempt: FC<{
   const toggleInfo = () => toggleTab("info");
   const toggleNavigation = () => toggleTab("navigation");
 
+  const exit = () => {
+    const panelOpenOnMobile = !onDesktop && currentTab !== undefined;
+    if (panelOpenOnMobile) {
+      switchTo(undefined);
+      return;
+    }
+    exitDisclose.open();
+  };
+
   const previousQuestion = () => goToQuestion("previous");
   const nextQuestion = () => goToQuestion("next");
 
@@ -364,19 +382,10 @@ const TestStudyAttempt: FC<{
 
   const viewer = {
     viewerHeader: {
-      title: test.title,
-      time: showTimer
-        ? {
-            hours: Math.floor(secondsRemaining / 3600),
-            minutes: Math.floor((secondsRemaining % 3600) / 60),
-            seconds: secondsRemaining % 60,
-            warning: secondsRemaining <= LOW_TIME_SECONDS,
-          }
-        : undefined,
-      flag: { flagged: current?.flagged ?? false, onToggle: toggleFlag },
-      infoPanel: showInformationTab
-        ? { open: currentTab === "info", onToggle: toggleInfo }
-        : undefined,
+      breadcrumbs: [
+        shortTitle,
+        test.title.replace(/ (study session|exam)$/, ""),
+      ],
       questionNavigation: {
         currentIndex: currentQuestionIndex,
         total,
@@ -385,21 +394,21 @@ const TestStudyAttempt: FC<{
         onPrevious: previousQuestion,
         onNext: nextQuestion,
       },
-      openQuestion:
-        showOpenQuestion && current
-          ? {
-              to: "/question-banks/b737/questions/$question" as const,
-              params: {
-                question: current.templateId,
-              },
-            }
-          : undefined,
-      exitReady: total > 0 && answered === total,
-      onExit: exitDisclose.open,
+      exitButton: {
+        emphasize: total > 0 && answered === total,
+        onClick: exit,
+      },
     },
     viewerBody: { currentTab, onTabChange: switchTo },
     questionMultipleChoice: {
       title: showQuestionTitle ? current?.templateId : undefined,
+      flagButton: {
+        active: current?.flagged ?? false,
+        onClick: toggleFlag,
+      },
+      explanationButton: showInformationTab
+        ? { active: currentTab === "info", onClick: toggleInfo }
+        : undefined,
       question: current?.question ?? "",
       options: current?.options ?? [],
       explanation: current?.explanation,
@@ -454,7 +463,7 @@ const TestStudyAttempt: FC<{
   return (
     <PageContainer type="fixed-height">
       <PageBackground />
-      <QuestionViewerHeader fullWidth {...viewer.viewerHeader} />
+      <StudySessionHeader {...viewer.viewerHeader} />
       <div className="min-h-0 flex-1">
         <QuestionViewerBody {...viewer.viewerBody}>
           <QuestionViewerBody.Main>
@@ -573,6 +582,7 @@ export const Route = createFileRoute(
   "/(public-question-bank-b737)/question-banks/b737/tests/$testId/study",
 )({
   component: TestStudyPage,
+  loader: () => getTestStudyPageData(),
   ssr: false,
   head: () => ({ meta: [{ title: "Study session · Chair Flight" }] }),
 });
