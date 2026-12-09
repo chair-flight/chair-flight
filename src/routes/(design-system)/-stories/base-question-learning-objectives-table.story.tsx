@@ -10,6 +10,12 @@ const LEARNING_OBJECTIVES = [
     id: "032.02.01.01",
     text: "Explain the effect of **wind** on the take-off distance.",
   },
+  {
+    id: "021.01.01.01.01",
+    text: "Describe the following structural design philosophy:",
+    items: ["safe life", "fail-safe (multiple load paths)", "damage-tolerant"],
+    source: "CS 25.571",
+  },
 ];
 
 export const BaseQuestionLearningObjectivesTableStory: Story = () => (
