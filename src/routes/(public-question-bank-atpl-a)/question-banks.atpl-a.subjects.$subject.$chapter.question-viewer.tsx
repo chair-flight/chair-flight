@@ -531,7 +531,7 @@ export const Route = createFileRoute(
     const { id, title, bankTitle } = loaderData;
     return { id, title, bankTitle };
   },
-  head: ({ loaderData, params }) => ({
+  head: ({ loaderData }) => ({
     meta: [
       {
         title: `${loaderData?.title ?? loaderData?.id} · ${loaderData?.bankTitle} · Chair Flight`,
