@@ -14,6 +14,7 @@ export const Modal: FC<{
     const dialog = dialogRef.current;
     if (!dialog || !open) return;
     dialog.showModal();
+    dialog.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -25,6 +26,7 @@ export const Modal: FC<{
   return (
     <dialog
       ref={dialogRef}
+      tabIndex={-1}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -33,7 +35,7 @@ export const Modal: FC<{
         if (event.target === dialogRef.current) onClose();
       }}
       className={cn(
-        "m-auto w-fit overflow-hidden rounded-xl border border-rule bg-paper",
+        "m-auto w-fit focus-visible:outline-none overflow-hidden rounded-xl border border-rule bg-paper",
         "max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] p-0 text-ink",
         "backdrop:bg-black/60",
         className,
