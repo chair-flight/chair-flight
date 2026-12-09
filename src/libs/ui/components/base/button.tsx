@@ -23,22 +23,15 @@ export const Button: FC<
   const classes = cn(
     "inline-flex flex-none cursor-pointer items-center justify-center",
     "gap-2 border font-semibold whitespace-nowrap no-underline",
-    "disabled:cursor-default disabled:opacity-50",
+    "disabled:cursor-default",
     size === "small" && "h-8 rounded-md px-3 text-[13px]",
     size === "medium" && "h-10 rounded-md px-4 text-sm",
     size === "large" && "h-12 rounded-lg px-6 text-base",
     variant === "default" && BUTTON_DEFAULT_VARIANT_CLASS,
-    variant === "primary" &&
-      "border-brand bg-brand text-white not-disabled:hover:opacity-90",
-    variant === "danger" &&
-      "border-danger bg-danger text-white not-disabled:hover:opacity-90",
-    variant === "success" &&
-      "border-success bg-success text-white not-disabled:hover:opacity-90",
-    variant === "warning" &&
-      cn(
-        "border-warning bg-paper text-warning",
-        "not-disabled:hover:opacity-80",
-      ),
+    variant === "primary" && "border-brand bg-brand text-white",
+    variant === "danger" && "border-danger bg-danger text-white",
+    variant === "success" && "border-success bg-success text-white",
+    variant === "warning" && "border-warning bg-paper text-warning",
     className,
   );
 

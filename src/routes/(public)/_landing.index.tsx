@@ -1,16 +1,18 @@
 import { createFileRoute, createLink, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
+import { useEffect, useState } from "react";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { Logo } from "../../libs/ui/components/base/logo";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { Typical } from "../../libs/ui/components/elements/typical";
 import { BookIcon } from "../../libs/ui/components/icons/book-icon";
 import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
 import { ClockIcon } from "../../libs/ui/components/icons/clock-icon";
 import { QuestionIcon } from "../../libs/ui/components/icons/question-icon";
-import { BackgroundPattern1 } from "../../libs/ui/components/outlines/background-pattern-1";
 import { GraphicPropeller } from "../../libs/ui/components/outlines/graphic-propeller";
 import { GraphicTurbofan } from "../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../libs/ui/components/outlines/graphic-wing";
@@ -43,97 +45,112 @@ const getHomePageData = createServerFn({ method: "GET" })
 
 const HomePage: FC = () => {
   const data = Route.useLoaderData();
+  const [atBottom, setAtBottom] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = (): void => {
+      const distance =
+        document.documentElement.scrollHeight -
+        (window.scrollY + window.innerHeight);
+      setAtBottom(distance < 5);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <div className="isolate">
+    <PageContainer type="scroll" className="overflow-x-clip">
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-1",
+          "sm:fixed sm:inset-x-0 sm:top-0 sm:h-lvh sm:will-change-transform",
+        )}
+      />
+      <PageBackground
+        className={cn(
+          "[--glow-left:color-mix(in_srgb,var(--accent)_18%,transparent)]",
+          "[--glow-right:color-mix(in_srgb,var(--accent)_14%,transparent)]",
+          "bg-[radial-gradient(ellipse_at_5%_15%,var(--glow-left),transparent_55%),radial-gradient(ellipse_at_95%_85%,var(--glow-right),transparent_55%)]",
+        )}
+      />
+
       <PageHeader showGithubLink showOmniSearchButton showThemeButton />
       <main
         className={cn(
-          "relative isolate flex min-h-[calc(100svh-7.5rem)] flex-col",
-          "bg-[radial-gradient(ellipse_at_5%_15%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_55%),radial-gradient(ellipse_at_95%_85%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_55%)]",
+          "relative flex h-[calc(100svh-7.5rem)] flex-none flex-col",
+          "md:min-h-[calc(100svh-6.5625rem)]",
         )}
       >
-        <BackgroundPattern1
+        <GraphicTurbofan
           className={cn(
-            "pointer-events-none absolute inset-0 -z-1 size-full",
-            "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
-            "mask-[radial-gradient(ellipse_at_50%_48%,rgb(0_0_0/0.5)_13%,rgb(0_0_0/0.59)_30%,#000_58%)]",
+            "overflow-visible text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+            "absolute top-[5svh] left-1/20 w-[77vmin] -translate-1/2",
+            "max-sm:top-[10svh] max-sm:left-[18%] max-sm:w-[66vw]",
           )}
         />
-        <div className="relative flex flex-1 flex-col overflow-hidden">
-          <div
-            className={cn(
-              "pointer-events-none absolute inset-0 -z-1",
-              "mx-auto max-w-6xl",
-              "text-accent opacity-[0.48] max-sm:opacity-[0.38]",
-            )}
-          >
-            <GraphicTurbofan
+        <GraphicPropeller
+          className={cn(
+            "overflow-visible text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+            "absolute top-[5svh] right-1/20 w-[68vmin] translate-x-1/2",
+            "-translate-y-1/2 rotate-28 max-sm:top-[10svh]",
+            "max-sm:right-[18%] max-sm:w-[58vw]",
+          )}
+        />
+        <GraphicWing
+          className={cn(
+            "overflow-visible text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+            "absolute bottom-[calc(5svh+(--spacing(15)))] left-1/20 w-[78vmin]",
+            "-translate-x-1/2 translate-y-1/2 -rotate-18 max-sm:left-[22%]",
+            "max-sm:bottom-[calc(10svh+(--spacing(15)))] max-sm:w-[61vw]",
+          )}
+        />
+        <GraphicYoke
+          className={cn(
+            "overflow-visible text-accent opacity-[0.48] max-sm:opacity-[0.38]",
+            "absolute right-1/20 bottom-[calc(5svh+(--spacing(15)))] w-[63vmin]",
+            "translate-1/2 -rotate-12 max-sm:right-[18%] max-sm:w-[58vw]",
+            "max-sm:bottom-[calc(10svh+(--spacing(15)))]",
+          )}
+        />
+        <section
+          className={cn(
+            "relative mx-auto flex w-full max-w-296 flex-1 flex-col",
+            "items-center justify-center gap-6 px-4 py-12 text-center",
+          )}
+        >
+          <div>
+            <h1
               className={cn(
-                "absolute top-1/20 left-1/20 w-[77vmin] -translate-1/2",
-                "max-sm:top-[10%] max-sm:left-[18%] max-sm:w-[39svh]",
+                "m-0 text-4xl leading-tight font-bold tracking-tighter",
+                "md:text-7xl",
               )}
-            />
-            <GraphicPropeller
-              className={cn(
-                "absolute top-1/20 right-1/20 w-[68vmin] translate-x-1/2",
-                "-translate-y-1/2 rotate-28 max-sm:top-[10%]",
-                "max-sm:right-[18%] max-sm:w-[34svh]",
-              )}
-            />
-            <GraphicWing
-              className={cn(
-                "absolute bottom-[calc(5%+(--spacing(15)))] left-1/20 w-[78vmin]",
-                "-translate-x-1/2 translate-y-1/2 -rotate-18 max-sm:left-[22%]",
-                "max-sm:bottom-[calc(10%+(--spacing(15)))] max-sm:w-[36svh]",
-              )}
-            />
-            <GraphicYoke
-              className={cn(
-                "absolute right-1/20 bottom-[calc(5%+(--spacing(15)))] w-[63vmin]",
-                "translate-1/2 -rotate-12 max-sm:right-[18%] max-sm:w-[34svh]",
-                "max-sm:bottom-[calc(10%+(--spacing(15)))]",
-              )}
-            />
+            >
+              Chair Flight is <br />
+              <Typical
+                steps={[
+                  "Community Built",
+                  2000,
+                  "Minimalistic",
+                  2000,
+                  "Free",
+                  2000,
+                ]}
+                className="inline-block whitespace-nowrap text-brand"
+              />
+            </h1>
+            <p className="m-0 mt-3 text-lg font-semibold md:text-2xl">
+              Built by students for students.
+            </p>
           </div>
-          <div
-            className={cn(
-              "mx-auto flex w-full max-w-296 flex-1 flex-col items-center",
-              "justify-center gap-6 px-4 py-12 text-center",
-            )}
-          >
-            <div>
-              <h1
-                className={cn(
-                  "m-0 text-4xl leading-tight font-bold tracking-tighter",
-                  "md:text-7xl",
-                )}
-              >
-                Chair Flight is <br />
-                <Typical
-                  steps={[
-                    "Community Built",
-                    2000,
-                    "Minimalistic",
-                    2000,
-                    "Free",
-                    2000,
-                  ]}
-                  className="inline-block whitespace-nowrap text-brand"
-                />
-              </h1>
-              <p className="m-0 mt-3 text-lg font-semibold md:text-2xl">
-                Built by students for students.
-              </p>
-            </div>
-            <ButtonLink to="/question-banks" variant="primary" size="large">
-              Start studying
-              <ChevronRightIcon />
-            </ButtonLink>
-          </div>
-        </div>
+          <ButtonLink to="/question-banks" variant="primary" size="large">
+            Start studying
+            <ChevronRightIcon />
+          </ButtonLink>
+        </section>
       </main>
-      <footer className="relative">
+      <footer className="relative shadow-[0_17rem_0_0_var(--paper)]">
         <div>
           <div className="border-t border-rule bg-paper">
             <ul
@@ -300,7 +317,14 @@ const HomePage: FC = () => {
           </div>
         </div>
       </footer>
-    </div>
+      {atBottom && (
+        <div
+          className={cn(
+            "pointer-events-none fixed inset-x-0 bottom-0 -z-1 h-60 bg-paper",
+          )}
+        />
+      )}
+    </PageContainer>
   );
 };
 

@@ -32,7 +32,7 @@ export const ButtonIcon: FC<
         : variant === "default"
           ? BUTTON_DEFAULT_VARIANT_CLASS
           : "bg-transparent text-ink enabled:hover:text-accent",
-      "disabled:cursor-default disabled:opacity-50",
+      "disabled:cursor-default",
       className,
     )}
     {...props}

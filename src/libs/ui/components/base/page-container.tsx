@@ -10,8 +10,9 @@ export const PageContainer: FC<{
     data-page={type}
     className={cn(
       "relative isolate flex flex-col bg-canvas text-ink",
+      "overflow-x-clip",
       type === "fixed-height" && "h-dvh overflow-hidden",
-      type === "scroll" && "min-h-dvh",
+      type === "scroll" && "min-h-lvh",
       className,
     )}
   >
