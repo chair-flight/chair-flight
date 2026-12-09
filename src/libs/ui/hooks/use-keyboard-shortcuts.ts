@@ -5,7 +5,7 @@ const CHAIN_TIMEOUT_MS = 2000;
 type ShortcutHandler = (event: KeyboardEvent) => unknown;
 
 export const useKeyboardShortcuts = (
-  shortcuts: Record<string, ShortcutHandler | undefined>,
+  shortcuts: Record<string, ShortcutHandler | undefined | false>,
   { allowInInputs = false }: { allowInInputs?: boolean } = {},
 ) => {
   const shortcutsRef = useRef(shortcuts);
