@@ -1,4 +1,4 @@
-import { isMatch, useMatches, useRouter } from "@tanstack/react-router";
+import { useMatches, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
@@ -38,11 +38,7 @@ const SearchSession: FC<{
   const initial = useMatches({
     select: (matches) =>
       matches
-        .map((match) =>
-          isMatch(match, "loaderData.omniSearch")
-            ? (match.loaderData?.omniSearch ?? match.staticData.omniSearch)
-            : match.staticData.omniSearch,
-        )
+        .map((match) => match.staticData.omniSearch)
         .findLast((config) => config !== undefined),
   });
 

@@ -1,0 +1,177 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
+import { useState } from "react";
+import { z } from "zod/mini";
+import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
+import { startExam } from "../../libs/core/tests/start-exam";
+import { QuestionBanks } from "../../libs/providers/question-bank-db";
+import { PageBackground } from "../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { TestMaker } from "../../libs/ui/components/elements/test-maker";
+import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
+import { buildQuestionBankTest } from "../-server-functions/build-question-bank-test";
+import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
+import { buildPageHead } from "../-utils/build-page-head";
+import type { FC } from "react";
+import type { Test } from "../../libs/schemas/tests/test";
+import type { TestMakerConfig } from "../../libs/ui/components/elements/test-maker";
+
+const _MAX_QUESTIONS = 200;
+const _EXAM_QUESTIONS = 40;
+
+const startEasaTest = createServerFn({ method: "POST" })
+  .validator(
+    z.object({
+      questionBank: z.enum(["atpl-a", "ppl-a"]),
+      mode: z.enum(["study", "exam"]),
+      subject: z.string().check(z.minLength(1)),
+      learningObjectiveIds: z
+        .array(z.string())
+        .check(z.minLength(1), z.maxLength(500)),
+      numberOfQuestions: z.int().check(z.minimum(1), z.maximum(200)),
+    }),
+  )
+  .handler(async ({ data }) => {
+    const index = await QuestionBanks.get("ppl-a");
+    const { learningObjectives } = index;
+    const subject = index.subjectsMap.get(data.subject);
+    if (!subject) throw new Error("Subject not found.");
+    const subjects = new Map(
+      learningObjectives.map((item) => [item.id, item.subject]),
+    );
+    return buildQuestionBankTest({
+      questionBank: data.questionBank,
+      mode: data.mode,
+      title: `${subject.shortName} ${data.mode === "study" ? "study session" : "exam"}`,
+      durationInMinutes: subject.exams[0]?.minutes ?? 0,
+      numberOfQuestions: data.numberOfQuestions,
+      candidateIds: index.questions
+        .filter((question) =>
+          question.learningObjectiveIds.some(
+            (id) =>
+              subjects.get(id) === data.subject &&
+              data.learningObjectiveIds.some((prefix) => id.startsWith(prefix)),
+          ),
+        )
+        .map((question) => question.id),
+    });
+  });
+
+const getNewTestPageData = createServerFn({ method: "GET" })
+  .middleware([staticFunctionMiddleware])
+  .handler(async () => {
+    const index = await QuestionBanks.get("ppl-a");
+    const breadcrumbs = [
+      {
+        label: index.shortTitle,
+        link: {
+          to: `/question-banks/ppl-a` as const,
+        },
+      },
+      {
+        label: "Tests",
+        link: {
+          to: "/question-banks/ppl-a/tests" as const,
+        },
+      },
+      { label: "New test" },
+    ];
+
+    const learningObjectives = index.learningObjectives;
+    const overview = getEasaModuleOverview(index, learningObjectives, 2);
+    return {
+      subjects: overview.subjects,
+      breadcrumbs,
+    } as const;
+  });
+
+const EasaCreateTestPage: FC<{
+  questionBank: "atpl-a" | "ppl-a";
+  subjects: Awaited<ReturnType<typeof getNewTestPageData>>["subjects"];
+  addNewTest: (test: Test) => void;
+}> = ({ questionBank, subjects, addNewTest }) => {
+  const navigate = Route.useNavigate();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const createNewTest = async (config: TestMakerConfig) => {
+    setSubmitting(true);
+    setError("");
+    try {
+      const test = await startEasaTest({ data: { questionBank, ...config } });
+      addNewTest(startExam(test));
+      recordAnalyticsEvent({
+        name: "created-test",
+        payload: {
+          testId: test.id,
+          questionBank,
+          createdAtEpochMs: test.createdAtEpochMs,
+          mode: config.mode,
+          subject: config.subject,
+          learningObjectiveIds: config.learningObjectiveIds,
+          numberOfQuestions: test.questions.length,
+          durationInMs: test.durationInMs,
+        },
+      });
+      await navigate({
+        to: "/question-banks/ppl-a/tests/$testId",
+        params: { testId: test.id },
+      });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Something went wrong");
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <main
+      data-scroll-reset
+      className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain"
+    >
+      <TestMaker
+        subjects={subjects}
+        wide
+        submitting={submitting}
+        error={error}
+        onSubmit={createNewTest}
+      />
+    </main>
+  );
+};
+
+const CreateTestPage: FC = () => {
+  const [, { addNewTest }] = usePublicUserLocalData();
+  const data = Route.useLoaderData();
+  const trail = data.breadcrumbs;
+  const breadcrumbs = trail.map((item, index) =>
+    index === trail.length - 1 ? { ...item, link: undefined } : item,
+  );
+
+  return (
+    <PageContainer type="fixed-height">
+      <PageBackground />
+      <PageHeader
+        showThemeButton
+        showOmniSearchButton
+        breadcrumbs={breadcrumbs}
+      />
+      <EasaCreateTestPage
+        questionBank="ppl-a"
+        addNewTest={addNewTest}
+        subjects={data.subjects}
+      />
+    </PageContainer>
+  );
+};
+
+export const Route = createFileRoute(
+  "/(public-question-bank-ppl-a)/question-banks/ppl-a/tests/new",
+)({
+  component: CreateTestPage,
+  validateSearch: z.object({ chapter: z.optional(z.string()) }),
+  loader: () => getNewTestPageData(),
+  head: ({ loaderData }) =>
+    buildPageHead({ title: `New test · ${loaderData?.breadcrumbs[0]?.label}` }),
+});
