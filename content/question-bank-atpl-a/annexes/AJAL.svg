@@ -7,7 +7,10 @@
 .jeppesen-chart{font-family:"Helvetica Neue","Arial Narrow","Liberation Sans",Arial,Helvetica,sans-serif;fill:#111;background:#fff}
 .jeppesen-chart text{user-select:text}
 .t-cond{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation{transition:opacity .15s ease}
+.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation,.jeppesen-chart-mora,.jeppesen-chart-moca,.jeppesen-chart-airway,.jeppesen-chart-airspace,.jeppesen-chart-hotspot{transition:opacity .15s ease}
+.jeppesen-chart-mora{font-weight:500}
+.jeppesen-chart-hotspot text,.jeppesen-chart-hotspot circle,.jeppesen-chart-hotspot rect{stroke:#c62828}
+.jeppesen-chart-speed-warning{fill:#b71c1c}
 .jeppesen-chart-contour{fill:none;stroke:#d2b494;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
 .jeppesen-chart-contour-label{fill:#a8825e;font-size:7.2px}
 .jeppesen-chart-spot-elevation text{font-size:9px;font-weight:500;fill:#111}
@@ -51,11 +54,27 @@
 <circle r="12" fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0.1,2.8" transform="rotate(4)"/>
 </g>
 <circle id="sym-spot" r="2" fill="#111"/>
-<g id="sym-obs-u"><path d="M-3.8,6L0,-6L3.8,6" fill="none" stroke="#111" stroke-width="1"/><circle cy="3.8" r="1.1" fill="#111"/></g>
-<g id="sym-obs-l"><path d="M-3.8,6L0,-6L3.8,6" fill="none" stroke="#111" stroke-width="1"/><circle cy="3.8" r="1.1" fill="#111"/><path d="M0,-9.5V-7.2M-3.2,-8.2L-1.6,-6.8M3.2,-8.2L1.6,-6.8" fill="none" stroke="#111" stroke-width=".8"/></g>
-<g id="sym-obs-t"><path d="M-2.6,2L0,-11L2.6,2M-1.5,-4.3H1.5M-2,-1.1H2" fill="none" stroke="#111" stroke-width=".85"/><circle cy="1.8" r="1.2" fill="#111"/><path d="M-4.5,-.4A5,4 0 1,0 4.5,-.4" fill="none" stroke="#111" stroke-width=".85"/><path d="M-6.5,-1.3A7.2,5.5 0 1,0 6.5,-1.3" fill="none" stroke="#111" stroke-width=".65" stroke-dasharray="3,2"/></g>
+<g id="sym-obs-u"><path d="M-3.2,5.8L0,-6.4L3.2,5.8" fill="none" stroke="#111" stroke-width="1.05" stroke-linejoin="miter"/><circle cy="3.8" r="1.15" fill="#111"/></g>
+<g id="sym-obs-l"><path d="M-3.2,5.8L0,-6.4L3.2,5.8" fill="none" stroke="#111" stroke-width="1.05" stroke-linejoin="miter"/><circle cy="3.8" r="1.15" fill="#111"/><path d="M0,-9.6V-7.2M-3.2,-8.3L-1.6,-6.9M3.2,-8.3L1.6,-6.9" fill="none" stroke="#111" stroke-width=".8"/></g>
+<g id="sym-obs-t"><path d="M-2.7,2.4L0,-11.5L2.7,2.4" fill="none" stroke="#111" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/><path d="M-.65,-7.9L1.28,-4.7M.65,-7.9L-1.28,-4.7M-1.28,-4.7H1.28M-1.28,-4.7L1.95,-1.2M1.28,-4.7L-1.95,-1.2M-1.95,-1.2H1.95M-2.5,2.2Q0,1.4 2.5,2.2" fill="none" stroke="#111" stroke-width=".68" stroke-linecap="round"/><circle cy="2.1" r=".85" fill="#111"/><path d="M-3.7,-.3A5.5,3.4 0 1,0 3.7,-.3" fill="none" stroke="#111" stroke-width=".95" stroke-linecap="round"/></g>
+<g id="sym-north-globe">
+<line x1="0" y1="-29.0" x2="0" y2="-19.5" stroke="#111" stroke-width=".78"/>
+<path d="M0,-46.5L-2.0,-27.2L-.39,-29.0L.39,-29.0Z" fill="#111"/>
+<text x="0" y="-12.5" font-size="6.4" font-weight="700" text-anchor="middle" fill="#111">N</text>
+<line x1="0" y1="-10.8" x2="0" y2="-8.3" stroke="#111" stroke-width=".9"/>
+<g fill="#fff" stroke="#111" stroke-width=".75" stroke-linejoin="round">
+<path d="M-4.0,-5.9L-16.8,-5.9L-13.2,-4.1L-14.5,-3.9L-10.2,-2.6L-11.2,-2.4L-7.4,-1.8L-4.0,-2.3Z"/>
+<path d="M4.0,-5.9L16.8,-5.9L13.2,-4.1L14.5,-3.9L10.2,-2.6L11.2,-2.4L7.4,-1.8L4.0,-2.3Z"/>
+</g>
+<path d="M-5.2,-4.7L-13.8,-4.8M-4.9,-3.5L-10.8,-3.4M5.2,-4.7L13.8,-4.8M4.9,-3.5L10.8,-3.4" fill="none" stroke="#111" stroke-width=".6" stroke-linecap="round"/>
+<circle cx="0" cy="-4.3" r="4.2" fill="#fff" stroke="#111" stroke-width=".85"/>
+<path d="M-3.4,-6.3C-2.0,-7.4 -.4,-7.4 .3,-6.2C-.4,-5.0 -1.5,-4.8 -1.4,-3.6C-.4,-3.2 .2,-2.0 -.5,-.5C-2.4,-.8 -3.8,-2.4 -3.9,-4.3C-3.9,-5.1 -3.7,-5.8 -3.4,-6.3Z" fill="#111"/>
+<path d="M1.2,-7.6C2.8,-7.0 3.9,-5.6 3.9,-3.9C3.9,-2.8 3.5,-1.9 2.8,-1.2C2.2,-2.2 1.8,-3.2 1.1,-3.8C1.5,-4.8 .8,-5.8 1.2,-7.6Z" fill="#111"/>
+<circle cx="0" cy="-4.3" r="4.2" fill="none" stroke="#111" stroke-width=".85"/>
+</g>
 <g id="sym-mc"><rect x="-6" y="-6" width="12" height="12" fill="#fff"/><path d="M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z" fill="#111"/><circle r="1" fill="#fff"/></g>
 <marker id="arr-s" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6" orient="auto"><path d="M0,1L10,4L0,7L2.2,4Z" fill="#111"/></marker>
+<marker id="arr-slim" viewBox="0 0 12 6" refX="11" refY="3" markerWidth="10" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,.6L12,3L0,5.4L2.6,3Z" fill="#111"/></marker>
 <marker id="arr-t" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.2" markerHeight="5" orient="auto"><path d="M0,1.2L10,4L0,6.8L2.5,4Z" fill="#111"/></marker>
 <marker id="arr-l" viewBox="0 0 12 8" refX="11" refY="4" markerWidth="11" markerHeight="7.5" orient="auto"><path d="M0,.8L12,4L0,7.2L2.8,4Z" fill="#111"/></marker>
 <clipPath id="plan-clip"><rect x="37.0" y="207.5" width="529.5" height="390.4"/></clipPath>
@@ -93,89 +112,89 @@
 <!-- ================= BRIEFING STRIP ================= -->
 <g class="jeppesen-chart-briefing-strip">
 <!-- Grid dividers -->
-<path d="M37.0,94.5H566.5M37.0,138.4H472.5M37.0,179.6H472.5M472.5,94.5V207.5M130.5,68.0V94.5M239.5,68.0V94.5M354.5,68.0V94.5M516.5,68.0V94.5M120,94.5V138.4M207,94.5V138.4M294,94.5V138.4M381,94.5V138.4" fill="none" stroke="#111" stroke-width="1.15"/>
+<path d="M37.0,94.5H566.5M37.0,138.4H472.5M37.0,179.6H472.5M472.5,94.5V207.5M130.5,68.0V94.5M239.5,68.0V94.5M354.5,68.0V94.5M516.5,68.0V94.5M118,94.5V138.4M206,94.5V138.4M295,94.5V138.4M382,94.5V138.4" fill="none" stroke="#111" stroke-width="1.15"/>
 <line x1="37.0" y1="207.5" x2="566.5" y2="207.5" stroke="#111" stroke-width="1.8"/>
 <!-- Communications Row -->
 <g class="jeppesen-chart-comm-row" text-anchor="middle">
 <g class="jeppesen-chart-comm-box" data-service="D-ATIS Arrival">
-<text x="83.8" y="78" font-size="8.6" font-weight="600">D-ATIS Arrival</text>
-<text x="83.8" y="90.8" font-size="12.2" font-weight="700" class="t-cond">108.4 &#160;132.980</text>
+<text x="83.8" y="78" font-size="8.4" font-weight="600">D-ATIS Arrival</text>
+<text x="83.8" y="90.8" font-size="11.3" font-weight="700">108.4&#160;&#160;132.980</text>
 </g>
 <g class="jeppesen-chart-comm-box" data-service="Approach">
-<text x="185" y="78" font-size="8.6" font-weight="600">SCHIPHOL Approach (R)</text>
-<text x="185" y="90.8" font-size="12.2" font-weight="700" class="t-cond">119.055 &#160;121.205</text>
+<text x="185" y="78" font-size="8.2" font-weight="600">SCHIPHOL Approach (R)</text>
+<text x="185" y="90.8" font-size="11.3" font-weight="700">119.055&#160;&#160;121.205</text>
 </g>
 <g class="jeppesen-chart-comm-box" data-service="Arrival">
-<text x="297" y="78" font-size="8.6" font-weight="600">SCHIPHOL Arrival (APP/R)</text>
-<text x="297" y="90.8" font-size="12.2" font-weight="700" class="t-cond">118.405 &#160;131.155</text>
+<text x="297" y="78" font-size="8.0" font-weight="600">SCHIPHOL Arrival (APP/R)</text>
+<text x="297" y="90.8" font-size="11.3" font-weight="700">118.405&#160;&#160;131.155</text>
 </g>
 <g class="jeppesen-chart-comm-box" data-service="Tower">
-<text x="435.5" y="78" font-size="8.6" font-weight="600">SCHIPHOL Tower</text>
-<text x="435.5" y="90.8" font-size="12.2" font-weight="700" class="t-cond">118.105 &#160;119.230 &#160;119.905</text>
+<text x="435.5" y="78" font-size="8.4" font-weight="600">SCHIPHOL Tower</text>
+<text x="435.5" y="90.8" font-size="11.3" font-weight="700">118.105&#160;&#160;119.230&#160;&#160;119.905</text>
 </g>
 <g class="jeppesen-chart-comm-box" data-service="Ground">
-<text x="541.5" y="78" font-size="8.6" font-weight="600">Ground</text>
-<text x="541.5" y="90.8" font-size="12.2" font-weight="700" class="t-cond">121.905</text>
+<text x="541.5" y="78" font-size="8.4" font-weight="600">Ground</text>
+<text x="541.5" y="90.8" font-size="11.3" font-weight="700">121.905</text>
 </g>
 </g>
 <!-- Briefing Parameters Row -->
 <g class="jeppesen-chart-briefing-params" text-anchor="middle">
 <g class="jeppesen-chart-briefing-cell" data-param="Lctr">
-<text x="78.5" y="106.5" font-size="9.8" font-weight="600">Lctr</text>
-<text x="78.5" y="118.5" font-size="10.2" font-weight="700">OA</text>
-<text x="78.5" y="133.5" font-size="14.5" font-weight="700">395</text>
+<text x="77.5" y="106.5" font-size="9.8" font-weight="600">Lctr</text>
+<text x="77.5" y="118.8" font-size="10.4" font-weight="700">OA</text>
+<text x="77.5" y="133.8" font-size="14.8" font-weight="700">395</text>
 </g>
 <g class="jeppesen-chart-briefing-cell" data-param="FinalApchCrs">
-<text x="163.5" y="106.5" font-size="9.8" font-weight="600">Final</text>
-<text x="163.5" y="118.5" font-size="9.8" font-weight="600">Apch Crs</text>
-<text x="163.5" y="133.5" font-size="15" font-weight="700">183&#176;</text>
+<text x="162" y="106.5" font-size="9.8" font-weight="600">Final</text>
+<text x="162" y="118.8" font-size="9.8" font-weight="600">Apch Crs</text>
+<text x="162" y="133.8" font-size="15.2" font-weight="700">183&#176;</text>
 </g>
 <g class="jeppesen-chart-briefing-cell" data-param="MinimumAlt">
 <text x="250.5" y="106.5" font-size="9.8" font-weight="600">Minimum Alt</text>
-<text x="250.5" y="118.5" font-size="10.2" font-weight="700">D6.2 ZWA</text>
-<text x="250.5" y="133.5"><tspan font-size="14" font-weight="700">2000&#8242;</tspan><tspan font-size="9.8" font-weight="600">(2012&#8242;)</tspan></text>
+<text x="250.5" y="118.8" font-size="10.4" font-weight="700">D6.2 ZWA</text>
+<text x="250.5" y="133.8"><tspan font-size="14" font-weight="700">2000&#8242;</tspan><tspan font-size="9.8" font-weight="600" dx="1">(2012&#8242;)</tspan></text>
 </g>
 <g class="jeppesen-chart-briefing-cell" data-param="DA_MDA">
-<text x="337.5" y="113" font-size="10.2" font-weight="600">DA/MDA(H)</text>
-<text x="337.5" y="129"><tspan font-size="14.5" font-weight="700">690&#8242;</tspan><tspan font-size="9.8" font-weight="600">(702&#8242;)</tspan></text>
+<text x="338.5" y="113" font-size="10.2" font-weight="600">DA/MDA(H)</text>
+<text x="338.5" y="129.5"><tspan font-size="14.8" font-weight="700">690&#8242;</tspan><tspan font-size="9.8" font-weight="600" dx="1">(702&#8242;)</tspan></text>
 </g>
 <g class="jeppesen-chart-briefing-cell" data-param="Elevation">
-<text x="385" y="107.5" font-size="9.8" font-weight="600" text-anchor="start">Apt Elev</text>
+<text x="387" y="107.5" font-size="9.8" font-weight="600" text-anchor="start">Apt Elev</text>
 <text x="462" y="107.5" font-size="10.5" font-weight="700" text-anchor="end">-11&#8242;</text>
-<text x="407" y="122.5" font-size="9.8" font-weight="600" text-anchor="start">Rwy</text>
+<text x="408" y="122.5" font-size="9.8" font-weight="600" text-anchor="start">Rwy</text>
 <text x="462" y="122.5" font-size="10.5" font-weight="700" text-anchor="end">-12&#8242;</text>
-<text x="426.8" y="134.5" font-size="8.2" font-weight="700" class="t-cond">(BELOW SEA LEVEL)</text>
+<text x="427.2" y="134.8" font-size="8.2" font-weight="700" class="t-cond">(BELOW SEA LEVEL)</text>
 </g>
 </g>
 <!-- Missed Approach Text -->
 <g class="jeppesen-chart-missed-apch-text">
-<text x="41.5" y="155" font-size="13.5" font-weight="600" class="t-cond"><tspan font-size="10.5" font-weight="800">MISSED APCH:</tspan> Climb on track 183&#176; to 2000&#8242;. Inform ATC</text>
-<text x="41.5" y="172" font-size="13.5" font-weight="600" class="t-cond">immediately.</text>
+<text x="41.5" y="155" font-size="13.2" font-weight="500" letter-spacing=".15"><tspan font-size="10.2" font-weight="800" class="t-cond">MISSED APCH:</tspan>&#160;Climb on track 183&#176; to 2000&#8242;. Inform ATC</text>
+<text x="41.5" y="173" font-size="13.2" font-weight="500" letter-spacing=".15">immediately.</text>
 </g>
 <!-- Alt Set & Notes Bar -->
 <g class="jeppesen-chart-notes-bar">
-<text x="41.5" y="191.5" font-size="9.8" font-weight="600">Alt Set: hPa</text>
-<text x="138" y="191.5" font-size="9.8" font-weight="600">Rwy Elev: 0 hPa</text>
-<text x="254" y="191.5" font-size="9.8" font-weight="600">Trans level: By ATC</text>
-<text x="392" y="191.5" font-size="9.8" font-weight="600">Trans alt: 3000&#8242;</text>
-<text x="41.5" y="203.2" font-size="9.4" font-weight="700">1. DME &amp; VOR required. &#160; 2. ILS DME reads zero at rwy 18C thresh.</text>
+<text x="41.5" y="191.2" font-size="10.0" font-weight="600">Alt Set: hPa</text>
+<text x="136" y="191.2" font-size="10.0" font-weight="600">Rwy Elev: 0 hPa</text>
+<text x="252" y="191.2" font-size="10.0" font-weight="600">Trans level: By ATC</text>
+<text x="468" y="191.2" font-size="10.0" font-weight="600" text-anchor="end">Trans alt: 3000&#8242;</text>
+<text x="41.5" y="203.5" font-size="9.8" font-weight="600"><tspan font-weight="800">1. DME &amp; VOR required.</tspan>&#160;&#160; 2. ILS DME reads zero at rwy 18C thresh.</text>
 </g>
 <!-- MSA Circle (MSA SPL VOR) -->
 <g class="jeppesen-chart-msa" data-center="SPL VOR">
-<circle cx="519.5" cy="141.5" r="43" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<g stroke="#111" stroke-width="1.15" marker-end="url(#arr-s)">
-<line x1="520.5" y1="161" x2="519.7" y2="145"/>
-<line x1="534.4" y1="154" x2="522.2" y2="143.7"/>
+<circle cx="519.5" cy="141.5" r="43" fill="#fff" stroke="#111" stroke-width="1.25"/>
+<g stroke="#111" stroke-width="1.2" marker-end="url(#arr-slim)">
+<line x1="520.6" y1="163" x2="519.6" y2="142.5"/>
+<line x1="536" y1="155.3" x2="520.3" y2="142.1"/>
 </g>
-<g font-size="8.2" font-weight="700" text-anchor="middle" class="jeppesen-chart-msa-bearing">
-<text x="520.9" y="173" transform="rotate(87 520.9 173)">357&#176;</text>
-<text x="547" y="161" transform="rotate(40 547 161)">310&#176;</text>
+<g font-size="8.8" font-weight="700" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-msa-bearing">
+<text x="521.2" y="173.5" transform="rotate(87 521.2 173.5)">357&#176;</text>
+<text x="544" y="162.1" transform="rotate(40 544 162.1)">310&#176;</text>
 </g>
-<g font-size="10.8" font-weight="700" text-anchor="middle" class="jeppesen-chart-msa-altitude">
-<text x="507.5" y="126.5">1700&#8242;</text>
-<text x="534" y="165" font-size="9.5" transform="rotate(60 534 165)">2300&#8242;</text>
+<g font-size="11.2" font-weight="700" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-msa-altitude">
+<text x="506" y="123">1700&#8242;</text>
+<text x="531.5" y="165.5" font-size="9.8" transform="rotate(63.5 531.5 165.5)">2300&#8242;</text>
 </g>
-<text x="519.5" y="198.5" font-size="10" font-weight="700" text-anchor="middle">MSA SPL VOR</text>
+<text x="519.5" y="198.5" font-size="10.4" font-weight="700" text-anchor="middle">MSA SPL VOR</text>
 </g>
 </g>
 <!-- ================= PLAN VIEW ================= -->
@@ -187,26 +206,32 @@
 </g>
 <path d="M31,240H37M31,315.5H37M31,391H37M31,466.5H37M31,542H37M31,617.5H37M33.8,255.1H37M33.8,270.2H37M33.8,285.3H37M33.8,300.4H37M33.8,330.6H37M33.8,345.7H37M33.8,360.8H37M33.8,375.9H37M33.8,406.1H37M33.8,421.2H37M33.8,436.3H37M33.8,451.4H37M33.8,481.6H37M33.8,496.7H37M33.8,511.8H37M33.8,526.9H37M33.8,557.1H37M33.8,572.2H37M33.8,587.3H37M33.8,602.4H37" fill="none" stroke="#111" stroke-width=".9" class="jeppesen-chart-scale-ticks"/>
 <g clip-path="url(#plan-clip)">
-<!-- Water & Coastline (North Sea, IJsselmeer/Markermeer, Gooimeer, Inland Lakes & Canals) -->
+<!-- Water & Coastline (North Sea, Markermeer/IJmeer/Gooimeer, Noordzeekanaal, Inland Lakes & Rivers) -->
 <g class="jeppesen-chart-water">
 <!-- North Sea (West) -->
-<path d="M37,207.5 H226 C225,232 222,258 218,284 C215,298 212,306 208,312 L219,315 L218,318 L206,316 C201,334 194,356 186,380 C176,408 164,436 150,466 C135,498 118,530 100,562 C91,577 83,589 77,597.9 H37 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".75"/>
-<!-- IJsselmeer / Markermeer / IJmeer / Gooimeer (East) -->
-<path d="M460,207.5 H566.5 V322 C554,335 542,350 536,368 C531,384 532,402 542,418 C549,429 558,437 566.5,443 V462 C557,456 546,456 537,462 C527,468 518,458 510,446 C500,432 486,424 470,418 C458,414 456,402 454,392 C452,384 442,383 444,376 C448,370 464,366 474,358 C482,352 480,342 474,332 C466,320 468,302 475,286 C482,270 484,252 476,236 C470,224 463,216 460,207.5 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".75"/>
+<path d="M37,207.5 H218 C216,232 213,258 207,284 C204,296 202,306 199,313 L206,315 L205,318 L197,317 C192,336 184,362 174,388 C163,416 150,446 135,476 C120,506 104,538 87,569 C82,579 78,589 74,597.9 H37 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".7"/>
+<!-- Markermeer / IJmeer / Gooimeer (East, with Marken & Flevoland/Almere land peninsula) -->
+<path d="M446,207.5 H566.5 V312 C550,320 534,332 520,346 C508,358 499,374 497,390 C496,403 503,413 516,418 C532,423 550,420 566.5,416 V446 C552,454 534,458 518,455 C504,452 496,438 486,426 C474,414 456,408 438,401 C424,395 413,388 412,380 C412,374 422,369 434,362 C448,354 460,344 464,332 C467,322 459,313 458,304 C457,294 466,284 471,274 C475,264 470,252 462,240 C455,229 449,218 446,207.5 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".7"/>
 <!-- Noordzeekanaal & IJ Waterway -->
-<path d="M210,315 C238,319 272,324 304,330 C338,337 368,348 394,362 C414,372 430,378 446,380" fill="none" stroke="#b5c4ce" stroke-width="2.0"/>
-<!-- Inland Dutch Lakes (Westeinderplassen, Kagerplassen, Nieuwkoopse, Vinkeveense, Loosdrechtse) -->
-<path d="M264,504 L273,497 L279,494 L283,499 L277,507 L271,512 L265,510 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<path d="M240,545 L249,540 L254,544 L250,552 L244,557 L237,553 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<path d="M161,552 L169,546 L175,550 L170,557 L162,558 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<path d="M316,568 L325,563 L334,565 L340,570 L333,575 L322,574 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<path d="M405,517 L414,513 L421,518 L417,525 L410,527 L403,522 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<path d="M466,545 L475,539 L485,542 L488,550 L481,558 L471,557 L465,551 Z" fill="#e2e8ec" stroke="#8a9aa6" stroke-width=".55"/>
-<!-- Subtle canal / river lines -->
-<g fill="none" stroke="#c0cbd1" stroke-width=".55" stroke-dasharray="3.5,2">
-<path d="M262,212 C271,244 277,274 287,304 M270,398 C258,432 245,468 232,510 C221,544 210,572 200,595"/>
-<path d="M352,248 C378,270 416,294 456,316"/>
-<path d="M388,452 C406,486 420,522 435,562"/>
+<path d="M203,316 C228,320 260,326 294,336 C328,346 364,358 394,368 C403,371 410,375 415,378" fill="none" stroke="#c8d4dc" stroke-width="1.4"/>
+<!-- Westeinderplassen (SW of holding, crossing missed apch line) -->
+<path d="M262,506 L273,499 L286,494 L292,499 L289,507 L279,515 L268,516 L261,512 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<!-- Kagerplassen / Braassemermeer (SW) -->
+<path d="M234,548 L244,541 L254,542 L255,550 L246,558 L236,555 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<path d="M188,554 L198,548 L205,552 L201,559 L191,561 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<!-- Nieuwkoopse Plassen (South) -->
+<path d="M316,568 L327,562 L337,565 L342,572 L332,578 L320,575 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<!-- Vinkeveense Plassen (SE, east of 469') -->
+<path d="M402,516 L412,506 L422,508 L427,518 L423,530 L413,534 L405,526 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<!-- Loosdrechtse Plassen (SE) -->
+<path d="M467,540 L479,534 L489,538 L491,548 L482,555 L471,552 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<path d="M459,572 L472,564 L488,566 L494,578 L484,589 L468,588 L460,581 Z" fill="#e4eaee" stroke="#96a4ae" stroke-width=".55"/>
+<!-- Subtle hydrography / river & canal lines (Zaan, Amstel, Vecht, Ringvaart) -->
+<g fill="none" stroke="#ccd5dc" stroke-width=".55">
+<path d="M352,208 C356,238 350,270 342,300 C335,320 336,336 346,352"/>
+<path d="M388,370 C392,404 388,438 378,470 C368,500 364,530 370,562 C374,578 378,590 382,597.9"/>
+<path d="M430,400 C442,430 448,465 446,502 C444,538 438,570 434,597.9"/>
+<path d="M276,396 C264,424 252,456 244,488 C236,516 226,544 212,572 C206,584 202,592 198,597.9"/>
 </g>
 </g>
 <!-- Graticule Ticks & Coordinates -->
@@ -259,7 +284,7 @@
 </g>
 <!-- R-263 SPL Radial Defining MAP (D0.0 ZWA) -->
 <g class="jeppesen-chart-radial" data-navaid="SPL" data-radial="263">
-<line x1="301.0" y1="434.0" x2="188" y2="447.8" stroke="#111" stroke-width="1.05"/>
+<line x1="301.0" y1="431.0" x2="188" y2="447.8" stroke="#111" stroke-width="1.05"/>
 <line x1="158" y1="451.5" x2="122" y2="456" stroke="#111" stroke-width="1.05" marker-end="url(#arr-t)"/>
 <text x="228" y="440" font-size="9.5" font-weight="600" text-anchor="middle" transform="rotate(-7 228 440)">SPL</text>
 <text x="230" y="454" font-size="9.5" font-weight="600" text-anchor="middle" transform="rotate(-7 230 454)">VOR</text>
@@ -267,72 +292,64 @@
 </g>
 <!-- SPL Holding Pattern (Racetrack South of SPL VOR) & Outbound Track 001° to OA Lctr -->
 <g class="jeppesen-chart-holding" data-fix="SPL">
-<!-- Racetrack holding loop: inbound 001° (x~302), outbound 181° (x~324), south turn around y=496 -->
-<path d="M301,434 V490 A11.5,11.5 0 0,0 324,490 V436 A11.5,11.5 0 0,0 301,436" fill="none" stroke="#111" stroke-width="1.45"/>
+<!-- Racetrack holding loop: inbound 001° (x~301), outbound 181° (x~323.5), south turn around y=476..487 -->
+<path d="M300.5,431 V476 A11.5,11.5 0 0,0 323.5,476 V431 A11.5,11.5 0 0,0 300.5,431" fill="none" stroke="#111" stroke-width="1.4"/>
 <!-- Direction arrows on holding legs -->
-<line x1="301" y1="482" x2="301" y2="474" stroke="#111" stroke-width="1.4" marker-end="url(#arr-t)"/>
-<line x1="324" y1="448" x2="324" y2="456" stroke="#111" stroke-width="1.4" marker-end="url(#arr-t)"/>
+<line x1="300.5" y1="477" x2="300.5" y2="469" stroke="#111" stroke-width="1.35" marker-end="url(#arr-t)"/>
+<line x1="323.5" y1="432" x2="323.5" y2="440" stroke="#111" stroke-width="1.35" marker-end="url(#arr-t)"/>
 <!-- Track 001° north from SPL VOR to OA Lctr -->
-<line x1="303" y1="416" x2="306.5" y2="322" stroke="#111" stroke-width="1.25"/>
-<line x1="312" y1="389" x2="312.5" y2="376" stroke="#111" stroke-width="1.2" marker-end="url(#arr-t)"/>
-<text x="313.5" y="405" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-88 313.5 405)">001&#176;</text>
-<text x="309.5" y="510" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-90 309.5 510)">001&#176;</text>
-<text x="342" y="460" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 342 460)">181&#176;</text>
-<text x="358" y="484" font-size="10.2" font-weight="700" text-anchor="middle">HOLDING</text>
-<text x="358" y="496" font-size="11" font-weight="700" text-anchor="middle">MIM FL 70</text>
+<line x1="301.4" y1="413" x2="303.5" y2="322" stroke="#111" stroke-width="1.25"/>
+<line x1="311.5" y1="388" x2="312" y2="375" stroke="#111" stroke-width="1.2" marker-end="url(#arr-t)"/>
+<text x="313" y="405" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-89 313 405)">001&#176;</text>
+<text x="309" y="505" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-89 309 505)">001&#176;</text>
+<text x="339.5" y="452" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-89 339.5 452)">181&#176;</text>
+<text x="357" y="480" font-size="10.2" font-weight="700" text-anchor="middle">HOLDING</text>
+<text x="357" y="492" font-size="11" font-weight="700" text-anchor="middle">MIM FL 70</text>
 </g>
 <!-- Procedure Reversal / Base Turns North of OA Lctr (A&B 327°, C&D 310°) -->
 <g class="jeppesen-chart-reversal" data-fix="OA">
-<!-- Outer C&D 310° teardrop loop -->
-<path d="M304,309 L252,258 C238,244 244,218 265,211 C286,204 309,216 308.5,238" fill="none" stroke="#111" stroke-width="2.4"/>
-<!-- Inner A&B 327° teardrop loop -->
-<path d="M304,309 L275,263 C268,251 273,234 287,231 C301,228 308.5,239 308,253" fill="none" stroke="#111" stroke-width="2.2"/>
-<!-- Outbound arrows & labels -->
-<line x1="251" y1="276" x2="236" y2="262" stroke="#111" stroke-width="1.35" marker-end="url(#arr-s)"/>
-<text x="263" y="291" font-size="10.8" font-weight="700" text-anchor="middle" transform="rotate(42 263 291)">310&#176; <tspan font-size="9.2">C&amp;D</tspan></text>
-<line x1="286" y1="274" x2="277" y2="259" stroke="#111" stroke-width="1.3" marker-end="url(#arr-s)"/>
-<text x="292.5" y="260.5" font-size="9" font-weight="700" text-anchor="middle" transform="rotate(56 292.5 260.5)">A&amp;B</text>
-<text x="287" y="274" font-size="10.8" font-weight="700" text-anchor="middle" transform="rotate(56 287 274)">327&#176;</text>
+<!-- Outer C&D 310° teardrop loop (top clears border at y=211.5) -->
+<path d="M303.5,309 L250,263 C234,249 239,220 264,212.5 C286,206 308.5,218 307.5,241" fill="none" stroke="#111" stroke-width="2.5"/>
+<!-- Inner A&B 327° teardrop loop (roomy interior for A&B 327° label) -->
+<path d="M303.5,309 L272,262 C264,249 271,233 286,232 C300,231 307.5,242 306.8,256" fill="none" stroke="#111" stroke-width="2.3"/>
+<!-- 310° C&D outbound arrow & label (cleanly SW of outer leg) -->
+<line x1="248" y1="276" x2="234" y2="264" stroke="#111" stroke-width="1.4" marker-end="url(#arr-slim)"/>
+<text x="267" y="294" font-size="11.2" font-weight="700" text-anchor="middle" transform="rotate(40 267 294)">310&#176; <tspan font-size="9.5">C&amp;D</tspan></text>
+<!-- A&B 327° outbound arrow & labels (cleanly inside inner loop, zero contact with lines) -->
+<line x1="282.5" y1="264" x2="274" y2="250.5" stroke="#111" stroke-width="1.35" marker-end="url(#arr-slim)"/>
+<text x="292.5" y="256.5" font-size="9.0" font-weight="700" text-anchor="middle" transform="rotate(57 292.5 256.5)">A&amp;B</text>
+<text x="289.5" y="275" font-size="10.4" font-weight="700" text-anchor="middle" transform="rotate(57 289.5 275)">327&#176;</text>
 </g>
 <!-- Final Approach Track (183° from top of reversal through OA, D6.2, D4.0 to Rwy 18C) -->
 <g class="jeppesen-chart-route-segment jeppesen-chart-final-approach" data-course="183">
-<line x1="308.5" y1="234" x2="298.0" y2="435.0" stroke="#111" stroke-width="2.8"/>
-<!-- Course labels & arrows -->
-<text x="321" y="238" font-size="16" font-weight="800" text-anchor="middle" transform="rotate(-88 321 238)">183&#176;</text>
-<line x1="319" y1="256" x2="318" y2="274" stroke="#111" stroke-width="1.5" marker-end="url(#arr-s)"/>
-<text x="290.5" y="323" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-88 290.5 323)">183&#176;</text>
-<line x1="291" y1="336" x2="290.5" y2="350" stroke="#111" stroke-width="1.25" marker-end="url(#arr-t)"/>
+<line x1="307.4" y1="234" x2="297.1" y2="431.0" stroke="#111" stroke-width="2.8"/>
+<!-- Top large bold 183° course label & downward arrow (clearly offset right of vertical track) -->
+<text x="325.5" y="236" font-size="19.5" font-weight="800" text-anchor="middle" transform="rotate(-87 325.5 236)">183&#176;</text>
+<line x1="319" y1="257" x2="318" y2="276" stroke="#111" stroke-width="1.6" marker-end="url(#arr-slim)"/>
+<!-- Secondary 183° label & arrow south of OA NDB -->
+<text x="295" y="326" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-87 295 326)">183&#176;</text>
+<line x1="291" y1="340" x2="290.2" y2="355" stroke="#111" stroke-width="1.3" marker-end="url(#arr-slim)"/>
 </g>
 <!-- Missed Approach Track (Dashed 183° South from Rwy 18C) -->
 <g class="jeppesen-chart-missed-approach-track" data-course="183">
-<line x1="296.5" y1="467" x2="290" y2="565" stroke="#111" stroke-width="2.6" stroke-dasharray="10,4.5" marker-end="url(#arr-l)"/>
-<text x="285" y="476" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-87 285 476)">183&#176;</text>
+<line x1="295.6" y1="459" x2="290.0" y2="565" stroke="#111" stroke-width="2.6" stroke-dasharray="10,4.5" marker-end="url(#arr-l)"/>
+<text x="284.5" y="476" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-87 284.5 476)">183&#176;</text>
 </g>
 <!-- VOR Roses & Runway Complex -->
-<g class="jeppesen-chart-vor" data-navaid="AMS" transform="translate(278,434)"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.5" fill="none" stroke="#111" stroke-width="1.3"/><path d="M0,-11.5L0,-17.5M11.5,0L17.5,0M0,11.5L0,17.5M-11.5,0L-17.5,0" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5.8,-10L8.8,-15.2M10,-5.7L15.2,-8.7M10,5.7L15.2,8.7M5.8,10L8.8,15.2M-5.7,10L-8.7,15.2M-10,5.7L-15.2,8.7M-10,-5.8L-15.2,-8.8M-5.8,-10L-8.8,-15.2" fill="none" stroke="#111" stroke-width="1"/><use href="#sym-vor-hex" transform="scale(.62)"/></g>
-<g class="jeppesen-chart-vor" data-navaid="SPL" transform="translate(301,434)"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.5" fill="none" stroke="#111" stroke-width="1.3"/><path d="M0,-11.5L0,-17.5M11.5,0L17.5,0M0,11.5L0,17.5M-11.5,0L-17.5,0" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5.8,-10L8.8,-15.2M10,-5.7L15.2,-8.7M10,5.7L15.2,8.7M5.8,10L8.8,15.2M-5.7,10L-8.7,15.2M-10,5.7L-15.2,8.7M-10,-5.8L-15.2,-8.8M-5.8,-10L-8.8,-15.2" fill="none" stroke="#111" stroke-width="1"/><use href="#sym-vor-hex" transform="scale(.62)"/></g>
+<g class="jeppesen-chart-vor" data-navaid="AMS" transform="translate(278,431)"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.5" fill="none" stroke="#111" stroke-width="1.3"/><path d="M0,-11.5L0,-17.5M11.5,0L17.5,0M0,11.5L0,17.5M-11.5,0L-17.5,0" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5.8,-10L8.8,-15.2M10,-5.7L15.2,-8.7M10,5.7L15.2,8.7M5.8,10L8.8,15.2M-5.7,10L-8.7,15.2M-10,5.7L-15.2,8.7M-10,-5.8L-15.2,-8.8M-5.8,-10L-8.8,-15.2" fill="none" stroke="#111" stroke-width="1"/><use href="#sym-vor-hex" transform="scale(.78)"/></g>
+<g class="jeppesen-chart-vor" data-navaid="SPL" transform="translate(301,431)"><circle r="17.5" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.5" fill="none" stroke="#111" stroke-width="1.3"/><path d="M0,-11.5L0,-17.5M11.5,0L17.5,0M0,11.5L0,17.5M-11.5,0L-17.5,0" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5.8,-10L8.8,-15.2M10,-5.7L15.2,-8.7M10,5.7L15.2,8.7M5.8,10L8.8,15.2M-5.7,10L-8.7,15.2M-10,5.7L-15.2,8.7M-10,-5.8L-15.2,-8.8M-5.8,-10L-8.8,-15.2" fill="none" stroke="#111" stroke-width="1"/><use href="#sym-vor-hex" transform="scale(.78)"/></g>
 <g class="jeppesen-chart-airport" data-icao="EHAM">
-<!-- 18R/36L Polderbaan -->
-<rect x="279" y="405" width="3.8" height="32" transform="rotate(2 281 421)" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<!-- 18C/36C Zwanenburgbaan (active approach runway) -->
-<rect x="296" y="435" width="4.0" height="32" transform="rotate(2.5 298 451)" fill="#fff" stroke="#111" stroke-width="1.2"/>
-<!-- 09/27 Buitenveldertbaan -->
-<rect x="301" y="448" width="32" height="3.6" transform="rotate(-2 317 450)" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<!-- 18L/36R Aalsmeerbaan -->
-<rect x="318" y="448" width="3.8" height="31" transform="rotate(2.5 320 463)" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<!-- 06/24 Kaagbaan -->
-<rect x="293" y="465" width="34" height="3.8" transform="rotate(-33 310 467)" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<!-- 04/22 Oostbaan -->
-<rect x="321" y="456" width="13.5" height="3.0" transform="rotate(-48 328 457.5)" fill="#fff" stroke="#111" stroke-width="1.0"/>
+<g fill="#111" stroke="#111" stroke-width="2.1" stroke-linejoin="miter"><rect x="277.3" y="404" width="3.0" height="30" transform="rotate(3 278.8 419)"/><rect x="294.8" y="431" width="3.2" height="26" transform="rotate(3 296.4 444)"/><rect x="301.0" y="443" width="26.8" height="3.0" transform="rotate(-2.5 314.4 444.5)"/><rect x="316.0" y="440.5" width="3.0" height="28" transform="rotate(3 317.5 454.5)"/><rect x="290.9" y="461.0" width="28.2" height="3.0" transform="rotate(-29.7 305.0 462.5)"/><rect x="319.6" y="452.2" width="15.0" height="2.8" transform="rotate(-50 327.1 453.6)"/></g>
+<g fill="#fff" stroke="none"><rect x="277.3" y="404" width="3.0" height="30" transform="rotate(3 278.8 419)"/><rect x="294.8" y="431" width="3.2" height="26" transform="rotate(3 296.4 444)"/><rect x="301.0" y="443" width="26.8" height="3.0" transform="rotate(-2.5 314.4 444.5)"/><rect x="316.0" y="440.5" width="3.0" height="28" transform="rotate(3 317.5 454.5)"/><rect x="290.9" y="461.0" width="28.2" height="3.0" transform="rotate(-29.7 305.0 462.5)"/><rect x="319.6" y="452.2" width="15.0" height="2.8" transform="rotate(-50 327.1 453.6)"/></g>
 </g>
 <!-- OA NDB Symbol -->
-<g class="jeppesen-chart-ndb" data-navaid="OA" transform="translate(304,309)">
+<g class="jeppesen-chart-ndb" data-navaid="OA" transform="translate(303.5,309)">
 <use href="#sym-ndb"/>
 </g>
 <!-- Final Approach Fixes (D6.2 ZWA, D4.0 ZWA, D0.0 ZWA) -->
 <g class="jeppesen-chart-fix" data-ident="EH630">
-<use href="#sym-fix" transform="translate(302.6,338)"/>
-<polygon points="260,327 297,338 260,332.5" fill="#111"/>
+<use href="#sym-fix" transform="translate(301.9,339)"/>
+<polygon points="260,328 296.5,339 260,333.5" fill="#111"/>
 <g text-anchor="middle">
 <text x="242" y="325" font-size="12.5" font-weight="700">D6.2 <tspan font-size="9.5">ZWA</tspan></text>
 <text x="242" y="335" font-size="9.2" font-weight="700">D6.1 SPL</text>
@@ -340,8 +357,8 @@
 </g>
 </g>
 <g class="jeppesen-chart-fix" data-ident="EH626">
-<use href="#sym-fix" transform="translate(301,371)"/>
-<polygon points="252,359 295.5,371 252,364.5" fill="#111"/>
+<use href="#sym-fix" transform="translate(300.2,372)"/>
+<polygon points="252,360 294.5,372 252,365.5" fill="#111"/>
 <g text-anchor="middle">
 <text x="225" y="357" font-size="12.5" font-weight="700">D4.0 <tspan font-size="9.5">ZWA</tspan></text>
 <text x="225" y="367" font-size="9.2" font-weight="700">D4.0 SPL</text>
@@ -350,30 +367,26 @@
 </g>
 </g>
 <g class="jeppesen-chart-fix" data-ident="RW18C">
-<polygon points="326,427 300,435 326,432.5" fill="#111"/>
-<text x="328" y="431" font-size="12.5" font-weight="700">D0.0 <tspan font-size="9.5">ZWA</tspan></text>
-<text x="332" y="441.5" font-size="10.2" font-weight="600">[RW18C]</text>
+<polygon points="326,423 297.5,431.2 326,428.5" fill="#111"/>
+<text x="328" y="427.5" font-size="12.5" font-weight="700">D0.0 <tspan font-size="9.5">ZWA</tspan></text>
+<text x="332" y="438" font-size="10.2" font-weight="600">[RW18C]</text>
 </g>
 <!-- Obstacles & Spot Elevations -->
 <g class="jeppesen-chart-obstacles">
 <!-- 469' Tower NE of OA -->
 <g class="jeppesen-chart-obstacle" data-elev="469">
-<use href="#sym-obs-t" transform="translate(328,280)"/>
-<text x="338" y="268" font-size="9.5" font-weight="600">469&#8242;</text>
+<use href="#sym-obs-t" transform="translate(329,282)"/>
+<text x="338" y="270" font-size="9.5" font-weight="600">469&#8242;</text>
 </g>
 <!-- 453' Unlit NW -->
 <g class="jeppesen-chart-obstacle" data-elev="453">
 <use href="#sym-obs-u" transform="translate(205,305)"/>
 <text x="213" y="296" font-size="9.5" font-weight="600">453&#8242;</text>
 </g>
-<!-- 522' Stack NW -->
+<!-- 522' Tower NW -->
 <g class="jeppesen-chart-obstacle" data-elev="522">
-<g transform="translate(239,306)">
-<rect x="-1.4" y="-10" width="2.8" height="10" fill="#fff" stroke="#111" stroke-width=".9"/>
-<ellipse cy="1.2" rx="5.5" ry="3.2" fill="none" stroke="#111" stroke-width=".85"/>
-<circle cy="1" r="1.1" fill="#111"/>
-</g>
-<text x="247" y="312" font-size="9.5" font-weight="600">522&#8242;</text>
+<use href="#sym-obs-t" transform="translate(239,306)"/>
+<text x="247" y="313" font-size="9.5" font-weight="600">522&#8242;</text>
 </g>
 <!-- 440' just below OA -->
 <g class="jeppesen-chart-spot-elevation" data-elev="440">
@@ -386,10 +399,12 @@
 </g>
 <!-- 417' grouped obstacle between D6.2 and D4.0 -->
 <g class="jeppesen-chart-obstacle" data-elev="417">
-<g transform="translate(295,358)">
-<path d="M-5.2,4.8L-1.8,-4.8L1.4,4.8M-1.4,4.8L1.8,-4.8L5.2,4.8" fill="none" stroke="#111" stroke-width=".9"/>
+<g transform="translate(294,358)">
+<path d="M-4.8,5.2L-1.8,-5.2L1.2,5.2M-1.2,5.2L1.8,-5.2L4.8,5.2" fill="none" stroke="#111" stroke-width=".95" stroke-linejoin="miter"/>
+<circle cx="-1.8" cy="3.4" r=".95" fill="#111"/>
+<circle cx="1.8" cy="3.4" r=".95" fill="#111"/>
 </g>
-<text x="288" y="361" font-size="9.2" font-weight="600" text-anchor="end">417&#8242;</text>
+<text x="287" y="361" font-size="9.2" font-weight="600" text-anchor="end">417&#8242;</text>
 </g>
 <!-- 479' tower SW of D4.0 -->
 <g class="jeppesen-chart-obstacle" data-elev="479">
@@ -415,9 +430,9 @@
 </g>
 <!-- 683' Highest Obstacle in SE (bold arrow) -->
 <g class="jeppesen-chart-highest-elevation" data-elev="683">
-<use href="#sym-obs-t" transform="translate(530,509)"/>
-<path d="M546,467 L542,482" stroke="#111" stroke-width="2.4" marker-end="url(#arr-s)"/>
-<text x="534" y="495" font-size="10.5" font-weight="700">683&#8242;</text>
+<use href="#sym-obs-t" transform="translate(527,510)"/>
+<path d="M545,467 L540,483" stroke="#111" stroke-width="2.4" marker-end="url(#arr-s)"/>
+<text x="533" y="495" font-size="10.5" font-weight="700">683&#8242;</text>
 </g>
 <!-- 469' unlit SSE -->
 <g class="jeppesen-chart-obstacle" data-elev="469">
@@ -427,9 +442,9 @@
 </g>
 <!-- Navaid Callout Boxes (drawn last so cleanly readable over lines) -->
 <g class="jeppesen-chart-navaid-box jeppesen-chart-ndb-box" data-ident="OA"><polygon points="345,325.1 314,312 345,330.3" fill="#111"/><rect x="345" y="317" width="79" height="29" rx="3" fill="#fff" stroke="none"/><path d="M361.5,317H348A3,3 0 0,0 345,320V343A3,3 0 0,0 348,346H421A3,3 0 0,0 424,343V320A3,3 0 0,0 421,317H407.5" fill="none" stroke="#111" stroke-width="1.8"/><text x="384.5" y="320.2" font-size="9.2" font-weight="600" text-anchor="middle">SCHIPHOL</text><text x="384.5" y="334.5" font-size="12.5" font-weight="700" text-anchor="middle">395 OA</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><rect x="368.1" y="340.9" width="5.3" height="1.7" rx="0.4"/><rect x="375.2" y="340.9" width="5.3" height="1.7" rx="0.4"/><rect x="382.2" y="340.9" width="5.3" height="1.7" rx="0.4"/><circle cx="392.9" cy="341.8" r="1"/><rect x="395.6" y="340.9" width="5.3" height="1.7" rx="0.4"/></g></g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="SPL"><polygon points="317,364.1 312,420 317,369.3" fill="#111"/><rect x="317" y="356" width="80" height="29" rx="3" fill="#fff" stroke="none"/><path d="M334,356H320A3,3 0 0,0 317,359V382A3,3 0 0,0 320,385H394A3,3 0 0,0 397,382V359A3,3 0 0,0 394,356H380" fill="none" stroke="#111" stroke-width="1.2"/><text x="357" y="359.2" font-size="9.2" font-weight="600" text-anchor="middle">SCHIPHOL</text><text x="321.5" y="369" font-size="8.5" font-weight="700">D</text><text x="360.5" y="373.5" font-size="12.5" font-weight="700" text-anchor="middle">108.4 SPL</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="334.6" cy="380.8" r="1"/><circle cx="338.2" cy="380.8" r="1"/><circle cx="341.8" cy="380.8" r="1"/><circle cx="348.1" cy="380.8" r="1"/><rect x="350.7" y="379.9" width="5.3" height="1.7" rx="0.4"/><rect x="357.8" y="379.9" width="5.3" height="1.7" rx="0.4"/><circle cx="365.8" cy="380.8" r="1"/><circle cx="372.1" cy="380.8" r="1"/><rect x="374.8" y="379.9" width="5.3" height="1.7" rx="0.4"/><circle cx="382.8" cy="380.8" r="1"/><circle cx="386.4" cy="380.8" r="1"/></g></g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="AMS"><polygon points="222.5,419 260,429 222.5,424.5" fill="#111"/><rect x="160" y="412" width="63" height="22" rx="2.5" fill="#fff" stroke="none"/><path d="M170,412H162.5A2.5,2.5 0 0,0 160,414.5V431.5A2.5,2.5 0 0,0 162.5,434H220.5A2.5,2.5 0 0,0 223,431.5V414.5A2.5,2.5 0 0,0 220.5,412H213" fill="none" stroke="#111" stroke-width="1.1"/><text x="191.5" y="414.5" font-size="7.6" font-weight="600" text-anchor="middle">AMSTERDAM</text><text x="163.5" y="422.5" font-size="7.5" font-weight="700">D</text><text x="195" y="425.5" font-size="9.5" font-weight="700" text-anchor="middle">113.95 AMS</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="179.4" cy="430.8" r="0.8"/><rect x="181.5" y="430.1" width="4.2" height="1.4" rx="0.4"/><rect x="189.1" y="430.1" width="4.2" height="1.4" rx="0.4"/><rect x="194.6" y="430.1" width="4.2" height="1.4" rx="0.4"/><circle cx="203" cy="430.8" r="0.8"/><circle cx="205.8" cy="430.8" r="0.8"/><circle cx="208.6" cy="430.8" r="0.8"/></g></g>
-<g class="jeppesen-chart-localizer-box jeppesen-chart-dme-box" data-ident="ZWA"><polygon points="242,465.8 293,437 242,473.6" fill="#111"/><rect x="154" y="459" width="90" height="26" rx="13" fill="#fff" stroke="none"/><path d="M174.7,459H167A13,13 0 0,0 167,485H231A13,13 0 0,0 231,459H223.3" fill="none" stroke="#111" stroke-width="1.6"/><text x="199" y="462" font-size="9.2" font-weight="600" text-anchor="middle">ILS DME</text><text x="199" y="475.5" font-size="13" font-weight="700" text-anchor="middle">109.5 ZWA</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><rect x="173.5" y="480" width="5.1" height="1.7" rx="0.4"/><rect x="180.3" y="480" width="5.1" height="1.7" rx="0.4"/><circle cx="187.9" cy="480.8" r="1"/><circle cx="191.3" cy="480.8" r="1"/><circle cx="197.3" cy="480.8" r="1"/><rect x="199.9" y="480" width="5.1" height="1.7" rx="0.4"/><rect x="206.7" y="480" width="5.1" height="1.7" rx="0.4"/><circle cx="216.9" cy="480.8" r="1"/><rect x="219.4" y="480" width="5.1" height="1.7" rx="0.4"/></g></g>
+<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="SPL"><polygon points="317,364.1 311,418 317,369.3" fill="#111"/><rect x="317" y="356" width="80" height="29" rx="3" fill="#fff" stroke="none"/><path d="M334,356H320A3,3 0 0,0 317,359V382A3,3 0 0,0 320,385H394A3,3 0 0,0 397,382V359A3,3 0 0,0 394,356H380" fill="none" stroke="#111" stroke-width="1.2"/><text x="357" y="359.2" font-size="9.2" font-weight="600" text-anchor="middle">SCHIPHOL</text><text x="321.5" y="369" font-size="8.5" font-weight="700">D</text><text x="360.5" y="373.5" font-size="12.5" font-weight="700" text-anchor="middle">108.4 SPL</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="334.6" cy="380.8" r="1"/><circle cx="338.2" cy="380.8" r="1"/><circle cx="341.8" cy="380.8" r="1"/><circle cx="348.1" cy="380.8" r="1"/><rect x="350.7" y="379.9" width="5.3" height="1.7" rx="0.4"/><rect x="357.8" y="379.9" width="5.3" height="1.7" rx="0.4"/><circle cx="365.8" cy="380.8" r="1"/><circle cx="372.1" cy="380.8" r="1"/><rect x="374.8" y="379.9" width="5.3" height="1.7" rx="0.4"/><circle cx="382.8" cy="380.8" r="1"/><circle cx="386.4" cy="380.8" r="1"/></g></g>
+<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="AMS"><polygon points="222.5,419 260,427.5 222.5,424" fill="#111"/><rect x="160" y="412" width="63" height="22" rx="2.5" fill="#fff" stroke="none"/><path d="M170,412H162.5A2.5,2.5 0 0,0 160,414.5V431.5A2.5,2.5 0 0,0 162.5,434H220.5A2.5,2.5 0 0,0 223,431.5V414.5A2.5,2.5 0 0,0 220.5,412H213" fill="none" stroke="#111" stroke-width="1.1"/><text x="191.5" y="414.5" font-size="7.6" font-weight="600" text-anchor="middle">AMSTERDAM</text><text x="163.5" y="422.5" font-size="7.5" font-weight="700">D</text><text x="195" y="425.5" font-size="9.5" font-weight="700" text-anchor="middle">113.95 AMS</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="179.4" cy="430.8" r="0.8"/><rect x="181.5" y="430.1" width="4.2" height="1.4" rx="0.4"/><rect x="189.1" y="430.1" width="4.2" height="1.4" rx="0.4"/><rect x="194.6" y="430.1" width="4.2" height="1.4" rx="0.4"/><circle cx="203" cy="430.8" r="0.8"/><circle cx="205.8" cy="430.8" r="0.8"/><circle cx="208.6" cy="430.8" r="0.8"/></g></g>
+<g class="jeppesen-chart-localizer-box jeppesen-chart-dme-box" data-ident="ZWA"><polygon points="241,466.8 294,432 241,471.5" fill="#111"/><rect x="154" y="459" width="90" height="26" rx="13" fill="#fff" stroke="none"/><path d="M174.7,459H167A13,13 0 0,0 167,485H231A13,13 0 0,0 231,459H223.3" fill="none" stroke="#111" stroke-width="1.6"/><text x="199" y="462" font-size="9.2" font-weight="600" text-anchor="middle">ILS DME</text><text x="199" y="475.5" font-size="13" font-weight="700" text-anchor="middle">109.5 ZWA</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><rect x="173.5" y="480" width="5.1" height="1.7" rx="0.4"/><rect x="180.3" y="480" width="5.1" height="1.7" rx="0.4"/><circle cx="187.9" cy="480.8" r="1"/><circle cx="191.3" cy="480.8" r="1"/><circle cx="197.3" cy="480.8" r="1"/><rect x="199.9" y="480" width="5.1" height="1.7" rx="0.4"/><rect x="206.7" y="480" width="5.1" height="1.7" rx="0.4"/><circle cx="216.9" cy="480.8" r="1"/><rect x="219.4" y="480" width="5.1" height="1.7" rx="0.4"/></g></g>
 </g>
 </g>
 <!-- ================= SPL DME / ALTITUDE TABLE ================= -->

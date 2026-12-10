@@ -15,79 +15,104 @@
 .jeppesen-chart-note-badge circle{fill:#111}
 .jeppesen-chart-note-badge text{fill:#fff;font-size:7.4px;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .jeppesen-chart-graticule text,.jeppesen-chart-scale-bar text{font-size:7.8px;fill:#111}
-.jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}.jeppesen-chart-enroute-airway{fill:none;stroke:#111;stroke-width:1.15}
-.jeppesen-chart-airway-designator rect{fill:#111;stroke:none}
-.jeppesen-chart-airway-designator text{fill:#fff;font-size:8px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-airway-designator-white rect{fill:#fff;stroke:#111;stroke-width:.9}
-.jeppesen-chart-airway-designator-white text{fill:#111;font-size:8px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-mea{font-size:7.6px;font-weight:600;fill:#111}
-.jeppesen-chart-moca{font-size:7.4px;font-weight:600;fill:#111}
-.jeppesen-chart-fir{fill:none;stroke:#3c8c4a;stroke-width:1.4;stroke-dasharray:8,3,2,3}
-.jeppesen-chart-cta,.jeppesen-chart-tma{fill:none;stroke:#007aa8;stroke-width:1.15}
-.jeppesen-chart-restricted-area{fill:none;stroke:#007aa8;stroke-width:1.05}
-.jeppesen-chart-coastline{fill:none;stroke:#6ba3be;stroke-width:.9}
+.jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}.jeppesen-chart-enroute-airway{fill:none;stroke:#111;stroke-width:1.1}
+.jeppesen-chart-airway-designator rect,.jeppesen-chart-airway-designator polygon{fill:#111;stroke:none}
+.jeppesen-chart-airway-designator text{fill:#fff;font-size:7.6px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.jeppesen-chart-airway-designator-white rect{fill:#fff;stroke:#111;stroke-width:.85}
+.jeppesen-chart-airway-designator-white text{fill:#111;font-size:7.6px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.jeppesen-chart-mea{font-size:7.2px;font-weight:600;fill:#7c2c24}
+.jeppesen-chart-moca{font-size:7.1px;font-weight:600;fill:#7c2c24}
+.jeppesen-chart-fir{fill:none;stroke:#111;stroke-width:1.2}
+.jeppesen-chart-cta,.jeppesen-chart-tma{fill:none;stroke:#007aa8;stroke-width:1.05}
+.jeppesen-chart-restricted-area,.jeppesen-chart-danger-area{fill:none;stroke:#a83232;stroke-width:1.05}
+.jeppesen-chart-atc-sector{fill:none;stroke:#5a666c;stroke-width:.9;stroke-dasharray:5,3}
+.jeppesen-chart-coastline{fill:none;stroke:#69a2ba;stroke-width:.85}
 ]]></style>
-<pattern id="sua-hatch-blue" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<line x1="0" y1="0" x2="0" y2="5" stroke="#007aa8" stroke-width=".75" stroke-opacity=".45"/>
+<!-- Red/Maroon inward fringe hatch for Danger / Restricted / Prohibited areas -->
+<pattern id="sua-fringe-red" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="4.2" stroke="#a83232" stroke-width=".95" stroke-opacity=".62"/>
 </pattern>
-<pattern id="sua-hatch-green" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-<line x1="0" y1="0" x2="0" y2="5" stroke="#2f7d44" stroke-width=".75" stroke-opacity=".45"/>
+<pattern id="sua-hatch-red" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="4.5" stroke="#a83232" stroke-width=".85" stroke-opacity=".55"/>
 </pattern>
-<pattern id="sua-hatch-red" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<line x1="0" y1="0" x2="0" y2="5" stroke="#b52b27" stroke-width=".75" stroke-opacity=".45"/>
+<pattern id="sua-hatch-blue" width="4.8" height="4.8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="4.8" stroke="#007aa8" stroke-width=".75" stroke-opacity=".42"/>
 </pattern>
-<!-- Waypoints & Reporting Points -->
-<g id="sym-fix"><polygon points="0,-5 4.3,3.3 -4.3,3.3" fill="#fff" stroke="#111" stroke-width="1.05"/></g>
-<g id="sym-fix-c"><polygon points="0,-5 4.3,3.3 -4.3,3.3" fill="#111" stroke="#111" stroke-width="1"/></g>
-<g id="sym-wp"><path d="M0,-6.8L1.7,-1.7L6.8,0L1.7,1.7L0,6.8L-1.7,1.7L-6.8,0L-1.7,-1.7Z" fill="#fff" stroke="#111" stroke-width="1"/></g>
-<g id="sym-wp-c"><path d="M0,-6.8L1.7,-1.7L6.8,0L1.7,1.7L0,6.8L-1.7,1.7L-6.8,0L-1.7,-1.7Z" fill="#111" stroke="#111" stroke-width=".95"/></g>
-<!-- VOR / VOR-DME / VORTAC / NDB -->
+<pattern id="sua-hatch-green" width="4.8" height="4.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+<line x1="0" y1="0" x2="0" y2="4.8" stroke="#2e8448" stroke-width=".75" stroke-opacity=".42"/>
+</pattern>
+<!-- Reporting Points & RNAV Waypoints -->
+<g id="sym-fix"><polygon points="0,-4.6 4,3.1 -4,3.1" fill="#fff" stroke="#111" stroke-width="1"/></g>
+<g id="sym-fix-c"><polygon points="0,-4.6 4,3.1 -4,3.1" fill="#111" stroke="#111" stroke-width=".95"/></g>
+<g id="sym-wp"><path d="M0,-6.4L1.6,-1.6L6.4,0L1.6,1.6L0,6.4L-1.6,1.6L-6.4,0L-1.6,-1.6Z" fill="#fff" stroke="#111" stroke-width=".95"/></g>
+<g id="sym-wp-c"><path d="M0,-6.4L1.6,-1.6L6.4,0L1.6,1.6L0,6.4L-1.6,1.6L-6.4,0L-1.6,-1.6Z" fill="#111" stroke="#111" stroke-width=".9"/></g>
+<!-- Standalone DME facility: rectangular (1.45:1), HOLLOW, NO center dot -->
+<g id="sym-dme">
+<rect x="-5.2" y="-3.5" width="10.4" height="7" fill="#fff" stroke="#111" stroke-width="1.05"/>
+</g>
+<!-- VOR only: hexagon + center dot -->
 <g id="sym-vor-only">
-<polygon points="-6.5,0 -3.2,-5.6 3.2,-5.6 6.5,0 3.2,5.6 -3.2,5.6" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<circle r="1.4" fill="#111"/>
+<polygon points="-6,0 -3,-5.2 3,-5.2 6,0 3,5.2 -3,5.2" fill="#fff" stroke="#111" stroke-width="1"/>
+<circle r="1.35" fill="#111"/>
 </g>
+<!-- VOR/DME: rectangle enclosing hexagon + center dot -->
 <g id="sym-vor-dme">
-<rect x="-6.5" y="-5.6" width="13" height="11.2" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<polygon points="-6.5,0 -3.2,-5.6 3.2,-5.6 6.5,0 3.2,5.6 -3.2,5.6" fill="#fff" stroke="#111" stroke-width="1"/>
-<circle r="1.4" fill="#111"/>
+<rect x="-6.4" y="-5.4" width="12.8" height="10.8" fill="#fff" stroke="#111" stroke-width="1"/>
+<polygon points="-6.4,0 -3.2,-5.4 3.2,-5.4 6.4,0 3.2,5.4 -3.2,5.4" fill="#fff" stroke="#111" stroke-width=".95"/>
+<circle r="1.35" fill="#111"/>
 </g>
+<!-- VORTAC / TACAN: grey-shaded 3-lobed TACAN around hollow hexagon + center dot -->
 <g id="sym-vortac">
-<polygon points="-6.5,0 -3.2,-5.6 3.2,-5.6 6.5,0 3.2,5.6 -3.2,5.6" fill="#fff" stroke="#111" stroke-width="1.05"/>
-<rect x="-2.4" y="-8.2" width="4.8" height="2.6" fill="#111"/>
-<rect x="-2.4" y="-8.2" width="4.8" height="2.6" fill="#111" transform="rotate(120)"/>
-<rect x="-2.4" y="-8.2" width="4.8" height="2.6" fill="#111" transform="rotate(240)"/>
-<circle r="1.4" fill="#111"/>
+<path d="M-3,-5.2 L3,-5.2 L4.5,-7.6 L-4.5,-7.6 Z" fill="#666" stroke="#111" stroke-width=".75"/>
+<path d="M-3,-5.2 L3,-5.2 L4.5,-7.6 L-4.5,-7.6 Z" fill="#666" stroke="#111" stroke-width=".75" transform="rotate(120)"/>
+<path d="M-3,-5.2 L3,-5.2 L4.5,-7.6 L-4.5,-7.6 Z" fill="#666" stroke="#111" stroke-width=".75" transform="rotate(240)"/>
+<polygon points="-6,0 -3,-5.2 3,-5.2 6,0 3,5.2 -3,5.2" fill="#fff" stroke="#111" stroke-width="1"/>
+<circle r="1.35" fill="#111"/>
 </g>
+<!-- Authentic Jeppesen E(LO) NDB: concentric GREEN dotted rings + hollow center + dot -->
 <g id="sym-ndb">
-<circle r="8.5" fill="#fff" stroke="none"/>
-<circle r="4" fill="#fff" stroke="#111" stroke-width=".85"/>
-<circle r="5.8" fill="none" stroke="#111" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="0.1,2.4"/>
-<circle r="7.5" fill="none" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="0.1,2.4" transform="rotate(12)"/>
+<circle r="8.8" fill="#fff" fill-opacity=".85" stroke="none"/>
+<circle r="3.4" fill="#fff" stroke="#2a8646" stroke-width=".9"/>
+<circle r="1.15" fill="#2a8646"/>
+<circle r="5.3" fill="none" stroke="#2a8646" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0.1,2.35"/>
+<circle r="7.0" fill="none" stroke="#2a8646" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="0.1,2.4" transform="rotate(10)"/>
+<circle r="8.5" fill="none" stroke="#2a8646" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="0.1,2.45" transform="rotate(4)"/>
 </g>
+<!-- Civil Airports (IFR=blue, VFR=green): circle with 4 outward ticks -->
 <g id="sym-apt">
-<circle r="4.8" fill="#fff" stroke="#007aa8" stroke-width="1.2"/>
-<path d="M0,-4.8V-6.5M0,4.8V6.5M-4.8,0H-6.5M4.8,0H6.5" fill="none" stroke="#007aa8" stroke-width="1.1"/>
+<circle r="4.4" fill="#fff" stroke="#007aa8" stroke-width="1.25"/>
+<path d="M0,-4.4V-6.4M0,4.4V6.4M-4.4,0H-6.4M4.4,0H6.4" fill="none" stroke="#007aa8" stroke-width="1.15"/>
 </g>
+<g id="sym-apt-vfr">
+<circle r="4.2" fill="#fff" stroke="#2e8448" stroke-width="1.15"/>
+<path d="M0,-4.2V-6M0,4.2V6M-4.2,0H-6M4.2,0H6" fill="none" stroke="#2e8448" stroke-width="1.05"/>
+</g>
+<!-- Military Airports: DOUBLE concentric circle (IFR=blue, VFR=green) -->
 <g id="sym-apt-mil">
-<circle r="5.5" fill="#fff" stroke="#2f7d44" stroke-width="1.1"/>
-<circle r="3.2" fill="none" stroke="#2f7d44" stroke-width="1"/>
+<circle r="5.4" fill="#fff" stroke="#007aa8" stroke-width="1.15"/>
+<circle r="3.1" fill="none" stroke="#007aa8" stroke-width="1.1"/>
 </g>
-<marker id="arr-e" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.5" markerHeight="5.2" orient="auto"><path d="M0,1L10,4L0,7L2.2,4Z" fill="#111"/></marker>
-<marker id="arr-eg" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.5" markerHeight="5.2" orient="auto"><path d="M0,1L10,4L0,7L2.2,4Z" fill="#2a6f3d"/></marker>
+<g id="sym-apt-mil-vfr">
+<circle r="5.4" fill="#fff" stroke="#2e8448" stroke-width="1.15"/>
+<circle r="3.1" fill="none" stroke="#2e8448" stroke-width="1.1"/>
+</g>
+<!-- Slim, centered Jeppesen arrowheads -->
+<marker id="arr-e" viewBox="0 0 12 6" refX="11" refY="3" markerWidth="9" markerHeight="4.8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,.6L12,3L0,5.4L2.5,3Z" fill="#111"/></marker>
+<marker id="arr-eg" viewBox="0 0 12 6" refX="11" refY="3" markerWidth="9" markerHeight="4.8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,.6L12,3L0,5.4L2.5,3Z" fill="#2a8646"/></marker>
 <style><![CDATA[
 .jeppesen-chart-enroute-airway{fill:none;stroke:#242424;stroke-width:4.6;stroke-linecap:butt}
 .jeppesen-chart-airway-designator text{fill:#fff;font-size:24.5px;font-weight:700}
-.jeppesen-chart-mea{font-size:22px;font-weight:600;fill:#8a6066}
+.jeppesen-chart-mea{font-size:22px;font-weight:600;fill:#7c2c24}
 .jeppesen-chart-graticule text{font-size:22px;font-weight:700;fill:#5bb56a}
 .jeppesen-chart-cta{stroke:#1ca2ce;stroke-width:2.8}
 .jeppesen-chart-restricted-area{stroke:none}
 ]]></style>
 <clipPath id="clip-chart"><rect x="0" y="0" width="1000" height="760"/></clipPath>
 <pattern id="sua-hatch-ler" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-<line x1="0" y1="0" x2="0" y2="4.6" stroke="#9c8787" stroke-width="1.65"/>
+<line x1="0" y1="0" x2="0" y2="4.6" stroke="#a83232" stroke-width="1.65"/>
 </pattern>
 <pattern id="sua-hatch-south" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
-<line x1="0" y1="0" x2="0" y2="4.6" stroke="#9c8787" stroke-width="1.65"/>
+<line x1="0" y1="0" x2="0" y2="4.6" stroke="#a83232" stroke-width="1.65"/>
 </pattern>
 <pattern id="loc-feather-hatch" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
 <line x1="0" y1="0" x2="0" y2="3.5" stroke="#8e8682" stroke-width="0.95" stroke-opacity="0.55"/>
@@ -105,11 +130,11 @@
 <polygon points="0,514 102,517 204,524 214,562 227,610 241,656 242,668 206,720 176,760 159,760 191,712 226,664 225,656 212,612 199,566 192,538 101,532 0,529" fill="url(#sua-hatch-ler)" stroke="none"/>
 <polyline points="0,514 102,517 204,524 214,562 227,610 241,656 242,668 206,720 176,760" fill="none" stroke="#1ca2ce" stroke-width="2.7" stroke-dasharray="17,7"/>
 <line x1="204" y1="720" x2="262" y2="760" stroke="#1ca2ce" stroke-width="2.7" stroke-dasharray="15,7"/>
-<text x="0" y="0" font-size="22" font-weight="700" letter-spacing=".4" fill="#8a6066" text-anchor="middle" transform="translate(122,698) rotate(2.5)">LE(R)-99A</text>
+<text x="0" y="0" font-size="22" font-weight="700" letter-spacing=".4" fill="#7c2c24" text-anchor="middle" transform="translate(122,698) rotate(2.5)">LE(R)-99A</text>
 </g>
 <g class="jeppesen-chart-restricted-area" data-airspace="LE(R)-SOUTH">
 <polygon points="514,760 568,674 636,760 615,760 568,699 533,760" fill="url(#sua-hatch-south)" stroke="none"/>
-<polyline points="514,760 568,674 636,760" fill="none" stroke="#9c8787" stroke-width="1.3" stroke-opacity="0.7"/>
+<polyline points="514,760 568,674 636,760" fill="none" stroke="#a83232" stroke-width="1.3" stroke-opacity="0.7"/>
 </g>
 <g class="jeppesen-chart-cta" data-airspace="PAMPLONA CTA">
 <line x1="562" y1="0" x2="74" y2="389" stroke="#1ca2ce" stroke-width="2.8" stroke-dasharray="17,8"/>
@@ -135,7 +160,7 @@
 <line x1="803" y1="31" x2="900" y2="3" stroke="#555555" stroke-width="1.5" stroke-dasharray="12,5,2,5"/><line x1="924" y1="4" x2="996" y2="41" stroke="#555555" stroke-width="1.7"/><line x1="939" y1="12" x2="934" y2="21" stroke="#555555" stroke-width="1.7"/><line x1="980" y1="33" x2="985" y2="25" stroke="#555555" stroke-width="1.7"/>
 </g>
 <g class="jeppesen-chart-localizer" data-ident="LEPP-LOC">
-<polygon points="573,354 468,205 478,205" fill="url(#loc-feather-hatch)" stroke="none"/><polygon points="573,354 468,205 478,205 486,194" fill="none" stroke="#8e8682" stroke-width="1.25" opacity="0.78"/><line x1="573" y1="354" x2="478" y2="205" stroke="#8e8682" stroke-width="0.95" stroke-dasharray="5,3" opacity="0.72"/>
+<polygon points="573,354 471,208 481,202" fill="url(#loc-feather-hatch)" stroke="none"/><line x1="573" y1="354" x2="471" y2="208" stroke="#8e8682" stroke-width="1.35" opacity="0.88"/><line x1="573" y1="354" x2="489" y2="196" stroke="#8e8682" stroke-width="1.25" stroke-dasharray="5,3" opacity="0.82"/><line x1="573" y1="354" x2="481" y2="202" stroke="#8e8682" stroke-width="1.0" opacity="0.72"/><line x1="471" y1="208" x2="489" y2="196" stroke="#8e8682" stroke-width="1.15" opacity="0.80"/>
 </g>
 <g class="jeppesen-chart-airport" data-icao="LEPP" transform="translate(581,370)"><circle r="14.8" fill="none" stroke="#1ca2ce" stroke-width="3.2"/><path d="M14.8,0L20.3,0M10.5,10.5L14.4,14.4M0,14.8L0,20.3M-10.5,10.5L-14.4,14.4M-14.8,0L-20.3,0M-10.5,-10.5L-14.4,-14.4M-0,-14.8L-0,-20.3M10.5,-10.5L14.4,-14.4" fill="none" stroke="#1ca2ce" stroke-width="3.4" stroke-linecap="butt"/></g>
 <g class="jeppesen-chart-airport" data-icao="LEPP" transform="translate(682,585) rotate(3)"><text x="0" y="-11" font-size="22.5" font-weight="700" letter-spacing=".5" fill="#1ca2ce" text-anchor="middle">PAMPLONA</text><text x="0" y="14" font-size="21.5" font-weight="700" letter-spacing=".4" fill="#1ca2ce" text-anchor="middle">LEPP 1506-79</text></g>
@@ -174,7 +199,7 @@
 </g>
 <g class="jeppesen-chart-airway-annotations">
 <g class="jeppesen-chart-airway-designator" data-airway="B19" transform="translate(104,15) rotate(-39)"><rect x="-40" y="-15.5" width="80" height="31" rx="2" fill="#222222" stroke="none"/><text y="1" font-size="24.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="middle" dominant-baseline="central">B19</text></g>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(150,29) rotate(-39)">FL70</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(150,29) rotate(-39)">FL70</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(174,57) rotate(-39) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(163,134) rotate(36)">16</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(142,174) rotate(36) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
@@ -182,7 +207,7 @@
 <g class="jeppesen-chart-enroute-dir" transform="translate(357,326) rotate(35.5) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(416,368) rotate(35.5)">303&#176;</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(292,50) rotate(55)">15</text>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(257,75) rotate(55)">FL90</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(257,75) rotate(55)">FL90</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(431,248) rotate(54.6)">13</text>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(461,323) rotate(54.6)">322&#176;</text>
 <g class="jeppesen-chart-route-distance" data-total-dist="35" transform="translate(525,142) rotate(83.7)"><polygon points="-37,0 -24,-16 24,-16 37,0 24,16 -24,16" fill="#ffffff" stroke="#222222" stroke-width="2.5" stroke-linejoin="miter"/><text y="1" font-size="23" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central">35</text></g>
@@ -194,7 +219,7 @@
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(131,442) rotate(-49.6)">038&#176;</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(208,306) rotate(-49.6)">16</text>
 <g class="jeppesen-chart-airway-designator" data-airway="T430" transform="translate(242,349) rotate(-49.6)"><rect x="-45" y="-16" width="90" height="32" rx="2" fill="#222222" stroke="none"/><text y="1" font-size="24.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="middle" dominant-baseline="central">T430</text></g>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(272,369) rotate(-49.6)">FL90</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(272,369) rotate(-49.6)">FL90</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(216,428) rotate(-49.6) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(333,217) rotate(-49.6)">4</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(362,248) rotate(-49.6) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
@@ -205,7 +230,7 @@
 <g class="jeppesen-chart-route-distance" data-total-dist="47" transform="translate(616,151) rotate(-57.2)"><polygon points="-37,0 -24,-16 24,-16 37,0 24,16 -24,16" fill="#ffffff" stroke="#222222" stroke-width="2.5" stroke-linejoin="miter"/><text y="1" font-size="23" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central">47</text></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(645,170) rotate(-57.2)">18</text>
 <g class="jeppesen-chart-airway-designator" data-airway="R299" transform="translate(673,188) rotate(-57.2)"><rect x="-44" y="-15.5" width="88" height="31" rx="2" fill="#222222" stroke="none"/><text y="1" font-size="24.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="middle" dominant-baseline="central">R299</text></g>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(704,207) rotate(-57.2)">FL80</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(704,207) rotate(-57.2)">FL80</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(732,224) rotate(-57.2) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(710,31) rotate(-57.2)">210</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(739,51) rotate(-57.2)">4</text>
@@ -215,24 +240,24 @@
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(403,409) rotate(3.3)">271&#176;</text>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(36,665) rotate(-26)">060&#176;</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(118,606) rotate(-26)">16</text>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(125,648) rotate(-26)">FL90</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(125,648) rotate(-26)">FL90</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(180,622) rotate(-26) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <g class="jeppesen-chart-route-distance" data-total-dist="33" transform="translate(252,505) rotate(-26.8)"><polygon points="-37,0 -24,-16 24,-16 37,0 24,16 -24,16" fill="#ffffff" stroke="#222222" stroke-width="2.5" stroke-linejoin="miter"/><text y="1" font-size="23" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central">33</text></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(311,486) rotate(-26.8)">17</text>
 <g class="jeppesen-chart-airway-designator" data-airway="G52" transform="translate(325,517) rotate(-26.8)"><rect x="-40" y="-15.5" width="80" height="31" rx="2" fill="#222222" stroke="none"/><text y="1" font-size="24.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="middle" dominant-baseline="central">G52</text></g>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(342,551) rotate(-26.8)">FL70</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(342,551) rotate(-26.8)">FL70</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(358,581) rotate(-26.8) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(429,464) rotate(-26.8)">240&#176;</text>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(462,528) rotate(-60.4)">207&#176;</text>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(380,636) rotate(-60.4)">21</text>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(416,654) rotate(-60.4)">6000</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(416,654) rotate(-60.4)">6000</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(383,712) rotate(-60.4) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(665,423) rotate(28.2)">8</text>
 <text x="0" y="1" font-size="26.5" font-weight="600" letter-spacing=".4" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-track" transform="translate(642,446) rotate(28.2)">116&#176;</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(634,514) rotate(28.2) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 <text x="0" y="1" font-size="23.5" font-weight="700" fill="#222222" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-route-distance" transform="translate(912,581) rotate(28.2)">25</text>
 <g class="jeppesen-chart-airway-designator" data-airway="G23" transform="translate(892,610) rotate(28.2)"><rect x="-41" y="-16" width="82" height="32" rx="2" fill="#222222" stroke="none"/><text y="1" font-size="24.5" font-weight="700" letter-spacing="1" fill="#ffffff" text-anchor="middle" dominant-baseline="central">G23</text></g>
-<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#8a6066" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(872,644) rotate(28.2)">FL70</text>
+<text x="0" y="1" font-size="22" font-weight="600" letter-spacing=".3" fill="#7c2c24" text-anchor="middle" dominant-baseline="central" class="jeppesen-chart-mea" transform="translate(872,644) rotate(28.2)">FL70</text>
 <g class="jeppesen-chart-enroute-dir" transform="translate(944,678) rotate(28.2) scale(1.2)"><text x="-8.5" y="1" font-size="24" font-weight="400" fill="#2c2c2c" text-anchor="middle" dominant-baseline="central">E</text><polyline points="2.5,-9 14.5,0 2.5,9" fill="none" stroke="#2c2c2c" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="miter"/></g>
 </g>
 <g class="jeppesen-chart-waypoints">
