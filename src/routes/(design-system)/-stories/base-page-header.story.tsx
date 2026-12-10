@@ -6,13 +6,13 @@ export const BasePageHeaderStory: Story = () => (
   <div className="flex max-w-3xl flex-col gap-6">
     <StoryBlock title="Home">
       <div className="transform-gpu border border-rule [&_header]:border-b-0">
-        <PageHeader showGithubLink showOmniSearchButton showThemeButton />
+        <PageHeader showLoginButton showOmniSearchButton showThemeButton />
       </div>
     </StoryBlock>
     <StoryBlock title="One breadcrumb">
       <div className="transform-gpu border border-rule [&_header]:border-b-0">
         <PageHeader
-          showGithubLink
+          showLoginButton
           showOmniSearchButton
           showThemeButton
           breadcrumbs={[{ label: "Blog" }]}
@@ -22,7 +22,7 @@ export const BasePageHeaderStory: Story = () => (
     <StoryBlock title="Two breadcrumbs">
       <div className="transform-gpu border border-rule [&_header]:border-b-0">
         <PageHeader
-          showGithubLink
+          showLoginButton
           showOmniSearchButton
           showThemeButton
           breadcrumbs={[
@@ -80,7 +80,7 @@ BasePageHeaderStory.about =
   "The top bar of a page, with breadcrumbs and actions.";
 BasePageHeaderStory.group = "Base";
 BasePageHeaderStory.snippet = `<PageHeader
-  showGithubLink={true}
+  showLoginButton={true}
   showHamburgerMenu={true}
   showOmniSearchButton={true}
   showThemeButton={true}

@@ -13,7 +13,7 @@ const TermsPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showLoginButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "Terms of service" }]}
@@ -29,6 +29,8 @@ const TermsPage: FC = () => (
           Terms of service
         </h1>
         <Markdown className="text-base leading-7">{dedent`
+        Last updated: 10 December 2026.
+
         Chair Flight is a free and open source project. By using this website you 
         agree to the terms below.
 
@@ -39,6 +41,16 @@ const TermsPage: FC = () => (
         automated requests, or try to access anything that is not meant to be public. 
         If you really want the questions, there is no need to scrape our API: 
         download them from [GitHub](https://github.com/PupoSDC/chair-flight).
+
+        ## Accounts
+
+        An account is optional. One account per person, please. Your tag is
+        chosen when you create the account and can't be changed for now. We may
+        suspend accounts that break these terms.
+
+        You can delete your account at any time from your
+        [profile](/user/profile). See the [privacy page](/privacy) for what
+        happens to your data.
 
         ## Educational purposes only
 

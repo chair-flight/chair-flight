@@ -84,6 +84,7 @@ const Airbus320ChapterPage: FC = () => {
     <PageContainer type="fixed-height">
       <PageBackground />
       <PageHeader
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs}

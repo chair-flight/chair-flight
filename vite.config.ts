@@ -45,6 +45,12 @@ export default defineConfig({
 	// Env files are loaded by the package.json scripts (`node --env-file`), so
 	// `pnpm dev` never picks up `.env.local` behind our back.
 	envDir: false,
+	define: {
+		"import.meta.env.SUPABASE_URL": JSON.stringify(process.env.SUPABASE_URL),
+		"import.meta.env.SUPABASE_ANON_KEY": JSON.stringify(
+			process.env.SUPABASE_ANON_KEY,
+		),
+	},
 	server: { port: 3100, strictPort: true },
 	preview: { port: 3100, strictPort: false },
 	build: { rolldownOptions: { onLog } },

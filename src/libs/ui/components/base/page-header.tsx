@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { cn } from "../../utils/cn";
 import { GLOBAL_EVENTS } from "../../utils/global-events";
-import { GithubIcon } from "../icons/github-icon";
+import { LoginIcon } from "../icons/login-icon";
 import { MenuIcon } from "../icons/menu-icon";
 import { MoonIcon } from "../icons/moon-icon";
 import { SearchIcon } from "../icons/search-icon";
 import { SunIcon } from "../icons/sun-icon";
+import { UserIcon } from "../icons/user-icon";
 import { Breadcrumbs } from "./breadcrumbs";
 import { ButtonIcon } from "./button-icon";
 import { Logo } from "./logo";
@@ -13,14 +14,14 @@ import type { FC } from "react";
 import type { Breadcrumb } from "./breadcrumbs";
 
 export const PageHeader: FC<{
-  showGithubLink?: boolean;
+  showLoginButton?: boolean;
   showHamburgerMenu?: boolean;
   showOmniSearchButton?: boolean;
   showThemeButton?: boolean;
   breadcrumbs?: Breadcrumb[];
   className?: string;
 }> = ({
-  showGithubLink = false,
+  showLoginButton = false,
   showHamburgerMenu = false,
   showOmniSearchButton = false,
   showThemeButton = false,
@@ -107,21 +108,17 @@ export const PageHeader: FC<{
                 </button>
               </>
             )}
-            {showGithubLink && (
-              <a
-                aria-label="GitHub"
-                href="https://github.com/chair-flight/chair-flight"
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  "inline-flex size-8 flex-none items-center justify-center rounded-md",
-                  "max-md:size-10 max-md:[&_svg]:size-5",
-                  "text-ink hover:text-accent [&_svg]:size-4",
-                  "focus-visible:outline-1 focus-visible:-outline-offset-2",
-                )}
+            {showLoginButton && (
+              <ButtonIcon
+                label="Account"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  window.dispatchEvent(new Event(GLOBAL_EVENTS.accountOpen));
+                }}
               >
-                <GithubIcon />
-              </a>
+                <LoginIcon className="in-data-signed-in:hidden" />
+                <UserIcon className="hidden in-data-signed-in:block" />
+              </ButtonIcon>
             )}
             {showThemeButton && (
               <ButtonIcon

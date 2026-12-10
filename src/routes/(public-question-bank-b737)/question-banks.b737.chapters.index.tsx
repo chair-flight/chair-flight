@@ -43,6 +43,7 @@ const Boeing737ChaptersPage: FC = () => {
     <PageContainer type="fixed-height">
       <PageBackground />
       <PageHeader
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

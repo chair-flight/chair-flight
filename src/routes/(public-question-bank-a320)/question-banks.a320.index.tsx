@@ -36,7 +36,7 @@ const Airbus320HomePage: FC = () => {
     <PageContainer type="scroll">
       <PageBackground />
       <PageHeader
-        showGithubLink
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[{ label: shortTitle }]}

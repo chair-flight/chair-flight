@@ -21,7 +21,7 @@ export const Route = createFileRoute(
   pendingComponent: () => (
     <PageContainer type="fixed-height">
       <PageBackground />
-      <PageHeader showThemeButton />
+      <PageHeader showLoginButton showThemeButton />
       <main className="flex min-h-0 flex-1 items-center justify-center">
         <div
           role="status"

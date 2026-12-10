@@ -12,6 +12,7 @@ import { Typical } from "../../libs/ui/components/elements/typical";
 import { BookIcon } from "../../libs/ui/components/icons/book-icon";
 import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
 import { ClockIcon } from "../../libs/ui/components/icons/clock-icon";
+import { LoginIcon } from "../../libs/ui/components/icons/login-icon";
 import { QuestionIcon } from "../../libs/ui/components/icons/question-icon";
 import { GraphicPropeller } from "../../libs/ui/components/outlines/graphic-propeller";
 import { GraphicTurbofan } from "../../libs/ui/components/outlines/graphic-turbofan";
@@ -75,7 +76,7 @@ const HomePage: FC = () => {
         )}
       />
 
-      <PageHeader showGithubLink showOmniSearchButton showThemeButton />
+      <PageHeader showLoginButton showOmniSearchButton showThemeButton />
       <main
         className={cn(
           "relative flex h-[calc(100svh-7.5rem)] flex-none flex-col",
@@ -143,10 +144,20 @@ const HomePage: FC = () => {
               Built by students for students.
             </p>
           </div>
-          <ButtonLink to="/question-banks" variant="primary" size="large">
-            Start studying
-            <ChevronRightIcon />
-          </ButtonLink>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <ButtonLink to="/question-banks" variant="primary" size="large">
+              Start studying
+              <ChevronRightIcon />
+            </ButtonLink>
+            <ButtonLink
+              to="/login"
+              size="large"
+              className="in-data-signed-in:hidden"
+            >
+              <LoginIcon />
+              Log in
+            </ButtonLink>
+          </div>
         </section>
       </main>
       <footer className="relative shadow-[0_17rem_0_0_var(--paper)]">

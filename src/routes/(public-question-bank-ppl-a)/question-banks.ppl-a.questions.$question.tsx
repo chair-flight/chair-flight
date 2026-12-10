@@ -188,6 +188,7 @@ const QuestionPage: FC = () => {
     <PageContainer type="fixed-height">
       <PageBackground />
       <PageHeader
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs.map((item, index) =>

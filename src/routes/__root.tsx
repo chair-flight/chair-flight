@@ -14,6 +14,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "../libs/ui/components/base/toaster";
 import { THEME_SCRIPT } from "../libs/ui/utils/theme";
+import { AccountCard } from "./-components/account-card";
 import { OmniSearch } from "./-components/omni-search";
 import { NotFoundPage } from "./-error-pages/404";
 import { ErrorPage } from "./-error-pages/500";
@@ -34,6 +35,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
         <Analytics />
         <SpeedInsights />
         <OmniSearch />
+        <AccountCard />
       </body>
     </html>
   );
