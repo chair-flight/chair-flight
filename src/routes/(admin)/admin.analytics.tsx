@@ -36,7 +36,10 @@ const AdminAnalyticsPage: FC = () => {
     <PageContainer type="scroll">
       <PageHeader
         showThemeButton
-        breadcrumbs={[{ label: "Admin" }, { label: "Analytics" }]}
+        breadcrumbs={[
+          { label: "Admin", link: { to: "/admin" } },
+          { label: "Analytics" },
+        ]}
       />
       <PageMain className="max-w-5xl">
         <h1 className="m-0 text-2xl font-bold sm:text-3xl">Analytics</h1>

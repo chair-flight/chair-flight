@@ -14,6 +14,15 @@ export const formatMillisecondsAsClock = (
 export const formatEpochAsDate = (epochMs: number) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }).format(epochMs);
 
+export const formatEpochAsTimeAgo = (epochMs: number, nowMs: number) => {
+  const minutes = Math.max(0, Math.floor((nowMs - epochMs) / 60_000));
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)}h ago`;
+  if (minutes < 60 * 24 * 30) return `${Math.floor(minutes / 60 / 24)}d ago`;
+  return formatEpochAsDate(epochMs);
+};
+
 export const formatIsoDateAsDate = (isoDate: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(
     new Date(isoDate),

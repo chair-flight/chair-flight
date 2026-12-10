@@ -9,7 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as publicLoginRouteImport } from './routes/(public)/login'
+import { Route as adminAdminIndexRouteImport } from './routes/(admin)/admin.index'
 import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
+import { Route as adminAdminCommentsRouteImport } from './routes/(admin)/admin.comments'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
 import { Route as designSystemDesignSystemChar123StoryChar125RouteImport } from './routes/(design-system)/design-system.{-$story}'
 import { Route as publicLandingIndexRouteImport } from './routes/(public)/_landing.index'
@@ -17,11 +20,13 @@ import { Route as publicMarketingAboutRouteImport } from './routes/(public)/_mar
 import { Route as publicMarketingAnalyticsRouteImport } from './routes/(public)/_marketing.analytics'
 import { Route as publicMarketingPrivacyRouteImport } from './routes/(public)/_marketing.privacy'
 import { Route as publicMarketingTermsRouteImport } from './routes/(public)/_marketing.terms'
+import { Route as publicAuthCallbackRouteImport } from './routes/(public)/auth.callback'
 import { Route as publicQuestionBanksIndexRouteImport } from './routes/(public)/question-banks.index'
 import { Route as publicQuestionBankA320QuestionBanksA320RouteImport } from './routes/(public-question-bank-a320)/question-banks.a320'
 import { Route as publicQuestionBankAtplAQuestionBanksAtplARouteImport } from './routes/(public-question-bank-atpl-a)/question-banks.atpl-a'
 import { Route as publicQuestionBankB737QuestionBanksB737RouteImport } from './routes/(public-question-bank-b737)/question-banks.b737'
 import { Route as publicQuestionBankPplAQuestionBanksPplARouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a'
+import { Route as userUserProfileRouteImport } from './routes/(user)/user.profile'
 import { Route as publicMarketingBlogIndexRouteImport } from './routes/(public)/_marketing.blog.index'
 import { Route as publicMarketingBlogPostIdRouteImport } from './routes/(public)/_marketing.blog.$postId'
 import { Route as publicQuestionBankA320QuestionBanksA320IndexRouteImport } from './routes/(public-question-bank-a320)/question-banks.a320.index'
@@ -30,6 +35,7 @@ import { Route as publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRou
 import { Route as publicQuestionBankB737QuestionBanksB737IndexRouteImport } from './routes/(public-question-bank-b737)/question-banks.b737.index'
 import { Route as publicQuestionBankPplAQuestionBanksPplAIndexRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.index'
 import { Route as publicQuestionBankPplAQuestionBanksPplALearningObjectivesRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.learning-objectives'
+import { Route as userUserProfileDeleteRouteImport } from './routes/(user)/user.profile_.delete'
 import { Route as apiContentAnnexesQuestionBankAnnexIdRouteImport } from './routes/(api)/content.annexes.$questionBank.$annexId'
 import { Route as publicQuestionBankA320QuestionBanksA320AnnexAnnexRouteImport } from './routes/(public-question-bank-a320)/question-banks.a320.annex.$annex'
 import { Route as publicQuestionBankA320QuestionBanksA320ChaptersIndexRouteImport } from './routes/(public-question-bank-a320)/question-banks.a320.chapters.index'
@@ -82,9 +88,24 @@ import { Route as publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapte
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.index'
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.question-viewer'
 
+const publicLoginRoute = publicLoginRouteImport.update({
+  id: '/(public)/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminAdminIndexRoute = adminAdminIndexRouteImport.update({
+  id: '/(admin)/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
   id: '/(admin)/admin/analytics',
   path: '/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminAdminCommentsRoute = adminAdminCommentsRouteImport.update({
+  id: '/(admin)/admin/comments',
+  path: '/admin/comments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const adminAdminQuestionReviewRoute =
@@ -125,6 +146,11 @@ const publicMarketingTermsRoute = publicMarketingTermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const publicAuthCallbackRoute = publicAuthCallbackRouteImport.update({
+  id: '/(public)/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const publicQuestionBanksIndexRoute =
   publicQuestionBanksIndexRouteImport.update({
     id: '/(public)/question-banks/',
@@ -155,6 +181,11 @@ const publicQuestionBankPplAQuestionBanksPplARoute =
     path: '/question-banks/ppl-a',
     getParentRoute: () => rootRouteImport,
   } as any)
+const userUserProfileRoute = userUserProfileRouteImport.update({
+  id: '/(user)/user/profile',
+  path: '/user/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const publicMarketingBlogIndexRoute =
   publicMarketingBlogIndexRouteImport.update({
     id: '/(public)/_marketing/blog/',
@@ -205,6 +236,11 @@ const publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute =
     path: '/learning-objectives',
     getParentRoute: () => publicQuestionBankPplAQuestionBanksPplARoute,
   } as any)
+const userUserProfileDeleteRoute = userUserProfileDeleteRouteImport.update({
+  id: '/(user)/user/profile_/delete',
+  path: '/user/profile/delete',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const apiContentAnnexesQuestionBankAnnexIdRoute =
   apiContentAnnexesQuestionBankAnnexIdRouteImport.update({
     id: '/(api)/content/annexes/$questionBank/$annexId',
@@ -557,22 +593,28 @@ const publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewe
   )
 
 export interface FileRoutesByFullPath {
+  '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/admin/comments': typeof adminAdminCommentsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
+  '/auth/callback': typeof publicAuthCallbackRoute
   '/question-banks/a320': typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   '/question-banks/atpl-a': typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   '/question-banks/b737': typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
   '/question-banks/ppl-a': typeof publicQuestionBankPplAQuestionBanksPplARouteWithChildren
+  '/user/profile': typeof userUserProfileRoute
+  '/admin/': typeof adminAdminIndexRoute
   '/': typeof publicLandingIndexRoute
   '/question-banks/': typeof publicQuestionBanksIndexRoute
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
+  '/user/profile/delete': typeof userUserProfileDeleteRoute
   '/blog/': typeof publicMarketingBlogIndexRoute
   '/question-banks/a320/': typeof publicQuestionBankA320QuestionBanksA320IndexRoute
   '/question-banks/atpl-a/': typeof publicQuestionBankAtplAQuestionBanksAtplAIndexRoute
@@ -631,18 +673,24 @@ export interface FileRoutesByFullPath {
   '/question-banks/ppl-a/subjects/$subject/$chapter/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute
 }
 export interface FileRoutesByTo {
+  '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/admin/comments': typeof adminAdminCommentsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
+  '/auth/callback': typeof publicAuthCallbackRoute
+  '/user/profile': typeof userUserProfileRoute
+  '/admin': typeof adminAdminIndexRoute
   '/': typeof publicLandingIndexRoute
   '/question-banks': typeof publicQuestionBanksIndexRoute
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
+  '/user/profile/delete': typeof userUserProfileDeleteRoute
   '/blog': typeof publicMarketingBlogIndexRoute
   '/question-banks/a320': typeof publicQuestionBankA320QuestionBanksA320IndexRoute
   '/question-banks/atpl-a': typeof publicQuestionBankAtplAQuestionBanksAtplAIndexRoute
@@ -698,22 +746,28 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/(public)/login': typeof publicLoginRoute
   '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/(admin)/admin/comments': typeof adminAdminCommentsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/(design-system)/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/(public)/_marketing/about': typeof publicMarketingAboutRoute
   '/(public)/_marketing/analytics': typeof publicMarketingAnalyticsRoute
   '/(public)/_marketing/privacy': typeof publicMarketingPrivacyRoute
   '/(public)/_marketing/terms': typeof publicMarketingTermsRoute
+  '/(public)/auth/callback': typeof publicAuthCallbackRoute
   '/(public-question-bank-a320)/question-banks/a320': typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   '/(public-question-bank-atpl-a)/question-banks/atpl-a': typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   '/(public-question-bank-b737)/question-banks/b737': typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
   '/(public-question-bank-ppl-a)/question-banks/ppl-a': typeof publicQuestionBankPplAQuestionBanksPplARouteWithChildren
+  '/(user)/user/profile': typeof userUserProfileRoute
+  '/(admin)/admin/': typeof adminAdminIndexRoute
   '/(public)/_landing/': typeof publicLandingIndexRoute
   '/(public)/question-banks/': typeof publicQuestionBanksIndexRoute
   '/(public)/_marketing/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/(public-question-bank-ppl-a)/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
+  '/(user)/user/profile_/delete': typeof userUserProfileDeleteRoute
   '/(public)/_marketing/blog/': typeof publicMarketingBlogIndexRoute
   '/(public-question-bank-a320)/question-banks/a320/': typeof publicQuestionBankA320QuestionBanksA320IndexRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/': typeof publicQuestionBankAtplAQuestionBanksAtplAIndexRoute
@@ -774,22 +828,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/login'
     | '/admin/analytics'
+    | '/admin/comments'
     | '/admin/question-review'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
     | '/privacy'
     | '/terms'
+    | '/auth/callback'
     | '/question-banks/a320'
     | '/question-banks/atpl-a'
     | '/question-banks/b737'
     | '/question-banks/ppl-a'
+    | '/user/profile'
+    | '/admin/'
     | '/'
     | '/question-banks/'
     | '/blog/$postId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
+    | '/user/profile/delete'
     | '/blog/'
     | '/question-banks/a320/'
     | '/question-banks/atpl-a/'
@@ -848,18 +908,24 @@ export interface FileRouteTypes {
     | '/question-banks/ppl-a/subjects/$subject/$chapter/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/login'
     | '/admin/analytics'
+    | '/admin/comments'
     | '/admin/question-review'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
     | '/privacy'
     | '/terms'
+    | '/auth/callback'
+    | '/user/profile'
+    | '/admin'
     | '/'
     | '/question-banks'
     | '/blog/$postId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
+    | '/user/profile/delete'
     | '/blog'
     | '/question-banks/a320'
     | '/question-banks/atpl-a'
@@ -914,22 +980,28 @@ export interface FileRouteTypes {
     | '/question-banks/ppl-a/subjects/$subject/$chapter'
   id:
     | '__root__'
+    | '/(public)/login'
     | '/(admin)/admin/analytics'
+    | '/(admin)/admin/comments'
     | '/(admin)/admin/question-review'
     | '/(design-system)/design-system/{-$story}'
     | '/(public)/_marketing/about'
     | '/(public)/_marketing/analytics'
     | '/(public)/_marketing/privacy'
     | '/(public)/_marketing/terms'
+    | '/(public)/auth/callback'
     | '/(public-question-bank-a320)/question-banks/a320'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a'
     | '/(public-question-bank-b737)/question-banks/b737'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a'
+    | '/(user)/user/profile'
+    | '/(admin)/admin/'
     | '/(public)/_landing/'
     | '/(public)/question-banks/'
     | '/(public)/_marketing/blog/$postId'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a/learning-objectives'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a/learning-objectives'
+    | '/(user)/user/profile_/delete'
     | '/(public)/_marketing/blog/'
     | '/(public-question-bank-a320)/question-banks/a320/'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a/'
@@ -989,31 +1061,58 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  publicLoginRoute: typeof publicLoginRoute
   adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
+  adminAdminCommentsRoute: typeof adminAdminCommentsRoute
   adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
   designSystemDesignSystemChar123StoryChar125Route: typeof designSystemDesignSystemChar123StoryChar125Route
   publicMarketingAboutRoute: typeof publicMarketingAboutRoute
   publicMarketingAnalyticsRoute: typeof publicMarketingAnalyticsRoute
   publicMarketingPrivacyRoute: typeof publicMarketingPrivacyRoute
   publicMarketingTermsRoute: typeof publicMarketingTermsRoute
+  publicAuthCallbackRoute: typeof publicAuthCallbackRoute
   publicQuestionBankA320QuestionBanksA320Route: typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   publicQuestionBankAtplAQuestionBanksAtplARoute: typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   publicQuestionBankB737QuestionBanksB737Route: typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
   publicQuestionBankPplAQuestionBanksPplARoute: typeof publicQuestionBankPplAQuestionBanksPplARouteWithChildren
+  userUserProfileRoute: typeof userUserProfileRoute
+  adminAdminIndexRoute: typeof adminAdminIndexRoute
   publicLandingIndexRoute: typeof publicLandingIndexRoute
   publicQuestionBanksIndexRoute: typeof publicQuestionBanksIndexRoute
   publicMarketingBlogPostIdRoute: typeof publicMarketingBlogPostIdRoute
+  userUserProfileDeleteRoute: typeof userUserProfileDeleteRoute
   publicMarketingBlogIndexRoute: typeof publicMarketingBlogIndexRoute
   apiContentAnnexesQuestionBankAnnexIdRoute: typeof apiContentAnnexesQuestionBankAnnexIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(public)/login': {
+      id: '/(public)/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof publicLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/admin/': {
+      id: '/(admin)/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof adminAdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(admin)/admin/analytics': {
       id: '/(admin)/admin/analytics'
       path: '/admin/analytics'
       fullPath: '/admin/analytics'
       preLoaderRoute: typeof adminAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/admin/comments': {
+      id: '/(admin)/admin/comments'
+      path: '/admin/comments'
+      fullPath: '/admin/comments'
+      preLoaderRoute: typeof adminAdminCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(admin)/admin/question-review': {
@@ -1065,6 +1164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicMarketingTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(public)/auth/callback': {
+      id: '/(public)/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof publicAuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(public)/question-banks/': {
       id: '/(public)/question-banks/'
       path: '/question-banks'
@@ -1098,6 +1204,13 @@ declare module '@tanstack/react-router' {
       path: '/question-banks/ppl-a'
       fullPath: '/question-banks/ppl-a'
       preLoaderRoute: typeof publicQuestionBankPplAQuestionBanksPplARouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(user)/user/profile': {
+      id: '/(user)/user/profile'
+      path: '/user/profile'
+      fullPath: '/user/profile'
+      preLoaderRoute: typeof userUserProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/_marketing/blog/': {
@@ -1155,6 +1268,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/question-banks/ppl-a/learning-objectives'
       preLoaderRoute: typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRouteImport
       parentRoute: typeof publicQuestionBankPplAQuestionBanksPplARoute
+    }
+    '/(user)/user/profile_/delete': {
+      id: '/(user)/user/profile_/delete'
+      path: '/user/profile/delete'
+      fullPath: '/user/profile/delete'
+      preLoaderRoute: typeof userUserProfileDeleteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(api)/content/annexes/$questionBank/$annexId': {
       id: '/(api)/content/annexes/$questionBank/$annexId'
@@ -1829,7 +1949,9 @@ const publicQuestionBankPplAQuestionBanksPplARouteWithChildren =
   )
 
 const rootRouteChildren: RootRouteChildren = {
+  publicLoginRoute: publicLoginRoute,
   adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
+  adminAdminCommentsRoute: adminAdminCommentsRoute,
   adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
   designSystemDesignSystemChar123StoryChar125Route:
     designSystemDesignSystemChar123StoryChar125Route,
@@ -1837,6 +1959,7 @@ const rootRouteChildren: RootRouteChildren = {
   publicMarketingAnalyticsRoute: publicMarketingAnalyticsRoute,
   publicMarketingPrivacyRoute: publicMarketingPrivacyRoute,
   publicMarketingTermsRoute: publicMarketingTermsRoute,
+  publicAuthCallbackRoute: publicAuthCallbackRoute,
   publicQuestionBankA320QuestionBanksA320Route:
     publicQuestionBankA320QuestionBanksA320RouteWithChildren,
   publicQuestionBankAtplAQuestionBanksAtplARoute:
@@ -1845,9 +1968,12 @@ const rootRouteChildren: RootRouteChildren = {
     publicQuestionBankB737QuestionBanksB737RouteWithChildren,
   publicQuestionBankPplAQuestionBanksPplARoute:
     publicQuestionBankPplAQuestionBanksPplARouteWithChildren,
+  userUserProfileRoute: userUserProfileRoute,
+  adminAdminIndexRoute: adminAdminIndexRoute,
   publicLandingIndexRoute: publicLandingIndexRoute,
   publicQuestionBanksIndexRoute: publicQuestionBanksIndexRoute,
   publicMarketingBlogPostIdRoute: publicMarketingBlogPostIdRoute,
+  userUserProfileDeleteRoute: userUserProfileDeleteRoute,
   publicMarketingBlogIndexRoute: publicMarketingBlogIndexRoute,
   apiContentAnnexesQuestionBankAnnexIdRoute:
     apiContentAnnexesQuestionBankAnnexIdRoute,

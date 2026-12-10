@@ -13,7 +13,7 @@ const AboutPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showLoginButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "About" }]}

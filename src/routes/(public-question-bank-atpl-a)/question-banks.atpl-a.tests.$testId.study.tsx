@@ -16,6 +16,7 @@ import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { useUserState } from "../../libs/ui/hooks/use-user-state";
 import { selectTestStudy } from "../../libs/ui/user-state/select-test-study";
+import { QuestionCommentsPanel } from "../-components/question-comments-panel";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
 import type { FC } from "react";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -129,6 +130,10 @@ const TestStudyPage: FC = () => {
                 active: test.currentTab === "info",
                 onClick: () => test.toggleTab("info"),
               }}
+              commentsButton={{
+                active: test.currentTab === "comments",
+                onClick: () => test.toggleTab("comments"),
+              }}
               question={test.currentQuestion.question}
               options={test.currentQuestion.options}
               annexes={test.currentQuestion.annexes}
@@ -149,6 +154,15 @@ const TestStudyPage: FC = () => {
               annexes={test.currentQuestion.annexes}
               onReveal={() => test.currentQuestion.revealExplanation()}
               onAnnexClick={onAnnexClick}
+            />
+          </QuestionViewerBody.Aside>
+          <QuestionViewerBody.Aside tab="comments" title="Comments">
+            <QuestionCommentsPanel
+              key={test.currentQuestion.templateId}
+              questionBank="atpl-a"
+              questionId={test.currentQuestion.templateId}
+              obscured={isDesktop && test.isExplanationObscured}
+              onReveal={() => test.currentQuestion.revealExplanation()}
             />
           </QuestionViewerBody.Aside>
           <QuestionViewerBody.Aside tab="navigation" title="Questions" compact>

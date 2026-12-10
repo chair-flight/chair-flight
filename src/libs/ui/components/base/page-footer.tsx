@@ -20,5 +20,12 @@ export const PageFooter: FC<{
         {link.label}
       </Link>
     ))}
+    <a
+      href="https://github.com/chair-flight/chair-flight"
+      target="_blank"
+      rel="noreferrer"
+    >
+      GitHub
+    </a>
   </footer>
 );

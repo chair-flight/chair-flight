@@ -45,7 +45,7 @@ const QuestionBanksPage: FC = () => {
     <PageContainer type="scroll">
       <PageBackground />
       <PageHeader
-        showGithubLink
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[{ label: "Question Banks" }]}

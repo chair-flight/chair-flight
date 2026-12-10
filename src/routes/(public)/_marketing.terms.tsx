@@ -13,7 +13,7 @@ const TermsPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showLoginButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "Terms of service" }]}
@@ -29,6 +29,8 @@ const TermsPage: FC = () => (
           Terms of service
         </h1>
         <Markdown className="text-base leading-7">{dedent`
+        Last updated: 10 December 2026.
+
         Chair Flight is a free and open source project. By using this website you 
         agree to the terms below.
 
@@ -39,6 +41,27 @@ const TermsPage: FC = () => (
         automated requests, or try to access anything that is not meant to be public. 
         If you really want the questions, there is no need to scrape our API: 
         download them from [GitHub](https://github.com/PupoSDC/chair-flight).
+
+        ## Accounts and comments
+
+        You need an account only to comment and react. One account per person,
+        please. Your tag is chosen when you create the account and can't be
+        changed for now.
+
+        Comments are for discussing the questions: ask, explain, point out
+        mistakes and share references. Be respectful. Do not post anything
+        unlawful, abusive, misleading, promotional or copied without
+        permission, and do not share personal information about others.
+
+        Every comment is reviewed by a moderator before it is published.
+        Moderators may reject or remove any comment, and may suspend accounts
+        that break these rules, without having to give a reason.
+
+        You keep ownership of what you write. By posting, you allow Chair
+        Flight to show your comment on the website for as long as it is
+        published. You can delete your comments, or your whole account, at any
+        time from your [profile](/user/profile). See the
+        [privacy page](/privacy) for what happens to your data.
 
         ## Educational purposes only
 

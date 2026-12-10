@@ -39,7 +39,7 @@ export const testSchema = z.object({
 
 export type UserTest = z.infer<typeof testSchema>;
 
-export type UserTestTab = "info" | "navigation";
+export type UserTestTab = "info" | "navigation" | "comments";
 
 export const selectUserTest = (rawTest: unknown) => {
   const parsed = testSchema.safeParse(rawTest);

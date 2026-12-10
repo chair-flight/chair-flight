@@ -149,6 +149,7 @@ const CreateTestPage: FC = () => {
     <PageContainer type="fixed-height">
       <PageBackground />
       <PageHeader
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={breadcrumbs}

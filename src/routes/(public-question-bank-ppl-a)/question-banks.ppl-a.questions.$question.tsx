@@ -20,6 +20,7 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { cn } from "../../libs/ui/utils/cn";
+import { QuestionCommentsPanel } from "../-components/question-comments-panel";
 import type { FC } from "react";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -86,7 +87,9 @@ const QuestionPage: FC = () => {
   const annexDisclose = useDisclose();
   const { question, annexes, learningObjectives } = data;
   const variantCount = question.variants.length;
-  const [currentTab, setCurrentTab] = useState<"info">();
+  const [currentTab, setCurrentTab] = useState<"info" | "comments" | undefined>(
+    search.tab,
+  );
   const [seed, setSeed] = useState(search.seed ?? "K");
   const [variant, setVariant] = useState(search.variant ?? 1);
   const [selectedOptionId, setSelectedOptionId] = useState<string>();
@@ -108,7 +111,11 @@ const QuestionPage: FC = () => {
   const isOptionNavigationEnabled = !selectedOptionId && optionCount > 0;
 
   const toggleExplanation = (): void => {
-    setCurrentTab(currentTab ? undefined : "info");
+    setCurrentTab(currentTab === "info" ? undefined : "info");
+  };
+
+  const toggleComments = (): void => {
+    setCurrentTab(currentTab === "comments" ? undefined : "comments");
   };
 
   const resetAnswer = (): void => {
@@ -188,6 +195,7 @@ const QuestionPage: FC = () => {
     <PageContainer type="fixed-height">
       <PageBackground />
       <PageHeader
+        showLoginButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={data.breadcrumbs.map((item, index) =>
@@ -208,6 +216,10 @@ const QuestionPage: FC = () => {
               explanationButton={{
                 active: currentTab === "info",
                 onClick: toggleExplanation,
+              }}
+              commentsButton={{
+                active: currentTab === "comments",
+                onClick: toggleComments,
               }}
               shuffleButton={{
                 count: shakes,
@@ -261,6 +273,12 @@ const QuestionPage: FC = () => {
               </>
             )}
           </QuestionViewerBody.Aside>
+          <QuestionViewerBody.Aside tab="comments" title="Comments">
+            <QuestionCommentsPanel
+              questionBank="ppl-a"
+              questionId={question.id}
+            />
+          </QuestionViewerBody.Aside>
         </QuestionViewerBody>
       </PageMain>
       <Modal open={annexDisclose.isOpen} onClose={annexDisclose.close}>
@@ -288,6 +306,7 @@ export const Route = createFileRoute(
 )({
   component: QuestionPage,
   validateSearch: z.object({
+    tab: z.catch(z.optional(z.enum(["info", "comments"])), undefined),
     seed: z.catch(z.optional(z.string()), undefined),
     variant: z.catch(z.optional(z.coerce.number()), undefined),
     breadcrumbs: z.catch(

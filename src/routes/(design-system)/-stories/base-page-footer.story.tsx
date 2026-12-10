@@ -19,6 +19,7 @@ export const BasePageFooterStory: Story = () => (
 );
 
 BasePageFooterStory.title = "Page footer";
-BasePageFooterStory.about = "A one-line row of links under a page.";
+BasePageFooterStory.about =
+  "A one-line row of links under a page, ending with the GitHub link.";
 BasePageFooterStory.group = "Base";
 BasePageFooterStory.snippet = `<PageFooter links={[{ to: "/question-banks", label: "Question banks" }]} />`;
