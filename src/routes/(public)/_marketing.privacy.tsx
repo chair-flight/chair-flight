@@ -62,7 +62,7 @@ const PrivacyPage: FC = () => (
         - the date you joined.
 
         We never see or store the password you use with them. Your sign-in
-        session is kept in your browser's local storage. Your profile picture
+        session is kept in cookies, used only to keep you logged in. Your profile picture
         is loaded directly from that provider, so it receives a request from
         your browser.
 

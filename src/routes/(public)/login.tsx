@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
+import { setResponseStatus } from "@tanstack/react-start/server";
 import { useEffect, useState } from "react";
 import { z } from "zod/mini";
-import { getSupabaseAuthBrowser } from "../../libs/providers/supabase-auth-browser";
 import { Button } from "../../libs/ui/components/base/button";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
@@ -11,6 +12,7 @@ import { AppleIcon } from "../../libs/ui/components/icons/apple-icon";
 import { GoogleIcon } from "../../libs/ui/components/icons/google-icon";
 import { cn } from "../../libs/ui/utils/cn";
 import { useCurrentUser } from "../-hooks/use-current-user";
+import { getRequestAuth } from "../-server-functions/get-request-auth";
 import type { Provider } from "@supabase/supabase-js";
 import type { FC } from "react";
 import type { IconProps } from "../../libs/ui/components/icons/svg-icon";
@@ -23,58 +25,57 @@ const OAUTH_PROVIDERS: {
   { id: "google", label: "Google", Icon: GoogleIcon },
   { id: "apple", label: "Apple", Icon: AppleIcon },
 ];
-const DEV_PASSWORD = "chair-flight-dev";
 const DEV_USERS = [
   { email: "admin@chair-flight.test", label: "admin" },
   { email: "student@chair-flight.test", label: "student" },
 ];
 
+const signInAsDevUser = createServerFn({ method: "POST" })
+  .validator(z.object({ email: z.string() }))
+  .handler(async ({ data }) => {
+    if (!import.meta.env.DEV) {
+      setResponseStatus(404);
+      throw new Error("Not found");
+    }
+    const { error } = await getRequestAuth().signInWithPassword({
+      email: data.email,
+      password: "chair-flight-dev",
+    });
+    return error?.message;
+  });
+
 const LoginPage: FC = () => {
-  const { redirect = "/" } = Route.useSearch();
+  const { redirect = "/", error: failure } = Route.useSearch();
   const navigate = useNavigate();
-  const { user, ready } = useCurrentUser();
+  const { user, reload } = useCurrentUser();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string>();
-  const isLocalPath = redirect.startsWith("/") && !redirect.startsWith("//");
+  const [error, setError] = useState(
+    failure && "Could not log you in. Please try again.",
+  );
+  const isLocalPath = /^\/(?![/\\])/.test(redirect);
   const target = isLocalPath ? redirect : "/";
 
-  const signIn = async (provider: Provider): Promise<void> => {
+  const signIn = (provider: Provider): void => {
     setBusy(true);
-    setError(undefined);
-    sessionStorage.setItem("chair-flight-auth-redirect", target);
-    try {
-      const { error: signInError } =
-        await getSupabaseAuthBrowser().signInWithOAuth({
-          provider,
-          options: {
-            redirectTo: `${window.location.origin}/auth/callback`,
-          },
-        });
-      if (!signInError) return;
-      setError(signInError.message);
-    } catch (thrown) {
-      setError(thrown instanceof Error ? thrown.message : String(thrown));
-    }
-    setBusy(false);
+    const query = new URLSearchParams({ provider, redirect: target });
+    window.location.assign(`/auth/login?${query}`);
   };
 
-  const signInAsDevUser = async (email: string): Promise<void> => {
+  const logInAsDevUser = async (email: string): Promise<void> => {
     setBusy(true);
     setError(undefined);
-    const { error: signInError } =
-      await getSupabaseAuthBrowser().signInWithPassword({
-        email,
-        password: DEV_PASSWORD,
-      });
-    setBusy(false);
-    if (signInError) {
-      setError(`${signInError.message}. Run pnpm supabase:seed first.`);
+    const message = await signInAsDevUser({ data: { email } });
+    if (message) {
+      setError(`${message}. Run pnpm supabase:seed first.`);
+      setBusy(false);
+      return;
     }
+    await reload();
   };
 
   useEffect(() => {
-    if (ready && user) navigate({ href: target, replace: true });
-  }, [ready, user, target, navigate]);
+    if (user) navigate({ href: target, replace: true });
+  }, [user, target, navigate]);
 
   return (
     <PageContainer type="scroll">
@@ -112,7 +113,7 @@ const LoginPage: FC = () => {
                   size="medium"
                   variant="warning"
                   disabled={busy}
-                  onClick={() => signInAsDevUser(devUser.email)}
+                  onClick={() => logInAsDevUser(devUser.email)}
                 >
                   Log in as {devUser.label}
                 </Button>
@@ -134,6 +135,7 @@ export const Route = createFileRoute("/(public)/login")({
   component: LoginPage,
   validateSearch: z.object({
     redirect: z.optional(z.catch(z.string(), "/")),
+    error: z.catch(z.optional(z.string()), undefined),
   }),
   head: () => ({ meta: [{ title: "Log in · Chair Flight" }] }),
 });

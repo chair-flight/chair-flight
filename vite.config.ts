@@ -45,12 +45,6 @@ export default defineConfig({
 	// Env files are loaded by the package.json scripts (`node --env-file`), so
 	// `pnpm dev` never picks up `.env.local` behind our back.
 	envDir: false,
-	define: {
-		"import.meta.env.SUPABASE_URL": JSON.stringify(process.env.SUPABASE_URL),
-		"import.meta.env.SUPABASE_ANON_KEY": JSON.stringify(
-			process.env.SUPABASE_ANON_KEY,
-		),
-	},
 	server: { port: 3100, strictPort: true },
 	preview: { port: 3100, strictPort: false },
 	build: { rolldownOptions: { onLog } },
@@ -74,7 +68,23 @@ export default defineConfig({
 				filter: ({ path }) => !path.startsWith("/admin"),
 			},
 		}),
-		nitro(),
+		nitro({
+			vercel: {
+				config: {
+					version: 3,
+					routes: [
+						{
+							src: "/.*",
+							has: [
+								{ type: "cookie", key: "chair-flight-signed-in" },
+								{ type: "header", key: "accept", value: ".*text/html.*" },
+							],
+							dest: "/__server",
+						} as { src: string; dest: string },
+					],
+				},
+			},
+		}),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),
 	],

@@ -11,16 +11,16 @@ import type { FC } from "react";
 
 const UserProfilePage: FC = () => {
   const navigate = useNavigate();
-  const { user, ready } = useCurrentUser();
+  const { user } = useCurrentUser();
 
   useEffect(() => {
-    if (!ready || user) return;
+    if (user) return;
     navigate({
       to: "/login",
       search: { redirect: "/user/profile" },
       replace: true,
     });
-  }, [ready, user, navigate]);
+  }, [user, navigate]);
 
   return (
     <PageContainer type="scroll">
@@ -30,7 +30,6 @@ const UserProfilePage: FC = () => {
         breadcrumbs={[{ label: "Profile" }]}
       />
       <PageMain className="max-w-2xl">
-        {!ready && <p className="m-0 text-sm text-muted">Loading…</p>}
         {user && (
           <section
             className={cn(

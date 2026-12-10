@@ -36,19 +36,19 @@ const getAnalyticsData = createServerFn({ method: "GET" })
 
 const AdminAnalyticsPage: FC = () => {
   const navigate = useNavigate();
-  const { user, ready } = useCurrentUser();
+  const { user } = useCurrentUser();
   const [days, setDays] =
     useState<Awaited<ReturnType<typeof getAnalyticsData>>["days"]>();
   const isAdmin = user?.role === "admin";
 
   useEffect(() => {
-    if (!ready || user) return;
+    if (user) return;
     navigate({
       to: "/login",
       search: { redirect: "/admin/analytics" },
       replace: true,
     });
-  }, [ready, user, navigate]);
+  }, [user, navigate]);
 
   useEffect(() => {
     if (!isAdmin) return;

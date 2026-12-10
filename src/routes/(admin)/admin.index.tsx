@@ -15,13 +15,13 @@ const CARD_CLASS = cn(
 
 const AdminPage: FC = () => {
   const navigate = useNavigate();
-  const { user, ready } = useCurrentUser();
+  const { user } = useCurrentUser();
   const isAdmin = user?.role === "admin";
 
   useEffect(() => {
-    if (!ready || user) return;
+    if (user) return;
     navigate({ to: "/login", search: { redirect: "/admin" }, replace: true });
-  }, [ready, user, navigate]);
+  }, [user, navigate]);
 
   if (user && !isAdmin) return <ForbiddenPage />;
 

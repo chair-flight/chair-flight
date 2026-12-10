@@ -13,13 +13,14 @@ import { Route as publicLoginRouteImport } from './routes/(public)/login'
 import { Route as adminAdminIndexRouteImport } from './routes/(admin)/admin.index'
 import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
+import { Route as apiAuthCallbackRouteImport } from './routes/(api)/auth.callback'
+import { Route as apiAuthLoginRouteImport } from './routes/(api)/auth.login'
 import { Route as designSystemDesignSystemChar123StoryChar125RouteImport } from './routes/(design-system)/design-system.{-$story}'
 import { Route as publicLandingIndexRouteImport } from './routes/(public)/_landing.index'
 import { Route as publicMarketingAboutRouteImport } from './routes/(public)/_marketing.about'
 import { Route as publicMarketingAnalyticsRouteImport } from './routes/(public)/_marketing.analytics'
 import { Route as publicMarketingPrivacyRouteImport } from './routes/(public)/_marketing.privacy'
 import { Route as publicMarketingTermsRouteImport } from './routes/(public)/_marketing.terms'
-import { Route as publicAuthCallbackRouteImport } from './routes/(public)/auth.callback'
 import { Route as publicQuestionBanksIndexRouteImport } from './routes/(public)/question-banks.index'
 import { Route as publicQuestionBankA320QuestionBanksA320RouteImport } from './routes/(public-question-bank-a320)/question-banks.a320'
 import { Route as publicQuestionBankAtplAQuestionBanksAtplARouteImport } from './routes/(public-question-bank-atpl-a)/question-banks.atpl-a'
@@ -108,6 +109,16 @@ const adminAdminQuestionReviewRoute =
     path: '/admin/question-review',
     getParentRoute: () => rootRouteImport,
   } as any)
+const apiAuthCallbackRoute = apiAuthCallbackRouteImport.update({
+  id: '/(api)/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const apiAuthLoginRoute = apiAuthLoginRouteImport.update({
+  id: '/(api)/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const designSystemDesignSystemChar123StoryChar125Route =
   designSystemDesignSystemChar123StoryChar125RouteImport.update({
     id: '/(design-system)/design-system/{-$story}',
@@ -138,11 +149,6 @@ const publicMarketingPrivacyRoute = publicMarketingPrivacyRouteImport.update({
 const publicMarketingTermsRoute = publicMarketingTermsRouteImport.update({
   id: '/(public)/_marketing/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicAuthCallbackRoute = publicAuthCallbackRouteImport.update({
-  id: '/(public)/auth/callback',
-  path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const publicQuestionBanksIndexRoute =
@@ -590,12 +596,13 @@ export interface FileRoutesByFullPath {
   '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/auth/callback': typeof apiAuthCallbackRoute
+  '/auth/login': typeof apiAuthLoginRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
-  '/auth/callback': typeof publicAuthCallbackRoute
   '/question-banks/a320': typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   '/question-banks/atpl-a': typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   '/question-banks/b737': typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
@@ -669,12 +676,13 @@ export interface FileRoutesByTo {
   '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/auth/callback': typeof apiAuthCallbackRoute
+  '/auth/login': typeof apiAuthLoginRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
   '/terms': typeof publicMarketingTermsRoute
-  '/auth/callback': typeof publicAuthCallbackRoute
   '/user/profile': typeof userUserProfileRoute
   '/admin': typeof adminAdminIndexRoute
   '/': typeof publicLandingIndexRoute
@@ -741,12 +749,13 @@ export interface FileRoutesById {
   '/(public)/login': typeof publicLoginRoute
   '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/(api)/auth/callback': typeof apiAuthCallbackRoute
+  '/(api)/auth/login': typeof apiAuthLoginRoute
   '/(design-system)/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/(public)/_marketing/about': typeof publicMarketingAboutRoute
   '/(public)/_marketing/analytics': typeof publicMarketingAnalyticsRoute
   '/(public)/_marketing/privacy': typeof publicMarketingPrivacyRoute
   '/(public)/_marketing/terms': typeof publicMarketingTermsRoute
-  '/(public)/auth/callback': typeof publicAuthCallbackRoute
   '/(public-question-bank-a320)/question-banks/a320': typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   '/(public-question-bank-atpl-a)/question-banks/atpl-a': typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   '/(public-question-bank-b737)/question-banks/b737': typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
@@ -822,12 +831,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/admin/analytics'
     | '/admin/question-review'
+    | '/auth/callback'
+    | '/auth/login'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
     | '/privacy'
     | '/terms'
-    | '/auth/callback'
     | '/question-banks/a320'
     | '/question-banks/atpl-a'
     | '/question-banks/b737'
@@ -901,12 +911,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/admin/analytics'
     | '/admin/question-review'
+    | '/auth/callback'
+    | '/auth/login'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
     | '/privacy'
     | '/terms'
-    | '/auth/callback'
     | '/user/profile'
     | '/admin'
     | '/'
@@ -972,12 +983,13 @@ export interface FileRouteTypes {
     | '/(public)/login'
     | '/(admin)/admin/analytics'
     | '/(admin)/admin/question-review'
+    | '/(api)/auth/callback'
+    | '/(api)/auth/login'
     | '/(design-system)/design-system/{-$story}'
     | '/(public)/_marketing/about'
     | '/(public)/_marketing/analytics'
     | '/(public)/_marketing/privacy'
     | '/(public)/_marketing/terms'
-    | '/(public)/auth/callback'
     | '/(public-question-bank-a320)/question-banks/a320'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a'
     | '/(public-question-bank-b737)/question-banks/b737'
@@ -1052,12 +1064,13 @@ export interface RootRouteChildren {
   publicLoginRoute: typeof publicLoginRoute
   adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
   adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
+  apiAuthCallbackRoute: typeof apiAuthCallbackRoute
+  apiAuthLoginRoute: typeof apiAuthLoginRoute
   designSystemDesignSystemChar123StoryChar125Route: typeof designSystemDesignSystemChar123StoryChar125Route
   publicMarketingAboutRoute: typeof publicMarketingAboutRoute
   publicMarketingAnalyticsRoute: typeof publicMarketingAnalyticsRoute
   publicMarketingPrivacyRoute: typeof publicMarketingPrivacyRoute
   publicMarketingTermsRoute: typeof publicMarketingTermsRoute
-  publicAuthCallbackRoute: typeof publicAuthCallbackRoute
   publicQuestionBankA320QuestionBanksA320Route: typeof publicQuestionBankA320QuestionBanksA320RouteWithChildren
   publicQuestionBankAtplAQuestionBanksAtplARoute: typeof publicQuestionBankAtplAQuestionBanksAtplARouteWithChildren
   publicQuestionBankB737QuestionBanksB737Route: typeof publicQuestionBankB737QuestionBanksB737RouteWithChildren
@@ -1102,6 +1115,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof adminAdminQuestionReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(api)/auth/callback': {
+      id: '/(api)/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof apiAuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(api)/auth/login': {
+      id: '/(api)/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof apiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(design-system)/design-system/{-$story}': {
       id: '/(design-system)/design-system/{-$story}'
       path: '/design-system/{-$story}'
@@ -1142,13 +1169,6 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof publicMarketingTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(public)/auth/callback': {
-      id: '/(public)/auth/callback'
-      path: '/auth/callback'
-      fullPath: '/auth/callback'
-      preLoaderRoute: typeof publicAuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/question-banks/': {
@@ -1932,13 +1952,14 @@ const rootRouteChildren: RootRouteChildren = {
   publicLoginRoute: publicLoginRoute,
   adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
   adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
+  apiAuthCallbackRoute: apiAuthCallbackRoute,
+  apiAuthLoginRoute: apiAuthLoginRoute,
   designSystemDesignSystemChar123StoryChar125Route:
     designSystemDesignSystemChar123StoryChar125Route,
   publicMarketingAboutRoute: publicMarketingAboutRoute,
   publicMarketingAnalyticsRoute: publicMarketingAnalyticsRoute,
   publicMarketingPrivacyRoute: publicMarketingPrivacyRoute,
   publicMarketingTermsRoute: publicMarketingTermsRoute,
-  publicAuthCallbackRoute: publicAuthCallbackRoute,
   publicQuestionBankA320QuestionBanksA320Route:
     publicQuestionBankA320QuestionBanksA320RouteWithChildren,
   publicQuestionBankAtplAQuestionBanksAtplARoute:

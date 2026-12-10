@@ -9,6 +9,7 @@ import {
   HeadContent,
   ScriptOnce,
   Scripts,
+  useLoaderData,
 } from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -18,12 +19,19 @@ import { AccountCard } from "./-components/account-card";
 import { OmniSearch } from "./-components/omni-search";
 import { NotFoundPage } from "./-error-pages/404";
 import { ErrorPage } from "./-error-pages/500";
+import { getCurrentUser } from "./-server-functions/get-current-user";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 
 const RootDocument = ({ children }: { children: ReactNode }) => {
+  const user = useLoaderData({ from: "__root__" });
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-signed-in={user ? "" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <ScriptOnce>{THEME_SCRIPT}</ScriptOnce>
         <HeadContent />
@@ -43,6 +51,8 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
 
 export const Route = createRootRoute({
   shellComponent: RootDocument,
+  loader: () => getCurrentUser().catch(() => null),
+  staleTime: Number.POSITIVE_INFINITY,
   errorComponent: ErrorPage,
   notFoundComponent: NotFoundPage,
   head: ({ matches }) => ({

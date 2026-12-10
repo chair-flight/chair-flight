@@ -1,32 +1,9 @@
-import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
 import { readEnv } from "../base/environment";
+import type { CookieMethodsServer } from "@supabase/ssr";
 
-class SupabaseAuthServer {
-  private readonly client;
-
-  public constructor(url: string, key: string) {
-    this.client = createClient(url, key, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-      },
-    });
-  }
-
-  public async readClaims(accessToken: string) {
-    const { data, error } = await this.client.auth.getClaims(accessToken);
-    if (error || !data) return null;
-    return data.claims;
-  }
-}
-
-let instance: SupabaseAuthServer | null = null;
-
-export const getSupabaseAuthServer = () => {
-  instance ??= new SupabaseAuthServer(
-    readEnv("SUPABASE_URL"),
-    readEnv("SUPABASE_ANON_KEY"),
-  );
-  return instance;
-};
+export const getSupabaseAuthServer = (cookies: CookieMethodsServer) =>
+  createServerClient(readEnv("SUPABASE_URL"), readEnv("SUPABASE_ANON_KEY"), {
+    cookies,
+    cookieOptions: { httpOnly: true, secure: !import.meta.env.DEV },
+  }).auth;

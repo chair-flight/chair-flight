@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { useEffect } from "react";
 import { formatEpochAsDate } from "../../libs/base/format-values";
-import { getSupabaseAuthBrowser } from "../../libs/providers/supabase-auth-browser";
 import { Avatar } from "../../libs/ui/components/base/avatar";
 import { LogoutIcon } from "../../libs/ui/components/icons/logout-icon";
 import { ShieldIcon } from "../../libs/ui/components/icons/shield-icon";
@@ -10,6 +10,8 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { cn } from "../../libs/ui/utils/cn";
 import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
 import { useCurrentUser } from "../-hooks/use-current-user";
+import { getRequestAuth } from "../-server-functions/get-request-auth";
+import { setSignedInMarker } from "../-server-functions/set-signed-in-marker";
 import type { FC } from "react";
 
 const LINK_CLASS = cn(
@@ -17,15 +19,23 @@ const LINK_CLASS = cn(
   "px-2 py-2 text-left text-sm text-ink no-underline hover:bg-accent-soft",
 );
 
+const signOutOfSession = createServerFn({ method: "POST" }).handler(
+  async () => {
+    await getRequestAuth().signOut();
+    setSignedInMarker(false);
+  },
+);
+
 export const AccountCard: FC = () => {
   const disclose = useDisclose();
   const navigate = useNavigate();
-  const { user } = useCurrentUser();
+  const { user, reload } = useCurrentUser();
   const isOpen = disclose.isOpen && !!user;
 
   const signOut = async (): Promise<void> => {
     disclose.close();
-    await getSupabaseAuthBrowser().signOut();
+    await signOutOfSession();
+    await reload();
   };
 
   useEffect(() => {
