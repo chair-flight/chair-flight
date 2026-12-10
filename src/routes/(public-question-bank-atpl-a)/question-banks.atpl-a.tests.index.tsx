@@ -11,8 +11,8 @@ import { Button } from "../../libs/ui/components/base/button";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { userState } from "../../libs/ui/user-state/user-state";
 import { cn } from "../../libs/ui/utils/cn";
-import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 
@@ -64,7 +64,7 @@ const describeTest = (test: Test) => {
 
 const TestsPage: FC = () => {
   const { breadcrumbs: trail } = Route.useLoaderData();
-  const [{ tests }] = usePublicUserLocalData();
+  const tests = userState.use((state) => state.tests);
   const breadcrumbs = trail.map((item, index) =>
     index === trail.length - 1 ? { ...item, link: undefined } : item,
   );

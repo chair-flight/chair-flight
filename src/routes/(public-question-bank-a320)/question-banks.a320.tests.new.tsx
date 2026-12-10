@@ -10,8 +10,8 @@ import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
+import { useUserState } from "../../libs/ui/hooks/use-user-state";
 import { cn } from "../../libs/ui/utils/cn";
-import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
 import { buildQuestionBankTest } from "../-server-functions/build-question-bank-test";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
 import type { FC, ReactNode } from "react";
@@ -385,7 +385,7 @@ const TypeRatingCreateTestPage: FC<{
 };
 
 const CreateTestPage: FC = () => {
-  const [, { addNewTest }] = usePublicUserLocalData();
+  const addNewTest = useUserState((api) => api.addTest);
   const data = Route.useLoaderData();
   const trail = data.breadcrumbs;
   const breadcrumbs = trail.map((item, index) =>

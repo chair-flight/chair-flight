@@ -3,15 +3,17 @@ import { CheckIcon } from "../icons/check-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import { InfoModeIcon } from "../icons/info-mode-icon";
+import { RefreshIcon } from "../icons/refresh-icon";
 import { ButtonIcon } from "./button-icon";
 import { Markdown } from "./markdown";
-import type { FC } from "react";
+import type { CSSProperties, FC } from "react";
 import type { Annex } from "../../types/annex";
 
 export const QuestionMultipleChoice: FC<{
   title?: string;
   explanationButton?: { onClick: () => void; active?: boolean };
   flagButton?: { onClick: () => void; active?: boolean };
+  shuffleButton?: { onClick: () => void; count: number };
   question: string;
   options: {
     id: string;
@@ -30,6 +32,7 @@ export const QuestionMultipleChoice: FC<{
   title,
   explanationButton,
   flagButton,
+  shuffleButton,
   question,
   options,
   annexes = [],
@@ -59,7 +62,7 @@ export const QuestionMultipleChoice: FC<{
             )}
           />
         )}
-        {(title || explanationButton || flagButton) && (
+        {(title || explanationButton || flagButton || shuffleButton) && (
           <div className="mb-1 flex min-h-6 items-center justify-between gap-2">
             <div className="font-mono text-[10px] leading-none text-ink">
               {title}
@@ -76,6 +79,23 @@ export const QuestionMultipleChoice: FC<{
                   onClick={explanationButton.onClick}
                 >
                   <InfoModeIcon />
+                </ButtonIcon>
+              )}
+              {shuffleButton && (
+                <ButtonIcon
+                  label="Shuffle question"
+                  style={
+                    {
+                      "--turn": `${shuffleButton.count * 180}deg`,
+                    } as CSSProperties
+                  }
+                  className={cn(
+                    "[&_svg]:rotate-(--turn) [&_svg]:transition-transform",
+                    "[&_svg]:duration-500",
+                  )}
+                  onClick={shuffleButton.onClick}
+                >
+                  <RefreshIcon />
                 </ButtonIcon>
               )}
               {flagButton && (

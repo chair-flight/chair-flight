@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   formatEpochAsDate,
@@ -9,6 +10,7 @@ import { CheckIcon } from "../icons/check-icon";
 import { ChevronLeftIcon } from "../icons/chevron-left-icon";
 import { CloseIcon } from "../icons/close-icon";
 import { FlagIcon } from "../icons/flag-icon";
+import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
 import type { Annex } from "../../types/annex";
 
@@ -125,14 +127,14 @@ export const TestReviewer: FC<{
   chapters?: { id: string; text: string }[];
   questionLearningObjectives?: Record<string, string[]>;
   onAnnexClick?: (annex: Annex, editable: boolean) => void;
-  onOpenQuestion: (index: number) => void;
+  questionLink: (index: number) => LinkProps;
 }> = ({
   test,
   result,
   chapters,
   questionLearningObjectives,
   onAnnexClick,
-  onOpenQuestion,
+  questionLink,
 }) => {
   const { correctAnswers, score, passed } = result;
   const [view, setView] = useState<View>("all");
@@ -326,19 +328,18 @@ export const TestReviewer: FC<{
               >
                 <div className="flex items-center gap-3 text-xs text-muted">
                   <span className="font-semibold">{index + 1}</span>
-                  <button
-                    type="button"
-                    aria-label={`Review question ${index + 1}`}
+                  <Link
+                    {...questionLink(index)}
+                    target="_blank"
+                    aria-label={`Open question ${index + 1} in a new page`}
                     className={cn(
-                      "cursor-pointer border-0 bg-transparent p-0 text-xs",
-                      "text-accent underline after:absolute after:inset-0",
-                      "after:rounded-lg focus-visible:after:ring-2",
-                      "focus-visible:after:ring-accent",
+                      "text-xs text-accent no-underline hover:underline",
+                      "after:absolute after:inset-0 after:rounded-lg",
+                      "focus-visible:after:ring-2 focus-visible:after:ring-accent",
                     )}
-                    onClick={() => onOpenQuestion(index)}
                   >
                     {question.templateId}
-                  </button>
+                  </Link>
                   {question.flagged && (
                     <span
                       aria-label="Flagged"

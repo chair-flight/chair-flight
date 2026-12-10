@@ -22,6 +22,7 @@ export const BaseQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
   const [flagged, setFlagged] = useState(false);
   const [explanationOpen, setExplanationOpen] = useState(false);
+  const [shuffles, setShuffles] = useState(0);
 
   return (
     <StoryBlock title="Question with an annex">
@@ -36,6 +37,10 @@ export const BaseQuestionMultipleChoiceStory: Story = () => {
           explanationButton={{
             active: explanationOpen,
             onClick: () => setExplanationOpen((previous) => !previous),
+          }}
+          shuffleButton={{
+            count: shuffles,
+            onClick: () => setShuffles((previous) => previous + 1),
           }}
           options={OPTIONS}
           annexes={[ANNEX]}
@@ -58,6 +63,7 @@ BaseQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
   title="QCJDM"
   flagButton={{ active: false, onClick: () => {} }}
   explanationButton={{ active: false, onClick: () => {} }}
+  shuffleButton={{ count: 0, onClick: () => {} }}
   question="What is lift?"
   options={[{ id: "a", text: "A force" }]}
   annexes={[]}

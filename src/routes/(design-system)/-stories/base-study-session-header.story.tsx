@@ -30,6 +30,12 @@ export const BaseStudySessionHeaderStory: Story = () => {
           <StudySessionHeader {...props} />
         </div>
       </StoryBlock>
+      <StoryBlock title="Exam timer">
+        <StudySessionHeader
+          {...props}
+          timer={{ hours: 0, minutes: 4, seconds: 12, warning: true }}
+        />
+      </StoryBlock>
       <StoryBlock title="Mobile: all answered">
         <div className="w-[375px]">
           <StudySessionHeader
@@ -44,10 +50,11 @@ export const BaseStudySessionHeaderStory: Story = () => {
 
 BaseStudySessionHeaderStory.title = "Study session header";
 BaseStudySessionHeaderStory.about =
-  "Breadcrumb, centred question navigation and exit button for study sessions.";
+  "Breadcrumb, centred question navigation, exam timer and exit button for test sessions.";
 BaseStudySessionHeaderStory.group = "Base";
 BaseStudySessionHeaderStory.snippet = `<StudySessionHeader
   breadcrumbs={["ATPL", "Aircraft General Knowledge"]}
+  timer={{ hours: 1, minutes: 30, seconds: 0, warning: false }}
   questionNavigation={{
     currentIndex: 0,
     total: 20,

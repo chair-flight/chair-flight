@@ -1,7 +1,5 @@
-import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
-import { useRef, useState } from "react";
-import { getTestScore } from "../../libs/core/tests/get-test-score";
-import { updateTestProgress } from "../../libs/core/tests/update-test-progress";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { Button } from "../../libs/ui/components/base/button";
 import { Dialog } from "../../libs/ui/components/base/dialog";
 import { Modal } from "../../libs/ui/components/base/modal";
@@ -16,132 +14,22 @@ import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-
 import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
-import { useTabs } from "../../libs/ui/hooks/use-tabs";
-import { usePublicUserLocalData } from "../-hooks/use-public-user-local-data";
+import { useUserState } from "../../libs/ui/hooks/use-user-state";
+import { selectTestStudy } from "../../libs/ui/user-state/select-test-study";
 import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
 import type { FC } from "react";
-import type { Test } from "../../libs/schemas/tests/test";
 import type { Annex } from "../../libs/ui/types/annex";
-
-type Tab = "info" | "navigation";
-
-const GRID_ROW_SIZE = 10;
-
-const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const TestStudyPage: FC = () => {
   const params = Route.useParams();
   const context = Route.useRouteContext();
   const navigate = useNavigate();
-  const [{ tests }, { updateTest: persistTest }] = usePublicUserLocalData();
-  const studyStartedAt = useRef(Date.now());
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const test = useUserState((state) => selectTestStudy(state, params.testId));
   const annexDisclose = useDisclose();
   const exitDisclose = useDisclose();
-  const { currentTab, switchTo } = useTabs<Tab | undefined>(undefined);
   const [selectedAnnex, setSelectedAnnex] = useState<Annex>();
   const [annexEditable, setAnnexEditable] = useState(false);
-  const [optionFocus, setOptionFocus] = useState<number | null>(null);
-  const [optionFocusQuestion, setOptionFocusQuestion] = useState(0);
-  const [revealedQuestionIds, setRevealedQuestionIds] = useState<string[]>([]);
-  const onDesktop = useMediaQuery(DESKTOP_QUERY);
-
-  const test = tests.find((item) => item.id === params.testId);
-  if (!test) throw notFound();
-  const { currentQuestionIndex, questions } = test;
-  const current = questions[currentQuestionIndex];
-  if (!current) throw notFound();
-
-  const total = questions.length;
-  const unansweredCount = questions.filter((q) => !q.selectedOptionId).length;
-  const allAnswered = unansweredCount === 0;
-  const revealAnswer = Boolean(current.selectedOptionId);
-  const explanationObscured =
-    onDesktop &&
-    !revealAnswer &&
-    !revealedQuestionIds.includes(current.questionId);
-  const optionCount = current.options.length;
-  const lastOptionIndex = Math.max(optionCount - 1, 0);
-  const gridNavigationEnabled = currentTab === "navigation";
-  const optionNavigationEnabled =
-    !gridNavigationEnabled && !revealAnswer && optionCount > 0;
-  const shortcutsDisabled = annexDisclose.isOpen || exitDisclose.isOpen;
-  const focusedOption =
-    optionFocus === null
-      ? undefined
-      : optionFocusQuestion === currentQuestionIndex
-        ? Math.min(optionFocus, lastOptionIndex)
-        : 0;
-  const navigationItems = questions.map((item) => ({
-    id: item.questionId,
-    flagged: item.flagged,
-    status: !item.selectedOptionId
-      ? ("unanswered" as const)
-      : item.selectedOptionId === item.correctOptionId
-        ? ("correct" as const)
-        : ("wrong" as const),
-  }));
-
-  const updateTest = (
-    changes: Pick<
-      Partial<Test>,
-      "questions" | "currentQuestionIndex" | "status"
-    >,
-  ): void => {
-    const now = Date.now();
-    const nextTest = updateTestProgress(
-      test,
-      changes,
-      studyStartedAt.current,
-      now,
-    );
-    if (nextTest === test) return;
-    persistTest(nextTest);
-    studyStartedAt.current = now;
-    if (nextTest.status !== "finished") return;
-    const { score } = getTestScore(nextTest);
-    recordAnalyticsEvent({
-      name: "finished-test",
-      payload: { testId: nextTest.id, score },
-    });
-  };
-
-  const goToQuestion = (target: "previous" | "next" | number): void => {
-    const index =
-      typeof target === "number"
-        ? target
-        : currentQuestionIndex + (target === "previous" ? -1 : 1);
-    if (index === currentQuestionIndex) return;
-    if (index < 0 || index >= total) return;
-    updateTest({ currentQuestionIndex: index });
-  };
-
-  const selectOption = (selectedOptionId: string): void => {
-    if (revealAnswer) return;
-    updateTest({
-      questions: questions.map((question, index) => {
-        if (index !== currentQuestionIndex) return question;
-        return { ...question, selectedOptionId };
-      }),
-    });
-  };
-
-  const toggleFlag = (): void => {
-    updateTest({
-      questions: questions.map((question, index) => {
-        if (index !== currentQuestionIndex) return question;
-        return { ...question, flagged: !question.flagged };
-      }),
-    });
-  };
-
-  const finishTest = (): void => {
-    updateTest({ status: "finished" });
-    navigate({
-      to: "/question-banks/atpl-a/tests/$testId/review",
-      params,
-      replace: true,
-    });
-  };
 
   const onAnnexClick = (annex: Annex, editable: boolean): void => {
     setSelectedAnnex(annex);
@@ -149,88 +37,66 @@ const TestStudyPage: FC = () => {
     annexDisclose.open();
   };
 
-  const toggleTab = (tab: Tab) =>
-    switchTo(currentTab === tab ? undefined : tab);
-
   const exit = (): void => {
-    const panelOpenOnMobile = !onDesktop && currentTab !== undefined;
-    if (panelOpenOnMobile) {
-      switchTo(undefined);
+    if (!isDesktop && test.currentTab) {
+      test.closeTab();
       return;
     }
     exitDisclose.open();
   };
 
   const selectQuestion = (index: number): void => {
-    goToQuestion(index);
-    if (!onDesktop) switchTo(undefined);
+    test.goToQuestion(index);
+    if (!isDesktop) test.closeTab();
   };
 
   const selectQuestionFromDialog = (index: number): void => {
-    goToQuestion(index);
-    switchTo(undefined);
+    test.goToQuestion(index);
+    test.closeTab();
     exitDisclose.close();
   };
 
-  const selectOptionByIndex = (index: number): void => {
-    const option = current.options[index];
-    if (option) selectOption(option.id);
+  const finishTest = (): void => {
+    test.finish();
+    recordAnalyticsEvent({
+      name: "finished-test",
+      payload: { testId: test.id, score: test.score },
+    });
+    navigate({
+      to: "/question-banks/atpl-a/tests/$testId/review",
+      params,
+      replace: true,
+    });
   };
 
-  const revealExplanation = () =>
-    setRevealedQuestionIds((ids) => [...ids, current.questionId]);
-
-  const moveSelection = (offset: -1 | 1): void => {
-    if (gridNavigationEnabled) {
-      selectQuestion(currentQuestionIndex + offset * GRID_ROW_SIZE);
-      return;
-    }
-    if (!optionNavigationEnabled) return;
-    const nextFocus =
-      focusedOption === undefined
-        ? 0
-        : Math.max(0, Math.min(lastOptionIndex, focusedOption + offset));
-    setOptionFocus(nextFocus);
-    setOptionFocusQuestion(currentQuestionIndex);
-  };
-
-  const cycleOptionFocus = (offset: -1 | 1): void => {
-    const base = focusedOption ?? (offset > 0 ? -1 : 0);
-    setOptionFocus((base + offset + optionCount) % optionCount);
-    setOptionFocusQuestion(currentQuestionIndex);
-  };
-
-  const selectFocusedOption = (): void => {
-    if (!optionNavigationEnabled || focusedOption === undefined) return;
-    selectOptionByIndex(focusedOption);
-  };
-
-  useKeyboardShortcuts(
-    shortcutsDisabled
-      ? {}
-      : {
-          i: () => toggleTab("info"),
-          e: () => toggleTab("info"),
-          n: () => toggleTab("navigation"),
-          f: toggleFlag,
-          "1": () => selectOptionByIndex(0),
-          "2": () => selectOptionByIndex(1),
-          "3": () => selectOptionByIndex(2),
-          "4": () => selectOptionByIndex(3),
-          a: () => selectOptionByIndex(0),
-          b: () => selectOptionByIndex(1),
-          c: () => selectOptionByIndex(2),
-          d: () => selectOptionByIndex(3),
-          arrowup: () => moveSelection(-1),
-          arrowdown: () => moveSelection(1),
-          arrowleft: () => goToQuestion("previous"),
-          arrowright: () => goToQuestion("next"),
-          enter: selectFocusedOption,
-          " ": selectFocusedOption,
-          tab: () => optionNavigationEnabled && cycleOptionFocus(1),
-          "shift+tab": () => optionNavigationEnabled && cycleOptionFocus(-1),
-        },
-  );
+  useKeyboardShortcuts({
+    i: () => test.toggleTab("info"),
+    e: () => test.toggleTab("info"),
+    n: () => test.toggleTab("navigation"),
+    f: () => test.currentQuestion.toggleFlag(),
+    a: () => test.selectOption(0),
+    b: () => test.selectOption(1),
+    c: () => test.selectOption(2),
+    d: () => test.selectOption(3),
+    "1": () => test.selectOption(0),
+    "2": () => test.selectOption(1),
+    "3": () => test.selectOption(2),
+    "4": () => test.selectOption(3),
+    tab: () => test.cycleOptionFocus("next"),
+    "shift+tab": () => test.cycleOptionFocus("previous"),
+    arrowup: () => test.cycleOptionFocus("previous"),
+    arrowdown: () => test.cycleOptionFocus("next"),
+    arrowleft: () => test.goToQuestion("previous"),
+    arrowright: () => test.goToQuestion("next"),
+    enter: () => test.selectFocusedOption(),
+    " ": () => test.selectFocusedOption(),
+    ...(test.currentTab === "navigation"
+      ? {
+          arrowup: () => test.goToQuestion("previous-line"),
+          arrowdown: () => test.goToQuestion("next-line"),
+        }
+      : undefined),
+  });
 
   return (
     <PageContainer type="fixed-height">
@@ -238,54 +104,57 @@ const TestStudyPage: FC = () => {
       <StudySessionHeader
         breadcrumbs={context.breadcrumbs}
         questionNavigation={{
-          currentIndex: currentQuestionIndex,
-          total,
-          open: currentTab === "navigation",
-          onToggle: () => toggleTab("navigation"),
-          onPrevious: () => goToQuestion("previous"),
-          onNext: () => goToQuestion("next"),
+          currentIndex: test.currentQuestionIndex,
+          total: test.questionCount,
+          open: test.currentTab === "navigation",
+          onToggle: () => test.toggleTab("navigation"),
+          onPrevious: () => test.goToQuestion("previous"),
+          onNext: () => test.goToQuestion("next"),
         }}
-        exitButton={{ emphasize: allAnswered, onClick: exit }}
+        exitButton={{ emphasize: test.isComplete, onClick: exit }}
       />
       <div className="min-h-0 flex-1">
-        <QuestionViewerBody currentTab={currentTab} onTabChange={switchTo}>
+        <QuestionViewerBody
+          currentTab={test.currentTab}
+          onTabChange={() => test.closeTab()}
+        >
           <QuestionViewerBody.Main>
             <QuestionMultipleChoice
-              title={current.templateId}
+              title={test.currentQuestion.templateId}
               flagButton={{
-                active: current.flagged ?? false,
-                onClick: toggleFlag,
+                active: test.isFlagged,
+                onClick: () => test.currentQuestion.toggleFlag(),
               }}
               explanationButton={{
-                active: currentTab === "info",
-                onClick: () => toggleTab("info"),
+                active: test.currentTab === "info",
+                onClick: () => test.toggleTab("info"),
               }}
-              question={current.question}
-              options={current.options}
-              annexes={current.annexes}
-              selectedOptionId={current.selectedOptionId}
-              focusedOptionIndex={focusedOption}
-              correctOptionId={current.correctOptionId}
-              showResult={revealAnswer}
-              disabled={revealAnswer}
-              flagged={current.flagged ?? false}
-              onOptionClick={selectOption}
+              question={test.currentQuestion.question}
+              options={test.currentQuestion.options}
+              annexes={test.currentQuestion.annexes}
+              selectedOptionId={test.currentQuestion.selectedOptionId}
+              focusedOptionIndex={test.focusedOptionIndex}
+              correctOptionId={test.currentQuestion.correctOptionId}
+              showResult={test.isAnswerRevealed}
+              disabled={test.isAnswerRevealed}
+              flagged={test.isFlagged}
+              onOptionClick={(optionId) => test.selectOptionById(optionId)}
               onAnnexClick={onAnnexClick}
             />
           </QuestionViewerBody.Main>
           <QuestionViewerBody.Aside tab="info" title="Explanation">
             <QuestionExplanation
-              explanation={current.explanation}
-              obscured={explanationObscured}
-              annexes={current.annexes}
-              onReveal={revealExplanation}
+              explanation={test.currentQuestion.explanation}
+              obscured={isDesktop && test.isExplanationObscured}
+              annexes={test.currentQuestion.annexes}
+              onReveal={() => test.currentQuestion.revealExplanation()}
               onAnnexClick={onAnnexClick}
             />
           </QuestionViewerBody.Aside>
           <QuestionViewerBody.Aside tab="navigation" title="Questions" compact>
             <QuestionNavigation
-              items={navigationItems}
-              currentIndex={currentQuestionIndex}
+              items={test.navigationItems}
+              currentIndex={test.currentQuestionIndex}
               onSelect={selectQuestion}
             />
           </QuestionViewerBody.Aside>
@@ -308,14 +177,14 @@ const TestStudyPage: FC = () => {
             <div className="grid grid-cols-2 gap-2">
               <Button
                 size="medium"
-                variant={allAnswered ? "default" : "primary"}
+                variant={test.isComplete ? "default" : "primary"}
                 onClick={exitDisclose.close}
               >
                 Keep going
               </Button>
               <Button
                 size="medium"
-                variant={allAnswered ? "success" : "danger"}
+                variant={test.isComplete ? "success" : "danger"}
                 onClick={finishTest}
               >
                 Finish test
@@ -325,13 +194,13 @@ const TestStudyPage: FC = () => {
         >
           <div className="flex flex-col gap-4 p-2 text-sm sm:p-4">
             <p className="m-0">
-              {allAnswered
+              {test.isComplete
                 ? "You have answered all questions."
-                : `Finishing this test early will mark ${unansweredCount} unanswered ${unansweredCount === 1 ? "question" : "questions"} as wrong.`}
+                : `Finishing this test early will mark ${test.unansweredCount} unanswered ${test.unansweredCount === 1 ? "question" : "questions"} as wrong.`}
             </p>
             <QuestionNavigation
-              items={navigationItems}
-              currentIndex={currentQuestionIndex}
+              items={test.navigationItems}
+              currentIndex={test.currentQuestionIndex}
               onSelect={selectQuestionFromDialog}
             />
             <p className="m-0">Are you sure you want to finish?</p>

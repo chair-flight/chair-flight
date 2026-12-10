@@ -1,4 +1,11 @@
-import { Children, isValidElement, useEffect, useRef, useState } from "react";
+import {
+  Children,
+  isValidElement,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "../../hooks/use-media-query";
 import { cn } from "../../utils/cn";
@@ -35,6 +42,11 @@ const QuestionViewerBodyRoot = <T extends string>({
   children: ReactNode;
 }) => {
   const onDesktop = useMediaQuery("(min-width: 1024px)");
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const sheetTouch = useRef<{ y: number; atTop: boolean }>(undefined);
   const [renderedTab, setRenderedTab] = useState<T | undefined>(undefined);
   const [open, setOpen] = useState(false);
@@ -161,6 +173,7 @@ const QuestionViewerBodyRoot = <T extends string>({
       )}
       {hasAside &&
         !onDesktop &&
+        hydrated &&
         createPortal(
           <div
             data-sheet

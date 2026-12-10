@@ -10,8 +10,16 @@ import { Breadcrumbs } from "./breadcrumbs";
 import { ButtonIcon } from "./button-icon";
 import type { FC } from "react";
 
+const pad = (value: number): string => String(value).padStart(2, "0");
+
 export const StudySessionHeader: FC<{
   breadcrumbs?: string[];
+  timer?: {
+    hours: number;
+    minutes: number;
+    seconds: number;
+    warning?: boolean;
+  };
   questionNavigation?: {
     currentIndex: number;
     total: number;
@@ -24,7 +32,7 @@ export const StudySessionHeader: FC<{
     emphasize?: boolean;
     onClick: () => void;
   };
-}> = ({ breadcrumbs = [], questionNavigation, exitButton }) => {
+}> = ({ breadcrumbs = [], timer, questionNavigation, exitButton }) => {
   const items = breadcrumbs.map((label) => ({
     label,
     onClick: exitButton?.onClick,
@@ -84,6 +92,18 @@ export const StudySessionHeader: FC<{
             )}
           </div>
           <div className="col-start-3 row-start-1 flex items-center justify-end">
+            {timer && (
+              <span
+                role="timer"
+                aria-label="Time remaining"
+                className={cn(
+                  "mr-1 font-mono text-xs font-semibold tabular-nums",
+                  timer.warning && "text-danger",
+                )}
+              >
+                {pad(timer.hours)}:{pad(timer.minutes)}:{pad(timer.seconds)}
+              </span>
+            )}
             {questionNavigation && (
               <ButtonIcon
                 label="Question grid"

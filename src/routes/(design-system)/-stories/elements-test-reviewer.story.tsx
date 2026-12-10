@@ -31,7 +31,10 @@ export const ElementsTestReviewerStory: Story = () => (
       <TestReviewer
         test={TEST}
         result={RESULT}
-        onOpenQuestion={() => undefined}
+        questionLink={(index) => ({
+          to: "/question-banks/atpl-a/questions/$question",
+          params: { question: TEST.questions[index]?.templateId ?? "" },
+        })}
         chapters={CHAPTERS}
         questionLearningObjectives={QUESTION_LEARNING_OBJECTIVES}
       />
@@ -65,5 +68,8 @@ ElementsTestReviewerStory.snippet = `<TestReviewer
   chapters={[{ id: "010.01", text: "ICAO" }]}
   questionLearningObjectives={{ QCJDM: ["010.01.01"] }}
   onAnnexClick={(annex, editable) => {}}
-  onOpenQuestion={(index) => {}}
+  questionLink={(index) => ({
+    to: "/question-banks/atpl-a/questions/$question",
+    params: { question: "QCJDM" },
+  })}
 />`;
