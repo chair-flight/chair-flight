@@ -1,0 +1,1 @@
+ALTER TABLE "chair_flight"."question_comments" ADD COLUMN "rejection_reason" text;

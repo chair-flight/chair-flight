@@ -307,6 +307,8 @@ export const Route = createFileRoute(
   component: QuestionPage,
   validateSearch: z.object({
     tab: z.catch(z.optional(z.enum(["info", "comments"])), undefined),
+    comment: z.catch(z.optional(z.uuid()), undefined),
+    replyTo: z.catch(z.optional(z.uuid()), undefined),
     seed: z.catch(z.optional(z.string()), undefined),
     variant: z.catch(z.optional(z.coerce.number()), undefined),
     breadcrumbs: z.catch(

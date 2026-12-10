@@ -1,13 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { getSupabaseCommunity } from "../../libs/providers/supabase-db-community";
+import { countCommentsByStatus } from "../../libs/data/comments/count-comments-by-status";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
+import { ForbiddenPage } from "../-error-pages/403";
 import { useCurrentUser } from "../-hooks/use-current-user";
-import { authMiddleware } from "../-server-functions/auth-middleware";
+import { adminMiddleware } from "../-server-functions/admin-middleware";
 import type { FC } from "react";
 
 const CARD_CLASS = cn(
@@ -16,19 +17,24 @@ const CARD_CLASS = cn(
 );
 
 const getAdminPageData = createServerFn({ method: "GET" })
-  .middleware([authMiddleware])
-  .handler(async ({ context }) => {
-    if (context.user?.role !== "admin") throw new Error("Admins only.");
-    const counts = await getSupabaseCommunity().countCommentsByStatus();
+  .middleware([adminMiddleware])
+  .handler(async () => {
+    const counts = await countCommentsByStatus();
     return {
       pending: counts.find((row) => row.status === "pending")?.comments ?? 0,
     };
   });
 
 const AdminPage: FC = () => {
+  const navigate = useNavigate();
   const { user, ready } = useCurrentUser();
   const [pending, setPending] = useState<number>();
   const isAdmin = user?.role === "admin";
+
+  useEffect(() => {
+    if (!ready || user) return;
+    navigate({ to: "/login", search: { redirect: "/admin" }, replace: true });
+  }, [ready, user, navigate]);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -41,6 +47,8 @@ const AdminPage: FC = () => {
     };
   }, [isAdmin]);
 
+  if (user && !isAdmin) return <ForbiddenPage />;
+
   return (
     <PageContainer type="scroll">
       <PageHeader
@@ -50,24 +58,12 @@ const AdminPage: FC = () => {
       />
       <PageMain className="max-w-3xl">
         <h1 className="m-0 text-2xl font-bold sm:text-3xl">Admin</h1>
-        {!ready && <p className="m-0 text-sm text-muted">Loading…</p>}
-        {ready && !user && (
-          <Link
-            to="/login"
-            search={{ redirect: "/admin" }}
-            className="text-accent no-underline hover:underline"
-          >
-            Log in
-          </Link>
-        )}
-        {ready && user && !isAdmin && (
-          <p className="m-0 text-sm text-muted">This page is for admins.</p>
-        )}
+        {!isAdmin && <p className="m-0 text-sm text-muted">Loading…</p>}
         {isAdmin && (
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
               to="/admin/comments"
-              search={{ status: "pending" }}
+              search={{ status: "pending", bank: "all", order: "newest" }}
               className={CARD_CLASS}
             >
               <span className="text-base font-bold">Comment reviews</span>

@@ -1,6 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatEpochAsTimeAgo } from "../../../base/format-values";
 import { commentReactionKeys } from "../../../schemas/comment-reaction";
+import {
+  rejectionReasonKeys,
+  rejectionReasonLabels,
+} from "../../../schemas/rejection-reason";
 import { cn } from "../../utils/cn";
 import { CollapseIcon } from "../icons/collapse-icon";
 import { CommentIcon } from "../icons/comment-icon";
@@ -12,6 +16,7 @@ import { Button } from "./button";
 import { Markdown } from "./markdown";
 import type { FC, FormEvent, ReactElement, ReactNode } from "react";
 import type { CommentReaction } from "../../../schemas/comment-reaction";
+import type { RejectionReason } from "../../../schemas/rejection-reason";
 
 export type QuestionComment = {
   id: string;
@@ -23,9 +28,15 @@ export type QuestionComment = {
   body: string;
   createdAt: number;
   pending: boolean;
+  awaitingReply?: boolean;
   reactions: Partial<Record<CommentReaction, number>>;
   reaction: CommentReaction | null;
 };
+
+type CommentReview =
+  | { status: "approved" }
+  | { status: "completed" }
+  | { status: "rejected"; reason: RejectionReason };
 
 const ACTION_CLASS = cn(
   "inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border-0",
@@ -210,16 +221,17 @@ const CommentComposer: FC<{
 const CommentReactions: FC<{
   comment: QuestionComment;
   signedIn: boolean;
+  picking: boolean;
+  onPickingChange: (picking: boolean) => void;
   onSignIn: () => void;
   onReact: (commentId: string, reaction: CommentReaction) => void;
-}> = ({ comment, signedIn, onSignIn, onReact }) => {
-  const [picking, setPicking] = useState(false);
+}> = ({ comment, signedIn, picking, onPickingChange, onSignIn, onReact }) => {
   const used = commentReactionKeys.filter(
     (key) => (comment.reactions[key] ?? 0) > 0,
   );
 
   const react = (reaction: CommentReaction): void => {
-    setPicking(false);
+    onPickingChange(false);
     if (!signedIn) {
       onSignIn();
       return;
@@ -229,40 +241,42 @@ const CommentReactions: FC<{
 
   return (
     <div className="flex flex-col items-start gap-1">
-      <div className="flex flex-wrap items-center gap-1">
-        {used.map((key) => (
+      {used.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1">
+          {used.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-label={`${REACTIONS[key].label}: ${comment.reactions[key]}`}
+              aria-pressed={comment.reaction === key}
+              title={REACTIONS[key].label}
+              className={cn(
+                CHIP_CLASS,
+                comment.reaction === key ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS,
+              )}
+              onClick={() => react(key)}
+            >
+              {REACTIONS[key].glyph}
+              <span className="text-xs font-semibold">
+                {comment.reactions[key]}
+              </span>
+            </button>
+          ))}
           <button
-            key={key}
             type="button"
-            aria-label={`${REACTIONS[key].label}: ${comment.reactions[key]}`}
-            aria-pressed={comment.reaction === key}
-            title={REACTIONS[key].label}
+            aria-label="Add reaction"
+            aria-expanded={picking}
+            title="Add reaction"
             className={cn(
               CHIP_CLASS,
-              comment.reaction === key ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS,
+              picking ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS,
             )}
-            onClick={() => react(key)}
+            onClick={() => (signedIn ? onPickingChange(!picking) : onSignIn())}
           >
-            {REACTIONS[key].glyph}
-            <span className="text-xs font-semibold">
-              {comment.reactions[key]}
-            </span>
+            <SmileIcon />
           </button>
-        ))}
-        <button
-          type="button"
-          aria-label="Add reaction"
-          aria-expanded={picking}
-          title="Add reaction"
-          className={cn(
-            CHIP_CLASS,
-            picking ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS,
-          )}
-          onClick={() => (signedIn ? setPicking(!picking) : onSignIn())}
-        >
-          <SmileIcon />
-        </button>
-      </div>
+        </div>
+      )}
       {picking && (
         <div className="flex flex-wrap gap-1 rounded-xl border border-rule bg-canvas p-1">
           {commentReactionKeys.map((key) => (
@@ -292,6 +306,7 @@ const CommentItem: FC<{
   nowMs: number;
   signedIn: boolean;
   canModerate: boolean;
+  focused?: boolean;
   collapsed?: boolean;
   replyCount?: number;
   onToggleCollapse?: () => void;
@@ -299,13 +314,14 @@ const CommentItem: FC<{
   onSignIn: () => void;
   onReact: (commentId: string, reaction: CommentReaction) => void;
   onDelete: (commentId: string) => void;
-  onReview: (commentId: string, status: "approved" | "rejected") => void;
+  onReview: (commentId: string, review: CommentReview) => void;
   children?: ReactNode;
 }> = ({
   comment,
   nowMs,
   signedIn,
   canModerate,
+  focused,
   collapsed,
   replyCount = 0,
   onToggleCollapse,
@@ -317,11 +333,18 @@ const CommentItem: FC<{
   children,
 }) => {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
   const isDeleted = comment.body === "";
   const replies = `${replyCount} ${replyCount === 1 ? "reply" : "replies"}`;
+  const canReact = !comment.pending && !isDeleted;
+  const hasReactions = Object.values(comment.reactions).some((n) => n > 0);
 
   return (
-    <article className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2">
+    <article
+      data-comment-id={comment.id}
+      className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2"
+    >
       <Avatar username={comment.username} src={comment.avatarUrl} />
       <header className="flex min-h-7 flex-wrap items-center gap-x-1.5 text-xs">
         <span
@@ -379,7 +402,12 @@ const CommentItem: FC<{
               )}
             />
           )}
-          <div className="col-start-2 row-start-2 pt-0.5">
+          <div
+            className={cn(
+              "col-start-2 row-start-2 pt-0.5",
+              focused && "rounded-lg bg-accent-soft px-2 py-1",
+            )}
+          >
             {isDeleted ? (
               <p className="m-0 text-sm text-muted italic">[deleted]</p>
             ) : (
@@ -387,10 +415,12 @@ const CommentItem: FC<{
             )}
           </div>
           <div className="col-start-2 row-start-3 flex flex-col gap-1 pt-2">
-            {!comment.pending && !isDeleted && (
+            {canReact && (hasReactions || picking) && (
               <CommentReactions
                 comment={comment}
                 signedIn={signedIn}
+                picking={picking}
+                onPickingChange={setPicking}
                 onSignIn={onSignIn}
                 onReact={onReact}
               />
@@ -416,6 +446,17 @@ const CommentItem: FC<{
                   Reply
                 </button>
               )}
+              {canReact && !hasReactions && (
+                <button
+                  type="button"
+                  aria-expanded={picking}
+                  className={cn(ACTION_CLASS, "text-muted")}
+                  onClick={() => (signedIn ? setPicking(!picking) : onSignIn())}
+                >
+                  <SmileIcon />
+                  React
+                </button>
+              )}
               {comment.isOwn && !isDeleted && (
                 <button
                   type="button"
@@ -438,20 +479,47 @@ const CommentItem: FC<{
                   <button
                     type="button"
                     className={cn(ACTION_CLASS, "text-success")}
-                    onClick={() => onReview(comment.id, "approved")}
+                    onClick={() => onReview(comment.id, { status: "approved" })}
                   >
                     Approve
                   </button>
                   <button
                     type="button"
                     className={cn(ACTION_CLASS, "text-danger")}
-                    onClick={() => onReview(comment.id, "rejected")}
+                    aria-expanded={rejecting}
+                    onClick={() => setRejecting(!rejecting)}
                   >
                     Reject
                   </button>
                 </>
               )}
+              {canModerate && comment.awaitingReply && !isDeleted && (
+                <button
+                  type="button"
+                  className={cn(ACTION_CLASS, "text-muted")}
+                  onClick={() => onReview(comment.id, { status: "completed" })}
+                >
+                  No reply needed
+                </button>
+              )}
             </div>
+            {canModerate && comment.pending && rejecting && (
+              <div className="flex flex-wrap items-center gap-1">
+                <span className="text-xs text-muted">Reason</span>
+                {rejectionReasonKeys.map((reason) => (
+                  <button
+                    key={reason}
+                    type="button"
+                    className={cn(CHIP_CLASS, IDLE_CHIP_CLASS, "text-xs")}
+                    onClick={() =>
+                      onReview(comment.id, { status: "rejected", reason })
+                    }
+                  >
+                    {rejectionReasonLabels[reason]}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           {children && (
             <div className="col-start-2 row-start-4 flex flex-col">
@@ -494,12 +562,14 @@ export const QuestionComments: FC<{
   error?: string;
   obscured?: boolean;
   nowMs?: number;
+  focusedId?: string;
+  replyToId?: string;
   onReveal?: () => void;
   onSignIn: () => void;
   onSubmit: (body: string, parentId: string | null) => Promise<boolean>;
   onReact: (commentId: string, reaction: CommentReaction) => void;
   onDelete: (commentId: string) => void;
-  onReview: (commentId: string, status: "approved" | "rejected") => void;
+  onReview: (commentId: string, review: CommentReview) => void;
 }> = ({
   comments,
   signedIn,
@@ -508,6 +578,8 @@ export const QuestionComments: FC<{
   error,
   obscured,
   nowMs = Date.now(),
+  focusedId,
+  replyToId,
   onReveal,
   onSignIn,
   onSubmit,
@@ -515,19 +587,31 @@ export const QuestionComments: FC<{
   onDelete,
   onReview,
 }) => {
+  const sectionRef = useRef<HTMLElement>(null);
   const [replyTo, setReplyTo] = useState<{
-    parentId: string;
+    threadId: string;
+    commentId: string;
     mention: string;
   }>();
   const [collapsedIds, setCollapsedIds] = useState<string[]>([]);
   const threads = comments.filter((comment) => !comment.parentId);
+  const target = comments.find((comment) => comment.id === replyToId);
+  const targetThreadId = target && (target.parentId ?? target.id);
+  const isFocusedLoaded = comments.some((comment) => comment.id === focusedId);
+  const targetMention =
+    target?.parentId && target.username ? `@${target.username} ` : "";
 
-  const reply = (parentId: string, username?: string | null): void => {
+  const reply = (
+    threadId: string,
+    commentId: string,
+    username?: string | null,
+  ): void => {
     if (!signedIn) {
       onSignIn();
       return;
     }
-    setReplyTo({ parentId, mention: username ? `@${username} ` : "" });
+    const mention = username ? `@${username} ` : "";
+    setReplyTo({ threadId, commentId, mention });
   };
 
   const toggleCollapse = (commentId: string): void => {
@@ -538,9 +622,32 @@ export const QuestionComments: FC<{
     );
   };
 
+  useEffect(() => {
+    if (!signedIn || !replyToId || !targetThreadId) return;
+    const timeout = setTimeout(() => {
+      setReplyTo({
+        threadId: targetThreadId,
+        commentId: replyToId,
+        mention: targetMention,
+      });
+    }, 300);
+    return () => clearTimeout(timeout);
+  }, [signedIn, replyToId, targetThreadId, targetMention]);
+
+  useEffect(() => {
+    if (!focusedId || !isFocusedLoaded) return;
+    const timeout = setTimeout(() => {
+      sectionRef.current
+        ?.querySelector(`[data-comment-id="${focusedId}"]`)
+        ?.scrollIntoView({ block: "start" });
+    }, 300);
+    return () => clearTimeout(timeout);
+  }, [focusedId, isFocusedLoaded]);
+
   return (
     // Keys that operate a focused control must not reach the page shortcuts.
     <section
+      ref={sectionRef}
       aria-label="Comments"
       className="relative"
       onKeyDown={(event) => {
@@ -595,14 +702,15 @@ export const QuestionComments: FC<{
                 nowMs={nowMs}
                 signedIn={signedIn}
                 canModerate={canModerate}
-                onReply={() => reply(thread.id, comment.username)}
+                focused={comment.id === focusedId}
+                onReply={() => reply(thread.id, comment.id, comment.username)}
                 onSignIn={onSignIn}
                 onReact={onReact}
                 onDelete={onDelete}
                 onReview={onReview}
               />
             )),
-            ...(replyTo?.parentId === thread.id
+            ...(replyTo?.threadId === thread.id
               ? [
                   <CommentComposer
                     key={`composer-${replyTo.mention}`}
@@ -612,7 +720,7 @@ export const QuestionComments: FC<{
                     moderated={!canModerate}
                     onCancel={() => setReplyTo(undefined)}
                     onSubmit={async (body) => {
-                      const saved = await onSubmit(body, thread.id);
+                      const saved = await onSubmit(body, replyTo.commentId);
                       if (saved) setReplyTo(undefined);
                       return saved;
                     }}
@@ -627,10 +735,11 @@ export const QuestionComments: FC<{
               nowMs={nowMs}
               signedIn={signedIn}
               canModerate={canModerate}
+              focused={thread.id === focusedId}
               collapsed={collapsedIds.includes(thread.id)}
               replyCount={replies.length}
               onToggleCollapse={() => toggleCollapse(thread.id)}
-              onReply={() => reply(thread.id)}
+              onReply={() => reply(thread.id, thread.id)}
               onSignIn={onSignIn}
               onReact={onReact}
               onDelete={onDelete}

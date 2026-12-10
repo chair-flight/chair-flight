@@ -1,6 +1,7 @@
 import * as dz from "drizzle-orm/pg-core";
 import { schema } from "./base.ts";
 import { profiles } from "./profiles.ts";
+import type { RejectionReason } from "../../libs/schemas/rejection-reason.ts";
 
 export const questionComments = schema
   .table(
@@ -20,9 +21,10 @@ export const questionComments = schema
       body: dz.text().notNull(),
       status: dz
         .text()
-        .$type<"pending" | "approved" | "rejected">()
+        .$type<"pending" | "approved" | "rejected" | "completed">()
         .notNull()
         .default("pending"),
+      rejectionReason: dz.text("rejection_reason").$type<RejectionReason>(),
       createdAt: dz
         .timestamp("created_at", { withTimezone: true })
         .notNull()

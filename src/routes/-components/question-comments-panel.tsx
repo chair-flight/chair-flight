@@ -1,14 +1,23 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { z } from "zod/mini";
+import { getComment } from "../../libs/data/comments/get-comment";
+import { toggleReaction } from "../../libs/data/comments/toggle-reaction";
+import { updateCommentStatus } from "../../libs/data/comments/update-comment-status";
+import { getQuestionComments } from "../../libs/data/questions/get-question-comments";
+import { insertQuestionComment } from "../../libs/data/questions/insert-question-comment";
+import { countUserPendingComments } from "../../libs/data/user-profile/count-user-pending-comments";
+import { deleteUserComments } from "../../libs/data/user-profile/delete-user-comments";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
-import { getSupabaseCommunity } from "../../libs/providers/supabase-db-community";
 import { commentReactionKeys } from "../../libs/schemas/comment-reaction";
 import { questionBankNameSchema } from "../../libs/schemas/question-bank-raw/question-bank-name";
+import { rejectionReasonKeys } from "../../libs/schemas/rejection-reason";
 import { QuestionComments } from "../../libs/ui/components/base/question-comments";
 import { useCurrentUser } from "../-hooks/use-current-user";
+import { adminMiddleware } from "../-server-functions/admin-middleware";
 import { authMiddleware } from "../-server-functions/auth-middleware";
+import { signedInMiddleware } from "../-server-functions/signed-in-middleware";
 import type { FC } from "react";
 import type { QuestionBankName } from "../../libs/schemas/question-bank-raw/question-bank-name";
 import type { QuestionComment } from "../../libs/ui/components/base/question-comments";
@@ -20,11 +29,21 @@ const questionSchema = z.object({
   questionId: z.string().check(z.maxLength(32)),
 });
 
+const reviewSchema = z.discriminatedUnion("status", [
+  z.object({ id: z.uuid(), status: z.literal("approved") }),
+  z.object({ id: z.uuid(), status: z.literal("completed") }),
+  z.object({
+    id: z.uuid(),
+    status: z.literal("rejected"),
+    reason: z.enum(rejectionReasonKeys),
+  }),
+]);
+
 const listComments = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .validator(questionSchema)
   .handler(async ({ data, context }): Promise<QuestionComment[]> => {
-    const rows = await getSupabaseCommunity().listQuestionComments(
+    const rows = await getQuestionComments(
       data.questionBank,
       data.questionId,
       context.user,
@@ -39,6 +58,8 @@ const listComments = createServerFn({ method: "GET" })
       body: row.body,
       createdAt: row.createdAt.getTime(),
       pending: row.status === "pending",
+      awaitingReply:
+        context.user?.role === "admin" && row.status === "approved",
       reactions: row.reactions,
       reaction: row.reaction,
     }));
@@ -49,43 +70,40 @@ const listComments = createServerFn({ method: "GET" })
   });
 
 const reactToComment = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
+  .middleware([signedInMiddleware])
   .validator(z.object({ id: z.uuid(), reaction: z.enum(commentReactionKeys) }))
   .handler(async ({ data, context }) => {
-    const user = context.user;
-    if (!user) throw new Error("Log in to react.");
-    const community = getSupabaseCommunity();
-    const comment = await community.readComment(data.id);
-    if (comment?.status !== "approved" || comment.body === "") {
+    const { user } = context;
+    const comment = await getComment(data.id);
+    const isPublished =
+      comment?.status === "approved" || comment?.status === "completed";
+    if (!isPublished || comment.body === "") {
       throw new Error("This comment can't be reacted to.");
     }
-    return community.toggleReaction(data.id, user.id, data.reaction);
+    return toggleReaction(data.id, user.id, data.reaction);
   });
 
 const deleteComment = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
+  .middleware([signedInMiddleware])
   .validator(z.object({ id: z.uuid() }))
   .handler(async ({ data, context }) => {
-    const user = context.user;
-    if (!user) throw new Error("Log in to delete comments.");
-    await getSupabaseCommunity().deleteComments({
+    const { user } = context;
+    await deleteUserComments({
       authorId: user.id,
       commentId: data.id,
     });
   });
 
 const reviewComment = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
-  .validator(
-    z.object({ id: z.uuid(), status: z.enum(["approved", "rejected"]) }),
-  )
-  .handler(async ({ data, context }) => {
-    if (context.user?.role !== "admin") throw new Error("Admins only.");
-    await getSupabaseCommunity().updateCommentStatus(data.id, data.status);
+  .middleware([adminMiddleware])
+  .validator(reviewSchema)
+  .handler(async ({ data }) => {
+    const reason = data.status === "rejected" ? data.reason : null;
+    await updateCommentStatus(data.id, data.status, reason);
   });
 
 const createComment = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
+  .middleware([signedInMiddleware])
   .validator(
     z.object({
       questionBank: questionBankNameSchema,
@@ -95,10 +113,8 @@ const createComment = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    const user = context.user;
-    if (!user) throw new Error("Log in to comment.");
+    const { user } = context;
     const isAdmin = user.role === "admin";
-    const community = getSupabaseCommunity();
 
     const bank = await QuestionBanks.get(data.questionBank);
     if (!bank.questionsMap.has(data.questionId)) {
@@ -106,32 +122,33 @@ const createComment = createServerFn({ method: "POST" })
     }
 
     // Threads are two levels deep, so a reply to a reply joins its thread.
-    const parent = data.parentId
-      ? await community.readComment(data.parentId)
-      : null;
+    const parent = data.parentId ? await getComment(data.parentId) : null;
     if (data.parentId) {
       const isSameQuestion =
         parent?.questionBank === data.questionBank &&
         parent.questionId === data.questionId;
-      if (!parent || !isSameQuestion || parent.status !== "approved") {
+      const isRepliable =
+        parent?.status === "approved" || parent?.status === "completed";
+      if (!parent || !isSameQuestion || !isRepliable) {
         throw new Error("This comment can't be replied to.");
       }
     }
 
     if (!isAdmin) {
-      const pending = await community.countPendingComments(user.id);
+      const pending = await countUserPendingComments(user.id);
       if (pending >= MAX_PENDING_COMMENTS) {
         throw new Error("Wait for your comments to be reviewed first.");
       }
     }
 
-    return community.insertComment({
+    return insertQuestionComment({
       questionBank: data.questionBank,
       questionId: data.questionId,
       parentId: parent ? (parent.parentId ?? parent.id) : null,
       authorId: user.id,
       body: data.body,
-      status: isAdmin ? "approved" : "pending",
+      status: isAdmin ? "completed" : "pending",
+      completesId: isAdmin && parent ? parent.id : null,
     });
   });
 
@@ -142,6 +159,7 @@ export const QuestionCommentsPanel: FC<{
   onReveal?: () => void;
 }> = ({ questionBank, questionId, obscured, onReveal }) => {
   const navigate = useNavigate();
+  const { comment, replyTo } = useSearch({ strict: false });
   const { user, ready } = useCurrentUser();
   const [comments, setComments] = useState<QuestionComment[]>([]);
   const [loading, setLoading] = useState(true);
@@ -172,6 +190,8 @@ export const QuestionCommentsPanel: FC<{
   return (
     <QuestionComments
       comments={comments}
+      focusedId={comment ?? replyTo}
+      replyToId={replyTo}
       signedIn={!!user}
       canModerate={user?.role === "admin"}
       loading={loading}
@@ -228,10 +248,10 @@ export const QuestionCommentsPanel: FC<{
         }
         setVersion((previous) => previous + 1);
       }}
-      onReview={async (commentId, status) => {
+      onReview={async (commentId, review) => {
         try {
           setError(undefined);
-          await reviewComment({ data: { id: commentId, status } });
+          await reviewComment({ data: { id: commentId, ...review } });
         } catch {
           setError("Could not review the comment.");
         }

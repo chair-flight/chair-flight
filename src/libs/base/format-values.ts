@@ -32,3 +32,10 @@ export const formatQuestionPreviewAsMarkdown = (preview?: {
   question: string;
   answer: string;
 }) => (preview ? `${preview.question}\n\n✅ ${preview.answer}` : "");
+
+export const formatDaysUntilDeletion = (rejectedAt: number): string => {
+  const day = 24 * 60 * 60 * 1000;
+  const days = Math.ceil((rejectedAt + 7 * day - Date.now()) / day);
+  if (days <= 0) return "tonight";
+  return days === 1 ? "in 1 day" : `in ${days} days`;
+};

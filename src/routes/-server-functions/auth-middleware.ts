@@ -1,9 +1,12 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
 import { getRandomId } from "../../libs/base/random";
+import { hasAuthUser } from "../../libs/data/auth/has-auth-user";
+import { getProfile } from "../../libs/data/user-profile/get-profile";
+import { insertProfile } from "../../libs/data/user-profile/insert-profile";
+import { updateAvatarUrl } from "../../libs/data/user-profile/update-avatar-url";
 import { getSupabaseAuthBrowser } from "../../libs/providers/supabase-auth-browser";
 import { getSupabaseAuthServer } from "../../libs/providers/supabase-auth-server";
-import { getSupabaseCommunity } from "../../libs/providers/supabase-db-community";
 
 type UserMetadata = Partial<
   Record<
@@ -33,20 +36,19 @@ const readUser = async () => {
   const claims = await getSupabaseAuthServer().readClaims(token);
   if (!claims?.sub) return null;
 
-  const community = getSupabaseCommunity();
   const email = claims.email ?? null;
   const metadata = (claims.user_metadata ?? {}) as UserMetadata;
   const avatarUrl = metadata.avatar_url ?? metadata.picture ?? null;
-  const profile = await community.readProfile(claims.sub);
+  const profile = await getProfile(claims.sub);
   const isAvatarChanged = !!avatarUrl && avatarUrl !== profile?.avatarUrl;
   if (profile && isAvatarChanged) {
-    await community.updateAvatarUrl(claims.sub, avatarUrl);
+    await updateAvatarUrl(claims.sub, avatarUrl);
   }
   if (profile) {
     return { ...profile, avatarUrl: avatarUrl ?? profile.avatarUrl, email };
   }
   // A token outlives a deleted account, so only live users get a profile.
-  if (!(await community.hasAuthUser(claims.sub))) return null;
+  if (!(await hasAuthUser(claims.sub))) return null;
 
   const name =
     metadata.user_name ??
@@ -63,14 +65,10 @@ const readUser = async () => {
   const username = cleanName.length >= 3 ? cleanName : "pilot";
   const suffix = getRandomId().slice(0, 4).toLowerCase();
   const created =
-    (await community.insertProfile(claims.sub, username, avatarUrl)) ??
-    (await community.readProfile(claims.sub)) ??
-    (await community.insertProfile(
-      claims.sub,
-      `${username}_${suffix}`,
-      avatarUrl,
-    ));
-  const createdProfile = created ?? (await community.readProfile(claims.sub));
+    (await insertProfile(claims.sub, username, avatarUrl)) ??
+    (await getProfile(claims.sub)) ??
+    (await insertProfile(claims.sub, `${username}_${suffix}`, avatarUrl));
+  const createdProfile = created ?? (await getProfile(claims.sub));
   return createdProfile && { ...createdProfile, email };
 };
 

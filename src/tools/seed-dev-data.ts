@@ -18,7 +18,7 @@ type SeedComment = {
   parent_id: string | null;
   author_id: string;
   body: string;
-  status: "pending" | "approved" | "rejected";
+  status: "pending" | "approved" | "rejected" | "completed";
   created_at: Date;
   reviewed_at: Date | null;
 };
@@ -137,7 +137,7 @@ const createThread = (
     const isAdminReply = random() < 0.12;
     const replier = isAdminReply ? USERS[0] : pick(students);
     const mentioned = index > 0 && random() < 0.4 ? pick(students) : null;
-    const replyStatus = isAdminReply ? "approved" : pickStatus(0.75, 0.2);
+    const replyStatus = isAdminReply ? "completed" : pickStatus(0.75, 0.2);
     const replyCreatedAt = new Date(
       createdAt.getTime() + (index + 1) * (DAY_MS / 3) * (0.5 + random()),
     );
@@ -157,7 +157,9 @@ const createThread = (
           : new Date(replyCreatedAt.getTime() + DAY_MS / 6),
     } satisfies SeedComment;
   });
-  return [topLevel, ...replies];
+  const isAnswered = replies.some((reply) => reply.status === "completed");
+  const answered = isAnswered ? ("completed" as const) : topLevel.status;
+  return [{ ...topLevel, status: answered }, ...replies];
 };
 
 export const seedDevData = async (): Promise<void> => {
@@ -219,7 +221,9 @@ export const seedDevData = async (): Promise<void> => {
     );
   const comments = [...busyThreads, ...otherThreads].flat();
   const reactions = comments
-    .filter((comment) => comment.status === "approved")
+    .filter((comment) => {
+      return comment.status === "approved" || comment.status === "completed";
+    })
     .flatMap((comment) => {
       const popularity = random() ** 2;
       const popular = [pick(REACTIONS), pick(REACTIONS), "thumbs-up"] as const;
@@ -253,7 +257,7 @@ export const seedDevData = async (): Promise<void> => {
     `${USERS.length} users, ${comments.length} comments, ${reactions.length} reactions`,
   );
   console.log(
-    `${countFor("approved")} approved, ${countFor("pending")} pending, ${countFor("rejected")} rejected`,
+    `${countFor("approved")} approved, ${countFor("completed")} completed, ${countFor("pending")} pending, ${countFor("rejected")} rejected`,
   );
   console.log(
     `Busiest question: /question-banks/${BUSY_QUESTION.bank}/questions/${BUSY_QUESTION.id}`,

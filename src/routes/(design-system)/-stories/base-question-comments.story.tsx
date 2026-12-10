@@ -72,6 +72,19 @@ const COMMENTS: QuestionComment[] = [
     reactions: { poop: 1, joy: 1 },
     reaction: null,
   },
+  {
+    id: "6",
+    parentId: "4",
+    username: "met_mike",
+    avatarUrl: null,
+    isAdmin: false,
+    isOwn: false,
+    body: "Thanks, that makes sense now.",
+    createdAt: Date.UTC(2026, 10, 2, 9),
+    pending: false,
+    reactions: {},
+    reaction: null,
+  },
 ];
 
 export const BaseQuestionCommentsStory: Story = () => {
@@ -134,7 +147,10 @@ export const BaseQuestionCommentsStory: Story = () => {
             signedIn
             canModerate
             nowMs={NOW}
-            comments={COMMENTS.slice(0, 3)}
+            comments={COMMENTS.slice(0, 3).map((comment) => ({
+              ...comment,
+              awaitingReply: comment.id === "1",
+            }))}
             onSignIn={() => undefined}
             onReact={() => undefined}
             onDelete={() => undefined}
@@ -202,10 +218,12 @@ BaseQuestionCommentsStory.snippet = `<QuestionComments
   error="Could not load comments."
   obscured={false}
   nowMs={Date.now()}
+  focusedId="1"
+  replyToId="1"
   onReveal={() => {}}
   onSignIn={() => {}}
   onSubmit={async (body, parentId) => true}
   onReact={(commentId, reaction) => {}}
   onDelete={(commentId) => {}}
-  onReview={(commentId, status) => {}}
+  onReview={(commentId, review) => {}}
 />`;

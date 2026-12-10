@@ -2,8 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { z } from "zod/mini";
+import { deleteAccount } from "../../libs/data/user-profile/delete-account";
 import { getSupabaseAuthBrowser } from "../../libs/providers/supabase-auth-browser";
-import { getSupabaseCommunity } from "../../libs/providers/supabase-db-community";
 import { Button } from "../../libs/ui/components/base/button";
 import { Input } from "../../libs/ui/components/base/input";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
@@ -11,15 +11,14 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
 import { useCurrentUser } from "../-hooks/use-current-user";
-import { authMiddleware } from "../-server-functions/auth-middleware";
+import { signedInMiddleware } from "../-server-functions/signed-in-middleware";
 import type { FC } from "react";
 
 const deleteMyAccount = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
+  .middleware([signedInMiddleware])
   .validator(z.object({ comments: z.enum(["anonymize", "delete"]) }))
   .handler(async ({ data, context }) => {
-    if (!context.user) throw new Error("Log in to delete your account.");
-    await getSupabaseCommunity().deleteAccount(context.user.id, data.comments);
+    await deleteAccount(context.user.id, data.comments);
   });
 
 const DeleteAccountPage: FC = () => {
@@ -32,7 +31,7 @@ const DeleteAccountPage: FC = () => {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string>();
 
-  const deleteAccount = async (): Promise<void> => {
+  const submitDeletion = async (): Promise<void> => {
     setDeleting(true);
     setError(undefined);
     try {
@@ -123,7 +122,7 @@ const DeleteAccountPage: FC = () => {
               <Button
                 variant="danger"
                 disabled={deleting || confirmTag !== user.username}
-                onClick={deleteAccount}
+                onClick={submitDeletion}
               >
                 {deleting ? "Deleting…" : "Delete my account"}
               </Button>

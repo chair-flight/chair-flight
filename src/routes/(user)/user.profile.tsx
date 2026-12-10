@@ -1,33 +1,32 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { z } from "zod/mini";
-import { formatEpochAsDate } from "../../libs/base/format-values";
-import { getSupabaseCommunity } from "../../libs/providers/supabase-db-community";
+import {
+  formatDaysUntilDeletion,
+  formatEpochAsDate,
+} from "../../libs/base/format-values";
+import { getUserComments } from "../../libs/data/user-profile/get-user-comments";
+import { rejectionReasonLabels } from "../../libs/schemas/rejection-reason";
 import { Avatar } from "../../libs/ui/components/base/avatar";
-import { Button } from "../../libs/ui/components/base/button";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
-import { TrashIcon } from "../../libs/ui/components/icons/trash-icon";
 import { cn } from "../../libs/ui/utils/cn";
 import { useCurrentUser } from "../-hooks/use-current-user";
-import { authMiddleware } from "../-server-functions/auth-middleware";
+import { signedInMiddleware } from "../-server-functions/signed-in-middleware";
 import type { FC } from "react";
 
 const STATUS_LABELS = {
   approved: "Published",
   pending: "Awaiting review",
+  completed: "Published",
   rejected: "Rejected",
 } as const;
 
 const getProfilePageData = createServerFn({ method: "GET" })
-  .middleware([authMiddleware])
+  .middleware([signedInMiddleware])
   .handler(async ({ context }) => {
-    if (!context.user) throw new Error("Log in to see your profile.");
-    const comments = await getSupabaseCommunity().listAuthorComments(
-      context.user.id,
-    );
+    const comments = await getUserComments(context.user.id);
     return comments.map((comment) => ({
       id: comment.id,
       questionBank: comment.questionBank,
@@ -35,41 +34,32 @@ const getProfilePageData = createServerFn({ method: "GET" })
       isReply: !!comment.parentId,
       body: comment.body,
       status: comment.status,
+      rejectionReason: comment.rejectionReason,
+      reviewedAt: comment.reviewedAt?.getTime() ?? null,
       createdAt: comment.createdAt.getTime(),
     }));
-  });
-
-const deleteMyComment = createServerFn({ method: "POST" })
-  .middleware([authMiddleware])
-  .validator(z.object({ id: z.uuid() }))
-  .handler(async ({ data, context }) => {
-    if (!context.user) throw new Error("Log in to delete comments.");
-    await getSupabaseCommunity().deleteComments({
-      authorId: context.user.id,
-      commentId: data.id,
-    });
   });
 
 type ProfileComment = Awaited<ReturnType<typeof getProfilePageData>>[number];
 
 const UserProfilePage: FC = () => {
+  const navigate = useNavigate();
   const { user, ready } = useCurrentUser();
   const [comments, setComments] = useState<ProfileComment[]>();
-  const [confirmingId, setConfirmingId] = useState<string>();
-  const [error, setError] = useState<string>();
   const userId = user?.id;
-  const published = comments?.filter((c) => c.status === "approved").length;
+  const published = comments?.filter((c) => {
+    return c.status === "approved" || c.status === "completed";
+  }).length;
   const pending = comments?.filter((c) => c.status === "pending").length;
 
-  const deleteComment = async (commentId: string): Promise<void> => {
-    setError(undefined);
-    try {
-      await deleteMyComment({ data: { id: commentId } });
-      setComments((previous) => previous?.filter((c) => c.id !== commentId));
-    } catch {
-      setError("Could not delete the comment.");
-    }
-  };
+  useEffect(() => {
+    if (!ready || userId) return;
+    navigate({
+      to: "/login",
+      search: { redirect: "/user/profile" },
+      replace: true,
+    });
+  }, [ready, userId, navigate]);
 
   useEffect(() => {
     if (!userId) return;
@@ -91,15 +81,6 @@ const UserProfilePage: FC = () => {
       />
       <PageMain className="max-w-2xl">
         {!ready && <p className="m-0 text-sm text-muted">Loading…</p>}
-        {ready && !user && (
-          <Link
-            to="/login"
-            search={{ redirect: "/user/profile" }}
-            className="text-accent no-underline hover:underline"
-          >
-            Log in to see your profile
-          </Link>
-        )}
         {user && (
           <>
             <section
@@ -155,7 +136,6 @@ const UserProfilePage: FC = () => {
             </section>
             <section className="flex flex-col gap-2">
               <h2 className="m-0 text-lg font-semibold">My comments</h2>
-              {error && <p className="m-0 text-sm text-danger">{error}</p>}
               {!comments && <p className="m-0 text-sm text-muted">Loading…</p>}
               {comments?.length === 0 && (
                 <p className="m-0 text-sm text-muted">
@@ -190,7 +170,8 @@ const UserProfilePage: FC = () => {
                           <span
                             className={cn(
                               "rounded-full border px-1.5 text-[10px]",
-                              comment.status === "approved" &&
+                              (comment.status === "approved" ||
+                                comment.status === "completed") &&
                                 "border-success text-success",
                               comment.status === "pending" &&
                                 "border-warning text-warning",
@@ -199,32 +180,22 @@ const UserProfilePage: FC = () => {
                             )}
                           >
                             {STATUS_LABELS[comment.status]}
+                            {comment.rejectionReason &&
+                              ` · ${rejectionReasonLabels[comment.rejectionReason]}`}
                           </span>
                         </div>
                         <p className="m-0 line-clamp-3 text-sm whitespace-pre-line">
                           {comment.body}
                         </p>
+                        {comment.status === "rejected" &&
+                          comment.reviewedAt && (
+                            <p className="m-0 text-xs text-danger">
+                              This comment was rejected. It will be permanently
+                              deleted{" "}
+                              {formatDaysUntilDeletion(comment.reviewedAt)}.
+                            </p>
+                          )}
                       </div>
-                      <Button
-                        size="small"
-                        aria-label="Delete comment"
-                        variant={
-                          confirmingId === comment.id ? "danger" : "default"
-                        }
-                        className="shrink-0"
-                        onBlur={() => setConfirmingId(undefined)}
-                        onClick={() => {
-                          if (confirmingId !== comment.id) {
-                            setConfirmingId(comment.id);
-                            return;
-                          }
-                          setConfirmingId(undefined);
-                          deleteComment(comment.id);
-                        }}
-                      >
-                        <TrashIcon />
-                        {confirmingId === comment.id && "Confirm"}
-                      </Button>
                     </li>
                   ))}
                 </ul>
