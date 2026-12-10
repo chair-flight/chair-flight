@@ -22,6 +22,7 @@ export const BaseQuestionMultipleChoiceStory: Story = () => {
   const [selected, setSelected] = useState<string>();
   const [flagged, setFlagged] = useState(false);
   const [explanationOpen, setExplanationOpen] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(false);
   const [shuffles, setShuffles] = useState(0);
 
   return (
@@ -37,6 +38,10 @@ export const BaseQuestionMultipleChoiceStory: Story = () => {
           explanationButton={{
             active: explanationOpen,
             onClick: () => setExplanationOpen((previous) => !previous),
+          }}
+          commentsButton={{
+            active: commentsOpen,
+            onClick: () => setCommentsOpen((previous) => !previous),
           }}
           shuffleButton={{
             count: shuffles,
@@ -63,6 +68,7 @@ BaseQuestionMultipleChoiceStory.snippet = `<QuestionMultipleChoice
   title="QCJDM"
   flagButton={{ active: false, onClick: () => {} }}
   explanationButton={{ active: false, onClick: () => {} }}
+  commentsButton={{ active: false, onClick: () => {} }}
   shuffleButton={{ count: 0, onClick: () => {} }}
   question="What is lift?"
   options={[{ id: "a", text: "A force" }]}

@@ -10,4 +10,6 @@ const sql = postgres(url.href, { max: 1, onnotice: () => {} });
 await sql.file("src/database/mock-data/auth-users.sql");
 await sql.file("src/database/mock-data/auth-identities.sql");
 await sql.file("src/database/mock-data/profiles.sql");
+await sql.file("src/database/mock-data/question-comments.sql");
+await sql.file("src/database/mock-data/question-comment-reactions.sql");
 await sql.end();

@@ -128,7 +128,7 @@ export const AccountCard: FC = () => {
                 onClick={disclose.close}
               >
                 <UserIcon />
-                Profile
+                Profile and comments
               </Link>
               {user.role === "admin" && (
                 <Link

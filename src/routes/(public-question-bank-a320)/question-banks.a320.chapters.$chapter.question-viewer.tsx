@@ -18,6 +18,7 @@ import { useDisclose } from "../../libs/ui/hooks/use-disclose";
 import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { cn } from "../../libs/ui/utils/cn";
+import { QuestionCommentsPanel } from "../-components/question-comments-panel";
 import type { FC } from "react";
 import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
 import type { Annex } from "../../libs/ui/types/annex";
@@ -34,7 +35,9 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const annexDisclose = useDisclose();
   const questions = chapterData.visibleQuestions.map((item) => item.question);
-  const [currentTab, setCurrentTab] = useState<"info" | "navigation">();
+  const [currentTab, setCurrentTab] = useState<
+    "info" | "navigation" | "comments"
+  >();
   const [questionIndex, setQuestionIndex] = useState(() =>
     Math.max(
       questions.findIndex((question) => question.id === search.question),
@@ -72,7 +75,7 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
   const isOptionNavigationEnabled =
     currentTab !== "navigation" && !selectedOptionId && optionCount > 0;
 
-  const toggleTab = (tab: "info" | "navigation"): void => {
+  const toggleTab = (tab: "info" | "navigation" | "comments"): void => {
     setCurrentTab(currentTab === tab ? undefined : tab);
   };
 
@@ -211,6 +214,10 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
                 active: currentTab === "info",
                 onClick: () => toggleTab("info"),
               }}
+              commentsButton={{
+                active: currentTab === "comments",
+                onClick: () => toggleTab("comments"),
+              }}
               shuffleButton={{
                 count: shakes,
                 onClick: () =>
@@ -265,6 +272,13 @@ const Airbus320ChapterQuestionViewerPage: FC = () => {
                 />
               </>
             )}
+          </QuestionViewerBody.Aside>
+          <QuestionViewerBody.Aside tab="comments" title="Comments">
+            <QuestionCommentsPanel
+              key={question.id}
+              questionBank="a320"
+              questionId={question.id}
+            />
           </QuestionViewerBody.Aside>
           <QuestionViewerBody.Aside tab="navigation" title="Questions" compact>
             <QuestionNavigation

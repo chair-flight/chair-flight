@@ -140,7 +140,7 @@ const QuestionViewerBodyRoot = <T extends string>({
     >
       <div
         className={cn(
-          "min-w-0 p-2 min-[1280px]:p-4 max-lg:h-full lg:col-start-2",
+          "min-w-0 p-2 xl:p-4 max-lg:h-full lg:col-start-2",
           "min-h-0 overflow-y-auto overscroll-contain",
         )}
       >
@@ -164,7 +164,7 @@ const QuestionViewerBodyRoot = <T extends string>({
           <div
             className={cn(
               "h-full w-(--aside-width) overflow-y-auto overscroll-contain p-2",
-              "min-[1280px]:p-4",
+              "xl:p-4",
             )}
           >
             {panel}

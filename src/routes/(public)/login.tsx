@@ -89,7 +89,7 @@ const LoginPage: FC = () => {
         >
           <h1 className="m-0 text-2xl font-bold">Log in</h1>
           <p className="m-0 mb-2 text-sm text-muted">
-            An account is optional. We keep your name and email.
+            Log in to comment on questions. We keep your name and email.
           </p>
           {OAUTH_PROVIDERS.map((provider) => (
             <Button

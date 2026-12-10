@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as publicLoginRouteImport } from './routes/(public)/login'
 import { Route as adminAdminIndexRouteImport } from './routes/(admin)/admin.index'
 import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
+import { Route as adminAdminCommentsRouteImport } from './routes/(admin)/admin.comments'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
 import { Route as apiAuthCallbackRouteImport } from './routes/(api)/auth.callback'
 import { Route as apiAuthLoginRouteImport } from './routes/(api)/auth.login'
@@ -27,6 +28,7 @@ import { Route as publicQuestionBankAtplAQuestionBanksAtplARouteImport } from '.
 import { Route as publicQuestionBankB737QuestionBanksB737RouteImport } from './routes/(public-question-bank-b737)/question-banks.b737'
 import { Route as publicQuestionBankPplAQuestionBanksPplARouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a'
 import { Route as userUserProfileRouteImport } from './routes/(user)/user.profile'
+import { Route as apiApiCronDeleteRejectedCommentsRouteImport } from './routes/(api)/api.cron.delete-rejected-comments'
 import { Route as publicMarketingBlogIndexRouteImport } from './routes/(public)/_marketing.blog.index'
 import { Route as publicMarketingBlogPostIdRouteImport } from './routes/(public)/_marketing.blog.$postId'
 import { Route as publicQuestionBankA320QuestionBanksA320IndexRouteImport } from './routes/(public-question-bank-a320)/question-banks.a320.index'
@@ -101,6 +103,11 @@ const adminAdminIndexRoute = adminAdminIndexRouteImport.update({
 const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
   id: '/(admin)/admin/analytics',
   path: '/admin/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const adminAdminCommentsRoute = adminAdminCommentsRouteImport.update({
+  id: '/(admin)/admin/comments',
+  path: '/admin/comments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const adminAdminQuestionReviewRoute =
@@ -186,6 +193,12 @@ const userUserProfileRoute = userUserProfileRouteImport.update({
   path: '/user/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const apiApiCronDeleteRejectedCommentsRoute =
+  apiApiCronDeleteRejectedCommentsRouteImport.update({
+    id: '/(api)/api/cron/delete-rejected-comments',
+    path: '/api/cron/delete-rejected-comments',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const publicMarketingBlogIndexRoute =
   publicMarketingBlogIndexRouteImport.update({
     id: '/(public)/_marketing/blog/',
@@ -595,6 +608,7 @@ const publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewe
 export interface FileRoutesByFullPath {
   '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/admin/comments': typeof adminAdminCommentsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/auth/callback': typeof apiAuthCallbackRoute
   '/auth/login': typeof apiAuthLoginRoute
@@ -611,6 +625,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof adminAdminIndexRoute
   '/': typeof publicLandingIndexRoute
   '/question-banks/': typeof publicQuestionBanksIndexRoute
+  '/api/cron/delete-rejected-comments': typeof apiApiCronDeleteRejectedCommentsRoute
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
@@ -675,6 +690,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof publicLoginRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/admin/comments': typeof adminAdminCommentsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/auth/callback': typeof apiAuthCallbackRoute
   '/auth/login': typeof apiAuthLoginRoute
@@ -687,6 +703,7 @@ export interface FileRoutesByTo {
   '/admin': typeof adminAdminIndexRoute
   '/': typeof publicLandingIndexRoute
   '/question-banks': typeof publicQuestionBanksIndexRoute
+  '/api/cron/delete-rejected-comments': typeof apiApiCronDeleteRejectedCommentsRoute
   '/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
@@ -748,6 +765,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(public)/login': typeof publicLoginRoute
   '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
+  '/(admin)/admin/comments': typeof adminAdminCommentsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/(api)/auth/callback': typeof apiAuthCallbackRoute
   '/(api)/auth/login': typeof apiAuthLoginRoute
@@ -764,6 +782,7 @@ export interface FileRoutesById {
   '/(admin)/admin/': typeof adminAdminIndexRoute
   '/(public)/_landing/': typeof publicLandingIndexRoute
   '/(public)/question-banks/': typeof publicQuestionBanksIndexRoute
+  '/(api)/api/cron/delete-rejected-comments': typeof apiApiCronDeleteRejectedCommentsRoute
   '/(public)/_marketing/blog/$postId': typeof publicMarketingBlogPostIdRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/learning-objectives': typeof publicQuestionBankAtplAQuestionBanksAtplALearningObjectivesRoute
   '/(public-question-bank-ppl-a)/question-banks/ppl-a/learning-objectives': typeof publicQuestionBankPplAQuestionBanksPplALearningObjectivesRoute
@@ -830,6 +849,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/login'
     | '/admin/analytics'
+    | '/admin/comments'
     | '/admin/question-review'
     | '/auth/callback'
     | '/auth/login'
@@ -846,6 +866,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/'
     | '/question-banks/'
+    | '/api/cron/delete-rejected-comments'
     | '/blog/$postId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
@@ -910,6 +931,7 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/admin/analytics'
+    | '/admin/comments'
     | '/admin/question-review'
     | '/auth/callback'
     | '/auth/login'
@@ -922,6 +944,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/'
     | '/question-banks'
+    | '/api/cron/delete-rejected-comments'
     | '/blog/$postId'
     | '/question-banks/atpl-a/learning-objectives'
     | '/question-banks/ppl-a/learning-objectives'
@@ -982,6 +1005,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/(public)/login'
     | '/(admin)/admin/analytics'
+    | '/(admin)/admin/comments'
     | '/(admin)/admin/question-review'
     | '/(api)/auth/callback'
     | '/(api)/auth/login'
@@ -998,6 +1022,7 @@ export interface FileRouteTypes {
     | '/(admin)/admin/'
     | '/(public)/_landing/'
     | '/(public)/question-banks/'
+    | '/(api)/api/cron/delete-rejected-comments'
     | '/(public)/_marketing/blog/$postId'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a/learning-objectives'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a/learning-objectives'
@@ -1063,6 +1088,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   publicLoginRoute: typeof publicLoginRoute
   adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
+  adminAdminCommentsRoute: typeof adminAdminCommentsRoute
   adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
   apiAuthCallbackRoute: typeof apiAuthCallbackRoute
   apiAuthLoginRoute: typeof apiAuthLoginRoute
@@ -1079,6 +1105,7 @@ export interface RootRouteChildren {
   adminAdminIndexRoute: typeof adminAdminIndexRoute
   publicLandingIndexRoute: typeof publicLandingIndexRoute
   publicQuestionBanksIndexRoute: typeof publicQuestionBanksIndexRoute
+  apiApiCronDeleteRejectedCommentsRoute: typeof apiApiCronDeleteRejectedCommentsRoute
   publicMarketingBlogPostIdRoute: typeof publicMarketingBlogPostIdRoute
   userUserProfileDeleteRoute: typeof userUserProfileDeleteRoute
   publicMarketingBlogIndexRoute: typeof publicMarketingBlogIndexRoute
@@ -1106,6 +1133,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/analytics'
       fullPath: '/admin/analytics'
       preLoaderRoute: typeof adminAdminAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/admin/comments': {
+      id: '/(admin)/admin/comments'
+      path: '/admin/comments'
+      fullPath: '/admin/comments'
+      preLoaderRoute: typeof adminAdminCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(admin)/admin/question-review': {
@@ -1211,6 +1245,13 @@ declare module '@tanstack/react-router' {
       path: '/user/profile'
       fullPath: '/user/profile'
       preLoaderRoute: typeof userUserProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(api)/api/cron/delete-rejected-comments': {
+      id: '/(api)/api/cron/delete-rejected-comments'
+      path: '/api/cron/delete-rejected-comments'
+      fullPath: '/api/cron/delete-rejected-comments'
+      preLoaderRoute: typeof apiApiCronDeleteRejectedCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/_marketing/blog/': {
@@ -1951,6 +1992,7 @@ const publicQuestionBankPplAQuestionBanksPplARouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   publicLoginRoute: publicLoginRoute,
   adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
+  adminAdminCommentsRoute: adminAdminCommentsRoute,
   adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
   apiAuthCallbackRoute: apiAuthCallbackRoute,
   apiAuthLoginRoute: apiAuthLoginRoute,
@@ -1972,6 +2014,7 @@ const rootRouteChildren: RootRouteChildren = {
   adminAdminIndexRoute: adminAdminIndexRoute,
   publicLandingIndexRoute: publicLandingIndexRoute,
   publicQuestionBanksIndexRoute: publicQuestionBanksIndexRoute,
+  apiApiCronDeleteRejectedCommentsRoute: apiApiCronDeleteRejectedCommentsRoute,
   publicMarketingBlogPostIdRoute: publicMarketingBlogPostIdRoute,
   userUserProfileDeleteRoute: userUserProfileDeleteRoute,
   publicMarketingBlogIndexRoute: publicMarketingBlogIndexRoute,

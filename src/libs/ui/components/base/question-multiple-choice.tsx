@@ -1,6 +1,7 @@
 import { cn } from "../../utils/cn";
 import { CheckIcon } from "../icons/check-icon";
 import { CloseIcon } from "../icons/close-icon";
+import { CommentIcon } from "../icons/comment-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import { InfoModeIcon } from "../icons/info-mode-icon";
 import { RefreshIcon } from "../icons/refresh-icon";
@@ -12,6 +13,7 @@ import type { Annex } from "../../types/annex";
 export const QuestionMultipleChoice: FC<{
   title?: string;
   explanationButton?: { onClick: () => void; active?: boolean };
+  commentsButton?: { onClick: () => void; active?: boolean };
   flagButton?: { onClick: () => void; active?: boolean };
   shuffleButton?: { onClick: () => void; count: number };
   question: string;
@@ -31,6 +33,7 @@ export const QuestionMultipleChoice: FC<{
 }> = ({
   title,
   explanationButton,
+  commentsButton,
   flagButton,
   shuffleButton,
   question,
@@ -62,7 +65,11 @@ export const QuestionMultipleChoice: FC<{
             )}
           />
         )}
-        {(title || explanationButton || flagButton || shuffleButton) && (
+        {(title ||
+          explanationButton ||
+          commentsButton ||
+          flagButton ||
+          shuffleButton) && (
           <div className="mb-1 flex min-h-6 items-center justify-between gap-2">
             <div className="font-mono text-[10px] leading-none text-ink">
               {title}
@@ -79,6 +86,19 @@ export const QuestionMultipleChoice: FC<{
                   onClick={explanationButton.onClick}
                 >
                   <InfoModeIcon />
+                </ButtonIcon>
+              )}
+              {commentsButton && (
+                <ButtonIcon
+                  label="Comments"
+                  aria-pressed={commentsButton.active}
+                  className={cn(
+                    commentsButton.active &&
+                      "[&_path]:fill-accent [&_path]:stroke-accent",
+                  )}
+                  onClick={commentsButton.onClick}
+                >
+                  <CommentIcon />
                 </ButtonIcon>
               )}
               {shuffleButton && (

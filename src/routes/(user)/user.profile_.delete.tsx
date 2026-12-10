@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { z } from "zod/mini";
 import { deleteAccount } from "../../libs/data/user-profile/delete-account";
 import { Button } from "../../libs/ui/components/base/button";
 import { Input } from "../../libs/ui/components/base/input";
@@ -16,8 +17,9 @@ import type { FC } from "react";
 
 const deleteMyAccount = createServerFn({ method: "POST" })
   .middleware([signedInMiddleware])
-  .handler(async ({ context }) => {
-    await deleteAccount(context.user.id);
+  .validator(z.object({ comments: z.enum(["anonymize", "delete"]) }))
+  .handler(async ({ data, context }) => {
+    await deleteAccount(context.user.id, data.comments);
     await getRequestAuth()
       .signOut({ scope: "local" })
       .catch(() => undefined);
@@ -27,6 +29,9 @@ const deleteMyAccount = createServerFn({ method: "POST" })
 const DeleteAccountPage: FC = () => {
   const navigate = useNavigate();
   const { user, reload } = useCurrentUser();
+  const [deleteMode, setDeleteMode] = useState<"anonymize" | "delete">(
+    "anonymize",
+  );
   const [confirmTag, setConfirmTag] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string>();
@@ -35,7 +40,7 @@ const DeleteAccountPage: FC = () => {
     setDeleting(true);
     setError(undefined);
     try {
-      await deleteMyAccount();
+      await deleteMyAccount({ data: { comments: deleteMode } });
     } catch {
       setError("Could not delete your account.");
       setDeleting(false);
@@ -74,8 +79,36 @@ const DeleteAccountPage: FC = () => {
           >
             <h1 className="m-0 text-lg font-semibold">Delete account</h1>
             <p className="m-0 text-sm text-muted">
-              This removes your account, tag, email and avatar for good.
+              This removes your account, tag, email and avatar for good. Your
+              comments that are awaiting review or were rejected are always
+              deleted. Choose what happens to your published comments:
             </p>
+            <label className="flex cursor-pointer items-start gap-2 text-sm">
+              <input
+                type="radio"
+                name="delete-mode"
+                className="mt-1"
+                checked={deleteMode === "anonymize"}
+                onChange={() => setDeleteMode("anonymize")}
+              />
+              <span>
+                <strong>Anonymize them.</strong> They stay visible to help
+                others, shown as [deleted] with no link to you.
+              </span>
+            </label>
+            <label className="flex cursor-pointer items-start gap-2 text-sm">
+              <input
+                type="radio"
+                name="delete-mode"
+                className="mt-1"
+                checked={deleteMode === "delete"}
+                onChange={() => setDeleteMode("delete")}
+              />
+              <span>
+                <strong>Delete them.</strong> Comments with replies from others
+                keep their place in the thread as [deleted].
+              </span>
+            </label>
             <Input
               label={`Type ${user.username} to confirm`}
               value={confirmTag}
