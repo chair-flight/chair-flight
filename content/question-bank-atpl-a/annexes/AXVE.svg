@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1016" width="600" height="1016" class="jeppesen-chart" data-icao="EGPD" data-iata="ABZ" data-procedure="Radar Minimum Altitudes" data-index="10-1R">
 <title>Jeppesen EGPD/ABZ Aberdeen, UK &#8212; Radar Minimum Altitudes (10-1R)</title>
-<desc>High-fidelity native vector SVG recreation of Jeppesen Terminal Radar Minimum Altitudes Chart 10-1R for Aberdeen/Dyce (EGPD/ABZ), with semantic CSS classes.</desc>
+<desc>Aberdeen/Dyce radar minimum altitude sectors, range rings and loss of communication procedures. Training chart dated 18 August 2017.</desc>
 <defs>
 <style><![CDATA[
 .jeppesen-chart{font-family:"Helvetica Neue","Arial Narrow","Liberation Sans",Arial,Helvetica,sans-serif;fill:#111;background:#fff}
 .jeppesen-chart text{user-select:text}
 .t-cond{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation,.jeppesen-chart-mora,.jeppesen-chart-moca,.jeppesen-chart-airway,.jeppesen-chart-airspace,.jeppesen-chart-hotspot{transition:opacity .15s ease}
-.jeppesen-chart-mora{font-weight:500}
-.jeppesen-chart-hotspot text,.jeppesen-chart-hotspot circle,.jeppesen-chart-hotspot rect{stroke:#c62828}
-.jeppesen-chart-speed-warning{fill:#b71c1c}
-.jeppesen-chart-contour{fill:none;stroke:#d2b494;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
-.jeppesen-chart-contour-label{fill:#a8825e;font-size:7.2px}
 .jeppesen-chart-spot-elevation text{font-size:9px;font-weight:500;fill:#111}
 .jeppesen-chart-highest-elevation text{font-size:10.2px;font-weight:700;fill:#111}
 .jeppesen-chart-note-badge circle{fill:#111}
@@ -20,47 +14,6 @@
 .jeppesen-chart-graticule text,.jeppesen-chart-scale-bar text{font-size:7.8px;fill:#111}
 .jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}
 ]]></style>
-<pattern id="loc-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
-<line x1="0" y1="0" x2="0" y2="3.2" stroke="#222" stroke-width="1.35"/>
-</pattern>
-<pattern id="ndb-cone-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<line x1="0" y1="0" x2="0" y2="2.4" stroke="#444" stroke-width="1.15"/>
-</pattern>
-<radialGradient id="peak-tint" cx="50%" cy="50%" r="50%">
-<stop offset="0%" stop-color="#f2d69f" stop-opacity=".42"/>
-<stop offset="60%" stop-color="#f5e3be" stop-opacity=".18"/>
-<stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-</radialGradient>
-<g id="sym-wp"><path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
-<g id="sym-wp-c"><path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#111" stroke="#111" stroke-width="1.1"/></g>
-<g id="sym-wp-fo"><circle r="9.5" fill="none" stroke="#111" stroke-width="1.1"/><path d="M0,-8.5L2.1,-2.1L8.5,0L2.1,2.1L0,8.5L-2.1,2.1L-8.5,0L-2.1,-2.1Z" fill="#fff" stroke="#111" stroke-width="1.1"/></g>
-<g id="sym-wp-sm"><path d="M0,-4.5L1.1,-1.1L4.5,0L1.1,1.1L0,4.5L-1.1,1.1L-4.5,0L-1.1,-1.1Z" fill="#fff" stroke="#111" stroke-width=".85"/></g>
-<g id="sym-fix"><polygon points="0,-5.8 5,3.9 -5,3.9" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
-<g id="sym-fix-c"><polygon points="0,-5.8 5,3.9 -5,3.9" fill="#111" stroke="#111" stroke-width="1.1"/></g>
-<g id="sym-vor-hex">
-<rect x="-7.5" y="-6.5" width="15" height="13" fill="#fff" stroke="#111" stroke-width="1.15"/>
-<polygon points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" fill="#fff" stroke="#111" stroke-width="1.15"/>
-<circle r="1.7" fill="#111"/>
-</g>
-<g id="sym-vor-only">
-<polygon points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" fill="#fff" stroke="#111" stroke-width="1.15"/>
-<circle r="1.7" fill="#111"/>
-</g>
-<g id="sym-ndb">
-<circle r="12.6" fill="#fff" stroke="none"/>
-<circle r="6.3" fill="#fff" stroke="#111" stroke-width=".9"/>
-<circle r="8.3" fill="none" stroke="#111" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="0.1,2.9"/>
-<circle r="10.2" fill="none" stroke="#111" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="0.1,2.85" transform="rotate(8)"/>
-<circle r="12" fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0.1,2.8" transform="rotate(4)"/>
-</g>
-<circle id="sym-spot" r="2" fill="#111"/>
-<g id="sym-obs-u"><path d="M-3.8,6L0,-6L3.8,6" fill="none" stroke="#111" stroke-width="1"/><circle cy="3.8" r="1.1" fill="#111"/></g>
-<g id="sym-obs-l"><path d="M-3.8,6L0,-6L3.8,6" fill="none" stroke="#111" stroke-width="1"/><circle cy="3.8" r="1.1" fill="#111"/><path d="M0,-9.5V-7.2M-3.2,-8.2L-1.6,-6.8M3.2,-8.2L1.6,-6.8" fill="none" stroke="#111" stroke-width=".8"/></g>
-<g id="sym-obs-t"><path d="M-2.6,2L0,-11L2.6,2M-1.5,-4.3H1.5M-2,-1.1H2" fill="none" stroke="#111" stroke-width=".85"/><circle cy="1.8" r="1.2" fill="#111"/><path d="M-4.5,-.4A5,4 0 1,0 4.5,-.4" fill="none" stroke="#111" stroke-width=".85"/><path d="M-6.5,-1.3A7.2,5.5 0 1,0 6.5,-1.3" fill="none" stroke="#111" stroke-width=".65" stroke-dasharray="3,2"/></g>
-<g id="sym-mc"><rect x="-6" y="-6" width="12" height="12" fill="#fff"/><path d="M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z" fill="#111"/><circle r="1" fill="#fff"/></g>
-<marker id="arr-s" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6" orient="auto"><path d="M0,1L10,4L0,7L2.2,4Z" fill="#111"/></marker>
-<marker id="arr-t" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.2" markerHeight="5" orient="auto"><path d="M0,1.2L10,4L0,6.8L2.5,4Z" fill="#111"/></marker>
-<marker id="arr-l" viewBox="0 0 12 8" refX="11" refY="4" markerWidth="11" markerHeight="7.5" orient="auto"><path d="M0,.8L12,4L0,7.2L2.8,4Z" fill="#111"/></marker>
 <clipPath id="plan-clip"><rect x="43" y="127" width="531" height="579"/></clipPath>
 </defs>
 <rect width="600" height="1016" fill="#fff" class="jeppesen-chart-bg"/>
@@ -170,7 +123,7 @@
 <g class="jeppesen-chart-airspace jeppesen-chart-rma-boundaries" fill="none" stroke="#111" stroke-width="3.15" stroke-linejoin="round" stroke-linecap="round">
 <path d="M145.5,376A149.4,149.4 0 0,1 428.1,279L493.8,470.3A149.4,149.4 0 0,1 211.2,567.3Z" data-boundary="rma-outer"/>
 <line x1="170.7" y1="233.5" x2="346.7" y2="668.1" data-boundary="west-divider"/>
-<path d="M192.5,513A214.5,214.5 0 0,0 293.2,536.1" data-boundary="d14.5-arc"/>
+<path d="M195.1,520.9A214.5,214.5 0 0,0 294.2,540.4" data-boundary="d14.5-arc"/>
 <path d="M226.5,294.2L298,265.3L324.6,393.2L296.6,404.6Z" data-boundary="north-1700"/>
 <line x1="257.2" y1="181.1" x2="274.6" y2="274.8" data-boundary="r-352"/>
 <path d="M316.8,453.8L348,441.5L409.2,547.2L340.6,574.1Z" data-boundary="south-1700"/>
@@ -179,7 +132,7 @@
 <!-- Radial & DME Labels -->
 <g class="jeppesen-chart-radial-labels" fill="#111" font-size="9.6" font-weight="700" text-anchor="middle">
 <text x="267.5" y="206.5" transform="rotate(79.5 267.5 206.5)">R-352</text>
-<text x="243.5" y="528" transform="rotate(15 243.5 528)">D14.5</text>
+<text x="240" y="529" transform="rotate(15 240 529)">D14.5</text>
 <text x="445.5" y="596" transform="rotate(61 445.5 596)">R-155</text>
 </g>
 <!-- Radar Minimum Altitude Values (MORA / Minimum Radar Altitudes) -->
@@ -205,9 +158,9 @@
 <text x="305.5" y="425.2" font-size="10.8" font-family="Georgia,'Times New Roman',serif" letter-spacing=".4" fill="#111" text-anchor="end">Aberdeen</text>
 </g>
 <!-- ABERDEEN VOR/DME (ADN) Compass Rose & Callout Box -->
-<g class="jeppesen-chart-vor" data-navaid="ADN" transform="translate(289.4,321.6)"><circle r="17.4" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.4" fill="none" stroke="#111" stroke-width="1.3"/><path d="M-0.8,-11.4L-1.2,-17.4M11.4,-0.8L17.4,-1.2M0.8,11.4L1.2,17.4M-11.4,0.8L-17.4,1.2" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5,-10.2L7.7,-15.6M9.5,-6.3L14.5,-9.7M10.2,5L15.6,7.7M6.3,9.5L9.7,14.5M-5,10.2L-7.7,15.6M-9.5,6.3L-14.5,9.7M-10.2,-5L-15.6,-7.7M-6.3,-9.5L-9.7,-14.5" fill="none" stroke="#111" stroke-width="1"/><circle r="2.1" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
+<g class="jeppesen-chart-vor" data-navaid="ADN" transform="translate(286.5,325.7)"><circle r="17.4" fill="#fff" stroke="#111" stroke-width="1.45"/><circle r="11.4" fill="none" stroke="#111" stroke-width="1.3"/><path d="M-0.8,-11.4L-1.2,-17.4M11.4,-0.8L17.4,-1.2M0.8,11.4L1.2,17.4M-11.4,0.8L-17.4,1.2" fill="none" stroke="#111" stroke-width="1.45"/><path d="M5,-10.2L7.7,-15.6M9.5,-6.3L14.5,-9.7M10.2,5L15.6,7.7M6.3,9.5L9.7,14.5M-5,10.2L-7.7,15.6M-9.5,6.3L-14.5,9.7M-10.2,-5L-15.6,-7.7M-6.3,-9.5L-9.7,-14.5" fill="none" stroke="#111" stroke-width="1"/><circle r="2.1" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
 <g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="ADN">
-<polygon points="438,275.2 306.6,316.5 438,278.8" fill="#111" stroke="none"/>
+<polygon points="438,275.2 303.4,321 438,278.8" fill="#111" stroke="none"/>
 <rect x="438" y="263" width="128" height="29" rx="3.5" fill="#fff" stroke="none"/>
 <path d="M474.5,263H441.5A3.5,3.5 0 0,0 438,266.5V288.5A3.5,3.5 0 0,0 441.5,292H562.5A3.5,3.5 0 0,0 566,288.5V266.5A3.5,3.5 0 0,0 562.5,263H529.5" fill="none" stroke="#111" stroke-width="1.25"/>
 <text x="502" y="266.2" font-size="9.4" font-weight="600" fill="#111" text-anchor="middle">ABERDEEN</text>
@@ -229,8 +182,8 @@
 <g class="jeppesen-chart-spot-elevation jeppesen-chart-highest-elevation" data-elevation="2554">
 <circle cx="55.8" cy="646.0" r="2.2" fill="#111"/>
 <text x="60.5" y="641.8" font-size="10.4" font-weight="700" fill="#111">2554&#8242;</text>
-<g transform="translate(70.5,657.0) rotate(-17)">
-<polygon points="0,-10.5 -5.8,4.2 -1.6,2.2 -1.6,10.5 1.6,10.5 1.6,2.2 5.8,4.2" fill="#111" stroke="none"/>
+<g transform="translate(70,657) rotate(-17)">
+<polygon points="0,-9 -5.3,4 -1.9,3 -1.9,8 1.9,8 1.9,3 5.3,4" fill="#111" stroke="none"/>
 </g>
 </g>
 </g>
@@ -244,11 +197,11 @@
 <text x="53.5" y="731.8">The minimum altitude to be allocated by the approach surveillance controller will be either</text>
 <text x="53.5" y="743.8">the Minimum Sector Altitude or 1000&#8242; above any fixed obstacles:</text>
 <text x="53.5" y="755.8">- within 5 NM</text>
-<g class="jeppesen-chart-note-badge" transform="translate(126.5,752.3)"><circle r="5.3" fill="#111"/><text y=".4" fill="#fff" font-size="7.8" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text></g>
-<text x="137.5" y="755.8">of the aircraft and</text>
+<g class="jeppesen-chart-note-badge" transform="translate(111,752.3)"><circle r="5.3" fill="#111"/><text y=".4" fill="#fff" font-size="7.8" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text></g>
+<text x="121" y="755.8">of the aircraft and</text>
 <text x="53.5" y="767.8">- within the sector 15 NM</text>
-<g class="jeppesen-chart-note-badge" transform="translate(191.5,764.3)"><circle r="5.3" fill="#111"/><text y=".4" fill="#fff" font-size="7.8" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text></g>
-<text x="202.5" y="767.8">ahead of and within 20&#176; either side of the aircraft&#8217;s track.</text>
+<g class="jeppesen-chart-note-badge" transform="translate(181,764.3)"><circle r="5.3" fill="#111"/><text y=".4" fill="#fff" font-size="7.8" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text></g>
+<text x="191" y="767.8">ahead of and within 20&#176; either side of the aircraft&#8217;s track.</text>
 <text x="53.5" y="783.8">3 NM</text>
 <g class="jeppesen-chart-note-badge" transform="translate(86.5,780.3)"><circle r="5.3" fill="#111"/><text y=".4" fill="#fff" font-size="7.8" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text></g>
 <text x="97.5" y="783.8">or 10 NM</text>
@@ -286,5 +239,9 @@
 <g class="jeppesen-chart-footer" font-size="8.6" font-weight="600" fill="#111">
 <text x="43" y="949.5">NOT FOR NAVIGATIONAL USE.</text>
 <text x="574" y="949.5" text-anchor="end">&#169; JEPPESEN, 2006, 2016. ALL RIGHTS RESERVED.</text>
+</g>
+<g font-size="8.5" font-style="italic">
+<text x="21" y="981">Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE.</text>
+<text x="21" y="992">&#169; Jeppesen Sanderson, Inc. 2022</text>
 </g>
 </svg>
