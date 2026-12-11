@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getSupabaseAnalytics } from "../../libs/providers/supabase-db-analytics";
-import type { AnalyticsEvent } from "../../libs/schemas/analytics/analytics-event";
+import { getSupabaseAnalytics } from "../../../libs/providers/supabase-db-analytics";
+import type { AnalyticsEvent } from "../../../libs/schemas/analytics/analytics-event";
 
 const recordAnalyticsEventServerFn = createServerFn({ method: "POST" })
   .validator((data: AnalyticsEvent) => data)

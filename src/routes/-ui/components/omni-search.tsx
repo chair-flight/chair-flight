@@ -2,15 +2,15 @@ import { useMatches, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod/mini";
-import { searchContentIndex } from "../../libs/core/search/search-content-index";
-import { getContentSearchIndex } from "../../libs/providers/content-search-index";
-import { questionBankNameSchema } from "../../libs/schemas/question-bank-raw/question-bank-name";
-import { Modal } from "../../libs/ui/components/base/modal";
-import { OmniSearchDialog } from "../../libs/ui/components/base/omni-search-dialog";
-import { useDisclose } from "../../libs/ui/hooks/use-disclose";
-import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
-import { cn } from "../../libs/ui/utils/cn";
-import { GLOBAL_EVENTS } from "../../libs/ui/utils/global-events";
+import { searchContentIndex } from "../../../libs/core/search/search-content-index";
+import { getContentSearchIndex } from "../../../libs/providers/content-search-index";
+import { questionBankNameSchema } from "../../../libs/schemas/question-bank-raw/question-bank-name";
+import { Modal } from "../../../libs/ui/components/base/modal";
+import { OmniSearchDialog } from "../../../libs/ui/components/base/omni-search-dialog";
+import { useDisclose } from "../../../libs/ui/hooks/use-disclose";
+import { useKeyboardShortcuts } from "../../../libs/ui/hooks/use-keyboard-shortcuts";
+import { cn } from "../../../libs/ui/utils/cn";
+import { GLOBAL_EVENTS } from "../../../libs/ui/utils/global-events";
 import type { FC, MouseEvent } from "react";
 
 const SCOPE_LABELS = {

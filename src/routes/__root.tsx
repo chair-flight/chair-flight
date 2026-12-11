@@ -14,9 +14,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "../libs/ui/components/base/toaster";
 import { THEME_SCRIPT } from "../libs/ui/utils/theme";
-import { OmniSearch } from "./-components/omni-search";
-import { NotFoundPage } from "./-error-pages/404";
-import { ErrorPage } from "./-error-pages/500";
+import { OmniSearch } from "./-ui/components/omni-search";
+import { NotFoundPage } from "./-ui/error-pages/404";
+import { ErrorPage } from "./-ui/error-pages/500";
 import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 

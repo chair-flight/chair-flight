@@ -1,6 +1,6 @@
-import { PageBackground } from "../../libs/ui/components/base/page-background";
-import { PageContainer } from "../../libs/ui/components/base/page-container";
-import { PageMain } from "../../libs/ui/components/base/page-main";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import type { FC } from "react";
 

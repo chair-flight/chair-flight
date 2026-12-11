@@ -15,7 +15,7 @@ import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts
 import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { useUserState } from "../../libs/ui/hooks/use-user-state";
 import { selectTestExam } from "../../libs/ui/user-state/select-test-exam";
-import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
+import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
 import type { FC } from "react";
 import type { Annex } from "../../libs/ui/types/annex";
 
