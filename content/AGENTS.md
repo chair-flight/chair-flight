@@ -201,7 +201,7 @@ E(LO) 2 has two independent charts. AASQ combines the seven western scans in ATA
 - {airway: T256, via: [NORBO, NGY, OSMEG, RIPNO, DCS]}
 ```
 
-Render each chart once. Questions share the resulting unannotated SVGs.
+Render each chart once into its single annex SVG. Question-specific marks go in the question's annex `annotations`, never in the blueprint.
 
 ```sh
 node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/enr-elo-2-britain-and-ireland.yaml content/question-bank-atpl-a/annexes/AASQ.svg
