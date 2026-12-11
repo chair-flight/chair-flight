@@ -1,0 +1,1516 @@
+page: {"viewBox": "0 0 1000 812", "width": "1000", "height": "812", "class": "jeppesen-chart", "data-annex": "ADKV", "data-chart": "E(LO) 13"}
+title: "E(LO) 13 — Corsica, Elba and Tuscany"
+description: "Historical en-route training reconstruction. Not for navigation. Geography adapted from Natural Earth."
+fixes:
+  KERIT: [108, 69]
+  TORTU: [218, 55]
+  MEGER: [282, 80]
+  AKUTI: [210, 122]
+  NIRDO: [56, 149]
+  SODRI: [34, 203]
+  GUNPI: [285, 160]
+  EVIRI: [252, 196]
+  NORKA: [161, 232]
+  SUDAS: [195, 240]
+  MILNO: [288, 260]
+  GIRAG: [415, 224]
+  ALISO: [406, 252]
+  DOBIM: [452, 242]
+  CAPCO: [396, 286]
+  MIRSA: [450, 296]
+  CALNO: [28, 291]
+  SOUKA: [160, 258]
+  GORIT: [76, 326]
+  ILROU: [156, 336]
+  RECIF: [186, 316]
+  RATAP: [252, 332]
+  MOULE: [448, 379]
+  XOPTA: [484, 372]
+  KONER: [392, 12]
+  BAKRO: [496, 145]
+  NORNI: [524, 108]
+  GOVGO: [634, 154]
+  ASVOL: [668, 155]
+  MAREL: [726, 113]
+  IBRID: [962, 32]
+  UPADU: [751, 353]
+  ELKAP: [722, 364]
+  ROSKI: [838, 370]
+  BAMVU: [826, 428]
+  BREMO: [392, 496]
+  BEBEV: [42, 535]
+  LIBLO: [161, 526]
+  OBOBO: [36, 680]
+  ASKAG: [440, 725]
+  NEMIT: [602, 488]
+  KISTO: [640, 502]
+  PODOX: [700, 526]
+  NEMBO: [762, 522]
+  GILIO: [808, 491]
+  ROTIR: [764, 550]
+  DEDOM: [654, 596]
+  VELAD: [756, 624]
+  MEDAL: [946, 626]
+  IBROS: [533, 725]
+  GISPA: [937, 726]
+  BTA: [362, 396]
+  ELB: [645, 356]
+  AJO: [136, 720]
+  CV: [152, 392]
+  BP: [378, 460]
+drawing:
+  - draw: definitions
+    children:
+      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-4", "chart-css-5", "chart-css-6", "chart-css-7", "chart-css-8", "chart-css-9", "chart-css-10", "chart-css-11", "chart-css-12", "chart-css-13", "chart-css-14", "chart-css-15", "chart-css-360", "chart-css-361", "chart-css-362", "chart-css-363", "chart-css-364", "chart-css-365", "chart-css-366", "chart-css-367", "chart-css-368", "chart-css-369", "chart-css-370"]}
+      - {style: ["chart-css-399", "chart-css-400", "chart-css-401", "chart-css-402", "chart-css-403", "chart-css-404", "chart-css-405", "chart-css-406", "chart-css-407", "chart-css-408", "chart-css-409"]}
+      - draw: pattern
+        geometry: {"id": "sua-fringe", "width": "4.4", "height": "4.4", "patternUnits": "userSpaceOnUse", "patternTransform": "rotate(42)"}
+        children:
+          - {draw: enroute-line-15, geometry: {"x1": "0", "y1": "0", "x2": "0", "y2": "4.4", "stroke": "#8c4a40"}}
+      - draw: clip
+        geometry: {"id": "chart-clip"}
+        children:
+          - {draw: area-13, geometry: {"points": "17,0 1000,0 1000,767 23,773"}}
+      - draw: group
+        geometry: {"id": "sym-fix-o"}
+        children:
+          - {draw: enroute-area-3, geometry: {"points": "0,-5.4 4.8,3.6 -4.8,3.6", "fill": "#fff", "stroke": "#111"}}
+      - draw: group
+        geometry: {"id": "sym-fix-g"}
+        children:
+          - {draw: enroute-area-3, geometry: {"points": "0,-5.4 4.8,3.6 -4.8,3.6", "fill": "#8e969c", "stroke": "#111"}}
+      - draw: group
+        geometry: {"id": "sym-wp-o"}
+        children:
+          - {draw: enroute-curve-34, geometry: {"d": "M0,-7.4L1.7,-1.7L7.4,0L1.7,1.7L0,7.4L-1.7,1.7L-7.4,0L-1.7,-1.7Z", "fill": "#fff", "stroke": "#111"}}
+      - draw: group
+        geometry: {"id": "sym-wp-g"}
+        children:
+          - {draw: enroute-curve-34, geometry: {"d": "M0,-7.4L1.7,-1.7L7.4,0L1.7,1.7L0,7.4L-1.7,1.7L-7.4,0L-1.7,-1.7Z", "fill": "#8e969c", "stroke": "#111"}}
+      - draw: group
+        geometry: {"id": "sym-vortac-c"}
+        children:
+          - {draw: enroute-curve-54, geometry: {"d": "M-7,-3L-4.8,-6.8L-1.6,-5H1.6L4.8,-6.8L7,-3L4.2,-1.3L2.3,1.9V5.8H-2.3V1.9L-4.2,-1.3Z", "fill": "#555", "stroke": "#171717"}}
+          - {draw: circle-4, geometry: {"r": "1.1", "fill": "#fff"}}
+      - draw: group
+        geometry: {"id": "sym-vordme-c"}
+        children:
+          - {draw: enroute-rectangle-21, geometry: {"x": "-6.6", "y": "-5.6", "width": "13.2", "height": "11.2", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-area-7, geometry: {"points": "-6.4,0 -3.2,-5.4 3.2,-5.4 6.4,0 3.2,5.4 -3.2,5.4", "fill": "#8e969c", "stroke": "#111"}}
+          - {draw: enroute-circle-14, geometry: {"r": "1.4", "fill": "#fff", "stroke": "#111"}}
+      - draw: marker
+        geometry: {"id": "arr-ajo", "viewBox": "0 0 10 8", "refX": "8.5", "refY": "4", "markerWidth": "6", "markerHeight": "4.8", "orient": "auto"}
+        children:
+          - {draw: curve-11, geometry: {"d": "M0,1L10,4L0,7L2.4,4Z", "fill": "#111"}}
+  - {draw: rectangle-2, geometry: {"x": "0", "y": "0", "width": "1000", "height": "812", "fill": "#fff"}}
+  - draw: group
+    geometry: {"id": "geography", "clip-path": "url(#chart-clip)"}
+    children:
+      - {"draw": "enroute-water", "geometry": {"d": "M17,0H1000V770H17Z"}}
+      - {"draw": "enroute-land", "geometry": {"d": "M626.4,23.5 629,30.5 638.8,36.5 643,42.2 661.8,72 685.3,127 688.5,136 689.8,145.1 690.1,162.8 691.1,172.1 693.5,179.7 691.3,185.1 690,194.4 689.9,203.6 690.9,208.9 683.8,232.3 679.4,239.9 671.6,245.9 678,268 683.7,275.1 692.3,271.8 690.1,265.4 703.6,262 718.6,263.9 733.4,269.4 754.4,281.6 758.3,285 761.1,289.6 762.5,295.6 761.5,298.3 759.7,300 758.7,302.9 758.3,321 755.3,327.7 747.9,333.5 796.4,355.4 812.4,365.8 821.1,376.6 826.5,381.3 831.1,400.1 845.6,410.4 853,417.4 853.9,426 859,428.9 864.5,444.6 868.4,450.9 871,450.8 874.5,449.2 877.5,449.1 879.8,457.1 886.1,468.6 886.7,475.7 886.5,486.2 883.7,496.3 878.9,503.2 872.1,503 863.2,499 859,500.2 855.2,505.6 855.1,510.5 857.4,517.4 861.1,522.7 869.7,526.5 873.7,532.4 876.2,534.9 878.9,533.8 881.9,534 884.8,535.6 885.5,530 890.1,523.4 891.2,516.7 893.3,513.5 898.3,512.5 908,513.8 930.7,524.5 939.6,525.3 937.3,522.2 944.1,522.9 950.1,526.2 950,529.4 957.6,532.8 978.6,546.3 993.9,552.1 1000,557.6 1000,0 622,0ZM658,310.6 660.3,307.6 658.9,303.1 656.6,299 654,296 651,294.6 647.2,296.2 644.7,300.7 641.3,311.5 634.1,317.3 633,321.2 630.7,322 626.3,321.6 623.1,318.8 624.6,312.6 613.2,311.8 608,310.5 607.9,314.3 603.8,316.8 605.5,317.6 605.9,320.3 598.6,320.1 593.2,319.1 582.8,312.7 579.6,311.5 573.1,311.5 565.4,313.1 558.8,317.1 555.5,324.3 557,336 562.4,342.7 569.2,345.9 594.3,349.1 596,349.1 597.5,346.6 599.3,340.1 605.3,346.2 617.4,340.8 620,348.3 623.7,339.2 627.6,339.5 631.6,343.9 635.5,346.8 640.6,359.1 644.2,361.3 649.6,362 650.9,366 655.6,360.7 654.1,352.5 648.9,344.8 643.1,341.6 648.7,339.7 652.8,336.9 655.9,332.3 658,325.2 656.2,320 656.5,314.9ZM796.3,519.1 792.4,516.4 790.2,518.5 790.3,523.9 785.8,527 788.8,532.6 800.1,546.1 804.5,549.3 809.6,544.6 806.5,540 805.9,534.4 801.7,524.5ZM357.2,363.4 363.1,376.4 363.1,375.9 364.7,376.1ZM480.6,197.6 474.2,190 468.4,193 461.2,208.8 466.1,218.2 472.7,218.6 478.7,212 482.7,204.1ZM612.1,520.4 611.2,527.6 617,530 617.9,522.7 615.1,517.8ZM551,405.6 548.9,397.2 547.4,397.3 545.2,403 542.2,406.3 539,407.3 538.3,410.3 540.8,413.1 544.8,415 549.1,415.5 552,413.8 552.9,410.9 552.9,409.1ZM329.2,770 330.9,737.4 329,707.6 332.4,677.8 332.9,662.4 334.8,658.6 339.6,654.2 361.6,624.3 366.6,614.2 370.1,609 378.6,601.7 380.9,598 383.4,583.7 381.4,573.2 385,519.6 383.9,510.9 378.6,493.5 377.4,484.4 378.8,469.6 382.3,458.3 378.7,448.7 378,435.6 379.3,410.5 378.2,402.1 375.5,394.2 367,379.6 372.6,394.3 373.3,400.7 365.1,396 362.7,393.7 360.9,390 359.2,383.5 356.8,381.2 358.4,377.8 358.5,375.6 357.1,369.1 355.1,368.3 353,366 353.2,364 355.4,360.6 356,336.6 367,297.2 367.8,284.2 363,244.2 364.6,236.2 361.3,231.5 360,226.3 360.6,221.7 363.3,218.5 363.3,215.3 357.5,211.2 354.8,208.5 351,202.1 345.4,204 332.9,202.7 327.8,205.6 326.2,211.1 326.5,218.8 328.3,225.8 331.3,229.7 329.8,235 331,238.6 321.6,248.4 320.3,252.5 320.2,256.2 322.1,260.5 322,264.3 313.4,275.5 322.1,290.1 323.6,297.9 320.9,305.9 323.6,315.7 318.7,327.8 307.3,346.3 305.2,346 302.6,337.3 299.3,330.6 297.3,328.2 291,323.7 275.3,317.3 272.5,317.3 269.3,315.9 262,315.2 254.8,315.7 251.4,318 234.3,335.3 233.1,343.6 223.3,347.8 188.8,351.6 169.1,360 157.6,359.4 159.7,362.6 157.9,368.7 155,374.1 151.3,378 146.4,379.1 142.9,377.1 140.3,373.7 137,371.8 131.9,374.2 130.9,369.5 127.7,367.8 127.6,371 129.6,375.5 127.6,384.8 129.3,389 123.4,390 118,391.9 113.9,396.4 110.3,408.8 111,410.2 114.8,411.1 116.2,412.8 114.7,416.1 111.2,421.2 110.3,430.6 107.5,433.2 97.6,433.6 93.9,438.6 92.6,441.4 92.1,445 90.9,446.8 87.2,444 85.1,446.8 82.2,448.3 79.2,448 76.6,445.5 75.6,449.5 75.6,454.5 76.6,459.3 78.3,463.2 75.9,466.2 88.2,462.3 94.7,462.5 101.3,469.1 91.9,473.8 90.3,475.2 90.7,478.4 91.8,480.4 93.6,480.8 98,477.3 99.3,479.2 100.8,483.9 112,491.1 117,496.1 116.6,499.5 114.4,499.4 109.4,502.2 105.1,503.7 92.6,504.7 84.9,508.7 76.8,507.4 73.6,507.9 72.1,511.8 74.3,513.7 78.3,515.6 80.8,518.4 78.1,523 81.7,525.3 82.8,529.7 81.3,533.7 77.6,534.8 77.5,537.8 86.1,538.8 86,542 78.4,546.1 75.3,546.4 81,547 85.7,550.9 83.2,556.3 89.5,556.9 96.5,559.3 102,563.4 104.1,569.2 105.8,571 114.5,569.6 117.7,570.7 124.6,587.7 129.3,592 131,595.2 130.3,600.5 128.7,600.4 118.6,605.1 111.8,606.4 105.5,610.5 102.8,615.3 106.6,618.5 102.1,625.7 95.9,627.6 80.7,627.4 89,639.2 90.1,645.2 86.3,652.1 88.3,657.9 93.2,655.1 98.8,654.3 111.5,655 118.2,653.6 129,648.7 135.2,648.8 138.5,650 140.4,651.8 143.4,658.6 147.5,662.1 146.8,664.7 138.5,675.9 139.7,675.6 142.6,682.3 140,684.4 129.7,686.7 133.3,687.7 136.3,689.7 138.6,692.7 140,697 129.6,702.2 123.3,703.7 116.2,703 116.1,706.2 119.4,708.9 119.9,713 118.3,717.3 115.6,720.7 111.5,722.5 102.8,723 98.6,724.7 108.9,729.4 113.4,729.6 110.9,735 118.2,735.3 131.1,731.5 138.8,732.5 135.8,740.9 139.6,745.6 146.8,747.8 154.3,748.8 173.6,756.8 180.8,758 177,762.3 172.6,764.4 169,767 168.2,770ZM860.1,578.2 858.7,579.3 856.8,579.3 856,582.8 857.1,586.6 860.6,589.3 859.4,582 861.2,581.8 862.5,582.9 861.9,579.3ZM504.8,33.2 502.5,31.4 499.3,32.4 498.2,37 502.4,39.9 504.6,36.4Z"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-graticule", "clip-path": "url(#chart-clip)", "fill": "#359648"}
+    children:
+      - {draw: enroute-curve-55, geometry: {"d": "M17,236L1000,242M21,631L1000,637M218,0L200,772M526,0L512,770M834,0L820,768", "stroke": "#6db66e"}}
+      - {draw: enroute-curve-dashed-12, geometry: {"d": "M168,465C154,565 140,665 128,772", "stroke": "#6db66e"}}
+      - {draw: text-8, geometry: {"x": "224", "y": "229", "class": "gr-l"}, text: "N43°"}
+      - {draw: text-8, geometry: {"x": "522", "y": "234", "class": "gr-l"}, text: "N43°"}
+      - {draw: text-8, geometry: {"x": "846", "y": "237", "class": "gr-l"}, text: "N43°"}
+      - {draw: text-8, geometry: {"x": "224", "y": "626", "class": "gr-l"}, text: "N42°"}
+      - {draw: text-8, geometry: {"x": "534", "y": "646", "class": "gr-l"}, text: "N42°"}
+      - {draw: text-8, geometry: {"x": "812", "y": "636", "class": "gr-l"}, text: "N42°"}
+      - {draw: text-8, geometry: {"x": "206", "y": "206", "class": "gr-l", "transform": "rotate(-88.5 206 206)"}, text: "E009°"}
+      - {draw: text-8, geometry: {"x": "204", "y": "616", "class": "gr-l", "transform": "rotate(-88.5 204 616)"}, text: "E009°"}
+      - {draw: text-8, geometry: {"x": "521", "y": "212", "class": "gr-l", "transform": "rotate(-88.5 521 212)"}, text: "E010°"}
+      - {draw: text-8, geometry: {"x": "516", "y": "624", "class": "gr-l", "transform": "rotate(-88.5 516 624)"}, text: "E010°"}
+      - {draw: text-8, geometry: {"x": "826", "y": "214", "class": "gr-l", "transform": "rotate(-88.5 826 214)"}, text: "E011°"}
+      - {draw: text-8, geometry: {"x": "824", "y": "666", "class": "gr-l", "transform": "rotate(-88.5 824 666)"}, text: "E011°"}
+      - {draw: enroute-text-4, geometry: {"x": "138", "y": "614", "class": "gr-l", "transform": "rotate(-83 138 614)"}, text: "2°E"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-moras", "clip-path": "url(#chart-clip)"}
+    children:
+      - draw: enroute-text-9
+        geometry: {"x": "676", "y": "26", "class": "jeppesen-chart-mora t-cond", "data-mora": "8500", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "8"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "5"}
+      - draw: enroute-text-9
+        geometry: {"x": "882", "y": "27", "class": "jeppesen-chart-mora t-cond", "data-mora": "7800", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "7"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "8"}
+      - draw: enroute-text-9
+        geometry: {"x": "916", "y": "298", "class": "jeppesen-chart-mora t-cond", "data-mora": "8100", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "8"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "1"}
+      - draw: enroute-text-9
+        geometry: {"x": "724", "y": "408", "class": "jeppesen-chart-mora t-cond", "data-mora": "5200", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "5"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "2"}
+      - draw: enroute-text-9
+        geometry: {"x": "456", "y": "444", "class": "jeppesen-chart-mora t-cond", "data-mora": "11200", "fill": "#964b3b"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "11"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "2"}
+      - draw: enroute-text-9
+        geometry: {"x": "164", "y": "578", "class": "jeppesen-chart-mora t-cond", "data-mora": "11200", "fill": "#964b3b"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "11"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "2"}
+      - draw: enroute-text-9
+        geometry: {"x": "72", "y": "730", "class": "jeppesen-chart-mora t-cond", "data-mora": "9700", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "25"}, text: "9"}
+          - {draw: text-span-4, geometry: {"font-size": "17.5", "dy": "-5", "dx": ".6"}, text: "7"}
+      - draw: enroute-text-9
+        geometry: {"x": "372", "y": "764", "class": "jeppesen-chart-mora t-cond", "data-mora": "10000", "fill": "#964b3b"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "10"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "0"}
+      - draw: enroute-text-9
+        geometry: {"x": "652", "y": "696", "class": "jeppesen-chart-mora t-cond", "data-mora": "1500", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "1"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "5"}
+      - draw: enroute-text-9
+        geometry: {"x": "938", "y": "686", "class": "jeppesen-chart-mora t-cond", "data-mora": "3000", "fill": "#68b35a"}
+        children:
+          - {draw: text-span-4, geometry: {"font-size": "26"}, text: "3"}
+          - {draw: text-span-4, geometry: {"font-size": "18", "dy": "-5", "dx": ".6"}, text: "0"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-airspace", "clip-path": "url(#chart-clip)"}
+    children:
+      - {draw: enroute-curve-56, geometry: {"d": "M552 157L546 402M459 159L451 496M297 498L436 499L430 771", "stroke": "#98776e"}}
+      - {draw: enroute-curve-57, geometry: {"d": "M70,185L270,212L355,212L342,442L372,494L445,498M68,504L184,536L262,608L314,672M158,448L272,456M100,625L192,630M62,625L56,772M192,630L162,772M172,722L338,772M248,686L438,688M262,742L437,742M550,0L562,92L695,86L734,0M562,92L608,180L645,356M700,86L830,136L856,82L908,72L944,224L956,352M792,224L944,224M748,286L892,292L958,348M776,418L998,384", "stroke": "#0082b0"}}
+      - {draw: enroute-curve-58, geometry: {"d": "M820 328Q823 308 836 299Q852 285 867 296Q881 310 884 325L933 348L916 371L874 353Q851 376 834 359Q820 346 820 328Z", "stroke": "#438a9a"}}
+      - {draw: enroute-curve-58, geometry: {"d": "M757 278L866 280Q915 282 934 322L958 336L941 411L826 435L785 423Q754 390 746 350Z", "stroke": "#438a9a"}}
+      - {draw: enroute-curve-dashed-13, geometry: {"d": "M70,185L64,340L68,504M76,326L130,364L162,388M342,348Q372,340 398,356M344,442Q352,480 392,496M368,498L368,526L444,526M530,0L645,356M726,0L645,356M858,42L764,232L728,356L756,414L832,434L962,390M680,104L824,158M942,670L998,618", "stroke": "#0082b0"}}
+      - {draw: enroute-area-12, geometry: {"points": "382,0 352,22 456,152 460.7,148.3 360.6,23.1 385.5,4.8", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M382,0L352,22L456,152", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "142,0 355,84 353.2,88.7 140.2,4.7", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M142,0L355,84", "stroke": "#8c4a40"}}
+      - {draw: curve-158, geometry: {"d": "M506,36L522,34L526,48L510,52ZM513.3,46.5L520.4,44.8L518.7,38.9L511.6,39.8Z", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M506,36L522,34L526,48L510,52Z", "stroke": "#8c4a40"}}
+      - {draw: curve-158, geometry: {"d": "M673,114A15,15 0 1,0 703,114A15,15 0 1,0 673,114ZM678.2,114A9.8,9.8 0 1,1 697.8,114A9.8,9.8 0 1,1 678.2,114Z", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-circle-15, geometry: {"cx": "688", "cy": "114", "r": "15", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "995,42 930,108 998,242 1003.8,239.1 937.9,109.2 999.6,46.6", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M995,42L930,108L998,242", "stroke": "#8c4a40"}}
+      - {draw: curve-158, geometry: {"d": "M268,366L290,354L300,368L282,382ZM282.6,375.8L293.8,367.1L288.7,359.9L275.1,367.3Z", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M268,366L290,354L300,368L282,382Z", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "292,500 438,500 434,770 427.5,769.9 431.4,506.5 292,506.5", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M292,500L438,500L434,770", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "292,500 288,636 342,772 348,769.6 294.5,634.8 298.5,500.2", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M292,500L288,636L342,772", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "332,598 332,528 412,528 412,533 337,533 337,598", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M332,598L332,528L412,528", "stroke": "#8c4a40"}}
+      - {draw: enroute-curve-60, geometry: {"d": "M332,598L358,598L360,554L374,528M376,558L400,558L400,578L382,578ZM360,598L398,650L435,650M406,528L406,598", "stroke": "#111"}}
+      - {draw: enroute-line-dashed, geometry: {"x1": "290", "y1": "666", "x2": "435", "y2": "668", "stroke": "#0082b0"}}
+      - {draw: enroute-area-12, geometry: {"points": "456,152 550,156 542,412 694,522 690.4,527 535.7,415.1 543.6,161.9 455.7,158.2", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M456,152L550,156L542,412L694,522", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "444,502 654,596 712,770 706.3,771.9 649.1,600.4 441.5,507.5", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M444,502L654,596L712,770", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "444,502 654,596 655.8,591.9 445.8,497.9", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M444,502L654,596", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "692,525 782,770 787,770 697,523", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M692,525L782,770", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "758,547 848,770 853,770 763,545", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M758,547L848,770", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "1000,404 846,452 694,522 691.7,517 844,446.9 998.4,398.7", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M1000,404L846,452L694,522", "stroke": "#8c4a40"}}
+      - {draw: enroute-area-12, geometry: {"points": "920,456 1000,480 998.6,484.8 918.6,460.8", "fill": "url(#sua-fringe)"}}
+      - {draw: enroute-curve-59, geometry: {"d": "M920,456L1000,480", "stroke": "#8c4a40"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-sector", "transform": "translate(352,144)", "fill": "#359648"}
+        children:
+          - {draw: text-2, geometry: {"y": "-15.5", "font-size": "8", "class": "t-cond", "text-anchor": "middle"}, text: "SECTOR BT"}
+          - {draw: enroute-rectangle-dashed-3, geometry: {"x": "-26", "y": "-12", "width": "52", "height": "24", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: text-2, geometry: {"y": "-1.5", "font-size": "8.2", "class": "t-cond", "text-anchor": "middle"}, text: "MARSEILLE"}
+          - {draw: text-2, geometry: {"y": "8.5", "font-size": "8.2", "class": "t-cond", "text-anchor": "middle"}, text: "130.955"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-sector", "transform": "translate(96,502)", "fill": "#359648"}
+        children:
+          - {draw: text-2, geometry: {"y": "-15.5", "font-size": "8", "class": "t-cond", "text-anchor": "middle"}, text: "SECTOR AJ"}
+          - {draw: enroute-rectangle-dashed-3, geometry: {"x": "-26", "y": "-12", "width": "52", "height": "24", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: text-2, geometry: {"y": "-1.5", "font-size": "8.2", "class": "t-cond", "text-anchor": "middle"}, text: "MARSEILLE"}
+          - {draw: text-2, geometry: {"y": "8.5", "font-size": "8.2", "class": "t-cond", "text-anchor": "middle"}, text: "133.890"}
+      - {draw: text-2, geometry: {"x": "410", "y": "159", "font-size": "9.5", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "BASTIA"}
+      - {draw: text-2, geometry: {"x": "410", "y": "169", "font-size": "9.2", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "TMA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airspace-class", "transform": "translate(410,181)"}
+        children:
+          - {draw: enroute-rectangle-21, geometry: {"x": "-31", "y": "-7.2", "width": "62", "height": "14.5", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "-31", "y": "-7.2", "width": "2.8", "height": "14.5", "fill": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "28.2", "y": "-7.2", "width": "2.8", "height": "14.5", "fill": "#0082b0"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "8.6", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "Class (D/E)"}
+      - {draw: text-2, geometry: {"x": "106", "y": "551", "font-size": "9.5", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "AJACCIO"}
+      - {draw: text-2, geometry: {"x": "106", "y": "561", "font-size": "9.2", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "TMA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airspace-class", "transform": "translate(106,573)"}
+        children:
+          - {draw: enroute-rectangle-21, geometry: {"x": "-30", "y": "-7.2", "width": "60", "height": "14.5", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "-30", "y": "-7.2", "width": "2.8", "height": "14.5", "fill": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "27.2", "y": "-7.2", "width": "2.8", "height": "14.5", "fill": "#0082b0"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "8.6", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "Class (D/E)"}
+      - {draw: text-2, geometry: {"x": "920", "y": "502", "font-size": "9.2", "class": "t-cond", "fill": "#8c3730", "text-anchor": "middle"}, text: "ROME"}
+      - {draw: text-2, geometry: {"x": "920", "y": "512", "font-size": "8.8", "class": "t-cond", "fill": "#8c3730", "text-anchor": "middle"}, text: "CTA/TMA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airspace-class", "transform": "translate(920,524)"}
+        children:
+          - {draw: enroute-rectangle-21, geometry: {"x": "-30", "y": "-7", "width": "60", "height": "14", "fill": "#fff", "stroke": "#8c3730"}}
+          - {draw: rectangle-2, geometry: {"x": "-30", "y": "-7", "width": "2.8", "height": "14", "fill": "#8c3730"}}
+          - {draw: rectangle-2, geometry: {"x": "27.2", "y": "-7", "width": "2.8", "height": "14", "fill": "#8c3730"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "8.6", "class": "t-cond", "fill": "#8c3730", "text-anchor": "middle"}, text: "Class (A)"}
+      - {draw: text-2, geometry: {"x": "992", "y": "160", "font-size": "8.8", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "RO"}
+      - {draw: text-2, geometry: {"x": "992", "y": "170", "font-size": "8.5", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "CT"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airspace-class", "transform": "translate(992,180)"}
+        children:
+          - {draw: enroute-rectangle-21, geometry: {"x": "-20", "y": "-6.8", "width": "40", "height": "13.5", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "-20", "y": "-6.8", "width": "2.8", "height": "13.5", "fill": "#0082b0"}}
+          - {draw: rectangle-2, geometry: {"x": "17.2", "y": "-6.8", "width": "2.8", "height": "13.5", "fill": "#0082b0"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "8.6", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}, text: "Class"}
+      - draw: group
+        geometry: {"fill": "#0082b0", "stroke": "#fff"}
+        children:
+          - {draw: text-8, geometry: {"x": "624", "y": "122", "class": "as-b"}, text: "30"}
+          - {draw: text-8, geometry: {"x": "796", "y": "12", "class": "as-b"}, text: "25-FL145"}
+          - {draw: text-8, geometry: {"x": "782", "y": "92", "class": "as-b"}, text: "FL80-FL145"}
+          - {draw: text-8, geometry: {"x": "866", "y": "76", "class": "as-b"}, text: "30AGL"}
+          - {draw: text-8, geometry: {"x": "870", "y": "192", "class": "as-b"}, text: "15AGL"}
+          - {draw: text-8, geometry: {"x": "812", "y": "290", "class": "as-b"}, text: "30AGL-FL175"}
+          - {draw: text-8, geometry: {"x": "852", "y": "312", "class": "as-b"}, text: "MATZ"}
+          - {draw: text-8, geometry: {"x": "860", "y": "396", "class": "as-b"}, text: "FL175"}
+          - {draw: text-8, geometry: {"x": "800", "y": "412", "class": "as-b"}, text: "30AGL"}
+          - {draw: text-8, geometry: {"x": "980", "y": "286", "class": "as-b"}, text: "FL105"}
+          - {draw: text-8, geometry: {"x": "978", "y": "374", "class": "as-b"}, text: "30AGL-FL175"}
+          - {draw: text-8, geometry: {"x": "126", "y": "318", "class": "as-b"}, text: "UP TO FL115(E)"}
+          - {draw: text-8, geometry: {"x": "402", "y": "521", "class": "as-b"}, text: "UP TO FL115(E)"}
+          - {draw: text-8, geometry: {"x": "225", "y": "446", "class": "as-b"}, text: "6"}
+          - {draw: text-8, geometry: {"x": "114", "y": "594", "class": "as-b"}, text: "20AGL"}
+          - {draw: text-8, geometry: {"x": "122", "y": "636", "class": "as-b"}, text: "14"}
+          - {draw: text-8, geometry: {"x": "298", "y": "590", "class": "as-b"}, text: "5"}
+          - {draw: text-8, geometry: {"x": "288", "y": "678", "class": "as-b"}, text: "10AGL-FL115(E)"}
+          - {draw: text-8, geometry: {"x": "274", "y": "738", "class": "as-b"}, text: "FL115(D)"}
+          - {draw: text-8, geometry: {"x": "348", "y": "756", "class": "as-b"}, text: "20AGL"}
+          - {draw: text-8, geometry: {"x": "232", "y": "764", "class": "as-b"}, text: "55"}
+          - {draw: text-8, geometry: {"x": "396", "y": "684", "class": "as-b"}, text: "55"}
+          - {draw: text-8, geometry: {"x": "46", "y": "722", "class": "as-b"}, text: "20"}
+          - {draw: text-8, geometry: {"x": "46", "y": "732", "class": "as-b"}, text: "AGL"}
+          - {draw: enroute-curve-61, geometry: {"d": "M619.6,124H628.4M778.4,14H813.6M760,94H804M855,78H877M859,194H881M849,398H871M969,288H991M222.8,448H227.2M103,596H125M256.4,740H291.6M337,758H359M227.6,766H236.4M391.6,686H400.4", "stroke": "#0082b0"}}
+          - {draw: enroute-text-2, geometry: {"x": "134", "y": "356", "class": "as-d", "transform": "rotate(-24 134 356)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "366", "y": "344", "class": "as-d"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "350", "y": "468", "class": "as-d", "transform": "rotate(28 350 468)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "62", "y": "666", "class": "as-d", "transform": "rotate(-88 62 666)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "158", "y": "725", "class": "as-d", "transform": "rotate(-75 158 725)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "604", "y": "168", "class": "as-d", "transform": "rotate(66 604 168)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "680", "y": "128", "class": "as-d", "transform": "rotate(-74 680 128)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "762", "y": "232", "class": "as-d", "transform": "rotate(-68 762 232)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "826", "y": "310", "class": "as-d", "transform": "rotate(-48 826 310)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "842", "y": "434", "class": "as-d", "transform": "rotate(-12 842 434)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "974", "y": "386", "class": "as-d", "transform": "rotate(-15 974 386)"}, text: "(D)"}
+          - {draw: enroute-text-2, geometry: {"x": "976", "y": "640", "class": "as-d", "transform": "rotate(-42 976 640)"}, text: "(D)"}
+      - draw: enroute-group-2
+        geometry: {"fill": "#111"}
+        children:
+          - {draw: text-8, geometry: {"x": "186", "y": "22", "class": "as-s", "transform": "rotate(-84 186 22)"}, text: "BASTIA APP"}
+          - {draw: text-8, geometry: {"x": "196", "y": "22", "class": "as-s", "transform": "rotate(-84 196 22)"}, text: "(Below FL155)"}
+          - {draw: text-2, geometry: {"x": "404", "y": "86", "class": "as-s", "transform": "rotate(52 404 86)"}, text: "ROME ACC"}
+          - {draw: text-8, geometry: {"x": "528", "y": "34", "class": "as-s"}, text: "LI(P)-169"}
+          - {draw: text-8, geometry: {"x": "668", "y": "88", "class": "as-s"}, text: "LI(R)-70"}
+          - {draw: text-8, geometry: {"x": "972", "y": "114", "class": "as-s"}, text: "LI(D)-30"}
+          - {draw: text-8, geometry: {"x": "300", "y": "388", "class": "as-s"}, text: "LF(R)-"}
+          - {draw: text-8, geometry: {"x": "300", "y": "397", "class": "as-s"}, text: "223"}
+          - {draw: text-8, geometry: {"x": "344", "y": "562", "class": "as-s"}, text: "B"}
+          - {draw: text-8, geometry: {"x": "388", "y": "548", "class": "as-s"}, text: "A1 & C"}
+          - {draw: text-8, geometry: {"x": "388", "y": "570", "class": "as-s"}, text: "A2"}
+          - {draw: text-8, geometry: {"x": "394", "y": "618", "class": "as-s"}, text: "C"}
+          - {draw: text-8, geometry: {"x": "330", "y": "608", "class": "as-s"}, text: "LF(R)-66A-C"}
+          - {draw: text-8, geometry: {"x": "366", "y": "676", "class": "as-s"}, text: "LF(R)-65"}
+          - {draw: text-8, geometry: {"x": "556", "y": "468", "class": "as-s"}, text: "LI(D)-29"}
+          - {draw: text-8, geometry: {"x": "498", "y": "592", "class": "as-s"}, text: "LI(D)-67"}
+          - {draw: text-8, geometry: {"x": "980", "y": "540", "class": "as-s"}, text: "LI(R)-42"}
+          - {draw: text-8, geometry: {"x": "788", "y": "654", "class": "as-s"}, text: "LI-AIR"}
+          - {draw: text-8, geometry: {"x": "788", "y": "663.5", "class": "as-s"}, text: "REFUELLING"}
+          - {draw: text-8, geometry: {"x": "788", "y": "673", "class": "as-s"}, text: "CORRIDOR"}
+          - {draw: text-8, geometry: {"x": "788", "y": "682.5", "class": "as-s"}, text: "AAR TIRRENO"}
+          - {draw: text-8, geometry: {"x": "795", "y": "534", "class": "as-s"}, text: "FL85"}
+          - {draw: enroute-line-16, geometry: {"x1": "782", "y1": "536.5", "x2": "808", "y2": "536.5", "stroke": "#111"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-comm-box", "data-service": "PISA WX", "transform": "translate(612,52)"}
+        children:
+          - {draw: enroute-rectangle-6, geometry: {"x": "-28", "y": "-11", "width": "56", "height": "22", "rx": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: rectangle-2, geometry: {"x": "-13", "y": "-15", "width": "26", "height": "10", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"y": "-15", "font-size": "8.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "PISA"}
+          - {draw: text-2, geometry: {"y": "-7", "font-size": "7.6", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "WX"}
+          - {draw: text-2, geometry: {"y": "4.5", "font-size": "11.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "128.40"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-note-box"}
+        children:
+          - {draw: enroute-rectangle-13, geometry: {"x": "252", "y": "688", "width": "169", "height": "39", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-2, geometry: {"x": "258", "y": "699", "font-size": "8.6", "class": "t-cond", "fill": "#111"}, text: "Airways within France above"}
+          - {draw: text-2, geometry: {"x": "258", "y": "710", "font-size": "8.6", "class": "t-cond", "fill": "#111"}, text: "FL115/3000 AGL class (D), at &"}
+          - {draw: text-2, geometry: {"x": "258", "y": "721", "font-size": "8.6", "class": "t-cond", "fill": "#111"}, text: "below FL115/3000 AGL class (E)."}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-terminal-pointer"}
+        children:
+          - {draw: enroute-area-7, geometry: {"points": "204,388 246,388 225,408", "fill": "#888", "stroke": "#111"}}
+          - {draw: text-2, geometry: {"x": "225", "y": "376", "font-size": "8.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "AJACCIO"}
+          - {draw: text-2, geometry: {"x": "225", "y": "385", "font-size": "8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "LFKJ"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-fir-layer", "clip-path": "url(#chart-clip)", "fill": "#111"}
+    children:
+      - {draw: enroute-curve-3, geometry: {"d": "M54,0L282,84L456,152L437,770M61.5,2.8L60.3,6.1M80.3,9.7L81.5,6.3M99,16.6L97.8,20M117.8,23.5L119.1,20.1M136.6,30.4L135.3,33.8M155.3,37.3L156.6,34M174.1,44.3L172.9,47.6M192.9,51.2L194.1,47.8M211.6,58.1L210.4,61.5M230.4,65L231.7,61.6M249.2,71.9L247.9,75.3M267.9,78.8L269.2,75.4M289.5,86.9L288.1,90.3M308.1,94.2L309.4,90.8M326.7,101.5L325.4,104.8M345.3,108.8L346.6,105.4M364,116L362.7,119.4M382.6,123.3L383.9,120M401.2,130.6L399.9,133.9M419.8,137.9L421.2,134.5M438.5,145.2L437.2,148.5M455.8,160L452.2,159.9M455.1,180L458.7,180.1M454.5,200L450.9,199.9M453.9,220L457.5,220.1M453.3,240L449.7,239.8M452.7,259.9L456.3,260.1M452.1,279.9L448.5,279.8M451.5,299.9L455.1,300M450.8,319.9L447.2,319.8M450.2,339.9L453.8,340M449.6,359.9L446,359.8M449,379.9L452.6,380M448.4,399.9L444.8,399.8M447.8,419.9L451.4,420M447.1,439.9L443.6,439.8M446.5,459.9L450.1,460M445.9,479.8L442.3,479.7M445.3,499.8L448.9,499.9M444.7,519.8L441.1,519.7M444.1,539.8L447.7,539.9M443.5,559.8L439.9,559.7M442.8,579.8L446.4,579.9M442.2,599.8L438.6,599.7M441.6,619.8L445.2,619.9M441,639.8L437.4,639.7M440.4,659.8L444,659.9M439.8,679.8L436.2,679.6M439.2,699.7L442.8,699.9M438.5,719.7L434.9,719.6M437.9,739.7L441.5,739.8M437.3,759.7L433.7,759.6", "stroke": "#111"}}
+      - {draw: text-2, geometry: {"x": "106", "y": "10", "class": "as-s", "transform": "rotate(20.5 106 10)"}, text: "LFMM FIR(G)/"}
+      - {draw: text-2, geometry: {"x": "98", "y": "22", "class": "as-s", "transform": "rotate(20.5 98 22)"}, text: "(ABOVE FL115 (D))"}
+      - {draw: text-2, geometry: {"x": "425", "y": "650", "class": "as-s", "transform": "rotate(-88.5 425 650)"}, text: "MARSEILLE LFMM FIR (G)/"}
+      - {draw: text-2, geometry: {"x": "435", "y": "662", "class": "as-s", "transform": "rotate(-88.5 435 662)"}, text: "LTA (ABOVE FL115 (D))"}
+      - {draw: text-2, geometry: {"x": "452", "y": "664", "class": "as-s", "transform": "rotate(-88.5 452 664)"}, text: "ROME LIRR FIR (G)"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-airway", "clip-path": "url(#chart-clip)"}
+    children:
+      - {"via": ["MEGER", "GUNPI"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["MEGER", "RATAP"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["GUNPI", "MILNO"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["MILNO", "CV"], "gaps": [8, 0], "weight": "medium"}
+      - {"via": ["NORKA", "SOUKA"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["SOUKA", "ILROU"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["ILROU", "CV"], "gaps": [8, 0], "weight": "medium"}
+      - {"via": ["SODRI", "SOUKA"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["SOUKA", "RATAP"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["RATAP", "BTA"], "gaps": [8, 22.9], "weight": "medium"}
+      - {"via": ["GORIT", "CV"], "gaps": [8, 0], "weight": "medium"}
+      - {"via": ["BTA", "BP"], "gaps": [22.9, 0], "weight": "medium"}
+      - {"via": ["BP", "BREMO"], "gaps": [0, 8], "weight": "medium"}
+      - {"via": ["BEBEV", "OBOBO"], "gaps": [8, 8], "weight": "medium"}
+      - {"via": ["ELB", "NORNI"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["ELB", "MAREL"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["ELB", "DEDOM"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["ELB", "ROTIR"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["ROTIR", "GISPA"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["ELB", "NEMBO"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["ELB", "GILIO"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"via": ["GILIO", "MEDAL"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["DOBIM", "PODOX"], "gaps": [8, 9], "weight": "medium"}
+      - {"via": ["MIRSA", "PODOX"], "gaps": [8, 9], "weight": "medium"}
+      - {"via": ["NEMIT", "KISTO"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["KISTO", "PODOX"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["PODOX", "ROTIR"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["ROTIR", "MEDAL"], "gaps": [9, 9], "weight": "medium"}
+      - {"via": ["BAMVU", "GILIO"], "gaps": [9, 9], "weight": "medium"}
+      - {"airway": "A9", "via": ["TORTU", "AKUTI", "SUDAS", "RECIF", "LIBLO", "AJO"], "gaps": [8, 8, 8, 8, 8, 23], "weight": "medium"}
+      - {"airway": "L146", "via": ["LIBLO", "BTA", "MOULE", "XOPTA", "ELB", "ELKAP", "ROSKI"], "gaps": [8, 22.9, 8, 9, 18.3, 9, 9], "weight": "medium"}
+      - {"airway": "R16", "via": ["KERIT", "AKUTI", "GUNPI", "GIRAG", "DOBIM"], "gaps": [8, 8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "M616", "via": ["DOBIM", "ELB"], "gaps": [8, 18.3], "weight": "medium"}
+      - {"airway": "G702", "via": ["AKUTI", "EVIRI", "MILNO", "BTA"], "gaps": [8, 8, 8, 22.9], "weight": "medium"}
+      - {"airway": "P856", "via": ["NIRDO", "EVIRI", "ALISO"], "gaps": [8, 8, 8], "weight": "medium"}
+      - {"airway": "A3", "via": ["SODRI", "NORKA", "SUDAS", "MILNO", "CAPCO", "MIRSA"], "gaps": [8, 8, 8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "Z154", "via": ["ASKAG", "IBROS", "GISPA"], "gaps": [9, 9, 9], "weight": "medium"}
+      - {"airway": "Y48", "via": ["BEBEV", "GORIT", "SOUKA", "SUDAS"], "gaps": [8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "M622", "via": ["BEBEV", "AJO"], "gaps": [8, 22.8], "weight": "medium"}
+      - {"airway": "Z154", "via": ["OBOBO", "AJO"], "gaps": [8, 22.9], "weight": "medium"}
+      - {"airway": "G116", "via": ["NIRDO", "NORKA"], "gaps": [8, 8], "weight": "medium"}
+      - {"airway": "L127", "via": ["ELB", "UPADU"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"airway": "L50", "via": ["ELB", "BAKRO", "KONER"], "gaps": [18.3, 9, 9], "weight": "medium"}
+      - {"airway": "Q125", "via": ["ELB", "NEMIT", "IBROS"], "gaps": [18.3, 9, 9], "weight": "medium"}
+      - {"airway": "L12", "via": ["ELB", "VELAD"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"airway": "T313", "via": ["ELB", "ASVOL"], "gaps": [18.3, 9], "weight": "medium"}
+      - {"airway": "Z254", "via": ["ELB", "GOVGO"], "gaps": [18.3, 9], "weight": "medium"}
+      - {draw: enroute-curve-62, geometry: {"d": "M17,24L100.84,65.46 M225,0L219.01,47.07  M244,0L221.41,47.78 M262,0L280.06,72.25 M251.75,339.98L238,772 M17,138L48.31,146.83 M17,196L26.6,199.95 M457.63,298.35L591.58,339.56 M600.31,342.25L627.52,350.62 M17,286L20.47,288.35 M33.25,297.02L69.39,321.52 M20,480L39.03,527.58 M35.49,687.97L30,773 M23,773L115.31,729.71 M519.87,100.03L468,0 M728.86,104.49L764,0 M653.14,339.63L822,0 M946,0L957.98,23.97 M966.02,40.03L1000,108 M968.54,25.84L996,0 M530.33,733.58L519,770 M651.8,604.72L610,770 M759.34,632.35L814,769 M943.28,732.44L978,768 M978,768L1000,710 M952.48,632.24L1000,678 M954.21,629.65L1000,650 M951.69,619.05L1000,560 M816.52,488.16L1000,427", "stroke": "#111"}}
+      - {draw: enroute-curve-63, geometry: {"d": "M818.9,433.52L707.1,520.48 M695.07,533.51L658.93,588.49 M924,405L770.66,543.97 M759.34,557.69L724,616 M383.62,15.26L356,26 M456,152L595,0 M17,560L122.35,701.64 M20,668L29.6,675.2", "stroke": "#111"}}
+      - {draw: enroute-curve-24, geometry: {"d": "M197.4,111.5L194.2,117.7M220.9,131.4L224.1,125.2M69.8,155.9L71.4,149.1M264,204.1L266.4,197.5M46.9,209.5L48.4,202.7M386.2,394.8L384.9,387.9M669.1,358.8L668.9,351.8M668.5,362L669.2,355M921,722.5L921,729.5M826.2,488.6L824,482M957.6,617.4L952.2,612.9", "stroke": "#111"}}
+      - {draw: enroute-curve-64, geometry: {"marker-end": "url(#arr-ajo)", "d": "M114,773L126.66,740.87", "stroke": "#111"}}
+      - {draw: enroute-curve-64, geometry: {"marker-end": "url(#arr-ajo)", "d": "M131.93,742.49L128,771", "stroke": "#111"}}
+      - {draw: enroute-curve-64, geometry: {"marker-end": "url(#arr-ajo)", "d": "M138.05,742.77L140,771", "stroke": "#111"}}
+      - {draw: enroute-curve-64, geometry: {"marker-end": "url(#arr-ajo)", "d": "M162,773L146.21,740.44", "stroke": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(43.5,145.5) rotate(15.8)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(142.7,87) rotate(27.5)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(183.4,179.6) rotate(13.5)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(356.7,234.1) rotate(20)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(123.2,202.1) rotate(38.3)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(31.8,296) rotate(-145.9)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(228.2,318.1) rotate(-44.1)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(283.4,116) rotate(-92.1)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(245,552) rotate(-88.2)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(39.9,585.8) rotate(-87.6)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(475.3,725) rotate(180)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(646.1,725.3) rotate(-179.9)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(483.7,30.2) rotate(-117.4)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(639.7,259) rotate(86.9)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(654.7,271.6) rotate(96.5)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(690.6,420.7) rotate(-125.2)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(558.6,364.1) rotate(-131.1)", "fill": "#111"}}
+      - {draw: area-13, geometry: {"points": "7.4,0 -6.3,-4.6 -3.3,0 -6.3,4.6", "transform": "translate(555,392.6) rotate(-137.4)", "fill": "#111"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "R16", "transform": "translate(162.1,97.1) rotate(27.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "R16"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "R16", "transform": "translate(256.5,145.6) rotate(26.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "R16"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "R16", "transform": "translate(434.2,233.4) rotate(25.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "R16"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "M616", "transform": "translate(546.6,297.9) rotate(30.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "M616"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A9", "transform": "translate(214.2,87.2) rotate(-83.2)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-9.5", "y": "-5.5", "width": "19", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A9"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A9", "transform": "translate(177.2,389.5) rotate(-83.2)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-9.5", "y": "-5.5", "width": "19", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A9"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G911", "transform": "translate(264.8,11.2) rotate(76)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G911"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Y16", "transform": "translate(301.6,126) rotate(90)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Y16"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Y16", "transform": "translate(217.3,328.6) rotate(-44.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Y16"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "P980", "transform": "translate(243.7,591.6) rotate(-88.2)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "P980"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G702", "transform": "translate(235.2,166.4) rotate(60.4)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G702"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G702", "transform": "translate(321.3,321.2) rotate(61.4)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G702"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "P856", "transform": "translate(154,172.5) rotate(13.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "P856"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "P856", "transform": "translate(333.6,225.7) rotate(20)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "P856"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G116", "transform": "translate(105.3,188) rotate(38.3)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G116"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(149.7,305.2) rotate(90)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "ATS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A3", "transform": "translate(97.5,217.5) rotate(12.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-9.5", "y": "-5.5", "width": "19", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A3", "transform": "translate(243.4,250.4) rotate(12.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-9.5", "y": "-5.5", "width": "19", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A3", "transform": "translate(425.7,291.5) rotate(10.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-9.5", "y": "-5.5", "width": "19", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L127", "transform": "translate(549.5,326.6) rotate(17.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L127"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L127", "transform": "translate(707.5,354.2) rotate(-1.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L127"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G374", "transform": "translate(107.1,234.9) rotate(23.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G374"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "A32", "transform": "translate(45.3,305.2) rotate(34.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "A32"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Y48", "transform": "translate(55.6,451.4) rotate(-80.8)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Y48"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Y48", "transform": "translate(113.8,295.4) rotate(-39)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Y48"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L146", "transform": "translate(257.5,463.6) rotate(-32.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L146"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L146", "transform": "translate(408.4,386.8) rotate(-11.2)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L146"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L146", "transform": "translate(532.3,367.2) rotate(-5.7)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L146"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L146", "transform": "translate(780,367) rotate(3)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L146"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(370.8,431.2) rotate(76)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "ATS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(385.3,478.7) rotate(68.7)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10", "y": "-5.5", "width": "20", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "ATS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L978", "transform": "translate(39.1,604.6) rotate(-87.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L978"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "M622", "transform": "translate(81.5,612.7) rotate(63.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "M622"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Z154", "transform": "translate(84,699.2) rotate(21.8)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Z154"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(75,748.6) rotate(-25.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "ATS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Z154", "transform": "translate(491.1,725) rotate(0)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Z154"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "13.9", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "18.4", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Z154", "transform": "translate(682.5,725.4) rotate(0.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Z154"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "13.9", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "18.4", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L50", "transform": "translate(552.6,225.2) rotate(54.8)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L50"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L50", "transform": "translate(437.8,70.5) rotate(52)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L50"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "M729", "transform": "translate(480.3,23.8) rotate(62.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "M729"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Z254", "transform": "translate(638.1,228.7) rotate(86.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Z254"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "T313", "transform": "translate(658.1,241.4) rotate(-83.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "T313"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L12", "transform": "translate(753.4,31.6) rotate(-71.4)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L12"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Q125", "transform": "translate(735.3,174.4) rotate(-63.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Q125"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L995", "transform": "translate(981.8,71.5) rotate(63.4)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L995"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Q125", "transform": "translate(624.4,419.4) rotate(-72)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Q125"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Q125", "transform": "translate(569.6,599.4) rotate(-73.8)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Q125"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "13.9", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "18.4", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Z254", "transform": "translate(648.3,444.8) rotate(87.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Z254"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "13.9", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "18.4", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L12", "transform": "translate(731.6,565) rotate(67.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L12"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L50", "transform": "translate(721.2,480.2) rotate(58.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L50"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "12.4", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "16.9", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "L50", "transform": "translate(869.5,657.4) rotate(45.5)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L50"}
+          - {draw: enroute-rectangle-22, geometry: {"class": "aw-note-bg", "x": "12.4", "y": "-5.5", "width": "9", "height": "11", "fill": "#fff", "stroke": "#111"}}
+          - {draw: text-8, geometry: {"class": "aw-note-fg", "x": "16.9", "y": "0.4", "fill": "#111"}, text: "3"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "T313", "transform": "translate(701.2,435.7) rotate(54.8)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "T313"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "M729", "transform": "translate(739.5,434.3) rotate(39.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "M729"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "M729", "transform": "translate(981.1,659.8) rotate(43.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "M729"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "T378", "transform": "translate(581,389.7) rotate(48.9)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "T378"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "T246", "transform": "translate(572.5,408.7) rotate(42.6)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "T246"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Q160", "transform": "translate(864.1,591.8) rotate(22.7)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Q160"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Y99", "transform": "translate(815.6,464.5) rotate(-74.1)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-11", "y": "-5.5", "width": "22", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Y99"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "Q195", "transform": "translate(975,435.3) rotate(-18.4)"}
+        children:
+          - {draw: enroute-rectangle-8, geometry: {"x": "-13", "y": "-5.5", "width": "26", "height": "11", "rx": "1.2", "fill": "#111"}}
+          - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "Q195"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-route-distance", "data-total-dist": "117", "transform": "translate(512,70) rotate(62.6)"}
+        children:
+          - {draw: enroute-area-7, geometry: {"points": "-11.5,0 -7.5,-5.6 7.5,-5.6 11.5,0 7.5,5.6 -7.5,5.6", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "7.6", "fill": "#111", "text-anchor": "middle"}, text: "117"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-route-distance", "data-total-dist": "82", "transform": "translate(739,55) rotate(-71.4)"}
+        children:
+          - {draw: enroute-area-7, geometry: {"points": "-10,0 -6,-5.6 6,-5.6 10,0 6,5.6 -6,5.6", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "7.6", "fill": "#111", "text-anchor": "middle"}, text: "82"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-route-distance", "data-total-dist": "41", "transform": "translate(565,366) rotate(-6)"}
+        children:
+          - {draw: enroute-area-7, geometry: {"points": "-10,0 -6,-5.6 6,-5.6 10,0 6,5.6 -6,5.6", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "7.6", "fill": "#111", "text-anchor": "middle"}, text: "41"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-route-distance", "data-total-dist": "9", "transform": "translate(382,424) rotate(75)"}
+        children:
+          - {draw: enroute-area-7, geometry: {"points": "-7.5,0 -3.5,-5 3.5,-5 7.5,0 3.5,5 -3.5,5", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-text-5, geometry: {"y": "0.4", "font-size": "7.6", "fill": "#111", "text-anchor": "middle"}, text: "9"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-cruise-level", "transform": "translate(470,386) rotate(-10)"}
+        children:
+          - {draw: enroute-curve-30, geometry: {"d": "M-2.5,-3.6L-8.2,0L-2.5,3.6", "stroke": "#111"}}
+          - {draw: enroute-text-10, geometry: {"x": "3.5", "y": "0.4", "font-size": "8.8", "fill": "#111", "text-anchor": "middle"}, text: "E"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-cruise-level", "transform": "translate(508,381) rotate(-6)"}
+        children:
+          - {draw: enroute-curve-30, geometry: {"d": "M-2.5,-3.6L-8.2,0L-2.5,3.6", "stroke": "#111"}}
+          - {draw: enroute-text-10, geometry: {"x": "3.5", "y": "0.4", "font-size": "8.8", "fill": "#111", "text-anchor": "middle"}, text: "E"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-cruise-level", "transform": "translate(733,344) rotate(-1.5)"}
+        children:
+          - {draw: enroute-curve-30, geometry: {"d": "M-2.5,-3.6L-8.2,0L-2.5,3.6", "stroke": "#111"}}
+          - {draw: enroute-text-10, geometry: {"x": "3.5", "y": "0.4", "font-size": "8.8", "fill": "#111", "text-anchor": "middle"}, text: "E"}
+      - draw: group
+        geometry: {"fill": "#111", "stroke": "#fff"}
+        children:
+          - {draw: text-8, geometry: {"x": "60", "y": "36", "class": "aw-d", "transform": "rotate(26 60 36)"}, text: "29"}
+          - {draw: text-8, geometry: {"x": "162", "y": "84", "class": "aw-d", "transform": "rotate(27 162 84)"}, text: "17"}
+          - {draw: text-8, geometry: {"x": "150", "y": "108", "class": "aw-m", "transform": "rotate(27 150 108)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "146", "y": "118", "class": "aw-m", "transform": "rotate(27 146 118)"}, text: "3500T"}
+          - {draw: text-8, geometry: {"x": "186", "y": "102", "class": "aw-t", "transform": "rotate(27 186 102)"}, text: "293°"}
+          - {draw: text-8, geometry: {"x": "232", "y": "122", "class": "aw-t", "transform": "rotate(27 232 122)"}, text: "113°"}
+          - {draw: text-8, geometry: {"x": "256", "y": "129", "class": "aw-d", "transform": "rotate(27 256 129)"}, text: "12"}
+          - {draw: text-8, geometry: {"x": "246", "y": "152", "class": "aw-m", "transform": "rotate(27 246 152)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "350", "y": "184", "class": "aw-d", "transform": "rotate(26 350 184)"}, text: "21"}
+          - {draw: text-8, geometry: {"x": "438", "y": "224", "class": "aw-d", "transform": "rotate(26 438 224)"}, text: "6"}
+          - {draw: text-8, geometry: {"x": "427", "y": "245", "class": "aw-m", "transform": "rotate(26 427 245)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "436", "y": "266", "class": "aw-t", "transform": "rotate(26 436 266)"}, text: "293°"}
+          - {draw: text-8, geometry: {"x": "556", "y": "286", "class": "aw-d", "transform": "rotate(30 556 286)"}, text: "32"}
+          - {draw: text-8, geometry: {"x": "542", "y": "306", "class": "aw-m", "transform": "rotate(30 542 306)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "595", "y": "314", "class": "aw-t", "transform": "rotate(30 595 314)"}, text: "294°"}
+          - {draw: text-8, geometry: {"x": "214", "y": "24", "class": "aw-t", "transform": "rotate(-83 214 24)"}, text: "004°"}
+          - {draw: text-8, geometry: {"x": "215", "y": "10", "class": "aw-d", "transform": "rotate(-83 215 10)"}, text: "9"}
+          - {draw: text-8, geometry: {"x": "234", "y": "28", "class": "aw-t", "transform": "rotate(-68 234 28)"}, text: "017°"}
+          - {draw: text-8, geometry: {"x": "206", "y": "84", "class": "aw-d", "transform": "rotate(-83 206 84)"}, text: "10"}
+          - {draw: text-8, geometry: {"x": "228", "y": "72", "class": "aw-t", "transform": "rotate(-83 228 72)"}, text: "185°"}
+          - {draw: text-8, geometry: {"x": "225", "y": "96", "class": "aw-m", "transform": "rotate(-83 225 96)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "234", "y": "96", "class": "aw-m", "transform": "rotate(-83 234 96)"}, text: "1600T"}
+          - {draw: text-8, geometry: {"x": "195", "y": "174", "class": "aw-d", "transform": "rotate(-83 195 174)"}, text: "17"}
+          - {draw: text-8, geometry: {"x": "212", "y": "174", "class": "aw-m", "transform": "rotate(-83 212 174)"}, text: "1600T"}
+          - {draw: text-8, geometry: {"x": "183", "y": "275", "class": "aw-d", "transform": "rotate(-83 183 275)"}, text: "11"}
+          - {draw: text-8, geometry: {"x": "199", "y": "275", "class": "aw-m", "transform": "rotate(-83 199 275)"}, text: "1600T"}
+          - {draw: text-8, geometry: {"x": "164", "y": "434", "class": "aw-d", "transform": "rotate(-83 164 434)"}, text: "30"}
+          - {draw: text-8, geometry: {"x": "183", "y": "434", "class": "aw-m", "transform": "rotate(-83 183 434)"}, text: "11000"}
+          - {draw: text-8, geometry: {"x": "193", "y": "434", "class": "aw-m", "transform": "rotate(-83 193 434)"}, text: "11000T"}
+          - {draw: text-8, geometry: {"x": "142", "y": "598", "class": "aw-d", "transform": "rotate(-83 142 598)"}, text: "29"}
+          - {draw: text-8, geometry: {"x": "158", "y": "598", "class": "aw-m", "transform": "rotate(-83 158 598)"}, text: "9100T"}
+          - {draw: text-8, geometry: {"x": "140", "y": "686", "class": "aw-t", "transform": "rotate(-83 140 686)"}, text: "005°"}
+          - {draw: text-8, geometry: {"x": "256", "y": "16", "class": "aw-m", "transform": "rotate(74 256 16)"}, text: "FL120"}
+          - {draw: text-8, geometry: {"x": "276", "y": "8", "class": "aw-d", "transform": "rotate(74 276 8)"}, text: "50"}
+          - {draw: text-8, geometry: {"x": "281", "y": "56", "class": "aw-t", "transform": "rotate(74 281 56)"}, text: "345°"}
+          - {draw: text-8, geometry: {"x": "314", "y": "120", "class": "aw-d", "transform": "rotate(90 314 120)"}, text: "11"}
+          - {draw: text-8, geometry: {"x": "292", "y": "122", "class": "aw-m", "transform": "rotate(90 292 122)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "294", "y": "204", "class": "aw-d", "transform": "rotate(88 294 204)"}, text: "15"}
+          - {draw: text-8, geometry: {"x": "296", "y": "234", "class": "aw-t", "transform": "rotate(88 296 234)"}, text: "355°"}
+          - {draw: text-8, geometry: {"x": "254", "y": "266", "class": "aw-d", "transform": "rotate(-84 254 266)"}, text: "37"}
+          - {draw: text-8, geometry: {"x": "264", "y": "304", "class": "aw-t", "transform": "rotate(-84 264 304)"}, text: "003°"}
+          - {draw: text-8, geometry: {"x": "206", "y": "326", "class": "aw-d", "transform": "rotate(-48 206 326)"}, text: "26"}
+          - {draw: text-8, geometry: {"x": "221", "y": "344", "class": "aw-m", "transform": "rotate(-48 221 344)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "194", "y": "362", "class": "aw-t", "transform": "rotate(-48 194 362)"}, text: "041°"}
+          - {draw: text-8, geometry: {"x": "235", "y": "600", "class": "aw-d", "transform": "rotate(-88 235 600)"}, text: "71"}
+          - {draw: text-8, geometry: {"x": "256", "y": "600", "class": "aw-m", "transform": "rotate(-88 256 600)"}, text: "FL150"}
+          - {draw: text-8, geometry: {"x": "248", "y": "756", "class": "aw-t", "transform": "rotate(-88 248 756)"}, text: "358°"}
+          - {draw: text-8, geometry: {"x": "216", "y": "152", "class": "aw-t", "transform": "rotate(60 216 152)"}, text: "147°"}
+          - {draw: text-8, geometry: {"x": "242", "y": "156", "class": "aw-d", "transform": "rotate(60 242 156)"}, text: "12"}
+          - {draw: text-8, geometry: {"x": "222", "y": "168", "class": "aw-m", "transform": "rotate(60 222 168)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "276", "y": "224", "class": "aw-d", "transform": "rotate(60 276 224)"}, text: "11"}
+          - {draw: text-8, geometry: {"x": "270", "y": "240", "class": "aw-t", "transform": "rotate(60 270 240)"}, text: "327°"}
+          - {draw: text-8, geometry: {"x": "328", "y": "302", "class": "aw-d", "transform": "rotate(61 328 302)"}, text: "23"}
+          - {draw: text-8, geometry: {"x": "304", "y": "314", "class": "aw-m", "transform": "rotate(61 304 314)"}, text: "7000"}
+          - {draw: text-8, geometry: {"x": "345", "y": "360", "class": "aw-t", "transform": "rotate(61 345 360)"}, text: "328°"}
+          - {draw: text-8, geometry: {"x": "83", "y": "146", "class": "aw-t", "transform": "rotate(13 83 146)"}, text: "099°"}
+          - {draw: text-8, geometry: {"x": "156", "y": "162", "class": "aw-d", "transform": "rotate(13 156 162)"}, text: "29"}
+          - {draw: text-8, geometry: {"x": "148", "y": "184", "class": "aw-m", "transform": "rotate(13 148 184)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "145", "y": "193", "class": "aw-m", "transform": "rotate(13 145 193)"}, text: "3500T"}
+          - {draw: text-8, geometry: {"x": "278", "y": "200", "class": "aw-t", "transform": "rotate(20 278 200)"}, text: "107°"}
+          - {draw: text-8, geometry: {"x": "332", "y": "212", "class": "aw-d", "transform": "rotate(20 332 212)"}, text: "24"}
+          - {draw: text-8, geometry: {"x": "320", "y": "232", "class": "aw-m", "transform": "rotate(20 320 232)"}, text: "5000"}
+          - {draw: text-8, geometry: {"x": "72", "y": "174", "class": "aw-t", "transform": "rotate(38 72 174)"}, text: "125°"}
+          - {draw: text-8, geometry: {"x": "116", "y": "179", "class": "aw-d", "transform": "rotate(38 116 179)"}, text: "19"}
+          - {draw: text-8, geometry: {"x": "98", "y": "192", "class": "aw-m", "transform": "rotate(38 98 192)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "134", "y": "244", "class": "aw-t", "transform": "rotate(90 134 244)"}, text: "180°"}
+          - {draw: text-8, geometry: {"x": "152", "y": "246", "class": "aw-d", "transform": "rotate(90 152 246)"}, text: "4"}
+          - {draw: text-8, geometry: {"x": "166", "y": "296", "class": "aw-d", "transform": "rotate(88 166 296)"}, text: "11"}
+          - {draw: text-8, geometry: {"x": "140", "y": "302", "class": "aw-m", "transform": "rotate(88 140 302)"}, text: "11200a"}
+          - {draw: text-8, geometry: {"x": "166", "y": "322", "class": "aw-t", "transform": "rotate(88 166 322)"}, text: "360°"}
+          - {draw: text-8, geometry: {"x": "60", "y": "198", "class": "aw-t", "transform": "rotate(13 60 198)"}, text: "100°"}
+          - {draw: text-8, geometry: {"x": "104", "y": "210", "class": "aw-d", "transform": "rotate(13 104 210)"}, text: "19"}
+          - {draw: text-8, geometry: {"x": "98", "y": "229", "class": "aw-m", "transform": "rotate(13 98 229)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "126", "y": "228", "class": "aw-t", "transform": "rotate(13 126 228)"}, text: "280°"}
+          - {draw: text-8, geometry: {"x": "181", "y": "229", "class": "aw-d", "transform": "rotate(13 181 229)"}, text: "5"}
+          - {draw: text-8, geometry: {"x": "178", "y": "244", "class": "aw-t", "transform": "rotate(13 178 244)"}, text: "099°"}
+          - {draw: text-8, geometry: {"x": "238", "y": "241", "class": "aw-d", "transform": "rotate(12 238 241)"}, text: "14"}
+          - {draw: text-8, geometry: {"x": "234", "y": "261", "class": "aw-m", "transform": "rotate(12 234 261)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "355", "y": "268", "class": "aw-d", "transform": "rotate(13 355 268)"}, text: "16"}
+          - {draw: text-8, geometry: {"x": "352", "y": "282", "class": "aw-m", "transform": "rotate(13 352 282)"}, text: "6000"}
+          - {draw: text-8, geometry: {"x": "427", "y": "282", "class": "aw-d", "transform": "rotate(11 427 282)"}, text: "8"}
+          - {draw: text-8, geometry: {"x": "422", "y": "304", "class": "aw-m", "transform": "rotate(11 422 304)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "442", "y": "309", "class": "aw-t", "transform": "rotate(11 442 309)"}, text: "279°"}
+          - {draw: text-8, geometry: {"x": "555", "y": "317", "class": "aw-d", "transform": "rotate(17 555 317)"}, text: "29"}
+          - {draw: text-8, geometry: {"x": "548", "y": "338", "class": "aw-m", "transform": "rotate(17 548 338)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "586", "y": "336", "class": "aw-t", "transform": "rotate(17 586 336)"}, text: "280°"}
+          - {draw: text-8, geometry: {"x": "680", "y": "344", "class": "aw-t", "transform": "rotate(-1.5 680 344)"}, text: "085°"}
+          - {draw: text-8, geometry: {"x": "706", "y": "328", "class": "aw-d", "transform": "rotate(-1.5 706 328)"}, text: "15"}
+          - {draw: text-8, geometry: {"x": "706", "y": "338", "class": "aw-m", "transform": "rotate(-1.5 706 338)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "54", "y": "222", "class": "aw-t", "transform": "rotate(28 54 222)"}, text: "117°"}
+          - {draw: text-8, geometry: {"x": "110", "y": "242", "class": "aw-d", "transform": "rotate(28 110 242)"}, text: "37"}
+          - {draw: text-8, geometry: {"x": "96", "y": "258", "class": "aw-m", "transform": "rotate(28 96 258)"}, text: "8000"}
+          - {draw: text-8, geometry: {"x": "90", "y": "268", "class": "aw-m", "transform": "rotate(28 90 268)"}, text: "7400T"}
+          - {draw: text-8, geometry: {"x": "308", "y": "354", "class": "aw-d", "transform": "rotate(30 308 354)"}, text: "19"}
+          - {draw: text-8, geometry: {"x": "332", "y": "376", "class": "aw-t", "transform": "rotate(30 332 376)"}, text: "297°"}
+          - {draw: text-8, geometry: {"x": "60", "y": "304", "class": "aw-d", "transform": "rotate(33 60 304)"}, text: "9"}
+          - {draw: text-8, geometry: {"x": "48", "y": "324", "class": "aw-m", "transform": "rotate(33 48 324)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "41", "y": "334", "class": "aw-m", "transform": "rotate(33 41 334)"}, text: "3500T"}
+          - {draw: text-8, geometry: {"x": "112", "y": "346", "class": "aw-d", "transform": "rotate(40 112 346)"}, text: "15"}
+          - {draw: text-8, geometry: {"x": "134", "y": "370", "class": "aw-t", "transform": "rotate(40 134 370)"}, text: "303°"}
+          - {draw: text-8, geometry: {"x": "52", "y": "444", "class": "aw-d", "transform": "rotate(-81 52 444)"}, text: "30"}
+          - {draw: text-8, geometry: {"x": "65", "y": "456", "class": "aw-m", "transform": "rotate(-81 65 456)"}, text: "FL120"}
+          - {draw: text-8, geometry: {"x": "69", "y": "434", "class": "aw-m", "transform": "rotate(-81 69 434)"}, text: "3700T"}
+          - {draw: text-8, geometry: {"x": "56", "y": "498", "class": "aw-t", "transform": "rotate(-81 56 498)"}, text: "007°"}
+          - {draw: text-8, geometry: {"x": "69", "y": "358", "class": "aw-t", "transform": "rotate(-81 69 358)"}, text: "187°"}
+          - {draw: text-8, geometry: {"x": "86", "y": "314", "class": "aw-t", "transform": "rotate(-39 86 314)"}, text: "052°"}
+          - {draw: text-8, geometry: {"x": "106", "y": "286", "class": "aw-d", "transform": "rotate(-39 106 286)"}, text: "21"}
+          - {draw: text-8, geometry: {"x": "118", "y": "298", "class": "aw-m", "transform": "rotate(-39 118 298)"}, text: "FL120"}
+          - {draw: text-8, geometry: {"x": "125", "y": "305", "class": "aw-m", "transform": "rotate(-39 125 305)"}, text: "3500T"}
+          - {draw: text-8, geometry: {"x": "175", "y": "256", "class": "aw-t", "transform": "rotate(-39 175 256)"}, text: "232°"}
+          - {draw: text-8, geometry: {"x": "190", "y": "504", "class": "aw-t", "transform": "rotate(-33 190 504)"}, text: "056°"}
+          - {draw: text-8, geometry: {"x": "268", "y": "444", "class": "aw-d", "transform": "rotate(-33 268 444)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "281", "y": "464", "class": "aw-m", "transform": "rotate(-33 281 464)"}, text: "11200T"}
+          - {draw: text-8, geometry: {"x": "332", "y": "412", "class": "aw-t", "transform": "rotate(-33 332 412)"}, text: "236°"}
+          - {draw: text-8, geometry: {"x": "398", "y": "386", "class": "aw-t", "transform": "rotate(-11 398 386)"}, text: "075°"}
+          - {draw: text-8, geometry: {"x": "423", "y": "374", "class": "aw-d", "transform": "rotate(-11 423 374)"}, text: "13"}
+          - {draw: text-8, geometry: {"x": "427", "y": "396", "class": "aw-m", "transform": "rotate(-11 427 396)"}, text: "FL150"}
+          - {draw: text-8, geometry: {"x": "429", "y": "405", "class": "aw-m", "transform": "rotate(-11 429 405)"}, text: "5300T"}
+          - {draw: text-8, geometry: {"x": "468", "y": "370", "class": "aw-d", "transform": "rotate(-11 468 370)"}, text: "5"}
+          - {draw: text-8, geometry: {"x": "528", "y": "355", "class": "aw-d", "transform": "rotate(-6 528 355)"}, text: "24"}
+          - {draw: text-8, geometry: {"x": "534", "y": "376", "class": "aw-m", "transform": "rotate(-6 534 376)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "604", "y": "358", "class": "aw-t", "transform": "rotate(-6 604 358)"}, text: "256°"}
+          - {draw: text-8, geometry: {"x": "678", "y": "366", "class": "aw-t", "transform": "rotate(4 678 366)"}, text: "092°"}
+          - {draw: text-8, geometry: {"x": "704", "y": "368", "class": "aw-d", "transform": "rotate(4 704 368)"}, text: "11"}
+          - {draw: text-8, geometry: {"x": "781", "y": "356", "class": "aw-d", "transform": "rotate(3 781 356)"}, text: "17"}
+          - {draw: text-8, geometry: {"x": "780", "y": "378", "class": "aw-m", "transform": "rotate(3 780 378)"}, text: "FL180"}
+          - {draw: text-8, geometry: {"x": "818", "y": "356", "class": "aw-t", "transform": "rotate(3 818 356)"}, text: "272°"}
+          - {draw: text-8, geometry: {"x": "381", "y": "408", "class": "aw-t", "transform": "rotate(74 381 408)"}, text: "161°"}
+          - {draw: text-8, geometry: {"x": "360", "y": "434", "class": "aw-m", "transform": "rotate(74 360 434)"}, text: "11200a"}
+          - {draw: text-8, geometry: {"x": "354", "y": "462", "class": "aw-t", "transform": "rotate(74 354 462)"}, text: "341°"}
+          - {draw: text-8, geometry: {"x": "363", "y": "480", "class": "aw-t", "transform": "rotate(74 363 480)"}, text: "161°"}
+          - {draw: text-8, geometry: {"x": "374", "y": "486", "class": "aw-m", "transform": "rotate(74 374 486)"}, text: "11200a"}
+          - {draw: text-8, geometry: {"x": "396", "y": "475", "class": "aw-d", "transform": "rotate(74 396 475)"}, text: "6"}
+          - {draw: text-8, geometry: {"x": "404", "y": "489", "class": "aw-t", "transform": "rotate(74 404 489)"}, text: "341°"}
+          - {draw: text-8, geometry: {"x": "30", "y": "504", "class": "aw-t", "transform": "rotate(68 30 504)"}, text: "150°"}
+          - {draw: text-8, geometry: {"x": "36", "y": "514", "class": "aw-d", "transform": "rotate(68 36 514)"}, text: "39"}
+          - {draw: text-8, geometry: {"x": "28", "y": "600", "class": "aw-d", "transform": "rotate(-88 28 600)"}, text: "21"}
+          - {draw: text-8, geometry: {"x": "50", "y": "600", "class": "aw-m", "transform": "rotate(-88 50 600)"}, text: "FL150"}
+          - {draw: text-8, geometry: {"x": "28", "y": "718", "class": "aw-d", "transform": "rotate(-88 28 718)"}, text: "32"}
+          - {draw: text-8, geometry: {"x": "32", "y": "750", "class": "aw-t", "transform": "rotate(-88 32 750)"}, text: "359°"}
+          - {draw: text-8, geometry: {"x": "94", "y": "608", "class": "aw-d", "transform": "rotate(63 94 608)"}, text: "31"}
+          - {draw: text-8, geometry: {"x": "73", "y": "622", "class": "aw-m", "transform": "rotate(63 73 622)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "120", "y": "686", "class": "aw-t", "transform": "rotate(63 120 686)"}, text: "330°"}
+          - {draw: text-8, geometry: {"x": "79", "y": "686", "class": "aw-d", "transform": "rotate(22 79 686)"}, text: "16"}
+          - {draw: text-8, geometry: {"x": "68", "y": "706", "class": "aw-m", "transform": "rotate(22 68 706)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "109", "y": "707", "class": "aw-t", "transform": "rotate(22 109 707)"}, text: "289°"}
+          - {draw: text-8, geometry: {"x": "48", "y": "760", "class": "aw-t", "transform": "rotate(-25 48 760)"}, text: "062°"}
+          - {draw: text-8, geometry: {"x": "74", "y": "742", "class": "aw-d", "transform": "rotate(-25 74 742)"}, text: "46"}
+          - {draw: text-8, geometry: {"x": "80", "y": "756", "class": "aw-m", "transform": "rotate(-25 80 756)"}, text: "2700a"}
+          - {draw: text-8, geometry: {"x": "106", "y": "734", "class": "aw-t", "transform": "rotate(-25 106 734)"}, text: "242°"}
+          - {draw: text-8, geometry: {"x": "492", "y": "706", "class": "aw-m"}, text: "MAA FL140"}
+          - {draw: text-8, geometry: {"x": "492", "y": "715", "class": "aw-d"}, text: "13"}
+          - {draw: text-8, geometry: {"x": "492", "y": "736", "class": "aw-m"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "715", "y": "706", "class": "aw-m"}, text: "MAA FL140"}
+          - {draw: text-8, geometry: {"x": "715", "y": "715", "class": "aw-d"}, text: "58"}
+          - {draw: text-8, geometry: {"x": "715", "y": "736", "class": "aw-m"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "904", "y": "726", "class": "aw-t"}, text: "268°"}
+          - {draw: text-8, geometry: {"x": "562", "y": "210", "class": "aw-d", "transform": "rotate(54 562 210)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "542", "y": "224", "class": "aw-m", "transform": "rotate(54 542 224)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "612", "y": "294", "class": "aw-t", "transform": "rotate(54 612 294)"}, text: "320°"}
+          - {draw: text-8, geometry: {"x": "454", "y": "74", "class": "aw-d", "transform": "rotate(52 454 74)"}, text: "25"}
+          - {draw: text-8, geometry: {"x": "434", "y": "86", "class": "aw-m", "transform": "rotate(52 434 86)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "574", "y": "194", "class": "aw-d", "transform": "rotate(62 574 194)"}, text: "38"}
+          - {draw: text-8, geometry: {"x": "618", "y": "282", "class": "aw-t", "transform": "rotate(62 618 282)"}, text: "330°"}
+          - {draw: text-8, geometry: {"x": "494", "y": "24", "class": "aw-d", "transform": "rotate(62 494 24)"}, text: "19"}
+          - {draw: text-8, geometry: {"x": "476", "y": "36", "class": "aw-m", "transform": "rotate(62 476 36)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "625", "y": "178", "class": "aw-t", "transform": "rotate(86 625 178)"}, text: "175°"}
+          - {draw: text-8, geometry: {"x": "647", "y": "224", "class": "aw-d", "transform": "rotate(86 647 224)"}, text: "27"}
+          - {draw: text-8, geometry: {"x": "625", "y": "222", "class": "aw-m", "transform": "rotate(86 625 222)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "638", "y": "312", "class": "aw-t", "transform": "rotate(86 638 312)"}, text: "354°"}
+          - {draw: text-8, geometry: {"x": "658", "y": "178", "class": "aw-t", "transform": "rotate(-82 658 178)"}, text: "186°"}
+          - {draw: text-8, geometry: {"x": "651", "y": "246", "class": "aw-d", "transform": "rotate(-82 651 246)"}, text: "27"}
+          - {draw: text-8, geometry: {"x": "676", "y": "244", "class": "aw-m", "transform": "rotate(-82 676 244)"}, text: "FL90"}
+          - {draw: text-8, geometry: {"x": "654", "y": "314", "class": "aw-t", "transform": "rotate(-82 654 314)"}, text: "005°"}
+          - {draw: text-8, geometry: {"x": "666", "y": "310", "class": "aw-t", "transform": "rotate(-72 666 310)"}, text: "017°"}
+          - {draw: text-8, geometry: {"x": "692", "y": "198", "class": "aw-d", "transform": "rotate(-72 692 198)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "718", "y": "142", "class": "aw-t", "transform": "rotate(-72 718 142)"}, text: "198°"}
+          - {draw: text-8, geometry: {"x": "738", "y": "86", "class": "aw-t", "transform": "rotate(-72 738 86)"}, text: "018°"}
+          - {draw: text-8, geometry: {"x": "748", "y": "26", "class": "aw-d", "transform": "rotate(-72 748 26)"}, text: "22"}
+          - {draw: text-8, geometry: {"x": "772", "y": "34", "class": "aw-m", "transform": "rotate(-72 772 34)"}, text: "FL110"}
+          - {draw: text-8, geometry: {"x": "686", "y": "284", "class": "aw-t", "transform": "rotate(-64 686 284)"}, text: "025°"}
+          - {draw: text-8, geometry: {"x": "722", "y": "176", "class": "aw-d", "transform": "rotate(-64 722 176)"}, text: "89"}
+          - {draw: text-8, geometry: {"x": "742", "y": "190", "class": "aw-m", "transform": "rotate(-64 742 190)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "962", "y": "14", "class": "aw-d", "transform": "rotate(64 962 14)"}, text: "5"}
+          - {draw: text-8, geometry: {"x": "992", "y": "66", "class": "aw-d", "transform": "rotate(64 992 66)"}, text: "18"}
+          - {draw: text-8, geometry: {"x": "974", "y": "78", "class": "aw-m", "transform": "rotate(64 974 78)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "632", "y": "396", "class": "aw-t", "transform": "rotate(-72 632 396)"}, text: "194°"}
+          - {draw: text-8, geometry: {"x": "614", "y": "412", "class": "aw-d", "transform": "rotate(-72 614 412)"}, text: "23"}
+          - {draw: text-8, geometry: {"x": "634", "y": "422", "class": "aw-m", "transform": "rotate(-72 634 422)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "560", "y": "594", "class": "aw-d", "transform": "rotate(-73 560 594)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "586", "y": "602", "class": "aw-m", "transform": "rotate(-73 586 602)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "542", "y": "695", "class": "aw-t", "transform": "rotate(-73 542 695)"}, text: "014°"}
+          - {draw: text-8, geometry: {"x": "648", "y": "404", "class": "aw-t", "transform": "rotate(88 648 404)"}, text: "176°"}
+          - {draw: text-8, geometry: {"x": "666", "y": "444", "class": "aw-d", "transform": "rotate(88 666 444)"}, text: "37"}
+          - {draw: text-8, geometry: {"x": "642", "y": "446", "class": "aw-m", "transform": "rotate(88 642 446)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "652", "y": "558", "class": "aw-t", "transform": "rotate(88 652 558)"}, text: "356°"}
+          - {draw: text-8, geometry: {"x": "646", "y": "628", "class": "aw-t", "transform": "rotate(-76 646 628)"}, text: "192°"}
+          - {draw: text-8, geometry: {"x": "628", "y": "682", "class": "aw-d", "transform": "rotate(-76 628 682)"}, text: "56"}
+          - {draw: text-8, geometry: {"x": "622", "y": "752", "class": "aw-t", "transform": "rotate(-76 622 752)"}, text: "012°"}
+          - {draw: text-8, geometry: {"x": "670", "y": "412", "class": "aw-t", "transform": "rotate(67 670 412)"}, text: "157°"}
+          - {draw: text-8, geometry: {"x": "748", "y": "568", "class": "aw-d", "transform": "rotate(67 748 568)"}, text: "44"}
+          - {draw: text-8, geometry: {"x": "722", "y": "574", "class": "aw-m", "transform": "rotate(67 722 574)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "794", "y": "694", "class": "aw-d", "transform": "rotate(67 794 694)"}, text: "37"}
+          - {draw: text-8, geometry: {"x": "806", "y": "750", "class": "aw-t", "transform": "rotate(67 806 750)"}, text: "337°"}
+          - {draw: text-8, geometry: {"x": "680", "y": "405", "class": "aw-t", "transform": "rotate(59 680 405)"}, text: "149°"}
+          - {draw: text-8, geometry: {"x": "730", "y": "478", "class": "aw-d", "transform": "rotate(59 730 478)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "708", "y": "488", "class": "aw-m", "transform": "rotate(59 708 488)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "750", "y": "526", "class": "aw-t", "transform": "rotate(59 750 526)"}, text: "329°"}
+          - {draw: text-8, geometry: {"x": "882", "y": "650", "class": "aw-d", "transform": "rotate(46 882 650)"}, text: "35"}
+          - {draw: text-8, geometry: {"x": "864", "y": "668", "class": "aw-m", "transform": "rotate(46 864 668)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "916", "y": "704", "class": "aw-t", "transform": "rotate(46 916 704)"}, text: "314°"}
+          - {draw: text-8, geometry: {"x": "988", "y": "742", "class": "aw-t", "transform": "rotate(-68 988 742)"}, text: "018°"}
+          - {draw: text-8, geometry: {"x": "672", "y": "386", "class": "aw-t", "transform": "rotate(55 672 386)"}, text: "146°"}
+          - {draw: text-8, geometry: {"x": "718", "y": "422", "class": "aw-d", "transform": "rotate(55 718 422)"}, text: "31"}
+          - {draw: text-8, geometry: {"x": "710", "y": "434", "class": "aw-m", "transform": "rotate(55 710 434)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "754", "y": "500", "class": "aw-t", "transform": "rotate(55 754 500)"}, text: "326°"}
+          - {draw: text-8, geometry: {"x": "684", "y": "376", "class": "aw-t", "transform": "rotate(40 684 376)"}, text: "131°"}
+          - {draw: text-8, geometry: {"x": "756", "y": "434", "class": "aw-d", "transform": "rotate(40 756 434)"}, text: "32"}
+          - {draw: text-8, geometry: {"x": "742", "y": "448", "class": "aw-m", "transform": "rotate(40 742 448)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "880", "y": "548", "class": "aw-d", "transform": "rotate(44 880 548)"}, text: "28"}
+          - {draw: text-8, geometry: {"x": "994", "y": "654", "class": "aw-d", "transform": "rotate(44 994 654)"}, text: "22"}
+          - {draw: text-8, geometry: {"x": "974", "y": "672", "class": "aw-m", "transform": "rotate(44 974 672)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "972", "y": "594", "class": "aw-t", "transform": "rotate(-48 972 594)"}, text: "040°"}
+          - {draw: text-8, geometry: {"x": "578", "y": "378", "class": "aw-d", "transform": "rotate(49 578 378)"}, text: "55"}
+          - {draw: text-8, geometry: {"x": "598", "y": "405", "class": "aw-m", "transform": "rotate(49 598 405)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "676", "y": "486", "class": "aw-t", "transform": "rotate(49 676 486)"}, text: "317°"}
+          - {draw: text-8, geometry: {"x": "558", "y": "416", "class": "aw-d", "transform": "rotate(43 558 416)"}, text: "49"}
+          - {draw: text-8, geometry: {"x": "582", "y": "444", "class": "aw-m", "transform": "rotate(43 582 444)"}, text: "FL100"}
+          - {draw: text-8, geometry: {"x": "634", "y": "468", "class": "aw-t", "transform": "rotate(43 634 468)"}, text: "311°"}
+          - {draw: text-8, geometry: {"x": "626", "y": "490", "class": "aw-d", "transform": "rotate(22 626 490)"}, text: "6"}
+          - {draw: text-8, geometry: {"x": "615", "y": "506", "class": "aw-t", "transform": "rotate(22 615 506)"}, text: "109°"}
+          - {draw: text-8, geometry: {"x": "672", "y": "506", "class": "aw-d", "transform": "rotate(22 672 506)"}, text: "9"}
+          - {draw: text-8, geometry: {"x": "735", "y": "532", "class": "aw-d", "transform": "rotate(22 735 532)"}, text: "10"}
+          - {draw: text-8, geometry: {"x": "880", "y": "584", "class": "aw-d", "transform": "rotate(22 880 584)"}, text: "28"}
+          - {draw: text-8, geometry: {"x": "870", "y": "608", "class": "aw-m", "transform": "rotate(22 870 608)"}, text: "FL70"}
+          - {draw: text-8, geometry: {"x": "812", "y": "438", "class": "aw-t", "transform": "rotate(-74 812 438)"}, text: "196°"}
+          - {draw: text-8, geometry: {"x": "805", "y": "458", "class": "aw-d", "transform": "rotate(-74 805 458)"}, text: "10"}
+          - {draw: text-8, geometry: {"x": "824", "y": "464", "class": "aw-m", "transform": "rotate(-74 824 464)"}, text: "FL80"}
+          - {draw: text-8, geometry: {"x": "835", "y": "468", "class": "aw-t", "transform": "rotate(-74 835 468)"}, text: "014°"}
+          - {draw: text-8, geometry: {"x": "848", "y": "480", "class": "aw-t", "transform": "rotate(-18 848 480)"}, text: "071°"}
+          - {draw: text-8, geometry: {"x": "975", "y": "420", "class": "aw-d", "transform": "rotate(-18 975 420)"}, text: "52"}
+          - {draw: text-8, geometry: {"x": "980", "y": "446", "class": "aw-m", "transform": "rotate(-18 980 446)"}, text: "FL110"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-navaids", "clip-path": "url(#chart-clip)"}
+    children:
+      - draw: group
+        fix: "BTA"
+        geometry: {"class": "jeppesen-chart-vor", "data-navaid": "BTA"}
+        children:
+          - {draw: enroute-circle-16, geometry: {"r": "21.5", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-curve-65, geometry: {"d": "M0.4,-17L0.6,-21.5M9.8,-15.9L11.2,-18.3M16.4,-8.9L18.9,-10.3M17,0.4L21.5,0.6M15.9,9.8L18.3,11.2M8.9,16.4L10.3,18.9M-0.4,17L-0.6,21.5M-9.8,15.9L-11.2,18.3M-16.4,8.9L-18.9,10.3M-17,-0.4L-21.5,-0.6M-15.9,-9.8L-18.3,-11.2M-8.9,-16.4L-10.3,-18.9", "stroke": "#111"}}
+          - {draw: symbol, geometry: {"href": "#sym-vordme-c"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-vor-box"}
+        children:
+          - {draw: enroute-line-17, geometry: {"x1": "375", "y1": "378", "x2": "394", "y2": "352", "stroke": "#111"}}
+          - {draw: enroute-rectangle-7, geometry: {"x": "392", "y": "326", "width": "78", "height": "26", "rx": "3.2", "fill": "#fff", "stroke": "#111"}}
+          - {draw: rectangle-2, geometry: {"x": "409.8", "y": "322", "width": "42.4", "height": "8", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"x": "431", "y": "320", "font-size": "7.6", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "BASTIA"}
+          - {draw: text-2, geometry: {"x": "431", "y": "328.2", "font-size": "7.6", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "PORETTA"}
+          - {draw: text-2, geometry: {"x": "399.2", "y": "337.2", "font-size": "6.4", "fill": "#111", "text-anchor": "middle"}, text: "D"}
+          - {draw: text-2, geometry: {"x": "399.2", "y": "344", "font-size": "6.2", "fill": "#111", "text-anchor": "middle"}, text: "(H)"}
+          - {draw: text-2, geometry: {"x": "436", "y": "342.5", "font-size": "11.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "114.15 BTA"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#111"}
+            children:
+              - {"morse": "BTA", "at": [418.7, 347.1], "size": [30.7, 1.4]}
+      - {draw: text-8, geometry: {"x": "424", "y": "360", "class": "wp-s", "fill": "#111", "stroke": "#fff"}, text: "(On request G-374)"}
+      - draw: group
+        fix: "ELB"
+        geometry: {"class": "jeppesen-chart-vor", "data-navaid": "ELB", "transform": "scale(.8)"}
+        children:
+          - {draw: enroute-circle-16, geometry: {"r": "21.5", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-curve-65, geometry: {"d": "M0.4,-17L0.6,-21.5M9.8,-15.9L11.2,-18.3M16.4,-8.9L18.9,-10.3M17,0.4L21.5,0.6M15.9,9.8L18.3,11.2M8.9,16.4L10.3,18.9M-0.4,17L-0.6,21.5M-9.8,15.9L-11.2,18.3M-16.4,8.9L-18.9,10.3M-17,-0.4L-21.5,-0.6M-15.9,-9.8L-18.3,-11.2M-8.9,-16.4L-10.3,-18.9", "stroke": "#111"}}
+          - {draw: symbol, geometry: {"href": "#sym-vortac-c"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-vor-box"}
+        children:
+          - {draw: enroute-line-17, geometry: {"x1": "659", "y1": "338", "x2": "686", "y2": "303", "stroke": "#111"}}
+          - {draw: enroute-rectangle-7, geometry: {"x": "677", "y": "277", "width": "74", "height": "26", "rx": "3.2", "fill": "#fff", "stroke": "#111"}}
+          - {draw: rectangle-2, geometry: {"x": "700.6", "y": "273", "width": "26.8", "height": "8", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"x": "714", "y": "278.8", "font-size": "8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "ELBA"}
+          - {draw: text-2, geometry: {"x": "684.2", "y": "288.2", "font-size": "6.4", "fill": "#111", "text-anchor": "middle"}, text: "D"}
+          - {draw: text-2, geometry: {"x": "684.2", "y": "295", "font-size": "6.2", "fill": "#111", "text-anchor": "middle"}, text: "(H)"}
+          - {draw: text-2, geometry: {"x": "719", "y": "293.5", "font-size": "11.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "114.7 ELB"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#111"}
+            children:
+              - {"morse": "ELB", "at": [700.1, 298], "size": [33.8, 1.6]}
+      - draw: group
+        fix: "AJO"
+        geometry: {"class": "jeppesen-chart-vor", "data-navaid": "AJO"}
+        children:
+          - {draw: enroute-circle-16, geometry: {"r": "21.5", "fill": "#fff", "stroke": "#111"}}
+          - {draw: enroute-curve-65, geometry: {"d": "M0.4,-17L0.6,-21.5M9.8,-15.9L11.2,-18.3M16.4,-8.9L18.9,-10.3M17,0.4L21.5,0.6M15.9,9.8L18.3,11.2M8.9,16.4L10.3,18.9M-0.4,17L-0.6,21.5M-9.8,15.9L-11.2,18.3M-16.4,8.9L-18.9,10.3M-17,-0.4L-21.5,-0.6M-15.9,-9.8L-18.3,-11.2M-8.9,-16.4L-10.3,-18.9", "stroke": "#111"}}
+          - {draw: symbol, geometry: {"href": "#sym-vordme-c"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-vor-box"}
+        children:
+          - {draw: enroute-line-17, geometry: {"x1": "154", "y1": "709", "x2": "167", "y2": "703", "stroke": "#111"}}
+          - {draw: enroute-rectangle-7, geometry: {"x": "167", "y": "694", "width": "76", "height": "26", "rx": "3.2", "fill": "#fff", "stroke": "#111"}}
+          - {draw: rectangle-2, geometry: {"x": "183.8", "y": "690", "width": "42.4", "height": "8", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"x": "205", "y": "695.8", "font-size": "8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "AJACCIO"}
+          - {draw: text-2, geometry: {"x": "174.2", "y": "705.2", "font-size": "6.4", "fill": "#111", "text-anchor": "middle"}, text: "D"}
+          - {draw: text-2, geometry: {"x": "174.2", "y": "712", "font-size": "6.2", "fill": "#111", "text-anchor": "middle"}, text: "(H)"}
+          - {draw: text-2, geometry: {"x": "210", "y": "710.5", "font-size": "11.2", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "114.8 AJO"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#111"}
+            children:
+              - {"morse": "AJO", "at": [184.3, 715], "size": [47.3, 1.6]}
+      - {draw: text-8, geometry: {"x": "206", "y": "730", "class": "wp-s", "fill": "#111", "stroke": "#fff"}, text: "(On request M-622)"}
+      - {draw: symbol, geometry: {"href": "#sym-vortac-c", "x": "854", "y": "336"}}
+      - draw: group
+        geometry: {"class": "t-cond", "text-anchor": "middle"}
+        children:
+          - {draw: text-2, geometry: {"x": "892", "y": "331", "font-size": "8.2", "fill": "#0082b0"}, text: "GROSSETO"}
+          - {draw: text-2, geometry: {"x": "892", "y": "340", "font-size": "8", "fill": "#0082b0"}, text: "-Mil"}
+          - {draw: text-2, geometry: {"x": "892", "y": "349", "font-size": "8", "fill": "#0082b0"}, text: "LIRS 17-77"}
+          - {draw: text-2, geometry: {"x": "894", "y": "359", "font-size": "8.6", "fill": "#111"}, text: "D109.85 GRO"}
+      - draw: enroute-group-2
+        geometry: {"class": "jeppesen-chart-morse", "fill": "#111"}
+        children:
+          - {"morse": "GRO", "at": [873, 364.4], "size": [42, 1.3]}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-ndb-box"}
+        children:
+          - {draw: enroute-rectangle-23, geometry: {"x": "592", "y": "-4", "width": "56", "height": "26", "rx": "2.5", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: rectangle-2, geometry: {"x": "606.6", "y": "-7.5", "width": "26.8", "height": "7", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"x": "620", "y": "-1.8", "font-size": "7.8", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "PISA"}
+          - {draw: text-2, geometry: {"x": "620", "y": "12", "font-size": "10.2", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "379 PIS"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#359648"}
+            children:
+              - {"morse": "PIS", "at": [604.1, 17.1], "size": [31.8, 1.4]}
+      - draw: group
+        fix: "CV"
+        geometry: {"class": "jeppesen-chart-ndb", "data-navaid": "CV"}
+        children:
+          - {draw: enroute-circle-17, geometry: {"r": "7.2", "fill": "#e4f4e6"}}
+          - {draw: enroute-circle-14, geometry: {"r": "3.4", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: enroute-circle-dashed-3, geometry: {"r": "5.2", "stroke": "#359648"}}
+          - {draw: enroute-circle-dashed-4, geometry: {"r": "6.8", "transform": "rotate(14)", "stroke": "#359648"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-ndb-box"}
+        children:
+          - {draw: enroute-line-6, geometry: {"x1": "134", "y1": "392", "x2": "146", "y2": "392", "stroke": "#359648"}}
+          - {draw: enroute-rectangle-23, geometry: {"x": "61", "y": "369", "width": "73", "height": "47", "rx": "2.5", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: text-2, geometry: {"x": "97.5", "y": "377.5", "font-size": "7.4", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "CALVI"}
+          - {draw: text-2, geometry: {"x": "97.5", "y": "385.7", "font-size": "7.4", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "SAINTE"}
+          - {draw: text-2, geometry: {"x": "97.5", "y": "393.9", "font-size": "7.4", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "CATHERINE"}
+          - {draw: text-2, geometry: {"x": "97.5", "y": "405.6", "font-size": "10.2", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "375 CV"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#359648"}
+            children:
+              - {"morse": "CV", "at": [82.7, 411.2], "size": [29.6, 1.3]}
+      - {draw: text-8, geometry: {"x": "98", "y": "427", "class": "wp-s", "fill": "#111", "stroke": "#fff"}, text: "(On request A-32)"}
+      - draw: group
+        fix: "BP"
+        geometry: {"class": "jeppesen-chart-ndb", "data-navaid": "BP"}
+        children:
+          - {draw: enroute-circle-17, geometry: {"r": "7.2", "fill": "#e4f4e6"}}
+          - {draw: enroute-circle-14, geometry: {"r": "3.4", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: enroute-circle-dashed-3, geometry: {"r": "5.2", "stroke": "#359648"}}
+          - {draw: enroute-circle-dashed-4, geometry: {"r": "6.8", "transform": "rotate(14)", "stroke": "#359648"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-ndb-box"}
+        children:
+          - {draw: enroute-line-6, geometry: {"x1": "385", "y1": "461", "x2": "451", "y2": "473", "stroke": "#359648"}}
+          - {draw: enroute-rectangle-23, geometry: {"x": "451", "y": "465", "width": "73", "height": "27", "rx": "2.5", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: rectangle-2, geometry: {"x": "468.9", "y": "461.5", "width": "37.2", "height": "7", "fill": "#fff"}}
+          - {draw: text-2, geometry: {"x": "487.5", "y": "467.2", "font-size": "7.8", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "BASTIA"}
+          - {draw: text-2, geometry: {"x": "487.5", "y": "481", "font-size": "10.2", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}, text: "369 BP"}
+          - draw: enroute-group-2
+            geometry: {"class": "jeppesen-chart-morse", "fill": "#359648"}
+            children:
+              - {"morse": "BP", "at": [472.7, 487.2], "size": [29.6, 1.3]}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LIQS", "transform": "translate(912,134)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.4", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.4V-6.6M0,4.4V6.6M-4.4,0H-6.6M4.4,0H6.6", "stroke": "#359648"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LIRJ", "transform": "translate(595,344)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.2", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.2V-6.4M0,4.2V6.4M-4.2,0H-6.4M4.2,0H6.4", "stroke": "#0082b0"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LFKC", "transform": "translate(154,412)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.5", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.5V-6.7M0,4.5V6.7M-4.5,0H-6.7M4.5,0H6.7", "stroke": "#0082b0"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LFKT", "transform": "translate(274,512)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.4", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.4V-6.6M0,4.4V6.6M-4.4,0H-6.6M4.4,0H6.6", "stroke": "#359648"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LFKS", "transform": "translate(336,666)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.6", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.6V-6.8M0,4.6V6.8M-4.6,0H-6.8M4.6,0H6.8", "stroke": "#0082b0"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LFKJ", "transform": "translate(149,658)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.6", "fill": "#fff", "stroke": "#0082b0"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.6V-6.8M0,4.6V6.8M-4.6,0H-6.8M4.6,0H6.8", "stroke": "#0082b0"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LFKO", "transform": "translate(172,766)"}
+        children:
+          - {draw: enroute-circle-18, geometry: {"r": "4.3", "fill": "#fff", "stroke": "#359648"}}
+          - {draw: enroute-curve-24, geometry: {"d": "M0,-4.3V-6.5M0,4.3V6.5M-4.3,0H-6.5M4.3,0H6.5", "stroke": "#359648"}}
+      - draw: group-18
+        geometry: {"font-size": "8", "class": "t-cond", "fill": "#0082b0", "text-anchor": "middle"}
+        children:
+          - {draw: text-8, geometry: {"x": "597", "y": "372"}, text: "*AFIS 123.7"}
+          - {draw: text-8, geometry: {"x": "597", "y": "380.8"}, text: "MARINA"}
+          - {draw: text-8, geometry: {"x": "597", "y": "389.6"}, text: "DI CAMPO"}
+          - {draw: text-8, geometry: {"x": "597", "y": "398.4"}, text: "LIRJ 31-31"}
+          - {draw: text-8, geometry: {"x": "128", "y": "449"}, text: "ATIS 131.17"}
+          - {draw: text-8, geometry: {"x": "128", "y": "457.8"}, text: "CALVI"}
+          - {draw: text-8, geometry: {"x": "128", "y": "466.6"}, text: "St Catherine"}
+          - {draw: text-8, geometry: {"x": "128", "y": "475.4"}, text: "LFKC 210-76"}
+          - {draw: text-8, geometry: {"x": "412", "y": "427"}, text: "ATIS 125.92"}
+          - {draw: text-8, geometry: {"x": "412", "y": "435.8"}, text: "BASTIA"}
+          - {draw: text-8, geometry: {"x": "412", "y": "444.6"}, text: "Poretta"}
+          - {draw: text-8, geometry: {"x": "412", "y": "453.4"}, text: "LFKB 26-82"}
+          - {draw: text-8, geometry: {"x": "354", "y": "647"}, text: "SOLENZARA"}
+          - {draw: text-8, geometry: {"x": "354", "y": "655.8"}, text: "LFKS 29-86"}
+          - {draw: text-8, geometry: {"x": "204", "y": "646"}, text: "ATIS 126.92"}
+          - {draw: text-8, geometry: {"x": "204", "y": "654.8"}, text: "AJACCIO"}
+          - {draw: text-8, geometry: {"x": "204", "y": "663.6"}, text: "Napoleon Bonaparte"}
+          - {draw: text-8, geometry: {"x": "204", "y": "672.4"}, text: "LFKJ 19-79"}
+      - draw: group-23
+        geometry: {"font-size": "8", "class": "t-cond", "fill": "#359648", "text-anchor": "middle"}
+        children:
+          - {draw: text-8, geometry: {"x": "886", "y": "132"}, text: "Siena"}
+          - {draw: text-8, geometry: {"x": "886", "y": "140.9"}, text: "Ampugnano"}
+          - {draw: text-8, geometry: {"x": "886", "y": "149.8"}, text: "LIQS 634-46"}
+          - {draw: text-8, geometry: {"x": "276", "y": "529"}, text: "*123.5 AFIS"}
+          - {draw: text-8, geometry: {"x": "276", "y": "537.9"}, text: "(French only)"}
+          - {draw: text-8, geometry: {"x": "276", "y": "546.8"}, text: "Corte"}
+          - {draw: text-8, geometry: {"x": "276", "y": "555.7"}, text: "LFKT 1132-31"}
+          - {draw: text-8, geometry: {"x": "198", "y": "752"}, text: "Propriano"}
+          - {draw: text-8, geometry: {"x": "198", "y": "760.9"}, text: "LFKO 16-46"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-waypoints", "clip-path": "url(#chart-clip)", "fill": "#111", "stroke": "#fff"}
+    children:
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "KERIT"}
+        children:
+          - {draw: symbol, fix: "KERIT", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "98", "y": "78", "class": "wp-l", "text-anchor": "end"}, text: "KERIT"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "TORTU"}
+        children:
+          - {draw: symbol, fix: "TORTU", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "206", "y": "58", "class": "wp-l", "text-anchor": "end"}, text: "TORTU"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MEGER"}
+        children:
+          - {draw: symbol, fix: "MEGER", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "292", "y": "78", "class": "wp-l", "text-anchor": "start"}, text: "MEGER"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "AKUTI"}
+        children:
+          - {draw: symbol, fix: "AKUTI", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "198", "y": "134", "class": "wp-l", "text-anchor": "end"}, text: "AKUTI"}
+          - {draw: text-8, geometry: {"x": "168", "y": "144", "class": "wp-s"}, text: "(On request A-9)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "NIRDO"}
+        children:
+          - {draw: symbol, fix: "NIRDO", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "54", "y": "138", "class": "wp-l", "text-anchor": "middle"}, text: "NIRDO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "SODRI"}
+        children:
+          - {draw: symbol, fix: "SODRI", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "38", "y": "178", "class": "wp-l", "text-anchor": "middle"}, text: "SODRI"}
+          - {draw: text-8, geometry: {"x": "40", "y": "190", "class": "wp-s"}, text: "(On request A-3)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GUNPI"}
+        children:
+          - {draw: symbol, fix: "GUNPI", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "294", "y": "158", "class": "wp-l", "text-anchor": "start"}, text: "GUNPI"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "EVIRI"}
+        children:
+          - {draw: symbol, fix: "EVIRI", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "274", "y": "178", "class": "wp-l", "text-anchor": "middle"}, text: "EVIRI"}
+          - {draw: text-8, geometry: {"x": "286", "y": "188", "class": "wp-s"}, text: "(On request G-702)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "NORKA"}
+        children:
+          - {draw: symbol, fix: "NORKA", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "170", "y": "208", "class": "wp-l", "text-anchor": "middle"}, text: "NORKA"}
+          - {draw: text-8, geometry: {"x": "172", "y": "220", "class": "wp-s"}, text: "(On request A-3)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "SUDAS"}
+        children:
+          - {draw: symbol, fix: "SUDAS", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "206", "y": "234", "class": "wp-l", "text-anchor": "start"}, text: "SUDAS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MILNO"}
+        children:
+          - {draw: symbol, fix: "MILNO", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "310", "y": "248", "class": "wp-l", "text-anchor": "start"}, text: "MILNO"}
+          - {draw: text-8, geometry: {"x": "338", "y": "258", "class": "wp-s"}, text: "(On request G-702)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GIRAG"}
+        children:
+          - {draw: symbol, fix: "GIRAG", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "428", "y": "214", "class": "wp-l", "text-anchor": "middle"}, text: "GIRAG"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ALISO"}
+        children:
+          - {draw: symbol, fix: "ALISO", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "398", "y": "265", "class": "wp-l", "text-anchor": "middle"}, text: "ALISO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "DOBIM"}
+        children:
+          - {draw: symbol, fix: "DOBIM", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "460", "y": "235", "class": "wp-l", "text-anchor": "start"}, text: "DOBIM"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "CAPCO"}
+        children:
+          - {draw: symbol, fix: "CAPCO", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "388", "y": "297", "class": "wp-l", "text-anchor": "end"}, text: "CAPCO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MIRSA"}
+        children:
+          - {draw: symbol, fix: "MIRSA", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "458", "y": "289", "class": "wp-l", "text-anchor": "start"}, text: "MIRSA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "CALNO"}
+        children:
+          - {draw: symbol, fix: "CALNO", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "46", "y": "276", "class": "wp-l", "text-anchor": "middle"}, text: "CALNO"}
+          - {draw: text-8, geometry: {"x": "54", "y": "286", "class": "wp-s"}, text: "GEN 112.8 R-198"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "SOUKA"}
+        children:
+          - {draw: symbol, fix: "SOUKA", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "142", "y": "274", "class": "wp-l", "text-anchor": "end"}, text: "SOUKA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GORIT"}
+        children:
+          - {draw: symbol, fix: "GORIT", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "86", "y": "334", "class": "wp-l", "text-anchor": "start"}, text: "GORIT"}
+          - {draw: text-8, geometry: {"x": "114", "y": "344", "class": "wp-s"}, text: "(On request Y-48)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ILROU"}
+        children:
+          - {draw: symbol, fix: "ILROU", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "156", "y": "349", "class": "wp-l", "text-anchor": "middle"}, text: "ILROU"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "RECIF"}
+        children:
+          - {draw: symbol, fix: "RECIF", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "196", "y": "315", "class": "wp-l", "text-anchor": "start"}, text: "RECIF"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "RATAP"}
+        children:
+          - {draw: symbol, fix: "RATAP", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "262", "y": "332", "class": "wp-l", "text-anchor": "start"}, text: "RATAP"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MOULE"}
+        children:
+          - {draw: symbol, fix: "MOULE", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "456", "y": "396", "class": "wp-l", "text-anchor": "start"}, text: "MOULE"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "XOPTA"}
+        children:
+          - {draw: symbol, fix: "XOPTA", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "494", "y": "362", "class": "wp-l", "text-anchor": "middle"}, text: "XOPTA"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "KONER"}
+        children:
+          - {draw: symbol, fix: "KONER", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "402", "y": "18", "class": "wp-l", "text-anchor": "start"}, text: "KONER"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "BAKRO"}
+        children:
+          - {draw: symbol, fix: "BAKRO", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "506", "y": "139", "class": "wp-l", "text-anchor": "start"}, text: "BAKRO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "NORNI"}
+        children:
+          - {draw: symbol, fix: "NORNI", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "536", "y": "104", "class": "wp-l", "text-anchor": "start"}, text: "NORNI"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GOVGO"}
+        children:
+          - {draw: symbol, fix: "GOVGO", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "624", "y": "146", "class": "wp-l", "text-anchor": "end"}, text: "GOVGO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ASVOL"}
+        children:
+          - {draw: symbol, fix: "ASVOL", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "676", "y": "164", "class": "wp-l", "text-anchor": "start"}, text: "ASVOL"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MAREL"}
+        children:
+          - {draw: symbol, fix: "MAREL", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "718", "y": "102", "class": "wp-l", "text-anchor": "end"}, text: "MAREL"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "IBRID"}
+        children:
+          - {draw: symbol, fix: "IBRID", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "950", "y": "34", "class": "wp-l", "text-anchor": "end"}, text: "IBRID"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "UPADU"}
+        children:
+          - {draw: symbol, fix: "UPADU", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "760", "y": "340", "class": "wp-l", "text-anchor": "start"}, text: "UPADU"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ELKAP"}
+        children:
+          - {draw: symbol, fix: "ELKAP", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "726", "y": "378", "class": "wp-l", "text-anchor": "middle"}, text: "ELKAP"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ROSKI"}
+        children:
+          - {draw: symbol, fix: "ROSKI", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "834", "y": "384", "class": "wp-l", "text-anchor": "middle"}, text: "ROSKI"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "BAMVU"}
+        children:
+          - {draw: symbol, fix: "BAMVU", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "836", "y": "418", "class": "wp-l", "text-anchor": "start"}, text: "BAMVU"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "BREMO"}
+        children:
+          - {draw: symbol, fix: "BREMO", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "392", "y": "511", "class": "wp-l", "text-anchor": "middle"}, text: "BREMO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "BEBEV"}
+        children:
+          - {draw: symbol, fix: "BEBEV", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "54", "y": "535", "class": "wp-l", "text-anchor": "start"}, text: "BEBEV"}
+          - {draw: text-8, geometry: {"x": "82", "y": "545", "class": "wp-s"}, text: "(Compulsory Y-48)"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "LIBLO"}
+        children:
+          - {draw: symbol, fix: "LIBLO", geometry: {"href": "#sym-fix-g"}}
+          - {draw: text-8, geometry: {"x": "152", "y": "514", "class": "wp-l", "text-anchor": "end"}, text: "LIBLO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "OBOBO"}
+        children:
+          - {draw: symbol, fix: "OBOBO", geometry: {"href": "#sym-fix-o"}}
+          - {draw: text-8, geometry: {"x": "62", "y": "678", "class": "wp-l", "text-anchor": "middle"}, text: "OBOBO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ASKAG"}
+        children:
+          - {draw: symbol, fix: "ASKAG", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "430", "y": "738", "class": "wp-l", "text-anchor": "end"}, text: "ASKAG"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "NEMIT"}
+        children:
+          - {draw: symbol, fix: "NEMIT", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "590", "y": "487", "class": "wp-l", "text-anchor": "end"}, text: "NEMIT"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "KISTO"}
+        children:
+          - {draw: symbol, fix: "KISTO", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "632", "y": "518", "class": "wp-l", "text-anchor": "middle"}, text: "KISTO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "PODOX"}
+        children:
+          - {draw: symbol, fix: "PODOX", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "688", "y": "540", "class": "wp-l", "text-anchor": "end"}, text: "PODOX"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "NEMBO"}
+        children:
+          - {draw: symbol, fix: "NEMBO", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "772", "y": "518", "class": "wp-l", "text-anchor": "start"}, text: "NEMBO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GILIO"}
+        children:
+          - {draw: symbol, fix: "GILIO", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "802", "y": "507", "class": "wp-l", "text-anchor": "middle"}, text: "GILIO"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "ROTIR"}
+        children:
+          - {draw: symbol, fix: "ROTIR", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "775", "y": "548", "class": "wp-l", "text-anchor": "start"}, text: "ROTIR"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "DEDOM"}
+        children:
+          - {draw: symbol, fix: "DEDOM", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "666", "y": "597", "class": "wp-l", "text-anchor": "start"}, text: "DEDOM"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "VELAD"}
+        children:
+          - {draw: symbol, fix: "VELAD", geometry: {"href": "#sym-wp-o"}}
+          - {draw: text-8, geometry: {"x": "766", "y": "619", "class": "wp-l", "text-anchor": "start"}, text: "VELAD"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "MEDAL"}
+        children:
+          - {draw: symbol, fix: "MEDAL", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "936", "y": "636", "class": "wp-l", "text-anchor": "end"}, text: "MEDAL"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "IBROS"}
+        children:
+          - {draw: symbol, fix: "IBROS", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "544", "y": "738", "class": "wp-l", "text-anchor": "start"}, text: "IBROS"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GISPA"}
+        children:
+          - {draw: symbol, fix: "GISPA", geometry: {"href": "#sym-wp-g"}}
+          - {draw: text-8, geometry: {"x": "948", "y": "725", "class": "wp-l", "text-anchor": "start"}, text: "GISPA"}
+      - {draw: text-8, geometry: {"x": "996", "y": "138", "class": "wp-l", "text-anchor": "end"}, text: "AMT"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-border"}
+    children:
+      - {draw: area-13, geometry: {"points": "0,0 17,0 23,773 0,773", "fill": "#fff"}}
+      - {draw: area-13, geometry: {"points": "0,773 23,773 1000,767 1000,812 0,812", "fill": "#fff"}}
+      - {draw: enroute-polyline, geometry: {"points": "17,0 23,773 1000,767", "stroke": "#007bb0"}}
+      - {draw: enroute-text-4, geometry: {"x": "10", "y": "22", "transform": "rotate(90 10 22)", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "PIRAM"}
+      - {draw: enroute-text-4, geometry: {"x": "12", "y": "486", "transform": "rotate(-90 12 486)", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "LONSU"}
+      - {draw: enroute-text-4, geometry: {"x": "14", "y": "754", "transform": "rotate(-90 14 754)", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "NEGAT"}
+      - {draw: enroute-text-4, geometry: {"x": "44", "y": "787", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "GOPAT"}
+      - {draw: enroute-text-4, geometry: {"x": "228", "y": "786", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "DIKEL"}
+      - {draw: enroute-text-4, geometry: {"x": "608", "y": "785", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "BATOX"}
+      - {draw: enroute-text-4, geometry: {"x": "816", "y": "783", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "TINTO"}
+      - {draw: enroute-text-4, geometry: {"x": "976", "y": "781", "font-size": "8.8", "class": "t-cond", "fill": "#111", "text-anchor": "middle"}, text: "VALMA"}
+      - {draw: text-2, geometry: {"x": "252", "y": "793", "font-size": "16.5", "class": "t-cond", "fill": "#964b3b", "text-anchor": "middle"}, text: "C"}
+      - {draw: text-2, geometry: {"x": "768", "y": "791", "font-size": "16.5", "class": "t-cond", "fill": "#964b3b", "text-anchor": "middle"}, text: "D"}

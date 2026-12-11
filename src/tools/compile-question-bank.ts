@@ -198,27 +198,35 @@ export const compileQuestionBank = async (
     }),
   );
 
+  // Keep question-specific index IDs while sharing the first unannotated file.
+  const sharedFiles = new Map<string, string>();
   const compiledAnnexes = rawQuestions.flatMap((question) =>
     question.annexes.flatMap(({ id, annexId, annotations }) => {
       const annex = annexes.get(annexId);
       const file = annexFiles.get(`${annexId}.${annex?.format}`);
       if (!annex || !file) return [];
       const { format, width, height, description } = annex;
+      const shared = annex.shared && !annotations.length;
+      const assetId = shared ? (sharedFiles.get(annexId) ?? id) : id;
+      if (shared) sharedFiles.set(annexId, assetId);
       const indexAnnex: QuestionBankIndexAnnex = {
         id,
-        href: `/content/annexes/${questionBank}/${id}.svg`,
+        href: `/content/annexes/${questionBank}/${assetId}.svg`,
         format: "svg",
         width,
         height,
         description,
       };
-      const svg = generateAnnotatedSvg({
-        file,
-        format,
-        width,
-        height,
-        annotations,
-      });
+      const svg =
+        assetId === id
+          ? generateAnnotatedSvg({
+              file,
+              format,
+              width,
+              height,
+              annotations,
+            })
+          : undefined;
       return [{ indexAnnex, svg }];
     }),
   );
@@ -239,10 +247,16 @@ export const compileQuestionBank = async (
 
   const outputs = [
     { file: outputIndexFile, text: JSON.stringify(index) },
-    ...compiledAnnexes.map(({ indexAnnex, svg }) => ({
-      file: path.join(outputAnnexesFolder, `${indexAnnex.id}.svg`),
-      text: svg,
-    })),
+    ...compiledAnnexes.flatMap(({ indexAnnex, svg }) =>
+      svg === undefined
+        ? []
+        : [
+            {
+              file: path.join(outputAnnexesFolder, `${indexAnnex.id}.svg`),
+              text: svg,
+            },
+          ],
+    ),
   ];
 
   await fs.mkdir(outputAnnexesFolder, { recursive: true });

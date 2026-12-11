@@ -1,0 +1,330 @@
+# Geometry in the original annex viewBox. Appearance is defined in the chart glossary.
+page: {"viewBox": "0 0 600 1016", "width": "600", "height": "1016", "class": "jeppesen-chart", "data-icao": "EGPD", "data-iata": "ABZ", "data-procedure": "Radar Minimum Altitudes", "data-index": "10-1R"}
+title: "Jeppesen EGPD/ABZ Aberdeen, UK — Radar Minimum Altitudes (10-1R)"
+description: "Aberdeen/Dyce radar minimum altitude sectors, range rings and loss of communication procedures. Training chart dated 18 August 2017."
+drawing:
+  - draw: definitions
+    children:
+      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-10", "chart-css-11", "chart-css-12", "chart-css-13", "chart-css-14", "chart-css-15"]}
+      - draw: clip
+        geometry: {"id": "plan-clip"}
+        children:
+          - {draw: rectangle-2, geometry: {"x": "43", "y": "127", "width": "531", "height": "579"}}
+  - {draw: rectangle, geometry: {"width": "600", "height": "1016", "class": "jeppesen-chart-bg"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-header"}
+    children:
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport-id"}
+        children:
+          - {draw: text, geometry: {"x": "43", "y": "44", "font-size": "18.8", "letter-spacing": ".2", "class": "t-cond"}, text: "EGPD/ABZ"}
+          - {draw: text, geometry: {"x": "43", "y": "58.5", "font-size": "13.5", "letter-spacing": ".3", "class": "t-cond"}, text: "DYCE"}
+          - {draw: text-2, geometry: {"x": "145", "y": "48.5", "font-size": "13.8", "letter-spacing": ".3"}, text: "GSPRM"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-logo", "transform": "translate(226,26.5)"}
+        children:
+          - {draw: curve-6, geometry: {"d": "M0,0H30L21.5,9.5L15.5,4H7.2Z"}}
+          - {draw: curve-9, geometry: {"d": "M8.2,5.8H18L20.4,8.2H12.5Z"}}
+          - {draw: text-3, geometry: {"x": "32", "y": "9.5", "font-size": "13.4", "letter-spacing": ".9"}, text: "JEPPESEN"}
+      - {draw: text, geometry: {"x": "204.5", "y": "54.5", "font-size": "10.2", "letter-spacing": ".2", "class": "jeppesen-chart-date"}, text: "18 AUG 17"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-index-badge", "transform": "translate(262.5,38.5)"}
+        children:
+          - {draw: curve-6, geometry: {"d": "M0,0H40.5A10.2,10.2 0 0,1 40.5,20.4H0Z"}}
+          - {draw: curve-9, geometry: {"d": "M13,1.3H40.5A8.9,8.9 0 0,1 40.5,19.1H13A8.9,8.9 0 0,1 13,1.3Z"}}
+          - {draw: text-4, geometry: {"x": "27.2", "y": "14.9", "font-size": "13.8", "class": "t-cond"}, text: "10-1R"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-title"}
+        children:
+          - {draw: text-22, geometry: {"x": "574", "y": "41.5", "font-size": "18.8", "letter-spacing": ".2", "class": "t-cond"}, text: "ABERDEEN, UK"}
+          - {draw: rectangle-19, geometry: {"x": "386.5", "y": "44.5", "width": "187.5", "height": "14.8"}}
+          - {draw: text-5, geometry: {"x": "480.2", "y": "55.3", "font-size": "10.6", "letter-spacing": ".85"}, text: "RADAR MINIMUM ALTITUDES"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-frame"}
+    children:
+      - {draw: rectangle-47, geometry: {"x": "43", "y": "63", "width": "531", "height": "874"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-briefing-strip"}
+    children:
+      - {draw: curve-23, geometry: {"d": "M43,127H574M173,63V127M232,63V127"}}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Aberdeen Radar"}
+        children:
+          - {draw: text, geometry: {"x": "108", "y": "91.5", "font-size": "9.2"}, text: "ABERDEEN Radar"}
+          - {draw: text, geometry: {"x": "108", "y": "108", "font-size": "14.2", "letter-spacing": ".4", "class": "t-cond"}, text: "119.050"}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "AptElev"}
+        children:
+          - {draw: text, geometry: {"x": "202.5", "y": "90", "font-size": "10.4"}, text: "Apt Elev"}
+          - {draw: text, geometry: {"x": "202.5", "y": "107.5", "font-size": "14.5", "letter-spacing": ".3", "class": "t-cond"}, text: "215′"}
+      - draw: group-38
+        geometry: {"class": "jeppesen-chart-briefing-notes", "font-size": "10.2"}
+        children:
+          - {draw: text-8, geometry: {"x": "244", "y": "77"}, text: "Alt Set: hPa"}
+          - {draw: text-8, geometry: {"x": "317", "y": "77"}, text: "Trans level: By ATC"}
+          - {draw: text-8, geometry: {"x": "427", "y": "77"}, text: "Trans alt: 6000′"}
+          - {draw: text-23, geometry: {"x": "244", "y": "89.5"}, text: "This chart should only be used for cross-checking of"}
+          - {draw: text-23, geometry: {"x": "244", "y": "102"}, text: "assigned altitudes whilst in receipt of an ATC surveillance"}
+          - {draw: text-23, geometry: {"x": "244", "y": "114.5"}, text: "service."}
+  - draw: group-11
+    geometry: {"class": "jeppesen-chart-scale-bar", "font-size": "8.6"}
+    children:
+      - {draw: text-8, geometry: {"x": "35.8", "y": "178.7", "transform": "rotate(-90 35.8 178.7)"}, text: "30"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "252.6", "transform": "rotate(-90 35.8 252.6)"}, text: "25"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "326.6", "transform": "rotate(-90 35.8 326.6)"}, text: "20"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "400.7", "transform": "rotate(-90 35.8 400.7)"}, text: "15"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "474.8", "transform": "rotate(-90 35.8 474.8)"}, text: "10"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "548.8", "transform": "rotate(-90 35.8 548.8)"}, text: "5"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "622.8", "transform": "rotate(-90 35.8 622.8)"}, text: "0"}
+      - {draw: text-8, geometry: {"x": "35.8", "y": "699.8", "transform": "rotate(-90 35.8 699.8)"}, text: "5"}
+      - {draw: text, geometry: {"x": "35.8", "y": "742.5", "transform": "rotate(-90 35.8 742.5)", "font-size": "8.8"}, text: "1 in=7.5 NM"}
+      - {draw: curve-17, geometry: {"d": "M37.2,189.2H43M37.2,263.1H43M37.2,337.1H43M37.2,411.2H43M37.2,485.3H43M37.2,559.3H43M37.2,633.3H43M37.2,707.3H43M38.8,648.1H43M38.8,662.9H43M38.8,677.7H43M38.8,692.5H43", "class": "jeppesen-chart-scale-ticks"}}
+  - draw: group-38
+    geometry: {"class": "jeppesen-chart-graticule", "font-size": "8.4"}
+    children:
+      - {draw: curve-17, geometry: {"d": "M43,156.2H47.5M569.5,156.2H574M43,305H47.5M569.5,305H574M43,453.5H47.5M569.5,453.5H574M43,602H47.5M569.5,602H574M92,127V131.8M92,701.2V706M173,127V131.8M173,701.2V706M254,127V131.8M254,701.2V706M335.5,127V131.8M335.5,701.2V706M416.5,127V131.8M416.5,701.2V706M497,127V131.8M497,701.2V706"}}
+      - {draw: text-8, geometry: {"x": "49.5", "y": "159.2"}, text: "57-30"}
+      - {draw: text-8, geometry: {"x": "49.5", "y": "605.0"}, text: "57-00"}
+      - {draw: text-17, geometry: {"x": "173.0", "y": "699.5"}, text: "02-30"}
+      - {draw: text-17, geometry: {"x": "416.5", "y": "699.5"}, text: "02-00"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-plan-view", "clip-path": "url(#plan-clip)"}
+    children:
+      - draw: group
+        geometry: {"class": "jeppesen-chart-range-rings"}
+        children:
+          - {draw: circle-27, geometry: {"cx": "320", "cy": "422.2", "r": "148.1"}}
+          - {draw: circle-27, geometry: {"cx": "320", "cy": "422.2", "r": "296.2"}}
+          - {draw: text-67, geometry: {"x": "321", "y": "284.5", "font-size": "9.5"}, text: "10NM"}
+          - {draw: text-67, geometry: {"x": "319", "y": "138.5", "font-size": "9.5"}, text: "20NM"}
+          - {draw: text-67, geometry: {"x": "262.5", "y": "558", "transform": "rotate(24 262.5 558)", "font-size": "9.5"}, text: "10NM"}
+          - {draw: text-67, geometry: {"x": "127", "y": "640", "transform": "rotate(42 127 640)", "font-size": "9.5"}, text: "20NM"}
+          - {draw: text-68, geometry: {"x": "427.5", "y": "513.5", "transform": "rotate(-47 427.5 513.5)", "font-size": "9.5"}, text: "10NM"}
+          - {draw: text-68, geometry: {"x": "538.5", "y": "612", "transform": "rotate(-47 538.5 612)", "font-size": "9.5"}, text: "20NM"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-ndb-box", "data-ident": "ATF", "data-screened": "true"}
+        children:
+          - {draw: area-9, geometry: {"points": "379.5,593 367.5,537.5 383.0,593"}}
+          - {draw: rectangle-48, geometry: {"x": "350.5", "y": "593", "width": "61.5", "height": "22.5", "rx": "4"}}
+          - {draw: text-69, geometry: {"x": "381.2", "y": "608.2", "font-size": "11.2", "letter-spacing": ".5"}, text: "ATF NDB"}
+      - draw: group-11
+        geometry: {"class": "jeppesen-chart-bearing-ticks", "font-size": "9.6"}
+        children:
+          - {draw: line-33, geometry: {"x1": "300.8", "y1": "132.8", "x2": "303.9", "y2": "179.1"}}
+          - {draw: rectangle-4, geometry: {"x": "296.3", "y": "142.5", "width": "12", "height": "23"}}
+          - {draw: text-8, geometry: {"x": "299.1", "y": "154", "transform": "rotate(86.2 299.1 154)"}, text: "180°"}
+          - {draw: line-33, geometry: {"x1": "336.3", "y1": "667.3", "x2": "338.8", "y2": "706"}}
+          - {draw: rectangle-4, geometry: {"x": "331.6", "y": "673.7", "width": "12", "height": "23"}}
+          - {draw: text-8, geometry: {"x": "334.4", "y": "685.2", "transform": "rotate(86.2 334.4 685.2)"}, text: "360°"}
+          - {draw: line-33, geometry: {"x1": "115.5", "y1": "435.8", "x2": "164.9", "y2": "432.5"}}
+          - {draw: rectangle-4, geometry: {"x": "128.2", "y": "428.6", "width": "24", "height": "11"}}
+          - {draw: text-8, geometry: {"x": "140.2", "y": "437.3", "transform": "rotate(-3.8 140.2 437.3)"}, text: "090°"}
+          - {draw: line-33, geometry: {"x1": "473.8", "y1": "412", "x2": "519.6", "y2": "408.9"}}
+          - {draw: rectangle-4, geometry: {"x": "484.7", "y": "405", "width": "24", "height": "11"}}
+          - {draw: text-8, geometry: {"x": "496.7", "y": "413.7", "transform": "rotate(-3.8 496.7 413.7)"}, text: "270°"}
+      - draw: group-39
+        geometry: {"class": "jeppesen-chart-airspace jeppesen-chart-rma-boundaries"}
+        children:
+          - {draw: curve-11, geometry: {"d": "M145.5,376A149.4,149.4 0 0,1 428.1,279L493.8,470.3A149.4,149.4 0 0,1 211.2,567.3Z", "data-boundary": "rma-outer"}}
+          - {draw: line-35, geometry: {"x1": "170.7", "y1": "233.5", "x2": "346.7", "y2": "668.1", "data-boundary": "west-divider"}}
+          - {draw: curve-11, geometry: {"d": "M195.1,520.9A214.5,214.5 0 0,0 294.2,540.4", "data-boundary": "d14.5-arc"}}
+          - {draw: curve-11, geometry: {"d": "M226.5,294.2L298,265.3L324.6,393.2L296.6,404.6Z", "data-boundary": "north-1700"}}
+          - {draw: line-35, geometry: {"x1": "257.2", "y1": "181.1", "x2": "274.6", "y2": "274.8", "data-boundary": "r-352"}}
+          - {draw: curve-11, geometry: {"d": "M316.8,453.8L348,441.5L409.2,547.2L340.6,574.1Z", "data-boundary": "south-1700"}}
+          - {draw: line-35, geometry: {"x1": "324.6", "y1": "393.2", "x2": "453.9", "y2": "628.5", "data-boundary": "r-155"}}
+      - draw: group-10
+        geometry: {"class": "jeppesen-chart-radial-labels", "font-size": "9.6"}
+        children:
+          - {draw: text-8, geometry: {"x": "267.5", "y": "206.5", "transform": "rotate(79.5 267.5 206.5)"}, text: "R-352"}
+          - {draw: text-8, geometry: {"x": "240", "y": "529", "transform": "rotate(15 240 529)"}, text: "D14.5"}
+          - {draw: text-8, geometry: {"x": "445.5", "y": "596", "transform": "rotate(61 445.5 596)"}, text: "R-155"}
+      - draw: group-10
+        geometry: {"class": "jeppesen-chart-mora jeppesen-chart-rma-altitudes", "font-size": "14.4", "style": "font-weight:700", "letter-spacing": ".45"}
+        children:
+          - {draw: text-8, geometry: {"x": "175", "y": "215", "transform": "rotate(-48 175 215)", "data-altitude": "4100"}, text: "4100"}
+          - {draw: text-8, geometry: {"x": "411", "y": "226", "transform": "rotate(47 411 226)", "data-altitude": "2300"}, text: "2300"}
+          - {draw: text-8, geometry: {"x": "506", "y": "570", "transform": "rotate(-69 506 570)", "data-altitude": "2500"}, text: "2500"}
+          - {draw: text-8, geometry: {"x": "253.5", "y": "646.5", "transform": "rotate(36 253.5 646.5)", "data-altitude": "4100"}, text: "4100"}
+          - {draw: text-8, geometry: {"x": "215.5", "y": "256.5", "data-altitude": "2300"}, text: "2300"}
+          - {draw: text-8, geometry: {"x": "274.5", "y": "296.5", "data-altitude": "1700"}, text: "1700"}
+          - {draw: text-8, geometry: {"x": "389.0", "y": "366.5", "data-altitude": "2000"}, text: "2000"}
+          - {draw: text-8, geometry: {"x": "198.5", "y": "408.5", "data-altitude": "2800"}, text: "2800"}
+          - {draw: text-8, geometry: {"x": "351.0", "y": "495.5", "data-altitude": "1700"}, text: "1700"}
+          - {draw: text-8, geometry: {"x": "275.0", "y": "591.5", "data-altitude": "3200"}, text: "3200"}
+          - {draw: text-8, geometry: {"x": "383.5", "y": "636.5", "data-altitude": "2300"}, text: "2300"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-airport", "data-icao": "EGPD"}
+        children:
+          - {draw: circle-28, geometry: {"cx": "320", "cy": "422.2", "r": "5.6"}}
+          - {draw: curve-58, geometry: {"d": "M324.8,425L326.9,426.2M320,427.8L320,430.2M315.2,425L313.1,426.2M315.2,419.4L313.1,418.2M320,416.6L320,414.2M324.8,419.4L326.9,418.2"}}
+          - {draw: text-70, geometry: {"x": "305.5", "y": "425.2", "font-size": "10.8", "letter-spacing": ".4"}, text: "Aberdeen"}
+      - draw: group
+        geometry: {"transform": "translate(286.5 325.7) rotate(-3.8) scale(.696)", "class": "jeppesen-chart-vor", "data-navaid": "ADN"}
+        children:
+          - {draw: circle-15, geometry: {"cx": "0", "cy": "0", "r": "25"}}
+          - draw: group
+            geometry: {"transform": "rotate(0)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(30)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(60)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(90)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(120)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(150)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(180)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(210)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(240)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(270)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(300)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(330)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - {draw: curve-31, geometry: {"d": "M0.00,-17.40 0.45,-17.30 0.89,-17.03 1.31,-16.67 1.71,-16.30 2.10,-15.99 2.50,-15.76 2.89,-15.61 3.30,-15.51 3.70,-15.41 4.10,-15.31 4.50,-15.20 4.90,-15.08 5.30,-14.97 5.72,-14.90 6.17,-14.90 6.67,-14.97 7.20,-15.09 7.74,-15.20 8.26,-15.21 8.70,-15.07 9.04,-14.76 9.29,-14.30 9.47,-13.78 9.63,-13.26 9.82,-12.79 10.04,-12.40 10.31,-12.08 10.61,-11.78 10.91,-11.50 11.21,-11.21 11.50,-10.91 11.78,-10.61 12.08,-10.31 12.40,-10.04 12.79,-9.82 13.26,-9.63 13.78,-9.47 14.30,-9.29 14.76,-9.04 15.07,-8.70 15.21,-8.26 15.20,-7.74 15.09,-7.20 14.97,-6.67 14.90,-6.17 14.90,-5.72 14.97,-5.30 15.08,-4.90 15.20,-4.50 15.31,-4.10 15.41,-3.70 15.51,-3.30 15.61,-2.89 15.76,-2.50 15.99,-2.10 16.30,-1.71 16.67,-1.31 17.03,-0.89 17.30,-0.45 17.40,-0.00 17.30,0.45 17.03,0.89 16.67,1.31 16.30,1.71 15.99,2.10 15.76,2.50 15.61,2.89 15.51,3.30 15.41,3.70 15.31,4.10 15.20,4.50 15.08,4.90 14.97,5.30 14.90,5.72 14.90,6.17 14.97,6.67 15.09,7.20 15.20,7.74 15.21,8.26 15.07,8.70 14.76,9.04 14.30,9.29 13.78,9.47 13.26,9.63 12.79,9.82 12.40,10.04 12.08,10.31 11.78,10.61 11.50,10.91 11.21,11.21 10.91,11.50 10.61,11.78 10.31,12.08 10.04,12.40 9.82,12.79 9.63,13.26 9.47,13.78 9.29,14.30 9.04,14.76 8.70,15.07 8.26,15.21 7.74,15.20 7.20,15.09 6.67,14.97 6.17,14.90 5.72,14.90 5.30,14.97 4.90,15.08 4.50,15.20 4.10,15.31 3.70,15.41 3.30,15.51 2.89,15.61 2.50,15.76 2.10,15.99 1.71,16.30 1.31,16.67 0.89,17.03 0.45,17.30 0.00,17.40 -0.45,17.30 -0.89,17.03 -1.31,16.67 -1.71,16.30 -2.10,15.99 -2.50,15.76 -2.89,15.61 -3.30,15.51 -3.70,15.41 -4.10,15.31 -4.50,15.20 -4.90,15.08 -5.30,14.97 -5.72,14.90 -6.17,14.90 -6.67,14.97 -7.20,15.09 -7.74,15.20 -8.26,15.21 -8.70,15.07 -9.04,14.76 -9.29,14.30 -9.47,13.78 -9.63,13.26 -9.82,12.79 -10.04,12.40 -10.31,12.08 -10.61,11.78 -10.91,11.50 -11.21,11.21 -11.50,10.91 -11.78,10.61 -12.08,10.31 -12.40,10.04 -12.79,9.82 -13.26,9.63 -13.78,9.47 -14.30,9.29 -14.76,9.04 -15.07,8.70 -15.21,8.26 -15.20,7.74 -15.09,7.20 -14.97,6.67 -14.90,6.17 -14.90,5.72 -14.97,5.30 -15.08,4.90 -15.20,4.50 -15.31,4.10 -15.41,3.70 -15.51,3.30 -15.61,2.89 -15.76,2.50 -15.99,2.10 -16.30,1.71 -16.67,1.31 -17.03,0.89 -17.30,0.45 -17.40,0.00 -17.30,-0.45 -17.03,-0.89 -16.67,-1.31 -16.30,-1.71 -15.99,-2.10 -15.76,-2.50 -15.61,-2.89 -15.51,-3.30 -15.41,-3.70 -15.31,-4.10 -15.20,-4.50 -15.08,-4.90 -14.97,-5.30 -14.90,-5.72 -14.90,-6.17 -14.97,-6.67 -15.09,-7.20 -15.20,-7.74 -15.21,-8.26 -15.07,-8.70 -14.76,-9.04 -14.30,-9.29 -13.78,-9.47 -13.26,-9.63 -12.79,-9.82 -12.40,-10.04 -12.08,-10.31 -11.78,-10.61 -11.50,-10.91 -11.21,-11.21 -10.91,-11.50 -10.61,-11.78 -10.31,-12.08 -10.04,-12.40 -9.82,-12.79 -9.63,-13.26 -9.47,-13.78 -9.29,-14.30 -9.04,-14.76 -8.70,-15.07 -8.26,-15.21 -7.74,-15.20 -7.20,-15.09 -6.67,-14.97 -6.17,-14.90 -5.72,-14.90 -5.30,-14.97 -4.90,-15.08 -4.50,-15.20 -4.10,-15.31 -3.70,-15.41 -3.30,-15.51 -2.89,-15.61 -2.50,-15.76 -2.10,-15.99 -1.71,-16.30 -1.31,-16.67 -0.89,-17.03 -0.45,-17.30Z"}}
+          - {draw: circle-14, geometry: {"cx": "0", "cy": "0", "r": "13.700000000000001"}}
+          - {draw: circle-15, geometry: {"cx": "0", "cy": "0", "r": "2.0"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-vor-box", "data-ident": "ADN"}
+        children:
+          - {draw: area-5, geometry: {"points": "438,275.2 303.4,321 438,278.8"}}
+          - {draw: rectangle-4, geometry: {"x": "438", "y": "263", "width": "128", "height": "29", "rx": "3.5"}}
+          - {draw: curve-23, geometry: {"d": "M474.5,263H441.5A3.5,3.5 0 0,0 438,266.5V288.5A3.5,3.5 0 0,0 441.5,292H562.5A3.5,3.5 0 0,0 566,288.5V266.5A3.5,3.5 0 0,0 562.5,263H529.5"}}
+          - {draw: text-7, geometry: {"x": "502", "y": "266.2", "font-size": "9.4"}, text: "ABERDEEN"}
+          - {draw: text-12, geometry: {"x": "502", "y": "280.8", "font-size": "12.6", "letter-spacing": ".25", "class": "t-cond"}, text: "114.3 ADN VOR DME"}
+          - draw: group-9
+            geometry: {"class": "jeppesen-chart-morse"}
+            children:
+              - {draw: circle-4, geometry: {"cx": "477.3", "cy": "287.6", "r": "1"}}
+              - {draw: rectangle-2, geometry: {"x": "480", "y": "286.7", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+              - {draw: rectangle-2, geometry: {"x": "489.7", "y": "286.7", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+              - {draw: circle-4, geometry: {"cx": "497.7", "cy": "287.6", "r": "1"}}
+              - {draw: circle-4, geometry: {"cx": "501.3", "cy": "287.6", "r": "1"}}
+              - {draw: rectangle-2, geometry: {"x": "506.7", "y": "286.7", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+              - {draw: circle-4, geometry: {"cx": "514.7", "cy": "287.6", "r": "1"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-callout-note jeppesen-chart-warning-box"}
+        children:
+          - {draw: rectangle-20, geometry: {"x": "384.5", "y": "140.5", "width": "173.5", "height": "60.5"}}
+          - draw: group-38
+            geometry: {"font-size": "10.0"}
+            children:
+              - {draw: text-8, geometry: {"x": "388.5", "y": "151.8"}, text: "WARNING: Moderate to severe"}
+              - {draw: text-8, geometry: {"x": "388.5", "y": "163.3"}, text: "turbulence and windshear may be"}
+              - {draw: text-8, geometry: {"x": "388.5", "y": "174.8"}, text: "experienced on approach when"}
+              - {draw: text-8, geometry: {"x": "388.5", "y": "186.3"}, text: "the 1000′ wind exceeds 15 KT"}
+              - {draw: text-8, geometry: {"x": "388.5", "y": "197.8"}, text: "within sector 020°-140° (inbound)."}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-spot-elevation jeppesen-chart-highest-elevation", "data-elevation": "2554"}
+        children:
+          - {draw: circle, geometry: {"cx": "55.8", "cy": "646.0", "r": "2.2"}}
+          - {draw: text-15, geometry: {"x": "60.5", "y": "641.8", "font-size": "10.4"}, text: "2554′"}
+          - draw: group
+            geometry: {"transform": "translate(70,657) rotate(-17)"}
+            children:
+              - {draw: area-5, geometry: {"points": "0,-9 -5.3,4 -1.9,3 -1.9,8 1.9,8 1.9,3 5.3,4"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-bottom-panel"}
+    children:
+      - {draw: curve-16, geometry: {"d": "M43,706H574M43,771H574M43,788.5H574M43,802H574M43,845.5H574M144,788.5V937"}}
+      - {draw: line-34, geometry: {"x1": "43", "y1": "788.5", "x2": "574", "y2": "788.5"}}
+      - draw: group-40
+        geometry: {"class": "jeppesen-chart-callout-note", "font-size": "10.1"}
+        children:
+          - {draw: text-2, geometry: {"x": "53.5", "y": "719.5", "font-size": "10.2", "letter-spacing": ".2"}, text: "OUTSIDE THE DESIGNATED RADAR MINIMUM ALTITUDE AREA"}
+          - {draw: text-8, geometry: {"x": "53.5", "y": "731.8"}, text: "The minimum altitude to be allocated by the approach surveillance controller will be either"}
+          - {draw: text-8, geometry: {"x": "53.5", "y": "743.8"}, text: "the Minimum Sector Altitude or 1000′ above any fixed obstacles:"}
+          - {draw: text-8, geometry: {"x": "53.5", "y": "755.8", "textLength": "60", "lengthAdjust": "spacingAndGlyphs"}, text: "- within 5 NM"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-note-badge", "transform": "translate(123.5,752.3)"}
+            children:
+              - {draw: circle, geometry: {"r": "5.3"}}
+              - {draw: text-24, geometry: {"y": ".4", "font-size": "7.8"}, text: "1"}
+          - {draw: text-8, geometry: {"x": "134", "y": "755.8"}, text: "of the aircraft and"}
+          - {draw: text-8, geometry: {"x": "53.5", "y": "767.8"}, text: "- within the sector 15 NM"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-note-badge", "transform": "translate(181,764.3)"}
+            children:
+              - {draw: circle, geometry: {"r": "5.3"}}
+              - {draw: text-24, geometry: {"y": ".4", "font-size": "7.8"}, text: "2"}
+          - {draw: text-8, geometry: {"x": "191", "y": "767.8"}, text: "ahead of and within 20° either side of the aircraft’s track."}
+          - {draw: text-8, geometry: {"x": "53.5", "y": "783.8"}, text: "3 NM"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-note-badge", "transform": "translate(86.5,780.3)"}
+            children:
+              - {draw: circle, geometry: {"r": "5.3"}}
+              - {draw: text-24, geometry: {"y": ".4", "font-size": "7.8"}, text: "1"}
+          - {draw: text-8, geometry: {"x": "97.5", "y": "783.8"}, text: "or 10 NM"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-note-badge", "transform": "translate(151.5,780.3)"}
+            children:
+              - {draw: circle, geometry: {"r": "5.3"}}
+              - {draw: text-24, geometry: {"y": ".4", "font-size": "7.8"}, text: "2"}
+          - {draw: text-8, geometry: {"x": "163.5", "y": "783.8"}, text: "when the aircraft is within 15 NM of the radar antennae."}
+      - draw: group-7
+        geometry: {"class": "jeppesen-chart-comm-loss-table"}
+        children:
+          - {draw: text-4, geometry: {"x": "93.5", "y": "799.2", "font-size": "10.4"}, text: "PROCEDURE"}
+          - {draw: text-4, geometry: {"x": "359", "y": "799.2", "font-size": "10.4"}, text: "LOSS OF COMMUNICATION PROCEDURE"}
+          - draw: group-22
+            geometry: {"font-size": "10.5"}
+            children:
+              - {draw: text-8, geometry: {"x": "93.5", "y": "818.5"}, text: "INITIAL"}
+              - {draw: text-8, geometry: {"x": "93.5", "y": "831.0"}, text: "APPROACH"}
+          - draw: group-25
+            geometry: {"font-size": "10.2"}
+            children:
+              - {draw: text-8, geometry: {"x": "156.5", "y": "816.0"}, text: "Continue visually or by means of an appropriate approved final approach"}
+              - {draw: text-8, geometry: {"x": "156.5", "y": "828.2"}, text: "aid. If not possible, proceed at 2500′ or last assigned level if higher,"}
+              - {draw: text-8, geometry: {"x": "156.5", "y": "840.4"}, text: "to ADN or ATF as appropriate to the procedure being flown."}
+          - draw: group-22
+            geometry: {"font-size": "10.5"}
+            children:
+              - {draw: text-8, geometry: {"x": "93.5", "y": "860.0"}, text: "INTERMEDIATE"}
+              - {draw: text-8, geometry: {"x": "93.5", "y": "872.5"}, text: "AND FINAL"}
+              - {draw: text-8, geometry: {"x": "93.5", "y": "885.0"}, text: "APPROACH"}
+          - draw: group-25
+            geometry: {"font-size": "10.2"}
+            children:
+              - {draw: text-8, geometry: {"x": "156.5", "y": "860.0"}, text: "Continue visually or by means of an appropriate final approach aid."}
+              - {draw: text-8, geometry: {"x": "156.5", "y": "872.2"}, text: "If not possible follow the Missed Approach Procedure to ADN or ATF as"}
+              - {draw: text-8, geometry: {"x": "156.5", "y": "884.4"}, text: "appropriate to the procedure being flown."}
+  - draw: group-38
+    geometry: {"class": "jeppesen-chart-footer", "font-size": "8.6"}
+    children:
+      - {draw: text-8, geometry: {"x": "43", "y": "949.5"}, text: "NOT FOR NAVIGATIONAL USE."}
+      - {draw: text-46, geometry: {"x": "574", "y": "949.5"}, text: "© JEPPESEN, 2006, 2016. ALL RIGHTS RESERVED."}
+  - draw: group-41
+    geometry: {"font-size": "8.5"}
+    children:
+      - {draw: text-8, geometry: {"x": "21", "y": "981"}, text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE."}
+      - {draw: text-8, geometry: {"x": "21", "y": "992"}, text: "© Jeppesen Sanderson, Inc. 2022"}

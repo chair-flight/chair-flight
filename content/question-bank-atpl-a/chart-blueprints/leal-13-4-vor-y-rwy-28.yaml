@@ -1,0 +1,638 @@
+# Geometry in the original annex viewBox. Appearance is defined in the chart glossary.
+page: {"viewBox": "0 0 600 1016", "width": "600", "height": "1016", "class": "jeppesen-chart", "data-icao": "LEAL", "data-iata": "ALC", "data-procedure": "VOR Y Rwy 28", "data-index": "13-4"}
+title: "Jeppesen LEAL/ALC Alicante, Spain — VOR Y Rwy 28 (13-4)"
+description: "High-fidelity native vector SVG recreation of Jeppesen Approach Chart 13-4 for Alicante-Elche (LEAL/ALC), VOR Y Rwy 28, with semantic CSS classes."
+drawing:
+  - draw: definitions
+    children:
+      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-21", "chart-css-8", "chart-css-9", "chart-css-10", "chart-css-11", "chart-css-12", "chart-css-13", "chart-css-14", "chart-css-15"]}
+      - {reuse: loc-hatch}
+      - {reuse: ndb-cone-hatch}
+      - {reuse: peak-tint}
+      - {reuse: sym-wp}
+      - {reuse: sym-wp-c}
+      - {reuse: sym-wp-fo}
+      - {reuse: sym-wp-sm}
+      - {reuse: sym-fix}
+      - {reuse: sym-fix-c}
+      - {reuse: sym-vor-hex}
+      - {reuse: sym-vor-only}
+      - {reuse: sym-ndb}
+      - {reuse: sym-spot}
+      - draw: group
+        geometry: {"id": "sym-obs-u"}
+        children:
+          - {draw: curve-29, geometry: {"d": "M-3.8,6L0,-6L3.8,6"}}
+          - {draw: circle, geometry: {"cy": "3.8", "r": "1.1"}}
+      - draw: group
+        geometry: {"id": "sym-obs-l"}
+        children:
+          - {draw: curve-29, geometry: {"d": "M-3.8,6L0,-6L3.8,6"}}
+          - {draw: circle, geometry: {"cy": "3.8", "r": "1.1"}}
+          - {draw: curve-2, geometry: {"d": "M0,-9.5V-7.2M-3.2,-8.2L-1.6,-6.8M3.2,-8.2L1.6,-6.8"}}
+      - draw: group
+        geometry: {"id": "sym-obs-t"}
+        children:
+          - {draw: curve-30, geometry: {"d": "M-2.6,2L0,-11L2.6,2M-1.5,-4.3H1.5M-2,-1.1H2"}}
+          - {draw: circle, geometry: {"cy": "1.8", "r": "1.2"}}
+          - {draw: curve-30, geometry: {"d": "M-4.5,-.4A5,4 0 1,0 4.5,-.4"}}
+          - {draw: dashed-curve-2, geometry: {"d": "M-6.5,-1.3A7.2,5.5 0 1,0 6.5,-1.3"}}
+      - draw: group
+        geometry: {"id": "sym-mc"}
+        children:
+          - {draw: rectangle, geometry: {"x": "-6", "y": "-6", "width": "12", "height": "12"}}
+          - {draw: curve-6, geometry: {"d": "M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z"}}
+          - {draw: circle-2, geometry: {"r": "1"}}
+      - {reuse: arr-s}
+      - {reuse: arr-t}
+      - {reuse: arr-l}
+      - {style: ["chart-css-22", "chart-css-23"]}
+      - draw: clip
+        geometry: {"id": "plan-clip"}
+        children:
+          - {draw: rectangle-2, geometry: {"x": "39", "y": "218", "width": "530", "height": "388"}}
+      - draw: marker
+        geometry: {"id": "arr-u-lg", "viewBox": "0 0 14 8", "refX": "12.5", "refY": "4", "markerUnits": "userSpaceOnUse", "markerWidth": "14", "markerHeight": "8", "orient": "auto"}
+        children:
+          - {draw: curve-6, geometry: {"d": "M0,.8L13.5,4L0,7.2L3.2,4Z"}}
+      - draw: marker
+        geometry: {"id": "arr-u-md", "viewBox": "0 0 11 7", "refX": "9.8", "refY": "3.5", "markerUnits": "userSpaceOnUse", "markerWidth": "11", "markerHeight": "7", "orient": "auto"}
+        children:
+          - {draw: curve-6, geometry: {"d": "M0,.7L10.5,3.5L0,6.3L2.6,3.5Z"}}
+      - {reuse: arr-u-sm}
+      - draw: group
+        geometry: {"id": "vor-dme-rose"}
+        children:
+          - {draw: circle-3, geometry: {"cx": "0", "cy": "0", "r": "25"}}
+          - draw: group
+            geometry: {"transform": "rotate(0)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(30)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(60)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(90)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(120)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(150)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(180)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(210)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(240)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(270)"}
+            children:
+              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
+          - draw: group
+            geometry: {"transform": "rotate(300)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - draw: group
+            geometry: {"transform": "rotate(330)"}
+            children:
+              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
+          - {draw: curve-31, geometry: {"d": "M0.00,-17.40 0.45,-17.30 0.89,-17.03 1.31,-16.67 1.71,-16.30 2.10,-15.99 2.50,-15.76 2.89,-15.61 3.30,-15.51 3.70,-15.41 4.10,-15.31 4.50,-15.20 4.90,-15.08 5.30,-14.97 5.72,-14.90 6.17,-14.90 6.67,-14.97 7.20,-15.09 7.74,-15.20 8.26,-15.21 8.70,-15.07 9.04,-14.76 9.29,-14.30 9.47,-13.78 9.63,-13.26 9.82,-12.79 10.04,-12.40 10.31,-12.08 10.61,-11.78 10.91,-11.50 11.21,-11.21 11.50,-10.91 11.78,-10.61 12.08,-10.31 12.40,-10.04 12.79,-9.82 13.26,-9.63 13.78,-9.47 14.30,-9.29 14.76,-9.04 15.07,-8.70 15.21,-8.26 15.20,-7.74 15.09,-7.20 14.97,-6.67 14.90,-6.17 14.90,-5.72 14.97,-5.30 15.08,-4.90 15.20,-4.50 15.31,-4.10 15.41,-3.70 15.51,-3.30 15.61,-2.89 15.76,-2.50 15.99,-2.10 16.30,-1.71 16.67,-1.31 17.03,-0.89 17.30,-0.45 17.40,-0.00 17.30,0.45 17.03,0.89 16.67,1.31 16.30,1.71 15.99,2.10 15.76,2.50 15.61,2.89 15.51,3.30 15.41,3.70 15.31,4.10 15.20,4.50 15.08,4.90 14.97,5.30 14.90,5.72 14.90,6.17 14.97,6.67 15.09,7.20 15.20,7.74 15.21,8.26 15.07,8.70 14.76,9.04 14.30,9.29 13.78,9.47 13.26,9.63 12.79,9.82 12.40,10.04 12.08,10.31 11.78,10.61 11.50,10.91 11.21,11.21 10.91,11.50 10.61,11.78 10.31,12.08 10.04,12.40 9.82,12.79 9.63,13.26 9.47,13.78 9.29,14.30 9.04,14.76 8.70,15.07 8.26,15.21 7.74,15.20 7.20,15.09 6.67,14.97 6.17,14.90 5.72,14.90 5.30,14.97 4.90,15.08 4.50,15.20 4.10,15.31 3.70,15.41 3.30,15.51 2.89,15.61 2.50,15.76 2.10,15.99 1.71,16.30 1.31,16.67 0.89,17.03 0.45,17.30 0.00,17.40 -0.45,17.30 -0.89,17.03 -1.31,16.67 -1.71,16.30 -2.10,15.99 -2.50,15.76 -2.89,15.61 -3.30,15.51 -3.70,15.41 -4.10,15.31 -4.50,15.20 -4.90,15.08 -5.30,14.97 -5.72,14.90 -6.17,14.90 -6.67,14.97 -7.20,15.09 -7.74,15.20 -8.26,15.21 -8.70,15.07 -9.04,14.76 -9.29,14.30 -9.47,13.78 -9.63,13.26 -9.82,12.79 -10.04,12.40 -10.31,12.08 -10.61,11.78 -10.91,11.50 -11.21,11.21 -11.50,10.91 -11.78,10.61 -12.08,10.31 -12.40,10.04 -12.79,9.82 -13.26,9.63 -13.78,9.47 -14.30,9.29 -14.76,9.04 -15.07,8.70 -15.21,8.26 -15.20,7.74 -15.09,7.20 -14.97,6.67 -14.90,6.17 -14.90,5.72 -14.97,5.30 -15.08,4.90 -15.20,4.50 -15.31,4.10 -15.41,3.70 -15.51,3.30 -15.61,2.89 -15.76,2.50 -15.99,2.10 -16.30,1.71 -16.67,1.31 -17.03,0.89 -17.30,0.45 -17.40,0.00 -17.30,-0.45 -17.03,-0.89 -16.67,-1.31 -16.30,-1.71 -15.99,-2.10 -15.76,-2.50 -15.61,-2.89 -15.51,-3.30 -15.41,-3.70 -15.31,-4.10 -15.20,-4.50 -15.08,-4.90 -14.97,-5.30 -14.90,-5.72 -14.90,-6.17 -14.97,-6.67 -15.09,-7.20 -15.20,-7.74 -15.21,-8.26 -15.07,-8.70 -14.76,-9.04 -14.30,-9.29 -13.78,-9.47 -13.26,-9.63 -12.79,-9.82 -12.40,-10.04 -12.08,-10.31 -11.78,-10.61 -11.50,-10.91 -11.21,-11.21 -10.91,-11.50 -10.61,-11.78 -10.31,-12.08 -10.04,-12.40 -9.82,-12.79 -9.63,-13.26 -9.47,-13.78 -9.29,-14.30 -9.04,-14.76 -8.70,-15.07 -8.26,-15.21 -7.74,-15.20 -7.20,-15.09 -6.67,-14.97 -6.17,-14.90 -5.72,-14.90 -5.30,-14.97 -4.90,-15.08 -4.50,-15.20 -4.10,-15.31 -3.70,-15.41 -3.30,-15.51 -2.89,-15.61 -2.50,-15.76 -2.10,-15.99 -1.71,-16.30 -1.31,-16.67 -0.89,-17.03 -0.45,-17.30Z"}}
+          - {draw: circle-14, geometry: {"cx": "0", "cy": "0", "r": "13.700000000000001"}}
+          - {draw: circle-15, geometry: {"cx": "0", "cy": "0", "r": "2.0"}}
+  - {draw: rectangle, geometry: {"width": "600", "height": "1016", "class": "jeppesen-chart-bg"}}
+  - draw: group
+    geometry: {"transform": "translate(0,16)"}
+    children:
+      - draw: group
+        geometry: {"class": "jeppesen-chart-header"}
+        children:
+          - draw: group
+            geometry: {"class": "jeppesen-chart-airport-id"}
+            children:
+              - {draw: text, geometry: {"x": "39", "y": "30", "font-size": "18.5", "letter-spacing": ".2", "class": "t-cond"}, text: "LEAL/ALC"}
+              - {draw: text-23, geometry: {"x": "39", "y": "46", "font-size": "13.5", "letter-spacing": ".3", "class": "t-cond"}, text: "ALICANTE-ELCHE"}
+              - {draw: text-2, geometry: {"x": "132", "y": "31", "font-size": "13.8", "letter-spacing": ".3"}, text: "GSPRM"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-logo", "transform": "translate(237,13)"}
+            children:
+              - {draw: curve-6, geometry: {"d": "M0,0H28L20,9.2L14.5,4H6.8Z"}}
+              - {draw: curve-9, geometry: {"d": "M7.8,5.6H17L19.2,8H12Z"}}
+              - {draw: text-3, geometry: {"x": "30", "y": "9.2", "font-size": "13", "letter-spacing": ".9"}, text: "JEPPESEN"}
+          - {draw: text-23, geometry: {"x": "223", "y": "41", "font-size": "10", "letter-spacing": ".2", "class": "jeppesen-chart-date"}, text: "18 AUG 17"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-index-badge", "transform": "translate(279,26)"}
+            children:
+              - {draw: curve-6, geometry: {"d": "M0,0H29A10,10 0 0,1 29,20H0Z"}}
+              - {draw: curve-9, geometry: {"d": "M12.5,1.2H29A8.8,8.8 0 0,1 29,18.8H12.5A8.8,8.8 0 0,1 12.5,1.2Z"}}
+              - {draw: text-4, geometry: {"x": "21.2", "y": "14.6", "font-size": "13.5", "class": "t-cond"}, text: "13-4"}
+          - draw: group-2
+            geometry: {"class": "jeppesen-chart-title"}
+            children:
+              - {draw: text-2, geometry: {"x": "569", "y": "27", "font-size": "17.5", "letter-spacing": ".2", "class": "t-cond"}, text: "ALICANTE, SPAIN"}
+              - {draw: text, geometry: {"x": "569", "y": "45.5", "font-size": "18.2", "letter-spacing": ".15", "class": "t-cond"}, text: "VOR Y Rwy 28"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-frame"}
+    children:
+      - {draw: rectangle-12, geometry: {"x": "39", "y": "66", "width": "530", "height": "876"}}
+      - {draw: text-4, geometry: {"x": "34.5", "y": "131", "font-size": "8.2", "transform": "rotate(-90 34.5 131)", "letter-spacing": ".4"}, text: "BRIEFING STRIP™"}
+      - {draw: text-4, geometry: {"x": "33.5", "y": "913", "font-size": "10.2", "transform": "rotate(-90 33.5 913)", "letter-spacing": ".7"}, text: "PANS OPS"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-briefing-strip"}
+    children:
+      - {draw: curve-32, geometry: {"d": "M39,100H474M39,144H474M39,188H569M474,66V188M148,66V100M256,66V100M365,66V100M121,100V144M208,100V144M295,100V144M382,100V144"}}
+      - {draw: line-12, geometry: {"x1": "39", "y1": "218", "x2": "569", "y2": "218"}}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-comm-row"}
+        children:
+          - draw: group
+            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "ATIS"}
+            children:
+              - {draw: text, geometry: {"x": "93.5", "y": "79", "font-size": "9.5"}, text: "ATIS"}
+              - {draw: text-2, geometry: {"x": "93.5", "y": "95.5", "font-size": "14.5", "class": "t-cond"}, text: "120.075"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Approach"}
+            children:
+              - {draw: text, geometry: {"x": "202", "y": "79", "font-size": "8.6", "class": "t-cond"}, text: "VALENCIA Control (APP)"}
+              - {draw: text-2, geometry: {"x": "202", "y": "95.5", "font-size": "14.2", "class": "t-cond"}, text: "120.4  118.8"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Tower"}
+            children:
+              - {draw: text, geometry: {"x": "310.5", "y": "79", "font-size": "9.2", "class": "t-cond"}, text: "ALICANTE Tower"}
+              - {draw: text-2, geometry: {"x": "310.5", "y": "95.5", "font-size": "14.5", "class": "t-cond"}, text: "118.150"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Ground"}
+            children:
+              - {draw: text, geometry: {"x": "419.5", "y": "79", "font-size": "9.5"}, text: "Ground"}
+              - {draw: text-2, geometry: {"x": "419.5", "y": "95.5", "font-size": "14.5", "class": "t-cond"}, text: "130.650"}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-briefing-params"}
+        children:
+          - draw: group
+            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "VOR"}
+            children:
+              - {draw: text, geometry: {"x": "80", "y": "113", "font-size": "10.2"}, text: "VOR"}
+              - {draw: text-2, geometry: {"x": "80", "y": "124.5", "font-size": "10.5"}, text: "ALT"}
+              - {draw: text-2, geometry: {"x": "80", "y": "140", "font-size": "14.8"}, text: "113.8"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "FinalApchCrs"}
+            children:
+              - {draw: text, geometry: {"x": "164.5", "y": "113", "font-size": "10.2"}, text: "Final"}
+              - {draw: text, geometry: {"x": "164.5", "y": "124.5", "font-size": "10.2"}, text: "Apch Crs"}
+              - {draw: text-2, geometry: {"x": "164.5", "y": "140", "font-size": "14.8"}, text: "260°"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "MinimumAlt"}
+            children:
+              - {draw: text, geometry: {"x": "251.5", "y": "118.5", "font-size": "10.2"}, text: "Minimum Alt"}
+              - {draw: text, geometry: {"x": "251.5", "y": "132", "font-size": "10.8"}, text: "No FAF"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "MDA"}
+            children:
+              - {draw: text, geometry: {"x": "338.5", "y": "116", "font-size": "10.2"}, text: "MDA(H)"}
+              - {draw: text, geometry: {"x": "338.5", "y": "128", "font-size": "10.2"}, text: "Refer to"}
+              - {draw: text, geometry: {"x": "338.5", "y": "139", "font-size": "10.2"}, text: "Minimums"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "Elevation"}
+            children:
+              - {draw: text-30, geometry: {"x": "462", "y": "118", "font-size": "10.8"}, text: "Apt Elev 142′"}
+              - {draw: text-30, geometry: {"x": "462", "y": "135", "font-size": "10.8"}, text: "RWY 44′"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-missed-apch-text"}
+        children:
+          - draw: text-2
+            geometry: {"x": "48", "y": "162", "font-size": "10.5", "class": "t-cond"}
+            text: "MISSED APCH: "
+            children:
+              - {draw: text-span-4, geometry: {"font-size": "14.5"}, text: "Turn LEFT (MAX 220 KT) onto 080° climbing to"}
+          - {draw: text, geometry: {"x": "48", "y": "180", "font-size": "14.5", "class": "t-cond"}, text: "4000′, then return to holding climbing to 4500′."}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-msa", "data-center": "ALT VOR"}
+        children:
+          - {draw: circle-19, geometry: {"cx": "521.5", "cy": "125", "r": "42.5"}}
+          - {draw: line-22, geometry: {"x1": "517.8", "y1": "82.7", "x2": "518.4", "y2": "89.1"}}
+          - {draw: line-22, geometry: {"x1": "519.8", "y1": "106.1", "x2": "521", "y2": "119.8", "marker-end": "url(#arr-t)"}}
+          - {draw: text-28, geometry: {"x": "519.1", "y": "97.6", "font-size": "7.0", "transform": "rotate(85 519.1 97.6)", "class": "t-cond"}, text: "175°"}
+          - {draw: line-22, geometry: {"x1": "560", "y1": "107", "x2": "554.6", "y2": "109.6"}}
+          - {draw: line-22, geometry: {"x1": "539.2", "y1": "116.8", "x2": "526.2", "y2": "122.8", "marker-end": "url(#arr-t)"}}
+          - {draw: text-28, geometry: {"x": "546.9", "y": "113.2", "font-size": "7.0", "transform": "rotate(-25 546.9 113.2)", "class": "t-cond"}, text: "245°"}
+          - {draw: line-22, geometry: {"x1": "525.2", "y1": "167.3", "x2": "524.9", "y2": "163.4"}}
+          - {draw: line-22, geometry: {"x1": "523.4", "y1": "146.4", "x2": "522", "y2": "130.2", "marker-end": "url(#arr-t)"}}
+          - {draw: text-28, geometry: {"x": "524.1", "y": "154.9", "font-size": "7.0", "transform": "rotate(85 524.1 154.9)", "class": "t-cond"}, text: "355°"}
+          - {draw: line-22, geometry: {"x1": "484.7", "y1": "146.2", "x2": "489.5", "y2": "143.5"}}
+          - {draw: line-22, geometry: {"x1": "504.2", "y1": "135", "x2": "517", "y2": "127.6", "marker-end": "url(#arr-t)"}}
+          - {draw: text-28, geometry: {"x": "496.8", "y": "139.2", "font-size": "7.0", "transform": "rotate(-30 496.8 139.2)", "class": "t-cond"}, text: "060°"}
+          - {draw: text-4, geometry: {"x": "538", "y": "105.5", "font-size": "9.1", "class": "t-cond jeppesen-chart-msa-altitude"}, text: "6900′"}
+          - {draw: text-4, geometry: {"x": "542.5", "y": "137.5", "font-size": "9.1", "class": "t-cond jeppesen-chart-msa-altitude"}, text: "3000′"}
+          - {draw: text-4, geometry: {"x": "504", "y": "153.5", "font-size": "9.1", "class": "t-cond jeppesen-chart-msa-altitude"}, text: "3500′"}
+          - {draw: text-4, geometry: {"x": "501", "y": "117", "font-size": "9.1", "class": "t-cond jeppesen-chart-msa-altitude"}, text: "5900′"}
+          - {draw: text-4, geometry: {"x": "521.5", "y": "180.5", "font-size": "8.3", "class": "t-cond"}, text: "MSA ALT VOR"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-notes-bar"}
+        children:
+          - {draw: text, geometry: {"x": "43", "y": "200.5", "font-size": "10.2"}, text: "Alt Set: hPa"}
+          - {draw: text, geometry: {"x": "168", "y": "200.5", "font-size": "10.2"}, text: "Rwy Elev: 2 hPa"}
+          - {draw: text, geometry: {"x": "316", "y": "200.5", "font-size": "10.2"}, text: "Trans level: By ATC"}
+          - {draw: text-30, geometry: {"x": "564", "y": "200.5", "font-size": "10.2"}, text: "Trans alt: 6000′"}
+          - {draw: text, geometry: {"x": "43", "y": "213.5", "font-size": "10.5"}, text: "Final approach track offset 20° from runway centerline."}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-plan-view"}
+    children:
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-scale-bar"}
+        children:
+          - {draw: curve-29, geometry: {"d": "M32.5,274H39M32.5,391H39M32.5,508H39M34.5,531.4H39M34.5,554.8H39M34.5,578.2H39M34.5,601.6H39M32.5,625H39", "class": "jeppesen-chart-scale-ticks"}}
+          - {draw: text, geometry: {"x": "33.5", "y": "266", "font-size": "8.2", "transform": "rotate(-90 33.5 266)"}, text: "10"}
+          - {draw: text, geometry: {"x": "33.5", "y": "384", "font-size": "8.2", "transform": "rotate(-90 33.5 384)"}, text: "5"}
+          - {draw: text, geometry: {"x": "33.5", "y": "501", "font-size": "8.2", "transform": "rotate(-90 33.5 501)"}, text: "0"}
+          - {draw: text, geometry: {"x": "33.5", "y": "618", "font-size": "8.2", "transform": "rotate(-90 33.5 618)"}, text: "5"}
+          - {draw: text, geometry: {"x": "33.5", "y": "656", "font-size": "8.5", "transform": "rotate(-90 33.5 656)"}, text: "1 in=5 NM"}
+      - draw: group
+        geometry: {"clip-path": "url(#plan-clip)"}
+        children:
+          - draw: group
+            geometry: {"class": "jeppesen-chart-terrain"}
+            children:
+              - draw: group-4
+                children:
+                  - {draw: curve-11, geometry: {"d": "M182.1,606L183.1,603.5 185,596.3 190.5,590 193.2,585.4 193.2,581.8 196.9,576.4 201.5,571.8 201.5,567.3 205.1,561 207.9,556.4 216.1,550.1 224.4,541 229.9,539.2 255.5,536.5 259.2,543.7 260.1,543.7 260.1,541.9 260.1,539.2 261,537.4 261.9,541 264.7,539.2 265.6,540.1 260.1,545.6 265.6,541.9 266.5,540.1 283,540.1 284.8,541.9 286.7,540.1 296.8,539.2 306.8,534.7 311.4,530.1 315.1,522 318.7,508.4 318.7,503.9 317.8,497.5 314.2,493 314.2,486.7 310.5,479.4M309.6,456.8L305,436.8M304.1,406.9L305.9,393.3 308.7,386.1 308.7,379.7 310.5,374.3 311.4,365.2 315.1,358 318.7,353.5 318.7,350.7 323.3,346.2 333.4,354.4 335.2,352.5 331.6,348 335.2,348 337.1,349.8 338,348.9 340.7,349.8 339.8,345.3 342.6,345.3 345.3,343.5 341.7,340.8 342.6,340.8 342.6,337.1 344.4,337.1 344.4,339.9 346.2,341.7 347.2,341.7 347.2,343.5 340.7,350.7 339.8,354.4 349.9,345.3 349,335.3 350.8,331.7 362.7,325.4 364.6,321.7 377.4,315.4 384.7,309.1 386.6,310 390.2,313.6 395.7,313.6 396.6,319 398.5,320.8 418.6,325.4 429.6,323.6 426.9,320.8 422.3,317.2 421.4,313.6 421.4,300M423.2,269.2L426.9,254.7 430.5,245.6 431.4,242.9 439.7,242 440.6,239.3 441.5,237.5 440.6,232.9 444.3,222.1 446.1,220.3 448.9,221.2 452.5,219.3 451.7,218"}}
+                  - {draw: curve-11, geometry: {"d": "M227.1,522.9L228,522.9 235.4,522 239.9,523.8 241.8,526.5 248.2,526.5 250,523.8 252.8,527.4 255.5,528.3 253.7,530.1 249.1,528.3 243.6,528.3 228,535.6 226.2,532.9 222.5,534.7 221.6,539.2 223.5,536.5 224.4,536.5 221.6,541 218.9,540.1 218.9,543.7 213.4,545.6 207.9,544.6 201.5,536.5 213.4,526.5 215.2,523.8 214.3,517.5 215.2,515.7 223.5,513.8 226.2,513.8 228,515.7 227.1,522.9"}}
+                  - {draw: curve-11, geometry: {"d": "M49.4,536.5L48.4,537.4 53,540.1 61.3,550.1 59.4,554.6 65.9,558.2 68.6,563.7 68.6,567.3 64,566.4 64,569.1 63.1,570.9 58.5,569.1 48.4,558.2 48.4,555.5 45.7,555.5 44.8,552.8 40.2,549.2 39.3,545.6 39,545.3M39,535.4L40.2,533.8 44.8,532.9 45.7,532.9 52.1,532.9 49.4,536.5"}}
+              - draw: group-5
+                children:
+                  - {draw: curve-11, geometry: {"d": "M236.3,218L235.3,220.3 232.9,224.7 229.6,227.5 225.6,229.6 221.9,230.4 218.6,230.8 216.2,230 210.5,226.3 208.1,225.5 205.6,225.9 198.7,229.6 194.2,231.2 190.2,231.2 185.3,230.4 182.8,229.6 180.4,227.9 178.3,227.5 166.5,230.4 164.9,231.2 163.3,232.8 158.8,239.2 149.9,248.1 147,255 146.6,256.2 147,257 151.9,259 155.2,259.4 161.3,258.2 170.2,254.2 177.5,252.2 182.8,251.8 187.3,253.4 190.2,255.4 192.6,257.8 194.6,260.6 196.3,264.3 197.1,268.3 197.5,271.5 197.1,276 196.3,278.8 194.2,283.6 191.8,287.3 187.7,291.3 182,295.4 177.5,301 174.3,304.2 170.2,306.2 164.1,308.3 158.8,310.7 150.7,312.7 147.4,313.9 146.2,314.7 145,317.1 144.2,319.2 143.4,323.6 143.4,326.8 145.8,337.7 146.6,342.2 146.6,345.8 145.8,349 144.2,352.7 142.5,354.7 138.1,356.7 136,358.7 134.4,360.3 128.7,365.6 123.8,368.8 121.4,370.8 119.3,376.1 117.7,377.7 113.6,377.7 103.5,373.7 99.8,370.8 97.4,368.8 95.3,364.8 92.5,355.5 92.5,352.3 93.3,349.8 94.1,348.6 98.2,344.2 101.4,342.6 112,340.6 115.3,338.9 116.9,336.9 119.8,329.3 121.8,318 123,313.5 125.4,308.7 129.9,303.4 131.1,301 131.1,296.6 129.1,285.7 129.5,280.8 130.7,274.8 132.8,271.5 138.1,265.9 142.9,260.6 144.2,258.2 143.4,257.4 140.9,256.6 127.1,255.4 118.5,253.4 116.1,253.4 113.6,253.8 105.1,257.4 102.7,257.8 96.6,256.2 94.1,256.6 92.9,257.4 90,261 87.2,263.5 83.5,265.1 79.9,265.9 76.2,265.1 70.9,263.5 68.1,261.8 62.4,257.4 59.5,256.6 44.5,257.8 40.8,257.8M39,339.6L40,338.9 42.4,338.5 45.3,338.1 53.4,338.1 58.7,336.9 64.8,334.9 66.4,334.5 69.3,334.9 70.9,335.7 73.8,338.1 74.6,340.2 75.4,342.2 74.6,345 73.8,347.8 70.1,351.5 68.1,353.1 65.6,355.5 66,356.7 67.3,357.5 70.9,359.5 73.4,361.1 79.1,368 81.1,371.2 82.3,374.5 82.7,378.1 81.9,380.1 80.7,382.1 79.9,383.3 75.4,384.6 71.7,384.6 60.7,381.7 58.7,381.7 57.1,382.9 55.5,385.4 54.2,398.7 53,403.1 47.7,415.2 44.5,425.3 43.2,427.7 40.8,429.8 39,430.3"}}
+                  - {draw: curve-11, geometry: {"d": "M97.2,218L95.3,218.7 90.9,219.9 87.6,219.9 77,218.3 76.3,218"}}
+                  - {draw: curve-11, geometry: {"d": "M229.2,298.2L227.2,299 224.3,299 219.9,299 217,298.2 215.4,297 214.2,295.8 212.9,293.7 212.5,291.7 212.5,288.5 213.3,283.2 214.2,280 215.4,278 217,276 219.9,274 224.3,271.5 226.8,271.1 229.2,271.5 230.8,272.3 232.1,273.6 233.7,276.4 235.3,282 235.3,287.3 234.1,291.7 232.5,295.4 230.8,297 229.2,298.2"}}
+                  - {draw: curve-11, geometry: {"d": "M234.5,333.3L231.3,334.1 227.6,333.7 225.1,332.1 223.1,329.7 221.9,326.8 221.9,322.4 222.7,319.6 224.3,315.9 226.4,313.5 230,309.9 234.5,306.7 236.9,305.8 239,305.5M239,331.9L238.2,332.5 234.5,333.3"}}
+              - draw: group-5
+                children:
+                  - {draw: curve-11, geometry: {"d": "M239,305L243.4,304.4 247.2,304.2 249.7,304.7 251.3,305.8 252.4,306.9 253.2,309 253.7,312.3 252.9,316.9 251.3,320.4 248,324.7 241,330.4 239,331.5"}}
+              - draw: group-28
+                geometry: {"class": "jeppesen-chart-contour-label", "font-size": "8"}
+                children:
+                  - {draw: text-8, geometry: {"x": "122", "y": "382", "transform": "rotate(-14 122 382)"}, text: "1000"}
+                  - {draw: text-8, geometry: {"x": "184", "y": "297", "transform": "rotate(-48 184 297)"}, text: "1000"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-highest-elevation"}
+                children:
+                  - {draw: text-15, geometry: {"x": "84.5", "y": "233.5", "font-size": "9.6", "transform": "rotate(-26 84.5 233.5)"}, text: "2000"}
+                  - {draw: area-3, geometry: {"points": "94,232 104,244.5 100,244 101.8,249.5 97,248.2 93.8,250.2 94.8,244.5 91.5,245.2"}}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-airspace", "data-airspace": "LE(D)-66"}
+            children:
+              - {draw: polyline, geometry: {"points": "79,218 79,239 185,239 185,218"}}
+              - {draw: text-16, geometry: {"x": "131", "y": "233.5", "font-size": "10.5", "class": "t-cond"}, text: "LE(D)-66"}
+          - draw: group-23
+            geometry: {"class": "jeppesen-chart-graticule", "font-size": "8.2"}
+            children:
+              - {draw: curve-29, geometry: {"d": "M150,218V223.5M326,218V223.5M502,218V223.5M39,349H44.5M39,571H44.5M563.5,349H569M563.5,571H569M150,600.5V606M326,600.5V606M502,600.5V606"}}
+              - {draw: text-8, geometry: {"x": "46.5", "y": "352"}, text: "38-20"}
+              - {draw: text-8, geometry: {"x": "46.5", "y": "574"}, text: "38-10"}
+              - draw: group-3
+                children:
+                  - {draw: text-8, geometry: {"x": "150", "y": "598"}, text: "00-40"}
+                  - {draw: text-8, geometry: {"x": "326", "y": "598"}, text: "00-30"}
+                  - {draw: text-8, geometry: {"x": "502", "y": "598"}, text: "00-20"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-spot-elevations"}
+            children:
+              - draw: group
+                geometry: {"class": "jeppesen-chart-spot-elevation", "transform": "translate(41,404)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-spot"}}
+                  - {draw: text, geometry: {"x": "3.5", "y": "-2.5", "font-size": "10"}, text: "1197′"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-spot-elevation", "transform": "translate(223,283)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-spot"}}
+                  - {draw: text, geometry: {"x": "3.5", "y": "-2.5", "font-size": "10"}, text: "1290′"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-spot-elevation", "transform": "translate(231,322)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-spot"}}
+                  - {draw: text, geometry: {"x": "3.5", "y": "-2", "font-size": "10"}, text: "1463′"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-spot-elevation", "transform": "translate(250,372)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-spot"}}
+                  - {draw: text, geometry: {"x": "3.5", "y": "-2", "font-size": "10"}, text: "771′"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-spot-elevation", "transform": "translate(372,307)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-spot"}}
+                  - {draw: text, geometry: {"x": "3.5", "y": "-2", "font-size": "10"}, text: "558′"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-obstacles"}
+            children:
+              - draw: group
+                geometry: {"class": "jeppesen-chart-obstacle", "transform": "translate(338,234)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-obs-t"}}
+                  - {draw: text-30, geometry: {"x": "-6", "y": "1", "font-size": "10.2"}, text: "646′"}
+              - draw: group
+                geometry: {"class": "jeppesen-chart-obstacle", "transform": "translate(318,314)"}
+                children:
+                  - {draw: symbol, geometry: {"href": "#sym-obs-t"}}
+                  - {draw: text, geometry: {"x": "4", "y": "-14", "font-size": "10.2"}, text: "574′"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-holding", "data-fix": "ALT"}
+            children:
+              - {draw: curve-26, geometry: {"d": "M264,445.9 A17.5,17.5 0 0,1 244.3,468.4 L179.5,455.8 A17.5,17.5 0 0,1 186.2,421.4 L233.8,430.7"}}
+              - {draw: line-5, geometry: {"x1": "192.1", "y1": "422.6", "x2": "204.9", "y2": "425", "marker-end": "url(#arr-u-md)"}}
+              - {draw: line-5, geometry: {"x1": "240.4", "y1": "467.6", "x2": "223.7", "y2": "464.3", "marker-end": "url(#arr-u-md)"}}
+              - {draw: text-16, geometry: {"x": "208.3", "y": "418.1", "font-size": "12.2", "transform": "rotate(11 208.3 418.1)", "class": "t-cond"}, text: "101°"}
+              - {draw: text-16, geometry: {"x": "217.3", "y": "439.7", "font-size": "12", "transform": "rotate(11 217.3 439.7)", "class": "t-cond"}, text: "4500"}
+              - {draw: text-16, geometry: {"x": "205.8", "y": "472.6", "font-size": "12.2", "transform": "rotate(11 205.8 472.6)", "class": "t-cond"}, text: "281°"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-missed-approach-track"}
+            children:
+              - {draw: missed-track-5, geometry: {"d": "M239,446.8 A21,21 0 0,0 258.3,475.4 L352.8,458.7 A17.5,17.5 0 0,0 346.8,424.2 L329,427.3"}}
+              - {draw: line-41, geometry: {"x1": "329", "y1": "427.3", "x2": "322.1", "y2": "428.6", "marker-end": "url(#arr-u-lg)"}}
+              - {draw: text-4, geometry: {"x": "300.8", "y": "480.6", "font-size": "12.5", "transform": "rotate(-10 300.8 480.6)", "class": "t-cond"}, text: "080°"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-route-segment", "data-course": "260"}
+            children:
+              - {draw: line-42, geometry: {"x1": "268.2", "y1": "431", "x2": "411", "y2": "405.8"}}
+              - {draw: text-16, geometry: {"x": "286.9", "y": "441.9", "font-size": "12.2", "transform": "rotate(-10 286.9 441.9)", "class": "t-cond"}, text: "080°"}
+              - {draw: line-5, geometry: {"x1": "302.1", "y1": "436", "x2": "315.9", "y2": "433.5", "marker-end": "url(#arr-u-sm)"}}
+              - {draw: text-4, geometry: {"x": "424.8", "y": "389.1", "font-size": "20.5", "transform": "rotate(-10 424.8 389.1)", "class": "t-cond"}, text: "260°"}
+              - {draw: line-34, geometry: {"x1": "400.7", "y1": "395.9", "x2": "384.9", "y2": "398.7", "marker-end": "url(#arr-u-md)"}}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-reversal", "data-type": "procedure-turn"}
+            children:
+              - {draw: curve-37, geometry: {"d": "M411,405.8 L471.6,448.2 A16.5,16.5 0 0,0 490.6,421.2 L460.7,400.3 Q456.2,397.1 449.8,398.2 L429.7,402.2", "marker-end": "url(#arr-u-lg)"}}
+              - {draw: text-4, geometry: {"x": "445.4", "y": "419.5", "font-size": "11.5", "transform": "rotate(35 445.4 419.5)", "class": "t-cond"}, text: "125°"}
+              - {draw: line-26, geometry: {"x1": "457.3", "y1": "427.8", "x2": "469.2", "y2": "436.1", "marker-end": "url(#arr-u-sm)"}}
+              - {draw: text-4, geometry: {"x": "474.2", "y": "423.7", "font-size": "11.5", "transform": "rotate(35 474.2 423.7)", "class": "t-cond"}, text: "305°"}
+              - {draw: line-26, geometry: {"x1": "464.1", "y1": "415.5", "x2": "453", "y2": "407.7", "marker-end": "url(#arr-u-sm)"}}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-runway", "data-runway": "10/28", "transform": "translate(264,415) rotate(10)"}
+            children:
+              - {draw: rectangle-7, geometry: {"x": "-18", "y": "-2.1", "width": "36", "height": "4.2"}}
+          - {draw: area-3, geometry: {"points": "204,365 243,418 209.5,365", "class": "jeppesen-chart-leader"}}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-vor", "data-navaid": "ALT", "transform": "translate(251,434)"}
+            children:
+              - {draw: symbol, geometry: {"href": "#vor-dme-rose", "transform": "scale(0.70)"}}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-vor-box", "data-ident": "ALT"}
+            children:
+              - {draw: rectangle-4, geometry: {"x": "130", "y": "337", "width": "90", "height": "28", "rx": "3"}}
+              - {draw: curve-22, geometry: {"d": "M158,337H133A3,3 0 0,0 130,340V362A3,3 0 0,0 133,365H217A3,3 0 0,0 220,362V340A3,3 0 0,0 217,337H192"}}
+              - {draw: text-17, geometry: {"x": "175", "y": "328", "font-size": "8.5"}, text: "(IAF)"}
+              - {draw: text-16, geometry: {"x": "175", "y": "340.2", "font-size": "9.2"}, text: "ALTET"}
+              - {draw: text-2, geometry: {"x": "134.5", "y": "350", "font-size": "8.5"}, text: "D"}
+              - {draw: text-4, geometry: {"x": "178.5", "y": "354.5", "font-size": "12.5"}, text: "113.8 ALT"}
+              - draw: group-9
+                geometry: {"class": "jeppesen-chart-morse"}
+                children:
+                  - {draw: circle-4, geometry: {"cx": "159.8", "cy": "360.8", "r": "1"}}
+                  - {draw: rectangle-2, geometry: {"x": "162.5", "y": "359.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+                  - {draw: circle-4, geometry: {"cx": "173.2", "cy": "360.8", "r": "1"}}
+                  - {draw: rectangle-2, geometry: {"x": "175.8", "y": "359.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+                  - {draw: circle-4, geometry: {"cx": "183.8", "cy": "360.8", "r": "1"}}
+                  - {draw: circle-4, geometry: {"cx": "187.4", "cy": "360.8", "r": "1"}}
+                  - {draw: rectangle-2, geometry: {"x": "192.8", "y": "359.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-profile-view"}
+    children:
+      - {draw: line-12, geometry: {"x1": "39", "y1": "606", "x2": "569", "y2": "606"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-profile-ground"}
+        children:
+          - {draw: line-33, geometry: {"x1": "39", "y1": "730", "x2": "569", "y2": "730"}}
+          - {draw: rectangle-3, geometry: {"x": "148", "y": "730", "width": "43", "height": "4.4", "class": "jeppesen-chart-profile-runway"}}
+          - {draw: text-30, geometry: {"x": "145", "y": "727.5", "font-size": "11"}, text: "Rwy 44′"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-profile-vor-cone", "data-navaid": "ALT"}
+        children:
+          - {draw: area-8, geometry: {"points": "157.5,626 164.5,626 161,701"}}
+          - {draw: line-33, geometry: {"x1": "161", "y1": "714", "x2": "161", "y2": "730"}}
+          - {draw: text-4, geometry: {"x": "161", "y": "621", "font-size": "14.5"}, text: "VOR"}
+          - {draw: text-30, geometry: {"x": "154", "y": "635", "font-size": "14.2"}, text: "4500′"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-profile-reversal"}
+        children:
+          - {draw: line-7, geometry: {"x1": "161", "y1": "626", "x2": "408", "y2": "654"}}
+          - {draw: line-39, geometry: {"x1": "408", "y1": "654", "x2": "453", "y2": "654"}}
+          - draw: group
+            geometry: {"transform": "translate(212.9,631.9) rotate(6.5)"}
+            children:
+              - {draw: rectangle, geometry: {"x": "-17", "y": "-7.5", "width": "34", "height": "13.5"}}
+              - {draw: text-16, geometry: {"y": "4", "font-size": "13.5", "class": "t-cond"}, text: "080°"}
+          - {draw: line-7, geometry: {"x1": "231.4", "y1": "634", "x2": "246.2", "y2": "635.7", "marker-end": "url(#arr-u-md)"}}
+          - {draw: text-16, geometry: {"x": "434", "y": "648", "font-size": "14.2"}, text: "1600′"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-profile-path"}
+        children:
+          - {draw: polyline-2, geometry: {"points": "408,654 248,708 168,708"}}
+          - draw: group
+            geometry: {"transform": "translate(340.8,676.7) rotate(-18.6)"}
+            children:
+              - {draw: rectangle, geometry: {"x": "-20", "y": "-8.5", "width": "40", "height": "14.5"}}
+              - {draw: text-4, geometry: {"y": "4.2", "font-size": "15", "class": "t-cond"}, text: "260°"}
+          - {draw: line-41, geometry: {"x1": "320", "y1": "683.7", "x2": "306.4", "y2": "688.3", "marker-end": "url(#arr-u-md)"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-map-symbol", "data-fix": "ALT VOR"}
+        children:
+          - {draw: rectangle, geometry: {"x": "154", "y": "700", "width": "14", "height": "14"}}
+          - {draw: text-41, geometry: {"x": "161", "y": "712.5", "font-size": "14"}, text: "M"}
+          - {draw: line-12, geometry: {"x1": "154", "y1": "707.5", "x2": "135", "y2": "696", "marker-end": "url(#arr-u-md)"}}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-profile-annotation"}
+        children:
+          - {draw: text, geometry: {"x": "493", "y": "621", "font-size": "10.8"}, text: "Start"}
+          - {draw: text, geometry: {"x": "493", "y": "632", "font-size": "10.8"}, text: "turn at"}
+          - {draw: text-2, geometry: {"x": "493", "y": "646.5", "font-size": "11.5", "class": "t-cond"}, text: "CAT A & B:"}
+          - {draw: text-2, geometry: {"x": "493", "y": "662", "font-size": "14.8", "class": "t-cond"}, text: "4 Min"}
+          - {draw: text-2, geometry: {"x": "493", "y": "675.5", "font-size": "11.5", "class": "t-cond"}, text: "CAT C & D:"}
+          - {draw: text-2, geometry: {"x": "493", "y": "692", "font-size": "14.8", "class": "t-cond"}, text: "2½ Min"}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-lower-strip"}
+    children:
+      - {draw: line-10, geometry: {"x1": "39", "y1": "739", "x2": "569", "y2": "739"}}
+      - {draw: line-12, geometry: {"x1": "39", "y1": "790", "x2": "569", "y2": "790"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-descent-table"}
+        children:
+          - {draw: curve-17, geometry: {"d": "M39,752H315M39,765H315M39,778H315M148,739V790M176,739V790M204,739V790M232,739V790M260,739V790M287,739V790M315,739V790"}}
+          - {draw: text, geometry: {"x": "43", "y": "787.5", "font-size": "10"}, text: "MAP at VOR"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-lighting-diagram"}
+        children:
+          - {draw: line-36, geometry: {"x1": "363", "y1": "739", "x2": "363", "y2": "790"}}
+          - {draw: line-27, geometry: {"x1": "419", "y1": "739", "x2": "419", "y2": "790"}}
+          - {draw: text-4, geometry: {"x": "391", "y": "748.5", "font-size": "9.5", "class": "t-cond"}, text: "HIALS"}
+          - {draw: text-2, geometry: {"x": "365.5", "y": "767", "font-size": "8.2", "class": "t-cond"}, text: "PAPI"}
+          - {draw: text-22, geometry: {"x": "416.5", "y": "767", "font-size": "8.2", "class": "t-cond"}, text: "PAPI"}
+          - draw: group-7
+            geometry: {"class": "jeppesen-chart-approach-lights", "transform": "translate(359.6667 740.5939) scale(0.6667 0.6604)"}
+            children:
+              - {draw: rectangle-2, geometry: {"x": "38", "y": "15", "width": "18", "height": "6.3"}}
+              - {draw: rectangle-2, geometry: {"x": "45.6", "y": "23.0", "width": "2.8", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.57", "y": "25.15", "width": "2.855", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.55", "y": "27.3", "width": "2.9099999999999997", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.52", "y": "29.45", "width": "2.965", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "41.77", "y": "29.45", "width": "2.745", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "49.48", "y": "29.45", "width": "2.745", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "45.49", "y": "31.6", "width": "3.02", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.46", "y": "33.75", "width": "3.0749999999999997", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.44", "y": "35.9", "width": "3.13", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.41", "y": "38.05", "width": "3.1849999999999996", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "41.2", "y": "38.05", "width": "3.205", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "49.59", "y": "38.05", "width": "3.205", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "45.38", "y": "40.2", "width": "3.2399999999999998", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.35", "y": "42.35", "width": "3.295", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.33", "y": "44.5", "width": "3.3499999999999996", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.3", "y": "46.65", "width": "3.405", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.27", "y": "48.8", "width": "3.46", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "40.49", "y": "48.8", "width": "3.7800000000000002", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "49.73", "y": "48.8", "width": "3.7800000000000002", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "45.24", "y": "50.95", "width": "3.5149999999999997", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.22", "y": "53.1", "width": "3.57", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.19", "y": "55.25", "width": "3.625", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.16", "y": "57.4", "width": "3.6799999999999997", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "39.92", "y": "57.4", "width": "4.24", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "49.84", "y": "57.4", "width": "4.24", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "45.13", "y": "59.55", "width": "3.735", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.1", "y": "61.7", "width": "3.79", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.08", "y": "63.85", "width": "3.8449999999999998", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.05", "y": "66.0", "width": "3.9", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "45.02", "y": "68.15", "width": "3.955", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "39.21", "y": "68.15", "width": "4.8149999999999995", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "49.98", "y": "68.15", "width": "4.8149999999999995", "height": "1.1"}}
+              - {draw: rectangle-2, geometry: {"x": "44.99", "y": "70.3", "width": "4.01", "height": "1.15"}}
+              - {draw: rectangle-2, geometry: {"x": "44.97", "y": "72.45", "width": "4.0649999999999995", "height": "1.15"}}
+      - draw: group-3
+        geometry: {"class": "jeppesen-chart-missed-apch-icons"}
+        children:
+          - {draw: line-27, geometry: {"x1": "469", "y1": "739", "x2": "469", "y2": "790"}}
+          - {draw: line-27, geometry: {"x1": "519", "y1": "739", "x2": "519", "y2": "790"}}
+          - {draw: text-2, geometry: {"x": "444", "y": "758", "font-size": "14", "class": "t-cond"}, text: "080°"}
+          - {draw: missed-track-6, geometry: {"d": "M452,786V774A5,5 0 0,0 447,769H436", "marker-end": "url(#arr-u-md)"}}
+          - {draw: text-2, geometry: {"x": "441", "y": "783.5", "font-size": "9.8"}, text: "LT"}
+          - {draw: text-2, geometry: {"x": "494", "y": "763.5", "font-size": "13.5", "class": "t-cond"}, text: "220 KT"}
+          - {draw: text-2, geometry: {"x": "494", "y": "775.5", "font-size": "10.2"}, text: "MAX"}
+          - {draw: text-2, geometry: {"x": "544", "y": "757.5", "font-size": "14", "class": "t-cond"}, text: "4000′"}
+          - {draw: line-40, geometry: {"x1": "544", "y1": "785", "x2": "544", "y2": "764", "marker-end": "url(#arr-u-md)"}}
+  - draw: group
+    geometry: {"class": "jeppesen-chart-minimums"}
+    children:
+      - {draw: rectangle-3, geometry: {"x": "39", "y": "790", "width": "54", "height": "12.5"}}
+      - {draw: text-5, geometry: {"x": "66", "y": "799.5", "font-size": "9.5", "letter-spacing": ".4"}, text: "Standard"}
+      - {draw: text-4, geometry: {"x": "208", "y": "801", "font-size": "11.2", "letter-spacing": ".3", "class": "t-cond"}, text: "STRAIGHT-IN LANDING RWY 28"}
+      - {draw: text-4, geometry: {"x": "472.5", "y": "801", "font-size": "11.2", "letter-spacing": ".3", "class": "t-cond"}, text: "CIRCLE-TO-LAND"}
+      - {draw: line-12, geometry: {"x1": "376", "y1": "790", "x2": "376", "y2": "924"}}
+      - {draw: line-34, geometry: {"x1": "39", "y1": "924", "x2": "569", "y2": "924"}}
+      - {draw: curve-17, geometry: {"d": "M53,834H376M39,845H376M53,845V924M214,834V899M39,860H53M39,876H569M39,899H569M398,828V924M376,860H569M398,844.5H426M464,844.5H522M544,844.5H569"}}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-minimums-vor"}
+        children:
+          - draw: text
+            geometry: {"x": "96", "y": "825.5", "font-size": "9.2"}
+            text: "DA(H) "
+            children:
+              - {draw: text-span-2, geometry: {"font-size": "11"}, text: "AB:", tail: " "}
+              - {draw: text-span-2, geometry: {"font-size": "15"}, text: "820′"}
+              - {draw: text-span-4, geometry: {"font-size": "10.8"}, text: "(776′)"}
+          - draw: text-2
+            geometry: {"x": "217", "y": "817", "font-size": "10.5"}
+            text: "C: "
+            children:
+              - {draw: text-span-2, geometry: {"font-size": "14.5"}, text: "1240′"}
+              - {draw: text-span-4, geometry: {"font-size": "10.5"}, text: "(1098′)"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-footnote-ref", "transform": "translate(309,808)"}
+            children:
+              - {draw: rectangle-3, geometry: {"width": "9.5", "height": "9.5"}}
+              - {draw: text-5, geometry: {"x": "4.75", "y": "7.8", "font-size": "8.2"}, text: "1"}
+          - draw: text-2
+            geometry: {"x": "217", "y": "830.5", "font-size": "10.5"}
+            text: "D: "
+            children:
+              - {draw: text-span-2, geometry: {"font-size": "14.5"}, text: "1370′"}
+              - {draw: text-span-4, geometry: {"font-size": "10.5"}, text: "(1228′)"}
+          - draw: group
+            geometry: {"class": "jeppesen-chart-footnote-ref", "transform": "translate(309,821.5)"}
+            children:
+              - {draw: rectangle-3, geometry: {"width": "9.5", "height": "9.5"}}
+              - {draw: text-5, geometry: {"x": "4.75", "y": "7.8", "font-size": "8.2"}, text: "1"}
+          - {draw: text-16, geometry: {"x": "295", "y": "843", "font-size": "9.8"}, text: "ALS out"}
+          - draw: group-21
+            geometry: {"font-size": "10.8", "class": "t-cond"}
+            children:
+              - {draw: text-8, geometry: {"x": "133.5", "y": "864"}, text: "CMV 3100m"}
+              - {draw: text-8, geometry: {"x": "295", "y": "864"}, text: "CMV 3800m"}
+              - {draw: text-8, geometry: {"x": "133.5", "y": "891"}, text: "CMV 4500m"}
+              - {draw: text-8, geometry: {"x": "295", "y": "891"}, text: "CMV 5000m"}
+              - {draw: text-8, geometry: {"x": "214.5", "y": "915"}, text: "CMV 5000m"}
+      - draw: group-22
+        geometry: {"class": "jeppesen-chart-minimums-categories", "font-size": "10.5"}
+        children:
+          - {draw: text-8, geometry: {"x": "46", "y": "856.5"}, text: "A"}
+          - {draw: text-8, geometry: {"x": "46", "y": "871.5"}, text: "B"}
+          - {draw: text-8, geometry: {"x": "46", "y": "891"}, text: "C"}
+          - {draw: text-8, geometry: {"x": "46", "y": "915"}, text: "D"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-minimums-circling"}
+        children:
+          - {draw: text-16, geometry: {"x": "472.5", "y": "820.5", "font-size": "11.2", "class": "t-cond"}, text: "Not authorized North of airport"}
+          - draw: group-21
+            geometry: {"font-size": "8.2"}
+            children:
+              - {draw: text-8, geometry: {"x": "387", "y": "834.5"}, text: "Max"}
+              - {draw: text-8, geometry: {"x": "387", "y": "842.5"}, text: "Kts"}
+              - {draw: text-8, geometry: {"x": "445", "y": "844.5"}, text: "MDA(H)"}
+              - {draw: text-8, geometry: {"x": "533", "y": "844.5"}, text: "VIS"}
+          - draw: group-21
+            geometry: {"font-size": "10", "class": "t-cond"}
+            children:
+              - {draw: text-8, geometry: {"x": "387", "y": "856.5"}, text: "100"}
+              - {draw: text-8, geometry: {"x": "387", "y": "871.5"}, text: "135"}
+              - {draw: text-8, geometry: {"x": "387", "y": "891"}, text: "180"}
+              - {draw: text-8, geometry: {"x": "387", "y": "915"}, text: "205"}
+          - draw: group
+            geometry: {"class": "t-cond"}
+            children:
+              - {draw: text-22, geometry: {"x": "444", "y": "857.5", "font-size": "13.2"}, text: "960′"}
+              - {draw: text, geometry: {"x": "449", "y": "857", "font-size": "10"}, text: "(818′)"}
+              - {draw: text-16, geometry: {"x": "533", "y": "857", "font-size": "10.5"}, text: "3800m"}
+              - {draw: text-22, geometry: {"x": "444", "y": "872.5", "font-size": "13.2"}, text: "1090′"}
+              - {draw: text, geometry: {"x": "449", "y": "872", "font-size": "10"}, text: "(948′)"}
+              - {draw: text-16, geometry: {"x": "533", "y": "872", "font-size": "10.5"}, text: "3800m"}
+              - {draw: text-22, geometry: {"x": "444", "y": "891.5", "font-size": "13.2"}, text: "1240′"}
+              - {draw: text, geometry: {"x": "449", "y": "891", "font-size": "10"}, text: "(1098′)"}
+              - {draw: text-16, geometry: {"x": "533", "y": "891", "font-size": "10.5"}, text: "5000m"}
+              - {draw: text-22, geometry: {"x": "444", "y": "915.5", "font-size": "13.2"}, text: "1370′"}
+              - {draw: text, geometry: {"x": "449", "y": "915", "font-size": "10"}, text: "(1228′)"}
+              - {draw: text-16, geometry: {"x": "533", "y": "915", "font-size": "10.5"}, text: "5000m"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-minimums-footnote"}
+        children:
+          - {draw: rectangle-3, geometry: {"x": "44", "y": "928.5", "width": "9.5", "height": "9.5"}}
+          - {draw: text-5, geometry: {"x": "48.75", "y": "936.3", "font-size": "8.2"}, text: "1"}
+          - {draw: text, geometry: {"x": "58", "y": "936.8", "font-size": "10.5"}, text: "Height based on airport elevation of 142′."}
+  - draw: group-18
+    geometry: {"class": "jeppesen-chart-footer", "font-size": "8.8"}
+    children:
+      - {draw: text-8, geometry: {"x": "39", "y": "954"}, text: "NOT FOR NAVIGATIONAL USE."}
+      - {draw: text-46, geometry: {"x": "569", "y": "954"}, text: "© JEPPESEN, 1998, 2016. ALL RIGHTS RESERVED."}
+  - draw: group-12
+    geometry: {"font-size": "8.5"}
+    children:
+      - {draw: text-8, geometry: {"x": "21", "y": "981"}, text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE."}
+      - {draw: text-8, geometry: {"x": "21", "y": "993"}, text: "© Jeppesen Sanderson, Inc. 2020"}
