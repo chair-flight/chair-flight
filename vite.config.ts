@@ -68,7 +68,23 @@ export default defineConfig({
 				filter: ({ path }) => !path.startsWith("/admin"),
 			},
 		}),
-		nitro(),
+		nitro({
+			vercel: {
+				config: {
+					version: 3,
+					routes: [
+						{
+							src: "/.*",
+							has: [
+								{ type: "cookie", key: "chair-flight-signed-in" },
+								{ type: "header", key: "accept", value: ".*text/html.*" },
+							],
+							dest: "/__server",
+						} as { src: string; dest: string },
+					],
+				},
+			},
+		}),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),
 	],

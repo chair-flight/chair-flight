@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { getSupabaseAnalytics } from "../../libs/providers/supabase-db-analytics";
+import { countDailyTests } from "../../libs/data/analytics/count-daily-tests";
 import { AnalyticsTimeChart } from "../../libs/ui/components/base/analytics-time-chart";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
@@ -12,8 +12,7 @@ const getAnalyticsData = createServerFn({ method: "GET" }).handler(async () => {
   const since = new Date();
   since.setUTCHours(0, 0, 0, 0);
   since.setUTCDate(since.getUTCDate() - 29);
-  const analytics = getSupabaseAnalytics();
-  const counts = await analytics.countDailyTests(since);
+  const counts = await countDailyTests(since);
   const days = Array.from({ length: 30 }, (_, index) => {
     const epochMs = since.getTime() + index * 24 * 60 * 60 * 1000;
     const date = new Date(epochMs).toISOString().slice(0, 10);
