@@ -9,7 +9,7 @@ import { PageMain } from "../../libs/ui/components/base/page-main";
 import { getPplASubjectIcon } from "../../libs/ui/components/elements/content-navigation-for-ppl-a";
 import { ChevronLeftIcon } from "../../libs/ui/components/icons/chevron-left-icon";
 import { cn } from "../../libs/ui/utils/cn";
-import { cacheUntilNextBuild } from "../-utils/http-responses";
+import { cacheUntilNextBuild } from "../-server/utils/http-responses";
 import type { FC } from "react";
 
 const getPplSubjectPageData = createServerFn({ method: "GET" })

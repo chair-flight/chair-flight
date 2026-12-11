@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/mini";
 import { QuestionBankAnnexFiles } from "../../libs/providers/question-bank-annex-files";
 import { questionBankNameSchema } from "../../libs/schemas/question-bank-raw/question-bank-name";
-import { cacheUntilNextBuild } from "../-utils/http-responses";
+import { cacheUntilNextBuild } from "../-server/utils/http-responses";
 
 const paramsSchema = z.object({
   questionBank: questionBankNameSchema,

@@ -12,8 +12,8 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
 import { useUserState } from "../../libs/ui/hooks/use-user-state";
 import { cn } from "../../libs/ui/utils/cn";
-import { buildQuestionBankTest } from "../-server-functions/build-question-bank-test";
-import { recordAnalyticsEvent } from "../-server-functions/record-analytics-event";
+import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
+import { buildQuestionBankTest } from "../-server/utils/build-question-bank-test";
 import type { FC, ReactNode } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 

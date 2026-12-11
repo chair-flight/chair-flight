@@ -1,12 +1,12 @@
 import { createLink } from "@tanstack/react-router";
-import { Button } from "../../libs/ui/components/base/button";
-import { PageBackground } from "../../libs/ui/components/base/page-background";
-import { PageContainer } from "../../libs/ui/components/base/page-container";
-import { PageHeader } from "../../libs/ui/components/base/page-header";
-import { PageMain } from "../../libs/ui/components/base/page-main";
-import { ChevronRightIcon } from "../../libs/ui/components/icons/chevron-right-icon";
-import { GraphicLostFlightChart } from "../../libs/ui/components/outlines/graphic-lost-flight-chart";
-import { cn } from "../../libs/ui/utils/cn";
+import { Button } from "../../../libs/ui/components/base/button";
+import { PageBackground } from "../../../libs/ui/components/base/page-background";
+import { PageContainer } from "../../../libs/ui/components/base/page-container";
+import { PageHeader } from "../../../libs/ui/components/base/page-header";
+import { PageMain } from "../../../libs/ui/components/base/page-main";
+import { ChevronRightIcon } from "../../../libs/ui/components/icons/chevron-right-icon";
+import { GraphicLostFlightChart } from "../../../libs/ui/components/outlines/graphic-lost-flight-chart";
+import { cn } from "../../../libs/ui/utils/cn";
 import type { FC } from "react";
 
 const ButtonLink = createLink(Button);
