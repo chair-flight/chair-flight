@@ -13,7 +13,7 @@ const PrivacyPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showAccountButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "Privacy" }]}

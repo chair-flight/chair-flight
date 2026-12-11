@@ -15,6 +15,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "../libs/ui/components/base/toaster";
 import { THEME_SCRIPT } from "../libs/ui/utils/theme";
+import { getCurrentUser } from "./-server/server-functions/get-current-user";
 import { OmniSearch } from "./-ui/components/omni-search";
 import { UnauthorizedPage } from "./-ui/error-pages/401";
 import { ForbiddenPage } from "./-ui/error-pages/403";
@@ -51,6 +52,9 @@ export const ErrorComponent: ErrorRouteComponent = ({ error, reset }) => {
 
 export const Route = createRootRoute({
   shellComponent: RootDocument,
+  beforeLoad: async () => ({
+    user: await getCurrentUser().catch(() => null),
+  }),
   errorComponent: ErrorComponent,
   notFoundComponent: NotFoundPage,
   head: ({ matches }) => ({

@@ -15,7 +15,6 @@ import { PageMain } from "../../libs/ui/components/base/page-main";
 import { TextInput } from "../../libs/ui/components/base/text-input";
 import { GoogleIcon } from "../../libs/ui/components/color-icons/google-icon";
 import { cn } from "../../libs/ui/utils/cn";
-import { getCurrentUser } from "../-server/server-functions/get-current-user";
 import { userSignIn } from "../-server/server-functions/user-sign-in";
 import type { FC, SubmitEvent } from "react";
 
@@ -134,9 +133,6 @@ export const Route = createFileRoute("/(public)/_auth/sign-in")({
     error: z.catch(z.optional(z.string()), undefined),
   }),
   loaderDeps: ({ search }) => ({ path: search.redirect ?? "/" }),
-  beforeLoad: async () => ({
-    user: await getCurrentUser().catch(() => null),
-  }),
   loader: ({ context, deps }) => {
     const isLocalPath = /^\/(?![/\\])[!-~]*$/.test(deps.path);
     const target = isLocalPath ? deps.path : "/";

@@ -13,7 +13,7 @@ const TermsPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showAccountButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "Terms of service" }]}

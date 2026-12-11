@@ -75,7 +75,7 @@ const HomePage: FC = () => {
         )}
       />
 
-      <PageHeader showGithubLink showOmniSearchButton showThemeButton />
+      <PageHeader showAccountButton showOmniSearchButton showThemeButton />
       <main
         className={cn(
           "relative flex h-[calc(100svh-7.5rem)] flex-none flex-col",
