@@ -8,41 +8,55 @@ const userSignInServerFn = createServerFn({ method: "POST" })
   .validator(
     z.union([
       z.object({
-        provider: z.enum(["google", "apple"]),
+        provider: z.literal("google"),
         redirect: z.string(),
       }),
       z.object({
-        email: z.string(),
+        email: z.email(),
         password: z.string(),
         redirect: z.string(),
       }),
     ]),
   )
-  .handler(async ({ context, data }) => {
-    if (context.user) return null;
-    if ("provider" in data) {
-      return context.auth.signInWithOAuth(data.provider, data.redirect);
-    }
-    const { email, password } = data;
-    const error = await context.auth.signInWithPassword(email, password);
-    return error ? null : data.redirect;
-  });
+  .handler(
+    async ({ context, data }): Promise<{ url: string } | { error: string }> => {
+      const failed = { error: "Could not sign you in. Please try again." };
+      if (context.user) return { url: data.redirect };
+      if ("provider" in data) {
+        const url = await context.auth.signInWithGoogle(data.redirect);
+        return url ? { url } : failed;
+      }
+      const result = await context.auth.signInWithPassword(
+        data.email,
+        data.password,
+      );
+      if (result === "unconfirmed") {
+        return {
+          error: "Confirm your email first. Sign up again for a new link.",
+        };
+      }
+      if (result === "failed") return { error: "Wrong email or password." };
+      const query = new URLSearchParams({ redirect: data.redirect });
+      const isMissingName = result === "needs-username";
+      return { url: isMissingName ? `/sign-up?${query}` : data.redirect };
+    },
+  );
 
 export const userSignIn = async ({
   redirect = "/",
   ...credentials
 }: { redirect?: string } & (
-  | { provider: "google" | "apple" }
+  | { provider: "google" }
   | { email: string; password: string }
 )): Promise<boolean> => {
-  const url = await userSignInServerFn({
+  const result = await userSignInServerFn({
     data: { ...credentials, redirect },
   });
-  if (!url) {
-    Toaster.error("Could not sign you in. Please try again.");
+  if ("error" in result) {
+    Toaster.error(result.error);
     return false;
   } else {
-    window.location.assign(url);
+    window.location.assign(result.url);
     return true;
   }
 };

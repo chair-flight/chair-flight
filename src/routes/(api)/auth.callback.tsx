@@ -18,8 +18,15 @@ export const Route = createFileRoute("/(api)/auth/callback")({
         if (!code) return failed;
 
         if (!context.user) {
-          const isExchanged = await context.auth.exchangeCode(code);
-          if (!isExchanged) return failed;
+          const result = await context.auth.exchangeCode(code);
+          if (result === "failed") return failed;
+          if (result === "needs-username") {
+            const query = new URLSearchParams({ redirect: stored });
+            return new Response(null, {
+              status: 302,
+              headers: { Location: `/sign-up?${query}` },
+            });
+          }
         }
         const target = new URL(stored, url.origin);
         const isSameSite = target.origin === url.origin;

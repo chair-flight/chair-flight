@@ -179,7 +179,7 @@ For a read-only lookup, search the active YAML in
 objective. For answer verification, also use the relevant
 [bank guidance](#bank-specific-guidance) and [source library](#source-library).
 
-- `/admin/question-review?questions=QAAAA,QBBBB` (dev server only; 404 in production) shows any bank's questions in the order given, with unknown ids under "Not found".
+- `/admin/question-review?questions=QAAAA,QBBBB` (dev server only; 404 in production; needs the dev admin: sign in on `/sign-in` as `admin@chair-flight.test`, local password `chair-flight-dev`) shows any bank's questions in the order given, with unknown ids under "Not found".
 - Whenever the user asks to see questions (an import, rewrite, merge, "show me X"), link to the review page with the relevant IDs, for example `http://localhost:3100/admin/question-review?questions=...`. Don't paste question text into chat or build another viewer.
 
 ## Validating question bank changes

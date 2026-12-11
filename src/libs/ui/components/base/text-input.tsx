@@ -3,8 +3,9 @@ import { CloseIcon } from "../icons/close-icon";
 import type { ComponentProps, FC } from "react";
 
 export const TextInput: FC<
-  ComponentProps<"input"> & {
+  Omit<ComponentProps<"input">, "size"> & {
     label: string;
+    size?: "small" | "medium";
     tags?: {
       id: string;
       label: string;
@@ -13,10 +14,18 @@ export const TextInput: FC<
     onTagClick?: (id: string) => void;
     onTagCrossClick?: (id: string) => void;
   }
-> = ({ label, tags = [], onTagClick, onTagCrossClick, ...props }) => (
+> = ({
+  label,
+  size = "small",
+  tags = [],
+  onTagClick,
+  onTagCrossClick,
+  ...props
+}) => (
   <div
     className={cn(
-      "flex min-h-8 min-w-0 flex-wrap items-center gap-1 rounded-md",
+      "flex min-w-0 flex-wrap items-center gap-1 rounded-md",
+      size === "small" ? "min-h-8" : "min-h-10",
       "border border-rule-strong bg-paper px-1",
       "has-[input:focus-visible]:outline-2",
       "has-[input:focus-visible]:outline-accent",
@@ -54,8 +63,11 @@ export const TextInput: FC<
     <input
       aria-label={label}
       className={cn(
-        "h-7 min-w-24 flex-1 border-0 bg-transparent px-1 text-[13px]",
+        "min-w-24 flex-1 border-0 bg-transparent",
+        size === "small" ? "h-7 px-1 text-[13px]" : "h-9 px-3 text-sm",
         "text-ink placeholder:text-muted/50 focus-visible:outline-none",
+        "autofill:inset-ring-1000 autofill:inset-ring-paper",
+        "autofill:[-webkit-text-fill-color:var(--color-ink)]",
       )}
       {...props}
     />
