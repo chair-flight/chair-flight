@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1016" width="600" height="1016" class="jeppesen-chart" data-icao="LEAL" data-iata="ALC" data-procedure="SOPET 1F SOPET 1G SID" data-index="10-3E">
+<title>Jeppesen LEAL/ALC Alicante, Spain — SOPET 1F / SOPET 1G Departures (10-3E)</title>
+<desc>High-fidelity native vector SVG recreation of Jeppesen Terminal SID Chart 10-3E for Alicante-Elche (LEAL/ALC), SOPET 1F and SOPET 1G Departures, with semantic CSS classes.</desc>
+<defs>
+<style><![CDATA[
+.jeppesen-chart{font-family:"Helvetica Neue","Arial Narrow","Liberation Sans",Arial,Helvetica,sans-serif;fill:#111;background:#fff}
+.jeppesen-chart text{user-select:text}
+.t-cond{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
+.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation,.jeppesen-chart-mora,.jeppesen-chart-moca,.jeppesen-chart-airway,.jeppesen-chart-airspace,.jeppesen-chart-hotspot{transition:opacity .15s ease}
+.jeppesen-chart-mora{font-weight:500}
+.jeppesen-chart-hotspot text,.jeppesen-chart-hotspot circle,.jeppesen-chart-hotspot rect{stroke:#c62828}
+.jeppesen-chart-speed-warning{fill:#b71c1c}
+.jeppesen-chart-contour{fill:none;stroke:#d2b494;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
+.jeppesen-chart-contour-label{fill:#a8825e;font-size:7.2px}
+.jeppesen-chart-spot-elevation text{font-size:9px;font-weight:500;fill:#111}
+.jeppesen-chart-highest-elevation text{font-size:10.2px;font-weight:700;fill:#111}
+.jeppesen-chart-note-badge circle{fill:#111}
+.jeppesen-chart-note-badge text{fill:#fff;font-size:7.4px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.jeppesen-chart-graticule text,.jeppesen-chart-scale-bar text{font-size:7.8px;fill:#111}
+.jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}
+]]></style>
+<pattern id="loc-hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+<line x1="0" y1="0" x2="0" y2="3.2" stroke="#222" stroke-width="1.35"/>
+</pattern>
+<pattern id="ndb-cone-hatch" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line x1="0" y1="0" x2="0" y2="2.4" stroke="#444" stroke-width="1.15"/>
+</pattern>
+<radialGradient id="peak-tint" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#f2d69f" stop-opacity=".42"/>
+<stop offset="60%" stop-color="#f5e3be" stop-opacity=".18"/>
+<stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+</radialGradient>
+<g id="sym-wp"><path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
+<g id="sym-wp-c"><path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#111" stroke="#111" stroke-width="1.1"/></g>
+<g id="sym-wp-fo"><circle r="9.5" fill="none" stroke="#111" stroke-width="1.1"/><path d="M0,-8.5L2.1,-2.1L8.5,0L2.1,2.1L0,8.5L-2.1,2.1L-8.5,0L-2.1,-2.1Z" fill="#fff" stroke="#111" stroke-width="1.1"/></g>
+<g id="sym-wp-sm"><path d="M0,-4.5L1.1,-1.1L4.5,0L1.1,1.1L0,4.5L-1.1,1.1L-4.5,0L-1.1,-1.1Z" fill="#fff" stroke="#111" stroke-width=".85"/></g>
+<g id="sym-fix"><polygon points="0,-5.8 5,3.9 -5,3.9" fill="#fff" stroke="#111" stroke-width="1.15"/></g>
+<g id="sym-fix-c"><polygon points="0,-5.8 5,3.9 -5,3.9" fill="#111" stroke="#111" stroke-width="1.1"/></g>
+<g id="sym-vor-hex">
+<rect x="-7.5" y="-6.5" width="15" height="13" fill="#fff" stroke="#111" stroke-width="1.15"/>
+<polygon points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" fill="#fff" stroke="#111" stroke-width="1.15"/>
+<circle r="1.7" fill="#111"/>
+</g>
+<g id="sym-vor-only">
+<polygon points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" fill="#fff" stroke="#111" stroke-width="1.15"/>
+<circle r="1.7" fill="#111"/>
+</g>
+<g id="sym-ndb">
+<circle r="12.6" fill="#fff" stroke="none"/>
+<circle r="6.3" fill="#fff" stroke="#111" stroke-width=".9"/>
+<circle r="8.3" fill="none" stroke="#111" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="0.1,2.9"/>
+<circle r="10.2" fill="none" stroke="#111" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="0.1,2.85" transform="rotate(8)"/>
+<circle r="12" fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="0.1,2.8" transform="rotate(4)"/>
+</g>
+<circle id="sym-spot" r="2" fill="#111"/>
+<g id="sym-obs-u"><path d="M-3.2,5.8L0,-6.4L3.2,5.8" fill="none" stroke="#111" stroke-width="1.05" stroke-linejoin="miter"/><circle cy="3.8" r="1.15" fill="#111"/></g>
+<g id="sym-obs-l"><path d="M-3.2,5.8L0,-6.4L3.2,5.8" fill="none" stroke="#111" stroke-width="1.05" stroke-linejoin="miter"/><circle cy="3.8" r="1.15" fill="#111"/><path d="M0,-9.6V-7.2M-3.2,-8.3L-1.6,-6.9M3.2,-8.3L1.6,-6.9" fill="none" stroke="#111" stroke-width=".8"/></g>
+<g id="sym-obs-t"><path d="M-2.7,2.4L0,-11.5L2.7,2.4" fill="none" stroke="#111" stroke-width=".95" stroke-linejoin="round" stroke-linecap="round"/><path d="M-.65,-7.9L1.28,-4.7M.65,-7.9L-1.28,-4.7M-1.28,-4.7H1.28M-1.28,-4.7L1.95,-1.2M1.28,-4.7L-1.95,-1.2M-1.95,-1.2H1.95M-2.5,2.2Q0,1.4 2.5,2.2" fill="none" stroke="#111" stroke-width=".68" stroke-linecap="round"/><circle cy="2.1" r=".85" fill="#111"/><path d="M-3.7,-.3A5.5,3.4 0 1,0 3.7,-.3" fill="none" stroke="#111" stroke-width=".95" stroke-linecap="round"/></g>
+<g id="sym-north-globe">
+<line x1="0" y1="-29.0" x2="0" y2="-19.5" stroke="#111" stroke-width=".78"/>
+<path d="M0,-46.5L-2.0,-27.2L-.39,-29.0L.39,-29.0Z" fill="#111"/>
+<text x="0" y="-12.5" font-size="6.4" font-weight="700" text-anchor="middle" fill="#111">N</text>
+<line x1="0" y1="-10.8" x2="0" y2="-8.3" stroke="#111" stroke-width=".9"/>
+<g fill="#fff" stroke="#111" stroke-width=".75" stroke-linejoin="round">
+<path d="M-4.0,-5.9L-16.8,-5.9L-13.2,-4.1L-14.5,-3.9L-10.2,-2.6L-11.2,-2.4L-7.4,-1.8L-4.0,-2.3Z"/>
+<path d="M4.0,-5.9L16.8,-5.9L13.2,-4.1L14.5,-3.9L10.2,-2.6L11.2,-2.4L7.4,-1.8L4.0,-2.3Z"/>
+</g>
+<path d="M-5.2,-4.7L-13.8,-4.8M-4.9,-3.5L-10.8,-3.4M5.2,-4.7L13.8,-4.8M4.9,-3.5L10.8,-3.4" fill="none" stroke="#111" stroke-width=".6" stroke-linecap="round"/>
+<circle cx="0" cy="-4.3" r="4.2" fill="#fff" stroke="#111" stroke-width=".85"/>
+<path d="M-3.4,-6.3C-2.0,-7.4 -.4,-7.4 .3,-6.2C-.4,-5.0 -1.5,-4.8 -1.4,-3.6C-.4,-3.2 .2,-2.0 -.5,-.5C-2.4,-.8 -3.8,-2.4 -3.9,-4.3C-3.9,-5.1 -3.7,-5.8 -3.4,-6.3Z" fill="#111"/>
+<path d="M1.2,-7.6C2.8,-7.0 3.9,-5.6 3.9,-3.9C3.9,-2.8 3.5,-1.9 2.8,-1.2C2.2,-2.2 1.8,-3.2 1.1,-3.8C1.5,-4.8 .8,-5.8 1.2,-7.6Z" fill="#111"/>
+<circle cx="0" cy="-4.3" r="4.2" fill="none" stroke="#111" stroke-width=".85"/>
+</g>
+<g id="sym-mc"><rect x="-6" y="-6" width="12" height="12" fill="#fff"/><path d="M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z" fill="#111"/><circle r="1" fill="#fff"/></g>
+<marker id="arr-s" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6" orient="auto"><path d="M0,1L10,4L0,7L2.2,4Z" fill="#111"/></marker>
+<marker id="arr-slim" viewBox="0 0 12 6" refX="11" refY="3" markerWidth="10" markerHeight="5" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,.6L12,3L0,5.4L2.6,3Z" fill="#111"/></marker>
+<marker id="arr-t" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.2" markerHeight="5" orient="auto"><path d="M0,1.2L10,4L0,6.8L2.5,4Z" fill="#111"/></marker>
+<marker id="arr-l" viewBox="0 0 12 8" refX="11" refY="4" markerWidth="11" markerHeight="7.5" orient="auto"><path d="M0,.8L12,4L0,7.2L2.8,4Z" fill="#111"/></marker>
+<style><![CDATA[
+.jeppesen-chart-contour{stroke:#222;stroke-width:.85}
+.jeppesen-chart-contour-tint{fill:#f6e7e2}
+.jeppesen-chart-contour-tint-lt{fill:#faf3f0}
+.jeppesen-chart-mora tspan{font-weight:700}
+]]></style>
+<clipPath id="plan-clip"><rect x="26.5" y="67" width="565.5" height="734.6"/></clipPath>
+<marker id="arr-u-lg" viewBox="0 0 13 8" refX="11.5" refY="4" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="8" orient="auto"><path d="M0,.8L12.5,4L0,7.2L3,4Z" fill="#111"/></marker>
+<marker id="arr-u-sm" viewBox="0 0 9 6" refX="8" refY="3" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="6" orient="auto"><path d="M0,.6L8.8,3L0,5.4L2.2,3Z" fill="#111"/></marker>
+<g id="vor-dme-rose">
+  <circle cx="0" cy="0" r="25" fill="none" stroke="#202326" stroke-width="1.15" />
+  <g transform="rotate(0)">
+    <path d="M0 -25v9.7" fill="none" stroke="#202326" stroke-width="1.35" />
+  </g>
+  <g transform="rotate(30)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(60)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(90)">
+    <path d="M0 -25v9.7" fill="none" stroke="#202326" stroke-width="1.35" />
+  </g>
+  <g transform="rotate(120)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(150)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(180)">
+    <path d="M0 -25v9.7" fill="none" stroke="#202326" stroke-width="1.35" />
+  </g>
+  <g transform="rotate(210)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(240)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(270)">
+    <path d="M0 -25v9.7" fill="none" stroke="#202326" stroke-width="1.35" />
+  </g>
+  <g transform="rotate(300)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <g transform="rotate(330)">
+    <path d="M0 -25v3.6" fill="none" stroke="#202326" stroke-width="0.98" />
+  </g>
+  <use href="#sym-vor-hex" transform="scale(1.48)" />
+</g>
+</defs>
+<rect width="600" height="1016" fill="#fff" class="jeppesen-chart-bg"/>
+<!-- ================= HEADER ================= -->
+<g class="jeppesen-chart-header">
+<g class="jeppesen-chart-airport-id">
+<text x="26.5" y="47.5" font-size="21" font-weight="700" letter-spacing=".2" class="t-cond">LEAL/ALC</text>
+<text x="26.5" y="62.5" font-size="14.2" font-weight="700" letter-spacing=".35" class="t-cond">ALICANTE-ELCHE</text>
+<text x="155" y="44" font-size="14.5" font-weight="800" letter-spacing=".25">GSPRM</text>
+</g>
+<g class="jeppesen-chart-logo" transform="translate(222,31.5)">
+<path d="M0,0H33L23.5,11L17,4.8H8Z" fill="#111"/>
+<path d="M9.2,6.6H20L22.5,9.5H14Z" fill="#fff"/>
+<text x="35" y="10.5" font-size="14.5" font-weight="800" letter-spacing="1.05">JEPPESEN</text>
+</g>
+<text x="218" y="59.5" font-size="11.2" font-weight="700" letter-spacing=".2" class="jeppesen-chart-date t-cond">18 AUG 17</text>
+<g class="jeppesen-chart-index-badge" transform="translate(279.5,43)">
+<path d="M0,0H44A10.5,10.5 0 0,1 44,21H0Z" fill="#111"/>
+<path d="M16.5,1.5H44A9,9 0 0,1 44,19.5H16.5A9,9 0 0,1 16.5,1.5Z" fill="#fff"/>
+<text x="30.5" y="15.2" font-size="14.5" font-weight="700" text-anchor="middle" class="t-cond">10-3E</text>
+</g>
+<g class="jeppesen-chart-title">
+<text x="592" y="44.5" font-size="19.5" font-weight="700" letter-spacing=".25" text-anchor="end" class="t-cond">ALICANTE, SPAIN</text>
+<g class="jeppesen-chart-sid-badge" transform="translate(556,48.5)">
+<rect width="36" height="15" fill="#111"/>
+<text x="18.5" y="11.3" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2.4">SID</text>
+</g>
+</g>
+</g>
+<!-- ================= LEFT SCALE BAR ================= -->
+<g class="jeppesen-chart-scale-bar">
+<path d="M20.5,286.1H26.5M20.5,345.2H26.5M20.5,404.2H26.5M20.5,463.9H26.5M20.5,522.8H26.5M20.5,582H26.5M20.5,641.2H26.5M20.5,700.3H26.5M20.5,759.5H26.5M20.5,818.5H26.5M20.5,877.6H26.5M20.5,936.7H26.5M22.2,889.4H26.5M22.2,901.2H26.5M22.2,913.1H26.5M22.2,924.9H26.5" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="19.5" y="283.6" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 283.6)" class="t-cond">50</text>
+<text x="19.5" y="342.7" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 342.7)" class="t-cond">45</text>
+<text x="19.5" y="401.7" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 401.7)" class="t-cond">40</text>
+<text x="19.5" y="461.4" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 461.4)" class="t-cond">35</text>
+<text x="19.5" y="520.3" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 520.3)" class="t-cond">30</text>
+<text x="19.5" y="579.5" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 579.5)" class="t-cond">25</text>
+<text x="19.5" y="638.7" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 638.7)" class="t-cond">20</text>
+<text x="19.5" y="697.8" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 697.8)" class="t-cond">15</text>
+<text x="19.5" y="757" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 757)" class="t-cond">10</text>
+<text x="19.5" y="816" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 816)" class="t-cond">5</text>
+<text x="19.5" y="875.1" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 875.1)" class="t-cond">0</text>
+<text x="19.5" y="934.2" font-size="9.0" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 934.2)" class="t-cond">5</text>
+<text x="19.5" y="998" font-size="9.5" font-weight="700" text-anchor="start" transform="rotate(-90 19.5 998)" class="t-cond">1 in=10 NM</text>
+</g>
+<!-- ================= PLAN VIEW ================= -->
+<g class="jeppesen-chart-plan-view" clip-path="url(#plan-clip)">
+<g class="jeppesen-chart-terrain">
+<g fill="none" stroke="#9bb9c3" stroke-width=".58" stroke-linejoin="round" stroke-linecap="round">
+<path d="M344.6,483.1L346.1,482.6 347,482.6 349,481.2 351.9,481.2 354.9,478.3 365.7,474.9 368.6,474.9 373,474.4 375.5,472.5 377.9,469.6 380.4,468.7 382.3,469.2 383.8,468.7 382.3,470.1 382.8,470.1 387.2,467.2 394.1,464.8 395.1,463.9 397.5,463.9 398,462.9 401.4,464.3 404.4,462.9 406.3,463.9 408.8,462.9 411.7,460.5 412.2,457.1 414.2,457.6 416.1,457.1 416.1,455.7 415.2,453.8 417.1,451.4 423.5,448.5 430.4,448.5 431.3,449 432.8,450.9 433.3,449.9 436.2,449 441.2,449.7"/>
+<path d="M136.8,801.6L136.8,793.7 138.3,789.9 138.3,787.5 140.7,773M141.2,762.4L143.2,749.5 141.7,748 143.7,747.5 143.7,745.6 142.7,745.6 143.7,744.2 144.2,740.8 143.7,739.9 144.2,739.9 146.1,730.2 147.6,726.9 148.6,723 151.5,719.7 153,717.3 153,715.3 154.9,712.4 157.4,710 157.4,707.6 159.4,704.3 160.8,701.9 165.2,698.5 169.6,693.7 172.6,692.7 186.3,691.3 188.3,695.1 188.8,695.1 188.8,694.2 188.8,692.7 189.2,691.8 189.7,693.7 191.2,692.7 191.7,693.2 188.8,696.1 191.7,694.2 192.2,693.2 201,693.2 202,694.2 203,693.2 208.4,692.7 213.7,690.3 216.2,687.9 218.2,683.6 220.1,676.4 220.1,674 219.6,670.6 217.7,668.2 217.7,664.8 215.7,661M215.2,649L212.8,638.4M212.3,622.5L213.3,615.3 214.7,611.5 214.7,608.1 215.7,605.2 216.2,600.4 218.2,596.6 220.1,594.2 220.1,592.7 222.6,590.3 228,594.6 228.9,593.7 227,591.3 228.9,591.3 229.9,592.2 230.4,591.8 231.9,592.2 231.4,589.8 232.9,589.8 234.3,588.9 232.4,587.4 232.9,587.4 232.9,585.5 233.8,585.5 233.8,587 234.8,587.9 235.3,587.9 235.3,588.9 231.9,592.7 231.4,594.6 236.8,589.8 236.3,584.5 237.3,582.6 243.6,579.3 244.6,577.3 251.5,574 255.4,570.6 256.4,571.1 258.3,573 261.3,573 261.8,575.9 262.8,576.9 273.5,579.3 279.4,578.3 277.9,576.9 275.5,574.9 275,573 275,565.8M276,549.4L277.9,541.8 279.9,536.9 280.4,535.5 284.8,535 285.3,533.6 285.8,532.6 285.3,530.2 287.3,524.4 288.2,523.5 289.7,524 291.7,523 290.2,520.6 291.7,518.7 294.1,518.2 294.1,516.3 294.6,514.8 296.6,513.9 297.6,514.3 298,512.4 301,512.4 301.5,511.5 302.5,511.5 303.4,510 304.9,511 306.4,510 307.4,507.6 309.3,507.6 310.8,506.2 312.3,505.2 314.2,502.8 318.6,499.9 326.5,494.6 327.9,492.7 332.3,490.3 335.8,487.4 343.1,483.1 344.6,483.1"/>
+<path d="M420.6,121.5L418.6,121 416.6,118.6 406.8,103.7 403.4,97 401.4,94.6 399.5,88.3 395.6,82.6 389.2,68.6 388.7,67"/>
+<path d="M171.1,684.1L171.6,684.1 175.5,683.6 178,684.6 179,686 182.4,686 183.4,684.6 184.8,686.5 186.3,687 185.3,687.9 182.9,687 179.9,687 171.6,690.8 170.6,689.4 168.7,690.3 168.2,692.7 169.2,691.3 169.6,691.3 168.2,693.7 166.7,693.2 166.7,695.1 163.8,696.1 160.8,695.6 157.4,691.3 163.8,686 164.7,684.6 164.3,681.2 164.7,680.2 169.2,679.3 170.6,679.3 171.6,680.2 171.1,684.1"/>
+<path d="M76,691.3L75.6,691.8 78,693.2 82.4,698.5 81.4,700.9 84.9,702.8 86.3,705.7 86.3,707.6 83.9,707.2 83.9,708.6 83.4,709.6 80.9,708.6 75.6,702.8 75.6,701.4 74.1,701.4 73.6,699.9 71.1,698 70.7,696.1 67.2,693.2 68.7,691.3 69.7,691.8 71.1,689.8 73.6,689.4 74.1,689.4 77.5,689.4 76,691.3"/>
+<path d="M416.6,124.9L417.1,123.4 421.5,122.5 420.6,122M441.2,154.3L440.2,153.3 432.8,143.6 430.4,141.7 428.4,137.4 423,131.1 420.6,126.3 420.6,125.4 421.5,126.3 423,125.4 423,124.9 422,124.4 421,123 416.6,124.9"/>
+<path d="M128,793.7L126.5,796.6 126.5,800 127.2,801.6M104.9,801.6L104,800.4 104.5,798 106.4,796.6 108.9,795.6 114.3,795.1 115.7,794.2 125.5,794.2 127.5,793.2 128,793.7"/>
+</g>
+<g fill="none" stroke="#bb9878" stroke-width=".58" stroke-linejoin="round" stroke-linecap="round">
+<path d="M56.7,67L56.9,68.2 56.9,69.1 56.4,75.8 54.5,83.1 53.5,86.9 53.5,89.8 53.5,91.7 54.5,94.1 55,95.1 55.9,96 57.4,97 65.3,99.9 67.7,101.3 70.2,103.3 71.6,106.1 73.6,109.5 74.1,112.9 73.6,115.3 73.1,118.2 73.1,119.6 73.6,121 76,127.3 77.5,130.7 80,135.5 80,136.9 80.5,139.3 80,142.2 79,148.4 78.5,151.8 77.5,157.6 74.1,166.7 73.1,169.6 73.1,171.5 73.1,173 75.6,183.5 75.6,186 76,191.2 76,194.1 75.6,196 75.1,198.5 73.1,202.3 72.6,204.7 71.6,211.4 72.6,211.9 72.6,212.4 73.1,212.9 74.1,213.8 75.6,212.9 78,212.4 80.9,210 83.4,209 89.3,203.7 93.2,200.4 96.6,198.5 98.1,197.5 102,196 105,195.6 111.8,195.1 114.3,194.1 118.2,193.2 124.6,188.8 128,188.4 130.9,187.9 140.2,186.9 143.7,186.9 154.5,183.5 158.9,182.1 160.3,182.1 161.8,182.6 163.8,183.5 164.7,184 165.2,184.5 166.7,186.9 166.7,188.4 166.7,190.3 166.2,192.7 164.7,198 163.8,205.2 162.8,210.5 162.8,212.9 163.8,216.2 162.8,219.1 162.3,222.5 159.8,226.8 157.9,229.2 155.4,231.6 152.5,234 144.7,238.8 138.8,244.6 136.3,246.1 134.8,247.5 130.9,249.4 124.6,251.8 119.7,254.2 118.2,255.2 116.7,256.6 115.7,257.6 115.7,259 115.7,260 116.2,261 117.2,261.4 119.2,261.9 123.6,261.9M134.8,261.4L150,260 155.9,259 159.8,258.6 164.3,256.6 173.6,252.3 177.5,250.4 185.8,249.4 194.1,247 202.5,243.6 209.3,242.2 212.8,241.2 220.1,240.3 225,238.8 227,237.9 229.9,236 233.4,234 236.8,232.6 245.6,229.2 260.3,225.9 263.2,224.4 270.1,221.1 274.5,219.6 277.5,219.1 279.4,218.6 286.3,219.1 287.3,219.1 289.2,218.6 291.7,217.7 293.6,216.2 295.1,214.3 297.6,211.4 299.5,210 310.3,204.7 316.7,200.4 323,197.5 325,196.5 327.9,196 334.8,196.5 338.2,196 341.7,195.1 345.6,192.7 349,191.2 353.4,190.8 354.9,190.8 358.3,192.7 363.2,196.5 368.1,199.9 370.6,200.9 381.4,203.7 383.8,205.2 386.3,206.1 388.7,209 390.7,210.5 391.2,212.4 393.6,218.6 394.6,219.6 395.6,221.1 397,222 401.4,223.9 406.3,226.8 409.3,228.7 419.1,236 420.1,237.4 422,240.3 424.5,241.2 426.4,242.2 428.9,243.2 438.2,245.1 441.2,245.6M441.2,352.7L441.1,352.8 440.2,355.7 438.2,361 437.7,362.4 436.2,363.4 433.8,364.8 425.5,367.2 423.5,367.7 423.5,368.2 422.5,369.6 422.5,371.1 424,374.9 424.5,376.4 426.9,383.6 427.9,388.4 428.4,391.3 428.4,394.1 427.9,398.5 426.9,401.4 425.9,405.2 424.5,407.1 423.5,408.6 422,410.5 417.6,414.8 416.6,415.8 414.2,420.6 412.7,422.5 411.7,424 409.8,424.9 407.8,425.9 404.9,426.4 399.5,426.8 390.2,426.4 383.8,424.9 377.4,424.4 376,424.9 375.5,426.4 375.5,428.3 375.5,430.7 375.5,432.1 374.5,434.1 373.5,435.5 372,436.5 370.6,437.9 368.6,438.4 366.2,438.4 364.2,436.9 363.2,436 361.7,433.6 361.7,431.2 361.7,428.8 365.7,414.8 365.7,412.4 365.7,410.5 364.7,409.5 364.2,408.1 364.2,407.6 363.2,407.1 361.3,406.2 357.3,405.7 355.9,405.7 354.4,406.2 353.4,407.1 351.5,408.1 347,412.9 345.1,414.3 344.1,414.8 340.7,415.8 331.9,418.2 328.4,419.6 326.5,421.6 325.5,423.5 322.5,428.8 321.6,430.7 314.2,438.9 313.2,440.3 312.7,441.7 313.2,447 312.7,450.4 312.7,453.3 311.8,455.2 310.8,457.1 308.3,459.1 306.4,460.5 305.4,463.9 302.5,468.7 301,471.6 297.1,475.4 296.1,476.4 294.6,477.8 292.2,478.3 288.7,479.2 279.4,480.2 277.5,480.2 275,479.2 273.5,478.3 272.1,476.8 270.1,475.9 268.6,474 267.7,473 266.2,469.6 265.7,467.2 265.2,464.8 263.2,454.2 262.8,452.3 261.3,451.8 260.8,451.8 258.3,452.3 256.4,452.8 253.4,454.7 250.5,456.7 248.1,457.1 245.6,457.6 241.7,457.6 236.8,457.6 234.3,457.1 229.9,455.2 228,454.7 227,455.2 226.5,457.1 224.5,459.5 222.6,463.9 220.6,467.7 219.6,471.1 218.2,471.6 217.2,473 213.3,475.4 212.3,475.4 209.3,475.4 207.9,475.9 205.9,476.4 203.5,477.8 201,480.7 199,483.1 198.6,485 198.1,487.9 196.6,490.3 196.1,491.3 194.1,492.7 191.7,494.2 190.2,494.2 188.8,494.6 183.9,493.2 178.5,492.2 177.5,492.2 176.5,492.7 175,494.6 171.6,501.4 169.2,504.3 167.2,506.7 165.2,507.6 164.3,508.6 162.3,509.1 160.3,509.1 157.4,508.6 152,506.7 149.6,505.2 145.6,502.8 142.7,500.4 140.2,499.4 138.3,499 136.3,499 134.8,499 128,499.9 125.5,501.4 123.1,502.3 121.6,503.8 121.1,505.2 119.7,510 118.7,514.3 116.2,519.2 113.8,522.5 111.3,524 106.9,526.4 104,527.8 99.1,528.3 95.6,528.8 91.7,528.3 88.3,527.8 84.9,526.4 82.9,525.9 80.5,523.5 78.5,521.1 77.5,518.7 76,516.3 75.6,514.3 75.1,509.1 73.1,497.5 73.1,496.6 71.1,493.2 66.2,486 65.3,483.1 63.8,480.2 63.3,477.8 62.8,473.5 61.8,469.6 61.8,465.3 61.3,463.9 59.9,460 56.9,454.2 55,449.4 54.5,445.6 53.5,436.9 52.5,435.5 52,434.1 51.5,433.6 50.1,432.1 48.6,431.6 42.2,431.6 35.4,431.6 33.4,431.6 32.9,432.1 32.4,433.1 32.4,435.5 32.4,436.9 33.4,441.7 34.4,443.7 34.4,447 33.4,452.8 34.4,454.2 34.4,455.2 35.4,455.7 42.2,460.5 44.2,462.4 46.1,464.8 47.6,468.7 49.1,471.6 49.6,475.9M50.1,491.3L50.1,493.2 49.6,494.6 48.6,495.6 47.1,496.6 45.2,497 44.2,497 42.7,497 37.8,494.6 35.4,494.2 33.4,494.2 32.4,494.6 30.5,495.1 29.5,495.6 28.5,496.6 28,497.5 26.5,500.1M26.5,529.9L29.5,532.1 31,533.1 32.4,534.5 36.8,534.5 39.3,535 39.8,535.5 41.7,537.4 43.7,539.4 44.2,541.8 44.7,544.2 44.2,547.5 43.7,549 42.7,549.9 41.2,551.9 39.8,553.3 35.4,554.3 33.4,554.7 31.9,556.2 28.5,560.5 26.5,562.2M26.5,612.5L27,612.4 32.9,611 34.4,611 37.3,612.4 38.8,613.4 40.3,614.8 42.2,617.7 44.2,620.6 44.7,624 44.2,626.9 43.7,629.7 41.7,632.6 38.8,636 35.9,638.4 33.4,640.8 28.5,643.2 26.5,643.9"/>
+<path d="M26.5,426.9L26.5,426.8 27.5,425.9 27.5,424.4 27.5,422 26.5,418.3M26.5,403.6L26.5,403.3 28,400.9 29,398 30,396.1 30.5,395.1 30.5,393.7 29,393.2 28.5,392.7 26.5,392"/>
+<path d="M365.7,386.9L363.2,386.9 357.8,386.9 354.4,386.5 351,385 347,384 341.7,380.7 337.7,379.2 334.8,377.8 330.4,376.8 327.4,375.4 325,374.4 323,372 322.5,369.6 322.1,367.7 322.1,365.8 322.1,363.4 323,359 327.4,349.4 328.9,346.5 328.9,344.6 328.9,343.7 327.4,341.7 325,339.8 321.6,336 320.6,334.5 320.6,332.6 321.6,329.7 322.5,327.3 324.5,324.9 327.4,322.5 330.4,320.1 341.2,314.3 346.6,312.4 354.4,310 360.8,307.6 363.2,306.6 369.6,306.6 371.1,307.1 373,308.6 375,309.5 376,311.4 380.9,318.2 381.8,320.1 382.3,321.1 382.3,322.5 381.8,323.9 380.9,325.9 380.4,327.3 379.4,328.3 376,330.2 373,330.7 370.6,331.2 366.2,330.7 362.7,330.7 359.3,331.2 356.8,332.1 353.9,333.6 350.5,336.9 348.5,339.8 346.1,342.7 345.6,343.7 345.6,344.1 346.1,344.6 348.5,346.1 363.7,349.9 367.6,351.4 370.1,352.3 376,356.2 386.7,360.5 387.7,361.4 389.7,362.9 391.2,364.8 392.1,367.2 392.6,367.7 392.6,370.1 391.6,374.4 391.6,375.4 390.2,377.3 388.2,379.2 387.7,379.7 383.3,381.6 379.9,382.6 376,384.5 370.1,386.5 365.7,386.9"/>
+<path d="M340.2,158.5L337.2,159 334.8,158.5 333.3,158.5 332.3,157.1 330.9,155.7 326,141.7 325,139.3 322.5,137.4 320.1,135.5 315.7,133.1 308.8,130.7 303.4,127.8 302.5,127.8 302,126.3 301,123.4 300,121 300,118.6 301,116.2 301.5,115.8 302.5,114.3 304.4,112.9 305.9,111.4 309.3,106.6 313.2,103.7 315.7,101.8 320.6,99.9 322.5,99.9 324,99.9 327.4,99.9 328.4,99.4 331.4,98 334.8,97 338.2,96.5 343.1,95.6 345.1,95.6 351.5,96.5 355.4,97 356.8,97.5 359.3,98.9 361.7,100.4 363.7,102.8 364.7,105.2 366.2,107.6 367.1,110.9 367.1,113.3 367.1,115.8 367.1,118.6 366.6,120.6 365.7,123 364.2,124.9 362.7,125.8 356.4,129.7 354.4,131.1 352.9,132.6 352.4,134.5 350.5,142.2 349,148.4 347.5,150.9 345.6,154.7 344.6,156.1 344.1,157.1 342.6,158.1 340.2,158.5"/>
+<path d="M272.1,314.3L276,313.8 277,312.9 277,312.4 277.5,310.5 277,304.2 277,299.4 278.4,293.7 278.9,292.7 280.9,290.3 283.3,288.4 285.8,284.5 288.7,283.1 291.2,281.6 299,278.7 301.5,277.3 303.4,276.3 306.4,273.9 308.3,271.5 310.3,269.1 310.8,267.2 311.3,265.8 312.3,261.9 312.7,256.2 315.2,248 315.2,245.6 315.2,244.1 315.2,243.6 314.7,243.2 312.7,241.7 312.3,241.7 307.4,241.7 303.9,242.2 301,243.2 299,243.6 296.6,245.1 295.6,246.1 291.2,250.4 288.2,252.3 285.8,253.7 281.9,255.2 273.5,258.1 266.7,261.9 262.8,263.4 258.3,266.7 256.9,268.7 254.9,270.1 254.4,271.5 254.4,273.5 253.4,276.3 254.4,278.7 255.4,281.2 260.3,290.3 262.3,293.2 263.2,297 264.2,299.9 264.2,300.9 264.2,309.5 264.2,310.5 264.2,311.9 265.2,312.9 267.2,314.3 269.6,314.8 272.1,314.3"/>
+<path d="M152,476.8L150.5,476.8 149.6,477.3 146.6,476.4 144.7,474.9 141.7,472.5 139.7,471.6 133.4,467.7 131.9,466.7 129.9,463.4 129.5,461.9 127.5,460.5 123.6,458.1 122.6,457.1 122.6,456.2 121.1,453.8 121.1,451.4 121.1,449 121.6,448 122.6,447 123.1,446.1 124.1,445.6 125.5,444.6 126.5,444.6 129.5,445.6 131.9,446.6 132.9,447 134.4,448.5 135.8,450.4 136.8,451.8 138.3,456.2 139.7,458.6 140.7,460.5 142.7,463.4 144.7,464.8 145.6,465.8 151.5,467.2 153.5,469.2 154,469.6 154.5,471.6 154.5,472.5 154.5,474 153.5,475.4 152,476.8"/>
+<path d="M211.8,376.8L208.8,377.3 200.5,376.8 192.2,374.9 188.3,374 186.3,372.5 184.8,371.5 181.4,367.2 180.9,366.7 180.9,365.3 180.9,363.4 181.4,361.9 182.4,360 184.8,357.1 185.8,356.2 187.8,355.2 189.2,354.7 191.7,353.8 197.1,353.3 203.9,353.3 210.3,354.7 218.7,356.2 228.5,357.6 230.4,358.6 230.9,360 231.4,360.5 231.4,361.9 230.9,363.4 229.4,366.7 228.5,367.7 227,369.1 224,370.6 220.6,373 215.7,375.4 211.8,376.8"/>
+<path d="M231.4,308.6L229.4,308.6 228.5,308.1 226.5,307.1 224.5,306.2 220.1,301.8 218.7,299.4 216.7,296.5 215.2,292.7 213.7,287.4 213.7,285.5 213.7,284.5 214.2,282.6 215.2,280.7 216.7,279.7 219.6,277.8 223.6,276.3 225,275.9 229.4,275.9 231.9,276.3 234.3,277.8 236.8,280.2 238.7,283.6 242.7,289.8 243.6,294.1 244.1,296.5 244.1,298.5 244.1,299.4 243.6,301.8 242.7,303.3 241.7,304.2 238.7,306.2 234.3,308.1 231.4,308.6"/>
+<path d="M258.8,393.2L253.9,393.2 252,393.2 251,392.7 250,391.3 249.5,390.3 249.5,388.9 249.5,387.9 250,384.5 252,379.2 253.9,375.9 256.9,369.6 258.8,366.7 260.8,364.8 261.8,364.3 263.7,363.4 265.7,363.4 268.1,364.8 270.6,365.8 273.5,367.2 274,368.2 275.5,370.1 275.5,372 276,374 276,375.9 275.5,378.8 274,381.2 273.5,383.1 272.6,384.5 270.6,386.5 269.1,387.9 267.7,388.9 263.2,391.3 258.8,393.2"/>
+<path d="M400,413.4L398.5,413.4 395.6,413.9 391.2,413.4 390.2,412.9 388.7,411.9 387.7,410.5 387.7,409 387.2,406.6 387.7,404.2 387.7,402.3 389.7,399 390.7,396.5 392.6,394.6 396.1,392.7 398,391.7 399.5,391.7 401.4,391.7 402.9,392.7 404.4,394.1 405.4,395.1 405.4,396.5 406.3,397.5 406.3,403.3 406.3,404.7 406.3,406.6 405.4,408.6 404.9,409.5 403.9,411 402.4,411.9 400,413.4"/>
+<path d="M104.5,172L102.5,172 100.5,171.5 99.6,170.6 98.1,169.6 97.6,167.2 97.6,164.8 98.1,162.9 99.6,160 102,157.1 105,153.3 110.8,148 113.3,146.5 117.2,143.6 118.7,143.6 119.7,144.1 121.6,146.5 122.1,148 122.1,148.9 122.1,151.3 121.6,153.3 121.1,155.7 119.7,158.5 118.2,161.9 116.2,164.3 113.8,167.7 111.8,169.6 109.4,170.6 104.5,172"/>
+<path d="M26.5,256.1L28,255.2 29.5,255.2 30.5,254.2 32.9,251.3 35.9,247 38.3,242.7 39.3,240.3 39.3,239.8 38.3,239.3 37.3,239.3 29.5,239.8 26.5,239.6"/>
+<path d="M51,235L54,233.6 55.9,233.1 57.4,232.1 58.9,230.7 62.3,225.9 62.8,223 62.8,221.5 62.8,221.1 61.3,220.6 59.9,220.6 57.9,221.1 57.4,221.5 53.5,225.4 51.5,227.3 48.1,230.7 46.1,232.6 46.1,233.6 46.1,234.5 46.6,235 48.1,235 48.6,235 51,235"/>
+<path d="M217.2,401.4L214.7,401.8 212.3,401.4 211.8,400.9 210.8,399.9 210.3,399 210.8,397.5 212.3,396.1 214.2,394.6 216.7,394.1 217.2,394.1 217.7,394.6 219.1,395.1 219.6,396.1 220.1,397 220.1,398.5 220.1,399 219.1,399.9 218.7,401.4 217.2,401.4"/>
+<path d="M137.8,136.9L135.8,136.9 134.8,136.4 132.9,134.5 132.9,133.1 132.9,132.6 133.4,132.1 134.8,131.6 137.3,130.7 139.7,131.6 140.7,132.1 141.7,132.6 141.7,133.1 140.2,135 139.7,136.4 137.8,136.9"/>
+<path d="M97.6,424.9L93.2,424.9 93.2,424.4 93.2,423.5 93.2,423 95.2,422.5 98.1,422.5 99.1,423 99.1,424.4 98.1,424.9 97.6,424.9"/>
+</g>
+<g fill="none" stroke="#9bb9c3" stroke-width=".58" stroke-linejoin="round" stroke-linecap="round">
+<path d="M441.2,449.7L443.1,449.9 445.6,451.4 445.1,453.8 446,454.7 447,455.2 450,455.7 450.9,457.6 452.4,457.6 452.9,455.7 456.8,453.3 457.3,451.4 460.7,449.9 461.7,448.5 464.2,448 465.6,445.1 467.1,445.1 470.1,440.3 470.1,439.3 471.5,438.4 474,437.9 474.5,436.5 474.5,434.5 478.9,429.7 478.9,427.3 476.9,427.8 475.9,425.4 474.5,425.4 471,424 471,420.1 472,415.8 473.5,412.9 475.9,412.4 476.4,410.5 476.9,410.5 476.4,412.4 476.9,412.9 477.4,410.5 476.4,409.5 476.9,408.1 482.3,401.8 483.8,400.9 486.7,396.1 489.2,393.7 489.2,392.2 489.7,391.3 493.6,389.3 498,385 500.9,384.5 503.4,382.1 504.8,383.1 506.3,384 507.8,382.1 508.8,382.6 509.7,384 512.2,381.6 515.1,381.6 522,384 522.5,386 524.5,386 524.5,385 524,383.1 524.9,382.6 524.5,382.1 527.4,379.2 526.9,378.3 526.9,377.8 529.4,377.8 529.8,376.8 534.3,374.4 539.2,374.4 539.6,374.9 544.5,374.9 546,377.3 544.5,378.3 547,379.2 547,380.2 550.9,380.2 553.9,381.6 553.9,380.7 552.9,378.3 551.4,378.3 550.4,377.3 550.4,374.9 548.5,374.4 548.5,372 549,370.1 551.4,367.7 551.4,366.3 553.4,362.9 555.8,361.4 556.8,359 556.8,358.6 557.8,357.1 559.2,356.2 561.2,353.8 562.7,353.8 562.7,352.3 564.6,351.4 569.5,350.9 571,351.8 572,351.8 573,348.9 575.9,345.1 580.3,342.7 582.8,342.7 582.8,343.7 585.2,343.7 585.7,342.7 589.6,341.7 590.1,342.2 590.1,346.1 591.6,347 592,346.6"/>
+</g>
+<g fill="none" stroke="#bb9878" stroke-width=".58" stroke-linejoin="round" stroke-linecap="round">
+<path d="M467.4,299.2L469.6,301.3 472,302.3 475.9,303.8 478.4,304.7 479.4,306.2 483.8,309.5 487.2,311.9 488.7,313.8 489.7,315.3 491.1,318.2 492.1,321.5 493.1,323 493.6,323.5 494.1,323.5 495.5,322.5 497,319.1 498,318.2 498.5,318.2 500.9,316.7 504.8,316.3 507.8,316.3 511.2,317.7 512.7,318.2 513.2,319.1 513.7,320.6 514.6,321.5 515.1,323.9 515.1,327.8 515.1,330.2 514.6,334 513.2,336.9 512.2,338.9 507.3,346.1 506.3,347.5 506.3,351.4 507.3,354.2 507.8,356.2 509.7,360 510.2,362.9 510.2,365.3 508.8,368.7 508.8,370.1 507.3,372 505.8,373 503.9,374.4 500.4,376.4 495.5,376.8 492.1,377.3 485.7,376.4 470.1,373.5 466.6,372.5 461.7,371.1 459.8,370.1 457.3,368.2 455.8,367.2 454.9,364.8 453.4,361 452.9,353.3 452.4,351.8 451.9,350.9 450.5,349.4 448.5,348.9 446.5,348.5 445.1,348.5 444.1,348.9 443.6,349.4 441.2,352.7"/>
+</g>
+<g class="jeppesen-chart-highest-elevation" data-elevation="5110">
+<path d="M354.5,332 L361,338 L358.5,338.5 L361.5,342 L354.5,354 L350.5,341 L353.2,340.5 L351.8,333 Z" fill="#111"/>
+<text x="355" y="364" font-size="11.2" font-weight="800" text-anchor="middle">5110</text>
+<circle cx="355" cy="370.5" r="2.4" fill="#111"/>
+</g>
+</g>
+<g class="jeppesen-chart-graticule">
+<line x1="284" y1="120" x2="441.2" y2="120" stroke="#666" stroke-width="0.65"/>
+<rect x="288.5" y="114.5" width="24" height="10.5" fill="#fff"/>
+<text x="300.5" y="122.5" font-size="8.6" font-weight="700" text-anchor="middle" class="t-cond">39-00</text>
+<line x1="506.4" y1="299.2" x2="506.4" y2="653.3" stroke="#666" stroke-width="0.65"/>
+<circle cx="506.4" cy="542" r="1.4" fill="#111"/>
+<rect x="494.5" y="638.5" width="24" height="10.5" fill="#fff"/>
+<text x="506.4" y="646.5" font-size="8.6" font-weight="700" text-anchor="middle" class="t-cond">00-00</text>
+<line x1="26.5" y1="474" x2="32.5" y2="474" stroke="#111" stroke-width="0.9"/>
+<text x="34.5" y="476.8" font-size="8.6" font-weight="700" class="t-cond">38-30</text>
+<line x1="26.5" y1="696" x2="31.5" y2="696" stroke="#111" stroke-width="0.9"/>
+<line x1="305.5" y1="696" x2="310.4" y2="696" stroke="#111" stroke-width="0.9"/>
+<line x1="224" y1="796.5" x2="224" y2="801.6" stroke="#111" stroke-width="0.9"/>
+<text x="224" y="794.5" font-size="8.6" font-weight="700" text-anchor="middle" class="t-cond">00-30</text>
+</g>
+<g class="jeppesen-chart-north-arrow" transform="translate(78.5,336.0) scale(1.40)">
+<use href="#sym-north-globe"/>
+</g>
+<circle cx="193.5" cy="629.5" r="26.5" fill="#929990" fill-opacity="0.72" stroke="none" class="jeppesen-chart-airport-shading"/>
+<g class="jeppesen-chart-msa" data-center="ALT VOR">
+<circle cx="191.5" cy="637.5" r="289.5" fill="none" stroke="#111" stroke-width="2.1"/>
+<path id="msa-title-arc" d="M43.4,409.4 A272,272 0 0,1 167.8,366.5" fill="none" stroke="none"/>
+<text font-size="15.2" font-weight="700" letter-spacing=".8" class="t-cond">
+<textPath href="#msa-title-arc" startOffset="20%">ALT VOR</textPath>
+</text>
+<!-- 175° inbound radial -->
+<line x1="166.3" y1="349.1" x2="170.9" y2="402.4" stroke="#111" stroke-width="2.0"/>
+<line x1="174.2" y1="440.3" x2="183.9" y2="547" stroke="#111" stroke-width="2.0"/>
+<line x1="186.6" y1="578" x2="189.9" y2="619.6" stroke="#111" stroke-width="2.0"/>
+<text x="172.6" y="421.3" font-size="12.4" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(85 172.6 421.3)" class="t-cond">175&#176;</text>
+<!-- 245° inbound radial (runs just above 068° SID track, breaks cleanly around D14.7) -->
+<line x1="453.9" y1="515.2" x2="403.6" y2="538.6" stroke="#111" stroke-width="2.0"/>
+<line x1="368.2" y1="555.1" x2="338.3" y2="569" stroke="#111" stroke-width="2.0"/>
+<line x1="253.1" y1="608.8" x2="211.4" y2="628.2" stroke="#111" stroke-width="2.0"/>
+<text x="386.4" y="546.6" font-size="12.4" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(-25 386.4 546.6)" class="t-cond">245&#176;</text>
+<!-- 355° inbound radial -->
+<line x1="205.9" y1="801.9" x2="201" y2="746.1" stroke="#111" stroke-width="2.0"/>
+<line x1="198.2" y1="714.2" x2="193" y2="654.9" stroke="#111" stroke-width="2.0"/>
+<text x="199.6" y="730.1" font-size="12.4" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(85 199.6 730.1)" class="t-cond">355&#176;</text>
+<!-- 060° inbound radial (breaks cleanly for 060° and 066° labels) -->
+<line x1="26.5" y1="732.8" x2="30.4" y2="730.5" stroke="#111" stroke-width="2.0"/>
+<line x1="59.9" y1="713.5" x2="78.9" y2="702.5" stroke="#111" stroke-width="2.0"/>
+<line x1="108.4" y1="685.5" x2="176.3" y2="646.2" stroke="#111" stroke-width="2.0"/>
+<text x="45.1" y="722" font-size="12.1" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(-30 45.1 722)" class="t-cond">060&#176;</text>
+<!-- MSA Sector Altitudes -->
+<text x="89" y="463" font-size="17.9" font-weight="600" text-anchor="middle" class="jeppesen-chart-msa-altitude t-cond">5900</text>
+<text x="256" y="438" font-size="17.9" font-weight="600" text-anchor="middle" class="jeppesen-chart-msa-altitude t-cond">6900</text>
+<text x="97" y="766" font-size="17.9" font-weight="600" text-anchor="middle" class="jeppesen-chart-msa-altitude t-cond">3500</text>
+<text x="280" y="766" font-size="17.9" font-weight="600" text-anchor="middle" class="jeppesen-chart-msa-altitude t-cond">3000</text>
+</g>
+<g class="jeppesen-chart-moras">
+<text x="350" y="95" fill="#111" class="jeppesen-chart-mora" data-mora="6600"><tspan font-size="22.5" font-weight="500">6</tspan><tspan font-size="15" dy="-3.2" dx=".6" font-weight="500">6</tspan></text>
+<text x="224" y="502" fill="#111" class="jeppesen-chart-mora" data-mora="6200"><tspan font-size="22.5" font-weight="500">6</tspan><tspan font-size="15" dy="-3.2" dx=".6" font-weight="500">2</tspan></text>
+<text x="538" y="473" fill="#111" class="jeppesen-chart-mora" data-mora="3500"><tspan font-size="22.5" font-weight="500">3</tspan><tspan font-size="15" dy="-3.2" dx=".6" font-weight="500">5</tspan></text>
+</g>
+<g class="jeppesen-chart-sid-routes">
+<!-- ALT VOR/DME compass rose + white-filled outlined RWY 10/28 strip -->
+<g class="jeppesen-chart-airport" data-icao="LEAL">
+<g class="jeppesen-chart-vor" data-navaid="ALT" transform="translate(191.5,637.5)">
+<use href="#vor-dme-rose" transform="scale(0.70)"/>
+</g>
+<g transform="translate(198.0,627.5) rotate(10.5)">
+<rect x="-11.5" y="-1.9" width="23.0" height="3.8" fill="#fff" stroke="#111" stroke-width="1.4"/>
+</g>
+</g>
+<!-- DME arcs (D9.5 ALT & D2.8 ALT) -->
+<g class="jeppesen-chart-dme-arc" fill="none" stroke="#111" stroke-width="1.15">
+<path d="M90.5,637.5 A101,101 0 0,1 101.9,590.9"/>
+<path d="M200.6,605.8 A33,33 0 0,1 224.3,640.9"/>
+</g>
+<text x="81" y="563.5" font-size="11.5" font-weight="700" text-anchor="middle" class="t-cond">D9.5 ALT</text>
+<text x="206" y="601.5" font-size="11.2" font-weight="700" class="t-cond">D2.8 ALT</text>
+<!-- Obstacle 1561 -->
+<g class="jeppesen-chart-obstacle" transform="translate(120,602)" data-elevation="1561">
+<use href="#sym-obs-t"/>
+<text x="0" y="-23.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1561</text>
+</g>
+<!-- Supporting radials (ALT R246, R126, R143, VSJ R036, VLC R047) -->
+<g class="jeppesen-chart-radial">
+<!-- ALT R246 -->
+<line x1="175.1" y1="644.8" x2="128" y2="665.8" stroke="#111" stroke-width="1.1" marker-end="url(#arr-slim)"/>
+<text x="145" y="652.5" font-size="10.5" font-weight="700" text-anchor="middle" transform="rotate(-24 145 652.5)" class="t-cond">R246</text>
+<!-- 066° inbound label + slim arrow pointing cleanly toward D6.3 ALT vertical wedge -->
+<g transform="translate(91.5,693.0) rotate(-28)">
+<text x="0" y="3.5" font-size="13.8" font-weight="700" text-anchor="middle" class="t-cond">066&#176;</text>
+</g>
+<line x1="103.5" y1="691.5" x2="115.0" y2="686.5" stroke="#111" stroke-width="1.15" marker-end="url(#arr-slim)"/>
+<!-- ALT R126 & R143 -->
+<line x1="206.1" y1="648.1" x2="238.4" y2="671.6" stroke="#111" stroke-width="1.1" marker-end="url(#arr-slim)"/>
+<text x="235" y="657" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(36 235 657)" class="t-cond">126&#176;</text>
+<line x1="202.3" y1="651.9" x2="225.2" y2="682.2" stroke="#111" stroke-width="1.1" marker-end="url(#arr-slim)"/>
+<text x="210" y="689" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(53 210 689)" class="t-cond">143&#176;</text>
+<!-- VSJ 113.0 R036 -->
+<line x1="183.2" y1="795.4" x2="218.5" y2="746.9" stroke="#111" stroke-width="1.05"/>
+<line x1="239.7" y1="717.7" x2="259.6" y2="690.2" stroke="#111" stroke-width="1.05" marker-end="url(#arr-slim)"/>
+<g class="jeppesen-chart-morse" transform="translate(188.8,780.5) rotate(-54)" fill="#111" stroke="none"><circle cx="-12.8" cy="-2.7" r="0.8"/><circle cx="-9.8" cy="-2.7" r="0.8"/><circle cx="-6.8" cy="-2.7" r="0.8"/><rect x="-4.5" y="-3.4" width="4.5" height="1.4" rx="0.35"/><circle cx="-6.8" cy="0" r="0.8"/><circle cx="-3.8" cy="0" r="0.8"/><circle cx="-0.8" cy="0" r="0.8"/><circle cx="-18.7" cy="2.7" r="0.8"/><rect x="-16.5" y="2" width="4.5" height="1.4" rx="0.35"/><rect x="-10.5" y="2" width="4.5" height="1.4" rx="0.35"/><rect x="-4.5" y="2" width="4.5" height="1.4" rx="0.35"/></g>
+<g transform="translate(197.3,776) rotate(-54)">
+<rect x="2" y="-14" width="22" height="12" fill="#fff"/>
+<rect x="-7" y="1" width="29" height="11.5" fill="#fff"/>
+<text x="5" y="-3.8" font-size="12.2" font-weight="700" text-anchor="start" class="t-cond">VSJ</text>
+<text x="-5" y="10.8" font-size="11.5" font-weight="600" text-anchor="start" class="t-cond">113.0</text>
+</g>
+<text x="229.1" y="732.3" font-size="13.5" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(-54 229.1 732.3)" class="t-cond">036&#176;</text>
+<!-- VLC R047 D30.4 -->
+<g transform="translate(463 204) rotate(-45)">
+<path d="M0,0H67 M99,0H143" fill="none" stroke="#111" stroke-width="1.05" marker-end="url(#arr-slim)"/>
+<g class="jeppesen-chart-morse" transform="translate(29,-7)" fill="#111" stroke="none"><circle cx="-13.4" cy="-2.8" r="0.8"/><circle cx="-10.3" cy="-2.8" r="0.8"/><circle cx="-7.1" cy="-2.8" r="0.8"/><rect x="-4.8" y="-3.6" width="4.8" height="1.5" rx="0.35"/><circle cx="-13.4" cy="0" r="0.8"/><rect x="-11.1" y="-0.7" width="4.8" height="1.5" rx="0.35"/><circle cx="-4" cy="0" r="0.8"/><circle cx="-0.8" cy="0" r="0.8"/><rect x="-17.3" y="2.1" width="4.8" height="1.5" rx="0.35"/><circle cx="-10.3" cy="2.8" r="0.8"/><rect x="-7.9" y="2.1" width="4.8" height="1.5" rx="0.35"/><circle cx="-0.8" cy="2.8" r="0.8"/></g>
+<text x="46" y="-4" font-size="12.5" font-weight="700" text-anchor="middle" class="t-cond">VLC</text>
+<text x="83" y="4" font-size="13.5" font-weight="700" text-anchor="middle" class="t-cond">047&#176;</text>
+<text x="120" y="-4" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">D30.4</text>
+</g>
+</g>
+<!-- Primary SID Route Tracks -->
+<g class="jeppesen-chart-route-segment" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M186.5,625.5 L92,609 C59,603 32,624 32,652 C32,676 56,690 83,685 L104.5,676.8" marker-end="url(#arr-u-lg)"/>
+<path d="M129.0,673.5 H208 C221,673.5 228,675.5 238,679.5" marker-end="url(#arr-u-lg)"/>
+<path d="M257,687 Q264,686 270,678 L340.5,584.5" marker-end="url(#arr-u-lg)"/>
+<path d="M209.0,629.6 L221,632.0 C234,634.5 243,633.0 256,625.0 L306,593.0 C310,590.5 314,588.8 319,586.8 L337.5,579.5" marker-end="url(#arr-u-lg)"/>
+<path d="M358,571.5 L488,517" marker-end="url(#arr-u-lg)"/>
+<path d="M496.5,503 L465,238" marker-end="url(#arr-u-lg)"/>
+<path d="M472,215 L568,119" marker-end="url(#arr-u-lg)"/>
+</g>
+<!-- Route & Procedure Labels -->
+<g class="jeppesen-chart-route-labels">
+<text x="120" y="626" font-size="11.2" font-weight="700" text-anchor="middle" transform="rotate(10 120 626)" class="t-cond">SOPET 1F</text>
+<text x="155" y="688.0" font-size="13.8" font-weight="700" text-anchor="middle" class="t-cond">091&#176;<tspan font-size="11.2" dx="1.5" dy="1.5">hdg</tspan></text>
+<text x="259" y="613.5" font-size="11.0" font-weight="700" text-anchor="middle" transform="rotate(-33 259 613.5)" class="t-cond">SOPET 1G</text>
+<text x="281" y="633" font-size="13.2" font-weight="700" text-anchor="middle" transform="rotate(-33 281 633)" class="t-cond">056&#176;<tspan font-size="11.2" dx="1">hdg</tspan></text>
+<!-- 068° + D14.7 + D28.4 + 13.7 along SUMMO-MITOS -->
+<text x="281" y="587.5" font-size="13.5" font-weight="700" text-anchor="middle" transform="rotate(-22 281 587.5)" class="t-cond">068&#176;</text>
+<line x1="286" y1="596.5" x2="300" y2="591.0" stroke="#111" stroke-width="1.05" marker-end="url(#arr-slim)"/>
+<g transform="translate(314.5,576.5) rotate(-22.5)">
+<text x="0" y="-2.0" font-size="11.0" font-weight="700" text-anchor="middle" class="t-cond">D14.7</text>
+<line x1="-14.5" y1="2.0" x2="19.5" y2="2.0" stroke="#111" stroke-width="1.0" marker-end="url(#arr-slim)"/>
+</g>
+<g transform="translate(466,517) rotate(-22.75)">
+<rect x="-15" y="-11.5" width="30" height="10.5" fill="#fff"/>
+<text x="0" y="-2" font-size="10.8" font-weight="500" text-anchor="middle" class="t-cond">D28.4</text>
+<line x1="-14" y1="0" x2="23" y2="0" stroke="#111" stroke-width="1.0" marker-end="url(#arr-slim)"/>
+</g>
+<text x="423" y="558" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-22 423 558)" class="t-cond">13.7</text>
+<!-- 353° + 74 along MITOS-SGO -->
+<g transform="translate(486,472) rotate(83)">
+<line x1="-18" y1="0" x2="-31" y2="0" stroke="#111" stroke-width="1.1" marker-end="url(#arr-slim)"/>
+<text x="0" y="4.5" font-size="13.5" font-weight="700" text-anchor="middle" class="t-cond">353&#176;</text>
+</g>
+<text x="486" y="366" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(83 486 366)" class="t-cond">74</text>
+<!-- 045° + 13 along SGO-SOPET -->
+<g transform="translate(494,207) rotate(-45)">
+<text x="0" y="4" font-size="14" font-weight="700" text-anchor="middle" class="t-cond">045&#176;</text>
+<line x1="14" y1="0" x2="25" y2="0" stroke="#111" stroke-width="1.1" marker-end="url(#arr-slim)"/>
+</g>
+<text x="526" y="175" font-size="11.5" font-weight="700" text-anchor="middle" transform="rotate(-45 526 175)" class="t-cond">13</text>
+</g>
+<!-- Altitude & Speed Restrictions -->
+<g class="jeppesen-chart-restriction" data-altitude="3100">
+<text x="56" y="587" font-size="14.5" font-weight="700" fill="#008db8" text-anchor="middle" class="t-cond">3100</text>
+<line x1="33" y1="591.5" x2="79" y2="591.5" stroke="#008db8" stroke-width="1.5"/>
+<polygon points="56,591.5 91.5,609 61,591.5" fill="#111"/>
+</g>
+<g class="jeppesen-chart-speed-warning" data-speed="MAX 220 KT">
+<text x="82" y="646.5" font-size="14.2" font-weight="700" fill="#b71c1c" text-anchor="middle" class="t-cond">MAX 220 KT</text>
+<polygon points="73,650 47,669 78,650" fill="#111"/>
+</g>
+<!-- Waypoint & Fix Symbols and Labels -->
+<g class="jeppesen-chart-fix" data-fix="D6.3 ALT">
+<use href="#sym-fix" transform="translate(116,669.5) scale(0.86)"/>
+<polygon points="115.2,703.0 116.0,673.2 119.5,703.0" fill="#111"/>
+<text x="119" y="718" font-size="14.2" font-weight="700" text-anchor="middle" class="t-cond">D6.3 ALT</text>
+</g>
+<g class="jeppesen-chart-fix" data-fix="D6.5 ALT">
+<use href="#sym-fix" transform="translate(248,682)"/>
+<polygon points="222,696.5 243,685 227.5,696.5" fill="#111"/>
+<rect x="180" y="698" width="66" height="14.5" fill="#fff"/>
+<text x="213" y="710" font-size="14.2" font-weight="700" text-anchor="middle" class="t-cond">D6.5 ALT</text>
+</g>
+<g class="jeppesen-chart-fix" data-fix="SUMMO">
+<use href="#sym-fix" transform="translate(347,576)"/>
+<text x="348" y="597.5" font-size="14.5" font-weight="800" class="t-cond">SUMMO</text>
+<text x="348" y="611.5" font-size="11.5" font-weight="700" class="t-cond">SOPET 1G</text>
+<text x="425" y="611.5" font-size="14.2" font-weight="700" fill="#008db8" text-anchor="middle" class="t-cond">5000</text>
+<line x1="402" y1="615.5" x2="448" y2="615.5" stroke="#008db8" stroke-width="1.5"/>
+</g>
+<g class="jeppesen-chart-fix" data-fix="MITOS">
+<use href="#sym-fix" transform="translate(498,513)"/>
+<text x="508" y="505.5" font-size="14.5" font-weight="800" class="t-cond">MITOS</text>
+</g>
+<g class="jeppesen-chart-fix" data-fix="SOPET">
+<use href="#sym-fix" transform="translate(577,107)"/>
+<text x="544" y="99" font-size="16" font-weight="800" text-anchor="middle" class="t-cond">SOPET</text>
+</g>
+<!-- SAGUNTO NDB Symbol & Box -->
+<g class="jeppesen-chart-ndb" data-navaid="SGO">
+<use href="#sym-ndb" transform="translate(463,224) scale(0.92)"/>
+</g>
+<polygon points="499,234.5 474.5,228.5 499,241" fill="#111" class="jeppesen-chart-leader"/>
+<g class="jeppesen-chart-navaid-box jeppesen-chart-ndb-box" data-ident="SGO"><rect x="499" y="224" width="85" height="30" rx="3" fill="#fff" stroke="none"/><path d="M514.5,224H502A3,3 0 0,0 499,227V251A3,3 0 0,0 502,254H581A3,3 0 0,0 584,251V227A3,3 0 0,0 581,224H568.5" fill="none" stroke="#111" stroke-width="1.8"/><text x="541.5" y="227.2" font-size="9.2" font-weight="600" text-anchor="middle">SAGUNTO</text><text x="541.5" y="241.5" font-size="12.5" font-weight="700" text-anchor="middle">356 SGO</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="515.7" cy="249.8" r="1"/><circle cx="519.3" cy="249.8" r="1"/><circle cx="522.9" cy="249.8" r="1"/><rect x="528.3" y="248.9" width="5.3" height="1.7" rx="0.4"/><rect x="535.3" y="248.9" width="5.3" height="1.7" rx="0.4"/><circle cx="543.3" cy="249.8" r="1"/><rect x="548.7" y="248.9" width="5.3" height="1.7" rx="0.4"/><rect x="555.8" y="248.9" width="5.3" height="1.7" rx="0.4"/><rect x="562.8" y="248.9" width="5.3" height="1.7" rx="0.4"/></g></g>
+<!-- ALTET VOR/DME Callout Box -->
+<polygon points="193,578 191.5,622 199.5,578" fill="#111" class="jeppesen-chart-leader"/>
+<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="ALT"><rect x="146" y="547" width="96" height="31" rx="3" fill="#fff" stroke="none"/><path d="M175,547H149A3,3 0 0,0 146,550V575A3,3 0 0,0 149,578H239A3,3 0 0,0 242,575V550A3,3 0 0,0 239,547H213" fill="none" stroke="#111" stroke-width="1.8"/><text x="194" y="550.2" font-size="9.2" font-weight="600" text-anchor="middle">ALTET</text><text x="150.5" y="560" font-size="8.5" font-weight="700">D</text><text x="197.5" y="564.5" font-size="12.5" font-weight="700" text-anchor="middle">113.8 ALT</text><g class="jeppesen-chart-morse" fill="#111" stroke="none"><circle cx="178.8" cy="573.8" r="1"/><rect x="181.5" y="572.9" width="5.3" height="1.7" rx="0.4"/><circle cx="192.2" cy="573.8" r="1"/><rect x="194.8" y="572.9" width="5.3" height="1.7" rx="0.4"/><circle cx="202.8" cy="573.8" r="1"/><circle cx="206.4" cy="573.8" r="1"/><rect x="211.8" y="572.9" width="5.3" height="1.7" rx="0.4"/></g></g>
+</g>
+<g class="jeppesen-chart-not-to-scale">
+<path d="M441.2,67 V299.2 H592" fill="none" stroke="#111" stroke-width="1.5" stroke-dasharray="6.5,4"/>
+<text x="585" y="293.5" font-size="10.8" font-weight="700" text-anchor="end" letter-spacing=".3" class="t-cond">NOT TO SCALE</text>
+</g>
+<g class="jeppesen-chart-contour-legend">
+<rect x="532.5" y="542.5" width="45.5" height="97" fill="#fff" stroke="#111" stroke-width="1.35"/>
+<rect x="540.5" y="549.5" width="29.5" height="22.5" fill="#f3ddd6" stroke="#111" stroke-width="1.1"/>
+<rect x="540.5" y="572" width="29.5" height="22.5" fill="#faf4f2" stroke="#111" stroke-width="1.1"/>
+<rect x="540.5" y="594.5" width="29.5" height="22.5" fill="#fff" stroke="#111" stroke-width="1.1"/>
+<text x="555.2" y="564.2" font-size="10.2" font-weight="700" text-anchor="middle" class="t-cond">6000</text>
+<text x="555.2" y="586.7" font-size="10.2" font-weight="700" text-anchor="middle" class="t-cond">4000</text>
+<text x="555.2" y="609.2" font-size="10.2" font-weight="700" text-anchor="middle" class="t-cond">2000</text>
+<text x="555.2" y="626.8" font-size="7.8" font-weight="700" text-anchor="middle" class="t-cond">CONTOUR</text>
+<text x="555.2" y="635.2" font-size="7.8" font-weight="700" text-anchor="middle" class="t-cond">INTERVALS</text>
+</g>
+<g class="jeppesen-chart-title-box">
+<rect x="26.5" y="67" width="257.5" height="172.3" fill="#fff" stroke="#111" stroke-width="2.0"/>
+<line x1="93.1" y1="67" x2="93.1" y2="104.6" stroke="#111" stroke-width="1.6"/>
+<line x1="26.5" y1="104.6" x2="284" y2="104.6" stroke="#111" stroke-width="2.0"/>
+<text x="59.8" y="80.5" font-size="11.2" font-weight="700" text-anchor="middle" class="t-cond">Apt Elev</text>
+<text x="59.8" y="98.5" font-size="16.5" font-weight="700" text-anchor="middle" class="t-cond">142</text>
+<text x="102" y="83.5" font-size="11.4" font-weight="700" class="t-cond">Trans alt: 6000</text>
+<text x="102" y="97.5" font-size="11.4" font-weight="700" class="t-cond">EXPECT close-in obstacles.</text>
+<g text-anchor="middle" class="t-cond">
+<text x="155.2" y="139" font-size="20.5" font-weight="700" letter-spacing=".2">SOPET 1F [SOPE1F]</text>
+<text x="155.2" y="162" font-size="20.5" font-weight="700" letter-spacing=".2">SOPET 1G [SOPE1G]</text>
+<text x="155.2" y="185" font-size="19.5" font-weight="700" letter-spacing=".35">DEPARTURES</text>
+<text x="155.2" y="203" font-size="14.2" font-weight="700" letter-spacing=".2">NON-RNAV EQUIPPED</text>
+<text x="155.2" y="219" font-size="14.2" font-weight="700" letter-spacing=".2">AIRCRAFT ONLY</text>
+</g>
+</g>
+<g class="jeppesen-chart-climb-gradient">
+<rect x="310.4" y="653.3" width="281.6" height="148.3" fill="#fff" stroke="#111" stroke-width="1.8"/>
+<text x="316.5" y="667.5" font-size="11.0" font-weight="700" class="t-cond">These SIDs require minimum climb gradients</text>
+<text x="316.5" y="679.5" font-size="11.0" font-weight="700" class="t-cond">of</text>
+<text x="448" y="691" font-size="11.8" font-weight="800" text-anchor="middle" class="t-cond">SOPET 1F</text>
+<text x="316.5" y="702.5" font-size="11.2" font-weight="700" class="t-cond">5.5% up to FL70.</text>
+<text x="448" y="714" font-size="11.8" font-weight="800" text-anchor="middle" class="t-cond">SOPET 1G</text>
+<text x="316.5" y="725.5" font-size="11.2" font-weight="700" class="t-cond">5.5% up to 5000.</text>
+<path d="M316,730.5H586.3M316,747.3H586.3M316,763.5H586.3M316,780.8H586.3M316,796.8H586.3M316,730.5V796.8M407.1,730.5V796.8M436.1,730.5V796.8M466.2,730.5V796.8M496.2,730.5V796.8M525.7,730.5V796.8M555.2,730.5V796.8M586.3,730.5V796.8" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="319.5" y="742.5" font-size="10.8" font-weight="700" class="t-cond">Gnd speed-KT</text>
+<text x="421.6" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">75</text>
+<text x="451.1" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">100</text>
+<text x="481.2" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">150</text>
+<text x="511" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">200</text>
+<text x="540.5" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">250</text>
+<text x="570.8" y="742.5" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">300</text>
+<text x="319.5" y="759.2" font-size="10.8" font-weight="700" class="t-cond">7.0% V/V(fpm)</text>
+<text x="421.6" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">532</text>
+<text x="451.1" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">709</text>
+<text x="481.2" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1063</text>
+<text x="511" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1418</text>
+<text x="540.5" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1772</text>
+<text x="570.8" y="759.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">2127</text>
+<text x="319.5" y="775.8" font-size="10.8" font-weight="700" class="t-cond">5.5% V/V(fpm)</text>
+<text x="421.6" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">418</text>
+<text x="451.1" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">557</text>
+<text x="481.2" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">835</text>
+<text x="511" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1114</text>
+<text x="540.5" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1392</text>
+<text x="570.8" y="775.8" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1671</text>
+<text x="319.5" y="792.2" font-size="10.8" font-weight="700" class="t-cond">5.0% V/V(fpm)</text>
+<text x="421.6" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">380</text>
+<text x="451.1" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">506</text>
+<text x="481.2" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">760</text>
+<text x="511" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1013</text>
+<text x="540.5" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1266</text>
+<text x="570.8" y="792.2" font-size="10.8" font-weight="700" text-anchor="middle" class="t-cond">1519</text>
+</g>
+</g>
+<!-- ================= ROUTING & CONTINGENCY TABLE ================= -->
+<g class="jeppesen-chart-routing-table">
+<rect x="26.5" y="801.6" width="565.5" height="198.4" fill="#fff" stroke="none"/>
+<path d="M26.5,801.6H592M26.5,816.4H592M26.5,878.8H592M26.5,920H592M26.5,935.7H592" fill="none" stroke="#111" stroke-width="1.4"/>
+<line x1="26.5" y1="801.6" x2="592" y2="801.6" stroke="#111" stroke-width="2.0"/>
+<line x1="26.5" y1="920" x2="592" y2="920" stroke="#111" stroke-width="1.7"/>
+<path d="M104.3,801.6V920M142.5,801.6V920" fill="none" stroke="#111" stroke-width="1.4"/>
+<!-- Column headers -->
+<g font-size="11.2" font-weight="800" text-anchor="middle" class="t-cond">
+<text x="65.4" y="812.8">SID</text>
+<text x="123.4" y="812.8">RWY</text>
+<text x="367.2" y="812.8">ROUTING</text>
+</g>
+<!-- SOPET 1F Row -->
+<g class="jeppesen-chart-sid-row" data-sid="SOPET 1F" data-rwy="28">
+<text x="65.4" y="829.2" font-size="11.4" font-weight="800" text-anchor="middle" class="t-cond">SOPET 1F</text>
+<text x="123.4" y="829.2" font-size="11.4" font-weight="800" text-anchor="middle" class="t-cond">28</text>
+<g font-size="11.0" font-weight="700" class="t-cond">
+<text x="152.5" y="828.5">Climb on runway heading to D9.5 ALT, turn LEFT, intercept ALT R246</text>
+<text x="152.5" y="840.2">inbound to D6.3 ALT, turn RIGHT, 091&#176; heading, when passing ALT R143</text>
+<text x="152.5" y="851.9">turn RIGHT, intercept ALT R126 to D6.5 ALT, turn LEFT, intercept VSJ</text>
+<text x="152.5" y="863.6">R036 to SUMMO, turn RIGHT, intercept ALT R068 to MITOS, turn LEFT,</text>
+<text x="152.5" y="875.0">intercept 353&#176; bearing to SGO, turn RIGHT, 045&#176; bearing to SOPET.</text>
+</g>
+</g>
+<!-- SOPET 1G Row -->
+<g class="jeppesen-chart-sid-row" data-sid="SOPET 1G" data-rwy="10">
+<text x="65.4" y="891.5" font-size="11.4" font-weight="800" text-anchor="middle" class="t-cond">SOPET 1G</text>
+<text x="123.4" y="891.5" font-size="11.4" font-weight="800" text-anchor="middle" class="t-cond">10</text>
+<g font-size="11.0" font-weight="700" class="t-cond">
+<text x="152.5" y="891.2">Climb on runway heading to D2.8 ALT, turn LEFT, 056&#176; heading, intercept</text>
+<text x="152.5" y="903.0">ALT R068 via SUMMO to MITOS, turn LEFT, intercept 354&#176; bearing to SGO,</text>
+<text x="152.5" y="914.8">turn RIGHT, 045&#176; bearing to SOPET.</text>
+</g>
+</g>
+<!-- Contingency Departure -->
+<g class="jeppesen-chart-contingency">
+<text x="309.2" y="931.8" font-size="11.6" font-weight="800" text-anchor="middle" letter-spacing=".25" class="t-cond">CONTINGENCY DEPARTURE</text>
+<g font-size="11.2" font-weight="700" class="t-cond">
+<text x="36" y="947.5">In case of one or more navaid failure following procedure shall be carried out:</text>
+<text x="36" y="959.5"><tspan font-weight="800">RWY 10:</tspan> Climb on runway heading to 3000, turn by following ATC instructions.</text>
+<text x="36" y="971.5">This departure requires a minimum climb gradient of 5.0%.</text>
+<text x="36" y="983.5"><tspan font-weight="800">RWY 28:</tspan> Climb on 270&#176; heading to 4500, turn by following ATC instructions.</text>
+<text x="36" y="995.3">This departure requires a minimum climb gradient of 7.0%.</text>
+</g>
+</g>
+</g>
+<!-- ================= MAIN OUTER FRAME ================= -->
+<rect x="26.5" y="67" width="565.5" height="933" fill="none" stroke="#111" stroke-width="2.0" class="jeppesen-chart-frame"/>
+<!-- ================= FOOTER ================= -->
+<g class="jeppesen-chart-footer t-cond" font-size="9.5" font-weight="800">
+<text x="26.5" y="1011.2">NOT FOR NAVIGATIONAL USE.</text>
+<text x="592" y="1011.2" text-anchor="end">&#169; JEPPESEN, 2017. ALL RIGHTS RESERVED.</text>
+</g>
+<text x="9" y="13" font-size="9" font-weight="700">330988-Q-2</text>
+</svg>
