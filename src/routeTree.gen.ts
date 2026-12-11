@@ -9,8 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as publicSignInRouteImport } from './routes/(public)/sign-in'
 import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
+import { Route as apiAuthCallbackRouteImport } from './routes/(api)/auth.callback'
 import { Route as designSystemDesignSystemChar123StoryChar125RouteImport } from './routes/(design-system)/design-system.{-$story}'
 import { Route as publicLandingIndexRouteImport } from './routes/(public)/_landing.index'
 import { Route as publicMarketingAboutRouteImport } from './routes/(public)/_marketing.about'
@@ -82,6 +84,11 @@ import { Route as publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapte
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.index'
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.question-viewer'
 
+const publicSignInRoute = publicSignInRouteImport.update({
+  id: '/(public)/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
   id: '/(admin)/admin/analytics',
   path: '/admin/analytics',
@@ -93,6 +100,11 @@ const adminAdminQuestionReviewRoute =
     path: '/admin/question-review',
     getParentRoute: () => rootRouteImport,
   } as any)
+const apiAuthCallbackRoute = apiAuthCallbackRouteImport.update({
+  id: '/(api)/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const designSystemDesignSystemChar123StoryChar125Route =
   designSystemDesignSystemChar123StoryChar125RouteImport.update({
     id: '/(design-system)/design-system/{-$story}',
@@ -557,8 +569,10 @@ const publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewe
   )
 
 export interface FileRoutesByFullPath {
+  '/sign-in': typeof publicSignInRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/auth/callback': typeof apiAuthCallbackRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
@@ -631,8 +645,10 @@ export interface FileRoutesByFullPath {
   '/question-banks/ppl-a/subjects/$subject/$chapter/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute
 }
 export interface FileRoutesByTo {
+  '/sign-in': typeof publicSignInRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/auth/callback': typeof apiAuthCallbackRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
@@ -698,8 +714,10 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/(public)/sign-in': typeof publicSignInRoute
   '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
+  '/(api)/auth/callback': typeof apiAuthCallbackRoute
   '/(design-system)/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
   '/(public)/_marketing/about': typeof publicMarketingAboutRoute
   '/(public)/_marketing/analytics': typeof publicMarketingAnalyticsRoute
@@ -774,8 +792,10 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/sign-in'
     | '/admin/analytics'
     | '/admin/question-review'
+    | '/auth/callback'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
@@ -848,8 +868,10 @@ export interface FileRouteTypes {
     | '/question-banks/ppl-a/subjects/$subject/$chapter/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/sign-in'
     | '/admin/analytics'
     | '/admin/question-review'
+    | '/auth/callback'
     | '/design-system/{-$story}'
     | '/about'
     | '/analytics'
@@ -914,8 +936,10 @@ export interface FileRouteTypes {
     | '/question-banks/ppl-a/subjects/$subject/$chapter'
   id:
     | '__root__'
+    | '/(public)/sign-in'
     | '/(admin)/admin/analytics'
     | '/(admin)/admin/question-review'
+    | '/(api)/auth/callback'
     | '/(design-system)/design-system/{-$story}'
     | '/(public)/_marketing/about'
     | '/(public)/_marketing/analytics'
@@ -989,8 +1013,10 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  publicSignInRoute: typeof publicSignInRoute
   adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
   adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
+  apiAuthCallbackRoute: typeof apiAuthCallbackRoute
   designSystemDesignSystemChar123StoryChar125Route: typeof designSystemDesignSystemChar123StoryChar125Route
   publicMarketingAboutRoute: typeof publicMarketingAboutRoute
   publicMarketingAnalyticsRoute: typeof publicMarketingAnalyticsRoute
@@ -1009,6 +1035,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(public)/sign-in': {
+      id: '/(public)/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof publicSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(admin)/admin/analytics': {
       id: '/(admin)/admin/analytics'
       path: '/admin/analytics'
@@ -1021,6 +1054,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/question-review'
       fullPath: '/admin/question-review'
       preLoaderRoute: typeof adminAdminQuestionReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(api)/auth/callback': {
+      id: '/(api)/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof apiAuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(design-system)/design-system/{-$story}': {
@@ -1829,8 +1869,10 @@ const publicQuestionBankPplAQuestionBanksPplARouteWithChildren =
   )
 
 const rootRouteChildren: RootRouteChildren = {
+  publicSignInRoute: publicSignInRoute,
   adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
   adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
+  apiAuthCallbackRoute: apiAuthCallbackRoute,
   designSystemDesignSystemChar123StoryChar125Route:
     designSystemDesignSystemChar123StoryChar125Route,
   publicMarketingAboutRoute: publicMarketingAboutRoute,

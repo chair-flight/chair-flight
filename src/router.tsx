@@ -1,4 +1,5 @@
 import { createRouter } from "@tanstack/react-router";
+import { ErrorComponent } from "./routes/__root";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -6,6 +7,7 @@ export const getRouter = () => {
     routeTree,
     scrollRestoration: false,
     defaultPreload: "intent",
+    defaultErrorComponent: ErrorComponent,
   });
 
   router.subscribe("onRendered", ({ pathChanged }) => {

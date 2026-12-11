@@ -17,7 +17,7 @@ export const mustBeAdmin = createMiddleware({ type: "function" })
   .server(async ({ next, context }) => {
     if (context.user?.role !== "admin") {
       setResponseStatus(403);
-      throw new Error("Unauthorized");
+      throw new Error("Forbidden");
     }
     return next();
   });
