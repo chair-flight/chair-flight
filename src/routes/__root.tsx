@@ -6,6 +6,7 @@ import figtree600 from "@fontsource/figtree/files/figtree-latin-600-normal.woff2
 import figtree700 from "@fontsource/figtree/files/figtree-latin-700-normal.woff2?url";
 import {
   createRootRoute,
+  type ErrorRouteComponent,
   HeadContent,
   ScriptOnce,
   Scripts,
@@ -15,6 +16,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Toaster } from "../libs/ui/components/base/toaster";
 import { THEME_SCRIPT } from "../libs/ui/utils/theme";
 import { OmniSearch } from "./-ui/components/omni-search";
+import { UnauthorizedPage } from "./-ui/error-pages/401";
+import { ForbiddenPage } from "./-ui/error-pages/403";
 import { NotFoundPage } from "./-ui/error-pages/404";
 import { ErrorPage } from "./-ui/error-pages/500";
 import type { ReactNode } from "react";
@@ -39,9 +42,16 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
   );
 };
 
+export const ErrorComponent: ErrorRouteComponent = ({ error, reset }) => {
+  const message = error instanceof Error ? error.message : undefined;
+  if (message === "Unauthorized") return <UnauthorizedPage />;
+  if (message === "Forbidden") return <ForbiddenPage />;
+  return <ErrorPage error={error} reset={reset} />;
+};
+
 export const Route = createRootRoute({
   shellComponent: RootDocument,
-  errorComponent: ErrorPage,
+  errorComponent: ErrorComponent,
   notFoundComponent: NotFoundPage,
   head: ({ matches }) => ({
     meta: [

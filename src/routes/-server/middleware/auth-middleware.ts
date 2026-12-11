@@ -27,8 +27,7 @@ type AuthContext =
   | {
       user: null;
       auth: {
-        signUp: () => Promise<void>;
-        signIn: (
+        signInWithOAuth: (
           provider: Provider,
           redirect: string,
         ) => Promise<string | null>;
@@ -59,8 +58,7 @@ export const authMiddleware = createMiddleware().server(
         context: {
           user: null,
           auth: {
-            signUp: async () => {},
-            signIn: async (provider: Provider, redirect: string) => {
+            signInWithOAuth: async (provider: Provider, redirect: string) => {
               const { data, error } = await getSupabaseAuth().signInWithOAuth({
                 provider,
                 options: {
