@@ -69,7 +69,9 @@ export const authMiddleware = createMiddleware().server(
                 },
               });
               if (error || !data.url) return null;
-              setCookie("chair-flight-auth-redirect", redirect, {
+              const isLocalPath = /^\/(?![/\\])[!-~]*$/.test(redirect);
+              const target = isLocalPath ? redirect : "/";
+              setCookie("chair-flight-auth-redirect", target, {
                 ...cookieOptions,
                 maxAge: 10 * 60,
               });

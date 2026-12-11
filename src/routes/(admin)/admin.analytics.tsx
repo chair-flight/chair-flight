@@ -6,27 +6,30 @@ import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { cn } from "../../libs/ui/utils/cn";
+import { mustBeAdmin } from "../-server/middleware/auth-guards-middleware";
 import type { FC } from "react";
 
-const getAnalyticsData = createServerFn({ method: "GET" }).handler(async () => {
-  const since = new Date();
-  since.setUTCHours(0, 0, 0, 0);
-  since.setUTCDate(since.getUTCDate() - 29);
-  const counts = await countDailyTests(since);
-  const days = Array.from({ length: 30 }, (_, index) => {
-    const epochMs = since.getTime() + index * 24 * 60 * 60 * 1000;
-    const date = new Date(epochMs).toISOString().slice(0, 10);
-    const dayCounts = counts.filter((count) => count.day === date);
-    return {
-      date,
-      created:
-        dayCounts.find((count) => count.name === "created-test")?.tests ?? 0,
-      completed:
-        dayCounts.find((count) => count.name === "finished-test")?.tests ?? 0,
-    };
+const getAnalyticsData = createServerFn({ method: "GET" })
+  .middleware([mustBeAdmin])
+  .handler(async ({ context }) => {
+    const since = new Date();
+    since.setUTCHours(0, 0, 0, 0);
+    since.setUTCDate(since.getUTCDate() - 29);
+    const counts = await countDailyTests(since);
+    const days = Array.from({ length: 30 }, (_, index) => {
+      const epochMs = since.getTime() + index * 24 * 60 * 60 * 1000;
+      const date = new Date(epochMs).toISOString().slice(0, 10);
+      const dayCounts = counts.filter((count) => count.day === date);
+      return {
+        date,
+        created:
+          dayCounts.find((count) => count.name === "created-test")?.tests ?? 0,
+        completed:
+          dayCounts.find((count) => count.name === "finished-test")?.tests ?? 0,
+      };
+    });
+    return { days };
   });
-  return { days };
-});
 
 const AdminAnalyticsPage: FC = () => {
   const { days } = Route.useLoaderData();

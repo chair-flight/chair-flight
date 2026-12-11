@@ -21,3 +21,14 @@ export const cacheUntilNextBuild = <T>(data: T) => {
 
   return data;
 };
+
+export const cacheForOneHour = <T>(data: T) => {
+  setResponseHeaders(
+    new Headers({
+      "Cache-Control": "public, max-age=3600",
+      "CDN-Cache-Control": "max-age=3600",
+    }),
+  );
+
+  return data;
+};
