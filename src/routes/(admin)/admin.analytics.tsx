@@ -11,7 +11,7 @@ import type { FC } from "react";
 
 const getAnalyticsData = createServerFn({ method: "GET" })
   .middleware([mustBeAdmin])
-  .handler(async ({ context }) => {
+  .handler(async () => {
     const since = new Date();
     since.setUTCHours(0, 0, 0, 0);
     since.setUTCDate(since.getUTCDate() - 29);

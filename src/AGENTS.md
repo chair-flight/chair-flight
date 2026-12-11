@@ -4,21 +4,22 @@ Rules for work under `src/`. Paths below are relative to the repository root.
 
 ## Code structure
 
-| Path                    | Purpose and boundaries                                                           |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| `content/`              | Question banks and blog posts. Read-only at runtime.                             |
-| `src/database/`         | Drizzle schema and migrations. No dependencies.                                  |
-| `src/libs/base/`        | Generic framework and JS utilities. No imports.                                  |
-| `src/libs/core/`        | Business logic. Imports base and external packages only.                         |
-| `src/libs/data/`        | DB reads/writes, one per file. Folder = what you look up by.                     |
-| `src/libs/providers/`   | Connections to external services only. No data functions.                        |
-| `src/libs/ui/`          | React UI. May use base. Keep types independent of core and DB types.             |
-| `src/libs/ui/hooks/`    | UI hooks.                                                                        |
-| `src/libs/ui/utils/`    | UI utilities.                                                                    |
-| `src/routes/`           | Fetch via data and providers, transform in core, render with UI.                 |
-| `src/routes/-ui/hooks/` | Route-specific business hooks. May call providers and shape UI data.             |
-| `src/tools/`            | Scripts outside runtime. May use providers, core and base. Keep tool logic here. |
-| `src/slop/`             | Self-contained AI scripts with no dependencies.                                  |
+| Path                  | Purpose and boundaries                                                           |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `content/`            | Question banks and blog posts. Read-only at runtime.                             |
+| `src/database/`       | Drizzle schema and migrations. No dependencies.                                  |
+| `src/libs/base/`      | Generic framework and JS utilities. No imports.                                  |
+| `src/libs/core/`      | Business logic. Imports base and external packages only.                         |
+| `src/libs/data/`      | DB reads/writes, one per file. Folder = what you look up by.                     |
+| `src/libs/providers/` | Connections to external services only. No data functions.                        |
+| `src/libs/ui/`        | React UI. May use base. Keep types independent of core and DB types.             |
+| `src/libs/ui/hooks/`  | UI hooks.                                                                        |
+| `src/libs/ui/utils/`  | UI utilities.                                                                    |
+| `src/routes/`         | Fetch via data and providers, transform in core, render with UI.                 |
+| `src/routes/-server/` | Tanstack specific server side code                                               |
+| `src/routes/-ui/`     | Tanstack specific ui code (components, hooks)                                    |
+| `src/tools/`          | Scripts outside runtime. May use providers, core and base. Keep tool logic here. |
+| `src/slop/`           | Self-contained AI scripts with no dependencies.                                  |
 
 ## Coding Guidelines
 
