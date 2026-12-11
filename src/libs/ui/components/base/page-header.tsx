@@ -1,11 +1,11 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouteContext } from "@tanstack/react-router";
 import { cn } from "../../utils/cn";
 import { GLOBAL_EVENTS } from "../../utils/global-events";
-import { GithubIcon } from "../icons/github-icon";
 import { MenuIcon } from "../icons/menu-icon";
 import { MoonIcon } from "../icons/moon-icon";
 import { SearchIcon } from "../icons/search-icon";
 import { SunIcon } from "../icons/sun-icon";
+import { AccountButton } from "./account-button";
 import { Breadcrumbs } from "./breadcrumbs";
 import { ButtonIcon } from "./button-icon";
 import { Logo } from "./logo";
@@ -13,20 +13,24 @@ import type { FC } from "react";
 import type { Breadcrumb } from "./breadcrumbs";
 
 export const PageHeader: FC<{
-  showGithubLink?: boolean;
+  showAccountButton?: boolean;
   showHamburgerMenu?: boolean;
   showOmniSearchButton?: boolean;
   showThemeButton?: boolean;
   breadcrumbs?: Breadcrumb[];
   className?: string;
 }> = ({
-  showGithubLink = false,
+  showAccountButton = false,
   showHamburgerMenu = false,
   showOmniSearchButton = false,
   showThemeButton = false,
   breadcrumbs = [],
   className,
 }) => {
+  const user = useRouteContext({
+    from: "__root__",
+    select: (context) => context.user,
+  });
   // Below md, a trail of three or more takes the logo's place.
   const hasBreadcrumbs = breadcrumbs.length > 0;
   const hasLongTrail = breadcrumbs.length > 2;
@@ -107,21 +111,11 @@ export const PageHeader: FC<{
                 </button>
               </>
             )}
-            {showGithubLink && (
-              <a
-                aria-label="GitHub"
-                href="https://github.com/chair-flight/chair-flight"
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  "inline-flex size-8 flex-none items-center justify-center rounded-md",
-                  "max-md:size-10 max-md:[&_svg]:size-5",
-                  "text-ink hover:text-accent [&_svg]:size-4",
-                  "focus-visible:outline-1 focus-visible:-outline-offset-2",
-                )}
-              >
-                <GithubIcon />
-              </a>
+            {showAccountButton && (
+              <AccountButton
+                username={user?.username}
+                admin={user?.role === "admin"}
+              />
             )}
             {showThemeButton && (
               <ButtonIcon
