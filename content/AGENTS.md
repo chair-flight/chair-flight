@@ -173,7 +173,7 @@ root.
 
 ## Authoring chart annexes
 
-Edit the chart in the bank's `chart-blueprints/<chart>.yaml` (named by airport or E(LO) number, chart index and subject). Layers and their entries draw in file order. Coordinates use the annex viewBox, with the origin at the top left and angles measured clockwise in degrees. Keep the existing dimensions when updating a chart with question annotations.
+Edit the chart in the bank's `chart-blueprints/<chart>.yaml` (prefixed `terminal-` with the airport or `enr-` with the E(LO) number, then chart index and subject). Layers and their entries draw in file order. Coordinates use the annex viewBox, with the origin at the top left and angles measured clockwise in degrees. Keep the existing dimensions when updating a chart with question annotations.
 
 Every `draw` names a template in [the chart glossary](../public/images/jeppesen/glossary.svg). For example:
 
@@ -192,10 +192,10 @@ Detailed plates can use a `drawing` tree for grouped geometry, map clipping and 
 Regenerate the standalone annex from the repository root:
 
 ```sh
-node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/lfrs-10-9-airport.yaml content/question-bank-atpl-a/annexes/ADDW.svg
+node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/terminal-lfrs-10-9-airport.yaml content/question-bank-atpl-a/annexes/ADDW.svg
 ```
 
-E(LO) 2 has two independent charts. AASQ combines the seven western scans in ATAE coordinates. ASNU covers the North Sea and Amsterdam at half the original scan resolution. Define a named point once under `fixes`, reference it with `fix` when placing its symbol and give the ordered names in `via` for a connected track. Only add an `airway` when the chart identifies it. A crossing between lines does not create a fix. Keep the graticule and route geometry outside the local sector clips. See `chart-blueprints/elo-2-registration.yaml` for alignment and coverage limits.
+E(LO) 2 has two independent charts. AASQ combines the seven western scans in ATAE coordinates. ASNU covers the North Sea and Amsterdam at half the original scan resolution. Define a named point once under `fixes`, reference it with `fix` when placing its symbol and give the ordered names in `via` for a connected track. Only add an `airway` when the chart identifies it. A crossing between lines does not create a fix. Keep the graticule and route geometry outside the local sector clips. See `chart-blueprints/enr-elo-2-registration.yaml` for alignment and coverage limits.
 
 ```yaml
 - {airway: T256, via: [NORBO, NGY, OSMEG, RIPNO, DCS]}
@@ -204,8 +204,8 @@ E(LO) 2 has two independent charts. AASQ combines the seven western scans in ATA
 Render each chart once. Questions share the resulting unannotated SVGs.
 
 ```sh
-node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/elo-2-britain-and-ireland.yaml content/question-bank-atpl-a/annexes/AASQ.svg
-node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/elo-2-north-sea-and-amsterdam.yaml content/question-bank-atpl-a/annexes/ASNU.svg
+node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/enr-elo-2-britain-and-ireland.yaml content/question-bank-atpl-a/annexes/AASQ.svg
+node src/tools/chart-slop.ts content/question-bank-atpl-a/chart-blueprints/enr-elo-2-north-sea-and-amsterdam.yaml content/question-bank-atpl-a/annexes/ASNU.svg
 ```
 
 ## Reviewing questions
