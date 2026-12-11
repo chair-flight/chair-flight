@@ -9,7 +9,6 @@ import { PageMain } from "../../libs/ui/components/base/page-main";
 import { TextInput } from "../../libs/ui/components/base/text-input";
 import { ChevronLeftIcon } from "../../libs/ui/components/icons/chevron-left-icon";
 import { cn } from "../../libs/ui/utils/cn";
-import { getCurrentUser } from "../-server/server-functions/get-current-user";
 import { userForgotPassword } from "../-server/server-functions/user-forgot-password";
 import type { FC, SubmitEvent } from "react";
 
@@ -95,9 +94,6 @@ const ForgotPasswordPage: FC = () => {
 
 export const Route = createFileRoute("/(public)/_auth/forgot-password")({
   component: ForgotPasswordPage,
-  beforeLoad: async () => ({
-    user: await getCurrentUser().catch(() => null),
-  }),
   loader: ({ context }) => {
     if (context.user) throw redirect({ to: "/reset-password" });
   },
