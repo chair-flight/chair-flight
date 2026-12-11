@@ -585,6 +585,8 @@ if (
   !/\.svg$/i.test(output) ||
   !/\.ya?ml$/i.test(input)
 ) {
-  throw new Error("Usage: node src/tools/chart-slop.ts chart.yaml output.svg");
+  throw new Error(
+    "Usage: node src/slop/render-chart-blueprint.ts chart.yaml output.svg",
+  );
 }
 await renderChart(input, output);
