@@ -10,7 +10,19 @@ const sources = join(bank, "chart-blueprints");
 const aliases = new Map(
   ["AASA", "ADSV", "AQIT", "ATAE", "ATNS", "ATZI"].map((id) => [id, "AASQ"]),
 );
+for (const [id, target] of Object.entries({
+  AAIZ: "ANOC",
+  AHGJ: "ANOC",
+  AFBX: "AEXH",
+  AHNI: "AEXH",
+  APIG: "AEXH",
+  AOVK: "AEXH",
+  AWCF: "ARMA",
+})) {
+  aliases.set(id, target);
+}
 const groups = {
+  ed4: new Set<string>(),
   elo: new Set<string>(),
   ehi: new Set<string>(),
   terminal: new Set<string>(),
@@ -24,12 +36,17 @@ for (const file of (await readdir(sources)).sort()) {
   if (typeof id !== "string" || !/^A[A-Z]{3}$/.test(id) || charts.has(id)) {
     throw new Error(`Invalid or duplicate chart ID in ${file}`);
   }
-  const group = file.startsWith("enr-elo-")
-    ? "elo"
-    : file.startsWith("enr-ehi-")
-      ? "ehi"
-      : "terminal";
-  if ((group !== "terminal") !== (type === "enr")) {
+  const group = file.startsWith("enr-ed-4-")
+    ? "ed4"
+    : file.startsWith("enr-elo-")
+      ? "elo"
+      : file.startsWith("enr-ehi-")
+        ? "ehi"
+        : "terminal";
+  if (
+    (group === "ed4") !== (type === "sectional") ||
+    (group === "elo" || group === "ehi") !== (type === "enr")
+  ) {
     throw new Error(`Incorrect chart family: ${file}`);
   }
   charts.set(id, file);
@@ -39,8 +56,10 @@ const args = process.argv.slice(2);
 const check = args.includes("--check");
 const requested = args.filter((arg) => arg !== "--check");
 const outputs = new Set<string>();
-for (const arg of requested.length ? requested : ["elo", "ehi", "terminal"]) {
-  if (arg === "elo" || arg === "ehi" || arg === "terminal") {
+for (const arg of requested.length
+  ? requested
+  : ["elo", "ehi", "ed4", "terminal"]) {
+  if (arg === "ed4" || arg === "elo" || arg === "ehi" || arg === "terminal") {
     for (const name of groups[arg]) {
       outputs.add(name);
     }

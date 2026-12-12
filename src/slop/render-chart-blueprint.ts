@@ -3,6 +3,7 @@ import { create } from "xmlbuilder2";
 import { parse } from "yaml";
 import { z } from "zod/mini";
 import { compileEnroute } from "./render-enroute.ts";
+import { compileSectional } from "./render-sectional.ts";
 import { compileTerminal } from "./render-terminal.ts";
 import { compileVfr } from "./render-vfr.ts";
 
@@ -355,7 +356,9 @@ export const renderChart = async (input: string, output: string) => {
   }
   const glossaryRoot = create(glossary).root();
   let compiled: unknown;
-  if (inputData.type === "vfr") {
+  if (inputData.type === "sectional") {
+    compiled = compileSectional(inputData);
+  } else if (inputData.type === "vfr") {
     compiled = compileVfr(inputData);
   } else if (inputData.type === "enr") {
     const rules = glossaryRoot.find(

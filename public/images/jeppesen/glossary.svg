@@ -1408,6 +1408,64 @@
 
 <path id="drawing-enroute-termination" d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none"/>
 <!-- Enroute cartography. Coordinates and clearances are in printed chart units. -->
+<!-- ED-4 sectional chart conventions -->
+<desc id="chart-css-sectional">
+.sectional{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;stroke-linejoin:round;stroke-linecap:round}
+.sectional text{text-anchor:middle;fill:#222321;font-size:6.4px;stroke:#fffdf6;stroke-width:1.55;paint-order:stroke;user-select:none}
+.sectional .woodland{fill:#dfecaf}.sectional .ridges{fill:#bda481;fill-opacity:.6}
+.sectional .builtUp{fill:#f4df49;stroke:#927d39;stroke-width:.35}
+.sectional .lakes{fill:#66c9e2;stroke:#219ec7;stroke-width:.6}
+.sectional .rivers{stroke:#32a9cc;stroke-width:1.4}
+.sectional .roads{stroke:#ac6750;stroke-width:.66}
+.sectional .motorways{stroke:#b64039;stroke-width:2.05}
+.sectional .median{stroke:#fff6cd;stroke-width:.82}
+.sectional .railways{stroke:#252624;stroke-width:.77}
+.sectional .railTies{stroke:#2c2d2c;stroke-width:2.3;stroke-dasharray:.52 7}
+.sectional .zone{fill:#ef7c91;fill-opacity:.22;stroke:#b73354;stroke-width:1.4}
+.sectional .sector{stroke:#b51a58;stroke-width:1.2}
+.sectional .restricted{stroke:#99336b;stroke-width:1;fill:#e198b5;fill-opacity:.12;stroke-dasharray:3 1}
+.sectional .border{stroke:#1694bd;stroke-width:1.6}
+.sectional .control,.sectional .aerodrome{stroke:#08669f;stroke-width:1.2}
+.sectional .borderBand{stroke:#77d6eb;stroke-width:7;opacity:.49}
+.sectional .controlBand{stroke:#54bfed;stroke-width:4;opacity:.34}
+.sectional .sectorBand{stroke:#eb7f9f;stroke-width:5.5;opacity:.34}
+.sectional .information{stroke:#202123;stroke-width:1.12;stroke-dasharray:8 2 2 2}
+.sectional .variation{stroke:#554d83;stroke-width:1.08;stroke-dasharray:12 4}
+.sectional .graticule{stroke:#343731;stroke-width:.55}
+.sectional .minutes{stroke:#464945;stroke-width:.43}
+.sectional .gridLabel{font-size:6px;fill:#305465}
+.sectional .river{fill:#217b94;font-style:italic}
+.sectional .range{fill:#806a53;font-size:8.5px;letter-spacing:1.1px;font-style:italic}
+.sectional .road{fill:#a2332b;font-weight:bold;stroke-width:2.5}
+.sectional .town{font-size:5.6px;fill:#554b45}
+.sectional .airfield,.sectional .beacon{fill:#163663;font-size:6.35px;font-weight:600;stroke-width:1.85}
+.sectional .beacon{font-style:italic}.sectional .report{font-weight:bold;font-style:italic;fill:#142e64}
+.sectional .level{font-weight:600;font-style:italic;font-size:6.6px}
+.sectional .maximum{font-weight:bold;fill:#d43614;font-size:21px;stroke-width:2.5}
+.sectional .sublevel{font-weight:bold;fill:#d43614;font-size:13px}
+.sectional .label{font-size:6.7px;fill:#173971;stroke:none}
+.sectional .redLabel{font-size:6.7px;fill:#882553;stroke:none}
+.sectional .infoLabel{font-size:7.3px;font-weight:bold;font-style:italic;stroke:none}
+.sectional .neatline{stroke:#514c46;stroke-width:.8}
+.sectional .mapNote{font-size:6.3px;font-weight:bold;letter-spacing:.3px}
+</desc>
+<path id="drawing-section-line" fill="none"/>
+<path id="drawing-section-region" fill-rule="nonzero"/>
+<text id="drawing-section-name"/>
+<rect id="drawing-section-paper" fill="#fffdf5"/>
+<rect id="drawing-section-caption" fill="#fffef9" stroke="#25587b" stroke-width=".58"/>
+<rect id="drawing-section-frame" fill="none" stroke="#343731" stroke-width=".75"/>
+<g id="drawing-definition-sec-paved"><g id="sec-paved"><circle r="6.3" fill="#193f84" stroke="white" stroke-width=".9"/><rect x="-4.8" y="-.9" width="9.6" height="1.8" fill="white"/></g></g>
+<g id="drawing-definition-sec-grass"><g id="sec-grass"><circle r="6.3" fill="#255697" stroke="white" stroke-width=".9"/><rect x="-5" y="-1.3" width="10" height="2.6" fill="#a5cb67"/></g></g>
+<g id="drawing-definition-sec-military"><g id="sec-military"><circle r="7" stroke="#213f80" stroke-width=".6" fill="white"/><circle r="5.9" fill="#46669b"/><path d="M-5 0H5" stroke="white" stroke-width="1.4"/></g></g>
+<g id="drawing-definition-sec-glider"><g id="sec-glider"><ellipse rx="7.5" ry="3.6" fill="white" stroke="#193865" stroke-width=".65"/><path d="M-9 0H9M0 -5V5" stroke="#193865" stroke-width=".95"/></g></g>
+<g id="drawing-definition-sec-graticule"><path id="sec-graticule" d="M-8 0H8M0 -8V8" stroke="#dc341d" stroke-width="2.5"/></g>
+<g id="drawing-definition-sec-town"><circle id="sec-town" r="2.25" fill="#f3d731" stroke="#665349" stroke-width=".48"/></g>
+<g id="drawing-definition-sec-spot"><circle id="sec-spot" r="1.13" fill="#24251e"/></g>
+<g id="drawing-definition-sec-mast"><g id="sec-mast" fill="none" stroke="#171713" stroke-width=".85"><path d="M-3.8 2L0 -7L3.8 2M0 -7V-9M-2.5 -8L-4.1 -9.5M2.5 -8L4.1 -9.5"/><circle r="1.4" fill="#171713"/></g></g>
+<g id="drawing-definition-sec-point"><path id="sec-point" d="M-4 3L0 -4L4 3Z" stroke="#29416b" fill="white" stroke-width="1.45"/></g>
+<g id="drawing-definition-sec-vor"><g id="sec-vor" stroke="#213963" fill="none" stroke-width=".8"><circle r="5.4" fill="white"/><path d="M-8 0H8M-5 -5L5 5M-5 5L5 -5"/></g></g>
+<g id="drawing-definition-sec-rose"><g id="sec-rose" stroke="#182f61" stroke-width=".72" fill="none"><circle r="41"/><circle r="9" stroke-dasharray="2 1" fill="#fffef9"/><circle r="1.5" fill="#182f61"/><path d="M0 -41V-35M-41 0H-35M41 0H35M0 41V35"/></g></g>
 <!-- Terminal cartography -->
 <desc id="chart-css-terminal">
 .terminal{font-family:"Helvetica Neue",Arial,sans-serif;fill:#111;font-weight:500;stroke-linejoin:round;stroke-linecap:round}

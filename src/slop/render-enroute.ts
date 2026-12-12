@@ -84,6 +84,10 @@ export function compileEnroute(
     throw new Error(`Unknown navigation point ${key}`);
   };
   const layout = new Layout(frame);
+  // Reserve fixed navigation symbols before placing movable text panels.
+  for (const key of Object.keys(chart.fixes)) {
+    layout.reserve(resolve(key), 10, 10);
+  }
   const adjustments = new Map(Object.entries(chart.deconfliction ?? {}));
   function adjust(key: string, at: Point, defaultOffset: Point): Point {
     const v = adjustments.get(key);
@@ -161,7 +165,11 @@ export function compileEnroute(
     dest = zones,
   ) {
     for (const e of entries) {
-      label(dest, geo(e.at), e.text, size, kind, e.angle);
+      const at = geo(e.at);
+      if (kind === "reference") {
+        layout.reserve(at, measured(e.text, size), size + 1, e.angle);
+      }
+      label(dest, at, e.text, size, kind, e.angle);
     }
   }
   if (terrain.water) {
@@ -493,10 +501,32 @@ export function compileEnroute(
       );
     });
   }
-  function panel(p: Point, lines: string[], radio: boolean) {
+  function panel(anchor: Point, lines: string[], radio: boolean) {
     const h = lines.length * 8 + 5,
       w = Math.max(...lines.map((s) => measured(s, 7))) + 7;
-    layout.reserve(p, w, h);
+    const [x, y] = anchor;
+    const visible = x >= left && x <= right && y >= top && y <= bottom;
+    const options: Point[] = [
+      [0, 0],
+      [0, h / 2],
+      [0, -h / 2],
+      [w / 3, 0],
+      [-w / 3, 0],
+      [0, h],
+      [0, -h],
+    ];
+    const p = layout.place(
+      visible
+        ? options.map(
+            ([dx, dy]): Point => [
+              Math.max(left + w / 2, Math.min(right - w / 2, x + dx)),
+              Math.max(top + h / 2, Math.min(bottom - h / 2, y + dy)),
+            ],
+          )
+        : [anchor],
+      w,
+      h,
+    );
     marks.push(
       item(radio ? "enr-comm-box" : "enr-station-box", {
         x: p[0] - w / 2,
@@ -541,7 +571,7 @@ export function compileEnroute(
   }
   for (const [key, f] of Object.entries(chart.fixes)) {
     const p = resolve(key);
-    layout.reserve(p, 10, 10);
+
     const compulsory = typeof f !== "string" && f.reporting === "compulsory";
     const rnav = typeof f !== "string" && f.type === "rnav";
     mark(

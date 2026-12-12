@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "yaml";
+import { Layout } from "./enroute-layout.ts";
 import { degrees, projection } from "./enroute-model.ts";
 import { compileEnroute } from "./render-enroute.ts";
 import { compileTerminal } from "./render-terminal.ts";
@@ -134,4 +135,137 @@ test("terminal legs follow the named anchors, clip clearances and reject missing
   assert.throws(draw, /Overlapping/);
   c.routes[0].routeSegment.to = "C";
   assert.throws(draw, /Unknown terminal point/);
+});
+
+test("label layout considers rotated extents and counts each obstacle once", () => {
+  const layout = new Layout([0, 0, 500, 500]);
+  assert.deepEqual(
+    layout.place(
+      [
+        [200, 10],
+        [6, 140],
+      ],
+      84,
+      10,
+      90,
+    ),
+    [6, 140],
+  );
+  layout.reserve([128, 200], 128, 40);
+  layout.reserve([350, 210], 4, 4);
+  assert.deepEqual(
+    layout.place(
+      [
+        [128, 200],
+        [350, 210],
+      ],
+      110,
+      14,
+    ),
+    [128, 200],
+  );
+  layout.track([190, 400], 60000, 0);
+  assert.deepEqual(
+    layout.place(
+      [
+        [200, 400],
+        [200, 420],
+      ],
+      40,
+      8,
+      0,
+      true,
+    ),
+    [200, 420],
+  );
+});
+
+test("ED-4 crops refer to four canonical sheets and keep their markers in view", () => {
+  const bank = new URL("../../content/question-bank-atpl-a/", import.meta.url);
+  const read = (file: string) =>
+    parse(readFileSync(new URL(file, bank), "utf8"));
+  const sheets = new Map<
+    string,
+    {
+      canvas: number[];
+      airports: Record<string, { at: string }>;
+      project: ReturnType<typeof projection>;
+    }
+  >();
+  for (const file of readdirSync(new URL("chart-blueprints/", bank))) {
+    if (!file.startsWith("enr-ed-4-")) continue;
+    const c = read(`chart-blueprints/${file}`);
+    assert.equal(c.type, "sectional");
+    sheets.set(c.id, {
+      canvas: c.canvas,
+      airports: c.airports,
+      project: projection(c.projection),
+    });
+  }
+  assert.deepEqual([...sheets.keys()].sort(), ["AEXH", "ANOC", "ARMA", "ARMO"]);
+  const catalog = new Set<string>();
+  for (const a of read("metadata.yaml").annexes) {
+    const sheet = sheets.get(a.id);
+    if (sheet) {
+      assert.deepEqual([a.width, a.height], sheet.canvas);
+      assert.equal(a.format, "svg");
+      catalog.add(a.id);
+    }
+  }
+  assert.deepEqual(catalog, new Set(sheets.keys()));
+  const seen = new Set<string>();
+  for (const chapter of [
+    "033.01",
+    "033.02",
+    "061.01",
+    "061.02",
+    "061.03",
+    "061.04",
+  ]) {
+    for (const q of read(`questions/${chapter}.yaml`)) {
+      for (const a of q.annexes ?? []) {
+        const sheet = sheets.get(a.annexId);
+        if (!sheet) continue;
+        seen.add(a.annexId);
+        const [width, height] = sheet.canvas;
+        const [x, y, w, h] = a.viewport ?? [0, 0, width, height];
+        assert.ok(
+          x >= 0 &&
+            y >= 0 &&
+            w > 0 &&
+            h > 0 &&
+            x + w <= width &&
+            y + h <= height,
+          a.id,
+        );
+        const inside = ([u, v]: number[]) =>
+          assert.ok(u >= x && u <= x + w && v >= y && v <= y + h, a.id);
+        for (const mark of a.annotations ?? []) {
+          if (mark.type === "line") {
+            inside(mark.from);
+            inside(mark.to);
+          } else {
+            inside([mark.x, mark.y]);
+          }
+        }
+        if (q.id === "QKVBO") {
+          for (const id of ["ETIH", "EDNB"]) {
+            inside(sheet.project(...degrees(sheet.airports[id].at)));
+          }
+        }
+        if (q.id === "QNEFI" || q.id === "QTGGD") {
+          const labels = a.annotations
+            .filter((m: { type: string }) => m.type === "text")
+            .map((m: { text: string }) => m.text);
+          assert.deepEqual(labels, [
+            "10:07",
+            ...(q.id === "QNEFI" ? [1, 2, 3, 4] : [5, 6, 7, 8]).map(
+              (n) => `DR-${n}`,
+            ),
+          ]);
+        }
+      }
+    }
+  }
+  assert.deepEqual(seen, new Set(sheets.keys()));
 });
