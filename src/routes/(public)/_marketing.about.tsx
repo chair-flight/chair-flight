@@ -13,7 +13,7 @@ const AboutPage: FC = () => (
   <PageContainer type="scroll">
     <PageBackground />
     <PageHeader
-      showGithubLink
+      showAccountButton
       showThemeButton
       showOmniSearchButton
       breadcrumbs={[{ label: "About" }]}
@@ -37,7 +37,7 @@ const AboutPage: FC = () => (
         ## Open source
 
         The code and the questions are public on
-        [GitHub](https://github.com/PupoSDC/chair-flight) under a non-commercial
+        [GitHub](https://github.com/chair-flight/chair-flight) under a non-commercial
         licence. If you spot a mistake, or want to contribute a question, open an
         issue or a pull request.
 

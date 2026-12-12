@@ -37,7 +37,7 @@ const BlogPostPage: FC = () => {
     <PageContainer type="scroll">
       <PageBackground />
       <PageHeader
-        showGithubLink
+        showAccountButton
         showThemeButton
         showOmniSearchButton
         breadcrumbs={[

@@ -33,6 +33,9 @@ export const BaseTextInputStory: Story = () => {
           placeholder="Filter questions"
         />
       </StoryBlock>
+      <StoryBlock title="Medium">
+        <TextInput label="Email" size="medium" placeholder="Email" />
+      </StoryBlock>
     </div>
   );
 };
@@ -44,6 +47,7 @@ BaseTextInputStory.snippet = `<TextInput
   label="Filter questions"
   type="search"
   placeholder="Filter questions"
+  size="medium"
   defaultValue="fuel"
   tags={[{ id: "has-annex", label: "with annexes", className: "md:hidden" }]}
   onTagClick={(id) => {}}
