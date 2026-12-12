@@ -1,2 +1,6 @@
 #!/bin/sh
-exec pnpm build
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = refs/heads/main ]; then
+    exec pnpm build
+  fi
+done
