@@ -134,14 +134,17 @@ export const generateAnnotatedSvg = ({
   width,
   height,
   annotations,
+  viewport,
 }: {
   file: Buffer;
   format: string;
   width: number;
   height: number;
   annotations: Annotation[];
+  viewport?: [number, number, number, number];
 }): string => {
-  const isOriginal = format === "svg" && annotations.length === 0;
+  const isOriginal =
+    format === "svg" && annotations.length === 0 && viewport === undefined;
   if (isOriginal) return file.toString("utf8");
 
   const href = `data:${IMAGE_TYPES[format]};base64,${file.toString("base64")}`;
@@ -162,18 +165,30 @@ export const generateAnnotatedSvg = ({
     },
     arrowHead,
   );
+  const [x, y, viewportWidth, viewportHeight] = viewport ?? [
+    0,
+    0,
+    width,
+    height,
+  ];
   return renderToStaticMarkup(
     createElement(
       "svg",
       {
         xmlns: "http://www.w3.org/2000/svg",
-        width,
-        height,
-        viewBox: `0 0 ${width} ${height}`,
+        width: viewportWidth,
+        height: viewportHeight,
+        viewBox: `${x} ${y} ${viewportWidth} ${viewportHeight}`,
         role: "img",
         "aria-label": "Annex",
       },
-      createElement("rect", { width: "100%", height: "100%", fill: "white" }),
+      createElement("rect", {
+        x,
+        y,
+        width: viewportWidth,
+        height: viewportHeight,
+        fill: "white",
+      }),
       createElement("defs", null, arrow),
       createElement("image", { href, width, height }),
       annotations.map(renderAnnotation),

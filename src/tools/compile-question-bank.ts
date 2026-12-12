@@ -199,17 +199,23 @@ export const compileQuestionBank = async (
   );
 
   const compiledAnnexes = rawQuestions.flatMap((question) =>
-    question.annexes.flatMap(({ id, annexId, annotations }) => {
+    question.annexes.flatMap(({ id, annexId, annotations, viewport }) => {
       const annex = annexes.get(annexId);
       const file = annexFiles.get(`${annexId}.${annex?.format}`);
       if (!annex || !file) return [];
       const { format, width, height, description } = annex;
+      const [, , viewportWidth, viewportHeight] = viewport ?? [
+        0,
+        0,
+        width,
+        height,
+      ];
       const indexAnnex: QuestionBankIndexAnnex = {
         id,
         href: `/content/annexes/${questionBank}/${id}.svg`,
         format: "svg",
-        width,
-        height,
+        width: viewportWidth,
+        height: viewportHeight,
         description,
       };
       const svg = generateAnnotatedSvg({
@@ -218,6 +224,7 @@ export const compileQuestionBank = async (
         width,
         height,
         annotations,
+        viewport,
       });
       return [{ indexAnnex, svg }];
     }),
