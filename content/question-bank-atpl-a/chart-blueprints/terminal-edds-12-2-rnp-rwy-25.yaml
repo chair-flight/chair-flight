@@ -5,31 +5,15 @@ description: "Stuttgart RNP runway 25 training approach, plate 12-2, dated 18 Au
 drawing:
   - draw: definitions
     children:
-      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-21", "chart-css-8", "chart-css-9", "chart-css-10", "chart-css-11", "chart-css-12", "chart-css-13", "chart-css-14", "chart-css-15"]}
-      - {reuse: loc-hatch}
-      - {reuse: ndb-cone-hatch}
-      - {reuse: peak-tint}
+      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-21", "chart-css-10", "chart-css-11", "chart-css-14", "chart-css-15"]}
       - {reuse: sym-wp}
-      - {reuse: sym-wp-c}
-      - {reuse: sym-wp-fo}
-      - {reuse: sym-wp-sm}
       - {reuse: sym-fix}
-      - {reuse: sym-fix-c}
-      - {reuse: sym-vor-hex}
-      - {reuse: sym-vor-only}
-      - {reuse: sym-ndb}
       - {reuse: sym-spot}
       - draw: group
         geometry: {"id": "sym-obs-u"}
         children:
           - {draw: curve-29, geometry: {"d": "M-3.8,6L0,-6L3.8,6"}}
           - {draw: circle, geometry: {"cy": "3.8", "r": "1.1"}}
-      - draw: group
-        geometry: {"id": "sym-obs-l"}
-        children:
-          - {draw: curve-29, geometry: {"d": "M-3.8,6L0,-6L3.8,6"}}
-          - {draw: circle, geometry: {"cy": "3.8", "r": "1.1"}}
-          - {draw: curve-2, geometry: {"d": "M0,-9.5V-7.2M-3.2,-8.2L-1.6,-6.8M3.2,-8.2L1.6,-6.8"}}
       - draw: group
         geometry: {"id": "sym-obs-t"}
         children:
@@ -45,7 +29,6 @@ drawing:
           - {draw: circle-2, geometry: {"r": "1"}}
       - {reuse: arr-s}
       - {reuse: arr-t}
-      - {reuse: arr-l}
       - draw: clip
         geometry: {"id": "plan-clip"}
         children:
@@ -357,7 +340,7 @@ drawing:
             children:
               - {draw: line-63, geometry: {"x1": "449", "y1": "444", "x2": "262", "y2": "501.2"}}
               - {draw: area-3, geometry: {"points": "264,500.6 282,491.5 278.5,496.5 284,499"}}
-              - {draw: text-4, geometry: {"x": "428", "y": "435", "transform": "rotate(-17 428 435)", "font-size": "17.5"}, text: "252°"}
+              - {draw: text-4, geometry: {"x": "429", "y": "440", "transform": "rotate(-17 429 440)", "font-size": "17.5"}, text: "252°"}
               - {draw: line-15, geometry: {"x1": "403", "y1": "442.5", "x2": "389", "y2": "446.8", "marker-end": "url(#arr-s)"}}
           - draw: group
             geometry: {"class": "jeppesen-chart-obstacle", "data-feature": "power-plant"}
@@ -394,7 +377,7 @@ drawing:
               - {draw: curve-14, geometry: {"d": "M0,-12.5L0,-19M12.5,0L19,0M0,12.5L0,19M-12.5,0L-19,0"}}
               - {draw: curve-29, geometry: {"d": "M6.3,-10.8L9.5,-16.5M10.8,-6.2L16.5,-9.5M10.8,6.2L16.5,9.5M6.3,10.8L9.5,16.5M-6.2,10.8L-9.5,16.5M-10.8,6.2L-16.5,9.5M-10.8,-6.3L-16.5,-9.5M-6.3,-10.8L-9.5,-16.5"}}
               - {draw: circle-37, geometry: {"r": "2.1"}}
-          - {draw: area-3, geometry: {"points": "287,556 274,516 292,556", "class": "jeppesen-chart-navaid-leader"}}
+          - {draw: area-3, geometry: {"points": "315,553 274,516 321,553", "class": "jeppesen-chart-navaid-leader"}}
           - draw: group
             geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-vor-box", "data-ident": "STG"}
             children:

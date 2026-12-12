@@ -19,7 +19,7 @@ fixes:
   CAPCO: [396, 286]
   MIRSA: [450, 296]
   CALNO: [28, 291]
-  SOUKA: [160, 258]
+  SOUKA: [160, 255]
   GORIT: [76, 326]
   ILROU: [156, 336]
   RECIF: [186, 316]
@@ -113,7 +113,7 @@ drawing:
     children:
       - {draw: enroute-curve-55, geometry: {"d": "M17,236L1000,242M21,631L1000,637M218,0L200,772M526,0L512,770M834,0L820,768", "stroke": "#6db66e"}}
       - {draw: enroute-curve-dashed-12, geometry: {"d": "M168,465C154,565 140,665 128,772", "stroke": "#6db66e"}}
-      - {draw: text-8, geometry: {"x": "224", "y": "229", "class": "gr-l"}, text: "N43°"}
+      - {draw: text-8, geometry: {"transform": "translate(-0,-1.58)", "x": "224", "y": "229", "class": "gr-l"}, text: "N43°"}
       - {draw: text-8, geometry: {"x": "522", "y": "234", "class": "gr-l"}, text: "N43°"}
       - {draw: text-8, geometry: {"x": "846", "y": "237", "class": "gr-l"}, text: "N43°"}
       - {draw: text-8, geometry: {"x": "224", "y": "626", "class": "gr-l"}, text: "N42°"}
@@ -285,7 +285,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "800", "y": "412", "class": "as-b"}, text: "30AGL"}
           - {draw: text-8, geometry: {"x": "980", "y": "286", "class": "as-b"}, text: "FL105"}
           - {draw: text-8, geometry: {"x": "978", "y": "374", "class": "as-b"}, text: "30AGL-FL175"}
-          - {draw: text-8, geometry: {"x": "126", "y": "318", "class": "as-b"}, text: "UP TO FL115(E)"}
+          - {draw: text-8, geometry: {"transform": "translate(-7,17) scale(0.94 1)", "x": "99", "y": "354", "class": "as-b"}, text: "UP TO FL115(E)"}
           - {draw: text-8, geometry: {"x": "402", "y": "521", "class": "as-b"}, text: "UP TO FL115(E)"}
           - {draw: text-8, geometry: {"x": "225", "y": "446", "class": "as-b"}, text: "6"}
           - {draw: text-8, geometry: {"x": "114", "y": "594", "class": "as-b"}, text: "20AGL"}
@@ -374,11 +374,8 @@ drawing:
       - {"via": ["MEGER", "RATAP"], "gaps": [8, 8], "weight": "medium"}
       - {"via": ["GUNPI", "MILNO"], "gaps": [8, 8], "weight": "medium"}
       - {"via": ["MILNO", "CV"], "gaps": [8, 0], "weight": "medium"}
-      - {"via": ["NORKA", "SOUKA"], "gaps": [8, 8], "weight": "medium"}
-      - {"via": ["SOUKA", "ILROU"], "gaps": [8, 8], "weight": "medium"}
-      - {"via": ["ILROU", "CV"], "gaps": [8, 0], "weight": "medium"}
-      - {"via": ["SODRI", "SOUKA"], "gaps": [8, 8], "weight": "medium"}
-      - {"via": ["SOUKA", "RATAP"], "gaps": [8, 8], "weight": "medium"}
+      - {"airway": "ATS", "via": ["NORKA", "SOUKA", "ILROU"], "gaps": [9, 8, 9], "weight": "medium", "bar": "both"}
+      - {"airway": "G374", "via": ["SODRI", "RATAP"], "gaps": [8, 8], "weight": "medium"}
       - {"via": ["RATAP", "BTA"], "gaps": [8, 22.9], "weight": "medium"}
       - {"via": ["GORIT", "CV"], "gaps": [8, 0], "weight": "medium"}
       - {"via": ["BTA", "BP"], "gaps": [22.9, 0], "weight": "medium"}
@@ -399,15 +396,20 @@ drawing:
       - {"via": ["PODOX", "ROTIR"], "gaps": [9, 9], "weight": "medium"}
       - {"via": ["ROTIR", "MEDAL"], "gaps": [9, 9], "weight": "medium"}
       - {"via": ["BAMVU", "GILIO"], "gaps": [9, 9], "weight": "medium"}
-      - {"airway": "A9", "via": ["TORTU", "AKUTI", "SUDAS", "RECIF", "LIBLO", "AJO"], "gaps": [8, 8, 8, 8, 8, 23], "weight": "medium"}
-      - {"airway": "L146", "via": ["LIBLO", "BTA", "MOULE", "XOPTA", "ELB", "ELKAP", "ROSKI"], "gaps": [8, 22.9, 8, 9, 18.3, 9, 9], "weight": "medium"}
-      - {"airway": "R16", "via": ["KERIT", "AKUTI", "GUNPI", "GIRAG", "DOBIM"], "gaps": [8, 8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "A9", "via": ["TORTU", "AKUTI", "SUDAS"], "gaps": [10, 9, 10], "weight": "medium", "bar": "both"}
+      - {"airway": "A9", "via": ["SUDAS", "RECIF", "LIBLO", "AJO"], "gaps": [10, 9, 9, 23], "weight": "medium", "bar": "start"}
+      - {"airway": "L146", "via": ["LIBLO", "BTA", "MOULE", "XOPTA", "ELB", "ELKAP", "ROSKI"], "gaps": [8, 22.9, 8, 9, 18.3, 9, 9], "weight": "medium", "bar": "start"}
+      - {"airway": "R16", "via": ["KERIT", "AKUTI", "GUNPI", "GIRAG"], "gaps": [8, 8, 8, 10], "weight": "medium", "bar": "end"}
+      - {"airway": "R16", "via": ["GIRAG", "DOBIM"], "gaps": [8, 8], "weight": "medium"}
       - {"airway": "M616", "via": ["DOBIM", "ELB"], "gaps": [8, 18.3], "weight": "medium"}
-      - {"airway": "G702", "via": ["AKUTI", "EVIRI", "MILNO", "BTA"], "gaps": [8, 8, 8, 22.9], "weight": "medium"}
+      - {"airway": "G702", "via": ["AKUTI", "EVIRI", "MILNO"], "gaps": [9, 9, 10], "weight": "medium", "bar": "both"}
+      - {"airway": "G702", "via": ["MILNO", "BTA"], "gaps": [10, 22.9], "weight": "medium"}
       - {"airway": "P856", "via": ["NIRDO", "EVIRI", "ALISO"], "gaps": [8, 8, 8], "weight": "medium"}
-      - {"airway": "A3", "via": ["SODRI", "NORKA", "SUDAS", "MILNO", "CAPCO", "MIRSA"], "gaps": [8, 8, 8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "A3", "via": ["SODRI", "NORKA", "SUDAS", "MILNO", "CAPCO"], "gaps": [8, 8, 8, 10, 10], "weight": "medium", "bar": "end"}
+      - {"airway": "A3", "via": ["CAPCO", "MIRSA"], "gaps": [8, 8], "weight": "medium"}
       - {"airway": "Z154", "via": ["ASKAG", "IBROS", "GISPA"], "gaps": [9, 9, 9], "weight": "medium"}
-      - {"airway": "Y48", "via": ["BEBEV", "GORIT", "SOUKA", "SUDAS"], "gaps": [8, 8, 8, 8], "weight": "medium"}
+      - {"airway": "Y48", "via": ["BEBEV", "GORIT"], "gaps": [8, 12], "weight": "medium", "bar": "end"}
+      - {"airway": "Y48", "via": ["GORIT", "SOUKA", "SUDAS"], "gaps": [8, 8, 10], "weight": "medium", "bar": "end"}
       - {"airway": "M622", "via": ["BEBEV", "AJO"], "gaps": [8, 22.8], "weight": "medium"}
       - {"airway": "Z154", "via": ["OBOBO", "AJO"], "gaps": [8, 22.9], "weight": "medium"}
       - {"airway": "G116", "via": ["NIRDO", "NORKA"], "gaps": [8, 8], "weight": "medium"}
@@ -518,7 +520,7 @@ drawing:
           - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
           - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G116"}
       - draw: group
-        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(149.7,305.2) rotate(90)"}
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "ATS", "transform": "translate(158,302) rotate(92.8)"}
         children:
           - {draw: enroute-rectangle-8, geometry: {"x": "-10.5", "y": "-5.5", "width": "21", "height": "11", "rx": "1.2", "fill": "#111"}}
           - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "ATS"}
@@ -548,7 +550,7 @@ drawing:
           - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
           - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "L127"}
       - draw: group
-        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G374", "transform": "translate(107.1,234.9) rotate(23.6)"}
+        geometry: {"class": "jeppesen-chart-airway-designator", "data-airway": "G374", "transform": "translate(103,243.8) rotate(30.6)"}
         children:
           - {draw: enroute-rectangle-8, geometry: {"x": "-12.5", "y": "-5.5", "width": "25", "height": "11", "rx": "1.2", "fill": "#111"}}
           - {draw: text-8, geometry: {"y": "0.4", "fill": "#fff"}, text: "G374"}
@@ -794,7 +796,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "186", "y": "102", "class": "aw-t", "transform": "rotate(27 186 102)"}, text: "293°"}
           - {draw: text-8, geometry: {"x": "232", "y": "122", "class": "aw-t", "transform": "rotate(27 232 122)"}, text: "113°"}
           - {draw: text-8, geometry: {"x": "256", "y": "129", "class": "aw-d", "transform": "rotate(27 256 129)"}, text: "12"}
-          - {draw: text-8, geometry: {"x": "246", "y": "152", "class": "aw-m", "transform": "rotate(27 246 152)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "246", "y": "152", "class": "aw-m", "transform": "translate(0.58,-1.4) rotate(27 246 152)"}, text: "FL60"}
           - {draw: text-8, geometry: {"x": "350", "y": "184", "class": "aw-d", "transform": "rotate(26 350 184)"}, text: "21"}
           - {draw: text-8, geometry: {"x": "438", "y": "224", "class": "aw-d", "transform": "rotate(26 438 224)"}, text: "6"}
           - {draw: text-8, geometry: {"x": "427", "y": "245", "class": "aw-m", "transform": "rotate(26 427 245)"}, text: "FL80"}
@@ -851,7 +853,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "320", "y": "232", "class": "aw-m", "transform": "rotate(20 320 232)"}, text: "5000"}
           - {draw: text-8, geometry: {"x": "72", "y": "174", "class": "aw-t", "transform": "rotate(38 72 174)"}, text: "125°"}
           - {draw: text-8, geometry: {"x": "116", "y": "179", "class": "aw-d", "transform": "rotate(38 116 179)"}, text: "19"}
-          - {draw: text-8, geometry: {"x": "98", "y": "192", "class": "aw-m", "transform": "rotate(38 98 192)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "98", "y": "192", "class": "aw-m", "transform": "translate(-4,3) rotate(38 98 192)"}, text: "FL60"}
           - {draw: text-8, geometry: {"x": "134", "y": "244", "class": "aw-t", "transform": "rotate(90 134 244)"}, text: "180°"}
           - {draw: text-8, geometry: {"x": "152", "y": "246", "class": "aw-d", "transform": "rotate(90 152 246)"}, text: "4"}
           - {draw: text-8, geometry: {"x": "166", "y": "296", "class": "aw-d", "transform": "rotate(88 166 296)"}, text: "11"}
@@ -859,7 +861,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "166", "y": "322", "class": "aw-t", "transform": "rotate(88 166 322)"}, text: "360°"}
           - {draw: text-8, geometry: {"x": "60", "y": "198", "class": "aw-t", "transform": "rotate(13 60 198)"}, text: "100°"}
           - {draw: text-8, geometry: {"x": "104", "y": "210", "class": "aw-d", "transform": "rotate(13 104 210)"}, text: "19"}
-          - {draw: text-8, geometry: {"x": "98", "y": "229", "class": "aw-m", "transform": "rotate(13 98 229)"}, text: "FL60"}
+          - {draw: text-8, geometry: {"x": "98", "y": "229", "class": "aw-m", "transform": "translate(-3.58,-3.58) rotate(13 98 229)"}, text: "FL60"}
           - {draw: text-8, geometry: {"x": "126", "y": "228", "class": "aw-t", "transform": "rotate(13 126 228)"}, text: "280°"}
           - {draw: text-8, geometry: {"x": "181", "y": "229", "class": "aw-d", "transform": "rotate(13 181 229)"}, text: "5"}
           - {draw: text-8, geometry: {"x": "178", "y": "244", "class": "aw-t", "transform": "rotate(13 178 244)"}, text: "099°"}
@@ -877,7 +879,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "706", "y": "328", "class": "aw-d", "transform": "rotate(-1.5 706 328)"}, text: "15"}
           - {draw: text-8, geometry: {"x": "706", "y": "338", "class": "aw-m", "transform": "rotate(-1.5 706 338)"}, text: "FL90"}
           - {draw: text-8, geometry: {"x": "54", "y": "222", "class": "aw-t", "transform": "rotate(28 54 222)"}, text: "117°"}
-          - {draw: text-8, geometry: {"x": "110", "y": "242", "class": "aw-d", "transform": "rotate(28 110 242)"}, text: "37"}
+          - {draw: text-8, geometry: {"x": "110", "y": "242", "class": "aw-d", "transform": "translate(9,-1) rotate(30.6 110 242)"}, text: "37"}
           - {draw: text-8, geometry: {"x": "96", "y": "258", "class": "aw-m", "transform": "rotate(28 96 258)"}, text: "8000"}
           - {draw: text-8, geometry: {"x": "90", "y": "268", "class": "aw-m", "transform": "rotate(28 90 268)"}, text: "7400T"}
           - {draw: text-8, geometry: {"x": "308", "y": "354", "class": "aw-d", "transform": "rotate(30 308 354)"}, text: "19"}
@@ -885,23 +887,23 @@ drawing:
           - {draw: text-8, geometry: {"x": "60", "y": "304", "class": "aw-d", "transform": "rotate(33 60 304)"}, text: "9"}
           - {draw: text-8, geometry: {"x": "48", "y": "324", "class": "aw-m", "transform": "rotate(33 48 324)"}, text: "FL60"}
           - {draw: text-8, geometry: {"x": "41", "y": "334", "class": "aw-m", "transform": "rotate(33 41 334)"}, text: "3500T"}
-          - {draw: text-8, geometry: {"x": "112", "y": "346", "class": "aw-d", "transform": "rotate(40 112 346)"}, text: "15"}
+          - {draw: text-8, geometry: {"x": "112", "y": "346", "class": "aw-d", "transform": "translate(1.69,4.07) rotate(40 112 346)"}, text: "15"}
           - {draw: text-8, geometry: {"x": "134", "y": "370", "class": "aw-t", "transform": "rotate(40 134 370)"}, text: "303°"}
-          - {draw: text-8, geometry: {"x": "52", "y": "444", "class": "aw-d", "transform": "rotate(-81 52 444)"}, text: "30"}
+          - {draw: text-8, geometry: {"x": "52", "y": "444", "class": "aw-d", "transform": "translate(-4.47,0) rotate(-81 52 444)"}, text: "30"}
           - {draw: text-8, geometry: {"x": "65", "y": "456", "class": "aw-m", "transform": "rotate(-81 65 456)"}, text: "FL120"}
           - {draw: text-8, geometry: {"x": "69", "y": "434", "class": "aw-m", "transform": "rotate(-81 69 434)"}, text: "3700T"}
           - {draw: text-8, geometry: {"x": "56", "y": "498", "class": "aw-t", "transform": "rotate(-81 56 498)"}, text: "007°"}
           - {draw: text-8, geometry: {"x": "69", "y": "358", "class": "aw-t", "transform": "rotate(-81 69 358)"}, text: "187°"}
           - {draw: text-8, geometry: {"x": "86", "y": "314", "class": "aw-t", "transform": "rotate(-39 86 314)"}, text: "052°"}
           - {draw: text-8, geometry: {"x": "106", "y": "286", "class": "aw-d", "transform": "rotate(-39 106 286)"}, text: "21"}
-          - {draw: text-8, geometry: {"x": "118", "y": "298", "class": "aw-m", "transform": "rotate(-39 118 298)"}, text: "FL120"}
+          - {draw: text-8, geometry: {"x": "118", "y": "298", "class": "aw-m", "transform": "translate(2.83,2.83) rotate(-39 118 298)"}, text: "FL120"}
           - {draw: text-8, geometry: {"x": "125", "y": "305", "class": "aw-m", "transform": "rotate(-39 125 305)"}, text: "3500T"}
           - {draw: text-8, geometry: {"x": "175", "y": "256", "class": "aw-t", "transform": "rotate(-39 175 256)"}, text: "232°"}
           - {draw: text-8, geometry: {"x": "190", "y": "504", "class": "aw-t", "transform": "rotate(-33 190 504)"}, text: "056°"}
           - {draw: text-8, geometry: {"x": "268", "y": "444", "class": "aw-d", "transform": "rotate(-33 268 444)"}, text: "35"}
           - {draw: text-8, geometry: {"x": "281", "y": "464", "class": "aw-m", "transform": "rotate(-33 281 464)"}, text: "11200T"}
           - {draw: text-8, geometry: {"x": "332", "y": "412", "class": "aw-t", "transform": "rotate(-33 332 412)"}, text: "236°"}
-          - {draw: text-8, geometry: {"x": "398", "y": "386", "class": "aw-t", "transform": "rotate(-11 398 386)"}, text: "075°"}
+          - {draw: text-8, geometry: {"x": "398", "y": "386", "class": "aw-t", "transform": "translate(-2.25,-5.44) rotate(-11 398 386)"}, text: "075°"}
           - {draw: text-8, geometry: {"x": "423", "y": "374", "class": "aw-d", "transform": "rotate(-11 423 374)"}, text: "13"}
           - {draw: text-8, geometry: {"x": "427", "y": "396", "class": "aw-m", "transform": "rotate(-11 427 396)"}, text: "FL150"}
           - {draw: text-8, geometry: {"x": "429", "y": "405", "class": "aw-m", "transform": "rotate(-11 429 405)"}, text: "5300T"}
@@ -916,7 +918,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "818", "y": "356", "class": "aw-t", "transform": "rotate(3 818 356)"}, text: "272°"}
           - {draw: text-8, geometry: {"x": "381", "y": "408", "class": "aw-t", "transform": "rotate(74 381 408)"}, text: "161°"}
           - {draw: text-8, geometry: {"x": "360", "y": "434", "class": "aw-m", "transform": "rotate(74 360 434)"}, text: "11200a"}
-          - {draw: text-8, geometry: {"x": "354", "y": "462", "class": "aw-t", "transform": "rotate(74 354 462)"}, text: "341°"}
+          - {draw: text-8, geometry: {"x": "354", "y": "462", "class": "aw-t", "transform": "translate(4.32,-1.79) rotate(74 354 462)"}, text: "341°"}
           - {draw: text-8, geometry: {"x": "363", "y": "480", "class": "aw-t", "transform": "rotate(74 363 480)"}, text: "161°"}
           - {draw: text-8, geometry: {"x": "374", "y": "486", "class": "aw-m", "transform": "rotate(74 374 486)"}, text: "11200a"}
           - {draw: text-8, geometry: {"x": "396", "y": "475", "class": "aw-d", "transform": "rotate(74 396 475)"}, text: "6"}
@@ -967,7 +969,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "738", "y": "86", "class": "aw-t", "transform": "rotate(-72 738 86)"}, text: "018°"}
           - {draw: text-8, geometry: {"x": "748", "y": "26", "class": "aw-d", "transform": "rotate(-72 748 26)"}, text: "22"}
           - {draw: text-8, geometry: {"x": "772", "y": "34", "class": "aw-m", "transform": "rotate(-72 772 34)"}, text: "FL110"}
-          - {draw: text-8, geometry: {"x": "686", "y": "284", "class": "aw-t", "transform": "rotate(-64 686 284)"}, text: "025°"}
+          - {draw: text-8, geometry: {"x": "686", "y": "284", "class": "aw-t", "transform": "translate(5.93,0) rotate(-64 686 284)"}, text: "025°"}
           - {draw: text-8, geometry: {"x": "722", "y": "176", "class": "aw-d", "transform": "rotate(-64 722 176)"}, text: "89"}
           - {draw: text-8, geometry: {"x": "742", "y": "190", "class": "aw-m", "transform": "rotate(-64 742 190)"}, text: "FL100"}
           - {draw: text-8, geometry: {"x": "962", "y": "14", "class": "aw-d", "transform": "rotate(64 962 14)"}, text: "5"}
@@ -1204,7 +1206,7 @@ drawing:
           - {draw: text-8, geometry: {"x": "597", "y": "372"}, text: "*AFIS 123.7"}
           - {draw: text-8, geometry: {"x": "597", "y": "380.8"}, text: "MARINA"}
           - {draw: text-8, geometry: {"x": "597", "y": "389.6"}, text: "DI CAMPO"}
-          - {draw: text-8, geometry: {"x": "597", "y": "398.4"}, text: "LIRJ 31-31"}
+          - {draw: text-8, geometry: {"transform": "translate(0,5)", "x": "597", "y": "398.4"}, text: "LIRJ 31-31"}
           - {draw: text-8, geometry: {"x": "128", "y": "449"}, text: "ATIS 131.17"}
           - {draw: text-8, geometry: {"x": "128", "y": "457.8"}, text: "CALVI"}
           - {draw: text-8, geometry: {"x": "128", "y": "466.6"}, text: "St Catherine"}
@@ -1329,7 +1331,7 @@ drawing:
         geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "SOUKA"}
         children:
           - {draw: symbol, fix: "SOUKA", geometry: {"href": "#sym-fix-o"}}
-          - {draw: text-8, geometry: {"x": "142", "y": "274", "class": "wp-l", "text-anchor": "end"}, text: "SOUKA"}
+          - {draw: text-8, geometry: {"x": "132", "y": "271", "class": "wp-l", "text-anchor": "end"}, text: "SOUKA"}
       - draw: group
         geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "GORIT"}
         children:
@@ -1345,7 +1347,7 @@ drawing:
         geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "RECIF"}
         children:
           - {draw: symbol, fix: "RECIF", geometry: {"href": "#sym-fix-o"}}
-          - {draw: text-8, geometry: {"x": "196", "y": "315", "class": "wp-l", "text-anchor": "start"}, text: "RECIF"}
+          - {draw: text-8, geometry: {"x": "191", "y": "321", "class": "wp-l", "text-anchor": "start"}, text: "RECIF"}
       - draw: group
         geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "RATAP"}
         children:
@@ -1426,7 +1428,7 @@ drawing:
         children:
           - {draw: symbol, fix: "BEBEV", geometry: {"href": "#sym-fix-o"}}
           - {draw: text-8, geometry: {"x": "54", "y": "535", "class": "wp-l", "text-anchor": "start"}, text: "BEBEV"}
-          - {draw: text-8, geometry: {"x": "82", "y": "545", "class": "wp-s"}, text: "(Compulsory Y-48)"}
+          - {draw: text-8, geometry: {"transform": "translate(3,-6)", "x": "82", "y": "545", "class": "wp-s"}, text: "(Compulsory Y-48)"}
       - draw: group
         geometry: {"class": "jeppesen-chart-waypoint", "data-waypoint": "LIBLO"}
         children:

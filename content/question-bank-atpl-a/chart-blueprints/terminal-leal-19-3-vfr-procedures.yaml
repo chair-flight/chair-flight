@@ -11,10 +11,16 @@ drawing:
       - {draw: curve-11, geometry: {"d": "M93 386v59m0 194v24m0 286v96m0 47v467"}}
   - draw: group-30
     children:
-      - {draw: text-2, geometry: {"x": "68", "y": "148", "font-size": "24", "letter-spacing": "1"}, text: "JEPPESEN"}
+      - draw: group
+        geometry: {"class": "jeppesen-chart-logo", "transform": "translate(68,131) scale(1.82,1.8)"}
+        children:
+          - {draw: curve-6, geometry: {"d": "M0,0H30L21.5,9.5L15.5,4.1H7.2Z"}}
+          - {draw: curve-9, geometry: {"d": "M8.3,5.8H18.2L20.5,8.3H12.8Z"}}
+          - {draw: text-3, geometry: {"x": "32", "y": "9.5", "font-size": "13.2", "letter-spacing": ".95"}, text: "JEPPESEN"}
       - {draw: text-8, geometry: {"x": "399", "y": "148", "font-size": "20"}, text: "25 AUG 17"}
-      - {draw: rectangle-38, geometry: {"x": "531", "y": "122", "width": "92", "height": "37", "rx": "18.5"}}
-      - {draw: text-4, geometry: {"x": "577", "y": "149", "font-size": "27"}, text: "19-3"}
+      - {draw: curve-6, geometry: {"d": "M531,122H550V159H531Z"}}
+      - {draw: rectangle-38, geometry: {"x": "540", "y": "122", "width": "83", "height": "37", "rx": "18.5"}}
+      - {draw: text-4, geometry: {"x": "581.5", "y": "149", "font-size": "27"}, text: "19-3"}
       - {draw: text-2, geometry: {"x": "646", "y": "147", "font-size": "25"}, text: "GSPRM"}
       - draw: group-2
         geometry: {"font-size": "28"}

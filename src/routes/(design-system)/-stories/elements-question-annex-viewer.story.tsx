@@ -6,7 +6,7 @@ import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../..
 import type { Story } from "../../../libs/ui/types/story";
 
 const ANNOTATIONS: Annotation[] = [
-  { type: "line", from: [200, 1200], to: [900, 400], dash: "14 9" },
+  { type: "line", from: [200, 1000], to: [900, 400], dash: "14 9" },
   { type: "circle", x: 900, y: 400, r: 14, fill: "#0d33a6" },
 ];
 
@@ -26,9 +26,9 @@ export const ElementsQuestionAnnexViewerStory: Story = () => {
         </Checkbox>
         <div className="min-h-0 flex-1 overflow-hidden rounded-md border border-rule">
           <QuestionAnnexViewer
-            href="/content/annexes/atpl-a/APIJ.svg"
-            width={1285}
-            height={1540}
+            href="/content/annexes/atpl-a/QJLDJ-AASQ.svg"
+            width={1354}
+            height={1144}
             editable={editable}
             annotations={ANNOTATIONS}
             drawings={drawings}

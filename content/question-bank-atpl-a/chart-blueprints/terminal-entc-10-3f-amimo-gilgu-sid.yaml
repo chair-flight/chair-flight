@@ -5,49 +5,9 @@ description: "High-fidelity native vector SVG recreation of Jeppesen Terminal RN
 drawing:
   - draw: definitions
     children:
-      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-4", "chart-css-5", "chart-css-6", "chart-css-7", "chart-css-8", "chart-css-9", "chart-css-10", "chart-css-11", "chart-css-12", "chart-css-13", "chart-css-14", "chart-css-15"]}
-      - {reuse: loc-hatch}
-      - {reuse: ndb-cone-hatch}
-      - {reuse: peak-tint}
+      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-4"]}
       - {reuse: sym-wp}
-      - {reuse: sym-wp-c}
-      - {reuse: sym-wp-fo}
-      - {reuse: sym-wp-sm}
-      - {reuse: sym-fix}
-      - {reuse: sym-fix-c}
-      - {reuse: sym-vor-hex}
-      - {reuse: sym-vor-only}
-      - {reuse: sym-ndb}
-      - {reuse: sym-spot}
-      - draw: group
-        geometry: {"id": "sym-obs-u"}
-        children:
-          - {draw: curve, geometry: {"d": "M-3.2,5.8L0,-6.4L3.2,5.8"}}
-          - {draw: circle, geometry: {"cy": "3.8", "r": "1.15"}}
-      - draw: group
-        geometry: {"id": "sym-obs-l"}
-        children:
-          - {draw: curve, geometry: {"d": "M-3.2,5.8L0,-6.4L3.2,5.8"}}
-          - {draw: circle, geometry: {"cy": "3.8", "r": "1.15"}}
-          - {draw: curve-2, geometry: {"d": "M0,-9.6V-7.2M-3.2,-8.3L-1.6,-6.9M3.2,-8.3L1.6,-6.9"}}
-      - draw: group
-        geometry: {"id": "sym-obs-t"}
-        children:
-          - {draw: curve-3, geometry: {"d": "M-2.7,2.4L0,-11.5L2.7,2.4"}}
-          - {draw: curve-4, geometry: {"d": "M-.65,-7.9L1.28,-4.7M.65,-7.9L-1.28,-4.7M-1.28,-4.7H1.28M-1.28,-4.7L1.95,-1.2M1.28,-4.7L-1.95,-1.2M-1.95,-1.2H1.95M-2.5,2.2Q0,1.4 2.5,2.2"}}
-          - {draw: circle, geometry: {"cy": "2.1", "r": ".85"}}
-          - {draw: curve-5, geometry: {"d": "M-3.7,-.3A5.5,3.4 0 1,0 3.7,-.3"}}
       - {reuse: sym-north-globe}
-      - draw: group
-        geometry: {"id": "sym-mc"}
-        children:
-          - {draw: rectangle, geometry: {"x": "-6", "y": "-6", "width": "12", "height": "12"}}
-          - {draw: curve-6, geometry: {"d": "M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z"}}
-          - {draw: circle-2, geometry: {"r": "1"}}
-      - {reuse: arr-s}
-      - {reuse: arr-slim}
-      - {reuse: arr-t}
-      - {reuse: arr-l}
       - draw: marker
         geometry: {"id": "arr-trk", "viewBox": "0 0 13 8", "refX": "11.5", "refY": "4", "markerUnits": "userSpaceOnUse", "markerWidth": "13", "markerHeight": "8", "orient": "auto"}
         children:
@@ -129,12 +89,12 @@ drawing:
         geometry: {"x": "249.5", "y": "221.5", "font-size": "18.6", "letter-spacing": ".2", "class": "t-cond"}
         children:
           - {draw: text-span-2, text: "AMIMO ONE ALFA (AMIMO 1A)"}
-          - {draw: text-span, text: " [AMIM1A]"}
+          - {draw: text-span, geometry: {"dx": "4"}, text: "[AMIM1A]"}
       - draw: text-8
         geometry: {"x": "250.0", "y": "244.5", "font-size": "18.6", "letter-spacing": ".2", "class": "t-cond"}
         children:
           - {draw: text-span-2, text: "GILGU ONE ALFA (GILGU 1A)"}
-          - {draw: text-span, text: " [GILG1A]"}
+          - {draw: text-span, geometry: {"dx": "4"}, text: "[GILG1A]"}
       - {draw: text-2, geometry: {"x": "250.0", "y": "267.5", "font-size": "18.2", "letter-spacing": ".2", "class": "t-cond"}, text: "RWY 01 P-RNAV DEPARTURES"}
       - {draw: text-2, geometry: {"x": "250.0", "y": "284.5", "font-size": "12.4", "letter-spacing": ".15", "class": "t-cond"}, text: "P-RNAV (GNSS, EXCEPT CLASS A GNSS)"}
   - draw: group
@@ -181,7 +141,7 @@ drawing:
         children:
           - {draw: line-39, geometry: {"x1": "354.2", "y1": "350", "x2": "87", "y2": "558.4", "marker-end": "url(#arr-trk)"}}
           - draw: group
-            geometry: {"transform": "translate(346.5,377) rotate(-38)"}
+            geometry: {"transform": "translate(344,379) rotate(-38)"}
             children:
               - {draw: line-5, geometry: {"x1": "-13.5", "y1": "-4.2", "x2": "-27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
               - {draw: text-49, geometry: {"x": "-11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "225°"}

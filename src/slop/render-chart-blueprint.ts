@@ -64,6 +64,7 @@ type Track = {
   via: string[];
   airway?: string;
   gaps?: number[];
+  bar?: "start" | "end" | "both";
   weight?: "fine" | "medium" | "heavy";
 };
 type Morse = { morse: string; at: [number, number]; size: [number, number] };
@@ -75,6 +76,7 @@ const entry: z.ZodMiniType<Entry> = z.union([
     via: z.array(z.string()).check(z.minLength(2)),
     airway: z.optional(z.string()),
     gaps: z.optional(z.array(z.number().check(z.nonnegative()))),
+    bar: z.optional(z.enum(["start", "end", "both"])),
     weight: z.optional(z.enum(["fine", "medium", "heavy"])),
   }),
   z.strictObject({
@@ -177,7 +179,8 @@ const renderChartDrawing = (input: unknown, glossary: Builder) => {
       }
       if ("via" in item) {
         const points = item.via.map(resolveFix);
-        const { gaps, weight } = item;
+        const { bar, weight } = item;
+        const gaps = item.gaps ?? (bar && points.map(() => 0));
         if (gaps && gaps.length !== points.length) {
           throw new Error("Provide one gap per fix");
         }
@@ -198,6 +201,24 @@ const renderChartDrawing = (input: unknown, glossary: Builder) => {
                 const end = [x - dx * gaps[i + 1], y - dy * gaps[i + 1]];
                 const format = (pair: number[]) =>
                   pair.map((value) => +value.toFixed(2)).join(",");
+                const cap = (point: number[]) => {
+                  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+                  append(parent, [
+                    {
+                      draw: "enroute-termination",
+                      geometry: {
+                        transform: `translate(${format(point)}) rotate(${+angle.toFixed(2)})`,
+                      },
+                    },
+                  ]);
+                };
+                if (i === 0 && (bar === "start" || bar === "both")) cap(start);
+                if (
+                  i === points.length - 2 &&
+                  (bar === "end" || bar === "both")
+                ) {
+                  cap(end);
+                }
                 return `M${format(start)}L${format(end)}`;
               })
               .join("")
@@ -256,7 +277,12 @@ const renderChartDrawing = (input: unknown, glossary: Builder) => {
   };
 
   append(root, chart.drawing);
-  return `${root.end({ headless: true })}\n`;
+  const xml = root.end({ headless: true });
+  const formatted = xml.replace(
+    /<(text|style)\b[^>]*>[\s\S]*?<\/\1>|(?<=>)(?=<)/g,
+    (match) => match || "\n",
+  );
+  return `${formatted}\n`;
 };
 
 type XmlNode = ReturnType<typeof create>["node"];
@@ -551,16 +577,15 @@ const renderChart = async (input: string, output: string) => {
             ) {
               throw new Error(`Invalid tick pattern: ${draw}`);
             }
-            for (const i of Array.from({ length: ticks.count }, (_, i) => i)) {
+            const marks = Array.from({ length: ticks.count }, (_, i) => {
               const x = Number((i * ticks.spacing).toFixed(4));
-              instance({
-                transform: position(ticks.at, ticks.angle),
-                x1: x,
-                x2: x,
-                y1: 0,
-                y2: ticks.direction * cycle[(i + ticks.phase) % cycle.length],
-              });
-            }
+              const length = cycle[(i + ticks.phase) % cycle.length];
+              return `M${x} 0v${ticks.direction * length}`;
+            });
+            instance({
+              transform: position(ticks.at, ticks.angle),
+              d: marks.join(" "),
+            });
             break;
           }
           default:

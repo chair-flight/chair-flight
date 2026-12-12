@@ -160,9 +160,10 @@
 <g id="plate-windsock" data-chart="mark" data-example="wind-indicator-1"><path d="M0 -3v7m0 -6 -8 1v1.5l8 1Z" fill="white" stroke="#202326"/></g>
 <g id="plate-variation-arrow" data-chart="mark" data-example="magnetic-variation"><path d="M0 0V-80l-3 20 3 -2 3 2 -3 -20M0 0l-18 -69 2 21 3 -2" stroke="#202326" stroke-width=".8"/></g>
 <g id="plate-threshold-bar" data-chart="mark" fill="#202326"><rect x="-6" y="-1.8" width="12" height="3.6" fill="white" stroke="#202326"/></g>
-<line id="plate-scale-ticks" data-chart="ticks" data-lengths="6.5 3.8 3.8 3.8 3.8" x1="0" y1="0" x2="0" y2="6.5" stroke="#202326" stroke-width=".8"/>
-<line id="plate-grid-ticks" data-lengths="12 5.5 5.5 5.5 5.5 7.5 5.5 5.5 5.5 5.5" data-chart="ticks" x1="0" y1="0" x2="0" y2="6" stroke="#202326" stroke-width=".8"/>
-<pattern id="plate-water-dots" width="2.8" height="2.8" patternUnits="userSpaceOnUse"><rect width="2.8" height="2.8" fill="#eaeaea"/><circle cx=".7" cy=".7" r=".62" fill="#bdbdbd"/><circle cx="2.1" cy="2.1" r=".62" fill="#bdbdbd"/></pattern>
+<path id="plate-scale-ticks" data-chart="ticks" data-lengths="6.5 3.8 3.8 3.8 3.8" d="M0 0v6.5" fill="none" stroke="#202326" stroke-width=".8"/>
+<path id="plate-grid-ticks" data-lengths="12 5.5 5.5 5.5 5.5 7.5 5.5 5.5 5.5 5.5" data-chart="ticks" d="M0 0v6" fill="none" stroke="#202326" stroke-width=".8"/>
+<!-- Batch 10 by 10 cells per tile to reduce pattern repeats at high zoom. -->
+<pattern id="plate-water-dots" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#eaeaea"/><path d="M.7 0.7h26.6 M2.1 2.1h26.6 M.7 3.5h26.6 M2.1 4.9h26.6 M.7 6.3h26.6 M2.1 7.7h26.6 M.7 9.1h26.6 M2.1 10.5h26.6 M.7 11.9h26.6 M2.1 13.3h26.6 M.7 14.7h26.6 M2.1 16.1h26.6 M.7 17.5h26.6 M2.1 18.9h26.6 M.7 20.3h26.6 M2.1 21.7h26.6 M.7 23.1h26.6 M2.1 24.5h26.6 M.7 25.9h26.6 M2.1 27.3h26.6" fill="none" stroke="#bdbdbd" stroke-width="1.24" stroke-linecap="round" stroke-dasharray="0 2.8"/></pattern>
 <text id="plate-terminal-heading" data-chart="label" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10">Fix</text>
 <path id="plate-ink-curve" data-chart="curve" d="M0 10 Q12 -3 30 3" fill="#202326" stroke="none" stroke-width="1.0"></path>
 <path id="plate-outline-curve" data-chart="curve" d="M0 10 Q12 -3 30 3" fill="none" stroke="#202326" stroke-width="0.7"></path>
@@ -224,6 +225,7 @@
 <path id="drawing-curve-6" fill="#111"/>
 <circle id="drawing-circle-2" fill="#fff"/>
 <clipPath id="drawing-clip" />
+<path id="drawing-clip-cutouts" clip-rule="evenodd"/>
 <rect id="drawing-rectangle-2" />
 <polygon id="drawing-area" fill="#fff" stroke="#111" stroke-linejoin="miter" stroke-width="2.1"/>
 <polygon id="drawing-area-2" fill="#fff" stroke="#111" stroke-linejoin="miter" stroke-width="1.35"/>
@@ -1391,6 +1393,7 @@
 <desc id="chart-css-358">.sector-ASNU .aw-suf-box{fill:#fff!important;stroke:#111111!important;stroke-width:.9px}</desc>
 <desc id="chart-css-359">.sector-ASNU .aw-suf-txt{fill:#111111!important;font-size:7.2px!important}</desc>
 
+<path id="drawing-enroute-termination" d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none"/>
 <path id="drawing-enroute-track" stroke="#171719" stroke-width="1.85" fill="none" stroke-linejoin="round"/>
 <path id="drawing-enroute-water" fill="#e1f3f5"/>
 <path id="drawing-enroute-land" fill="#fffefb" stroke="#80b5be" stroke-width="1.05" fill-rule="evenodd"/>
