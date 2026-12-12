@@ -13,7 +13,7 @@ const OPTIONS = [
 
 const ANNEX: Annex = {
   id: "oxygen",
-  href: "/content/annexes/atpl-a/QVAOB-APIJ-1.svg",
+  href: "/content/annexes/atpl-a/AUQBH.svg",
   width: 1285,
   height: 1540,
 };

@@ -95,6 +95,7 @@ export const compileQuestionBank = async (
 
   const allQuestionIds = new Set(rawQuestions.map(({ id }) => id));
   const seenQuestionIds = new Set<string>();
+  const annexEntryIds = new Set<string>();
   for (const question of rawQuestions) {
     const { id, subjectId, chapterId } = question;
     if (seenQuestionIds.has(id)) errors.push(`Duplicate question ${id}.`);
@@ -122,19 +123,19 @@ export const compileQuestionBank = async (
       }
     }
 
-    const annexEntryIds = new Set<string>();
+    const questionAnnexIds = new Set<string>();
     for (const entry of question.annexes) {
       if (annexEntryIds.has(entry.id)) {
-        errors.push(`${id} lists annex ${entry.id} twice.`);
+        errors.push(`${id} lists annex ${entry.id}, which is already in use.`);
       }
       annexEntryIds.add(entry.id);
+      questionAnnexIds.add(entry.id);
       if (!annexes.has(entry.annexId)) {
         errors.push(`${id} lists missing annex ${entry.annexId}.`);
       }
-      const entryIdMatch = new RegExp(`^${id}-${entry.annexId}(-[1-9]\\d*)?$`);
-      if (!entryIdMatch.test(entry.id)) {
+      if (!/^A[A-Z]{4}$/.test(entry.id)) {
         errors.push(
-          `${id} annex ${entry.id} must be named ${id}-${entry.annexId}.`,
+          `${id} annex ${entry.id} must be A and 4 uppercase letters.`,
         );
       }
     }
@@ -155,7 +156,7 @@ export const compileQuestionBank = async (
       ...definitionAnnexIds,
       ...referencedAnnexIds,
     ])) {
-      if (!annexEntryIds.has(annexId)) {
+      if (!questionAnnexIds.has(annexId)) {
         errors.push(`${id} uses annex ${annexId} missing from annexes.`);
       }
     }

@@ -5,8 +5,8 @@ import type { Story } from "../../../libs/ui/types/story";
 
 const ANNEXES: Annex[] = [
   {
-    id: "QVAOB-APIJ-1",
-    href: "/content/annexes/atpl-a/QVAOB-APIJ-1.svg",
+    id: "AUQBH",
+    href: "/content/annexes/atpl-a/AUQBH.svg",
     width: 1285,
     height: 1540,
   },
@@ -76,11 +76,11 @@ const SEARCH =
   "Pressure is **pressure** again, inside `pressure` it stays plain.";
 
 const IMAGES = `
-![Small annex](annex:QVAOB-APIJ-1) ![Small annex](annex:QVAOB-APIJ-1)
+![Small annex](annex:AUQBH) ![Small annex](annex:AUQBH)
 
-![Medium annex](annex:QVAOB-APIJ-1:md)
+![Medium annex](annex:AUQBH:md)
 
-![Large annex](annex:QVAOB-APIJ-1:lg)
+![Large annex](annex:AUQBH:lg)
 
 ![Missing annex](annex:missing)
 `;

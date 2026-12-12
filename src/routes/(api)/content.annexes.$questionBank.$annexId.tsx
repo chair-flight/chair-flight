@@ -6,9 +6,7 @@ import { cacheUntilNextBuild } from "../-server/utils/http-responses";
 
 const paramsSchema = z.object({
   questionBank: questionBankNameSchema,
-  annexId: z
-    .string()
-    .check(z.regex(/^Q[A-Z0-9]{4}-A[A-Z]{3}(-[1-9]\d*)?\.svg$/)),
+  annexId: z.string().check(z.regex(/^A[A-Z]{4}\.svg$/)),
 });
 
 export const Route = createFileRoute(
