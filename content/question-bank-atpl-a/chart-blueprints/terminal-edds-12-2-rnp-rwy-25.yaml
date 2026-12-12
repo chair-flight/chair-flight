@@ -1,689 +1,658 @@
-# 18 AUG 17 training plate. EDDS.pdf page 56 (20 MAR 20) used to cross-check procedure layout and minima.
-page: {"viewBox": "0 0 600 1016", "width": "600", "height": "1016", "class": "jeppesen-chart", "data-icao": "EDDS", "data-iata": "STR", "data-procedure": "RNP Rwy 25", "data-index": "12-2"}
-title: "Jeppesen EDDS/STR Stuttgart, Germany — RNP Rwy 25 (12-2)"
-description: "Stuttgart RNP runway 25 training approach, plate 12-2, dated 18 August 2017."
-drawing:
-  - draw: definitions
-    children:
-      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-21", "chart-css-10", "chart-css-11", "chart-css-14", "chart-css-15"]}
-      - {reuse: sym-wp}
-      - {reuse: sym-fix}
-      - {reuse: sym-spot}
-      - draw: group
-        geometry: {"id": "sym-obs-u"}
-        children:
-          - {draw: curve-29, geometry: {"d": "M-3.8,6L0,-6L3.8,6"}}
-          - {draw: circle, geometry: {"cy": "3.8", "r": "1.1"}}
-      - draw: group
-        geometry: {"id": "sym-obs-t"}
-        children:
-          - {draw: curve-30, geometry: {"d": "M-2.6,2L0,-11L2.6,2M-1.5,-4.3H1.5M-2,-1.1H2"}}
-          - {draw: circle, geometry: {"cy": "1.8", "r": "1.2"}}
-          - {draw: curve-30, geometry: {"d": "M-4.5,-.4A5,4 0 1,0 4.5,-.4"}}
-          - {draw: dashed-curve-2, geometry: {"d": "M-6.5,-1.3A7.2,5.5 0 1,0 6.5,-1.3"}}
-      - draw: group
-        geometry: {"id": "sym-mc"}
-        children:
-          - {draw: rectangle, geometry: {"x": "-6", "y": "-6", "width": "12", "height": "12"}}
-          - {draw: curve-6, geometry: {"d": "M0,-.8L-2.2,-5.1H2.2ZM0,.8L2.2,5.1H-2.2ZM-.8,0L-5.1,-2.2V2.2ZM.8,0L5.1,2.2V-2.2Z"}}
-          - {draw: circle-2, geometry: {"r": "1"}}
-      - {reuse: arr-s}
-      - {reuse: arr-t}
-      - draw: clip
-        geometry: {"id": "plan-clip"}
-        children:
-          - {draw: rectangle-2, geometry: {"x": "18", "y": "213.6", "width": "568.5", "height": "430.3"}}
-  - {draw: rectangle, geometry: {"width": "600", "height": "1016", "class": "jeppesen-chart-bg"}}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-header"}
-    children:
-      - draw: group
-        geometry: {"class": "jeppesen-chart-airport-id"}
-        children:
-          - {draw: text, geometry: {"x": "18.0", "y": "30", "font-size": "18.5", "letter-spacing": ".2", "class": "t-cond"}, text: "EDDS/STR"}
-          - {draw: text-23, geometry: {"x": "18.0", "y": "46", "font-size": "13.5", "letter-spacing": ".3", "class": "t-cond"}, text: "STUTTGART"}
-          - {draw: text-2, geometry: {"x": "132", "y": "31", "font-size": "13.8", "letter-spacing": ".3"}, text: "GSPRM"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-logo", "transform": "translate(237,13)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H28L20,9.2L14.5,4H6.8Z"}}
-          - {draw: curve-9, geometry: {"d": "M7.8,5.6H17L19.2,8H12Z"}}
-          - {draw: text-3, geometry: {"x": "30", "y": "9.2", "font-size": "13", "letter-spacing": ".9"}, text: "JEPPESEN"}
-      - {draw: text-23, geometry: {"x": "223", "y": "41", "font-size": "10", "letter-spacing": ".2", "class": "jeppesen-chart-date"}, text: "18 AUG 17"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-index-badge", "transform": "translate(279,26)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H29A10,10 0 0,1 29,20H0Z"}}
-          - {draw: curve-9, geometry: {"d": "M12.5,1.2H29A8.8,8.8 0 0,1 29,18.8H12.5A8.8,8.8 0 0,1 12.5,1.2Z"}}
-          - {draw: text-4, geometry: {"x": "21.2", "y": "14.6", "font-size": "13.5", "class": "t-cond"}, text: "12-2"}
-      - draw: group-2
-        geometry: {"class": "jeppesen-chart-title"}
-        children:
-          - {draw: text-2, geometry: {"x": "586.5", "y": "27", "font-size": "17.5", "letter-spacing": ".2", "class": "t-cond"}, text: "STUTTGART, GERMANY"}
-          - {draw: text, geometry: {"x": "586.5", "y": "45.5", "font-size": "18.2", "letter-spacing": ".15", "class": "t-cond"}, text: "RNP Rwy 25"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-frame"}
-    children:
-      - {draw: rectangle-12, geometry: {"x": "18", "y": "50.5", "width": "568.5", "height": "948.5"}}
-      - {draw: text-4, geometry: {"x": "13", "y": "126", "transform": "rotate(-90 13 126)", "font-size": "8.2", "letter-spacing": ".4"}, text: "BRIEFING STRIP™"}
-      - {draw: text-4, geometry: {"x": "12.5", "y": "958", "transform": "rotate(-90 12.5 958)", "font-size": "10.2", "letter-spacing": ".8"}, text: "PANS OPS"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-briefing-strip"}
-    children:
-      - {draw: curve-29, geometry: {"d": "M18,89.2H586.5M18,137.4H484.4M18,195.8H484.4M484.4,89.2V213.6M121.4,50.5V89.2M241.5,50.5V89.2M363.3,50.5V89.2M482.4,50.5V89.2M106.2,89.2V137.4M199.6,89.2V137.4M292.9,89.2V137.4M386.3,89.2V137.4"}}
-      - {draw: line-12, geometry: {"x1": "18", "y1": "213.6", "x2": "586.5", "y2": "213.6"}}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-comm-row"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "D-ATIS"}
-            children:
-              - {draw: text, geometry: {"x": "69.7", "y": "63.5", "font-size": "9.5"}, text: "*D-ATIS"}
-              - {draw: text, geometry: {"x": "69.7", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "126.125"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Langen Radar"}
-            children:
-              - {draw: text, geometry: {"x": "181.5", "y": "63.5", "font-size": "9.3"}, text: "LANGEN Radar (APP)"}
-              - {draw: text, geometry: {"x": "152.5", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "125.050"}
-              - {draw: text, geometry: {"x": "215.5", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "119.2"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Stuttgart Director"}
-            children:
-              - {draw: text, geometry: {"x": "302.4", "y": "63.5", "font-size": "8.6", "class": "t-cond"}, text: "*STUTTGART Director (APP)"}
-              - {draw: text, geometry: {"x": "302.4", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "119.850"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Stuttgart Tower"}
-            children:
-              - {draw: text, geometry: {"x": "422.8", "y": "63.5", "font-size": "9.3"}, text: "STUTTGART Tower"}
-              - {draw: text, geometry: {"x": "389.0", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "118.8"}
-              - {draw: text, geometry: {"x": "451.5", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "119.050"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Ground"}
-            children:
-              - {draw: text, geometry: {"x": "534.5", "y": "63.5", "font-size": "9.5"}, text: "Ground"}
-              - {draw: text, geometry: {"x": "534.5", "y": "83.5", "font-size": "15.5", "class": "t-cond"}, text: "118.6"}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-briefing-params"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "RNAV"}
-            children:
-              - {draw: text-23, geometry: {"x": "62.1", "y": "118.5", "font-size": "11.5"}, text: "RNAV"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "FinalApchCrs"}
-            children:
-              - {draw: text-8, geometry: {"x": "152.9", "y": "102.5", "font-size": "10.5"}, text: "Final"}
-              - {draw: text-8, geometry: {"x": "152.9", "y": "115", "font-size": "10.5"}, text: "Apch Crs"}
-              - {draw: text-2, geometry: {"x": "152.9", "y": "132", "font-size": "15.5"}, text: "252°"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "MinimumAlt"}
-            children:
-              - {draw: text-8, geometry: {"x": "246.2", "y": "102.5", "font-size": "10.5"}, text: "Minimum Alt"}
-              - {draw: text-2, geometry: {"x": "246.2", "y": "115.5", "font-size": "11.2"}, text: "UNSER"}
-              - draw: text-8
-                geometry: {"x": "246.2", "y": "132"}
-                children:
-                  - {draw: text-span-2, geometry: {"font-size": "14.5"}, text: "4000′"}
-                  - {draw: text-span-3, geometry: {"font-size": "10.2"}, text: "(2819′)"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "DA"}
-            children:
-              - {draw: text-8, geometry: {"x": "339.6", "y": "102.5", "font-size": "10.5"}, text: "LNAV/VNAV"}
-              - {draw: text-8, geometry: {"x": "339.6", "y": "115", "font-size": "10.5"}, text: "DA(H)"}
-              - draw: text-8
-                geometry: {"x": "339.6", "y": "132"}
-                children:
-                  - {draw: text-span-2, geometry: {"font-size": "14.5"}, text: "1590′"}
-                  - {draw: text-span-3, geometry: {"font-size": "10.2"}, text: "(409′)"}
-          - draw: group-24
-            geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "Elevation"}
-            children:
-              - {draw: text-8, geometry: {"x": "390", "y": "107.5", "font-size": "10.5"}, text: "Apt Elev"}
-              - {draw: text-30, geometry: {"x": "476", "y": "107.5", "font-size": "11.2"}, text: "1276′"}
-              - {draw: text-8, geometry: {"x": "412", "y": "131", "font-size": "10.5"}, text: "Rwy"}
-              - {draw: text-30, geometry: {"x": "476", "y": "131", "font-size": "11.2"}, text: "1181′"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-missed-apch-text", "font-size": "13.8"}
-        children:
-          - draw: text-8
-            geometry: {"x": "23", "y": "153.5"}
-            children:
-              - {draw: text-span-2, geometry: {"font-size": "10.2"}, text: "MISSED APCH:", tail: " Climb on course 252° to 5000′. When crossing DS050"}
-          - {draw: text-8, geometry: {"x": "23", "y": "171.5"}, text: "or 5000′, whichever is later, turn RIGHT direct to DS054, then"}
-          - {draw: text-8, geometry: {"x": "23", "y": "189.5"}, text: "turn RIGHT onto 053° to LBU."}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-msa", "data-center": "ARP", "transform": "translate(535.5,139.5)"}
-        children:
-          - {draw: circle-34, geometry: {"r": "46.8"}}
-          - {draw: text-16, geometry: {"y": "4", "font-size": "12.5", "class": "jeppesen-chart-msa-altitude"}, text: "4600′"}
-          - {draw: text-16, geometry: {"y": "59", "font-size": "10.8"}, text: "MSA"}
-          - {draw: text-16, geometry: {"y": "71", "font-size": "10.8"}, text: "ARP"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-notes-bar", "font-size": "10.2"}
-        children:
-          - {draw: text-8, geometry: {"x": "23", "y": "208.5"}, text: "Alt Set: hPa (IN on req)"}
-          - {draw: text-8, geometry: {"x": "163", "y": "208.5"}, text: "Rwy Elev: 43 hPa"}
-          - {draw: text-8, geometry: {"x": "268", "y": "208.5"}, text: "Trans level: By ATC"}
-          - {draw: text-8, geometry: {"x": "401", "y": "208.5"}, text: "Trans alt: 5000′"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-plan-view"}
-    children:
-      - draw: group-13
-        geometry: {"class": "jeppesen-chart-scale-bar", "font-size": "8.2"}
-        children:
-          - {draw: text-8, geometry: {"x": "10.5", "y": "307", "transform": "rotate(-90 10.5 307)"}, text: "10"}
-          - {draw: text-8, geometry: {"x": "10.5", "y": "430", "transform": "rotate(-90 10.5 430)"}, text: "5"}
-          - {draw: text-8, geometry: {"x": "10.5", "y": "553", "transform": "rotate(-90 10.5 553)"}, text: "0"}
-          - {draw: text-8, geometry: {"x": "10.5", "y": "676", "transform": "rotate(-90 10.5 676)"}, text: "5"}
-          - {draw: text-8, geometry: {"x": "10.5", "y": "710", "transform": "rotate(-90 10.5 710)", "font-size": "8.2"}, text: "1 in=5 NM"}
-      - {draw: curve-34, geometry: {"d": "M13,307H18M13,430H18M13,553H18M13,676H18M14,577.6H18M14,602.2H18M14,626.8H18M14,651.4H18", "class": "jeppesen-chart-scale-ticks"}}
-      - draw: group
-        geometry: {"clip-path": "url(#plan-clip)"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-graticule"}
-            children:
-              - {draw: curve-20, geometry: {"d": "M18,300H23M581.5,300H586.5M18,543H23M581.5,543H586.5M334.5,213.6V219M493.5,213.6V219M175.5,638V643.9M334.5,638V643.9M493.5,638V643.9"}}
-              - {draw: text-8, geometry: {"x": "25", "y": "304.5"}, text: "48-50"}
-              - {draw: text-8, geometry: {"x": "25", "y": "546.5"}, text: "48-40"}
-              - {draw: text-17, geometry: {"x": "175.5", "y": "636"}, text: "09-10"}
-              - {draw: text-17, geometry: {"x": "334.5", "y": "636"}, text: "09-20"}
-              - {draw: text-17, geometry: {"x": "493.5", "y": "636"}, text: "09-30"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-inset-box", "data-fix": "LBU"}
-            children:
-              - {draw: rectangle-4, geometry: {"x": "18", "y": "213.6", "width": "130", "height": "81"}}
-              - {draw: curve-58, geometry: {"d": "M148,213.6V294.6H18"}}
-              - {draw: text-23, geometry: {"x": "24", "y": "226.5", "font-size": "10"}, text: "MISSED APCH FIX"}
-              - {draw: text-17, geometry: {"x": "61", "y": "253", "font-size": "10.5"}, text: "MHA 5000"}
-              - {draw: text-17, geometry: {"x": "61", "y": "266", "font-size": "10.5"}, text: "(6000 by ATC)"}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-holding", "data-fix": "LBU"}
-                children:
-                  - {draw: curve-23, geometry: {"d": "M111,266V257M129,255V237A9,9 0 0,0 111,237V249"}}
-                  - {draw: curve-23, geometry: {"d": "M111,274A9,9 0 0,0 129,274V261"}}
-                  - {draw: area-3, geometry: {"points": "111,256 108.4,244 113.6,244"}}
-                  - {draw: area-3, geometry: {"points": "129,256 126.4,268 131.6,268"}}
-                  - {draw: text-16, geometry: {"x": "101.5", "y": "248", "transform": "rotate(90 101.5 248)", "font-size": "10.2"}, text: "177°"}
-                  - {draw: text-16, geometry: {"x": "137.5", "y": "263", "transform": "rotate(90 137.5 263)", "font-size": "10.2"}, text: "357°"}
-                  - draw: group
-                    geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "LBU", "transform": "translate(111,274)"}
-                    children:
-                      - {draw: symbol, geometry: {"href": "#sym-wp"}}
-                  - {draw: text-22, geometry: {"x": "99", "y": "278.5", "font-size": "12"}, text: "LBU"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-caution-box"}
-            children:
-              - {draw: rectangle-55, geometry: {"x": "211", "y": "288", "width": "223", "height": "53"}}
-              - {draw: text-23, geometry: {"x": "215", "y": "300.5", "font-size": "9.8"}, text: "CAUTION: Turbulence must be expected"}
-              - {draw: text-23, geometry: {"x": "215", "y": "312.5", "font-size": "9.8"}, text: "during moderate weather condition, wind"}
-              - {draw: text-23, geometry: {"x": "215", "y": "324.5", "font-size": "9.8"}, text: "6 KT or less, on extended RCL (D4.6 STG)"}
-              - {draw: text-23, geometry: {"x": "215", "y": "336.5", "font-size": "9.8"}, text: "over power plant cooling tower."}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-note-box"}
-            children:
-              - {draw: rectangle-55, geometry: {"x": "437", "y": "537", "width": "84", "height": "42"}}
-              - draw: group-27
-                geometry: {"font-size": "10"}
-                children:
-                  - {draw: text-8, geometry: {"x": "479", "y": "550"}, text: "Baro-VNAV"}
-                  - {draw: text-8, geometry: {"x": "479", "y": "562.5"}, text: "not authorized"}
-                  - {draw: text-8, geometry: {"x": "479", "y": "575"}, text: "below -15° C."}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "419", "y": "281"}}
-              - {draw: text-46, geometry: {"x": "414", "y": "280"}, text: "1723′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "312", "y": "377"}}
-              - {draw: text-47, geometry: {"x": "315", "y": "374"}, text: "1707′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "531", "y": "386"}}
-              - {draw: text-46, geometry: {"x": "524", "y": "401"}, text: "1707′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "89", "y": "373"}}
-              - {draw: text-17, geometry: {"x": "90", "y": "386.5"}, text: "1690′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "141", "y": "403"}}
-              - {draw: text-17, geometry: {"x": "133", "y": "398"}, text: "1677′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "21", "y": "417"}}
-              - {draw: text-47, geometry: {"x": "21", "y": "431"}, text: "1697′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "58", "y": "642"}}
-              - {draw: text-47, geometry: {"x": "59", "y": "636"}, text: "1687′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-u", "x": "92", "y": "453"}}
-              - {draw: text-47, geometry: {"x": "95", "y": "446", "font-size": "9.5"}, text: "1976′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-u", "x": "148", "y": "526"}}
-              - {draw: text-17, geometry: {"x": "148", "y": "513", "font-size": "9.5"}, text: "1727′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "197", "y": "418"}}
-              - {draw: text-46, geometry: {"x": "191", "y": "405", "font-size": "9.5"}, text: "2297′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "384", "y": "432"}}
-              - {draw: text-47, geometry: {"x": "387", "y": "418", "font-size": "9.5"}, text: "1972′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "67", "y": "518"}}
-              - {draw: text-46, geometry: {"x": "62", "y": "507", "font-size": "9.5"}, text: "1887′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "214", "y": "588"}}
-              - {draw: text-47, geometry: {"x": "218", "y": "579", "font-size": "9.5"}, text: "1676′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "154", "y": "613"}}
-              - {draw: text-47, geometry: {"x": "160", "y": "603", "font-size": "9.5"}, text: "2117′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-highest-elevation"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-spot", "x": "578", "y": "623"}}
-              - {draw: text-46, geometry: {"x": "573", "y": "627"}, text: "2608′"}
-              - {draw: curve-6, geometry: {"d": "M557,594L563,596L561,602L566,603L557,618L555,606L552,605Z"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "LBU-DS518"}
-            children:
-              - {draw: line-12, geometry: {"x1": "391", "y1": "228", "x2": "435", "y2": "262.5"}}
-              - {draw: text-17, geometry: {"x": "421", "y": "245", "transform": "rotate(38 421 245)", "font-size": "10.2"}, text: "5.3"}
-              - {draw: text-76, geometry: {"x": "411", "y": "256", "transform": "rotate(38 411 256)", "font-size": "11.5"}, text: "5000"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "DS518-DS511"}
-            children:
-              - {draw: line-12, geometry: {"x1": "447", "y1": "272", "x2": "484", "y2": "300.5"}}
-              - {draw: line-12, geometry: {"x1": "504", "y1": "316", "x2": "509", "y2": "319.8"}}
-              - {draw: text-17, geometry: {"x": "472", "y": "285", "transform": "rotate(38 472 285)", "font-size": "10.2"}, text: "4.0"}
-              - {draw: text-76, geometry: {"x": "463", "y": "297", "transform": "rotate(38 463 297)", "font-size": "11.5"}, text: "4000"}
-              - {draw: text-11, geometry: {"x": "494", "y": "311", "transform": "rotate(38 494 311)", "font-size": "12"}, text: "127°"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "DS511-DS512"}
-            children:
-              - {draw: line-12, geometry: {"x1": "517.5", "y1": "333", "x2": "522.5", "y2": "350"}}
-              - {draw: line-12, geometry: {"x1": "531", "y1": "380", "x2": "539", "y2": "408"}}
-              - {draw: area-3, geometry: {"points": "538.5,406 532.5,393.5 538,395"}}
-              - {draw: text-17, geometry: {"x": "537", "y": "363", "transform": "rotate(74 537 363)", "font-size": "10.2"}, text: "4.0"}
-              - {draw: text-11, geometry: {"x": "526", "y": "366", "transform": "rotate(74 526 366)", "font-size": "12"}, text: "162°"}
-              - {draw: text-76, geometry: {"x": "514", "y": "369", "transform": "rotate(74 514 369)", "font-size": "11.5"}, text: "4000"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "DS512-UNSER"}
-            children:
-              - {draw: line-12, geometry: {"x1": "533", "y1": "418.5", "x2": "457", "y2": "441.5"}}
-              - {draw: area-3, geometry: {"points": "461,440.3 475,433.3 473.5,438.5 476.5,440.5"}}
-              - {draw: text-17, geometry: {"x": "499", "y": "422", "transform": "rotate(-17 499 422)", "font-size": "10.2"}, text: "4.0"}
-              - {draw: text-76, geometry: {"x": "503", "y": "439", "transform": "rotate(-17 503 439)", "font-size": "11.5"}, text: "4000"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "UNSER-RW25"}
-            children:
-              - {draw: line-63, geometry: {"x1": "449", "y1": "444", "x2": "262", "y2": "501.2"}}
-              - {draw: area-3, geometry: {"points": "264,500.6 282,491.5 278.5,496.5 284,499"}}
-              - {draw: text-4, geometry: {"x": "429", "y": "440", "transform": "rotate(-17 429 440)", "font-size": "17.5"}, text: "252°"}
-              - {draw: line-15, geometry: {"x1": "403", "y1": "442.5", "x2": "389", "y2": "446.8", "marker-end": "url(#arr-s)"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-obstacle", "data-feature": "power-plant"}
-            children:
-              - {draw: circle-35, geometry: {"cx": "368", "cy": "469", "r": "12.5"}}
-              - {draw: circle-5, geometry: {"cx": "368", "cy": "469", "r": "5"}}
-              - {draw: symbol, geometry: {"href": "#sym-obs-t", "x": "368", "y": "470"}}
-              - {draw: text-17, geometry: {"x": "371", "y": "449.5", "font-size": "9.8"}, text: "1629′"}
-              - {draw: text-17, geometry: {"x": "328", "y": "449", "font-size": "10.2"}, text: "Power"}
-              - {draw: text-17, geometry: {"x": "328", "y": "460", "font-size": "10.2"}, text: "plant"}
-              - {draw: line-3, geometry: {"x1": "343", "y1": "455.5", "x2": "355", "y2": "463", "marker-end": "url(#arr-t)"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-fix", "data-ident": "4.0 NM to RW25"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-fix", "x": "340", "y": "477.5"}}
-              - {draw: text-4, geometry: {"x": "353", "y": "497.5", "font-size": "12.5"}, text: "4.0 NM"}
-              - {draw: text-17, geometry: {"x": "353", "y": "509.5", "font-size": "10.2"}, text: "to RW25"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-missed-approach-track"}
-            children:
-              - {draw: dashed-line-12, geometry: {"x1": "201", "y1": "520.5", "x2": "142.5", "y2": "538.2"}}
-              - {draw: text-17, geometry: {"x": "181", "y": "517", "transform": "rotate(-17 181 517)", "font-size": "10.5"}, text: "5.0"}
-              - {draw: text-11, geometry: {"x": "187", "y": "537", "transform": "rotate(-17 187 537)", "font-size": "12.5"}, text: "252°"}
-              - {draw: missed-track-8, geometry: {"d": "M124,542 C108,543 102,535 95,521 L42,413"}}
-              - {draw: missed-track-8, geometry: {"d": "M40,396 C43,388 49,383 58,376 L245,245"}}
-              - {draw: area-3, geometry: {"points": "254,239 232,248.5 239,250.5 237,255.5"}}
-              - {draw: text-17, geometry: {"x": "112", "y": "332", "transform": "rotate(-36 112 332)", "font-size": "10.5"}, text: "15.4"}
-              - {draw: text-11, geometry: {"x": "122", "y": "349", "transform": "rotate(-36 122 349)", "font-size": "12.5"}, text: "053°"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-vor", "data-navaid": "STG", "transform": "translate(261,502)"}
-            children:
-              - {draw: circle-20, geometry: {"r": "19"}}
-              - {draw: circle-36, geometry: {"r": "12.5"}}
-              - {draw: curve-14, geometry: {"d": "M0,-12.5L0,-19M12.5,0L19,0M0,12.5L0,19M-12.5,0L-19,0"}}
-              - {draw: curve-29, geometry: {"d": "M6.3,-10.8L9.5,-16.5M10.8,-6.2L16.5,-9.5M10.8,6.2L16.5,9.5M6.3,10.8L9.5,16.5M-6.2,10.8L-9.5,16.5M-10.8,6.2L-16.5,9.5M-10.8,-6.3L-16.5,-9.5M-6.3,-10.8L-9.5,-16.5"}}
-              - {draw: circle-37, geometry: {"r": "2.1"}}
-          - {draw: area-3, geometry: {"points": "315,553 274,516 321,553", "class": "jeppesen-chart-navaid-leader"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-vor-box", "data-ident": "STG"}
-            children:
-              - {draw: rectangle-4, geometry: {"x": "275", "y": "556", "width": "90", "height": "29", "rx": "3"}}
-              - {draw: curve-16, geometry: {"d": "M294,556H278A3,3 0 0,0 275,559V582A3,3 0 0,0 278,585H362A3,3 0 0,0 365,582V559A3,3 0 0,0 362,556H346"}}
-              - {draw: text-16, geometry: {"x": "320", "y": "559.2", "font-size": "9.2"}, text: "STUTTGART"}
-              - {draw: text-2, geometry: {"x": "279.5", "y": "569", "font-size": "8.5"}, text: "D"}
-              - {draw: text-4, geometry: {"x": "323.5", "y": "573.5", "font-size": "12.5"}, text: "116.85 STG"}
-              - draw: group-9
-                geometry: {"class": "jeppesen-chart-morse"}
-                children:
-                  - {draw: circle-4, geometry: {"cx": "304.8", "cy": "580.8", "r": "1"}}
-                  - {draw: circle-4, geometry: {"cx": "308.4", "cy": "580.8", "r": "1"}}
-                  - {draw: circle-4, geometry: {"cx": "312", "cy": "580.8", "r": "1"}}
-                  - {draw: rectangle-2, geometry: {"x": "317.3", "y": "579.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
-                  - {draw: rectangle-2, geometry: {"x": "327.1", "y": "579.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
-                  - {draw: rectangle-2, geometry: {"x": "334.2", "y": "579.9", "width": "5.3", "height": "1.7", "rx": "0.4"}}
-                  - {draw: circle-4, geometry: {"cx": "342.2", "cy": "580.8", "r": "1"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-runway", "data-runway": "25"}
-            children:
-              - {draw: area-15, geometry: {"points": "248.6,508.0 204.6,521.5 203.4,517.5 247.4,504.0"}}
-              - {draw: area-3, geometry: {"points": "206,505 207.2,508.2 210.5,508.2 207.8,510.2 208.8,513.4 206,511.5 203.2,513.4 204.2,510.2 201.5,508.2 204.8,508.2"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "LBU"}
-            children:
-              - {draw: text-46, geometry: {"x": "369", "y": "224", "font-size": "9.5"}, text: "(IAF)"}
-              - {draw: text-2, geometry: {"x": "371", "y": "226", "font-size": "14"}, text: "LBU"}
-              - {draw: text-17, geometry: {"x": "369", "y": "239", "font-size": "12"}, text: "5000′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "DS518"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "441", "y": "267"}}
-              - {draw: text-23, geometry: {"x": "446", "y": "252", "font-size": "12"}, text: "DS518"}
-              - {draw: text-8, geometry: {"x": "446", "y": "264.5", "font-size": "11.5"}, text: "5000′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "DS511"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "515", "y": "324"}}
-              - {draw: text-23, geometry: {"x": "522", "y": "317", "font-size": "12"}, text: "DS511"}
-              - {draw: text-8, geometry: {"x": "522", "y": "329.5", "font-size": "11.5"}, text: "4000′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "DS512"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "541", "y": "416"}}
-              - {draw: text-17, geometry: {"x": "554", "y": "429", "font-size": "9.5"}, text: "(IF)"}
-              - {draw: text-11, geometry: {"x": "554", "y": "442.5", "font-size": "12"}, text: "DS512"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "UNSER"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "449", "y": "444"}}
-              - {draw: text-4, geometry: {"x": "460", "y": "468", "font-size": "13.5"}, text: "UNSER"}
-              - {draw: text-17, geometry: {"x": "460", "y": "481", "font-size": "12"}, text: "4000′"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint jeppesen-chart-waypoint-flyover", "data-ident": "RW25"}
-            children:
-              - {draw: circle-34, geometry: {"cx": "248", "cy": "506", "r": "9.5"}}
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "248", "y": "506", "transform": "translate(248,506) scale(.92) translate(-248,-506)"}}
-              - {draw: text-4, geometry: {"x": "216", "y": "499.5", "font-size": "14.5"}, text: "RW25"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint jeppesen-chart-waypoint-flyover", "data-ident": "DS050"}
-            children:
-              - {draw: circle-34, geometry: {"cx": "133", "cy": "541", "r": "9.5"}}
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "133", "y": "541", "transform": "translate(133,541) scale(.92) translate(-133,-541)"}}
-              - {draw: text-11, geometry: {"x": "133", "y": "565.5", "font-size": "12.5"}, text: "DS050"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "DS054"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-wp", "x": "38", "y": "405"}}
-              - {draw: area-3, geometry: {"points": "27,369 36,396 31,369"}}
-              - {draw: text-11, geometry: {"x": "40", "y": "363", "font-size": "12.5"}, text: "DS054"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-dme-altitude-table"}
-    children:
-      - {draw: curve-58, geometry: {"d": "M18,643.9H586.5M18,674.1H586.5"}}
-      - {draw: curve-34, geometry: {"d": "M18,658.9H586.5M88.8,643.9V674.1M160,643.9V674.1M231.1,643.9V674.1M302.3,643.9V674.1M373.2,643.9V674.1M444.3,643.9V674.1M515.5,643.9V674.1"}}
-      - draw: group-27
-        geometry: {"font-size": "11.2"}
-        children:
-          - {draw: text-8, geometry: {"x": "53.4", "y": "654.8", "font-size": "9.5"}, text: "DIST to RW25"}
-          - {draw: text-8, geometry: {"x": "53.4", "y": "669.8", "font-size": "9.5"}, text: "ALTITUDE"}
-          - {draw: text-8, geometry: {"x": "124.4", "y": "655"}, text: "2.0"}
-          - {draw: text-8, geometry: {"x": "124.4", "y": "670"}, text: "1870′"}
-          - {draw: text-8, geometry: {"x": "195.6", "y": "655"}, text: "3.0"}
-          - {draw: text-8, geometry: {"x": "195.6", "y": "670"}, text: "2190′"}
-          - {draw: text-8, geometry: {"x": "266.7", "y": "655"}, text: "4.0"}
-          - {draw: text-8, geometry: {"x": "266.7", "y": "670"}, text: "2510′"}
-          - {draw: text-8, geometry: {"x": "337.8", "y": "655"}, text: "5.0"}
-          - {draw: text-8, geometry: {"x": "337.8", "y": "670"}, text: "2830′"}
-          - {draw: text-8, geometry: {"x": "408.8", "y": "655"}, text: "6.0"}
-          - {draw: text-8, geometry: {"x": "408.8", "y": "670"}, text: "3150′"}
-          - {draw: text-8, geometry: {"x": "479.9", "y": "655"}, text: "7.0"}
-          - {draw: text-8, geometry: {"x": "479.9", "y": "670"}, text: "3460′"}
-          - {draw: text-8, geometry: {"x": "551", "y": "655"}, text: "8.0"}
-          - {draw: text-8, geometry: {"x": "551", "y": "670"}, text: "3780′"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-profile-view"}
-    children:
-      - {draw: line-34, geometry: {"x1": "18", "y1": "794.8", "x2": "586.5", "y2": "794.8"}}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-profile-ground"}
-        children:
-          - {draw: line-33, geometry: {"x1": "18", "y1": "785.1", "x2": "586.5", "y2": "785.1"}}
-          - {draw: rectangle-3, geometry: {"x": "142", "y": "785.1", "width": "44.5", "height": "4.4", "class": "jeppesen-chart-profile-runway"}}
-          - {draw: text-34, geometry: {"x": "148", "y": "781", "font-size": "11"}, text: "Rwy 1181′"}
-          - draw: group-27
-            geometry: {"class": "jeppesen-chart-profile-distance", "font-size": "11"}
-            children:
-              - {draw: text-8, geometry: {"x": "266", "y": "781.5"}, text: "4.0"}
-              - {draw: text-8, geometry: {"x": "415", "y": "781.5"}, text: "4.7"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-profile-fix", "data-ident": "4.0 NM to RW25"}
-        children:
-          - {draw: dashed-line-13, geometry: {"x1": "335", "y1": "713", "x2": "335", "y2": "785.1", "class": "jeppesen-chart-profile-fix-lines"}}
-          - {draw: text-4, geometry: {"x": "335", "y": "697", "font-size": "14"}, text: "4.0 NM"}
-          - {draw: text-17, geometry: {"x": "335", "y": "709", "font-size": "10.8"}, text: "to RW25"}
-          - {draw: text-23, geometry: {"x": "340", "y": "757.5", "font-size": "14.5"}, text: "2510′"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-profile-fix", "data-ident": "RW25"}
-        children:
-          - {draw: area-16, geometry: {"points": "183.5,711 189.5,711 187.4,752 185.6,752"}}
-          - {draw: line-3, geometry: {"x1": "186.5", "y1": "768", "x2": "186.5", "y2": "785.1"}}
-          - {draw: text-4, geometry: {"x": "186.5", "y": "704", "font-size": "15"}, text: "RW25"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-map-symbol", "transform": "translate(186.5,760)"}
-            children:
-              - {draw: text-4, geometry: {"y": "4.5", "font-size": "14"}, text: "M"}
-          - {draw: text-11, geometry: {"x": "142", "y": "761", "font-size": "11", "class": "jeppesen-chart-profile-annotation"}, text: "TCH 50′"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-profile-fix", "data-ident": "UNSER"}
-        children:
-          - {draw: area-16, geometry: {"points": "483.8,696 490.2,696 487.3,785.1 486.7,785.1"}}
-          - {draw: text-4, geometry: {"x": "487", "y": "690", "font-size": "15.5"}, text: "UNSER"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-faf-maltese-cross", "data-fix": "UNSER", "transform": "translate(487,708)"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-mc"}}
-          - {draw: text-2, geometry: {"x": "497", "y": "713.5", "font-size": "15.5"}, text: "4000′"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-profile-path"}
-        children:
-          - {draw: line-39, geometry: {"x1": "480", "y1": "709.7", "x2": "465", "y2": "713.3"}}
-          - {draw: text-4, geometry: {"x": "447", "y": "720", "transform": "rotate(-13.5 447 720)", "font-size": "16"}, text: "252°"}
-          - {draw: line-27, geometry: {"x1": "427", "y1": "722.4", "x2": "411", "y2": "726.2", "marker-end": "url(#arr-s)"}}
-          - {draw: line-39, geometry: {"x1": "408", "y1": "727.0", "x2": "270", "y2": "760.0"}}
-          - {draw: text-11, geometry: {"x": "387", "y": "725", "transform": "rotate(-13.5 387 725)", "font-size": "11.2"}, text: "3.00°"}
-          - {draw: curve-69, geometry: {"d": "M270,760 Q266,760.5 262,757.5 L252,749.5"}}
-          - {draw: area-3, geometry: {"points": "248,746.5 261,752 256,754 256,758.5"}}
-          - {draw: dashed-line-14, geometry: {"x1": "268", "y1": "760.5", "x2": "186.5", "y2": "780.2"}}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-lower-strip"}
-    children:
-      - {draw: line-12, geometry: {"x1": "18", "y1": "848.6", "x2": "586.5", "y2": "848.6"}}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-descent-table"}
-        children:
-          - {draw: curve-34, geometry: {"d": "M18,808.5H307.8M18,821.4H307.8M18,834.4H307.8M127.9,794.8V848.6M157.9,794.8V848.6M188,794.8V848.6M217.7,794.8V848.6M247.8,794.8V848.6M277.8,794.8V848.6M307.8,794.8V848.6"}}
-          - {draw: text-8, geometry: {"x": "22.5", "y": "805", "font-size": "10"}, text: "Gnd speed-Kts"}
-          - {draw: text-8, geometry: {"x": "22.5", "y": "818", "font-size": "9.8"}, text: "Descent Angle"}
-          - {draw: text-30, geometry: {"x": "125", "y": "818", "font-size": "10.8"}, text: "3.00°"}
-          - {draw: text-8, geometry: {"x": "22.5", "y": "844.5", "font-size": "10"}, text: "MAP at RW25"}
-          - draw: group-3
-            geometry: {"font-size": "10.5"}
-            children:
-              - {draw: text-8, geometry: {"x": "142.9", "y": "805"}, text: "70"}
-              - {draw: text-8, geometry: {"x": "142.9", "y": "818"}, text: "372"}
-              - {draw: text-8, geometry: {"x": "173", "y": "805"}, text: "90"}
-              - {draw: text-8, geometry: {"x": "173", "y": "818"}, text: "478"}
-              - {draw: text-8, geometry: {"x": "202.9", "y": "805"}, text: "100"}
-              - {draw: text-8, geometry: {"x": "202.9", "y": "818"}, text: "531"}
-              - {draw: text-8, geometry: {"x": "232.8", "y": "805"}, text: "120"}
-              - {draw: text-8, geometry: {"x": "232.8", "y": "818"}, text: "637"}
-              - {draw: text-8, geometry: {"x": "262.8", "y": "805"}, text: "140"}
-              - {draw: text-8, geometry: {"x": "262.8", "y": "818"}, text: "743"}
-              - {draw: text-8, geometry: {"x": "292.8", "y": "805"}, text: "160"}
-              - {draw: text-8, geometry: {"x": "292.8", "y": "818"}, text: "849"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-lighting-diagram"}
-        children:
-          - {draw: line-25, geometry: {"x1": "367.9", "y1": "794.8", "x2": "367.9", "y2": "848.6"}}
-          - {draw: line-33, geometry: {"x1": "425.4", "y1": "794.8", "x2": "425.4", "y2": "848.6"}}
-          - {draw: text-16, geometry: {"x": "396.6", "y": "804", "font-size": "9.8"}, text: "ALSF-II"}
-          - {draw: text-16, geometry: {"x": "379.5", "y": "822", "font-size": "8.4"}, text: "REIL"}
-          - {draw: text-16, geometry: {"x": "379.5", "y": "832", "font-size": "8.4"}, text: "PAPI"}
-          - draw: group-7
-            geometry: {"class": "jeppesen-chart-approach-lights", "transform": "translate(367.9778 795.8) scale(0.6111 0.6667)"}
-            children:
-              - {draw: rectangle-2, geometry: {"x": "38", "y": "15", "width": "18", "height": "6.3"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "23.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "23.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "23.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "25.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "25.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "25.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "27.5", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "27.5", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "27.5", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "29.75", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "29.75", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "29.75", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "32.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "32.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "32.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "34.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "34.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "34.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "37.0", "y": "34.25", "width": "4.0", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "53.0", "y": "34.25", "width": "4.0", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "36.5", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "36.5", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "36.5", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "38.75", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "38.75", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "38.75", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "41.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "41.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "41.0", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "43.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "38.1", "y": "43.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "52.1", "y": "43.25", "width": "3.8", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "45.5", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "47.75", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "50.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "52.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "54.5", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "56.75", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "59.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "61.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "63.5", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "65.75", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "68.0", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "70.25", "width": "3.7", "height": "1.1"}}
-              - {draw: rectangle-2, geometry: {"x": "45.15", "y": "72.5", "width": "3.7", "height": "1.1"}}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-missed-apch-icons"}
-        children:
-          - {draw: line-33, geometry: {"x1": "478.9", "y1": "794.8", "x2": "478.9", "y2": "848.6"}}
-          - {draw: text-2, geometry: {"x": "452.2", "y": "814.5", "font-size": "15"}, text: "252°"}
-          - {draw: line-10, geometry: {"x1": "452.2", "y1": "844.5", "x2": "452.2", "y2": "831"}}
-          - {draw: area-3, geometry: {"points": "452.2,822 448.6,834 455.8,834"}}
-          - {draw: missed-track-9, geometry: {"d": "M532.7,797V820M532.7,843V848"}}
-          - {draw: text-2, geometry: {"x": "505.5", "y": "814.5", "font-size": "14.5"}, text: "DS050"}
-          - {draw: text-2, geometry: {"x": "560.5", "y": "814.5", "font-size": "14.5"}, text: "5000′"}
-          - {draw: text-23, geometry: {"x": "532.7", "y": "830.5", "font-size": "10.8"}, text: "whichever"}
-          - {draw: text-23, geometry: {"x": "532.7", "y": "841.5", "font-size": "10.8"}, text: "is later"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-minimums jeppesen-chart-minimums-rnp"}
-    children:
-      - {draw: rectangle-3, geometry: {"x": "18", "y": "848.6", "width": "59.5", "height": "13.5"}}
-      - {draw: text-5, geometry: {"x": "47.8", "y": "859", "font-size": "10.2", "letter-spacing": ".4"}, text: "Standard"}
-      - {draw: text-4, geometry: {"x": "311.1", "y": "859.5", "font-size": "11.2", "letter-spacing": ".3"}, text: "STRAIGHT-IN LANDING RWY 25"}
-      - {draw: line-25, geometry: {"x1": "311.1", "y1": "870", "x2": "311.1", "y2": "999"}}
-      - {draw: line-34, geometry: {"x1": "18", "y1": "915.9", "x2": "586.5", "y2": "915.9"}}
-      - {draw: curve-29, geometry: {"d": "M34.8,903.7H586.5M18,937H34.8M18,957.1H34.8M18,977.6H34.8M173.1,957.1H311.1M311.1,977.6H449.4M449.4,957.1H586.5M449.4,977.6H586.5M34.8,915.9V999M173.1,903.7V999M449.4,903.7V999"}}
-      - draw: group-21
-        geometry: {"font-size": "11.5", "class": "jeppesen-chart-minimums-cat"}
-        children:
-          - {draw: text-8, geometry: {"x": "26.4", "y": "930.5"}, text: "A"}
-          - {draw: text-8, geometry: {"x": "26.4", "y": "951.2"}, text: "B"}
-          - {draw: text-8, geometry: {"x": "26.4", "y": "971.5"}, text: "C"}
-          - {draw: text-8, geometry: {"x": "26.4", "y": "992.2"}, text: "D"}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-minimums-lnav-vnav"}
-        children:
-          - {draw: text-2, geometry: {"x": "173.1", "y": "871.5", "font-size": "11.5"}, text: "LNAV/VNAV"}
-          - draw: text-8
-            geometry: {"x": "173.1", "y": "898.5"}
-            children:
-              - {draw: text-span-3, geometry: {"font-size": "9.8"}, text: "DA(H) "}
-              - {draw: text-span-2, geometry: {"font-size": "15.5"}, text: "1590′"}
-              - {draw: text-span-3, geometry: {"font-size": "10.5"}, text: "(409′)"}
-          - {draw: text-8, geometry: {"x": "242.1", "y": "913.2", "font-size": "9.8"}, text: "ALS out"}
-          - draw: group-45
-            geometry: {"font-size": "11"}
-            children:
-              - {draw: text-8, geometry: {"x": "104", "y": "961"}, text: "RVR 1200m"}
-              - {draw: text-8, geometry: {"x": "242.1", "y": "940.5"}, text: "RVR 1500m"}
-              - {draw: text-8, geometry: {"x": "242.1", "y": "982"}, text: "RVR 1900m"}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-minimums-lnav"}
-        children:
-          - {draw: text-2, geometry: {"x": "449.4", "y": "871.5", "font-size": "11.5"}, text: "LNAV"}
-          - {draw: text-8, geometry: {"x": "376", "y": "892.5", "font-size": "9.8"}, text: "DA(H)"}
-          - {draw: text-30, geometry: {"x": "424", "y": "885.5", "font-size": "10.8"}, text: "ABC:"}
-          - draw: text-47
-            geometry: {"x": "427", "y": "885.5"}
-            children:
-              - {draw: text-span-2, geometry: {"font-size": "15.5"}, text: "1590′"}
-              - {draw: text-span-3, geometry: {"font-size": "10.5"}, text: "(409′)"}
-          - {draw: text-30, geometry: {"x": "424", "y": "900", "font-size": "10.8"}, text: "D:"}
-          - draw: text-47
-            geometry: {"x": "427", "y": "900"}
-            children:
-              - {draw: text-span-2, geometry: {"font-size": "15.5"}, text: "1620′"}
-              - {draw: text-span-3, geometry: {"font-size": "10.5"}, text: "(439′)"}
-          - {draw: text-8, geometry: {"x": "518", "y": "913.2", "font-size": "9.8"}, text: "ALS out"}
-          - draw: group-45
-            geometry: {"font-size": "11"}
-            children:
-              - {draw: text-8, geometry: {"x": "380.2", "y": "950.5"}, text: "RVR 1200m"}
-              - {draw: text-8, geometry: {"x": "380.2", "y": "991.8"}, text: "RVR 1300m"}
-              - {draw: text-8, geometry: {"x": "518", "y": "940.5"}, text: "RVR 1500m"}
-              - {draw: text-8, geometry: {"x": "518", "y": "971"}, text: "RVR 1900m"}
-              - {draw: text-8, geometry: {"x": "518", "y": "991.8"}, text: "RVR 2000m"}
-  - draw: group-23
-    geometry: {"class": "jeppesen-chart-footer", "font-size": "8.8"}
-    children:
-      - {draw: text-8, geometry: {"x": "18", "y": "1011.5"}, text: "NOT FOR NAVIGATIONAL USE."}
-      - {draw: text-46, geometry: {"x": "586.5", "y": "1011.5"}, text: "© JEPPESEN, 2000, 2016. ALL RIGHTS RESERVED."}
+type: approach
+id: "AVCK"
+airport: "EDDS"
+index: "12-2"
+canvas: [600, 1016]
+
+projection:
+  origin: N48.6666667 E9.3333333
+  at: [335, 543]
+  east: [1450, 0]
+  north: [0, -1450]
+
+fixes:
+  LBU: {at: N48.8519463 E9.0985605, type: "rnav"}
+  4.0 NM to RW25: {at: N48.7118390 E9.3385592, type: "intersection"}
+  DS518: {at: N48.8569583 E9.4444422, type: "rnav"}
+  DS511: {at: N48.8175478 E9.5218608, type: "rnav"}
+  DS512: {at: N48.7540523 E9.5488203, type: "rnav"}
+  UNSER: {at: N48.7348811 E9.4525379, type: "rnav"}
+  RW25: {at: N48.6921482 E9.2424386, type: "rnav"}
+  DS050: {at: N48.6678534 E9.1223920, type: "rnav"}
+  DS054: {at: N48.7614220 E9.0226095, type: "rnav"}
+
+stations:
+  STG: {at: N48.6949167 E9.2560164, type: "vor"}
+
+windows:
+  plan-clip: [[[18.0, 213.6], [586.5, 213.6], [586.5, 643.9], [18.0, 643.9], [18.0, 213.6]]]
+
+frame:
+  - {at: [0.0, 0.0], extent: [600.0, 1016.0], surface: "paper"}
+  - {at: [18.0, 50.5], extent: [568.5, 948.5], boundary: "ink", weight: 1.8}
+  - {at: [13.0, 126.0], angle: -90.0, text: "BRIEFING STRIP™", align: "middle", bold: true, size: 8.2, tracking: 0.4}
+  - {at: [12.5, 958.0], angle: -90.0, text: "PANS OPS", align: "middle", bold: true, size: 10.2, tracking: 0.8}
+
+header:
+  - {at: [18.0, 30.0], text: "EDDS/STR", bold: true, size: 18.5, fit: 0.82, tracking: 0.2}
+  - {at: [18.0, 46.0], text: "STUTTGART", size: 13.5, fit: 0.82, tracking: 0.3}
+  - {at: [132.0, 31.0], text: "GSPRM", bold: true, size: 13.8, tracking: 0.3}
+  - {via: [[237.0, 13.0], [265.0, 13.0], [257.0, 22.2], [251.5, 17.0], [243.8, 17.0]], closed: true, surface: "ink"}
+  - {via: [[244.8, 18.6], [254.0, 18.6], [256.2, 21.0], [249.0, 21.0]], closed: true, surface: "paper"}
+  - {at: [267.0, 22.2], text: "JEPPESEN", bold: true, size: 13.0, tracking: 0.9}
+  - {at: [223.0, 41.0], text: "18 AUG 17", size: 10.0, tracking: 0.2}
+  - {via: [[279.0, 26.0], [308.0, 26.0], [310.817, 26.405], [313.406, 27.587], [315.557, 29.451], [317.096, 31.846],
+      [317.898, 34.577], [317.898, 37.423], [317.096, 40.154], [315.557, 42.549], [313.406, 44.413], [310.817, 45.595], [308.0, 46.0],
+      [279.0, 46.0]], closed: true, surface: "ink"}
+  - {via: [[291.5, 27.2], [308.0, 27.2], [310.719, 27.631], [313.173, 28.881], [315.119, 30.827], [316.369, 33.281], [316.8, 36.0],
+      [316.369, 38.719], [315.119, 41.173], [313.173, 43.119], [310.719, 44.369], [308.0, 44.8], [291.5, 44.8], [288.781, 44.369],
+      [286.327, 43.119], [284.381, 41.173], [283.131, 38.719], [282.7, 36.0], [283.131, 33.281], [284.381, 30.827], [286.327, 28.881],
+      [288.781, 27.631], [291.5, 27.2]], closed: true, surface: "paper"}
+  - {at: [300.2, 40.6], text: "12-2", align: "middle", bold: true, size: 13.5, fit: 0.82}
+  - {at: [586.5, 27.0], text: "STUTTGART, GERMANY", align: "end", bold: true, size: 17.5, fit: 0.82, tracking: 0.2}
+  - {at: [586.5, 45.5], text: "RNP Rwy 25", align: "end", bold: true, size: 18.2, fit: 0.82, tracking: 0.15}
+
+briefing:
+  - {outlines: [[[18.0, 89.2], [586.5, 89.2]], [[18.0, 137.4], [484.4, 137.4]], [[18.0, 195.8], [484.4, 195.8]], [[484.4, 89.2],
+      [484.4, 213.6]], [[121.4, 50.5], [121.4, 89.2]], [[241.5, 50.5], [241.5, 89.2]], [[363.3, 50.5], [363.3, 89.2]], [[482.4, 50.5],
+      [482.4, 89.2]], [[106.2, 89.2], [106.2, 137.4]], [[199.6, 89.2], [199.6, 137.4]], [[292.9, 89.2], [292.9, 137.4]],
+      [[386.3, 89.2], [386.3, 137.4]]]}
+  - {via: [[18.0, 213.6], [586.5, 213.6]], weight: 1.8}
+  - commRow:
+      details:
+        - commBox:
+            service: "D-ATIS"
+            details:
+              - {at: [69.7, 63.5], text: "*D-ATIS", align: "middle", bold: true, size: 9.5}
+              - {at: [69.7, 83.5], frequency: "126.125", align: "middle", bold: true, size: 15.5, fit: 0.82}
+        - commBox:
+            service: "Langen Radar"
+            details:
+              - {at: [181.5, 63.5], text: "LANGEN Radar (APP)", align: "middle", bold: true, size: 9.3}
+              - {at: [152.5, 83.5], frequency: "125.050", align: "middle", bold: true, size: 15.5, fit: 0.82}
+              - {at: [215.5, 83.5], frequency: "119.2", align: "middle", bold: true, size: 15.5, fit: 0.82}
+        - commBox:
+            service: "Stuttgart Director"
+            details:
+              - {at: [302.4, 63.5], text: "*STUTTGART Director (APP)", align: "middle", bold: true, size: 8.6, fit: 0.82}
+              - {at: [302.4, 83.5], frequency: "119.850", align: "middle", bold: true, size: 15.5, fit: 0.82}
+        - commBox:
+            service: "Stuttgart Tower"
+            details:
+              - {at: [422.8, 63.5], text: "STUTTGART Tower", align: "middle", bold: true, size: 9.3}
+              - {at: [389.0, 83.5], frequency: "118.8", align: "middle", bold: true, size: 15.5, fit: 0.82}
+              - {at: [451.5, 83.5], frequency: "119.050", align: "middle", bold: true, size: 15.5, fit: 0.82}
+        - {radio: {service: "Ground", frequency: "118.6", at: [534.5, 63.5], spacing: 20.0, sizes: [9.5, 15.5]}}
+  - briefingCell:
+      param: "RNAV"
+      details:
+        - {at: [62.1, 118.5], align: "middle", size: 11.5, field: "param"}
+  - briefingCell:
+      param: "FinalApchCrs"
+      details:
+        - {at: [152.9, 102.5], text: "Final", align: "middle", size: 10.5}
+        - {at: [152.9, 115.0], text: "Apch Crs", align: "middle", size: 10.5}
+        - {at: [152.9, 132.0], bearing: "252°", align: "middle", bold: true, size: 15.5}
+  - briefingCell:
+      param: "MinimumAlt"
+      details:
+        - {at: [246.2, 102.5], text: "Minimum Alt", align: "middle", size: 10.5}
+        - {at: [246.2, 115.5], text: "UNSER", align: "middle", bold: true, size: 11.2}
+        - {at: [246.2, 132.0], text: "4000′(2819′)", align: "middle", size: 10.0}
+  - briefingCell:
+      param: "DA"
+      details:
+        - {at: [339.6, 102.5], text: "LNAV/VNAV", align: "middle", size: 10.5}
+        - {at: [339.6, 115.0], text: "DA(H)", align: "middle", size: 10.5}
+        - {at: [339.6, 132.0], text: "1590′(409′)", align: "middle", size: 10.0}
+  - briefingCell:
+      param: "Elevation"
+      details:
+        - {at: [390.0, 107.5], text: "Apt Elev", size: 10.5}
+        - {at: [476.0, 107.5], elevation: "1276′", align: "end", bold: true, size: 11.2}
+        - {at: [412.0, 131.0], text: "Rwy", size: 10.5}
+        - {at: [476.0, 131.0], elevation: "1181′", align: "end", bold: true, size: 11.2}
+  - missedApchText:
+      details:
+        - {at: [23.0, 153.5], text: "MISSED APCH: Climb on course 252° to 5000′. When crossing DS050", size: 13.8}
+        - {at: [23.0, 171.5], text: "or 5000′, whichever is later, turn RIGHT direct to DS054, then", size: 13.8}
+        - {at: [23.0, 189.5], text: "turn RIGHT onto 053° to LBU.", size: 13.8}
+  - msa:
+      center: "ARP"
+      details:
+        - {at: [535.5, 139.5], radius: 46.8, surface: "paper", boundary: "ink", weight: 1.1}
+        - {at: [535.5, 143.5], elevation: "4600′", align: "middle", bold: true, size: 12.5}
+        - {at: [535.5, 198.5], text: "MSA", align: "middle", bold: true, size: 10.8}
+        - {at: [535.5, 210.5], text: "ARP", align: "middle", bold: true, size: 10.8}
+  - {at: [23.0, 208.5], text: "Alt Set: hPa (IN on req)", size: 10.2}
+  - {at: [163.0, 208.5], text: "Rwy Elev: 43 hPa", size: 10.2}
+  - {at: [268.0, 208.5], text: "Trans level: By ATC", size: 10.2}
+  - {at: [401.0, 208.5], text: "Trans alt: 5000′", size: 10.2}
+
+plan:
+  - scale:
+      details:
+        - {at: [10.5, 307.0], angle: -90.0, value: "10", align: "middle", size: 8.2}
+        - {at: [10.5, 430.0], angle: -90.0, value: "5", align: "middle", size: 8.2}
+        - {at: [10.5, 553.0], angle: -90.0, value: "0", align: "middle", size: 8.2}
+        - {at: [10.5, 676.0], angle: -90.0, value: "5", align: "middle", size: 8.2}
+        - {at: [10.5, 710.0], angle: -90.0, text: "1 in=5 NM", align: "middle", size: 8.2}
+  - {outlines: [[N48.8289344 E8.9960014, N48.8289495 E9.0012394], [N48.7441077 E8.9965701, N48.7441228 E9.0017993],
+      [N48.6592809 E8.9971369, N48.6592960 E9.0023572], [N48.5744541 E8.9977017, N48.5744692 E9.0029133], [N48.6423186 E8.9982937,
+      N48.6423306 E9.0024686], [N48.6253532 E8.9984064, N48.6253653 E9.0025799], [N48.6083879 E8.9985190, N48.6083999 E9.0026911],
+      [N48.5914225 E8.9986316, N48.5914345 E9.0028023]], weight: 0.95}
+  - grid:
+      window: "plan-clip"
+      details:
+        - {outlines: [[N48.8337771 E9.0012075, N48.8337920 E9.0064460], [N48.8339652 E9.5915959, N48.8339534 E9.5968344],
+            [N48.6661925 E9.0023119, N48.6662073 E9.0075330], [N48.6663799 E9.5907370, N48.6663682 E9.5959582], [N48.8938391 E9.3328088,
+            N48.8901149 E9.3328089], [N48.8937200 E9.4995943, N48.8899959 E9.4995820], [N48.6010295 E9.1669939, N48.5969606 E9.1670073],
+            [N48.6011494 E9.3328119, N48.5970805 E9.3328119], [N48.6010310 E9.4986299, N48.5969621 E9.4986166]], weight: 0.9}
+        - {at: N48.8306944 E9.0085615, coordinate: "48-50", size: 10.0}
+        - {at: N48.6637994 E9.0096370, coordinate: "48-40", size: 10.0}
+        - {at: N48.6024088 E9.1669893, coordinate: "09-10", align: "middle", size: 10.0}
+        - {at: N48.6025287 E9.3328119, coordinate: "09-20", align: "middle", size: 10.0}
+        - {at: N48.6024103 E9.4986344, coordinate: "09-30", align: "middle", size: 10.0}
+  - {window: "plan-clip", at: N48.8933627 E9.0008130, extent: [130.0, 81.0], surface: "paper"}
+  - {window: "plan-clip", via: [N48.8936733 E9.1371770, N48.8378114 E9.1373952, N48.8375012 E9.0011828], weight: 1.6}
+  - {window: "plan-clip", at: N48.8844841 E9.0071645, text: "MISSED APCH FIX", size: 10.0}
+  - {window: "plan-clip", at: N48.8663110 E9.0460734, text: "MHA 5000", align: "middle", size: 10.5}
+  - {window: "plan-clip", at: N48.8573455 E9.0461247, text: "(6000 by ATC)", align: "middle", size: 10.5}
+  - holding:
+      fix: "LBU"
+      window: "plan-clip"
+      details:
+        - {outlines: [[{ref: "LBU", offset: [0.0, -8.0]}, N48.8636703 E9.0985056], [N48.8650863 E9.1173697, N48.8775001 E9.1173163,
+            N48.8794172 E9.1168461, N48.8811450 E9.1154980, N48.8825142 E9.1134039, N48.8833908 E9.1107689, N48.8836890 E9.1078508,
+            N48.8833795 E9.1049354, N48.8824926 E9.1023083, N48.8811153 E9.1002266, N48.8793823 E9.0988940, N48.8774634 E9.0984411,
+            N48.8691876 E9.0984798]], weight: 1.25}
+        - {via: [N48.8519463 E9.0985605, N48.8500292 E9.0990311, N48.8483016 E9.1003789, N48.8469326 E9.1024719, N48.8460562 E9.1051052,
+            N48.8457581 E9.1080211, N48.8460675 E9.1109343, N48.8469541 E9.1135597, N48.8483312 E9.1156404, N48.8500640 E9.1169726,
+            N48.8519829 E9.1174260, N48.8609484 E9.1173875], weight: 1.25}
+        - {via: [N48.8643600 E9.0985024, N48.8726303 E9.0957375, N48.8726413 E9.1011898], closed: true, surface: "ink"}
+        - {via: [N48.8643967 E9.1173726, N48.8561157 E9.1146830, N48.8561259 E9.1201335], closed: true, surface: "ink"}
+        - {at: N48.8698566 E9.0885162, angle: 90.0, bearing: "177°", align: "middle", bold: true, size: 10.2}
+        - {at: N48.8595853 E9.1263035, angle: 90.0, bearing: "357°", align: "middle", bold: true, size: 10.2}
+        - waypoint:
+            ref: "LBU"
+            details:
+              - {at: "LBU", nav: "LBU"}
+        - {at: {ref: "LBU", offset: [-12.0, 4.5]}, ident: "LBU", align: "end", bold: true, size: 12.0}
+  - {window: "plan-clip", at: N48.8424559 E9.2033945, extent: [223.0, 53.0], surface: "paper", boundary: "ink", weight: 1.0}
+  - {window: "plan-clip", at: N48.8338399 E9.2076076, text: "CAUTION: Turbulence must be expected", size: 9.8}
+  - {window: "plan-clip", at: N48.8255640 E9.2076283, text: "during moderate weather condition, wind", size: 9.8}
+  - {window: "plan-clip", at: N48.8172882 E9.2076491, text: "6 KT or less, on extended RCL (D4.6 STG)", size: 9.8}
+  - {window: "plan-clip", at: N48.8090123 E9.2076698, text: "over power plant cooling tower.", size: 9.8}
+  - noteBox:
+      window: "plan-clip"
+      details:
+        - {at: N48.6707555 E9.4398543, extent: [84.0, 42.0], surface: "paper", boundary: "ink", weight: 1.0}
+        - {at: N48.6617412 E9.4836890, text: "Baro-VNAV", align: "middle", size: 10.0}
+        - {at: N48.6531206 E9.4836633, text: "not authorized", align: "middle", size: 10.0}
+        - {at: N48.6444999 E9.4836376, text: "below -15° C.", align: "middle", size: 10.0}
+  - {spot: {at: N48.8473229 E9.4213649, feet: "1723′", caption: N48.8480164 E9.4161261, size: 10.0}}
+  - {spot: {at: N48.7811469 E9.3092612, feet: "1707′", caption: N48.7832165 E9.3124002, size: 10.0}}
+  - {spot: {at: N48.7747609 E9.5384442, feet: "1707′", caption: N48.7644288 E9.5310782, size: 10.0}}
+  - {spot: {at: N48.7836218 E9.0758527, feet: "1690′", caption: N48.7743138 E9.0769469, size: 10.0}}
+  - {spot: {at: N48.7630404 E9.1303627, feet: "1677′", caption: N48.7664737 E9.1219784, size: 10.0}}
+  - {spot: {at: N48.7530971 E9.0048782, feet: "1697′", caption: N48.7434421 E9.0049413, size: 10.0}}
+  - {spot: {at: N48.5980292 E9.0444721, feet: "1687′", caption: N48.6021697 E9.0454913, size: 10.0}}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.7284566 E9.0792715, symbol: "unlit"}
+        - {at: N48.7332910 E9.0823840, elevation: "1976′", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.6782257 E9.1380158, symbol: "unlit"}
+        - {at: N48.6871912 E9.1379810, elevation: "1727′", align: "middle", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.7527835 E9.1889817, symbol: "tower"}
+        - {at: N48.7617410 E9.1826787, elevation: "2297′", align: "end", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.7432070 E9.3845788, symbol: "tower"}
+        - {at: N48.7528608 E9.3877268, elevation: "1972′", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.6835690 E9.0533830, symbol: "tower"}
+        - {at: N48.6911424 E9.0481171, elevation: "1887′", align: "end", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.6355631 E9.2070584, symbol: "tower"}
+        - {at: N48.6417745 E9.2112177, elevation: "1676′", size: 9.5}
+  - obstacles:
+      window: "plan-clip"
+      details:
+        - {at: N48.6182364 E9.1445075, symbol: "tower"}
+        - {at: N48.6251430 E9.1507419, elevation: "2117′", size: 9.5}
+  - highestElevation:
+      window: "plan-clip"
+      details:
+        - {at: N48.6112159 E9.5868048, symbol: "spot"}
+        - {at: N48.6084686 E9.5815758, elevation: "2608′", align: "end", size: 10.0}
+        - {at: N48.6237628 E9.5671894, angle: 10.0, symbol: "highest-arrow", scale: 0.88}
+  - routeSegment:
+      segment: "LBU-DS518"
+      window: "plan-clip"
+      dist: "5.3"
+      from: N48.8838932 E9.3920638
+      to: "DS518"
+      clearance: [0, 7.5]
+      weight: 1.8
+      details:
+        - {at: N48.8721489 E9.4235055, angle: 38.0, align: "middle", size: 10.2, field: "dist"}
+        - {at: N48.8645703 E9.4130083, angle: 38.0, value: "5000", align: "middle", size: 11.5}
+  - routeSegment:
+      segment: "DS518-DS511"
+      window: "plan-clip"
+      dist: "4.0"
+      course: "127"
+      from: "DS518"
+      to: N48.8338029 E9.4894427
+      clearance: [7.8, 0]
+      weight: 1.8
+      details:
+        - {via: [{ref: "DS511", offset: [-11.0, -8.0]}, {ref: "DS511", offset: [-6.0, -4.2]}], weight: 1.8}
+        - {at: N48.8445088 E9.4769007, angle: 38.0, align: "middle", size: 10.2, field: "dist"}
+        - {at: N48.8362443 E9.4674472, angle: 38.0, value: "4000", align: "middle", size: 11.5}
+        - {at: N48.8265470 E9.4998958, angle: 38.0, align: "middle", size: 12.0, field: "course"}
+  - routeSegment:
+      segment: "DS511-DS512"
+      window: "plan-clip"
+      dist: "4.0"
+      course: "162"
+      from: "DS511"
+      to: N48.7996038 E9.5296460
+      clearance: [9.3, 0]
+      weight: 1.8
+      details:
+        - {via: [N48.7788988 E9.5384611, {ref: "DS512", offset: [-2.0, -8.0]}], weight: 1.8}
+        - {via: [N48.7609536 E9.5462344, N48.7695857 E9.5399927, N48.7685408 E9.5457433], closed: true, surface: "ink"}
+        - {at: N48.7906116 E9.5447898, angle: 74.0, align: "middle", size: 10.2, field: "dist"}
+        - {at: N48.7885631 E9.5332666, angle: 74.0, align: "middle", size: 12.0, field: "course"}
+        - {at: N48.7865151 E9.5206977, angle: 74.0, value: "4000", align: "middle", size: 11.5}
+  - routeSegment:
+      segment: "DS512-UNSER"
+      window: "plan-clip"
+      dist: "4.0"
+      from: "DS512"
+      to: "UNSER"
+      clearance: [8.4, 12.6]
+      weight: 1.8
+      termination: "track"
+      details:
+        - {at: N48.7499878 E9.5048721, angle: -17.0, align: "middle", size: 10.2, field: "dist"}
+        - {at: N48.7382574 E9.5090151, angle: -17.0, value: "4000", align: "middle", size: 11.5}
+  - stations:
+      ref: "STG"
+      window: "plan-clip"
+      details:
+        - {at: "STG", radius: 19.0, surface: "paper", boundary: "ink", weight: 1.45}
+        - {via: [{ref: "STG", offset: [0.0, -12.5]}, {ref: "STG", offset: [0.863, -12.146]}, {ref: "STG", offset: [1.703, -11.833]},
+            {ref: "STG", offset: [2.52, -11.562]}, {ref: "STG", offset: [3.312, -11.332]}, {ref: "STG", offset: [4.082, -11.145]},
+            {ref: "STG", offset: [4.828, -10.998]}, {ref: "STG", offset: [5.551, -10.893]}, {ref: "STG", offset: [6.25, -10.83]},
+            {ref: "STG", offset: [6.704, -10.139]}, {ref: "STG", offset: [7.192, -9.483]}, {ref: "STG", offset: [7.714, -8.859]},
+            {ref: "STG", offset: [8.27, -8.27]}, {ref: "STG", offset: [8.859, -7.714]}, {ref: "STG", offset: [9.483, -7.192]},
+            {ref: "STG", offset: [10.139, -6.704]}, {ref: "STG", offset: [10.83, -6.25]}, {ref: "STG", offset: [10.893, -5.551]},
+            {ref: "STG", offset: [10.998, -4.828]}, {ref: "STG", offset: [11.145, -4.082]}, {ref: "STG", offset: [11.332, -3.312]},
+            {ref: "STG", offset: [11.562, -2.52]}, {ref: "STG", offset: [11.833, -1.703]}, {ref: "STG", offset: [12.146, -0.863]},
+            {ref: "STG", offset: [12.5, 0.0]}, {ref: "STG", offset: [12.146, 0.863]}, {ref: "STG", offset: [11.833, 1.703]},
+            {ref: "STG", offset: [11.562, 2.52]}, {ref: "STG", offset: [11.332, 3.312]}, {ref: "STG", offset: [11.145, 4.082]},
+            {ref: "STG", offset: [10.998, 4.828]}, {ref: "STG", offset: [10.893, 5.551]}, {ref: "STG", offset: [10.83, 6.25]},
+            {ref: "STG", offset: [10.139, 6.704]}, {ref: "STG", offset: [9.483, 7.192]}, {ref: "STG", offset: [8.859, 7.714]},
+            {ref: "STG", offset: [8.27, 8.27]}, {ref: "STG", offset: [7.714, 8.859]}, {ref: "STG", offset: [7.192, 9.483]},
+            {ref: "STG", offset: [6.704, 10.139]}, {ref: "STG", offset: [6.25, 10.83]}, {ref: "STG", offset: [5.551, 10.893]},
+            {ref: "STG", offset: [4.828, 10.998]}, {ref: "STG", offset: [4.082, 11.145]}, {ref: "STG", offset: [3.312, 11.332]},
+            {ref: "STG", offset: [2.52, 11.562]}, {ref: "STG", offset: [1.703, 11.833]}, {ref: "STG", offset: [0.863, 12.146]},
+            {ref: "STG", offset: [0.0, 12.5]}, {ref: "STG", offset: [-0.863, 12.146]}, {ref: "STG", offset: [-1.703, 11.833]},
+            {ref: "STG", offset: [-2.52, 11.562]}, {ref: "STG", offset: [-3.312, 11.332]}, {ref: "STG", offset: [-4.082, 11.145]},
+            {ref: "STG", offset: [-4.828, 10.998]}, {ref: "STG", offset: [-5.551, 10.893]}, {ref: "STG", offset: [-6.25, 10.83]},
+            {ref: "STG", offset: [-6.704, 10.139]}, {ref: "STG", offset: [-7.192, 9.483]}, {ref: "STG", offset: [-7.714, 8.859]},
+            {ref: "STG", offset: [-8.27, 8.27]}, {ref: "STG", offset: [-8.859, 7.714]}, {ref: "STG", offset: [-9.482, 7.192]},
+            {ref: "STG", offset: [-10.139, 6.704]}, {ref: "STG", offset: [-10.83, 6.25]}, {ref: "STG", offset: [-10.893, 5.551]},
+            {ref: "STG", offset: [-10.998, 4.828]}, {ref: "STG", offset: [-11.145, 4.082]}, {ref: "STG", offset: [-11.333, 3.312]},
+            {ref: "STG", offset: [-11.562, 2.52]}, {ref: "STG", offset: [-11.833, 1.703]}, {ref: "STG", offset: [-12.146, 0.863]},
+            {ref: "STG", offset: [-12.5, 0.0]}, {ref: "STG", offset: [-12.146, -0.863]}, {ref: "STG", offset: [-11.833, -1.703]},
+            {ref: "STG", offset: [-11.562, -2.52]}, {ref: "STG", offset: [-11.333, -3.312]}, {ref: "STG", offset: [-11.145, -4.082]},
+            {ref: "STG", offset: [-10.998, -4.828]}, {ref: "STG", offset: [-10.893, -5.551]}, {ref: "STG", offset: [-10.83, -6.25]},
+            {ref: "STG", offset: [-10.139, -6.704]}, {ref: "STG", offset: [-9.482, -7.192]}, {ref: "STG", offset: [-8.859, -7.714]},
+            {ref: "STG", offset: [-8.27, -8.27]}, {ref: "STG", offset: [-7.714, -8.859]}, {ref: "STG", offset: [-7.192, -9.483]},
+            {ref: "STG", offset: [-6.704, -10.139]}, {ref: "STG", offset: [-6.25, -10.83]}, {ref: "STG", offset: [-5.551, -10.893]},
+            {ref: "STG", offset: [-4.828, -10.998]}, {ref: "STG", offset: [-4.082, -11.145]}, {ref: "STG", offset: [-3.312, -11.332]},
+            {ref: "STG", offset: [-2.52, -11.562]}, {ref: "STG", offset: [-1.703, -11.833]}, {ref: "STG", offset: [-0.863, -12.146]},
+            {ref: "STG", offset: [0.0, -12.5]}], closed: true, weight: 1.25}
+        - {outlines: [[{ref: "STG", offset: [0.0, -12.5]}, {ref: "STG", offset: [0.0, -19.0]}], [{ref: "STG", offset: [12.5, 0.0]},
+            {ref: "STG", offset: [19.0, 0.0]}], [{ref: "STG", offset: [0.0, 12.5]}, {ref: "STG", offset: [0.0, 19.0]}],
+            [{ref: "STG", offset: [-12.5, 0.0]}, {ref: "STG", offset: [-19.0, 0.0]}]], weight: 1.45}
+        - {outlines: [[{ref: "STG", offset: [6.3, -10.8]}, {ref: "STG", offset: [9.5, -16.5]}], [{ref: "STG", offset: [10.8, -6.2]},
+            {ref: "STG", offset: [16.5, -9.5]}], [{ref: "STG", offset: [10.8, 6.2]}, {ref: "STG", offset: [16.5, 9.5]}],
+            [{ref: "STG", offset: [6.3, 10.8]}, {ref: "STG", offset: [9.5, 16.5]}], [{ref: "STG", offset: [-6.2, 10.8]},
+            {ref: "STG", offset: [-9.5, 16.5]}], [{ref: "STG", offset: [-10.8, 6.2]}, {ref: "STG", offset: [-16.5, 9.5]}],
+            [{ref: "STG", offset: [-10.8, -6.3]}, {ref: "STG", offset: [-16.5, -9.5]}], [{ref: "STG", offset: [-6.3, -10.8]},
+            {ref: "STG", offset: [-9.5, -16.5]}]]}
+        - {at: "STG", radius: 2.1, surface: "paper", boundary: "ink", weight: 1.15}
+  - routeSegment:
+      segment: "UNSER-RW25"
+      window: "plan-clip"
+      course: "252"
+      details:
+        - {via: ["UNSER", "STG"], weight: 2.7, arrow: "track"}
+        - {at: N48.7376594 E9.4316302, angle: -17.0, align: "middle", size: 17.5, field: "course"}
+        - {via: [N48.7359552 E9.4044393, N48.7329977 E9.3897965], weight: 1.15, arrow: "track"}
+  - obstacles:
+      feature: "power-plant"
+      window: "plan-clip"
+      details:
+        - {at: N48.7176960 E9.3678281, radius: 12.5, boundary: "ink", weight: 0.9}
+        - {at: N48.7176960 E9.3678281, radius: 5.0, surface: "paper"}
+        - {at: N48.7170064 E9.3678276, symbol: "tower"}
+        - {at: N48.7311433 E9.3709741, elevation: "1629′", align: "middle", size: 9.8}
+        - {at: N48.7314940 E9.3260143, text: "Power", align: "middle", size: 10.2}
+        - {at: N48.7239078 E9.3260154, text: "plant", align: "middle", size: 10.2}
+        - {via: [N48.7270112 E9.3416973, N48.7218372 E9.3542410], boundary: "ink", weight: 0.9, arrow: "bearing"}
+  - fix:
+      ref: "4.0 NM to RW25"
+      window: "plan-clip"
+      details:
+        - {at: "4.0 NM to RW25", nav: "4.0 NM to RW25"}
+        - {at: {ref: "4.0 NM to RW25", offset: [13.0, 20.0]}, text: "4.0 NM", align: "middle", size: 12.5}
+        - {at: {ref: "4.0 NM to RW25", offset: [13.0, 32.0]}, text: "to RW25", align: "middle", size: 10.2}
+  - missedApproachTrack:
+      window: "plan-clip"
+      details:
+        - {via: [N48.6820991 E9.1933625, {ref: "DS050", offset: [9.5, -2.8]}], boundary: "ink", weight: 2.5, broken: true}
+        - {at: N48.6844857 E9.1724637, angle: -17.0, value: "5.0", align: "middle", size: 10.5}
+        - {at: N48.6707012 E9.1787736, angle: -17.0, bearing: "252°", align: "middle", size: 12.5}
+        - {via: [N48.6671462 E9.1129967, N48.6671633 E9.1071982, N48.6677394 E9.1022414, N48.6688502 E9.0979919, N48.6704712 E9.0943149,
+            N48.6725779 E9.0910759, N48.6751458 E9.0881404, N48.6781504 E9.0853739, N48.6815672 E9.0826416, N48.7559160 E9.0268279],
+            boundary: "ink", weight: 2.5, broken: true}
+        - {via: [N48.7676345 E9.0246638, N48.7696167 E9.0259760, N48.7714461 E9.0275835, N48.7731632 E9.0294861, N48.7748082 E9.0316836,
+            N48.7764216 E9.0341758, N48.7780439 E9.0369624, N48.7797152 E9.0400433, N48.7814762 E9.0434182, N48.8721455 E9.2389671],
+            boundary: "ink", weight: 2.5, broken: true}
+        - {via: [N48.8762907 E9.2483967, N48.8697198 E9.2253416, N48.8683471 E9.2326836, N48.8648970 E9.2305938], closed: true, surface: "ink"}
+        - {at: N48.8119486 E9.0997946, angle: -36.0, value: "15.4", align: "middle", size: 10.5}
+        - {at: N48.8002451 E9.1103192, angle: -36.0, bearing: "053°", align: "middle", size: 12.5}
+  - {window: "plan-clip", via: [N48.6597669 E9.3061869, N48.6949167 E9.2560164, N48.6597680 E9.3114073], closed: true, surface: "ink"}
+  - navaidBox:
+      ident: "STG"
+      window: "plan-clip"
+      details:
+        - {at: N48.6576842 E9.2706902, extent: [90.0, 29.0], corner: 3.0, surface: "paper"}
+        - {via: [N48.6576932 E9.2905272, N48.6576858 E9.2738224, N48.6575277 E9.2726239, N48.6570787 E9.2716083, N48.6564071 E9.2709302,
+            N48.6556152 E9.2706928, N48.6397531 E9.2707125, N48.6389615 E9.2709518, N48.6382907 E9.2716313, N48.6378427 E9.2726476,
+            N48.6376858 E9.2738460, N48.6376977 E9.3615116, N48.6378549 E9.3627098, N48.6383031 E9.3637258, N48.6389742 E9.3644049,
+            N48.6397659 E9.3646438, N48.6556279 E9.3646536, N48.6564198 E9.3644157, N48.6570912 E9.3637371, N48.6575399 E9.3627213,
+            N48.6576977 E9.3615227, N48.6577006 E9.3448179], weight: 1.2}
+        - {at: N48.6554932 E9.3176732, text: "STUTTGART", align: "middle", bold: true, size: 9.2}
+        - {at: N48.6487211 E9.2753987, text: "D", bold: true, size: 8.5}
+        - {at: N48.6456316 E9.3213296, text: "116.85 STG", align: "middle", bold: true, size: 12.5}
+        - {at: N48.6405934 E9.3018136, radius: 1.0, surface: "ink"}
+        - {at: N48.6405944 E9.3055710, radius: 1.0, surface: "ink"}
+        - {at: N48.6405952 E9.3093283, radius: 1.0, surface: "ink"}
+        - {at: N48.6412169 E9.3148596, extent: [5.3, 1.7], corner: 0.4, surface: "ink"}
+        - {at: N48.6412181 E9.3250880, extent: [5.3, 1.7], corner: 0.4, surface: "ink"}
+        - {at: N48.6412184 E9.3324984, extent: [5.3, 1.7], corner: 0.4, surface: "ink"}
+        - {at: N48.6405975 E9.3408480, radius: 1.0, surface: "ink"}
+  - runway:
+      runway: "25"
+      window: "plan-clip"
+      details:
+        - {via: [N48.6907694 E9.2430680, N48.6814140 E9.1971248, N48.6841711 E9.1958638, N48.6935270 E9.2418093], closed: true, surface: "paper", weight: 1.1}
+        - {via: [N48.6927950 E9.1985567, N48.6905896 E9.1998163, N48.6905935 E9.2032639, N48.6892110 E9.2004467, N48.6870053 E9.2014972,
+            N48.6883122 E9.1985687, N48.6869985 E9.1956471, N48.6892066 E9.1966858, N48.6905825 E9.1938613, N48.6905866 E9.1973089],
+            closed: true, surface: "ink"}
+  - waypoint:
+      ident: "LBU"
+      window: "plan-clip"
+      details:
+        - {at: N48.8866612 E9.3689931, text: "(IAF)", align: "end", size: 9.5}
+        - {at: N48.8852812 E9.3710897, ident: "LBU", size: 14.0}
+        - {at: N48.8763164 E9.3689857, elevation: "5000′", align: "middle", size: 12.0}
+  - waypoint:
+      ref: "DS518"
+      window: "plan-clip"
+      details:
+        - {at: "DS518", nav: "DS518"}
+        - {at: {ref: "DS518", offset: [5.0, -15.0]}, ident: "DS518", size: 12.0}
+        - {at: {ref: "DS518", offset: [5.0, -2.5]}, elevation: "5000′", size: 11.5}
+  - waypoint:
+      ref: "DS511"
+      window: "plan-clip"
+      details:
+        - {at: "DS511", nav: "DS511"}
+        - {at: {ref: "DS511", offset: [7.0, -7.0]}, ident: "DS511", size: 12.0}
+        - {at: {ref: "DS511", offset: [7.0, 5.5]}, elevation: "4000′", size: 11.5}
+  - waypoint:
+      ref: "DS512"
+      window: "plan-clip"
+      details:
+        - {at: "DS512", nav: "DS512"}
+        - {at: {ref: "DS512", offset: [13.0, 13.0]}, text: "(IF)", align: "middle", size: 9.5}
+        - {at: {ref: "DS512", offset: [13.0, 26.5]}, ident: "DS512", align: "middle", size: 12.0}
+  - waypoint:
+      ref: "UNSER"
+      window: "plan-clip"
+      details:
+        - {at: "UNSER", nav: "UNSER"}
+        - {at: {ref: "UNSER", offset: [11.0, 24.0]}, ident: "UNSER", align: "middle", size: 13.5}
+        - {at: {ref: "UNSER", offset: [11.0, 37.0]}, elevation: "4000′", align: "middle", size: 12.0}
+  - waypoint:
+      ref: "RW25"
+      window: "plan-clip"
+      details:
+        - {at: "RW25", radius: 9.5, surface: "paper", boundary: "ink", weight: 1.1}
+        - {at: "RW25", nav: "RW25", scale: 0.92}
+        - {at: {ref: "RW25", offset: [-32.0, -6.5]}, ident: "RW25", align: "middle", size: 14.5}
+  - waypoint:
+      ref: "DS050"
+      window: "plan-clip"
+      details:
+        - {at: "DS050", radius: 9.5, surface: "paper", boundary: "ink", weight: 1.1}
+        - {at: "DS050", nav: "DS050", scale: 0.92}
+        - {at: {ref: "DS050", offset: [0.0, 24.5]}, ident: "DS050", align: "middle", size: 12.5}
+  - waypoint:
+      ref: "DS054"
+      window: "plan-clip"
+      details:
+        - {at: "DS054", nav: "DS054"}
+        - {via: [{ref: "DS054", offset: [-11.0, -36.0]}, {ref: "DS054", offset: [-2.0, -9.0]}, {ref: "DS054", offset: [-7.0, -36.0]}], closed: true, surface: "ink"}
+        - {at: {ref: "DS054", offset: [2.0, -42.0]}, ident: "DS054", align: "middle", size: 12.5}
+
+dmeTable:
+  - {outlines: [[[18.0, 643.9], [586.5, 643.9]], [[18.0, 674.1], [586.5, 674.1]]], boundary: "ink", weight: 1.6}
+  - {outlines: [[[18.0, 658.9], [586.5, 658.9]], [[88.8, 643.9], [88.8, 674.1]], [[160.0, 643.9], [160.0, 674.1]], [[231.1, 643.9],
+      [231.1, 674.1]], [[302.3, 643.9], [302.3, 674.1]], [[373.2, 643.9], [373.2, 674.1]], [[444.3, 643.9], [444.3, 674.1]],
+      [[515.5, 643.9], [515.5, 674.1]]], boundary: "ink", weight: 0.95}
+  - {at: [53.4, 654.8], text: "DIST to RW25", align: "middle", size: 9.5}
+  - {at: [53.4, 669.8], text: "ALTITUDE", align: "middle", size: 9.5}
+  - {at: [124.4, 655.0], value: "2.0", align: "middle", size: 11.2}
+  - {at: [124.4, 670.0], elevation: "1870′", align: "middle", size: 11.2}
+  - {at: [195.6, 655.0], value: "3.0", align: "middle", size: 11.2}
+  - {at: [195.6, 670.0], elevation: "2190′", align: "middle", size: 11.2}
+  - {at: [266.7, 655.0], value: "4.0", align: "middle", size: 11.2}
+  - {at: [266.7, 670.0], elevation: "2510′", align: "middle", size: 11.2}
+  - {at: [337.8, 655.0], value: "5.0", align: "middle", size: 11.2}
+  - {at: [337.8, 670.0], elevation: "2830′", align: "middle", size: 11.2}
+  - {at: [408.8, 655.0], value: "6.0", align: "middle", size: 11.2}
+  - {at: [408.8, 670.0], elevation: "3150′", align: "middle", size: 11.2}
+  - {at: [479.9, 655.0], value: "7.0", align: "middle", size: 11.2}
+  - {at: [479.9, 670.0], elevation: "3460′", align: "middle", size: 11.2}
+  - {at: [551.0, 655.0], value: "8.0", align: "middle", size: 11.2}
+  - {at: [551.0, 670.0], elevation: "3780′", align: "middle", size: 11.2}
+
+profile:
+  - {via: [[18.0, 794.8], [586.5, 794.8]], weight: 1.5}
+  - {via: [[18.0, 785.1], [586.5, 785.1]]}
+  - {at: [142.0, 785.1], extent: [44.5, 4.4], surface: "ink"}
+  - {at: [148.0, 781.0], text: "Rwy 1181′", align: "end", size: 11.0}
+  - {at: [266.0, 781.5], align: "middle", size: 11.0, altitude: "4.0"}
+  - {at: [415.0, 781.5], align: "middle", size: 11.0, altitude: "4.7"}
+  - profileFix:
+      ident: "4.0 NM to RW25"
+      details:
+        - {via: [[335.0, 713.0], [335.0, 785.1]], boundary: "ink", weight: 0.9, broken: true}
+        - {at: [335.0, 697.0], text: "4.0 NM", align: "middle", bold: true, size: 14.0}
+        - {at: [335.0, 709.0], text: "to RW25", align: "middle", size: 10.8}
+        - {at: [340.0, 757.5], elevation: "2510′", size: 14.5}
+  - profileFix:
+      ident: "RW25"
+      details:
+        - {via: [[183.5, 711.0], [189.5, 711.0], [187.4, 752.0], [185.6, 752.0]], closed: true, surface: "pavement", boundary: "muted", weight: 0.6}
+        - {via: [[186.5, 768.0], [186.5, 785.1]], boundary: "ink", weight: 0.9}
+        - {at: [186.5, 704.0], text: "RW25", align: "middle", bold: true, size: 15.0}
+        - {at: [186.5, 764.5], text: "M", align: "middle", bold: true, size: 14.0}
+        - {at: [142.0, 761.0], text: "TCH 50′", align: "middle", size: 11.0}
+  - profileFix:
+      ident: "UNSER"
+      details:
+        - {via: [[483.8, 696.0], [490.2, 696.0], [487.3, 785.1], [486.7, 785.1]], closed: true, surface: "pavement", boundary: "muted", weight: 0.6}
+        - {at: [487.0, 690.0], text: "UNSER", align: "middle", bold: true, size: 15.5}
+        - fafMalteseCross:
+            fix: "UNSER"
+            details:
+              - {at: [487.0, 708.0], symbol: "maltese"}
+        - {at: [497.0, 713.5], elevation: "4000′", bold: true, size: 15.5}
+  - profilePath:
+      details:
+        - {via: [[480.0, 709.7], [465.0, 713.3]], boundary: "ink", weight: 2.2}
+        - {at: [447.0, 720.0], angle: -13.5, bearing: "252°", align: "middle", bold: true, size: 16.0}
+        - {via: [[427.0, 722.4], [411.0, 726.2]], boundary: "ink", weight: 1.2, arrow: "track"}
+        - {via: [[408.0, 727.0], [270.0, 760.0]], boundary: "ink", weight: 2.2}
+        - {at: [387.0, 725.0], angle: -13.5, text: "3.00°", align: "middle", size: 11.2}
+        - {via: [[270.0, 760.0], [269.0, 760.07], [268.0, 760.031], [267.0, 759.883], [266.0, 759.625], [265.0, 759.258],
+            [264.0, 758.781], [263.0, 758.195], [262.0, 757.5], [252.0, 749.5]], boundary: "ink", weight: 2.2}
+        - {via: [[248.0, 746.5], [261.0, 752.0], [256.0, 754.0], [256.0, 758.5]], closed: true, surface: "ink"}
+        - {via: [[268.0, 760.5], [186.5, 780.2]], boundary: "ink", weight: 1.65, broken: true}
+
+descent:
+  - {via: [[18.0, 848.6], [586.5, 848.6]], boundary: "ink", weight: 1.8}
+  - descentTable:
+      details:
+        - {outlines: [[[18.0, 808.5], [307.8, 808.5]], [[18.0, 821.4], [307.8, 821.4]], [[18.0, 834.4], [307.8, 834.4]], [[127.9, 794.8],
+            [127.9, 848.6]], [[157.9, 794.8], [157.9, 848.6]], [[188.0, 794.8], [188.0, 848.6]], [[217.7, 794.8], [217.7, 848.6]],
+            [[247.8, 794.8], [247.8, 848.6]], [[277.8, 794.8], [277.8, 848.6]], [[307.8, 794.8], [307.8, 848.6]]],
+            boundary: "ink", weight: 0.95}
+        - {at: [22.5, 805.0], text: "Gnd speed-Kts", size: 10.0}
+        - {at: [22.5, 818.0], text: "Descent Angle", size: 9.8}
+        - {at: [125.0, 818.0], text: "3.00°", align: "end", bold: true, size: 10.8}
+        - {at: [22.5, 844.5], text: "MAP at RW25", size: 10.0}
+        - {at: [142.9, 805.0], value: "70", align: "middle", size: 10.5}
+        - {at: [142.9, 818.0], value: "372", align: "middle", size: 10.5}
+        - {at: [173.0, 805.0], value: "90", align: "middle", size: 10.5}
+        - {at: [173.0, 818.0], value: "478", align: "middle", size: 10.5}
+        - {at: [202.9, 805.0], value: "100", align: "middle", size: 10.5}
+        - {at: [202.9, 818.0], value: "531", align: "middle", size: 10.5}
+        - {at: [232.8, 805.0], value: "120", align: "middle", size: 10.5}
+        - {at: [232.8, 818.0], value: "637", align: "middle", size: 10.5}
+        - {at: [262.8, 805.0], value: "140", align: "middle", size: 10.5}
+        - {at: [262.8, 818.0], value: "743", align: "middle", size: 10.5}
+        - {at: [292.8, 805.0], value: "160", align: "middle", size: 10.5}
+        - {at: [292.8, 818.0], value: "849", align: "middle", size: 10.5}
+  - lightingDiagram:
+      details:
+        - {via: [[367.9, 794.8], [367.9, 848.6]], boundary: "ink", weight: 1.3}
+        - {via: [[425.4, 794.8], [425.4, 848.6]], boundary: "ink", weight: 1.0}
+        - {at: [396.6, 804.0], text: "ALSF-II", align: "middle", bold: true, size: 9.8}
+        - {at: [379.5, 822.0], text: "REIL", align: "middle", bold: true, size: 8.4}
+        - {at: [379.5, 832.0], text: "PAPI", align: "middle", bold: true, size: 8.4}
+        - lights:
+            details:
+              - {at: [391.2, 805.8], extent: [11.0, 4.2], surface: "ink"}
+              - {at: [395.569, 811.134], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 811.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 811.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 812.634], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 812.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 812.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 814.134], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 814.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 814.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 815.634], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 815.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 815.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 817.134], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 817.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 817.134], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 818.634], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 818.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 818.634], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [390.589, 818.634], extent: [2.444, 0.733], surface: "ink"}
+              - {at: [400.366, 818.634], extent: [2.444, 0.733], surface: "ink"}
+              - {at: [395.569, 820.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 820.135], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 820.135], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 821.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 821.635], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 821.635], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 823.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 823.135], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 823.135], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 824.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [391.261, 824.635], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [399.816, 824.635], extent: [2.322, 0.733], surface: "ink"}
+              - {at: [395.569, 826.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 827.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 829.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 830.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 832.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 833.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 835.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 836.635], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 838.135], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 839.636], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 841.136], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 842.636], extent: [2.261, 0.733], surface: "ink"}
+              - {at: [395.569, 844.136], extent: [2.261, 0.733], surface: "ink"}
+  - {via: [[478.9, 794.8], [478.9, 848.6]], boundary: "ink", weight: 1.0}
+  - {at: [452.2, 814.5], bearing: "252°", align: "middle", bold: true, size: 15.0}
+  - {via: [[452.2, 844.5], [452.2, 831.0]], boundary: "ink", weight: 1.6}
+  - {via: [[452.2, 822.0], [448.6, 834.0], [455.8, 834.0]], closed: true, surface: "ink"}
+  - {outlines: [[[532.7, 797.0], [532.7, 820.0]], [[532.7, 843.0], [532.7, 848.0]]], boundary: "ink", weight: 0.95, broken: true}
+  - {at: [505.5, 814.5], text: "DS050", align: "middle", bold: true, size: 14.5}
+  - {at: [560.5, 814.5], elevation: "5000′", align: "middle", bold: true, size: 14.5}
+  - {at: [532.7, 830.5], text: "whichever", align: "middle", size: 10.8}
+  - {at: [532.7, 841.5], text: "is later", align: "middle", size: 10.8}
+
+minima:
+  - {at: [18.0, 848.6], extent: [59.5, 13.5], surface: "ink"}
+  - {at: [47.8, 859.0], text: "Standard", tone: "paper", align: "middle", bold: true, size: 10.2, tracking: 0.4}
+  - {at: [311.1, 859.5], text: "STRAIGHT-IN LANDING RWY 25", align: "middle", bold: true, size: 11.2, tracking: 0.3}
+  - {via: [[311.1, 870.0], [311.1, 999.0]], weight: 1.3}
+  - {via: [[18.0, 915.9], [586.5, 915.9]], weight: 1.5}
+  - {outlines: [[[34.8, 903.7], [586.5, 903.7]], [[18.0, 937.0], [34.8, 937.0]], [[18.0, 957.1], [34.8, 957.1]], [[18.0, 977.6],
+      [34.8, 977.6]], [[173.1, 957.1], [311.1, 957.1]], [[311.1, 977.6], [449.4, 977.6]], [[449.4, 957.1], [586.5, 957.1]],
+      [[449.4, 977.6], [586.5, 977.6]], [[34.8, 915.9], [34.8, 999.0]], [[173.1, 903.7], [173.1, 999.0]], [[449.4, 903.7],
+      [449.4, 999.0]]]}
+  - {at: [26.4, 930.5], text: "A", align: "middle", bold: true, size: 11.5}
+  - {at: [26.4, 951.2], text: "B", align: "middle", bold: true, size: 11.5}
+  - {at: [26.4, 971.5], text: "C", align: "middle", bold: true, size: 11.5}
+  - {at: [26.4, 992.2], text: "D", align: "middle", bold: true, size: 11.5}
+  - {at: [173.1, 871.5], text: "LNAV/VNAV", align: "middle", bold: true, size: 11.5}
+  - {at: [173.1, 898.5], text: "DA(H) 1590′(409′)", align: "middle", size: 10.0}
+  - {at: [242.1, 913.2], text: "ALS out", align: "middle", size: 9.8}
+  - {at: [104.0, 961.0], text: "RVR 1200m", align: "middle", size: 11.0}
+  - {at: [242.1, 940.5], text: "RVR 1500m", align: "middle", size: 11.0}
+  - {at: [242.1, 982.0], text: "RVR 1900m", align: "middle", size: 11.0}
+  - {at: [449.4, 871.5], text: "LNAV", align: "middle", bold: true, size: 11.5}
+  - {at: [376.0, 892.5], text: "DA(H)", align: "middle", size: 9.8}
+  - {at: [424.0, 885.5], text: "ABC:", align: "end", bold: true, size: 10.8}
+  - {at: [427.0, 885.5], text: "1590′(409′)", size: 10.0}
+  - {at: [424.0, 900.0], text: "D:", align: "end", bold: true, size: 10.8}
+  - {at: [427.0, 900.0], text: "1620′(439′)", size: 10.0}
+  - {at: [518.0, 913.2], text: "ALS out", align: "middle", size: 9.8}
+  - {at: [380.2, 950.5], text: "RVR 1200m", align: "middle", size: 11.0}
+  - {at: [380.2, 991.8], text: "RVR 1300m", align: "middle", size: 11.0}
+  - {at: [518.0, 940.5], text: "RVR 1500m", align: "middle", size: 11.0}
+  - {at: [518.0, 971.0], text: "RVR 1900m", align: "middle", size: 11.0}
+  - {at: [518.0, 991.8], text: "RVR 2000m", align: "middle", size: 11.0}
+
+footer:
+  - {at: [18.0, 1011.5], text: "NOT FOR NAVIGATIONAL USE.", bold: true, size: 8.8}
+  - {at: [586.5, 1011.5], text: "© JEPPESEN, 2000, 2016. ALL RIGHTS RESERVED.", align: "end", bold: true, size: 8.8}

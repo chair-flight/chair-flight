@@ -1,567 +1,539 @@
-# Geometry in the original annex viewBox. Appearance is defined in the chart glossary.
-page: {"viewBox": "0 0 1000 634", "width": "1000", "height": "634", "class": "jeppesen-chart jeppesen-chart-sid", "data-chart-id": "APWK", "data-icao": "LEAL"}
-drawing:
-  - draw: definitions
-    children:
-      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-4", "chart-css-5", "chart-css-7", "chart-css-10", "chart-css-11", "chart-css-14", "chart-css-15"]}
-      - {reuse: sym-vor-hex}
-      - {reuse: sym-north-globe}
-      - {reuse: arr-slim}
-      - {style: []}
-      - draw: clip
-        geometry: {"id": "plan-clip"}
-        children:
-          - {draw: rectangle-2, geometry: {"x": "42", "y": "38.5", "width": "890.5", "height": "540.5"}}
-      - draw: marker
-        geometry: {"id": "arr-sid", "viewBox": "0 0 12 8", "refX": "10.8", "refY": "4", "markerWidth": "8.5", "markerHeight": "6.0", "orient": "auto"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0.8L12,4L0,7.2L3.0,4Z"}}
-      - draw: group
-        geometry: {"id": "sym-fix-sid"}
-        children:
-          - {draw: area-2, geometry: {"points": "0,-6.2 5.4,4.0 -5.4,4.0"}}
-      - draw: group
-        geometry: {"id": "vor-dme-rose"}
-        children:
-          - {draw: circle-3, geometry: {"cx": "0", "cy": "0", "r": "25"}}
-          - draw: group
-            geometry: {"transform": "rotate(0)"}
-            children:
-              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
-          - draw: group
-            geometry: {"transform": "rotate(30)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(60)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(90)"}
-            children:
-              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
-          - draw: group
-            geometry: {"transform": "rotate(120)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(150)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(180)"}
-            children:
-              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
-          - draw: group
-            geometry: {"transform": "rotate(210)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(240)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(270)"}
-            children:
-              - {draw: curve-7, geometry: {"d": "M0 -25v9.7"}}
-          - draw: group
-            geometry: {"transform": "rotate(300)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - draw: group
-            geometry: {"transform": "rotate(330)"}
-            children:
-              - {draw: curve-8, geometry: {"d": "M0 -25v3.6"}}
-          - {draw: symbol, geometry: {"href": "#sym-vor-hex", "transform": "scale(1.48)"}}
-  - {draw: rectangle-4, geometry: {"x": "0", "y": "0", "width": "1000", "height": "634"}}
-  - draw: group-9
-    geometry: {"class": "jeppesen-chart-scale-bar"}
-    children:
-      - {draw: text-2, geometry: {"x": "40.5", "y": "31.5", "font-size": "9.6", "class": "t-cond"}, text: "1 in=7.5 NM"}
-      - {draw: curve-23, geometry: {"d": "M96.8,32.3V38.5M111.9,33.3V38.5M127,33.3V38.5M142,33.3V38.5M157.1,33.3V38.5M172.2,32.3V38.5M247.6,32.3V38.5M323,32.3V38.5M398.4,32.3V38.5M473.8,32.3V38.5M549.2,32.3V38.5M624.6,32.3V38.5M700,32.3V38.5M775.4,32.3V38.5M850.8,32.3V38.5"}}
-      - {draw: text-2, geometry: {"x": "99", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "5"}
-      - {draw: text-2, geometry: {"x": "174.4", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "0"}
-      - {draw: text-2, geometry: {"x": "249.8", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "5"}
-      - {draw: text-2, geometry: {"x": "325.2", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "10"}
-      - {draw: text-2, geometry: {"x": "400.6", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "15"}
-      - {draw: text-2, geometry: {"x": "476", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "20"}
-      - {draw: text-2, geometry: {"x": "551.4", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "25"}
-      - {draw: text-2, geometry: {"x": "626.8", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "30"}
-      - {draw: text-2, geometry: {"x": "702.2", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "35"}
-      - {draw: text-2, geometry: {"x": "777.6", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "40"}
-      - {draw: text-2, geometry: {"x": "853", "y": "31.5", "font-size": "9.2", "class": "t-cond"}, text: "45"}
-  - draw: group-9
-    geometry: {"class": "jeppesen-chart-margin-notes"}
-    children:
-      - draw: group
-        geometry: {"transform": "translate(31.2,37.5) rotate(90)"}
-        children:
-          - {draw: text-2, geometry: {"x": "0", "y": "0", "font-size": "8.6", "letter-spacing": ".25", "class": "t-cond"}, text: "NOT FOR NAVIGATIONAL USE."}
-      - draw: group
-        geometry: {"transform": "translate(32.5,416.0) rotate(90)"}
-        children:
-          - {draw: circle-6, geometry: {"cx": "4.0", "cy": "-3.0", "r": "4.0"}}
-          - {draw: text-4, geometry: {"x": "4.0", "y": "-0.6", "font-size": "6.4"}, text: "C"}
-          - {draw: text-2, geometry: {"x": "11.5", "y": "0", "font-size": "8.5", "letter-spacing": ".18", "class": "t-cond"}, text: "JEPPESEN, 2017. ALL RIGHTS RESERVED."}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-header", "transform": "translate(972.5,38.5) rotate(90)"}
-    children:
-      - draw: group-9
-        geometry: {"class": "jeppesen-chart-airport-id"}
-        children:
-          - {draw: text-2, geometry: {"x": "0", "y": "21.0", "font-size": "20.2", "letter-spacing": ".2", "class": "t-cond"}, text: "LEAL/ALC"}
-          - {draw: text-2, geometry: {"x": "0", "y": "36.0", "font-size": "14.6", "letter-spacing": ".25", "class": "t-cond"}, text: "ALICANTE-ELCHE"}
-          - {draw: text-3, geometry: {"x": "135.5", "y": "19.5", "font-size": "15.0", "letter-spacing": ".3"}, text: "GSPRM"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-logo", "transform": "translate(200.0,5.2)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H30.5L21.8,9.5L15.8,4.2H7.4Z"}}
-          - {draw: curve-9, geometry: {"d": "M8.5,5.8H18.6L21.0,8.3H13.0Z"}}
-          - {draw: text-35, geometry: {"x": "33.0", "y": "9.5", "font-size": "14.2", "letter-spacing": "1.05"}, text: "JEPPESEN"}
-      - {draw: text-15, geometry: {"x": "184.5", "y": "34.2", "font-size": "11.4", "letter-spacing": ".2", "class": "jeppesen-chart-date t-cond"}, text: "18 AUG 17"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-index-badge", "transform": "translate(242.0,18.0)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H42.8A10.2,10.2 0 0,1 42.8,20.4H0Z"}}
-          - {draw: curve-9, geometry: {"d": "M12.5,1.4H42.8A8.8,8.8 0 0,1 42.8,19.0H12.5A8.8,8.8 0 0,1 12.5,1.4Z"}}
-          - {draw: text-12, geometry: {"x": "27.6", "y": "14.8", "font-size": "14.4", "class": "t-cond"}, text: "10-3C"}
-      - draw: group-2
-        geometry: {"class": "jeppesen-chart-title"}
-        children:
-          - {draw: text-15, geometry: {"x": "540.5", "y": "17.8", "font-size": "19.5", "letter-spacing": ".25", "class": "t-cond"}, text: "ALICANTE, SPAIN"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-type-badge", "data-chart-type": "SID"}
-        children:
-          - {draw: rectangle-19, geometry: {"x": "504.0", "y": "21.6", "width": "36.5", "height": "16.2", "rx": "1.0"}}
-          - {draw: text-5, geometry: {"x": "522.2", "y": "33.5", "font-size": "11.8", "letter-spacing": ".9", "class": "t-cond"}, text: "SID"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-plan-view", "clip-path": "url(#plan-clip)"}
-    children:
-      - draw: group
-        geometry: {"class": "jeppesen-chart-graticule"}
-        children:
-          - {draw: line-18, geometry: {"x1": "267.5", "y1": "157.6", "x2": "932.5", "y2": "157.6"}}
-          - {draw: line-19, geometry: {"x1": "316.4", "y1": "38.5", "x2": "316.4", "y2": "579"}}
-          - {draw: line-20, geometry: {"x1": "670.5", "y1": "38.5", "x2": "670.5", "y2": "283.7"}}
-          - {draw: curve-24, geometry: {"d": "M926.5,157.6H932.5M670.5,38.5V44.5M316.4,573.5V579.0"}}
-          - {draw: rectangle-4, geometry: {"x": "272.0", "y": "152.0", "width": "24.5", "height": "10.5"}}
-          - {draw: text-36, geometry: {"x": "273.5", "y": "160.2", "font-size": "8.2", "class": "t-cond"}, text: "38-30"}
-          - {draw: rectangle-4, geometry: {"x": "303.5", "y": "563.5", "width": "25.0", "height": "10.5"}}
-          - {draw: text-37, geometry: {"x": "316.0", "y": "572.0", "font-size": "8.2", "class": "t-cond"}, text: "00-30"}
-          - {draw: rectangle-4, geometry: {"x": "657.5", "y": "269.0", "width": "26.0", "height": "10.5"}}
-          - {draw: text-37, geometry: {"x": "670.5", "y": "277.5", "font-size": "8.4", "class": "t-cond"}, text: "00-00"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-terrain"}
-        children:
-          - draw: group-4
-            children:
-              - {draw: curve-11, geometry: {"d": "M467.6,169.2 469.5,168.6 470.7,168.6 473.1,166.8 476.8,166.8 480.5,163.1 494,158.8 497.7,158.8 503.3,158.2 506.3,155.7 509.4,152 512.5,150.8 514.9,151.4 516.8,150.8 514.9,152.6 515.5,152.6 521.1,148.9 529.7,145.9 530.9,144.6 534,144.6 534.6,143.4 538.9,145.3 542.6,143.4 545,144.6 548.1,143.4 551.8,140.3 552.4,136 554.9,136.7 557.3,136 557.3,134.2 556.1,131.7 558.6,128.7 566.5,125 575.2,125 576.4,125.6 578.2,128.1 578.8,126.8 582.5,125.6 591.1,126.8 594.2,128.7 593.6,131.7 594.8,133 596,133.6 599.7,134.2 601,136.7 602.8,136.7 603.4,134.2 608.3,131.1 608.9,128.7 613.2,126.8 614.5,125 617.6,124.4 619.4,120.7 621.2,120.7 624.9,114.5 624.9,113.3 626.8,112.1 629.8,111.5 630.5,109.6 630.5,107.2 636,101 636,97.9 633.5,98.6 632.3,95.5 630.5,95.5 626.2,93.6 626.2,88.7 627.4,83.2 629.2,79.5 632.3,78.9 632.9,76.4 633.5,76.4 632.9,78.9 633.5,79.5 634.1,76.4 632.9,75.2 633.5,73.4 640.3,65.4 642.1,64.1 645.8,58 648.9,54.9 648.9,53.1 649.5,51.9 654.4,49.4 660,43.9 663.6,43.3 666.7,40.2 670.4,42.6 672.2,40.2 673.5,40.8 674.7,42.6 677.8,39.6 681.5,39.6 690.1,42.6 690.7,45.1 693.1,45.1 693.1,43.9 692.5,41.4 693.7,40.8 693.1,40.2 694.8,38.5M727.9,38.5L730,39.6 730,38.5"}}
-              - {draw: curve-11, geometry: {"d": "M208.7,579 207.1,576.6 207.1,566.2 208.9,561.3 208.9,558.2 212,539.8M212.6,526.2 215.1,509.7 213.2,507.8 215.7,507.2 215.7,504.7 214.4,504.7 215.7,502.9 216.3,498.6 215.7,497.4 216.3,497.4 218.7,485.1 220.6,480.8 221.8,475.9 225.5,471.6 227.4,468.5 227.4,466 229.8,462.3 232.9,459.3 232.9,456.2 237.2,448.8 242.7,444.5 248.2,438.4 251.9,437.1 269.1,435.3 271.6,440.2 272.2,440.2 272.2,437.1 272.8,435.9 273.4,438.4 275.3,437.1 275.9,437.8 272.2,441.4 275.9,439 276.5,437.8 287.6,437.8 288.8,439 290,437.8 296.8,437.1 303.5,434.1 306.6,431 309.1,425.5 311.5,416.2 311.5,413.2 310.9,408.9 308.5,405.8 308.5,401.5 306,396.6M305.4,381.2L302.3,367.7M301.7,347.4 302.9,338.2 304.8,333.3 304.8,329 306,325.3 306.6,319.2 309.1,314.2 311.5,311.2 311.5,309.3 314.6,306.3 321.4,311.8 322.6,310.6 320.1,307.5 322.6,307.5 323.8,308.7 324.4,308.1 326.3,308.7 325.7,305.6 327.5,305.6 329.4,304.4 326.9,302.6 327.5,302.6 327.5,300.1 328.7,300.1 328.7,302 330,303.2 330.6,303.2 330.6,304.4 326.3,309.3 325.7,311.8 332.4,305.6 331.8,298.9 333,296.4 341,292.1 342.3,289.7 350.9,285.4 355.8,281.1 357,281.7 359.5,284.1 363.2,284.1 363.8,287.8 365,289 378.5,292.1 385.9,290.9 384,289 381,286.6 380.4,284.1 380.4,274.9M381.6,254 384,244.2 387.1,236.2 392.6,235.6 393.9,232.5 393.3,229.4 395.7,222.1 396.9,220.8 398.8,221.5 401.3,220.2 399.4,217.2 401.3,214.7 404.3,214.1 404.3,211.6 404.9,209.8 407.4,208.6 408.6,209.2 409.2,206.7 412.9,206.7 413.5,205.5 414.8,205.5 416,203.6 417.8,204.9 419.7,203.6 420.9,200.6 423.4,200.6 425.2,198.7 427.1,197.5 429.5,194.4 444.9,184 446.7,181.5 452.3,178.4 456.6,174.8 465.8,169.2 467.6,169.2"}}
-              - {draw: curve-11, geometry: {"d": "M250.1,426.1L250.7,426.1 255.6,425.5 258.7,426.7 259.9,428.5 264.2,428.5 265.4,426.7 267.3,429.2 269.1,429.8 267.9,431 264.8,429.8 261.1,429.8 250.7,434.7 249.5,432.8 247,434.1 246.4,437.1 247.6,435.3 248.2,435.3 246.4,438.4 244.6,437.8 244.6,440.2 240.9,441.4 237.2,440.8 232.9,435.3 240.9,428.5 242.1,426.7 241.5,422.4 242.1,421.2 247.6,419.9 249.5,419.9 250.7,421.2 250.1,426.1"}}
-              - {draw: curve-11, geometry: {"d": "M130.9,435.3L130.3,435.9 133.3,437.8 138.9,444.5 137.6,447.6 141.9,450 143.8,453.7 143.8,456.2 140.7,455.6 140.7,457.4 140.1,458.6 137,457.4 130.3,450 130.3,448.2 128.4,448.2 127.8,446.4 124.7,443.9 124.1,441.4 119.8,437.8 121.7,435.3 122.9,435.9 124.7,433.5 127.8,432.8 128.4,432.8 132.7,432.8 130.9,435.3"}}
-              - {draw: curve-11, geometry: {"d": "M196,566.2 194.2,569.9 194.2,574.2 196,578.5 196.4,579M175.9,579 175.1,578.5 171.4,577.2 167.7,577.2 165.9,574.8 166.5,571.7 169,569.9 172,568.6 178.8,568 180.6,566.8 192.9,566.8 195.4,565.6 196,566.2"}}
-          - draw: group-5
-            children:
-              - {draw: curve-11, geometry: {"d": "M569.7,38.5 570.9,42 572.7,51.9 572.7,55.5 572.1,61.1 569.6,69.7 564.7,76.4 557.9,83.2 554.9,89.3 551.8,93.6 546.9,96.1 543.2,96.7 536.4,97.3 524.8,96.7 516.8,94.9 508.8,94.3 506.9,94.9 506.3,96.7 506.3,104.1 503.9,108.4 502,109.6 500.2,111.5 497.7,112.1 494.7,112.1 492.2,110.2 491,109 489.1,105.9 489.1,99.8 494,82 494,76.4 492.8,75.2 492.2,73.4 492.2,72.7 488.5,70.9 483.6,70.3 481.7,70.3 479.9,70.9 478.7,72.1 476.2,73.4 470.7,79.5 468.2,81.4 467,82 451.6,86.3 447.3,88.1 444.9,90.6 438.7,102.2 429.5,112.7 428.3,114.5 427.7,116.4 428.3,123.1 427.7,127.4 427.7,131.1 425.2,136 419.7,140.3 418.5,144.6 414.8,150.8 412.9,154.5 404.9,162.5 397.6,164.3 385.9,165.5 383.4,165.5 380.4,164.3 378.5,163.1 376.7,161.2 374.2,160 372.4,157.5 371.1,156.3 369.3,152 365,129.9 363.2,129.3 362.5,129.3 357,130.5 349.6,135.4 343.5,136.7 332.4,136.7 329.4,136 323.8,133.6 321.4,133 320.1,133.6 319.5,136 317.1,139.1 312.1,149.6 310.9,153.9 309.1,154.5 307.8,156.3 302.9,159.4 298,159.4 293.7,160.6 290.6,162.5 285.1,169.2 283.9,175.4 281.4,179.7 279,181.5 275.9,183.4 274.1,183.4 272.2,184 266.1,182.1 259.3,180.9 258.1,180.9 256.8,181.5 255,184 250.7,192.6 245.2,199.3 242.7,200.6 241.5,201.8 239,202.4 236.6,202.4 232.9,201.8 226.1,199.3 218.1,194.4 214.4,191.3 211.4,190.1 208.9,189.5 204.6,189.5 196,190.7 192.9,192.6 189.9,193.8 188,195.6 185.6,203.6 184.3,209.2 181.3,215.3 178.2,219.6 175.1,221.5 165.9,226.4 155.5,227.6 146.2,226.4 141.9,224.5 139.5,223.9 136.4,220.8 133.9,217.8 132.7,214.7 130.9,211.6 130.3,209.2 129.6,202.4 127.2,187.7 127.2,186.4 124.7,182.1 118.6,172.9 117.4,169.2 115.5,165.5 114.9,162.5 114.3,156.9 113.1,152 113.1,146.5 110.6,139.7 106.9,132.4 104.5,126.2 102.6,110.2 101.4,108.4 100.8,106.5 98.3,104.1 96.5,103.5 77.4,103.5 76.8,104.1 76.2,105.3 76.2,110.2 77.4,116.4 78.6,118.8 78.6,123.1 77.4,130.5 78.6,132.4 78.6,133.6 79.9,134.2 88.5,140.3 90.9,142.8 93.4,145.9 95.2,150.8 97.1,154.5 97.7,160M98.3,179.7 98.3,182.1 97.7,184 96.5,185.2 94.6,186.4 92.2,187 89.1,187 82.9,184 79.9,183.4 77.4,183.4 76.2,184 73.7,184.6 72.5,185.2 71.3,186.4 63.9,199.3 58.4,206.7 57.1,209.8 57.1,214.7 57.8,217.2 59,219.6 64.5,225.8 74.3,233.1 76.2,235 81.7,235 84.8,235.6 90.3,241.1 91.5,247.3 90.9,251.6 90.3,253.4 89.1,254.6 87.2,257.1 85.4,258.9 77.4,260.8 75.6,262.6 71.3,268.2 63.3,274.9 57.8,277.4 52.8,278.6 51,278.6 46.1,276.8 43.6,276.8 42,277.6M42,289.3 45.5,292.7 52.2,292.7 52.8,293.4 55.3,295.2 57.1,298.3 58.4,304.4 57.8,306.9 55.3,310.6 49.8,314.9 42,326M42,342.4 52.2,337.6 57.8,335.8 69.4,334.5 76.8,332.7 78.6,332.7 82.3,334.5 84.2,335.8 86,337.6 90.9,345 91.5,349.3 90.3,356.6 87.9,360.3 84.2,364.6 80.5,367.7 77.4,370.8 71.3,373.8 42,383.5"}}
-              - {draw: curve-11, geometry: {"d": "M65.1,99.2 67.6,99.2 68.2,98.6 68.8,97.3 70,96.1 70,91.2 68.2,84.4 67.6,80.7 67.6,77.1 68.8,67.2 70.7,64.1 71.9,60.5 73.7,56.8 73.7,54.9 71.9,54.3 71.3,53.7 64.5,51.2 60.2,48.8 55.3,45.1 52.8,42 50.8,38.5M42,92 46.1,96.1 50.4,98.6 52.2,99.2"}}
-              - {draw: curve-11, geometry: {"d": "M494,46.3L491,46.3 484.2,46.3 479.9,45.7 475.6,43.9 470.7,42.6 464.2,38.5M518.6,38.5L516.2,39.6 511.9,40.8 506.9,43.3 499.6,45.7 494,46.3"}}
-              - {draw: curve-11, geometry: {"d": "M226.1,161.2L224.3,161.2 223,161.9 219.4,160.6 216.9,158.8 213.2,155.7 210.8,154.5 202.8,149.6 200.9,148.3 198.5,144 197.9,142.2 195.4,140.3 190.5,137.3 189.3,136 189.3,134.8 187.4,131.7 187.4,128.7 187.4,125.6 188,124.4 189.3,123.1 189.9,121.9 191.1,121.3 192.9,120.1 194.2,120.1 197.9,121.3 200.9,122.5 202.2,123.1 204,125 205.8,127.4 207.1,129.3 208.9,134.8 210.8,137.9 212,140.3 214.4,144 216.9,145.9 218.1,147.1 225.5,148.9 228,151.4 228.6,152 229.2,154.5 229.2,155.7 229.2,157.5 228,159.4 226.1,161.2"}}
-              - {draw: curve-11, geometry: {"d": "M360.1,54.3 351.5,54.3 350.2,53.7 349,51.9 348.4,50.6 348.4,47.6 349,43.3 350.7,38.5M379.4,38.5 378.5,41.4 377.3,43.3 373,47.6 365.6,51.9 360.1,54.3"}}
-              - {draw: curve-11, geometry: {"d": "M537.1,80.1L535.2,80.1 531.5,80.7 526,80.1 524.8,79.5 522.9,78.3 521.7,76.4 521.7,74.6 521.1,71.5 521.7,68.4 521.7,66 524.1,61.7 525.4,58.6 527.8,56.2 532.1,53.7 534.6,52.5 536.4,52.5 538.9,52.5 540.7,53.7 542.6,55.5 543.8,56.8 543.8,58.6 545,59.8 545,67.2 545,69.1 545,71.5 543.8,74 543.2,75.2 542,77.1 540.1,78.3 537.1,80.1"}}
-              - {draw: curve-11, geometry: {"d": "M42,156.9L43,156.3 45.5,153.2 45.5,151.4 46.1,150.2 46.1,148.3 45.5,147.1 42.4,141.6 42,141.1"}}
-              - {draw: curve-11, geometry: {"d": "M307.8,64.8L304.8,65.4 301.7,64.8 301.1,64.1 299.9,62.9 299.2,61.7 299.9,59.8 301.7,58 304.2,56.2 307.2,55.5 307.8,55.5 308.5,56.2 310.3,56.8 310.9,58 311.5,59.2 311.5,61.1 311.5,61.7 310.3,62.9 309.7,64.8 307.8,64.8"}}
-              - {draw: curve-11, geometry: {"d": "M157.9,94.9L152.4,94.9 152.4,94.3 152.4,93 152.4,92.4 154.8,91.8 158.5,91.8 159.8,92.4 159.8,94.3 158.5,94.9 157.9,94.9"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-highest-elevation", "data-elevation": "4331"}
-            children:
-              - {draw: circle-7, geometry: {"cx": "529.6", "cy": "69.4", "r": "2.2"}}
-              - {draw: text-15, geometry: {"x": "533.8", "y": "73.2", "font-size": "10.8", "class": "t-cond"}, text: "4331"}
-              - {draw: area-5, geometry: {"points": "541.5,43.0 546.0,45.5 550.2,45.2 544.5,56.0 547.5,56.5 538.5,65.5 538.0,53.2 540.5,54.8"}}
-          - draw: group-7
-            geometry: {"class": "jeppesen-chart-mora", "data-mora": "6200"}
-            children:
-              - draw: text-8
-                geometry: {"x": "303.5", "y": "198.0"}
-                children:
-                  - {draw: text-span-2, geometry: {"font-size": "20.5", "class": "t-cond"}, text: "6"}
-                  - {draw: text-span-2, geometry: {"font-size": "13.5", "dx": "2.0", "class": "t-cond"}, text: "2"}
-          - draw: group-7
-            geometry: {"class": "jeppesen-chart-mora", "data-mora": "3500"}
-            children:
-              - draw: text-8
-                geometry: {"x": "791.0", "y": "162.5"}
-                children:
-                  - {draw: text-span-2, geometry: {"font-size": "20.5", "class": "t-cond"}, text: "3"}
-                  - {draw: text-span-2, geometry: {"font-size": "13.5", "dx": "2.0", "class": "t-cond"}, text: "5"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-north-arrow", "transform": "translate(873,134) scale(1.42)"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-north-globe"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-contour-legend"}
-            children:
-              - {draw: rectangle-7, geometry: {"x": "851.5", "y": "174.0", "width": "42.0", "height": "91.0"}}
-              - {draw: rectangle-20, geometry: {"x": "858.5", "y": "178.5", "width": "28.0", "height": "68.0"}}
-              - {draw: line-15, geometry: {"x1": "858.5", "y1": "201.7", "x2": "886.5", "y2": "201.7"}}
-              - {draw: line-15, geometry: {"x1": "858.5", "y1": "224.5", "x2": "886.5", "y2": "224.5"}}
-              - {draw: text-12, geometry: {"x": "872.5", "y": "190.5", "font-size": "9.4", "class": "t-cond"}, text: "6000"}
-              - {draw: text-12, geometry: {"x": "872.5", "y": "213.2", "font-size": "9.4", "class": "t-cond"}, text: "4000"}
-              - {draw: text-12, geometry: {"x": "872.5", "y": "236.2", "font-size": "9.4", "class": "t-cond"}, text: "2000"}
-              - {draw: text-12, geometry: {"x": "872.5", "y": "255.2", "font-size": "7.2", "class": "t-cond"}, text: "CONTOUR"}
-              - {draw: text-12, geometry: {"x": "872.5", "y": "262.8", "font-size": "7.2", "class": "t-cond"}, text: "INTERVALS"}
-      - {draw: circle-8, geometry: {"cx": "273.5", "cy": "353.5", "r": "27.5", "class": "jeppesen-chart-airport-shading"}}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-msa", "data-center": "ALT"}
-        children:
-          - {draw: circle-9, geometry: {"cx": "264", "cy": "365.5", "r": "377.8"}}
-          - {draw: curve-25, geometry: {"d": "M262.4,347.1L255.5,268M253.1,241L248.7,191.2M265.6,383.9L278.4,529.9M281.6,566.7L282.7,579.2M189.5,408.5L180,414M136.7,439L118.5,449.5M87.3,467.5L38.8,495.5M280.8,357.7L419.5,293M449.5,279L503,254.1M540,236.8L606.4,205.8"}}
-          - {draw: text-12, geometry: {"x": "250.9", "y": "255.4", "transform": "rotate(85 250.9 255.4)", "font-size": "10.9", "class": "t-cond"}, text: "175°"}
-          - {draw: text-12, geometry: {"x": "276", "y": "548.8", "transform": "rotate(85 276 548.8)", "font-size": "10.9", "class": "t-cond"}, text: "355°"}
-          - {draw: text-12, geometry: {"x": "102.9", "y": "462.7", "transform": "rotate(-30 102.9 462.7)", "font-size": "10.9", "class": "t-cond"}, text: "060°"}
-          - {draw: text-12, geometry: {"x": "521.4", "y": "249.7", "transform": "rotate(-25 521.4 249.7)", "font-size": "11.2", "class": "t-cond"}, text: "245°"}
-          - {draw: text-7, geometry: {"x": "531.7", "y": "122.8", "transform": "rotate(48 531.7 122.8)", "font-size": "16.1", "letter-spacing": ".8", "class": "t-cond"}, text: "ALT VOR"}
-          - draw: group-13
-            geometry: {"class": "jeppesen-chart-msa-altitude"}
-            children:
-              - {draw: text, geometry: {"x": "124.0", "y": "261.5", "font-size": "15.8", "letter-spacing": ".4", "class": "t-cond"}, text: "5900"}
-              - {draw: text, geometry: {"x": "373.5", "y": "208.5", "font-size": "15.8", "letter-spacing": ".4", "class": "t-cond"}, text: "6900"}
-              - {draw: text, geometry: {"x": "135.5", "y": "525.0", "font-size": "15.8", "letter-spacing": ".4", "class": "t-cond"}, text: "3500"}
-              - {draw: text, geometry: {"x": "383.5", "y": "489.5", "font-size": "15.8", "letter-spacing": ".4", "class": "t-cond"}, text: "3000"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-routes"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-sid": "MITOS 1C"}
-            children:
-              - {draw: procedure-track, geometry: {"d": "M260.0,350.8 L124.2,327.1 C84.0,322.0 66.0,348.0 66.0,377.0 C66.0,415.0 95.5,442.5 135.5,427.5 L170.5,409.5", "marker-end": "url(#arr-sid)"}}
-              - {draw: curve-23, geometry: {"d": "M121.2,337.7A145.5,145.5 0 0,1 129.6,309.8"}}
-              - {draw: text-12, geometry: {"x": "123.5", "y": "352.0", "font-size": "10.2", "class": "t-cond"}, text: "D9.5 ALT"}
-              - {draw: text-12, geometry: {"x": "191.5", "y": "355", "transform": "rotate(11.2 191.5 355)", "font-size": "11.2", "class": "t-cond"}, text: "MITOS 1C"}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-altitude-constraint", "data-altitude": "3100+"}
-                children:
-                  - {draw: area-3, geometry: {"points": "103.5,312.5 123.5,326.5 108.5,312.5"}}
-                  - {draw: text-38, geometry: {"x": "104.5", "y": "308.5", "font-size": "14.5", "class": "t-cond"}, text: "3100"}
-                  - {draw: line-21, geometry: {"x1": "83.5", "y1": "311.5", "x2": "125.5", "y2": "311.5"}}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-speed-warning", "data-speed": "MAX 220 KT"}
-                children:
-                  - {draw: area-3, geometry: {"points": "95.0,362.5 67.2,364.8 95.0,367.2"}}
-                  - {draw: text-39, geometry: {"x": "98.5", "y": "370.0", "font-size": "14.6", "letter-spacing": ".35", "class": "t-cond"}, text: "MAX 220 KT"}
-              - {draw: curve-17, geometry: {"d": "M247.1,372.9L187.5,399.1", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"transform": "translate(217.3,386) rotate(-23.7)"}
-                children:
-                  - {draw: rectangle-4, geometry: {"x": "-15.5", "y": "-6.2", "width": "31.0", "height": "10.5"}}
-                  - {draw: text-12, geometry: {"x": "0", "y": "1.8", "font-size": "9.4", "class": "t-cond"}, text: "R246"}
-              - draw: group
-                geometry: {"transform": "translate(152.5,432.5) rotate(-25.5)"}
-                children:
-                  - {draw: text-12, geometry: {"x": "-5.5", "y": "3.5", "font-size": "12.8", "class": "t-cond"}, text: "066°"}
-                  - {draw: line-22, geometry: {"x1": "9.0", "y1": "1.2", "x2": "19.5", "y2": "1.2", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-fix", "data-fix": "D6.3 ALT"}
-                children:
-                  - {draw: symbol, geometry: {"href": "#sym-fix-sid", "x": "178.1", "y": "405.8"}}
-                  - {draw: text-12, geometry: {"x": "142.0", "y": "396.5", "font-size": "14.2", "class": "t-cond"}, text: "D6.3 ALT"}
-              - {draw: procedure-track, geometry: {"d": "M186,406 L296.0,407.6 C314.0,408.2 323.0,410.8 336.5,420", "marker-end": "url(#arr-sid)"}}
-              - draw: text-15
-                geometry: {"x": "191.5", "y": "422.5", "font-size": "13.5", "class": "t-cond"}
-                text: "091°"
-                children:
-                  - {draw: text-span-3, geometry: {"font-size": "10.5", "dy": "1.0"}, text: "hdg"}
-              - {draw: line-23, geometry: {"x1": "275", "y1": "380.4", "x2": "303.9", "y2": "419.4", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"transform": "translate(289.3,399.7) rotate(53.5)"}
-                children:
-                  - {draw: rectangle-4, geometry: {"x": "-11.5", "y": "-5.2", "width": "23.0", "height": "9.6"}}
-                  - {draw: text-12, geometry: {"x": "0", "y": "2.8", "font-size": "10.5", "class": "t-cond"}, text: "143°"}
-              - {draw: line-23, geometry: {"x1": "279.2", "y1": "376.1", "x2": "325.8", "y2": "408.8", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"transform": "translate(303.3,393) rotate(35.0)"}
-                children:
-                  - {draw: rectangle-4, geometry: {"x": "-11.5", "y": "-5.2", "width": "23.0", "height": "9.6"}}
-                  - {draw: text-12, geometry: {"x": "0", "y": "2.8", "font-size": "10.5", "class": "t-cond"}, text: "126°"}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-fix", "data-fix": "D6.5 ALT"}
-                children:
-                  - {draw: symbol, geometry: {"href": "#sym-fix-sid", "x": "343.5", "y": "424.6"}}
-                  - {draw: text-12, geometry: {"x": "305.5", "y": "443.5", "font-size": "14.2", "class": "t-cond"}, text: "D6.5 ALT"}
-              - {draw: procedure-track, geometry: {"d": "M351.5,425.5 C360.5,425.5 365.5,423.5 371.0,415.8 L462.5,290.5", "marker-end": "url(#arr-sid)"}}
-              - {draw: line-23, geometry: {"x1": "289.0", "y1": "533.5", "x2": "360.5", "y2": "436.0", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"transform": "translate(339.0,464.5) rotate(-53.8)"}
-                children:
-                  - {draw: rectangle-4, geometry: {"x": "-16.5", "y": "-6.2", "width": "33.0", "height": "12.0"}}
-                  - {draw: text-12, geometry: {"x": "0", "y": "3.8", "font-size": "12.2", "class": "t-cond"}, text: "036°"}
-              - draw: group-7
-                geometry: {"transform": "translate(310.0,504.5) rotate(-53.8)"}
-                children:
-                  - {draw: text-4, geometry: {"x": "14.0", "y": "-4.8", "font-size": "11.8", "class": "t-cond"}, text: "VSJ"}
-                  - {draw: text-16, geometry: {"x": "4.0", "y": "11.8", "font-size": "11.8", "class": "t-cond"}, text: "113.0"}
-                  - draw: group-7
-                    geometry: {"class": "jeppesen-chart-morse"}
-                    children:
-                      - {draw: circle-4, geometry: {"cx": "-19", "cy": "-13", "r": ".8"}}
-                      - {draw: circle-4, geometry: {"cx": "-16", "cy": "-13", "r": ".8"}}
-                      - {draw: circle-4, geometry: {"cx": "-13", "cy": "-13", "r": ".8"}}
-                      - {draw: rectangle-2, geometry: {"x": "-11", "y": "-13.75", "width": "4.6", "height": "1.5"}}
-                      - {draw: circle-4, geometry: {"cx": "-13", "cy": "-9.9", "r": ".8"}}
-                      - {draw: circle-4, geometry: {"cx": "-10", "cy": "-9.9", "r": ".8"}}
-                      - {draw: circle-4, geometry: {"cx": "-7", "cy": "-9.9", "r": ".8"}}
-                      - {draw: circle-4, geometry: {"cx": "-25", "cy": "-6.8", "r": ".8"}}
-                      - {draw: rectangle-2, geometry: {"x": "-23", "y": "-7.55", "width": "4.6", "height": "1.5"}}
-                      - {draw: rectangle-2, geometry: {"x": "-17", "y": "-7.55", "width": "4.6", "height": "1.5"}}
-                      - {draw: rectangle-2, geometry: {"x": "-11", "y": "-7.55", "width": "4.6", "height": "1.5"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-sid": "MITOS 2A"}
-            children:
-              - {draw: procedure-track, geometry: {"d": "M285.0,355.2 L305.5,359.0 C328.0,363.2 344.5,358.0 364.5,344.5 L415.0,306.8 C421.0,302.5 426.5,299.6 434.0,296.5 L458.0,286.4", "marker-end": "url(#arr-sid)"}}
-              - {draw: curve-23, geometry: {"d": "M307.2,354.7A44.5,44.5 0 0,1 306.3,379.3"}}
-              - {draw: text-12, geometry: {"x": "331.5", "y": "387.5", "font-size": "10.2", "class": "t-cond"}, text: "D2.8 ALT"}
-              - draw: group
-                geometry: {"transform": "translate(391.5,345.0) rotate(-33.5)"}
-                children:
-                  - draw: text-12
-                    geometry: {"x": "0", "y": "4.5", "font-size": "13.0", "class": "t-cond"}
-                    text: "056°"
-                    children:
-                      - {draw: text-span-3, geometry: {"font-size": "10.0"}, text: "hdg"}
-                      - {draw: text-span-3, geometry: {"font-size": "11.0", "dx": "4.0"}, text: "MITOS 2A"}
-              - draw: group
-                geometry: {"transform": "translate(384.0,318.0) rotate(-23.0)"}
-                children:
-                  - {draw: line-17, geometry: {"x1": "-22.0", "y1": "0", "x2": "-15.0", "y2": "0"}}
-                  - {draw: text-12, geometry: {"x": "0", "y": "3.8", "font-size": "12.2", "class": "t-cond"}, text: "068°"}
-                  - {draw: line-23, geometry: {"x1": "14.5", "y1": "0", "x2": "29.0", "y2": "0", "marker-end": "url(#arr-slim)"}}
-              - draw: group
-                geometry: {"transform": "translate(435.5,286.5) rotate(-22.5)"}
-                children:
-                  - {draw: text-12, geometry: {"x": "0", "y": "-1.5", "font-size": "10.8", "class": "t-cond"}, text: "D14.7"}
-                  - {draw: line-23, geometry: {"x1": "-15.5", "y1": "2.2", "x2": "21.5", "y2": "2.2", "marker-end": "url(#arr-slim)"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-fix", "data-fix": "SUMMO"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-fix-sid", "x": "468.5", "y": "282.5"}}
-              - {draw: text-15, geometry: {"x": "475.5", "y": "298.5", "font-size": "14.2", "class": "t-cond"}, text: "SUMMO"}
-              - {draw: text-15, geometry: {"x": "475.5", "y": "313.5", "font-size": "10.8", "class": "t-cond"}, text: "MITOS 2A"}
-              - draw: group
-                geometry: {"class": "jeppesen-chart-altitude-constraint", "data-altitude": "5000+"}
-                children:
-                  - {draw: text-38, geometry: {"x": "548.0", "y": "317.5", "font-size": "15.0", "class": "t-cond"}, text: "5000"}
-                  - {draw: line-21, geometry: {"x1": "526.0", "y1": "320.5", "x2": "570.0", "y2": "320.5"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-route-segment", "data-segment": "SUMMO-MITOS"}
-            children:
-              - {draw: line-24, geometry: {"x1": "479.5", "y1": "278.0", "x2": "651.0", "y2": "206.9", "marker-end": "url(#arr-sid)"}}
-              - {draw: text-12, geometry: {"x": "563", "y": "240.6", "transform": "rotate(-22.6 563 240.6)", "font-size": "9.8", "class": "t-cond"}, text: "13.7"}
-              - draw: group
-                geometry: {"transform": "translate(627.5,212.5) rotate(-22.6)"}
-                children:
-                  - {draw: text-12, geometry: {"x": "0", "y": "-2.2", "font-size": "10.0", "class": "t-cond"}, text: "D28.4"}
-                  - {draw: line-23, geometry: {"x1": "-15.5", "y1": "1.2", "x2": "21.5", "y2": "1.2", "marker-end": "url(#arr-slim)"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-fix", "data-fix": "MITOS"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-fix-sid", "x": "660.2", "y": "203.1"}}
-              - {draw: text-15, geometry: {"x": "667.5", "y": "193.5", "font-size": "17.5", "letter-spacing": ".2", "class": "t-cond"}, text: "MITOS"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-airport", "data-icao": "LEAL"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-spot-elevation", "data-elevation": "299"}
-            children:
-              - {draw: circle-10, geometry: {"cx": "249.5", "cy": "346.5", "r": "4.8"}}
-              - {draw: text-12, geometry: {"x": "238.5", "y": "338.0", "font-size": "10.4", "class": "t-cond"}, text: "299"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-vor", "data-navaid": "ALT", "transform": "translate(264,365.5)"}
-            children:
-              - {draw: symbol, geometry: {"href": "#vor-dme-rose", "transform": "scale(0.74)"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-runway", "data-runway": "10/28", "transform": "translate(272.8,353.0) rotate(10.2)"}
-            children:
-              - {draw: rectangle-21, geometry: {"x": "-12.5", "y": "-1.9", "width": "25.0", "height": "3.8"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-navaid-box jeppesen-chart-vor-box", "data-ident": "ALT"}
-            children:
-              - {draw: area-3, geometry: {"points": "262.8,312.2 264.0,349.0 267.8,312.2"}}
-              - {draw: rectangle-4, geometry: {"x": "220.8", "y": "285.7", "width": "91.4", "height": "26.5", "rx": "3.0"}}
-              - {draw: curve-26, geometry: {"d": "M248.5,285.7H223.8A3.0,3.0 0 0,0 220.8,288.7V309.2A3.0,3.0 0 0,0 223.8,312.2H309.2A3.0,3.0 0 0,0 312.2,309.2V288.7A3.0,3.0 0 0,0 309.2,285.7H284.5"}}
-              - {draw: rectangle, geometry: {"x": "249", "y": "279", "width": "35", "height": "9"}}
-              - {draw: text-12, geometry: {"x": "266.5", "y": "289", "font-size": "9.8", "class": "t-cond"}, text: "ALTET"}
-              - {draw: text-15, geometry: {"x": "225", "y": "296.2", "font-size": "8.2"}, text: "D"}
-              - {draw: text-12, geometry: {"x": "269.7", "y": "303.2", "font-size": "13.6", "class": "t-cond"}, text: "113.8 ALT"}
-              - draw: group-9
-                geometry: {"class": "jeppesen-chart-morse"}
-                children:
-                  - {draw: circle-4, geometry: {"cx": "251.8", "cy": "308.6", "r": "1"}}
-                  - {draw: rectangle-2, geometry: {"x": "254.4", "y": "307.8", "width": "5.1", "height": "1.7", "rx": "0.4"}}
-                  - {draw: circle-4, geometry: {"cx": "264.6", "cy": "308.6", "r": "1"}}
-                  - {draw: rectangle-2, geometry: {"x": "267.1", "y": "307.8", "width": "5.1", "height": "1.7", "rx": "0.4"}}
-                  - {draw: circle-4, geometry: {"cx": "274.8", "cy": "308.6", "r": "1"}}
-                  - {draw: circle-4, geometry: {"cx": "278.2", "cy": "308.6", "r": "1"}}
-                  - {draw: rectangle-2, geometry: {"x": "283.3", "y": "307.8", "width": "5.1", "height": "1.7", "rx": "0.4"}}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-title-box"}
-    children:
-      - {draw: rectangle-22, geometry: {"x": "42", "y": "38.5", "width": "225.5", "height": "153.2"}}
-      - {draw: line-4, geometry: {"x1": "42", "y1": "76.6", "x2": "267.5", "y2": "76.6"}}
-      - {draw: line-25, geometry: {"x1": "100.8", "y1": "38.5", "x2": "100.8", "y2": "76.6"}}
-      - draw: group-13
-        geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "AptElev"}
-        children:
-          - {draw: text-2, geometry: {"x": "71.4", "y": "53.5", "font-size": "11.6", "class": "t-cond"}, text: "Apt Elev"}
-          - {draw: text-2, geometry: {"x": "71.4", "y": "70.5", "font-size": "16.2", "class": "t-cond"}, text: "142"}
-      - draw: group-7
-        geometry: {"class": "jeppesen-chart-briefing-notes"}
-        children:
-          - {draw: text-2, geometry: {"x": "108.5", "y": "51.2", "font-size": "11.2", "letter-spacing": ".12", "class": "t-cond"}, text: "Trans alt: 6000"}
-          - {draw: text-2, geometry: {"x": "108.5", "y": "62.2", "font-size": "11.2", "letter-spacing": ".12", "class": "t-cond"}, text: "RWY 28: EXPECT close-in"}
-          - {draw: text-2, geometry: {"x": "108.5", "y": "73.2", "font-size": "11.2", "letter-spacing": ".12", "class": "t-cond"}, text: "obstacles."}
-      - draw: group-13
-        geometry: {"class": "jeppesen-chart-procedure-title"}
-        children:
-          - {draw: text-2, geometry: {"x": "154.8", "y": "100.0", "font-size": "19.6", "letter-spacing": ".35", "class": "t-cond"}, text: "MITOS 2A [MITO2A]"}
-          - {draw: text-2, geometry: {"x": "154.8", "y": "122.0", "font-size": "19.6", "letter-spacing": ".35", "class": "t-cond"}, text: "MITOS 1C [MITO1C]"}
-          - {draw: text-2, geometry: {"x": "154.8", "y": "144.0", "font-size": "19.2", "letter-spacing": ".35", "class": "t-cond"}, text: "DEPARTURES"}
-          - {draw: text-2, geometry: {"x": "154.8", "y": "161.2", "font-size": "13.0", "letter-spacing": ".22", "class": "t-cond"}, text: "RECOMMENDED FOR RNAV EQUIPPED"}
-          - {draw: text-2, geometry: {"x": "154.8", "y": "176.2", "font-size": "13.0", "letter-spacing": ".22", "class": "t-cond"}, text: "AIRCRAFT VIA AIRWAYS (U)N-608"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-tables"}
-    children:
-      - draw: group
-        geometry: {"class": "jeppesen-chart-climb-gradient"}
-        children:
-          - {draw: rectangle-23, geometry: {"x": "664.2", "y": "283.7", "width": "268.3", "height": "89.8"}}
-          - {draw: text-15, geometry: {"x": "671.5", "y": "296.8", "font-size": "11.0", "letter-spacing": ".12", "class": "t-cond"}, text: "These SIDs require a minimum climb gradient"}
-          - {draw: text-15, geometry: {"x": "671.5", "y": "307.6", "font-size": "11.0", "letter-spacing": ".12", "class": "t-cond"}, text: "of"}
-          - draw: text-15
-            geometry: {"x": "671.5", "y": "320.0", "font-size": "11.2", "letter-spacing": ".12", "class": "t-cond"}
-            text: "MITOS 2A: "
-            children:
-              - {draw: text-span-4, text: "5.5% up to 5000."}
-          - draw: text-15
-            geometry: {"x": "671.5", "y": "331.8", "font-size": "11.2", "letter-spacing": ".12", "class": "t-cond"}
-            text: "MITOS 1C: "
-            children:
-              - {draw: text-span-4, text: "5.5% up to FL70."}
-          - {draw: rectangle-7, geometry: {"x": "671", "y": "337.5", "width": "257", "height": "32"}}
-          - {draw: line-15, geometry: {"x1": "671", "y1": "353.5", "x2": "928", "y2": "353.5"}}
-          - {draw: line-15, geometry: {"x1": "757.5", "y1": "337.5", "x2": "757.5", "y2": "369.5"}}
-          - {draw: line-15, geometry: {"x1": "785.8", "y1": "337.5", "x2": "785.8", "y2": "369.5"}}
-          - {draw: line-15, geometry: {"x1": "814.2", "y1": "337.5", "x2": "814.2", "y2": "369.5"}}
-          - {draw: line-15, geometry: {"x1": "842.5", "y1": "337.5", "x2": "842.5", "y2": "369.5"}}
-          - {draw: line-15, geometry: {"x1": "870.8", "y1": "337.5", "x2": "870.8", "y2": "369.5"}}
-          - {draw: line-15, geometry: {"x1": "899.2", "y1": "337.5", "x2": "899.2", "y2": "369.5"}}
-          - {draw: text-15, geometry: {"x": "674.5", "y": "349.3", "font-size": "11.0", "letter-spacing": ".1", "class": "t-cond"}, text: "Gnd speed-KT"}
-          - {draw: text-12, geometry: {"x": "771.6", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "75"}
-          - {draw: text-12, geometry: {"x": "800", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "100"}
-          - {draw: text-12, geometry: {"x": "828.4", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "150"}
-          - {draw: text-12, geometry: {"x": "856.6", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "200"}
-          - {draw: text-12, geometry: {"x": "885", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "250"}
-          - {draw: text-12, geometry: {"x": "913.6", "y": "349.3", "font-size": "11.0", "class": "t-cond"}, text: "300"}
-          - {draw: text-15, geometry: {"x": "674.5", "y": "365.3", "font-size": "11.0", "letter-spacing": ".1", "class": "t-cond"}, text: "5.5% V/V(fpm)"}
-          - {draw: text-12, geometry: {"x": "771.6", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "418"}
-          - {draw: text-12, geometry: {"x": "800", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "557"}
-          - {draw: text-12, geometry: {"x": "828.4", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "835"}
-          - {draw: text-12, geometry: {"x": "856.6", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "1114"}
-          - {draw: text-12, geometry: {"x": "885", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "1392"}
-          - {draw: text-12, geometry: {"x": "913.6", "y": "365.3", "font-size": "11.0", "class": "t-cond"}, text: "1671"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-routing-table"}
-        children:
-          - {draw: rectangle-24, geometry: {"x": "431.2", "y": "373.5", "width": "501.3", "height": "90.5"}}
-          - {draw: line-26, geometry: {"x1": "431.2", "y1": "387.5", "x2": "932.5", "y2": "387.5"}}
-          - {draw: line-15, geometry: {"x1": "431.2", "y1": "414.0", "x2": "932.5", "y2": "414.0"}}
-          - {draw: line-27, geometry: {"x1": "509.2", "y1": "373.5", "x2": "509.2", "y2": "464.0"}}
-          - {draw: line-27, geometry: {"x1": "545.8", "y1": "373.5", "x2": "545.8", "y2": "464.0"}}
-          - draw: group-10
-            geometry: {"font-size": "11.0", "class": "t-cond"}
-            children:
-              - {draw: text-8, geometry: {"x": "470.2", "y": "384.4"}, text: "SID"}
-              - {draw: text-8, geometry: {"x": "527.5", "y": "384.4"}, text: "RWY"}
-              - {draw: text-8, geometry: {"x": "739.0", "y": "384.4"}, text: "ROUTING"}
-          - draw: group-10
-            geometry: {"font-size": "11.2", "class": "t-cond"}
-            children:
-              - {draw: text-8, geometry: {"x": "470.2", "y": "399.5"}, text: "MITOS 2A"}
-              - {draw: text-8, geometry: {"x": "527.5", "y": "399.5"}, text: "10"}
-              - {draw: text-8, geometry: {"x": "470.2", "y": "425.6"}, text: "MITOS 1C"}
-              - {draw: text-8, geometry: {"x": "527.5", "y": "425.6"}, text: "28"}
-          - draw: group-14
-            geometry: {"font-size": "11.0", "letter-spacing": ".14", "class": "t-cond"}
-            children:
-              - {draw: text-8, geometry: {"x": "553.5", "y": "399.5"}, text: "Climb on runway heading to D2.8 ALT, turn LEFT, 056° heading, intercept"}
-              - {draw: text-8, geometry: {"x": "553.5", "y": "410.5"}, text: "ALT R068 via SUMMO to MITOS."}
-              - {draw: text-8, geometry: {"x": "553.5", "y": "425.6"}, text: "Climb on runway heading to D9.5 ALT, turn LEFT, intercept ALT R246"}
-              - {draw: text-8, geometry: {"x": "553.5", "y": "436.6"}, text: "inbound to D6.3 ALT, turn RIGHT, 091° heading, when passing ALT R143"}
-              - {draw: text-8, geometry: {"x": "553.5", "y": "447.6"}, text: "turn RIGHT, intercept ALT R126 to D6.5 ALT, turn LEFT, intercept VSJ"}
-              - {draw: text-8, geometry: {"x": "553.5", "y": "458.6"}, text: "R036 to SUMMO, turn RIGHT, intercept ALT R068 to MITOS."}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-contingency"}
-        children:
-          - {draw: rectangle-24, geometry: {"x": "431.2", "y": "464.0", "width": "501.3", "height": "115"}}
-          - {draw: line-26, geometry: {"x1": "431.2", "y1": "478.6", "x2": "932.5", "y2": "478.6"}}
-          - {draw: text-12, geometry: {"x": "681.9", "y": "475.2", "font-size": "11.6", "letter-spacing": ".2", "class": "t-cond"}, text: "CONTINGENCY DEPARTURE"}
-          - draw: group-14
-            geometry: {"font-size": "11.0", "letter-spacing": ".14", "class": "t-cond"}
-            children:
-              - {draw: text-8, geometry: {"x": "442.0", "y": "490.5"}, text: "In case of one or more navaid failure following procedure shall be carried out:"}
-              - draw: text-8
-                geometry: {"x": "442.0", "y": "501.8"}
-                text: "RWY 10: "
-                children:
-                  - {draw: text-span-4, text: "Climb on runway heading to 3000, turn by following ATC instructions."}
-              - draw: text-8
-                geometry: {"x": "442.0", "y": "513.0"}
-                text: "RWY 28: "
-                children:
-                  - {draw: text-span-4, text: "Climb on 270° heading to 4500, turn by following ATC instructions."}
-              - {draw: text-8, geometry: {"x": "441.5", "y": "534.5"}, text: "These departures require minimum climb"}
-              - {draw: text-8, geometry: {"x": "441.5", "y": "545.5"}, text: "gradients of"}
-              - draw: text-8
-                geometry: {"x": "441.5", "y": "557.5"}
-                text: "RWY 10: "
-                children:
-                  - {draw: text-span-4, geometry: {"dx": "2.0"}, text: "5.0%."}
-              - draw: text-8
-                geometry: {"x": "441.5", "y": "569.0"}
-                text: "RWY 28: "
-                children:
-                  - {draw: text-span-4, geometry: {"dx": "2.0"}, text: "7.0%."}
-          - {draw: rectangle-7, geometry: {"x": "668", "y": "522.4", "width": "256.8", "height": "48.3"}}
-          - {draw: line-15, geometry: {"x1": "668", "y1": "538.5", "x2": "924.8", "y2": "538.5"}}
-          - {draw: line-15, geometry: {"x1": "668", "y1": "554.6", "x2": "924.8", "y2": "554.6"}}
-          - {draw: line-15, geometry: {"x1": "754.2", "y1": "522.4", "x2": "754.2", "y2": "570.7"}}
-          - {draw: line-15, geometry: {"x1": "782.5", "y1": "522.4", "x2": "782.5", "y2": "570.7"}}
-          - {draw: line-15, geometry: {"x1": "811", "y1": "522.4", "x2": "811", "y2": "570.7"}}
-          - {draw: line-15, geometry: {"x1": "839", "y1": "522.4", "x2": "839", "y2": "570.7"}}
-          - {draw: line-15, geometry: {"x1": "867.5", "y1": "522.4", "x2": "867.5", "y2": "570.7"}}
-          - {draw: line-15, geometry: {"x1": "895.8", "y1": "522.4", "x2": "895.8", "y2": "570.7"}}
-          - {draw: text-15, geometry: {"x": "671.5", "y": "534.3", "font-size": "11.0", "letter-spacing": ".1", "class": "t-cond"}, text: "Gnd speed-KT"}
-          - {draw: text-12, geometry: {"x": "768.4", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "75"}
-          - {draw: text-12, geometry: {"x": "796.8", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "100"}
-          - {draw: text-12, geometry: {"x": "825", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "150"}
-          - {draw: text-12, geometry: {"x": "853.2", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "200"}
-          - {draw: text-12, geometry: {"x": "881.6", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "250"}
-          - {draw: text-12, geometry: {"x": "910.3", "y": "534.3", "font-size": "11.0", "class": "t-cond"}, text: "300"}
-          - {draw: text-15, geometry: {"x": "671.5", "y": "550.4", "font-size": "11.0", "letter-spacing": ".1", "class": "t-cond"}, text: "7.0% V/V(fpm)"}
-          - {draw: text-12, geometry: {"x": "768.4", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "532"}
-          - {draw: text-12, geometry: {"x": "796.8", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "709"}
-          - {draw: text-12, geometry: {"x": "825", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "1063"}
-          - {draw: text-12, geometry: {"x": "853.2", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "1418"}
-          - {draw: text-12, geometry: {"x": "881.6", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "1772"}
-          - {draw: text-12, geometry: {"x": "910.3", "y": "550.4", "font-size": "11.0", "class": "t-cond"}, text: "2127"}
-          - {draw: text-15, geometry: {"x": "671.5", "y": "566.5", "font-size": "11.0", "letter-spacing": ".1", "class": "t-cond"}, text: "5.0% V/V(fpm)"}
-          - {draw: text-12, geometry: {"x": "768.4", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "380"}
-          - {draw: text-12, geometry: {"x": "796.8", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "506"}
-          - {draw: text-12, geometry: {"x": "825", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "760"}
-          - {draw: text-12, geometry: {"x": "853.2", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "1013"}
-          - {draw: text-12, geometry: {"x": "881.6", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "1266"}
-          - {draw: text-12, geometry: {"x": "910.3", "y": "566.5", "font-size": "11.0", "class": "t-cond"}, text: "1519"}
-  - {draw: rectangle-25, geometry: {"x": "42", "y": "38.5", "width": "890.5", "height": "540.5"}}
-  - draw: group-12
-    geometry: {"font-size": "8.5"}
-    children:
-      - {draw: text-8, geometry: {"x": "33", "y": "611"}, text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE."}
-      - {draw: text-8, geometry: {"x": "33", "y": "623"}, text: "© Jeppesen Sanderson, Inc. 2018"}
+type: sid
+id: "APWK"
+airport: "LEAL"
+index: "10-3C"
+canvas: [1000, 634]
+
+projection:
+  origin: N38.5000000 W0.5000000
+  at: [316, 158]
+  east: [903, 0]
+  north: [0, -903]
+
+fixes:
+  D6.3 ALT: {at: N38.2254201 W0.6943928, type: "intersection"}
+  D6.5 ALT: {at: N38.2047555 W0.4612453, type: "intersection"}
+  SUMMO: {at: N38.3619286 W0.2846195, type: "intersection"}
+  MITOS: {at: N38.4490475 W0.0132862, type: "intersection"}
+
+stations:
+  ALT: {at: N38.2701875 W0.5733479, type: "vorDme"}
+
+windows:
+  plan-clip: [[[42.0, 38.5], [932.5, 38.5], [932.5, 579.0], [42.0, 579.0], [42.0, 38.5]]]
+
+frame:
+  - {at: [0.0, 0.0], extent: [1000.0, 634.0], surface: "paper"}
+  - {at: [42.0, 38.5], extent: [890.5, 540.5], boundary: "ink", weight: 2.1}
+  - {at: [33.0, 611.0], text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE.", italic: true, size: 8.5}
+  - {at: [33.0, 623.0], text: "© Jeppesen Sanderson, Inc. 2018", italic: true, size: 8.5}
+
+scale:
+  - {at: [40.5, 31.5], text: "1 in=7.5 NM", bold: true, size: 9.6, fit: 0.82}
+  - {outlines: [[[96.8, 32.3], [96.8, 38.5]], [[111.9, 33.3], [111.9, 38.5]], [[127.0, 33.3], [127.0, 38.5]], [[142.0, 33.3],
+      [142.0, 38.5]], [[157.1, 33.3], [157.1, 38.5]], [[172.2, 32.3], [172.2, 38.5]], [[247.6, 32.3], [247.6, 38.5]], [[323.0, 32.3],
+      [323.0, 38.5]], [[398.4, 32.3], [398.4, 38.5]], [[473.8, 32.3], [473.8, 38.5]], [[549.2, 32.3], [549.2, 38.5]], [[624.6, 32.3],
+      [624.6, 38.5]], [[700.0, 32.3], [700.0, 38.5]], [[775.4, 32.3], [775.4, 38.5]], [[850.8, 32.3], [850.8, 38.5]]], weight: 1.25}
+  - {at: [99.0, 31.5], value: "5", bold: true, size: 9.2, fit: 0.82}
+  - {at: [174.4, 31.5], value: "0", bold: true, size: 9.2, fit: 0.82}
+  - {at: [249.8, 31.5], value: "5", bold: true, size: 9.2, fit: 0.82}
+  - {at: [325.2, 31.5], value: "10", bold: true, size: 9.2, fit: 0.82}
+  - {at: [400.6, 31.5], value: "15", bold: true, size: 9.2, fit: 0.82}
+  - {at: [476.0, 31.5], value: "20", bold: true, size: 9.2, fit: 0.82}
+  - {at: [551.4, 31.5], value: "25", bold: true, size: 9.2, fit: 0.82}
+  - {at: [626.8, 31.5], value: "30", bold: true, size: 9.2, fit: 0.82}
+  - {at: [702.2, 31.5], value: "35", bold: true, size: 9.2, fit: 0.82}
+  - {at: [777.6, 31.5], value: "40", bold: true, size: 9.2, fit: 0.82}
+  - {at: [853.0, 31.5], value: "45", bold: true, size: 9.2, fit: 0.82}
+
+marginNotes:
+  - {at: [31.2, 37.5], angle: 90.0, text: "NOT FOR NAVIGATIONAL USE.", bold: true, size: 8.6, fit: 0.82, tracking: 0.25}
+  - {at: [35.5, 420.0], angle: 90.0, radius: 4.0, boundary: "ink", weight: 0.95}
+  - {at: [33.1, 420.0], angle: 90.0, text: "C", align: "middle", bold: true, size: 6.4}
+  - {at: [32.5, 427.5], angle: 90.0, text: "JEPPESEN, 2017. ALL RIGHTS RESERVED.", bold: true, size: 8.5, fit: 0.82, tracking: 0.18}
+
+header:
+  - {at: [951.5, 38.5], angle: 90.0, text: "LEAL/ALC", bold: true, size: 20.2, fit: 0.82, tracking: 0.2}
+  - {at: [936.5, 38.5], angle: 90.0, text: "ALICANTE-ELCHE", bold: true, size: 14.6, fit: 0.82, tracking: 0.25}
+  - {at: [953.0, 174.0], angle: 90.0, text: "GSPRM", bold: true, size: 15.0, tracking: 0.3}
+  - {via: [[967.3, 238.5], [967.3, 269.0], [957.8, 260.3], [963.1, 254.3], [963.1, 245.9]], closed: true, surface: "ink"}
+  - {via: [[961.5, 247.0], [961.5, 257.1], [959.0, 259.5], [959.0, 251.5]], closed: true, surface: "paper"}
+  - {at: [957.8, 271.5], angle: 90.0, text: "JEPPESEN", bold: true, size: 14.2, tracking: 1.05}
+  - {at: [938.3, 223.0], angle: 90.0, text: "18 AUG 17", bold: true, size: 11.4, tracking: 0.2}
+  - {via: [[954.5, 280.5], [954.5, 323.3], [954.087, 326.174], [952.881, 328.815], [950.98, 331.009], [948.537, 332.578],
+      [945.752, 333.396], [942.848, 333.396], [940.063, 332.578], [937.62, 331.009], [935.719, 328.815], [934.513, 326.174],
+      [934.1, 323.3], [934.1, 280.5]], closed: true, surface: "ink"}
+  - {via: [[953.1, 293.0], [953.1, 323.3], [952.669, 326.019], [951.419, 328.473], [949.473, 330.419], [947.019, 331.669],
+      [944.3, 332.1], [941.581, 331.669], [939.127, 330.419], [937.181, 328.473], [935.931, 326.019], [935.5, 323.3], [935.5, 293.0],
+      [935.931, 290.281], [937.181, 287.827], [939.127, 285.881], [941.581, 284.631], [944.3, 284.2], [947.019, 284.631],
+      [949.473, 285.881], [951.419, 287.827], [952.669, 290.281], [953.1, 293.0]], closed: true, surface: "paper"}
+  - {at: [939.7, 308.1], angle: 90.0, text: "10-3C", align: "middle", bold: true, size: 14.4, fit: 0.82}
+  - {at: [954.7, 579.0], angle: 90.0, text: "ALICANTE, SPAIN", align: "end", bold: true, size: 19.5, fit: 0.82, tracking: 0.25}
+  - {at: [950.9, 542.5], angle: 90.0, extent: [36.5, 16.2], corner: 1.0, surface: "ink"}
+  - {at: [939.0, 560.7], angle: 90.0, text: "SID", tone: "paper", align: "middle", bold: true, size: 11.8, fit: 0.82, tracking: 0.9}
+
+plan:
+  - grid:
+      window: "plan-clip"
+      details:
+        - {via: [N38.5004229 W0.5686297, N38.4972075 E0.3723497], boundary: "pavement", weight: 0.6}
+        - {via: [N38.6323367 W0.4994329, N38.0337763 W0.4994376], boundary: "pavement", weight: 0.55}
+        - {via: [N38.6312649 E0.0025490, N38.3597296 E0.0006582], boundary: "pavement", weight: 0.65}
+        - {outlines: [[N38.4972702 E0.3638602, N38.4972075 E0.3723497], [N38.6312649 E0.0025490, N38.6246205 E0.0025026],
+            [N38.0398671 W0.4994376, N38.0337763 W0.4994376]], weight: 0.9}
+        - {at: N38.5066280 W0.5622674, extent: [24.5, 10.5], surface: "paper"}
+        - {at: N38.4975483 W0.5601370, coordinate: "38-30", size: 8.2, fit: 0.82}
+        - {at: N38.0509400 W0.5175784, extent: [25.0, 10.5], surface: "paper"}
+        - {at: N38.0415282 W0.5000000, coordinate: "00-30", align: "middle", size: 8.2, fit: 0.82}
+        - {at: N38.3760853 W0.0175924, extent: [26.0, 10.5], surface: "paper"}
+        - {at: N38.3665955 E0.0007059, coordinate: "00-00", align: "middle", size: 8.4, fit: 0.82}
+  - terrain:
+      window: "plan-clip"
+      details:
+        - {weight: 0.58, coastline: [[N38.4874013 W0.2855177, N38.4880608 W0.2828276, N38.4880577 W0.2811298, N38.4900446 W0.2777281,
+            N38.4900346 W0.2724933, N38.4941218 W0.2672451, N38.4988443 W0.2481271, N38.4988330 W0.2428916, N38.4994799 W0.2349651,
+            N38.5022388 W0.2307097, N38.5063261 W0.2263074, N38.5076447 W0.2219152, N38.5069722 W0.2185214, N38.5076301 W0.2158300,
+            N38.5056433 W0.2185266, N38.5056412 W0.2176775, N38.5097194 W0.2097362, N38.5130109 W0.1975514, N38.5144462 W0.1958469,
+            N38.5144348 W0.1914595, N38.5157614 W0.1906046, N38.5136412 W0.1845278, N38.5157311 W0.1792819, N38.5143929 W0.1758910,
+            N38.5157096 W0.1714975, N38.5191279 W0.1662449, N38.5238873 W0.1653735, N38.5231020 W0.1618384, N38.5238674 W0.1584375,
+            N38.5258607 W0.1584281, N38.5286342 W0.1601137, N38.5319461 W0.1565588, N38.5360104 W0.1453550, N38.5359726 W0.1330381,
+            N38.5353029 W0.1313426, N38.5325263 W0.1288086, N38.5339633 W0.1279518, N38.5352755 W0.1227067, N38.5339069 W0.1105388,
+            N38.5317882 W0.1061616, N38.5284689 W0.1070291, N38.5270235 W0.1053383, N38.5263534 W0.1036433, N38.5256712 W0.0984095,
+            N38.5228964 W0.0965849, N38.5228876 W0.0940370, N38.5256532 W0.0931721, N38.5290620 W0.0862163, N38.5317167 W0.0853516,
+            N38.5337992 W0.0792520, N38.5357860 W0.0773999, N38.5364346 W0.0730072, N38.5405227 W0.0704345, N38.5405134 W0.0678860,
+            N38.5473599 W0.0626058, N38.5486888 W0.0625977, N38.5500077 W0.0598992, N38.5506562 W0.0556471, N38.5527565 W0.0546429,
+            N38.5554143 W0.0546264, N38.5622504 W0.0467946, N38.5656834 W0.0467730, N38.5649218 W0.0503186, N38.5683612 W0.0519968,
+            N38.5683709 W0.0545462, N38.5704979 W0.0606237, N38.5759242 W0.0605906, N38.5820086 W0.0588535, N38.5860964 W0.0562782,
+            N38.5867442 W0.0518823, N38.5895095 W0.0510150, N38.5895062 W0.0501649, N38.5867410 W0.0510323, N38.5860733 W0.0501864,
+            N38.5895030 W0.0493148, N38.5908384 W0.0510067, N38.5928284 W0.0501441, N38.6016505 W0.0404530, N38.6030801 W0.0378931,
+            N38.6098146 W0.0326061, N38.6132301 W0.0281904, N38.6152234 W0.0281773, N38.6165489 W0.0273182, N38.6192893 W0.0203549,
+            N38.6253474 W0.0123763, N38.6259907 W0.0072688, N38.6294051 W0.0028509, N38.6267251 E0.0023755, N38.6293720 E0.0049457,
+            N38.6286996 E0.0067839, N38.6266990 E0.0084708, N38.6300021 E0.0128888, N38.6299792 E0.0181338, N38.6266027 E0.0303004,
+            N38.6238304 E0.0311305, N38.6238150 E0.0345324, N38.6251439 E0.0345423, N38.6279163 E0.0337123, N38.6285730 E0.0354183,
+            N38.6292413 E0.0345727, N38.6311129 E0.0369966], [N38.6308897 E0.0839188, N38.6296568 E0.0868858, N38.6308749 E0.0868958]]}
+        - {weight: 0.58, coastline: [[N38.0336789 W0.6508569, N38.0363338 W0.6531120, N38.0478509 W0.6531364, N38.0532806 W0.6506165,
+            N38.0567136 W0.6506236, N38.0770956 W0.6463050], [N38.0921576 W0.6454911, N38.1104343 W0.6420093, N38.1125351 W0.6446876,
+            N38.1132039 W0.6411702, N38.1159724 W0.6411756, N38.1159702 W0.6430054, N38.1179658 W0.6411795, N38.1227287 W0.6403442,
+            N38.1240566 W0.6411914, N38.1240576 W0.6403468, N38.1376828 W0.6369941, N38.1424478 W0.6343278, N38.1478761 W0.6326481,
+            N38.1526438 W0.6274463, N38.1560797 W0.6247766, N38.1588482 W0.6247814, N38.1629492 W0.6214081, N38.1662759 W0.6170473,
+            N38.1697089 W0.6170529, N38.1779097 W0.6110086, N38.1826787 W0.6032673, N38.1894405 W0.5955277, N38.1908843 W0.5903163,
+            N38.1928939 W0.5660835, N38.1874694 W0.5625562, N38.1874699 W0.5617109, N38.1909029 W0.5617138, N38.1922322 W0.5608695,
+            N38.1894641 W0.5600218, N38.1909051 W0.5573459, N38.1901303 W0.5564999, N38.1861410 W0.5617097, N38.1888014 W0.5564989,
+            N38.1901307 W0.5556546, N38.1901371 W0.5400149, N38.1888088 W0.5383234, N38.1901382 W0.5366334, N38.1909160 W0.5270526,
+            N38.1942401 W0.5176132, N38.1976737 W0.5132458, N38.2037648 W0.5097238, N38.2140641 W0.5063425, N38.2173863 W0.5063428,
+            N38.2221482 W0.5071890, N38.2255809 W0.5105725, N38.2303428 W0.5105732, N38.2357688 W0.5140987], [N38.2528230 W0.5149481,
+            N38.2677725 W0.5193237], [N38.2902530 W0.5201763, N38.3004415 W0.5184858, N38.3058683 W0.5158058, N38.3106302 W0.5158069,
+            N38.3147278 W0.5141141, N38.3214832 W0.5132685, N38.3270206 W0.5097404, N38.3303431 W0.5063527, N38.3324472 W0.5063529,
+            N38.3357696 W0.5019765, N38.3296786 W0.4923768, N38.3310074 W0.4906826, N38.3344406 W0.4942117, N38.3344404 W0.4906822,
+            N38.3331113 W0.4889882, N38.3337757 W0.4881411, N38.3331109 W0.4854588, N38.3365441 W0.4863052, N38.3365437 W0.4837639,
+            N38.3378722 W0.4810811, N38.3398661 W0.4846103, N38.3398660 W0.4837632, N38.3426345 W0.4837625, N38.3426343 W0.4820682,
+            N38.3405302 W0.4820687, N38.3392010 W0.4802336, N38.3392008 W0.4793865, N38.3378719 W0.4793869, N38.3324465 W0.4854589,
+            N38.3296780 W0.4863065, N38.3365426 W0.4768459, N38.3439624 W0.4776907, N38.3467307 W0.4759954, N38.3514897 W0.4646969,
+            N38.3541469 W0.4628597, N38.3589044 W0.4507117, N38.3636632 W0.4437879, N38.3629979 W0.4420936, N38.3603383 W0.4385650,
+            N38.3603354 W0.4333395, N38.3562375 W0.4324959, N38.3549076 W0.4308026, N38.3514618 W0.4117422, N38.3527824 W0.4012906,
+            N38.3548887 W0.4039709, N38.3575499 W0.4082041, N38.3603191 W0.4090480, N38.3705074 W0.4090351], [N38.3936511 W0.4073104,
+            N38.4045011 W0.4039049, N38.4133568 W0.3995117, N38.4140143 W0.3917374, N38.4174456 W0.3898948, N38.4208794 W0.3907376,
+            N38.4289604 W0.3873326, N38.4303984 W0.3856340, N38.4296205 W0.3829492, N38.4310566 W0.3794127, N38.4343816 W0.3820933,
+            N38.4371474 W0.3794025, N38.4378074 W0.3751600, N38.4405760 W0.3751552, N38.4425684 W0.3743034, N38.4438935 W0.3707662,
+            N38.4432272 W0.3690707, N38.4459948 W0.3682173, N38.4459888 W0.3629856, N38.4473167 W0.3621346, N38.4473145 W0.3602964,
+            N38.4494166 W0.3585955, N38.4479739 W0.3560531, N38.4494102 W0.3533636, N38.4527303 W0.3516599, N38.4527258 W0.3481246,
+            N38.4548266 W0.3455747, N38.4561519 W0.3428849, N38.4595803 W0.3394833, N38.4710657 W0.3176748, N38.4738303 W0.3151217,
+            N38.4772505 W0.3071912, N38.4812271 W0.3010974, N38.4874059 W0.2880643, N38.4874013 W0.2855177]]}
+        - {weight: 0.58, coastline: [[N38.2030640 W0.5928681, N38.2030646 W0.5920226, N38.2037343 W0.5851182, N38.2024085 W0.5807480,
+            N38.2004163 W0.5790548, N38.2004202 W0.5729953, N38.2024146 W0.5713063, N38.1996477 W0.5686262, N38.1989847 W0.5660891,
+            N38.1976548 W0.5677788, N38.1989811 W0.5721484, N38.1989778 W0.5773623, N38.1935408 W0.5920105, N38.1956436 W0.5937041,
+            N38.1942011 W0.5972248, N38.1908781 W0.5980658, N38.1928729 W0.5963776, N38.1928735 W0.5955322, N38.1894385 W0.5980638,
+            N38.1901008 W0.6006009, N38.1874429 W0.6005972, N38.1861094 W0.6058082, N38.1867691 W0.6110222, N38.1928540 W0.6170903,
+            N38.2003952 W0.6058291, N38.2023900 W0.6041410, N38.2071512 W0.6049934, N38.2084808 W0.6041498, N38.2099271 W0.5964004,
+            N38.2099293 W0.5937226, N38.2084910 W0.5920295, N38.2030640 W0.5928681]]}
+        - {weight: 0.58, coastline: [[N38.1926221 W0.7608108, N38.1919557 W0.7616538, N38.1898610 W0.7574193, N38.1824584 W0.7495035,
+            N38.1790215 W0.7513230, N38.1763766 W0.7452564, N38.1722847 W0.7425661, N38.1695162 W0.7425568, N38.1701715 W0.7469257,
+            N38.1681781 W0.7469189, N38.1668475 W0.7477594, N38.1681670 W0.7521305, N38.1763412 W0.7615973, N38.1783345 W0.7616045,
+            N38.1783285 W0.7642811, N38.1803200 W0.7651337, N38.1830785 W0.7695112, N38.1858451 W0.7703669, N38.1898177 W0.7764403,
+            N38.1925925 W0.7737738, N38.1919320 W0.7720804, N38.1945956 W0.7695541, N38.1953808 W0.7651889, N38.1953827 W0.7643435,
+            N38.1953962 W0.7582844, N38.1926221 W0.7608108]]}
+        - {weight: 0.58, coastline: [[N38.0478295 W0.6687453, N38.0437283 W0.6712668, N38.0389664 W0.6712555, N38.0342082 W0.6687136,
+            N38.0336553 W0.6681499], [N38.0336103 W0.6969715, N38.0341621 W0.6980978, N38.0355928 W0.7033038, N38.0355836 W0.7085059,
+            N38.0382369 W0.7110444, N38.0416714 W0.7102107, N38.0436710 W0.7067012, N38.0451181 W0.7024868, N38.0457987 W0.6929267,
+            N38.0471317 W0.6903991, N38.0471586 W0.6731029, N38.0484927 W0.6695906, N38.0478295 W0.6687453]]}
+        - {weight: 0.58, contours: [[N38.6317877 W0.1403461, N38.6279066 W0.1386644, N38.6169354 W0.1361683, N38.6129487 W0.1361885,
+            N38.6067498 W0.1370702, N38.5972369 W0.1406605, N38.5898383 W0.1476399, N38.5823363 W0.1573100, N38.5755934 W0.1615917,
+            N38.5708440 W0.1660050, N38.5680950 W0.1729580, N38.5674450 W0.1782016, N38.5668065 W0.1878357, N38.5675133 W0.2042625,
+            N38.5695346 W0.2155855, N38.5702259 W0.2269142, N38.5695676 W0.2296078, N38.5675763 W0.2304652, N38.5593814 W0.2304958,
+            N38.5546272 W0.2339123, N38.5533044 W0.2366078, N38.5512060 W0.2391644, N38.5505493 W0.2427068, N38.5505585 W0.2469549,
+            N38.5526702 W0.2504877, N38.5540027 W0.2521824, N38.5574413 W0.2548613, N38.5641965 W0.2548383, N38.5838939 W0.2478293,
+            N38.5900954 W0.2478076, N38.5914279 W0.2495031, N38.5934231 W0.2503463, N38.5941983 W0.2503436, N38.5962026 W0.2555793,
+            N38.5968813 W0.2625201, N38.5968867 W0.2652123, N38.5962273 W0.2677649, N38.5949017 W0.2694695, N38.5934689 W0.2730163,
+            N38.5867285 W0.2808296, N38.5846309 W0.2843778, N38.5839696 W0.2860798, N38.5792453 W0.3079095, N38.5772617 W0.3140060,
+            N38.5744985 W0.3174127, N38.5616657 W0.3262261, N38.5500564 W0.3392815, N38.5480653 W0.3409851, N38.5459624 W0.3418393,
+            N38.5385415 W0.3410062, N38.5337808 W0.3418661, N38.5296833 W0.3418751, N38.5242617 W0.3454258, N38.5195098 W0.3532208,
+            N38.5147500 W0.3549289, N38.5078903 W0.3601789, N38.5037960 W0.3628756, N38.4949493 W0.3742120, N38.4929666 W0.3845442,
+            N38.4916528 W0.4011003, N38.4916557 W0.4046375, N38.4929880 W0.4088805, N38.4943189 W0.4115671, N38.4964249 W0.4141115,
+            N38.4977563 W0.4176474, N38.5005266 W0.4201913, N38.5018568 W0.4220294, N38.5066203 W0.4245716, N38.5310980 W0.4306332,
+            N38.5317640 W0.4331808, N38.5317645 W0.4341717, N38.5304397 W0.4419589, N38.5250181 W0.4524382, N38.5235816 W0.4610737,
+            N38.5235857 W0.4767858, N38.5243617 W0.4810321, N38.5270205 W0.4889586, N38.5276852 W0.4923559, N38.5270209 W0.4941962,
+            N38.5243631 W0.4950457, N38.5209302 W0.4984430, N38.5093022 W0.5055194, N38.5045402 W0.5072171, N38.5038756 W0.5097643,
+            N38.5018820 W0.5116036, N38.4984482 W0.5185366, N38.4984469 W0.5254701, N38.4971165 W0.5315541, N38.4950111 W0.5359395,
+            N38.4875888 W0.5437171, N38.4807221 W0.5454105, N38.4759588 W0.5489440, N38.4739640 W0.5523375, N38.4718579 W0.5567208,
+            N38.4718566 W0.5592669, N38.4711908 W0.5619539, N38.4732900 W0.5705842, N38.4746127 W0.5802044, N38.4746116 W0.5819018,
+            N38.4739458 W0.5837399, N38.4711754 W0.5862828, N38.4616470 W0.5923528, N38.4542209 W0.6001210, N38.4527782 W0.6036543,
+            N38.4514478 W0.6053493, N38.4507801 W0.6088835, N38.4507769 W0.6122773, N38.4514363 W0.6175104, N38.4541948 W0.6271310,
+            N38.4596084 W0.6384546, N38.4630351 W0.6436941, N38.4643587 W0.6479398, N38.4650187 W0.6514770, N38.4650107 W0.6575587,
+            N38.4636649 W0.6697190, N38.4615543 W0.6740983, N38.4602191 W0.6783378, N38.4582216 W0.6810199, N38.4493570 W0.6843913,
+            N38.4431526 W0.6862136, N38.4363905 W0.6904375, N38.4316214 W0.6948074, N38.4295100 W0.6991840, N38.4240609 W0.7121736,
+            N38.4227045 W0.7268703, N38.4240073 W0.7400204, N38.4260988 W0.7461058, N38.4267561 W0.7495007, N38.4301797 W0.7538949,
+            N38.4334943 W0.7574409, N38.4369235 W0.7591497, N38.4403509 W0.7617070, N38.4430068 W0.7625650, N38.4505350 W0.7635823,
+            N38.4668063 W0.7670364, N38.4682460 W0.7670417, N38.4729998 W0.7705956, N38.4831678 W0.7792635, N38.4872612 W0.7809771,
+            N38.4913522 W0.7836814, N38.4946724 W0.7845434, N38.5008718 W0.7854169, N38.5062940 W0.7871366, N38.5123848 W0.7871609,
+            N38.5199065 W0.7907295, N38.5279776 W0.7959998, N38.5348350 W0.7994257, N38.5525467 W0.8021899, N38.5545357 W0.8038976,
+            N38.5566376 W0.8047562, N38.5592861 W0.8083079, N38.5599439 W0.8108600, N38.5598693 W0.8379095, N38.5592024 W0.8387561,
+            N38.5578711 W0.8395996, N38.5524448 W0.8395739, N38.5455837 W0.8378425, N38.5429308 W0.8361309, N38.5381689 W0.8361087,
+            N38.5299692 W0.8377692, N38.5278700 W0.8360606, N38.5265411 W0.8360544, N38.5258819 W0.8342111, N38.5191606 W0.8220073,
+            N38.5164013 W0.8185981, N38.5129779 W0.8150447, N38.5075584 W0.8124736, N38.5034680 W0.8097672, N38.4973795 W0.8088920],
+            [N38.4755657 W0.8079497, N38.4729079 W0.8079384, N38.4708016 W0.8087780, N38.4694682 W0.8104697, N38.4681322 W0.8131513,
+            N38.4674586 W0.8165430, N38.4674468 W0.8209276, N38.4707447 W0.8297120, N38.4713972 W0.8339584, N38.4713871 W0.8374946,
+            N38.4707178 W0.8391888, N38.4700431 W0.8427218, N38.4693736 W0.8444159, N38.4680398 W0.8461069, N38.4537229 W0.8565027,
+            N38.4455042 W0.8642390, N38.4420655 W0.8660597, N38.4366392 W0.8660321, N38.4338737 W0.8650285, N38.4312212 W0.8633186,
+            N38.4243790 W0.8555095, N38.4163360 W0.8416185, N38.4142397 W0.8389232, N38.4142619 W0.8311498, N38.4136097 W0.8267654,
+            N38.4075403 W0.8189651, N38.4006790 W0.8172391, N38.3959148 W0.8180659, N38.3939191 W0.8189049, N38.3925856 W0.8205945,
+            N38.3898097 W0.8232667, N38.3878094 W0.8258008, N38.3856734 W0.8370936, N38.3836727 W0.8396272, N38.3774535 W0.8456723,
+            N38.3700000 W0.8569366, N38.3672076 W0.8646913, N38.3658566 W0.8717465, N38.3658485 W0.8742888, N38.3678195 W0.8812201,
+            N38.3678080 W0.8847512, N38.3669147 W0.8870063], [N38.3539580 W0.8869368, N38.3502090 W0.8819743, N38.3502394 W0.8725134,
+            N38.3494669 W0.8716621, N38.3474847 W0.8681218, N38.3440596 W0.8655627, N38.3373101 W0.8636931, N38.3345390 W0.8645262,
+            N38.3304305 W0.8680348, N38.3256441 W0.8757744, N38.3133160 W0.8867191], [N38.2951545 W0.8866219, N38.3005166 W0.8722569,
+            N38.3025348 W0.8643647, N38.3040241 W0.8480022, N38.3060480 W0.8375687, N38.3060553 W0.8350285, N38.3040767 W0.8297979,
+            N38.3026446 W0.8271101, N38.3006583 W0.8245610, N38.2924824 W0.8176105, N38.2877228 W0.8167430, N38.2796341 W0.8184005,
+            N38.2755274 W0.8217679, N38.2707511 W0.8269657, N38.2673035 W0.8321689, N38.2638580 W0.8365254, N38.2605108 W0.8451130,
+            N38.2496400 W0.8863784]]}
+        - {weight: 0.58, contours: [[N38.5645799 W0.8553523, N38.5645905 W0.8518116, N38.5652575 W0.8509650, N38.5666997 W0.8501223,
+            N38.5680336 W0.8484291, N38.5734599 W0.8484554, N38.5809828 W0.8510418, N38.5850777 W0.8519118, N38.5890643 W0.8519313,
+            N38.6000328 W0.8502845, N38.6034737 W0.8476088, N38.6074654 W0.8459275, N38.6115703 W0.8433962, N38.6136744 W0.8434063,
+            N38.6143314 W0.8459605, N38.6149933 W0.8468141, N38.6177331 W0.8564654, N38.6203723 W0.8625734, N38.6244481 W0.8695397,
+            N38.6278699 W0.8731012, N38.6317368 W0.8759565], [N38.5724499 W0.8881117, N38.5679286 W0.8822802, N38.5651797 W0.8761753,
+            N38.5645233 W0.8736225]]}
+        - {weight: 0.58, contours: [[N38.6234286 W0.2476907, N38.6234376 W0.2519431, N38.6234575 W0.2615818, N38.6241342 W0.2676748,
+            N38.6261394 W0.2737636, N38.6275921 W0.2807051, N38.6321493 W0.2899058], [N38.6319866 W0.2127867, N38.6307767 W0.2161938,
+            N38.6294623 W0.2222947, N38.6267103 W0.2293930, N38.6240758 W0.2397505, N38.6234286 W0.2476907]]}
+        - {weight: 0.58, contours: [[N38.4963875 W0.6272055, N38.4963847 W0.6297524, N38.4956074 W0.6315905, N38.4970413 W0.6366870,
+            N38.4990305 W0.6402284, N38.5024571 W0.6454709, N38.5037818 W0.6488698, N38.5091932 W0.6602027, N38.5106292 W0.6628949,
+            N38.5153863 W0.6663025, N38.5173785 W0.6671563, N38.5194775 W0.6706998, N38.5227895 W0.6776435, N38.5242265 W0.6793457,
+            N38.5255554 W0.6793490, N38.5289843 W0.6820472, N38.5323065 W0.6820556, N38.5357395 W0.6820642, N38.5370698 W0.6812181,
+            N38.5385122 W0.6793812, N38.5398424 W0.6785351, N38.5405094 W0.6768377, N38.5418421 W0.6742924, N38.5418448 W0.6724518,
+            N38.5405235 W0.6672101, N38.5392006 W0.6629596, N38.5385386 W0.6611175, N38.5364380 W0.6585645, N38.5337836 W0.6560104,
+            N38.5316819 W0.6541654, N38.5255945 W0.6516044, N38.5221649 W0.6489078, N38.5195092 W0.6472038, N38.5154160 W0.6437986,
+            N38.5133162 W0.6402562, N38.5119893 W0.6385553, N38.5100078 W0.6280787, N38.5072430 W0.6245358, N38.5065795 W0.6236856,
+            N38.5038118 W0.6228318, N38.5024829 W0.6228295, N38.5004896 W0.6228261, N38.4983837 W0.6245205, N38.4963875 W0.6272055]]}
+        - {weight: 0.58, contours: [[N38.6148228 W0.4374972, N38.6148287 W0.4496860, N38.6154939 W0.4515280, N38.6174879 W0.4532275,
+            N38.6189279 W0.4540770, N38.6222502 W0.4540748, N38.6270118 W0.4532213, N38.6323264 W0.4508078], [N38.6323024 W0.4101215,
+            N38.6290918 W0.4114014, N38.6269890 W0.4131050, N38.6222314 W0.4192058, N38.6174763 W0.4296995, N38.6148228 W0.4374972]]}
+        - {weight: 0.58, contours: [[N38.5858513 W0.1867613, N38.5858585 W0.1894531, N38.5852077 W0.1946978, N38.5858921 W0.2024869,
+            N38.5865609 W0.2041842, N38.5878965 W0.2068706, N38.5900048 W0.2085622, N38.5919981 W0.2085541, N38.5954332 W0.2093903,
+            N38.5988641 W0.2085263, N38.6015219 W0.2085155, N38.6062753 W0.2050951, N38.6097037 W0.2032387, N38.6123528 W0.1998264,
+            N38.6151057 W0.1937204, N38.6164253 W0.1901715, N38.6164186 W0.1876203, N38.6164091 W0.1840770, N38.6150734 W0.1815317,
+            N38.6130727 W0.1788478, N38.6116284 W0.1771535, N38.6096351 W0.1771625, N38.6083015 W0.1754678, N38.6001067 W0.1755048,
+            N38.5980026 W0.1755143, N38.5953448 W0.1755263, N38.5925809 W0.1772390, N38.5912544 W0.1780951, N38.5891549 W0.1798046,
+            N38.5878333 W0.1825024, N38.5858513 W0.1867613]]}
+        - {weight: 0.58, contours: [[N38.5005790 W0.8877245, N38.5012481 W0.8863130, N38.5046927 W0.8827936, N38.5066860 W0.8828042,
+            N38.5080177 W0.8819622, N38.5101218 W0.8819733, N38.5114479 W0.8828295, N38.5175243 W0.8872496, N38.5180761 W0.8878187]]}
+        - {weight: 0.58, contours: [[N38.6032109 W0.5116200, N38.6025460 W0.5158710, N38.6032098 W0.5202641, N38.6039848 W0.5211145,
+            N38.6053134 W0.5228155, N38.6066421 W0.5238079, N38.6087464 W0.5228165, N38.6107402 W0.5202662, N38.6127341 W0.5167236,
+            N38.6135099 W0.5124720, N38.6135099 W0.5116216, N38.6127348 W0.5106294, N38.6120706 W0.5080783, N38.6107417 W0.5072278,
+            N38.6094129 W0.5063774, N38.6073088 W0.5063772, N38.6066443 W0.5063771, N38.6053153 W0.5080775, N38.6032112 W0.5089275,
+            N38.6032109 W0.5116200]]}
+        - {weight: 0.58, contours: [[N38.5696652 W0.7239342, N38.5696501 W0.7317244, N38.5703146 W0.7317265, N38.5717542 W0.7317312,
+            N38.5724187 W0.7317333, N38.5730897 W0.7283359, N38.5730998 W0.7230950, N38.5724388 W0.7212515, N38.5703347 W0.7212451,
+            N38.5696668 W0.7230844, N38.5696652 W0.7239342]]}
+        - highestElevation:
+            elevation: "4331"
+            details:
+              - {at: N38.5977285 W0.1973369, radius: 2.2, surface: "ink"}
+              - {at: N38.5935048 W0.1914037, value: "4331", bold: true, size: 10.8, fit: 0.82}
+              - {at: N38.6155842 W0.1795634, angle: 16.0, symbol: "highest-arrow", scale: 0.8}
+        - {at: N38.4557019 W0.5176771, value: "62", size: 10.0}
+        - {at: N38.4930960 E0.1720843, value: "35", size: 10.0}
+        - north:
+            details:
+              - {at: [873.0, 134.0], symbol: "north", scale: 1.42}
+        - contourLegend:
+            details:
+              - {at: [851.5, 174.0], extent: [42.0, 91.0], surface: "paper", boundary: "ink", weight: 1.35}
+              - {at: [858.5, 178.5], extent: [28.0, 68.0], surface: "paper", boundary: "ink", weight: 1.2}
+              - {via: [[858.5, 201.7], [886.5, 201.7]], boundary: "ink", weight: 1.15}
+              - {via: [[858.5, 224.5], [886.5, 224.5]], boundary: "ink", weight: 1.15}
+              - {at: [872.5, 190.5], value: "6000", align: "middle", bold: true, size: 9.4, fit: 0.82}
+              - {at: [872.5, 213.2], value: "4000", align: "middle", bold: true, size: 9.4, fit: 0.82}
+              - {at: [872.5, 236.2], value: "2000", align: "middle", bold: true, size: 9.4, fit: 0.82}
+              - {at: [872.5, 255.2], text: "CONTOUR", align: "middle", bold: true, size: 7.2, fit: 0.82}
+              - {at: [872.5, 262.8], text: "INTERVALS", align: "middle", bold: true, size: 7.2, fit: 0.82}
+  - {window: "plan-clip", at: N38.2834841 W0.5599589, radius: 27.5, surface: "pavement"}
+  - msa:
+      center: "ALT"
+      window: "plan-clip"
+      details:
+        - {at: [264.0, 365.5], radius: 377.8, boundary: "muted", weight: 2.1}
+        - {outlines: [[[262.4, 347.1], [255.5, 268.0]], [[253.1, 241.0], [248.7, 191.2]], [[265.6, 383.9], [278.4, 529.9]],
+            [[281.6, 566.7], [282.7, 579.2]], [[189.5, 408.5], [172.0, 418.6]], [[133.0, 441.1], [118.5, 449.5]], [[87.3, 467.5],
+            [38.8, 495.5]], [[280.8, 357.7], [419.5, 293.0]], [[449.5, 279.0], [503.0, 254.1]], [[540.0, 236.8], [606.4, 205.8]]],
+            boundary: "muted", weight: 2.15}
+        - {at: [250.9, 255.4], angle: 85.0, bearing: "175°", align: "middle", bold: true, size: 10.9, fit: 0.82}
+        - {at: [276.0, 548.8], angle: 85.0, bearing: "355°", align: "middle", bold: true, size: 10.9, fit: 0.82}
+        - {at: [102.9, 462.7], angle: -30.0, bearing: "060°", align: "middle", bold: true, size: 10.9, fit: 0.82}
+        - {at: [521.4, 249.7], angle: -25.0, bearing: "245°", align: "middle", bold: true, size: 11.2, fit: 0.82}
+        - {at: [531.7, 122.8], angle: 48.0, text: "ALT VOR", align: "middle", bold: true, size: 16.1, fit: 0.82, tracking: 0.8}
+        - {at: [124.0, 261.5], value: "5900", align: "middle", bold: true, size: 15.8, fit: 0.82, tracking: 0.4}
+        - {at: [373.5, 208.5], value: "6900", align: "middle", bold: true, size: 15.8, fit: 0.82, tracking: 0.4}
+        - {at: [135.5, 525.0], value: "3500", align: "middle", bold: true, size: 15.8, fit: 0.82, tracking: 0.4}
+        - {at: [383.5, 489.5], value: "3000", align: "middle", bold: true, size: 15.8, fit: 0.82, tracking: 0.4}
+  - routes:
+      window: "plan-clip"
+      details:
+        - routeSegment:
+            sid: "MITOS 1C"
+            dist: "3100"
+            course: "066"
+            details:
+              - {via: [N38.2864629 W0.5790079, N38.3124230 W0.7706996, N38.3129399 W0.7905209, N38.3105968 W0.8074624, N38.3057596 W0.8215933,
+                  N38.2987936 W0.8329840, N38.2900642 W0.8417053, N38.2799364 W0.8478289, N38.2687750 W0.8514265, N38.2569448 W0.8525705,
+                  N38.2417842 W0.8505991, N38.2281395 W0.8450510, N38.2164246 W0.8362435, N38.2070533 W0.8244933, N38.2004390 W0.8101158,
+                  N38.1969954 W0.7934256, N38.1971359 W0.7747361, N38.2012742 W0.7543597, N38.2213044 W0.7050946], weight: 2.25, arrow: "track"}
+              - {via: [N38.3006745 W0.7748890, N38.3111804 W0.7718584, N38.3215039 W0.7679391, N38.3315986 W0.7631481], weight: 1.25}
+              - {at: N38.2848461 W0.7715839, text: "D9.5 ALT", align: "middle", size: 10.2, fit: 0.82}
+              - {at: N38.2817068 W0.6756400, angle: 11.2, align: "middle", size: 11.2, fit: 0.82, field: "sid"}
+              - {via: [N38.3285202 W0.7999818, N38.3130851 W0.7716901, N38.3285380 W0.7929235], closed: true, surface: "ink"}
+              - {at: N38.3329534 W0.7985885, tone: "radio", align: "middle", size: 14.5, fit: 0.82, field: "dist"}
+              - {via: [N38.3295520 W0.8282202, N38.3297029 W0.7689292], boundary: "radio", weight: 1.65}
+              - speedWarning:
+                  speed: "MAX 220 KT"
+                  details:
+                    - {via: [N38.2731182 W0.8117419, N38.2704603 W0.8509438, N38.2679134 W0.8117195], closed: true, surface: "ink"}
+                    - {at: N38.2648256 W0.8067696, text: "MAX 220 KT", tone: "muted", bold: true, size: 14.6, fit: 0.82, tracking: 0.35}
+              - {via: [N38.2619752 W0.5971750, {ref: "D6.3 ALT", offset: [9.4, -6.7]}], weight: 1.05, arrow: "bearing"}
+              - {at: N38.2467829 W0.6627020, angle: -23.7, extent: [31.0, 10.5], surface: "paper"}
+              - {at: N38.2456016 W0.6381525, angle: -23.7, text: "R246", align: "middle", size: 9.4, fit: 0.82}
+              - {at: N38.1957458 W0.7359621, angle: -25.5, align: "middle", size: 12.0, fit: 0.82, field: "course"}
+              - {via: [N38.2061889 W0.7196755, N38.2112191 W0.7063338], weight: 1.05, arrow: "bearing"}
+              - fix:
+                  ref: "D6.3 ALT"
+                  details:
+                    - {at: "D6.3 ALT", nav: "D6.3 ALT"}
+                    - {at: {ref: "D6.3 ALT", offset: [-36.1, -9.3]}, ident: "D6.3 ALT", align: "middle", size: 14.2, fit: 0.82}
+              - {via: [N38.2252166 W0.6832559, N38.2235846 W0.5281926, N38.2232235 W0.5192350, N38.2225943 W0.5112438, N38.2216374 W0.5039961,
+                  N38.2202934 W0.4972690, N38.2185026 W0.4908394, N38.2162054 W0.4844847, N38.2133419 W0.4779818, N38.2098525 W0.4711081],
+                  weight: 2.25, arrow: "track"}
+              - {at: N38.2069561 W0.6754584, text: "091°hdg", size: 13.5, fit: 0.82}
+              - {via: [N38.2536956 W0.5578188, N38.2105192 W0.5170534], weight: 0.95, arrow: "bearing"}
+              - {at: N38.2459921 W0.5414001, angle: 53.5, extent: [23.0, 9.6], surface: "paper"}
+              - {at: N38.2304851 W0.5408137, angle: 53.5, bearing: "143°", align: "middle", size: 10.5, fit: 0.82}
+              - {via: [N38.2584603 W0.5518993, N38.2222583 W0.4861859], weight: 0.95, arrow: "bearing"}
+              - {at: N38.2517751 W0.5269875, angle: 35.0, extent: [23.0, 9.6], surface: "paper"}
+              - {at: N38.2372146 W0.5201700, angle: 35.0, bearing: "126°", align: "middle", size: 10.5, fit: 0.82}
+              - fix:
+                  ref: "D6.5 ALT"
+                  details:
+                    - {at: "D6.5 ALT", nav: "D6.5 ALT"}
+                    - {at: {ref: "D6.5 ALT", offset: [-33.5, 16.4]}, ident: "D6.5 ALT", align: "middle", size: 13.6, fit: 0.82}
+              - {via: [N38.2037545 W0.4499719, N38.2038644 W0.4454675, N38.2042299 W0.4414170, N38.2048991 W0.4377460, N38.2059202 W0.4343802,
+                  N38.2073409 W0.4312451, N38.2092094 W0.4282664, N38.2115736 W0.4253696, N38.2144815 W0.4224802, N38.3530846 W0.2931188],
+                  weight: 2.25, arrow: "track"}
+              - {via: [N38.0841577 W0.5379867, N38.1921205 W0.4372988], weight: 0.95, arrow: "bearing"}
+              - {at: N38.1498853 W0.4883798, angle: -53.8, extent: [33.0, 12.0], surface: "paper"}
+              - {at: N38.1580847 W0.4632893, angle: -53.8, bearing: "036°", align: "middle", size: 12.2, fit: 0.82}
+              - {at: N38.1319295 W0.5022595, angle: -53.8, text: "VSJ", align: "middle", size: 11.8, fit: 0.82}
+              - {at: N38.1121356 W0.4917177, angle: -53.8, frequency: "113.0", align: "middle", size: 11.8, fit: 0.82}
+              - {at: N38.1077960 W0.5390011, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1104777 W0.5365089, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1131594 W0.5340164, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1154374 W0.5332068, angle: -53.8, extent: [4.6, 1.5], surface: "ink"}
+              - {at: N38.1111328 W0.5304947, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1138144 W0.5280020, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1164959 W0.5255091, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.0983797 W0.5369422, angle: -53.8, radius: 0.8, surface: "ink"}
+              - {at: N38.1006577 W0.5361329, angle: -53.8, extent: [4.6, 1.5], surface: "ink"}
+              - {at: N38.1060210 W0.5311484, angle: -53.8, extent: [4.6, 1.5], surface: "ink"}
+              - {at: N38.1113841 W0.5261633, angle: -53.8, extent: [4.6, 1.5], surface: "ink"}
+        - routeSegment:
+            sid: "MITOS 2A"
+            course: "068"
+            details:
+              - {via: [N38.2816087 W0.5437336, N38.2774077 W0.5148121, N38.2761500 W0.5032800, N38.2758528 W0.4923847, N38.2765021 W0.4819686,
+                  N38.2780836 W0.4718743, N38.2805830 W0.4619445, N38.2839862 W0.4520216, N38.2882788 W0.4419482, N38.2934463 W0.4315669,
+                  N38.3351327 W0.3602312, N38.3368454 W0.3570774, N38.3384335 W0.3539486, N38.3399176 W0.3508033, N38.3413185 W0.3476001,
+                  N38.3426569 W0.3442976, N38.3439535 W0.3408545, N38.3452290 W0.3372293, N38.3465041 W0.3333806, N38.3576360 W0.2994609],
+                  weight: 2.25, arrow: "track"}
+              - {via: [N38.2821699 W0.5124148, N38.2787929 W0.5115034, N38.2753742 W0.5108954, N38.2719304 W0.5105939, N38.2684785 W0.5106001,
+                  N38.2650354 W0.5109141, N38.2616180 W0.5115343, N38.2582431 W0.5124576, N38.2549272 W0.5136793], weight: 1.25}
+              - {at: N38.2458451 W0.4781440, text: "D2.8 ALT", align: "middle", size: 10.2, fit: 0.82}
+              - {at: N38.2887053 W0.3899729, angle: -33.5, text: "056°hdgMITOS 2A", align: "middle", size: 13.0, fit: 0.82}
+              - {via: [N38.3132740 W0.4326082, N38.3162974 W0.4235108], weight: 0.9}
+              - {at: N38.3188982 W0.4019230, angle: -23.0, align: "middle", size: 12.2, fit: 0.82, field: "course"}
+              - {via: [N38.3290308 W0.3851631, N38.3352851 W0.3663092], weight: 0.95, arrow: "bearing"}
+              - {at: N38.3591111 W0.3320437, angle: -22.5, text: "D14.7", align: "middle", size: 10.8, fit: 0.82}
+              - {via: [N38.3487814 W0.3502895, {ref: "SUMMO", offset: [-12.295, -2.195]}], weight: 0.95, arrow: "bearing"}
+        - fix:
+            ref: "SUMMO"
+            details:
+              - {at: "SUMMO", nav: "SUMMO"}
+              - {at: {ref: "SUMMO", offset: [7.0, 16.0]}, ident: "SUMMO", size: 14.2, fit: 0.82}
+              - {at: {ref: "SUMMO", offset: [7.0, 31.0]}, text: "MITOS 2A", size: 10.8, fit: 0.82}
+              - {at: {ref: "SUMMO", offset: [79.5, 35.0]}, value: "5000", tone: "radio", align: "middle", size: 15.0, fit: 0.82}
+              - {via: [{ref: "SUMMO", offset: [57.5, 38.0]}, {ref: "SUMMO", offset: [101.5, 38.0]}], boundary: "radio", weight: 1.65}
+        - routeSegment:
+            segment: "SUMMO-MITOS"
+            dist: "13.7"
+            from: "SUMMO"
+            to: "MITOS"
+            clearance: [11.9, 10.0]
+            weight: 2.25
+            termination: "track"
+            details:
+              - {at: N38.4080084 W0.1509308, angle: -22.6, align: "middle", size: 9.8, fit: 0.82, field: "dist"}
+              - {at: N38.4410740 W0.0607699, angle: -22.6, text: "D28.4", align: "middle", size: 10.0, fit: 0.82}
+              - {via: [N38.4310688 W0.0792134, {ref: "MITOS", offset: [-12.39, 2.246]}], weight: 0.95, arrow: "bearing"}
+        - fix:
+            ref: "MITOS"
+            details:
+              - {at: "MITOS", nav: "MITOS"}
+              - {at: {ref: "MITOS", offset: [7.3, -9.6]}, ident: "MITOS", size: 17.5, fit: 0.82, tracking: 0.2}
+  - aerodrome:
+      icao: "LEAL"
+      window: "plan-clip"
+      details:
+        - {spot: {at: N38.2912138 W0.5938280, feet: "299", caption: N38.3006135 W0.6093627, size: 10.4}}
+        - stations:
+            ref: "ALT"
+            details:
+              - {at: "ALT", nav: "ALT", scale: 0.74}
+        - runway:
+            runway: "10/28"
+            details:
+              - {at: N38.2885495 W0.5778334, angle: 10.2, extent: [25.0, 3.8], surface: "paper", boundary: "ink", weight: 1.5}
+        - navaidBox:
+            ident: "ALT"
+            details:
+              - {via: [N38.3292118 W0.5751019, N38.2884599 W0.5733665, N38.3292161 W0.5680435], closed: true, surface: "ink"}
+              - {at: N38.3585055 W0.6344475, extent: [91.4, 26.5], corner: 3.0, surface: "paper"}
+              - {via: [N38.3585438 W0.5953278, N38.3585103 W0.6302107, N38.3582556 W0.6318316, N38.3575339 W0.6332048, N38.3564550 W0.6341212,
+                  N38.3551832 W0.6344413, N38.3324812 W0.6343990, N38.3312102 W0.6340743, N38.3301334 W0.6331542, N38.3294148 W0.6317789,
+                  N38.3291637 W0.6301578, N38.3292355 W0.5095995, N38.3294885 W0.5079788, N38.3302088 W0.5066049, N38.3312866 W0.5056870,
+                  N38.3325580 W0.5053647, N38.3552601 W0.5053664, N38.3565315 W0.5056890, N38.3576092 W0.5066074, N38.3583293 W0.5079820,
+                  N38.3585821 W0.5096034, N38.3585741 W0.5444863], weight: 1.35}
+              - {at: N38.3659641 W0.5946314, extent: [35.0, 9.0], surface: "paper"}
+              - {at: N38.3549072 W0.5699035, text: "ALTET", align: "middle", bold: true, size: 9.8, fit: 0.82}
+              - {at: N38.3468843 W0.6284953, text: "D", bold: true, size: 8.2}
+              - {at: N38.3391844 W0.5653703, text: "113.8 ALT", align: "middle", bold: true, size: 13.6, fit: 0.82}
+              - {at: N38.3331876 W0.5906355, radius: 1.0, surface: "ink"}
+              - {at: N38.3340763 W0.5869660, extent: [5.1, 1.7], corner: 0.4, surface: "ink"}
+              - {at: N38.3332002 W0.5725649, radius: 1.0, surface: "ink"}
+              - {at: N38.3340882 W0.5690363, extent: [5.1, 1.7], corner: 0.4, surface: "ink"}
+              - {at: N38.3332082 W0.5581649, radius: 1.0, surface: "ink"}
+              - {at: N38.3332105 W0.5533648, radius: 1.0, surface: "ink"}
+              - {at: N38.3340994 W0.5461654, extent: [5.1, 1.7], corner: 0.4, surface: "ink"}
+
+titleBox:
+  - {at: [42.0, 38.5], extent: [225.5, 153.2], surface: "paper", boundary: "ink", weight: 1.85}
+  - {via: [[42.0, 76.6], [267.5, 76.6]], boundary: "ink", weight: 1.45}
+  - {via: [[100.8, 38.5], [100.8, 76.6]], boundary: "ink", weight: 1.3}
+  - briefingCell:
+      param: "AptElev"
+      details:
+        - {at: [71.4, 53.5], text: "Apt Elev", align: "middle", bold: true, size: 11.6, fit: 0.82}
+        - {at: [71.4, 70.5], value: "142", align: "middle", bold: true, size: 16.2, fit: 0.82}
+  - {at: [108.5, 51.2], text: "Trans alt: 6000", bold: true, size: 11.2, fit: 0.82, tracking: 0.12}
+  - {at: [108.5, 62.2], text: "RWY 28: EXPECT close-in", bold: true, size: 11.2, fit: 0.82, tracking: 0.12}
+  - {at: [108.5, 73.2], text: "obstacles.", bold: true, size: 11.2, fit: 0.82, tracking: 0.12}
+  - {at: [154.8, 100.0], text: "MITOS 2A [MITO2A]", align: "middle", bold: true, size: 19.6, fit: 0.82, tracking: 0.35}
+  - {at: [154.8, 122.0], text: "MITOS 1C [MITO1C]", align: "middle", bold: true, size: 19.6, fit: 0.82, tracking: 0.35}
+  - {at: [154.8, 144.0], text: "DEPARTURES", align: "middle", bold: true, size: 19.2, fit: 0.82, tracking: 0.35}
+  - {at: [154.8, 161.2], text: "RECOMMENDED FOR RNAV EQUIPPED", align: "middle", bold: true, size: 13.0, fit: 0.82, tracking: 0.22}
+  - {at: [154.8, 176.2], text: "AIRCRAFT VIA AIRWAYS (U)N-608", align: "middle", bold: true, size: 13.0, fit: 0.82, tracking: 0.22}
+
+routing:
+  - {at: [664.2, 283.7], extent: [268.3, 89.8], surface: "paper", boundary: "ink", weight: 1.65}
+  - {at: [671.5, 296.8], text: "These SIDs require a minimum climb gradient", bold: true, size: 11.0, fit: 0.82, tracking: 0.12}
+  - {at: [671.5, 307.6], text: "of", bold: true, size: 11.0, fit: 0.82, tracking: 0.12}
+  - {at: [671.5, 320.0], text: "MITOS 2A: 5.5% up to 5000.", bold: true, size: 11.2, fit: 0.82, tracking: 0.12}
+  - {at: [671.5, 331.8], text: "MITOS 1C: 5.5% up to FL70.", bold: true, size: 11.2, fit: 0.82, tracking: 0.12}
+  - {at: [671.0, 337.5], extent: [257.0, 32.0], surface: "paper", boundary: "ink", weight: 1.35}
+  - {via: [[671.0, 353.5], [928.0, 353.5]], boundary: "ink", weight: 1.15}
+  - {via: [[757.5, 337.5], [757.5, 369.5]], boundary: "ink", weight: 1.15}
+  - {via: [[785.8, 337.5], [785.8, 369.5]], boundary: "ink", weight: 1.15}
+  - {via: [[814.2, 337.5], [814.2, 369.5]], boundary: "ink", weight: 1.15}
+  - {via: [[842.5, 337.5], [842.5, 369.5]], boundary: "ink", weight: 1.15}
+  - {via: [[870.8, 337.5], [870.8, 369.5]], boundary: "ink", weight: 1.15}
+  - {via: [[899.2, 337.5], [899.2, 369.5]], boundary: "ink", weight: 1.15}
+  - {at: [674.5, 349.3], text: "Gnd speed-KT", bold: true, size: 11.0, fit: 0.82, tracking: 0.1}
+  - {at: [771.6, 349.3], value: "75", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [800.0, 349.3], value: "100", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [828.4, 349.3], value: "150", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [856.6, 349.3], value: "200", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [885.0, 349.3], value: "250", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [913.6, 349.3], value: "300", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [674.5, 365.3], text: "5.5% V/V(fpm)", bold: true, size: 11.0, fit: 0.82, tracking: 0.1}
+  - {at: [771.6, 365.3], value: "418", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [800.0, 365.3], value: "557", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [828.4, 365.3], value: "835", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [856.6, 365.3], value: "1114", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [885.0, 365.3], value: "1392", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - {at: [913.6, 365.3], value: "1671", align: "middle", bold: true, size: 11.0, fit: 0.82}
+  - routingTable:
+      details:
+        - {at: [431.2, 373.5], extent: [501.3, 90.5], surface: "paper", boundary: "ink", weight: 1.7}
+        - {via: [[431.2, 387.5], [932.5, 387.5]], boundary: "ink", weight: 1.25}
+        - {via: [[431.2, 414.0], [932.5, 414.0]], boundary: "ink", weight: 1.15}
+        - {via: [[509.2, 373.5], [509.2, 464.0]], boundary: "ink", weight: 1.2}
+        - {via: [[545.8, 373.5], [545.8, 464.0]], boundary: "ink", weight: 1.2}
+        - {at: [470.2, 384.4], text: "SID", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [527.5, 384.4], text: "RWY", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [739.0, 384.4], text: "ROUTING", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [470.2, 399.5], text: "MITOS 2A", align: "middle", bold: true, size: 11.2, fit: 0.82}
+        - {at: [527.5, 399.5], value: "10", align: "middle", bold: true, size: 11.2, fit: 0.82}
+        - {at: [470.2, 425.6], text: "MITOS 1C", align: "middle", bold: true, size: 11.2, fit: 0.82}
+        - {at: [527.5, 425.6], value: "28", align: "middle", bold: true, size: 11.2, fit: 0.82}
+        - {at: [553.5, 399.5], text: "Climb on runway heading to D2.8 ALT, turn LEFT, 056° heading, intercept", bold: true, size: 11.0, fit: 0.82}
+        - {at: [553.5, 410.5], text: "ALT R068 via SUMMO to MITOS.", bold: true, size: 11.0, fit: 0.82}
+        - {at: [553.5, 425.6], text: "Climb on runway heading to D9.5 ALT, turn LEFT, intercept ALT R246", bold: true, size: 11.0, fit: 0.82}
+        - {at: [553.5, 436.6], text: "inbound to D6.3 ALT, turn RIGHT, 091° heading, when passing ALT R143", bold: true, size: 11.0, fit: 0.82}
+        - {at: [553.5, 447.6], text: "turn RIGHT, intercept ALT R126 to D6.5 ALT, turn LEFT, intercept VSJ", bold: true, size: 11.0, fit: 0.82}
+        - {at: [553.5, 458.6], text: "R036 to SUMMO, turn RIGHT, intercept ALT R068 to MITOS.", bold: true, size: 11.0, fit: 0.82}
+  - contingency:
+      details:
+        - {at: [431.2, 464.0], extent: [501.3, 115.0], surface: "paper", boundary: "ink", weight: 1.7}
+        - {via: [[431.2, 478.6], [932.5, 478.6]], boundary: "ink", weight: 1.25}
+        - {at: [681.9, 475.2], text: "CONTINGENCY DEPARTURE", align: "middle", bold: true, size: 11.6, fit: 0.82, tracking: 0.2}
+        - {at: [442.0, 490.5], text: "In case of one or more navaid failure following procedure shall be carried out:", bold: true, size: 11.0, fit: 0.82}
+        - {at: [442.0, 501.8], text: "RWY 10: Climb on runway heading to 3000, turn by following ATC instructions.", bold: true, size: 11.0, fit: 0.82}
+        - {at: [442.0, 513.0], text: "RWY 28: Climb on 270° heading to 4500, turn by following ATC instructions.", bold: true, size: 11.0, fit: 0.82}
+        - {at: [441.5, 534.5], text: "These departures require minimum climb", bold: true, size: 11.0, fit: 0.82}
+        - {at: [441.5, 545.5], text: "gradients of", bold: true, size: 11.0, fit: 0.82}
+        - {at: [441.5, 557.5], text: "RWY 10: 5.0%.", bold: true, size: 11.0, fit: 0.82}
+        - {at: [441.5, 569.0], text: "RWY 28: 7.0%.", bold: true, size: 11.0, fit: 0.82}
+        - {at: [668.0, 522.4], extent: [256.8, 48.3], surface: "paper", boundary: "ink", weight: 1.35}
+        - {via: [[668.0, 538.5], [924.8, 538.5]], boundary: "ink", weight: 1.15}
+        - {via: [[668.0, 554.6], [924.8, 554.6]], boundary: "ink", weight: 1.15}
+        - {via: [[754.2, 522.4], [754.2, 570.7]], boundary: "ink", weight: 1.15}
+        - {via: [[782.5, 522.4], [782.5, 570.7]], boundary: "ink", weight: 1.15}
+        - {via: [[811.0, 522.4], [811.0, 570.7]], boundary: "ink", weight: 1.15}
+        - {via: [[839.0, 522.4], [839.0, 570.7]], boundary: "ink", weight: 1.15}
+        - {via: [[867.5, 522.4], [867.5, 570.7]], boundary: "ink", weight: 1.15}
+        - {via: [[895.8, 522.4], [895.8, 570.7]], boundary: "ink", weight: 1.15}
+        - {at: [671.5, 534.3], text: "Gnd speed-KT", bold: true, size: 11.0, fit: 0.82, tracking: 0.1}
+        - {at: [768.4, 534.3], value: "75", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [796.8, 534.3], value: "100", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [825.0, 534.3], value: "150", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [853.2, 534.3], value: "200", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [881.6, 534.3], value: "250", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [910.3, 534.3], value: "300", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [671.5, 550.4], text: "7.0% V/V(fpm)", bold: true, size: 11.0, fit: 0.82, tracking: 0.1}
+        - {at: [768.4, 550.4], value: "532", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [796.8, 550.4], value: "709", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [825.0, 550.4], value: "1063", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [853.2, 550.4], value: "1418", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [881.6, 550.4], value: "1772", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [910.3, 550.4], value: "2127", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [671.5, 566.5], text: "5.0% V/V(fpm)", bold: true, size: 11.0, fit: 0.82, tracking: 0.1}
+        - {at: [768.4, 566.5], value: "380", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [796.8, 566.5], value: "506", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [825.0, 566.5], value: "760", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [853.2, 566.5], value: "1013", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [881.6, 566.5], value: "1266", align: "middle", bold: true, size: 11.0, fit: 0.82}
+        - {at: [910.3, 566.5], value: "1519", align: "middle", bold: true, size: 11.0, fit: 0.82}

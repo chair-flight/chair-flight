@@ -1,650 +1,333 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="836" viewBox="0 0 1000 836" class="jeppesen-chart" data-icao="EHAM" data-iata="AMS" data-index="10-2" data-procedure="EELDE 1A/1B, NORKU 2A/2B, REKKEN 2A/2B">
-  <title>EHAM/AMS Amsterdam Schiphol (10-2) — EELDE 1A/1B, NORKU 2A/2B, REKKEN 2A/2B STAR</title>
-  <desc>Native vector Jeppesen STAR chart for Amsterdam Schiphol (EHAM/AMS), plate 10-2 (18 AUG 17), depicting EELDE 1A/1B, NORKU 2A/2B, and REKKEN 2A/2B arrivals, speed and flight level restrictions, NARSO and ARTIP holdings, SPL VOR MSA, and navaids.</desc>
-  <defs>
-    <g id="plate-true-north" data-chart="mark" data-example="north-arrow" font-family="Helvetica Neue,Arial,sans-serif">
-      <line x1="0" y1="-15" x2="0" y2="-49" stroke="#202326" stroke-width="0.75"/>
-      <polygon points="0,-49 -1.8,-31 0,-33" fill="#202326"/>
-      <text x="0" y="-8.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="#202326">N</text>
-      <line x1="0" y1="-5.5" x2="0" y2="-3.5" stroke="#202326" stroke-width="0.8"/>
-      <path d="M -3.5,-0.5 C -8.5,-4.5 -14,-4 -18.5,-3.6 L -14,-1.3 -16.5,-0.8 -10.5,0.5 -13,1.1 -4,1.6 Z" fill="none" stroke="#202326" stroke-width="0.65"/>
-      <path d="M 3.5,-0.5 C 8.5,-4.5 14,-4 18.5,-3.6 L 14,-1.3 16.5,-0.8 10.5,0.5 13,1.1 4,1.6 Z" fill="none" stroke="#202326" stroke-width="0.65"/>
-      <circle cx="0" cy="0" r="3.9" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
-      <path d="M -3.0,-1.1 Q 0,-2.3 3.0,-1.1 M -2.6,1.5 Q 0,0.4 2.6,1.5" fill="none" stroke="#202326" stroke-width="0.6"/>
-      <path d="M -1,-3.7 Q 1.4,0 -0.5,3.7" fill="none" stroke="#202326" stroke-width="0.7"/>
-      <circle cx="1.5" cy="-1.1" r="1.1" fill="#202326"/>
-      <circle cx="-1.4" cy="1.3" r="1.2" fill="#202326"/>
-    </g>
-    <g id="plate-airport-plan" data-chart="mark" data-example="airports-terminal-plan-1" font-family="Helvetica Neue,Arial,sans-serif">
-      <circle cx="0" cy="0" r="4.6" fill="#ffffff" stroke="#141618" stroke-width="1.05"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(0)"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(60)"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(120)"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(180)"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(240)"/>
-      <line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(300)"/>
-    </g>
-    <g id="plate-vor-dme-open" data-chart="mark" data-example="vor-1" font-family="Helvetica Neue,Arial,sans-serif">
-      <circle cx="0" cy="0" r="15.2" fill="#ffffff" stroke="#202326" stroke-width="1.35"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(0)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(30)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(60)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(90)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(120)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(150)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(180)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(210)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(240)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(270)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(300)"/>
-      <line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(330)"/>
-      <rect x="-7.4" y="-5.1" width="14.8" height="10.2" fill="#ffffff" stroke="#202326" stroke-width="1.2"/>
-      <polygon points="-7.4,0 -3.7,-5.1 3.7,-5.1 7.4,0 3.7,5.1 -3.7,5.1" fill="none" stroke="#202326" stroke-width="1.2"/>
-      <circle cx="0" cy="0" r="1.5" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
-    </g>
-    <g id="plate-track-arrowhead" data-chart="mark" data-example="plan-course-arrow" font-family="Helvetica Neue,Arial,sans-serif">
-      <path d="M0 0 -8 -2.35 -6 0 -8 2.35Z" fill="#202326"/>
-    </g>
-    <g id="plate-compulsory-fix" data-chart="mark" data-example="compulsory-fix-1" font-family="Helvetica Neue,Arial,sans-serif">
-      <g transform="translate(-30 -13)">
-        <path d="M30 13l8.3 13h-16.6Z" fill="#202326" stroke="#202326" stroke-width="1.15"/>
-        <circle cx="30" cy="21" r="1.9" fill="white" stroke="none" stroke-width="1.5"/>
-      </g>
-    </g>
-    <g id="plate-reporting-fix" data-chart="mark" data-example="non-compulsory-fix-1" font-family="Helvetica Neue,Arial,sans-serif">
-      <g transform="translate(-39 -13)">
-        <path d="M39 13l8.3 13h-16.6Z" fill="white" stroke="#202326" stroke-width="1.15"/>
-      </g>
-    </g>
-    <g id="plate-vor-dme-shaded" data-chart="mark" data-example="vor-1" font-family="Helvetica Neue,Arial,sans-serif">
-      <circle cx="0" cy="0" r="15.5" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(0)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(30)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(60)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(90)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(120)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(150)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(180)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(210)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(240)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(270)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(300)"/>
-      <line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(330)"/>
-      <rect x="-5.7" y="-4.1" width="11.4" height="8.2" fill="#ffffff" stroke="#202326" stroke-width="1.0"/>
-      <path d="M-5.7 0 L-2.5 -4.1 H2.5 L5.7 0 L2.5 4.1 H-2.5 Z" fill="#202326" stroke="#202326" stroke-width="1.0"/>
-      <circle cx="0" cy="0" r="1.5" fill="#ffffff"/>
-    </g>
-  </defs>
-  <g data-layer="page">
-    <rect x="0" y="0" width="1000" height="836" fill="white" data-glossary="paper"/>
-  </g>
-  <g data-layer="graticule">
-    <polyline points="127,62.5 126.4,128" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="125.5,321 123,757" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="401.5,62.5 396.1,757" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="674.5,63 671.1,758" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="945.5,530.5 944.5,758" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="34,328.5 38.5,328.5" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="58,328.6 744,330.2" fill="none" stroke="#7a7e82" stroke-width="0.5" data-glossary="geographic-grid"/>
-    <polyline points="264,62.5 264,66.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="537,62.8 537,66.8" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="123,768.1 123,772.1" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(123 766.6) rotate(0) scale(0.9 1)" text-anchor="middle">05-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(123 766.6) rotate(0) scale(0.9 1)" text-anchor="middle">05-00</text>
-    <polyline points="259.5,768.3 259.5,772.3" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(259.5 766.8) rotate(0) scale(0.9 1)" text-anchor="middle">05-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(259.5 766.8) rotate(0) scale(0.9 1)" text-anchor="middle">05-30</text>
-    <polyline points="396,768.5 396,772.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(396 767) rotate(0) scale(0.9 1)" text-anchor="middle">06-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(396 767) rotate(0) scale(0.9 1)" text-anchor="middle">06-00</text>
-    <polyline points="533.5,768.7 533.5,772.7" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(533.5 767.2) rotate(0) scale(0.9 1)" text-anchor="middle">06-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(533.5 767.2) rotate(0) scale(0.9 1)" text-anchor="middle">06-30</text>
-    <polyline points="671,769 671,773" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(671 767.5) rotate(0) scale(0.9 1)" text-anchor="middle">07-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(671 767.5) rotate(0) scale(0.9 1)" text-anchor="middle">07-00</text>
-    <polyline points="807.5,769.2 807.5,773.2" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(807.5 767.7) rotate(0) scale(0.9 1)" text-anchor="middle">07-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(807.5 767.7) rotate(0) scale(0.9 1)" text-anchor="middle">07-30</text>
-    <polyline points="944.5,769.5 944.5,773.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(944.5 768) rotate(0) scale(0.9 1)" text-anchor="middle">08-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(944.5 768) rotate(0) scale(0.9 1)" text-anchor="middle">08-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(127 137) rotate(0) scale(0.9 1)" text-anchor="middle">05-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(127 137) rotate(0) scale(0.9 1)" text-anchor="middle">05-00</text>
-    <polyline points="35,101 39,101" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(48 103.5) rotate(0) scale(0.9 1)" text-anchor="middle">53-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(48 103.5) rotate(0) scale(0.9 1)" text-anchor="middle">53-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(48 331) rotate(0) scale(0.9 1)" text-anchor="middle">53-00</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(48 331) rotate(0) scale(0.9 1)" text-anchor="middle">53-00</text>
-    <polyline points="33,554.5 37,554.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="6.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(46 557) rotate(0) scale(0.9 1)" text-anchor="middle">52-30</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="6.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(46 557) rotate(0) scale(0.9 1)" text-anchor="middle">52-30</text>
-  </g>
-  <g data-layer="border">
-    <path d="M567 71 L578 82 L586 94 L598 106 L612 113 L628 118 L642 126 L646 138 L646 152 L651 166 L661 178 L674 188" fill="none" stroke="#60686c" stroke-width="1.0" stroke-dasharray="10 3 2 3" data-glossary="national-boundary"/>
-    <path d="M674 188 L686 194 L702 195 L718 194 L727 195 L728 206" fill="none" stroke="#3a7ca5" stroke-width="1.05" stroke-dasharray="12 2.5 2 2.5" data-glossary="boundary-on-river"/>
-    <path d="M728 206 L730 224 L733 244 L732 255 L725 261 L724 275 L728 290 L730 308 L732 326 L728 344 L721 362 L711 380 L700 398 L693 415 L690 434 L689.5 458 L688.5 480 L684 491 L675 492 L667 488 L655 490 L642 489 L632 484 L618 483 L607 486 L599 492 L596 503 L602 514 L609 521 L604 528 L599 540 L600 560 L605 571 L616 574 L630 577 L645 582 L658 586 L663 575 L668 569 L673 580 L678 598 L683 616 L686 631 L687 642 L681 651 L683 663 L688 670 L681 677 L668 685 L657 694 L649 704 L640 709 L636 720 L627 725 L614 729 L606 739 L597 745 L587 749 L587 759 L598 763 L612 772.5" fill="none" stroke="#60686c" stroke-width="1.0" stroke-dasharray="14 3 2 3 2 3" data-glossary="fir-boundary"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(685.5 449) rotate(-89) scale(1 1)" text-anchor="middle" letter-spacing="0.6">NETHERLANDS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(698.5 449) rotate(-89) scale(1 1)" text-anchor="middle" letter-spacing="0.8">GERMANY</text>
-  </g>
-  <g data-layer="moras">
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(74.5 102) rotate(0) scale(0.86 1)" text-anchor="start">1</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(83.9 102) rotate(0) scale(0.88 1)" text-anchor="start">5</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(259 100) rotate(0) scale(0.86 1)" text-anchor="start">1</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(268.4 100) rotate(0) scale(0.88 1)" text-anchor="start">6</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(497 96) rotate(0) scale(0.86 1)" text-anchor="start">1</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(506.4 96) rotate(0) scale(0.88 1)" text-anchor="start">7</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(695 223) rotate(0) scale(0.86 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(704.4 223) rotate(0) scale(0.88 1)" text-anchor="start">3</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(71 586) rotate(0) scale(0.86 1)" text-anchor="start">1</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(80.4 586) rotate(0) scale(0.88 1)" text-anchor="start">7</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(351 624) rotate(0) scale(0.86 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(360.4 624) rotate(0) scale(0.88 1)" text-anchor="start">4</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(540 519) rotate(0) scale(0.86 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(549.4 519) rotate(0) scale(0.88 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(803 553) rotate(0) scale(0.86 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(812.4 553) rotate(0) scale(0.88 1)" text-anchor="start">5</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="18" data-glossary="terminal-heading" transform="translate(952 651) rotate(0) scale(0.86 1)" text-anchor="start">2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.6" data-glossary="terminal-heading" transform="translate(961.4 651) rotate(0) scale(0.88 1)" text-anchor="start">7</text>
-  </g>
-  <g data-layer="north-arrow">
-    <use href="#plate-true-north" transform="translate(285 274) rotate(0)"/>
-  </g>
-  <g data-layer="msa">
-    <path d="M 33.0 446.0 A 186.2 186.2 0 0 1 178.4 772.2" fill="none" stroke="#c41e24" stroke-width="1.8" data-glossary="msa-sector-curve"/>
-    <polyline points="56.6,646.5 60,715.5" fill="none" stroke="#c41e24" stroke-width="1.9" data-glossary="msa-sector"/>
-    <polyline points="61.5,749.5 62.5,772" fill="none" stroke="#c41e24" stroke-width="1.9" data-glossary="msa-sector"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="#c41e24" font-size="10" data-glossary="msa-label" transform="translate(58.5 732.5) rotate(87) scale(1 1)" text-anchor="middle">357°</text>
-    <polyline points="68.3,642 151,711.5" fill="none" stroke="#c41e24" stroke-width="1.9" data-glossary="msa-sector"/>
-    <polyline points="175,731.5 198.5,751.2" fill="none" stroke="#c41e24" stroke-width="1.9" data-glossary="msa-sector"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="#c41e24" font-size="10" data-glossary="msa-label" transform="translate(163 721.5) rotate(40) scale(1 1)" text-anchor="middle">310°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="#c41e24" font-size="14.5" data-glossary="msa-label" transform="translate(149 581) rotate(0) scale(0.92 1)" text-anchor="middle">1700</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="#c41e24" font-size="14.5" data-glossary="msa-label" transform="translate(101.5 723) rotate(0) scale(0.92 1)" text-anchor="middle">2300</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="#c41e24" font-size="14.2" data-glossary="msa-label" transform="translate(237.2 625) rotate(-89) scale(1 1)" text-anchor="middle" letter-spacing="0.8">SPL VOR</text>
-  </g>
-  <g data-layer="airports">
-    <use href="#plate-airport-plan" transform="translate(66 363) rotate(0)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(91 356) rotate(0) scale(0.95 1)" text-anchor="middle">DE KOOY</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(91 363.5) rotate(0) scale(0.95 1)" text-anchor="middle">EHKD</text>
-    <circle cx="333" cy="226" r="5" fill="white" stroke="#202326" stroke-width="1.2" data-glossary="station-ring"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(351 208) rotate(0) scale(0.95 1)" text-anchor="middle">LEEUWARDEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(351 215.5) rotate(0) scale(0.95 1)" text-anchor="middle">EHLW</text>
-    <use href="#plate-airport-plan" transform="translate(560 268.5) rotate(0)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(531 265) rotate(0) scale(0.95 1)" text-anchor="middle">GRONINGEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(531 272.5) rotate(0) scale(0.95 1)" text-anchor="middle">Eelde</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(531 280) rotate(0) scale(0.95 1)" text-anchor="middle">EHGG</text>
-    <use href="#plate-airport-plan" transform="translate(736 152) rotate(0)"/>
-    <polygon points="729,130 732.5,130 736,146" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(731 121) rotate(0) scale(0.92 1)" text-anchor="middle">EMDEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(731 128.5) rotate(0) scale(0.92 1)" text-anchor="middle">EDWE</text>
-    <use href="#plate-airport-plan" transform="translate(269 572) rotate(0)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(265 590) rotate(0) scale(0.92 1)" text-anchor="middle">LELYSTAD</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(265 597.5) rotate(0) scale(0.92 1)" text-anchor="middle">EHLE</text>
-    <use href="#plate-airport-plan" transform="translate(411 669) rotate(0)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(423 643) rotate(0) scale(0.92 1)" text-anchor="middle">DEVENTER</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(423 650.5) rotate(0) scale(0.92 1)" text-anchor="middle">Teuge</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(423 658) rotate(0) scale(0.92 1)" text-anchor="middle">EHTE</text>
-    <use href="#plate-airport-plan" transform="translate(860 718) rotate(0)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(878 697.5) rotate(0) scale(0.95 1)" text-anchor="middle">MUNSTER OSNABRUCK</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(878 705.5) rotate(0) scale(0.95 1)" text-anchor="middle">EDDG</text>
-  </g>
-  <g data-layer="obstacle">
-    <path d="M-3.4 -7.5 Q0 -5.5 3.4 -7.5 L2.7 -1 H5 L0 9 L-5 -1 H-2.7 Z" fill="#202326" stroke="none" stroke-width="1.0" data-glossary="ink-curve" transform="translate(886 601) rotate(12)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(884 617.5) rotate(0) scale(1 1)" text-anchor="middle">1437</text>
-    <path d="M881 632 L884 622 L887 632" fill="none" stroke="#202326" stroke-width="0.7" data-glossary="outline-curve"/>
-    <circle cx="884" cy="630.5" r="0.9" fill="#202326" stroke="none" stroke-width="0" data-glossary="note-disc"/>
-  </g>
-  <g data-layer="airport">
-    <circle cx="55.5" cy="630.5" r="20.6" fill="white" stroke="#202326" stroke-width="1.2" data-glossary="station-ring"/>
-    <use href="#plate-vor-dme-open" transform="translate(55.8 630.5) rotate(0)"/>
-    <polyline points="43.8,615 42.8,630" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="43.8,615 42.8,630" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-    <polyline points="51.8,625 50.8,642" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="51.8,625 50.8,642" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-    <polyline points="57.8,634 57.3,648" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="57.8,634 57.3,648" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-    <polyline points="52.8,632 69.8,633" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="52.8,632 69.8,633" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-    <polyline points="51.8,648 68.8,638" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="51.8,648 68.8,638" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-    <polyline points="61.3,647 68.8,635" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="61.3,647 68.8,635" fill="none" stroke="white" stroke-width="1.2" data-glossary="white-rule"/>
-  </g>
-  <g data-layer="routes">
-    <polyline points="563,180 577,239" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(573.08 222.48) rotate(76.6732) scale(1.1876)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.8" data-glossary="terminal-heading" transform="translate(559 198) rotate(76) scale(1 1)" text-anchor="middle">165°</text>
-    <polyline points="561.41,208.63 563.1,215.43" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(563.59 217.37) rotate(76.0143) scale(0.6879)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(572 196) rotate(76) scale(1 1)" text-anchor="middle">11</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(574 231) rotate(76) scale(1 1)" text-anchor="middle">R345</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(574 231) rotate(76) scale(1 1)" text-anchor="middle">R345</text>
-    <polyline points="633,122 587,240" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(598.96 209.32) rotate(111.3254) scale(1.1876)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.8" data-glossary="terminal-heading" transform="translate(636 140) rotate(-68) scale(1 1)" text-anchor="middle">200°</text>
-    <polyline points="632.19,149.83 629.56,156.32" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(628.81 158.17) rotate(112.0431) scale(0.6878)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(613 169) rotate(-68) scale(1 1)" text-anchor="middle">20</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(592 230) rotate(-68) scale(1 1)" text-anchor="middle">R020</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(592 230) rotate(-68) scale(1 1)" text-anchor="middle">R020</text>
-    <polyline points="655,155 591,242" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(608.28 218.51) rotate(126.3511) scale(1.1873)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.8" data-glossary="terminal-heading" transform="translate(650 177) rotate(-53) scale(1 1)" text-anchor="middle">215°</text>
-    <polyline points="643.71,185.41 639.5,191" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(638.29 192.59) rotate(127.0158) scale(0.6873)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(632 181) rotate(-53) scale(1 1)" text-anchor="middle">17</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(602 233) rotate(-53) scale(1 1)" text-anchor="middle">R035</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(602 233) rotate(-53) scale(1 1)" text-anchor="middle">R035</text>
-    <polyline points="665,182 593,245" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(613.16 227.36) rotate(138.7999) scale(1.187)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.8" data-glossary="terminal-heading" transform="translate(655 203) rotate(-40) scale(1 1)" text-anchor="middle">228°</text>
-    <polyline points="646.45,210.11 641.08,214.61" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(639.55 215.89) rotate(140.0543) scale(0.6872)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(638 201) rotate(-40) scale(1 1)" text-anchor="middle">16</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(602 242) rotate(-40) scale(1 1)" text-anchor="middle">R048</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(602 242) rotate(-40) scale(1 1)" text-anchor="middle">R048</text>
-    <polyline points="725,233.5 597,253" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(626.44 248.51) rotate(171.3708) scale(1.1872)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.8" data-glossary="terminal-heading" transform="translate(700 245) rotate(-8) scale(1 1)" text-anchor="middle">261°</text>
-    <polyline points="687.46,246.87 680.52,247.85" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(678.54 248.13) rotate(171.9582) scale(0.688)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(674 238) rotate(-8) scale(1 1)" text-anchor="middle">20</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(609 251) rotate(-8) scale(1 1)" text-anchor="middle">R081</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(609 251) rotate(-8) scale(1 1)" text-anchor="middle">R081</text>
-    <polyline points="570,266 377,454" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(377 454) rotate(135.7463) scale(1.1876)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="10.2" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(561 281) rotate(-44.5) scale(1 1)" text-anchor="middle">226°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(561 281) rotate(-44.5) scale(1 1)" text-anchor="middle">226°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(466 365) rotate(-44.5) scale(1 1)" text-anchor="middle">39.0</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9" data-glossary="terminal-heading" transform="translate(475.5 373) rotate(-44.5) scale(1 1)" text-anchor="middle">EELDE 1A</text>
-    <polyline points="391.64,448.44 383.43,456.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(382.36 457.56) rotate(135.5264) scale(0.6254)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(392.26 460.85) rotate(-44.5) scale(1 1)" text-anchor="middle">D</text>
-    <polyline points="365,466 287,542" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(287 542) rotate(135.7463) scale(1.1876)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(329 499.5) rotate(-44.5) scale(1 1)" text-anchor="middle">17</text>
-    <polyline points="582,271 591.5,450" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(591.5 450) rotate(86.9539) scale(1.1879)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="10.2" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(581.5 283) rotate(87) scale(1 1)" text-anchor="middle">176°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(581.5 283) rotate(87) scale(1 1)" text-anchor="middle">176°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(590 370) rotate(87) scale(1 1)" text-anchor="middle">27.0</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9" data-glossary="terminal-heading" transform="translate(578 372) rotate(87) scale(1 1)" text-anchor="middle">EELDE 1B</text>
-    <polyline points="597.66,436.51 598.26,447.99" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(598.34 449.49) rotate(87.0203) scale(0.6252)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(604.99 445.13) rotate(87) scale(1 1)" text-anchor="middle">D</text>
-    <path d="M 588 453 Q 581 443 567 447.5 L 291 545" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track-curve"/>
-    <use href="#plate-track-arrowhead" transform="translate(290 545.3) rotate(160.9931) scale(1.1879)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(558 446) rotate(-19) scale(1 1)" text-anchor="middle">250°</text>
-    <polyline points="545.25,450.03 538.64,452.31" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(536.75 452.97) rotate(160.9387) scale(0.687)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(441.5 488) rotate(-19) scale(1 1)" text-anchor="middle">43</text>
-    <polyline points="733,743.5 668,686" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="9.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(712 717.5) rotate(40) scale(1 1)" text-anchor="middle">HMM</text>
-    <rect x="720.9107" y="719.0079" width="1.02" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 720.9107 719.0079)" rx="0.4"/>
-    <rect x="722.3202" y="720.1907" width="1.02" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 722.3202 720.1907)" rx="0.4"/>
-    <rect x="723.7297" y="721.3734" width="1.02" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 723.7297 721.3734)" rx="0.4"/>
-    <rect x="725.1393" y="722.5561" width="1.02" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 725.1393 722.5561)" rx="0.4"/>
-    <rect x="727.3838" y="724.4395" width="3" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 727.3838 724.4395)" rx="0.4"/>
-    <rect x="730.3101" y="726.895" width="3" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 730.3101 726.895)" rx="0.4"/>
-    <rect x="734.0713" y="730.051" width="3" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 734.0713 730.051)" rx="0.4"/>
-    <rect x="736.9976" y="732.5065" width="3" height="1.2" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" transform="rotate(40 736.9976 732.5065)" rx="0.4"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="9.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(709 733.5) rotate(40) scale(1 1)" text-anchor="middle">115.65</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(683 689.5) rotate(40) scale(1 1)" text-anchor="middle">D34.6</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="9.6" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(684 702.5) rotate(40) scale(1 1)" text-anchor="middle">309°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="9.6" font-weight="400" fill="#202326" data-glossary="label" transform="translate(684 702.5) rotate(40) scale(1 1)" text-anchor="middle">309°</text>
-    <polyline points="674.26,694.23 669.28,690.05" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(667.74 688.77) rotate(-140.0144) scale(0.6876)"/>
-    <polyline points="657,674.5 608,632" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(608 632) rotate(-139.0552) scale(1.1874)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(636 653) rotate(40) scale(1 1)" text-anchor="middle">11</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(631 669) rotate(40) scale(1 1)" text-anchor="middle">NORKU</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(625 676) rotate(40) scale(1 1)" text-anchor="middle">2A, 2B</text>
-    <polyline points="594,620.5 533,572.5" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(533 572.5) rotate(-141.797) scale(1.1874)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(568 596) rotate(38) scale(1 1)" text-anchor="middle">13</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(560 605.5) rotate(38) scale(1 1)" text-anchor="middle">NORKU 2A</text>
-    <polyline points="518,566.5 414,559.5" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(414 559.5) rotate(-176.1679) scale(1.1877)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.2" font-weight="400" fill="#202326" data-glossary="label" transform="translate(500 559) rotate(4) scale(1 1)" text-anchor="middle">D58.5</text>
-    <polyline points="491.03,562.16 512.98,563.7" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(514.97 563.84) rotate(4.0114) scale(0.6879)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(507.5 576.5) rotate(4) scale(1 1)" text-anchor="middle">274°</text>
-    <polyline points="490.49,574.81 483.51,574.33" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(481.51 574.19) rotate(-176.0924) scale(0.6878)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(468 560.5) rotate(4) scale(1 1)" text-anchor="middle">15.5</text>
-    <polyline points="396,558 290,549" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(290 549) rotate(-175.1687) scale(1.1873)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.2" font-weight="400" fill="#202326" data-glossary="label" transform="translate(382 551) rotate(5) scale(1 1)" text-anchor="middle">D43.0</text>
-    <polyline points="372.05,553.95 393.96,555.87" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(395.95 556.05) rotate(5.0623) scale(0.6871)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(345 551.5) rotate(5) scale(1 1)" text-anchor="middle">16.7</text>
-    <polyline points="600.5,617 592.5,468" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(592.5 468) rotate(-93.0762) scale(1.188)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.2" font-weight="400" fill="#202326" data-glossary="label" transform="translate(604 480) rotate(87) scale(1 1)" text-anchor="middle">D35.0</text>
-    <polyline points="597.48,472.01 598.42,489.99" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(598.52 491.99) rotate(87.031) scale(0.6878)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(602.5 545) rotate(87) scale(1 1)" text-anchor="middle">23.4</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(588 546) rotate(87) scale(1 1)" text-anchor="middle">NORKU 2B</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(580 546) rotate(87) scale(1 1)" text-anchor="middle">REKKEN 2B</text>
-    <polyline points="594.5,706.5 412,564.5" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(412 564.5) rotate(-142.1171) scale(1.1878)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="10.2" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(585 701) rotate(38) scale(1 1)" text-anchor="middle">308°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(585 701) rotate(38) scale(1 1)" text-anchor="middle">308°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(499 628.5) rotate(38) scale(1 1)" text-anchor="middle">34.7</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.8" data-glossary="terminal-heading" transform="translate(491 638.5) rotate(38) scale(1 1)" text-anchor="middle">REKKEN 2A</text>
-    <polyline points="419.12,576 410.06,568.92" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(408.88 568) rotate(-142.0295) scale(0.6247)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(409.69 580.02) rotate(38) scale(1 1)" text-anchor="middle">D</text>
-    <polyline points="606,700.5 601.5,635" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="arrival-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(601.5 635) rotate(-93.9244) scale(1.1872)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="10.2" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(604.5 688) rotate(87) scale(1 1)" text-anchor="middle">356°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(604.5 688) rotate(87) scale(1 1)" text-anchor="middle">356°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(607 657) rotate(87) scale(1 1)" text-anchor="middle">11.6</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(592 669) rotate(87) scale(1 1)" text-anchor="middle">REKKEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.5" data-glossary="terminal-heading" transform="translate(583 669) rotate(87) scale(1 1)" text-anchor="middle">2B</text>
-    <polyline points="596.34,649.49 595.74,638.01" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(595.66 636.51) rotate(-92.9797) scale(0.6252)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(588 644) rotate(87) scale(1 1)" text-anchor="middle">D</text>
-  </g>
-  <g data-layer="holding">
-    <path d="M 0 0 A 8 8 0 0 1 0 -16 L 38 -16 A 8 8 0 0 1 38 0 L 10 0" fill="none" stroke="#202326" stroke-width="1.25" data-glossary="holding-track" transform="translate(281 548) rotate(-20)"/>
-    <use href="#plate-track-arrowhead" transform="translate(296.2009 525.4405) rotate(-20) scale(1)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.2" data-glossary="terminal-heading" transform="translate(277.9184 527.8381) rotate(-20) scale(1 1)" text-anchor="middle">070°</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.2" data-glossary="terminal-heading" transform="translate(281 509) rotate(0) scale(0.92 1)" text-anchor="middle">MAX 250 KT</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.2" data-glossary="terminal-heading" transform="translate(286 518) rotate(0) scale(0.92 1)" text-anchor="middle">MHA FL70</text>
-    <polyline points="180,542 271,547.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(271 547.5) rotate(3.4829) scale(0.8128)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(209 545.5) rotate(3.5) scale(1 1)" text-anchor="middle">R094</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(209 545.5) rotate(3.5) scale(1 1)" text-anchor="middle">R094</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.2" font-weight="400" fill="#202326" data-glossary="label" transform="translate(249 543) rotate(3.5) scale(1 1)" text-anchor="middle">D26.3</text>
-    <polyline points="186,582 271,551.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(271 551.5) rotate(-19.5085) scale(0.8123)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="400" fill="none" font-size="7.8" stroke="white" stroke-width="3.2" stroke-linejoin="round" data-glossary="label-knockout" transform="translate(219 571.5) rotate(-19.5) scale(1 1)" text-anchor="middle">R070</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(219 571.5) rotate(-19.5) scale(1 1)" text-anchor="middle">R070</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.2" font-weight="400" fill="#202326" data-glossary="label" transform="translate(252 565) rotate(-19.5) scale(1 1)" text-anchor="middle">D32.0</text>
-  </g>
-  <g data-layer="fixes">
-    <use href="#plate-compulsory-fix" transform="translate(561 166.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(636 108.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(660 142.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(672 170.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(733 226.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(371 454.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-compulsory-fix" transform="translate(281 542.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(405 553.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(592 453.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(526 561.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-reporting-fix" transform="translate(601 620.48) rotate(0) scale(0.6754)"/>
-    <use href="#plate-compulsory-fix" transform="translate(664 674.98) rotate(0) scale(0.6754)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(344 454) rotate(0) scale(0.92 1)" text-anchor="middle">NOVEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(381 573) rotate(0) scale(0.92 1)" text-anchor="middle">OSKUR</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(622 460) rotate(0) scale(0.92 1)" text-anchor="middle">NARSO</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(548 561) rotate(0) scale(0.92 1)" text-anchor="middle">ROBIS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(629 625) rotate(0) scale(0.92 1)" text-anchor="middle">SONSA</text>
-    <polygon points="529,168 529,171.5 553,171" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(526 171) rotate(0) scale(0.94 1)" text-anchor="end">BEDUM</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(526 181.6) rotate(0) scale(0.9 1)" text-anchor="end">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(526 192.4) rotate(0) scale(1.02 1)" text-anchor="end">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(526 204.2) rotate(0) scale(1.02 1)" text-anchor="end">260-280 KT</text>
-    <polyline points="490.5,209.2 526,209.2" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(526 220.6) rotate(0) scale(1.02 1)" text-anchor="end">FL260</text>
-    <polygon points="603,91.5 603,96 630,111" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(601 96) rotate(0) scale(0.94 1)" text-anchor="end">TEMLU</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(601 106.6) rotate(0) scale(0.9 1)" text-anchor="end">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(601 117.4) rotate(0) scale(1.02 1)" text-anchor="end">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(601 129.2) rotate(0) scale(1.02 1)" text-anchor="end">260-280 KT</text>
-    <polyline points="565.5,134.2 601,134.2" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(601 145.6) rotate(0) scale(1.02 1)" text-anchor="end">FL260</text>
-    <polygon points="681,126 685,126 665,143" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(666 73.5) rotate(0) scale(0.94 1)" text-anchor="start">SOMPO</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(666 84.1) rotate(0) scale(0.9 1)" text-anchor="start">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(666 94.9) rotate(0) scale(1.02 1)" text-anchor="start">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(666 106.7) rotate(0) scale(1.02 1)" text-anchor="start">260-280 KT</text>
-    <polyline points="666,111.7 701.5,111.7" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(666 123.1) rotate(0) scale(1.02 1)" text-anchor="start">FL260</text>
-    <polygon points="688,155 688,160 677,171" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(689 145) rotate(0) scale(0.94 1)" text-anchor="start">KUBAT</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(689 155.6) rotate(0) scale(0.9 1)" text-anchor="start">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(689 166.4) rotate(0) scale(1.02 1)" text-anchor="start">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(689 177.4) rotate(0) scale(1.02 1)" text-anchor="start">260-</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(689 188.4) rotate(0) scale(1.02 1)" text-anchor="start">280 KT</text>
-    <polyline points="689,192.6 724.5,192.6" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(689 204) rotate(0) scale(1.02 1)" text-anchor="start">FL260</text>
-    <polygon points="706,259 710,259 728,239" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(672 267.5) rotate(0) scale(0.94 1)" text-anchor="start">DOBAK</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(672 278.1) rotate(0) scale(0.9 1)" text-anchor="start">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(672 288.9) rotate(0) scale(1.02 1)" text-anchor="start">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(672 300.7) rotate(0) scale(1.02 1)" text-anchor="start">260-280 KT</text>
-    <polyline points="672,305.7 707.5,305.7" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(672 317.1) rotate(0) scale(1.02 1)" text-anchor="start">FL260</text>
-    <polygon points="688,661 692,661 669,676" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="12.6" data-glossary="terminal-heading" transform="translate(674 595.5) rotate(0) scale(0.98 1)" text-anchor="start">NORKU</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(674 606.1) rotate(0) scale(0.9 1)" text-anchor="start">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(674 616.9) rotate(0) scale(1.02 1)" text-anchor="start">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(674 628.3) rotate(0) scale(1.02 1)" text-anchor="start">260-280 KT</text>
-    <polyline points="674,632.9 709.5,632.9" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(674 644.3) rotate(0) scale(1.02 1)" text-anchor="start">FL280</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(674 655.7) rotate(0) scale(1.02 1)" text-anchor="start">FL200</text>
-    <polyline points="674,658.7 709.5,658.7" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8" data-glossary="terminal-heading" transform="translate(286 561) rotate(0) scale(0.9 1)" text-anchor="start">(IAF)</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.5" data-glossary="terminal-heading" transform="translate(286 572) rotate(0) scale(0.95 1)" text-anchor="start">ARTIP</text>
-    <polyline points="286,576 322,576" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(286 587) rotate(0) scale(1 1)" text-anchor="start">FL100</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(290 598.8) rotate(0) scale(1 1)" text-anchor="start">FL70</text>
-    <polyline points="286,602.5 322,602.5" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(286 613) rotate(0) scale(0.9 1)" text-anchor="start">JET ONLY:</text>
-    <polyline points="286,617 322,617" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(286 628.5) rotate(0) scale(1 1)" text-anchor="start">FL100</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.5" data-glossary="terminal-heading" transform="translate(286 636.5) rotate(0) scale(0.84 1)" text-anchor="start">or as instructed</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.5" data-glossary="terminal-heading" transform="translate(286 644.5) rotate(0) scale(0.86 1)" text-anchor="start">by ATC</text>
-  </g>
-  <g data-layer="vor">
-    <use href="#plate-vor-dme-shaded" transform="translate(581 255) rotate(0)"/>
-    <polygon points="529,236.5 529,241 566,250.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <rect x="448" y="228.9" width="82" height="23" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" rx="2.2"/>
-    <rect x="447" y="227.5" width="82" height="23" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="2.2"/>
-    <rect x="473.5" y="224.5" width="29" height="6" fill="white" data-glossary="paper"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.4" data-glossary="terminal-heading" transform="translate(488 230.3) rotate(0) scale(0.86 1)" text-anchor="middle">EELDE</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.6" data-glossary="terminal-heading" transform="translate(452.2 236.1) rotate(0) scale(0.9 1)" text-anchor="middle">D</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="12.6" data-glossary="terminal-heading" transform="translate(491.28 243.5) rotate(0) scale(0.92 1)" text-anchor="middle">112.4 EEL</text>
-    <rect x="474.8" y="246.1" width="1.6705882352941175" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="481.4823529411765" y="246.1" width="1.6705882352941175" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="488.16470588235296" y="246.1" width="1.6705882352941175" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="491.5058823529412" y="246.1" width="5.011764705882353" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="498.1882352941177" y="246.1" width="1.6705882352941175" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="501.52941176470597" y="246.1" width="1.6705882352941175" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <use href="#plate-vor-dme-open" transform="translate(85 537) rotate(0)"/>
-    <polygon points="80,489 84.5,489 84.5,521" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <rect x="45" y="467.9" width="75" height="22.5" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" rx="2.2"/>
-    <rect x="44" y="466.5" width="75" height="22.5" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="2.2"/>
-    <rect x="52.5" y="463.5" width="58" height="6" fill="white" data-glossary="paper"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.4" data-glossary="terminal-heading" transform="translate(81.5 469.3) rotate(0) scale(0.86 1)" text-anchor="middle">SPIJKERBOOR</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.6" data-glossary="terminal-heading" transform="translate(49.2 475.1) rotate(0) scale(0.9 1)" text-anchor="middle">D</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.8" data-glossary="terminal-heading" transform="translate(84.5 482.5) rotate(0) scale(0.87 1)" text-anchor="middle">113.3 SPY</text>
-    <rect x="55" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="58.14285714285714" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="61.28571428571428" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="67.57142857142856" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="70.7142857142857" y="484.6" width="4.714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="76.99999999999997" y="484.6" width="4.714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="83.28571428571425" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="89.57142857142853" y="484.6" width="4.714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="95.8571428571428" y="484.6" width="1.5714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="98.99999999999994" y="484.6" width="4.714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="105.28571428571422" y="484.6" width="4.714285714285714" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <polygon points="100,636 100,640.5 71.5,632.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <rect x="101" y="629.4" width="75" height="22.5" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" rx="2.2"/>
-    <rect x="100" y="628" width="75" height="22.5" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="2.2"/>
-    <rect x="114.5" y="622" width="46" height="10" fill="white" data-glossary="paper"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.4" data-glossary="terminal-heading" transform="translate(137.5 630.8) rotate(0) scale(0.86 1)" text-anchor="middle">SCHIPHOL</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.6" data-glossary="terminal-heading" transform="translate(105.2 636.6) rotate(0) scale(0.9 1)" text-anchor="middle">D</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.8" data-glossary="terminal-heading" transform="translate(140.5 644) rotate(0) scale(0.88 1)" text-anchor="middle">108.4 SPL</text>
-    <rect x="112" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="115.41935483870967" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="118.83870967741933" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="125.67741935483868" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="129.09677419354836" y="646.1" width="5.129032258064516" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="135.93548387096772" y="646.1" width="5.129032258064516" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="142.77419354838707" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="149.61290322580643" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="153.03225806451613" y="646.1" width="5.129032258064516" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="159.8709677419355" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="163.29032258064518" y="646.1" width="1.7096774193548387" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <use href="#plate-vor-dme-shaded" transform="translate(607 716.5) rotate(0)"/>
-    <polygon points="551.5,696.5 551.5,701 591.5,712.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <rect x="484" y="687.9" width="68.5" height="22.5" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner" rx="2.2"/>
-    <rect x="483" y="686.5" width="68.5" height="22.5" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="2.2"/>
-    <rect x="500.25" y="683.5" width="34" height="6" fill="white" data-glossary="paper"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.4" data-glossary="terminal-heading" transform="translate(517.25 689.3) rotate(0) scale(0.86 1)" text-anchor="middle">REKKEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.6" data-glossary="terminal-heading" transform="translate(488.2 695.1) rotate(0) scale(0.9 1)" text-anchor="middle">D</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.8" data-glossary="terminal-heading" transform="translate(519.99 702.5) rotate(0) scale(0.84 1)" text-anchor="middle">116.8 RKN</text>
-    <rect x="494.95" y="704.6" width="1.725925925925926" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="498.40185185185186" y="704.6" width="5.177777777777778" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="505.3055555555556" y="704.6" width="1.725925925925926" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="512.2092592592593" y="704.6" width="5.177777777777778" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="519.112962962963" y="704.6" width="1.725925925925926" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="522.5648148148149" y="704.6" width="5.177777777777778" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="532.9203703703705" y="704.6" width="5.177777777777778" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <rect x="539.8240740740742" y="704.6" width="1.725925925925926" height="1.6" rx="0.5" fill="#202326" data-glossary="morse-ident"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.2" data-glossary="terminal-heading" transform="translate(517 720) rotate(0) scale(0.9 1)" text-anchor="middle">JET ONLY:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(517 730.8) rotate(0) scale(1.02 1)" text-anchor="middle">Between</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.6" data-glossary="speed-label" transform="translate(517 742.6) rotate(0) scale(1.02 1)" text-anchor="middle">260-280 KT</text>
-    <polyline points="499.25,747.6 534.75,747.6" fill="none" stroke="#0068b4" stroke-width="1.65" data-glossary="altitude-limit"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#0068b4" font-size="10.8" data-glossary="altitude-label" transform="translate(517 759) rotate(0) scale(1.02 1)" text-anchor="middle">FL180</text>
-  </g>
-  <g data-layer="holding-2">
-    <polygon points="34.5,143 169,143.5 168,321 33.5,321" fill="white" stroke="#202326" stroke-width="1.6" data-glossary="callout-panel"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="12.1" data-glossary="terminal-heading" transform="translate(102 158) rotate(0) scale(0.94 1)" text-anchor="middle">HOLDING OVER</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="12.2" data-glossary="terminal-heading" transform="translate(102 175) rotate(0) scale(0.94 1)" text-anchor="middle">NARSO</text>
-    <polyline points="113,184 113.5,219" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <use href="#plate-track-arrowhead" transform="translate(113.5 220) rotate(88.9966) scale(0.7495)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8" font-weight="400" fill="#202326" data-glossary="label" transform="translate(116 198) rotate(89) scale(1 1)" text-anchor="middle">R176</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.4" font-weight="400" fill="#202326" data-glossary="label" transform="translate(103.5 199) rotate(89) scale(1 1)" text-anchor="middle">D27.0</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.6" data-glossary="terminal-heading" transform="translate(92.5 198) rotate(89) scale(1 1)" text-anchor="middle">EEL</text>
-    <path d="M 114.5 280.5 L 114.5 230 M 114.5 228 A 9.2 9.2 0 0 0 96.1 228 L 96.1 266.5 A 9.2 9.2 0 0 0 114.5 266.5" fill="none" stroke="#202326" stroke-width="1.25" data-glossary="holding-track"/>
-    <use href="#plate-track-arrowhead" transform="translate(114.5 255) rotate(-90) scale(1.0625)"/>
-    <use href="#plate-track-arrowhead" transform="translate(96.1 238) rotate(90) scale(1.0625)"/>
-    <use href="#plate-reporting-fix" transform="translate(114.5 220.94) rotate(0) scale(0.6192)"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11" data-glossary="terminal-heading" transform="translate(113.5 295.5) rotate(89) scale(1 1)" text-anchor="middle">356°</text>
-    <polyline points="118.5,309.5 118.5,315.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.2" data-glossary="terminal-heading" transform="translate(68 248) rotate(0) scale(0.9 1)" text-anchor="middle">MAX 220 KT</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8" data-glossary="terminal-heading" transform="translate(68 256.8) rotate(0) scale(0.9 1)" text-anchor="middle">MHA FL200</text>
-  </g>
-  <g data-layer="briefing">
-    <polygon points="745,63 977,63.2 975.5,530.5 743,530" fill="white" stroke="none" stroke-width="1.0" data-glossary="paper-area"/>
-    <polyline points="745,63 743,530" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <polyline points="744.5,153 976.5,153.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="805,63 804.8,153" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="853,63 852.8,153" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="743.8,363 976,363.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="743.4,455 975.8,455.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="743,530 975.5,530.5" fill="none" stroke="#202326" stroke-width="1.8" data-glossary="heavy-rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(775 98) rotate(0) scale(0.92 1)" text-anchor="middle">D-ATIS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.2" data-glossary="terminal-heading" transform="translate(775 111) rotate(0) scale(0.92 1)" text-anchor="middle">108.4</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.2" data-glossary="terminal-heading" transform="translate(775 123) rotate(0) scale(0.9 1)" text-anchor="middle">132.980</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.4" data-glossary="terminal-heading" transform="translate(829 98) rotate(0) scale(0.9 1)" text-anchor="middle">Apt Elev</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.2" data-glossary="terminal-heading" transform="translate(831 111) rotate(0) scale(0.98 1)" text-anchor="middle" letter-spacing="0.6">-11</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 74) rotate(0) scale(0.94 1)" text-anchor="start">Alt Set: hPa</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 83.2) rotate(0) scale(0.94 1)" text-anchor="start">Trans level: By ATC</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 92.4) rotate(0) scale(0.94 1)" text-anchor="start">1. B-RNAV equipment</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 101.6) rotate(0) scale(0.94 1)" text-anchor="start">MANDATORY.</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 110.8) rotate(0) scale(0.94 1)" text-anchor="start">2. Navigation in the initial</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 120) rotate(0) scale(0.94 1)" text-anchor="start">and intermediate approach</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 129.2) rotate(0) scale(0.94 1)" text-anchor="start">is primarily based on</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 138.4) rotate(0) scale(0.94 1)" text-anchor="start">RADAR vectors provided by</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.25" data-glossary="terminal-heading" transform="translate(858 147.6) rotate(0) scale(0.94 1)" text-anchor="start">ATC.</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 175) rotate(0) scale(0.79 1)" text-anchor="middle">EELDE 1A [EEL1A]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 193) rotate(0) scale(0.77 1)" text-anchor="middle">NORKU 2A [NORK2A]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 211) rotate(0) scale(0.77 1)" text-anchor="middle">REKKEN 2A [RKN2A]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 233) rotate(0) scale(0.79 1)" text-anchor="middle">EELDE 1B [EEL1B]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 251) rotate(0) scale(0.77 1)" text-anchor="middle">NORKU 2B [NORK2B]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.2" data-glossary="terminal-heading" transform="translate(861.5 269) rotate(0) scale(0.77 1)" text-anchor="middle">REKKEN 2B [RKN2B]</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="10.2" data-glossary="terminal-heading" transform="translate(861.5 282) rotate(0) scale(0.8 1)" text-anchor="middle">BY ATC</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="14.8" data-glossary="terminal-heading" transform="translate(861.5 304) rotate(0) scale(0.8 1)" text-anchor="middle">ARRIVALS</text>
-    <rect width="43" height="12.5" fill="#c41e24" stroke="none" stroke-width="1.0" data-glossary="speed-banner" x="785" y="307"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="10.5" font-weight="600" fill="white" data-glossary="reverse-label" transform="translate(806.5 316.8) rotate(0) scale(0.92 1)" text-anchor="middle">SPEED:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.8" data-glossary="speed-label" transform="translate(830.5 316.8) rotate(0) scale(1.01 1)" text-anchor="start">FOR JET AIRCRAFT:</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.8" data-glossary="speed-label" transform="translate(862 329.8) rotate(0) scale(1 1)" text-anchor="middle">MAX 250 KT BELOW FL100</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.8" data-glossary="speed-label" transform="translate(862 342.8) rotate(0) scale(1 1)" text-anchor="middle">UNLESS OTHERWISE INSTRUCTED</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#c41e24" font-size="10.8" data-glossary="speed-label" transform="translate(858 355.5) rotate(0) scale(1 1)" text-anchor="middle">MAX 250 KT AT IAF</text>
-    <circle cx="924.5" cy="351.8" r="4.3" fill="#202326" stroke="none" stroke-width="0" data-glossary="note-disc"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.2" font-weight="600" fill="white" data-glossary="reverse-label" transform="translate(924.5 354.5) rotate(0) scale(1 1)" text-anchor="middle">1</text>
-    <circle cx="752.5" cy="377.5" r="4.3" fill="#202326" stroke="none" stroke-width="0" data-glossary="note-disc"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="7.2" font-weight="600" fill="white" data-glossary="reverse-label" transform="translate(752.5 380.2) rotate(0) scale(1 1)" text-anchor="middle">1</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 380.5) rotate(0) scale(0.95 1)" text-anchor="start">Additionally ATC may request specific speeds for</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 389.8) rotate(0) scale(0.95 1)" text-anchor="start">accurate spacing. Comply with any level or speed</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 399.1) rotate(0) scale(0.95 1)" text-anchor="start">adjustment as soon as possible within operational</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 408.4) rotate(0) scale(0.95 1)" text-anchor="start">requirements. If a level or speed change for</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 417.7) rotate(0) scale(0.95 1)" text-anchor="start">aircraft performance reasons or weather conditions</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.15" data-glossary="terminal-heading" transform="translate(759 427) rotate(0) scale(0.95 1)" text-anchor="start">is necessary, advise ATC.</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.3" data-glossary="terminal-heading" transform="translate(759 436.2) rotate(0) scale(0.94 1)" text-anchor="start">ACTUAL DESCENT CLEARANCE WILL BE AS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.3" data-glossary="terminal-heading" transform="translate(759 445.5) rotate(0) scale(0.94 1)" text-anchor="start">DIRECTED BY ATC.</text>
-    <rect x="792.5" y="465" width="130.5" height="15" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="1.2"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.2" data-glossary="terminal-heading" transform="translate(857.7 476) rotate(0) scale(0.9 1)" text-anchor="middle">Clearance limit is ARTIP.</text>
-    <polygon points="803.8,492 814.2,492 809,496.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="852.8,492 863.2,492 858,496.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="902.8,492 913.2,492 908,496.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(833.5 496) rotate(0) scale(0.86 1)" text-anchor="middle">LOST COMMS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(883 496) rotate(0) scale(0.86 1)" text-anchor="middle">LOST COMMS</text>
-    <polygon points="803.8,519 814.2,519 809,514.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="852.8,519 863.2,519 858,514.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="902.8,519 913.2,519 908,514.5" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(833.5 519) rotate(0) scale(0.86 1)" text-anchor="middle">LOST COMMS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(883 519) rotate(0) scale(0.86 1)" text-anchor="middle">LOST COMMS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(805.5 505.5) rotate(-90) scale(0.86 1)" text-anchor="middle">COMMS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="6.2" data-glossary="terminal-heading" transform="translate(910.5 505.5) rotate(90) scale(0.86 1)" text-anchor="middle">LOST</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9" data-glossary="terminal-heading" transform="translate(858 508.5) rotate(0) scale(0.84 1)" text-anchor="middle">Refer to 10-1P pages.</text>
-  </g>
-  <g data-layer="frame">
-    <polygon points="35,62 977,63.2 974,773.5 31.5,772" fill="none" stroke="#202326" stroke-width="1.85" data-glossary="neatline"/>
-    <polyline points="28.52,261 34.02,261" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(27.02 260.5) rotate(-90) scale(1 1)" text-anchor="start">50</text>
-    <polyline points="28.15,335.5 33.65,335.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(26.65 335) rotate(-90) scale(1 1)" text-anchor="start">40</text>
-    <polyline points="27.78,410 33.28,410" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(26.28 409.5) rotate(-90) scale(1 1)" text-anchor="start">30</text>
-    <polyline points="27.42,484.5 32.92,484.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(25.92 484) rotate(-90) scale(1 1)" text-anchor="start">20</text>
-    <polyline points="27.05,559 32.55,559" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(25.55 558.5) rotate(-90) scale(1 1)" text-anchor="start">10</text>
-    <polyline points="26.68,633.5 32.18,633.5" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(25.18 633) rotate(-90) scale(1 1)" text-anchor="start">0</text>
-    <polyline points="26.32,708 31.82,708" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.6" data-glossary="terminal-heading" transform="translate(24.82 707.5) rotate(-90) scale(1 1)" text-anchor="start">10</text>
-    <polyline points="28.95,640.95 32.15,640.95" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.91,648.4 32.11,648.4" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.87,655.85 32.07,655.85" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.84,663.3 32.04,663.3" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="27,670.75 32,670.75" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.76,678.2 31.96,678.2" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.73,685.65 31.93,685.65" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.69,693.1 31.89,693.1" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <polyline points="28.65,700.55 31.85,700.55" fill="none" stroke="#202326" stroke-width="0.85" data-glossary="rule"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.8" data-glossary="terminal-heading" transform="translate(25.5 769) rotate(-90) scale(0.92 1)" text-anchor="start">1 in=12.5 NM</text>
-  </g>
-  <g data-layer="header">
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="16.5" data-glossary="terminal-heading" transform="translate(36 47) rotate(0) scale(0.73 1)" text-anchor="start">EHAM/AMS</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11" data-glossary="terminal-heading" transform="translate(36 58) rotate(0) scale(0.92 1)" text-anchor="start">SCHIPHOL</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.2" data-glossary="terminal-heading" transform="translate(119.5 45) rotate(0) scale(0.92 1)" text-anchor="start">GSPRM</text>
-    <polygon points="172,33.5 200,33.5 199,35.1 176,35.1" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="176,35.9 198.8,35.9 197.8,37.3 181,37.3" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="182,38 197.4,38 196.4,39.3 187,39.3" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <polygon points="188,39.9 196,39.9 195,41.1 192,41.1" fill="#202326" stroke="none" data-glossary="pointer"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11" data-glossary="terminal-heading" transform="translate(201 41) rotate(0) scale(1.28 1)" text-anchor="start">JEPPESEN</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="8.6" data-glossary="terminal-heading" transform="translate(166 55) rotate(0) scale(0.92 1)" text-anchor="start">18 AUG 17</text>
-    <rect x="209.5" y="43.5" width="12" height="15.5" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner"/>
-    <rect x="213" y="43.5" width="38.5" height="15.5" fill="white" stroke="#202326" stroke-width="0.85" data-glossary="note-box" rx="7.75"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="11.8" data-glossary="terminal-heading" transform="translate(232.2 55.2) rotate(0) scale(0.98 1)" text-anchor="middle">10-2</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="15.5" data-glossary="terminal-heading" transform="translate(976.5 45) rotate(0) scale(0.78 1)" text-anchor="end">AMSTERDAM, NETHERLANDS</text>
-    <rect x="941.5" y="49" width="35" height="10.5" fill="#202326" stroke="none" stroke-width="0" data-glossary="banner"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-size="8.4" font-weight="600" fill="white" data-glossary="reverse-label" transform="translate(959 57.2) rotate(0) scale(1 1)" text-anchor="middle" letter-spacing="1.2">STAR</text>
-  </g>
-  <g data-layer="footer">
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.4" data-glossary="terminal-heading" transform="translate(31 780.5) rotate(0) scale(0.88 1)" text-anchor="start">NOT FOR NAVIGATIONAL USE.</text>
-    <circle cx="841" cy="777.5" r="3.2" fill="none" stroke="#202326" stroke-width="0.8" data-glossary="outline-disc"/>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="5" data-glossary="terminal-heading" transform="translate(841 779.6) rotate(0) scale(1 1)" text-anchor="middle">C</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="7.3" data-glossary="terminal-heading" transform="translate(847 780.5) rotate(0) scale(0.85 1)" text-anchor="start">JEPPESEN, 2017. ALL RIGHTS RESERVED.</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.2" font-style="italic" data-glossary="italic-label" transform="translate(20 818.2) rotate(0) scale(0.83 1)" text-anchor="start">Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATIONAL USE.</text>
-    <text font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" fill="#202326" font-size="9.2" font-style="italic" data-glossary="italic-label" transform="translate(20 830) rotate(0) scale(0.83 1)" text-anchor="start">© Jeppesen Sanderson, Inc. 2018</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 836" width="1000" height="836" class="jeppesen-chart terminal" data-annex="AHUE" data-icao="EHAM" data-chart="star">
+<title>EHAM 10-2 — STAR</title>
+<desc>Historical training reproduction. Not for navigation.</desc><style>
+.terminal{font-family:"Helvetica Neue",Arial,sans-serif;fill:#111;font-weight:500;stroke-linejoin:round;stroke-linecap:round}
+.terminal .strong{font-weight:700}.terminal .italic{font-style:italic}.terminal .center{dominant-baseline:central}
+.terminal .broken{stroke-dasharray:5 3}
+.terminal .ink{fill:#111}.terminal .ink-edge{stroke:#111}
+.terminal .paper{fill:#fff}.terminal .paper-edge{stroke:#fff}
+.terminal .water{fill:url(#plate-water-dots)}.terminal .water-edge{stroke:url(#plate-water-dots)}
+.terminal .peak{fill:url(#peak-tint)}.terminal .peak-edge{stroke:url(#peak-tint)}
+.terminal .contour{fill:#ad8565}.terminal .contour-edge{stroke:#ad8565}
+.terminal .coast{fill:#9bb9c3}.terminal .coast-edge{stroke:#9bb9c3}
+.terminal .hotspot{fill:#b42e61}.terminal .hotspot-edge{stroke:#b42e61}
+.terminal .radio{fill:#0068b4}.terminal .radio-edge{stroke:#0068b4}
+.terminal .warning{fill:#b71c1c}.terminal .warning-edge{stroke:#b71c1c}
+.terminal .lowland{fill:#fcf5e1}.terminal .lowland-edge{stroke:#fcf5e1}
+.terminal .upland{fill:#fae8c1}.terminal .upland-edge{stroke:#fae8c1}
+.terminal .mountain{fill:#f8dfa7}.terminal .mountain-edge{stroke:#f8dfa7}
+.terminal .pavement{fill:#dadad8}.terminal .pavement-edge{stroke:#dadad8}
+.terminal .muted{fill:#626763}.terminal .muted-edge{stroke:#626763}
+</style>
+<defs>
+<g id="plate-true-north" data-chart="mark" data-example="north-arrow" font-family="Helvetica Neue,Arial,sans-serif">
+<line x1="0" y1="-15" x2="0" y2="-49" stroke="#202326" stroke-width="0.75"/>
+<polygon points="0,-49 -1.8,-31 0,-33" fill="#202326"/><text x="0" y="-8.5" text-anchor="middle" font-size="6.2" font-weight="700" fill="#202326">N</text>
+<line x1="0" y1="-5.5" x2="0" y2="-3.5" stroke="#202326" stroke-width="0.8"/>
+<path d="M -3.5,-0.5 C -8.5,-4.5 -14,-4 -18.5,-3.6 L -14,-1.3 -16.5,-0.8 -10.5,0.5 -13,1.1 -4,1.6 Z" fill="none" stroke="#202326" stroke-width="0.65"/>
+<path d="M 3.5,-0.5 C 8.5,-4.5 14,-4 18.5,-3.6 L 14,-1.3 16.5,-0.8 10.5,0.5 13,1.1 4,1.6 Z" fill="none" stroke="#202326" stroke-width="0.65"/>
+<circle cx="0" cy="0" r="3.9" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
+<path d="M -3.0,-1.1 Q 0,-2.3 3.0,-1.1 M -2.6,1.5 Q 0,0.4 2.6,1.5" fill="none" stroke="#202326" stroke-width="0.6"/>
+<path d="M -1,-3.7 Q 1.4,0 -0.5,3.7" fill="none" stroke="#202326" stroke-width="0.7"/>
+<circle cx="1.5" cy="-1.1" r="1.1" fill="#202326"/>
+<circle cx="-1.4" cy="1.3" r="1.2" fill="#202326"/>
+</g>
+<g id="plate-airport-plan" data-chart="mark" data-example="airports-terminal-plan-1" font-family="Helvetica Neue,Arial,sans-serif">
+<circle cx="0" cy="0" r="4.6" fill="#ffffff" stroke="#141618" stroke-width="1.05"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(0)"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(60)"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(120)"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(180)"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(240)"/>
+<line x1="0" y1="-4.6" x2="0" y2="-6.3" stroke="#141618" stroke-width="1.05" transform="rotate(300)"/>
+</g>
+<g id="plate-vor-dme-open" data-chart="mark" data-example="vor-1" font-family="Helvetica Neue,Arial,sans-serif">
+<circle cx="0" cy="0" r="15.2" fill="#ffffff" stroke="#202326" stroke-width="1.35"/>
+<line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(0)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(30)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(60)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(90)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(120)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(150)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(180)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(210)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(240)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-10.6" stroke="#202326" stroke-width="1.35" transform="rotate(270)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(300)"/>
+<line x1="0" y1="-15.2" x2="0" y2="-12.8" stroke="#202326" stroke-width="1.0" transform="rotate(330)"/>
+<rect x="-7.4" y="-5.1" width="14.8" height="10.2" fill="#ffffff" stroke="#202326" stroke-width="1.2"/>
+<polygon points="-7.4,0 -3.7,-5.1 3.7,-5.1 7.4,0 3.7,5.1 -3.7,5.1" fill="none" stroke="#202326" stroke-width="1.2"/>
+<circle cx="0" cy="0" r="1.5" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
+</g>
+<path id="track-tip" d="M0 0L-10 -2L-7.4 0L-10 2Z" fill="#111" stroke="none"/>
+<g id="plate-track-arrowhead" data-chart="mark" data-example="plan-course-arrow" font-family="Helvetica Neue,Arial,sans-serif">
+<use href="#track-tip"/>
+</g>
+<g id="plate-reporting-fix" data-chart="mark" data-example="non-compulsory-fix-1" font-family="Helvetica Neue,Arial,sans-serif">
+<g transform="translate(-39 -13)">
+<path d="M39 13l8.3 13h-16.6Z" fill="white" stroke="#202326" stroke-width="1.15"/>
+</g>
+</g>
+<g id="plate-compulsory-fix" data-chart="mark" data-example="compulsory-fix-1" font-family="Helvetica Neue,Arial,sans-serif">
+<g transform="translate(-30 -13)">
+<path d="M30 13l8.3 13h-16.6Z" fill="#202326" stroke="#202326" stroke-width="1.15"/>
+<circle cx="30" cy="21" r="1.9" fill="white" stroke="none" stroke-width="1.5"/>
+</g>
+</g>
+<g id="plate-vor-dme-shaded" data-chart="mark" data-example="vor-1" font-family="Helvetica Neue,Arial,sans-serif">
+<circle cx="0" cy="0" r="15.5" fill="#ffffff" stroke="#202326" stroke-width="1.15"/>
+<line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(0)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(30)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(60)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(90)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(120)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(150)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(180)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(210)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(240)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-10.9" stroke="#202326" stroke-width="1.2" transform="rotate(270)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(300)"/>
+<line x1="0" y1="-15.5" x2="0" y2="-13" stroke="#202326" stroke-width="0.9" transform="rotate(330)"/>
+<rect x="-5.7" y="-4.1" width="11.4" height="8.2" fill="#ffffff" stroke="#202326" stroke-width="1.0"/>
+<path d="M-5.7 0 L-2.5 -4.1 H2.5 L5.7 0 L2.5 4.1 H-2.5 Z" fill="#202326" stroke="#202326" stroke-width="1.0"/>
+<circle cx="0" cy="0" r="1.5" fill="#ffffff"/>
+</g>
+</defs>
+<rect fill="none" transform="translate(0,0)" class="paper" width="1000" height="836" rx="0"/>
+<path fill="none" class="muted-edge broken" style="stroke-width:1" d="M567,71 578,82 586,94 598,106 612,113 628,118 642,126 646,138 646,152 651,166 661,178 674,188"/>
+<path fill="none" class="muted-edge broken" style="stroke-width:1.05" d="M674,188 686,194 702,195 718,194 727,195 728,206"/>
+<path fill="none" class="muted-edge broken" style="stroke-width:1" d="M728,206 730,224 733,244 732,255 725,261 724,275 728,290 730,308 732,326 728,344 721,362 711,380 700,398 693,415 690,434 689.5,458 688.5,480 684,491 675,492 667,488 655,490 642,489 632,484 618,483 607,486 599,492 596,503 602,514 609,521 604,528 599,540 600,560 605,571 616,574 630,577 645,582 658,586 663,575 668,569 673,580 678,598 683,616 686,631 687,642 681,651 683,663 688,670 681,677 668,685 657,694 649,704 640,709 636,720 627,725 614,729 606,739 597,745 587,749 587,759 598,763 612,772.5"/><text transform="translate(685.5,449) rotate(-89)" class="ink" text-anchor="middle" letter-spacing="0.6" font-size="8">NETHERLANDS</text><text transform="translate(698.5,449) rotate(-89)" class="ink" text-anchor="middle" letter-spacing="0.8" font-size="8">GERMANY</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.85" d="M35,62 977,63.2 974,773.5 31.5,772Z"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.52,261 34.02,261"/><text transform="translate(27.02,260.5) rotate(-90)" class="ink strong" font-size="7.6">50</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.15,335.5 33.65,335.5"/><text transform="translate(26.65,335) rotate(-90)" class="ink strong" font-size="7.6">40</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M27.78,410 33.28,410"/><text transform="translate(26.28,409.5) rotate(-90)" class="ink strong" font-size="7.6">30</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M27.42,484.5 32.92,484.5"/><text transform="translate(25.92,484) rotate(-90)" class="ink strong" font-size="7.6">20</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M27.05,559 32.55,559"/><text transform="translate(25.55,558.5) rotate(-90)" class="ink strong" font-size="7.6">10</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M26.68,633.5 32.18,633.5"/><text transform="translate(25.18,633) rotate(-90)" class="ink strong" font-size="7.6">0</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M26.32,708 31.82,708"/><text transform="translate(24.82,707.5) rotate(-90)" class="ink strong" font-size="7.6">10</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.95,640.95 32.15,640.95"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.91,648.4 32.11,648.4"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.87,655.85 32.07,655.85"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.84,663.3 32.04,663.3"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M27,670.75 32,670.75"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.76,678.2 31.96,678.2"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.73,685.65 31.93,685.65"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.69,693.1 31.89,693.1"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M28.65,700.55 31.85,700.55"/><text transform="translate(25.5,769) rotate(-90) scale(0.92 1)" class="ink strong" font-size="7.8">1 in=12.5 NM</text>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M127,62.5 126.4,128"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M125.5,321 123,757"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M401.5,62.5 396.1,757"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M674.5,63 671.1,758"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M945.5,530.5 944.5,758"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M34,328.5 38.5,328.5"/>
+<path fill="none" class="muted-edge" style="stroke-width:0.5" d="M58,328.6 744,330.2"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M264,62.5 264,66.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M537,62.8 537,66.8"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M123,768.1 123,772.1"/><text transform="translate(123,766.6) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">05-00</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M259.5,768.3 259.5,772.3"/><text transform="translate(259.5,766.8) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">05-30</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M396,768.5 396,772.5"/><text transform="translate(396,767) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">06-00</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M533.5,768.7 533.5,772.7"/><text transform="translate(533.5,767.2) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">06-30</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M671,769 671,773"/><text transform="translate(671,767.5) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">07-00</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M807.5,769.2 807.5,773.2"/><text transform="translate(807.5,767.7) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">07-30</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M944.5,769.5 944.5,773.5"/><text transform="translate(944.5,768) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">08-00</text><text transform="translate(127,137) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">05-00</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M35,101 39,101"/><text transform="translate(48,103.5) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">53-30</text><text transform="translate(48,331) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">53-00</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M33,554.5 37,554.5"/><text transform="translate(46,557) scale(0.9 1)" class="ink" text-anchor="middle" font-size="6.8">52-30</text><text transform="translate(74.5,102) scale(0.86 1)" class="ink strong" font-size="18">1</text><text transform="translate(83.9,102) scale(0.88 1)" class="ink strong" font-size="11.6">5</text><text transform="translate(259,100) scale(0.86 1)" class="ink strong" font-size="18">1</text><text transform="translate(268.4,100) scale(0.88 1)" class="ink strong" font-size="11.6">6</text><text transform="translate(497,96) scale(0.86 1)" class="ink strong" font-size="18">1</text><text transform="translate(506.4,96) scale(0.88 1)" class="ink strong" font-size="11.6">7</text><text transform="translate(695,223) scale(0.86 1)" class="ink strong" font-size="18">2</text><text transform="translate(704.4,223) scale(0.88 1)" class="ink strong" font-size="11.6">3</text><text transform="translate(71,586) scale(0.86 1)" class="ink strong" font-size="18">1</text><text transform="translate(80.4,586) scale(0.88 1)" class="ink strong" font-size="11.6">7</text><text transform="translate(351,624) scale(0.86 1)" class="ink strong" font-size="18">2</text><text transform="translate(360.4,624) scale(0.88 1)" class="ink strong" font-size="11.6">4</text><text transform="translate(540,519) scale(0.86 1)" class="ink strong" font-size="18">2</text><text transform="translate(549.4,519) scale(0.88 1)" class="ink strong" font-size="11.6">2</text><text transform="translate(803,553) scale(0.86 1)" class="ink strong" font-size="18">2</text><text transform="translate(812.4,553) scale(0.88 1)" class="ink strong" font-size="11.6">5</text><text transform="translate(952,651) scale(0.86 1)" class="ink strong" font-size="18">2</text><text transform="translate(961.4,651) scale(0.88 1)" class="ink strong" font-size="11.6">7</text>
+<use transform="translate(285,274)" href="#plate-true-north"/>
+<path fill="none" class="warning-edge" style="stroke-width:1.8" d="M33,446 46.21,444.72 59.48,444.39 72.74,445 85.93,446.56 98.97,449.05 111.79,452.47 124.34,456.79 136.56,461.99 148.37,468.05 159.72,474.94 170.54,482.61 180.8,491.04 190.43,500.18 199.38,509.98 207.61,520.4 215.08,531.37 221.75,542.85 227.58,554.77 232.55,567.08 236.63,579.71 239.8,592.61 242.04,605.69 243.34,618.9 243.7,632.17 243.12,645.43 241.59,658.62 239.12,671.66 235.74,684.49 231.44,697.05 226.26,709.28 220.23,721.1 213.36,732.46 205.71,743.31 197.3,753.58 188.18,763.23 178.4,772.2"/>
+<path fill="none" class="warning-edge" style="stroke-width:1.9" d="M56.6,646.5 60,715.5"/>
+<path fill="none" class="warning-edge" style="stroke-width:1.9" d="M61.5,749.5 62.5,772"/><text transform="translate(58.5,732.5) rotate(87)" class="warning" text-anchor="middle" font-size="10">357°</text>
+<path fill="none" class="warning-edge" style="stroke-width:1.9" d="M68.3,642 151,711.5"/>
+<path fill="none" class="warning-edge" style="stroke-width:1.9" d="M175,731.5 198.5,751.2"/><text transform="translate(163,721.5) rotate(40)" class="warning" text-anchor="middle" font-size="10">310°</text><text transform="translate(149,581) scale(0.92 1)" class="warning" text-anchor="middle" font-size="14.5">1700</text><text transform="translate(101.5,723) scale(0.92 1)" class="warning" text-anchor="middle" font-size="14.5">2300</text><text transform="translate(235.74,652.95) rotate(-82.9898835324386)" class="warning" text-anchor="middle" font-size="13.4">S</text><text transform="translate(236.66,643.48) rotate(-85.9932556882924)" class="warning" text-anchor="middle" font-size="13.4">P</text><text transform="translate(237.07,633.98) rotate(-88.9966278441462)" class="warning" text-anchor="middle" font-size="13.4">L</text><text transform="translate(236.41,614.97) rotate(-95.0033721558538)" class="warning" text-anchor="middle" font-size="13.4">V</text><text transform="translate(235.33,605.52) rotate(-98.0067443117076)" class="warning" text-anchor="middle" font-size="13.4">O</text><text transform="translate(233.76,596.14) rotate(-101.0101164675614)" class="warning" text-anchor="middle" font-size="13.4">R</text>
+<use transform="translate(66,363)" href="#plate-airport-plan"/><text transform="translate(91,356) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">DE KOOY</text><text transform="translate(91,363.5) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">EHKD</text>
+<ellipse fill="none" transform="translate(333,226)" class="paper ink-edge" style="stroke-width:1.2" rx="5" ry="5"/><text transform="translate(351,208) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">LEEUWARDEN</text><text transform="translate(351,215.5) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">EHLW</text>
+<use transform="translate(560,268.5)" href="#plate-airport-plan"/><text transform="translate(531,265) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.6">GRONINGEN</text><text transform="translate(531,272.5) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.6">Eelde</text><text transform="translate(531,280) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.6">EHGG</text>
+<use transform="translate(736,152)" href="#plate-airport-plan"/>
+<path fill="none" class="ink" d="M729,130 732.5,130 736,146Z"/><text transform="translate(731,121) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">EMDEN</text><text transform="translate(731,128.5) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">EDWE</text>
+<use transform="translate(269,572)" href="#plate-airport-plan"/><text transform="translate(265,590) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">LELYSTAD</text><text transform="translate(265,597.5) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">EHLE</text>
+<use transform="translate(411,669)" href="#plate-airport-plan"/><text transform="translate(423,643) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">DEVENTER</text><text transform="translate(423,650.5) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">Teuge</text><text transform="translate(423,658) scale(0.92 1)" class="ink" text-anchor="middle" font-size="7.8">EHTE</text>
+<use transform="translate(860,718)" href="#plate-airport-plan"/><text transform="translate(878,697.5) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">MUNSTER OSNABRUCK</text><text transform="translate(878,705.5) scale(0.95 1)" class="ink" text-anchor="middle" font-size="7.8">EDDG</text>
+<path fill="none" class="ink" d="M884.23,592.96 884.97,593.56 885.74,594.04 886.53,594.4 887.35,594.64 888.2,594.76 889.07,594.75 889.96,594.62 890.89,594.37 888.85,600.58 891.1,601.06 884.13,609.8 881.32,598.98 883.57,599.46Z"/><text transform="translate(884,617.5)" class="ink strong" text-anchor="middle" font-size="8.6">1437</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.7" d="M881,632 884,622 887,632"/>
+<ellipse fill="none" transform="translate(884,630.5)" class="ink" rx="0.9" ry="0.9"/>
+<ellipse fill="none" transform="translate(55.5,630.5)" class="paper ink-edge" style="stroke-width:1.2" rx="20.6" ry="20.6"/>
+<use transform="translate(55.8,630.5)" href="#plate-vor-dme-open"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M43.8,615 42.8,630"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M43.8,615 42.8,630"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M51.8,625 50.8,642"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M51.8,625 50.8,642"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M57.8,634 57.3,648"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M57.8,634 57.3,648"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M52.8,632 69.8,633"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M52.8,632 69.8,633"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M51.8,648 68.8,638"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M51.8,648 68.8,638"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M61.3,647 68.8,635"/>
+<path fill="none" class="paper-edge" style="stroke-width:1.2" d="M61.3,647 68.8,635"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M563,180 570.31,210.78"/>
+<use transform="translate(571.92,217.59) rotate(76.651) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(571.94,228.9) rotate(76.651)" class="ink strong" text-anchor="middle" font-size="7.4">R345</text><text transform="translate(559,198) rotate(76)" class="ink strong" text-anchor="middle" font-size="9.8">165°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M561.41,208.63 563.1,215.43"/>
+<use transform="translate(563.59,217.37) rotate(76.014) scale(0.6879)" href="#plate-track-arrowhead"/><text transform="translate(572,196) rotate(76)" class="ink strong" text-anchor="middle" font-size="8.5">11</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M633,122 597.53,212.98"/>
+<use transform="translate(594.99,219.5) rotate(111.297) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(593.41,230.69) rotate(-68.703)" class="ink strong" text-anchor="middle" font-size="7.4">R020</text><text transform="translate(636,140) rotate(-68)" class="ink strong" text-anchor="middle" font-size="9.8">200°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M632.19,149.83 629.56,156.32"/>
+<use transform="translate(628.81,158.17) rotate(112.043) scale(0.6878)" href="#plate-track-arrowhead"/><text transform="translate(613,169) rotate(-68)" class="ink strong" text-anchor="middle" font-size="8.5">20</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M655,155 608.18,218.64"/>
+<use transform="translate(604.04,224.28) rotate(126.339) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(599.6,234.67) rotate(-53.661)" class="ink strong" text-anchor="middle" font-size="7.4">R035</text><text transform="translate(650,177) rotate(-53)" class="ink strong" text-anchor="middle" font-size="9.8">215°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M643.71,185.41 639.5,191"/>
+<use transform="translate(638.29,192.59) rotate(127.016) scale(0.6873)" href="#plate-track-arrowhead"/><text transform="translate(632,181) rotate(-53)" class="ink strong" text-anchor="middle" font-size="8.5">17</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M665,182 614.82,225.9"/>
+<use transform="translate(609.56,230.51) rotate(138.814) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(602.98,239.71) rotate(-41.186)" class="ink strong" text-anchor="middle" font-size="7.4">R048</text><text transform="translate(655,203) rotate(-40)" class="ink strong" text-anchor="middle" font-size="9.8">228°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M646.45,210.11 641.08,214.61"/>
+<use transform="translate(639.55,215.89) rotate(140.054) scale(0.6872)" href="#plate-track-arrowhead"/><text transform="translate(638,201) rotate(-40)" class="ink strong" text-anchor="middle" font-size="8.5">16</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M725,233.5 625.67,248.63"/>
+<use transform="translate(618.75,249.69) rotate(171.338) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(608.27,253.9) rotate(-8.662)" class="ink strong" text-anchor="middle" font-size="7.4">R081</text><text transform="translate(700,245) rotate(-8)" class="ink strong" text-anchor="middle" font-size="9.8">261°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M687.46,246.87 680.52,247.85"/>
+<use transform="translate(678.54,248.13) rotate(171.958) scale(0.688)" href="#plate-track-arrowhead"/><text transform="translate(674,238) rotate(-8)" class="ink strong" text-anchor="middle" font-size="8.5">20</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M570,266 562.07,273.72"/><text transform="translate(555.89,284.48) rotate(-44.248)" class="ink strong" text-anchor="middle" font-size="9.7">226°</text><text transform="translate(465.45,365.05) rotate(-44.248)" class="ink strong" text-anchor="middle" font-size="8.5">39.0</text><text transform="translate(472.52,372.3) rotate(-44.248)" class="ink strong" text-anchor="middle" font-size="8.5">EELDE 1A</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M544.98,290.37 382.01,449.12"/>
+<use transform="translate(377,454) rotate(135.752) scale(1.4)" href="#plate-track-arrowhead"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M391.64,448.44 383.43,456.5"/>
+<use transform="translate(382.36,457.56) rotate(135.526) scale(0.6254)" href="#plate-track-arrowhead"/><text transform="translate(392.26,460.85) rotate(-44.5)" class="ink strong" text-anchor="middle" font-size="7.8">D</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M365,466 287,542"/>
+<use transform="translate(287,542) rotate(135.746) scale(1.1876)" href="#plate-track-arrowhead"/><text transform="translate(329,499.5) rotate(-44.5)" class="ink strong" text-anchor="middle" font-size="8.8">17</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M582,271 582.16,274.06"/><text transform="translate(579.41,286.16) rotate(86.962)" class="ink strong" text-anchor="middle" font-size="9.7">176°</text><text transform="translate(589.3,370.75) rotate(86.962)" class="ink strong" text-anchor="middle" font-size="8.5">27.0</text><text transform="translate(579.19,371.29) rotate(86.962)" class="ink strong" text-anchor="middle" font-size="8.5">EELDE 1B</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M583.43,297.89 591.13,443.01"/>
+<use transform="translate(591.5,450) rotate(86.962) scale(1.4)" href="#plate-track-arrowhead"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M597.66,436.51 598.26,447.99"/>
+<use transform="translate(598.34,449.49) rotate(87.02) scale(0.6252)" href="#plate-track-arrowhead"/><text transform="translate(604.99,445.13) rotate(87)" class="ink strong" text-anchor="middle" font-size="7.8">D</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M588,453 586.14,450.73 584.06,448.91 581.77,447.54 579.25,446.62 576.52,446.16 573.56,446.16 570.39,446.6 567,447.5 291,545"/>
+<use transform="translate(290,545.3) rotate(160.993) scale(1.1879)" href="#plate-track-arrowhead"/><text transform="translate(558,446) rotate(-19)" class="ink strong" text-anchor="middle" font-size="10.2">250°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M545.25,450.03 538.64,452.31"/>
+<use transform="translate(536.75,452.97) rotate(160.939) scale(0.687)" href="#plate-track-arrowhead"/><text transform="translate(441.5,488) rotate(-19)" class="ink strong" text-anchor="middle" font-size="8.8">43</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M733,743.5 695.22,710.08"/><text transform="translate(684.38,704.88) rotate(41.496)" class="ink" text-anchor="middle" font-size="9.4">309°</text><text transform="translate(686.38,693.58) rotate(41.496)" class="ink" text-anchor="middle" font-size="7.6">D34.6</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M677.9,694.76 671.37,688.98"/>
+<use transform="translate(668,686) rotate(-138.504) scale(0.9)" href="#plate-track-arrowhead"/><text transform="translate(712,717.5) rotate(40)" class="ink" text-anchor="middle" font-size="9.6">HMM</text>
+<rect fill="none" transform="translate(720.91,719.01) rotate(40)" class="ink" width="1.02" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(722.32,720.19) rotate(40)" class="ink" width="1.02" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(723.73,721.37) rotate(40)" class="ink" width="1.02" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(725.14,722.56) rotate(40)" class="ink" width="1.02" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(727.38,724.44) rotate(40)" class="ink" width="3" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(730.31,726.89) rotate(40)" class="ink" width="3" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(734.07,730.05) rotate(40)" class="ink" width="3" height="1.2" rx="0.4"/>
+<rect fill="none" transform="translate(737,732.51) rotate(40)" class="ink" width="3" height="1.2" rx="0.4"/><text transform="translate(709,733.5) rotate(40)" class="ink" text-anchor="middle" font-size="9.6">115.65</text><text transform="translate(638.67,655.95) rotate(40.937)" class="ink strong" text-anchor="middle" font-size="8.5">11</text><text transform="translate(632.23,663.38) rotate(40.937)" class="ink strong" text-anchor="middle" font-size="8.1">NORKU</text><text transform="translate(626.98,669.42) rotate(40.937)" class="ink strong" text-anchor="middle" font-size="8.1">2A, 2B</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M657,674.5 613.29,636.59"/>
+<use transform="translate(608,632) rotate(-139.063) scale(1.4)" href="#plate-track-arrowhead"/><text transform="translate(565.37,595.43) rotate(38.199)" class="ink strong" text-anchor="middle" font-size="8.5">13</text><text transform="translate(559.21,603.27) rotate(38.199)" class="ink strong" text-anchor="middle" font-size="8.3">NORKU 2A</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M594,620.5 538.5,576.83"/>
+<use transform="translate(533,572.5) rotate(-141.801) scale(1.4)" href="#plate-track-arrowhead"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M518,566.5 414,559.5"/>
+<use transform="translate(414,559.5) rotate(-176.168) scale(1.1877)" href="#plate-track-arrowhead"/><text transform="translate(500,559) rotate(4)" class="ink" text-anchor="middle" font-size="8.2">D58.5</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M491.03,562.16 512.98,563.7"/>
+<use transform="translate(514.97,563.84) rotate(4.011) scale(0.6879)" href="#plate-track-arrowhead"/><text transform="translate(507.5,576.5) rotate(4)" class="ink strong" text-anchor="middle" font-size="10.2">274°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M490.49,574.81 483.51,574.33"/>
+<use transform="translate(481.51,574.19) rotate(-176.092) scale(0.6878)" href="#plate-track-arrowhead"/><text transform="translate(468,560.5) rotate(4)" class="ink strong" text-anchor="middle" font-size="8.8">15.5</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M396,558 290,549"/>
+<use transform="translate(290,549) rotate(-175.169) scale(1.1873)" href="#plate-track-arrowhead"/><text transform="translate(382,551) rotate(5)" class="ink" text-anchor="middle" font-size="8.2">D43.0</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M372.05,553.95 393.96,555.87"/>
+<use transform="translate(395.95,556.05) rotate(5.062) scale(0.6871)" href="#plate-track-arrowhead"/><text transform="translate(345,551.5) rotate(5)" class="ink strong" text-anchor="middle" font-size="8.8">16.7</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M600.5,617 592.5,468"/>
+<use transform="translate(592.5,468) rotate(-93.076) scale(1.188)" href="#plate-track-arrowhead"/><text transform="translate(604,480) rotate(87)" class="ink" text-anchor="middle" font-size="8.2">D35.0</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M597.48,472.01 598.42,489.99"/>
+<use transform="translate(598.52,491.99) rotate(87.031) scale(0.6878)" href="#plate-track-arrowhead"/><text transform="translate(602.5,545) rotate(87)" class="ink strong" text-anchor="middle" font-size="8.8">23.4</text><text transform="translate(588,546) rotate(87)" class="ink strong" text-anchor="middle" font-size="8.6">NORKU 2B</text><text transform="translate(580,546) rotate(87)" class="ink strong" text-anchor="middle" font-size="8.6">REKKEN 2B</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M594.5,706.5 592.08,704.61"/><text transform="translate(580.58,699.97) rotate(37.886)" class="ink strong" text-anchor="middle" font-size="9.7">308°</text><text transform="translate(497.86,628.77) rotate(37.886)" class="ink strong" text-anchor="middle" font-size="8.5">34.7</text><text transform="translate(491.69,636.71) rotate(37.886)" class="ink strong" text-anchor="middle" font-size="8.4">REKKEN 2A</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M573.24,689.96 417.53,568.8"/>
+<use transform="translate(412,564.5) rotate(-142.114) scale(1.4)" href="#plate-track-arrowhead"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M419.12,576 410.06,568.92"/>
+<use transform="translate(408.88,568) rotate(-142.03) scale(0.6247)" href="#plate-track-arrowhead"/><text transform="translate(409.69,580.02) rotate(38)" class="ink strong" text-anchor="middle" font-size="7.8">D</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M606,700.5 605.91,699.19"/><text transform="translate(601.79,687.76) rotate(86.07)" class="ink strong" text-anchor="middle" font-size="9.5">356°</text><text transform="translate(593.51,666.28) rotate(86.07)" class="ink strong" text-anchor="middle" font-size="7.8">REKKEN</text><text transform="translate(585.53,666.82) rotate(86.07)" class="ink strong" text-anchor="middle" font-size="7.8">2B</text><text transform="translate(605.12,658.46) rotate(86.07)" class="ink strong" text-anchor="middle" font-size="8.2">11.6</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M604.31,675.87 601.98,641.98"/>
+<use transform="translate(601.5,635) rotate(-93.93) scale(1.4)" href="#plate-track-arrowhead"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M596.05,647.2 595.74,638.01"/>
+<use transform="translate(595.66,636.51) rotate(-92.98) scale(0.6252)" href="#plate-track-arrowhead"/><text transform="translate(588,644) rotate(87)" class="ink strong" text-anchor="middle" font-size="7.8">D</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.25" d="M281,548 278.26,548.48 275.53,548 273.12,546.61 271.34,544.48 270.39,541.87 270.39,539.09 271.34,536.48 273.12,534.35 275.53,532.96 311.24,519.97 313.97,519.49 316.71,519.97 319.11,521.36 320.9,523.49 321.85,526.1 321.85,528.87 320.9,531.49 319.11,533.61 316.71,535 290.4,544.58"/>
+<use transform="translate(296.2,525.44) rotate(-20)" href="#plate-track-arrowhead"/><text transform="translate(277.92,527.84) rotate(-20)" class="ink strong" text-anchor="middle" font-size="8.2">070°</text><text transform="translate(281,509) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="8.2">MAX 250 KT</text><text transform="translate(286,518) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="8.2">MHA FL70</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M180,542 271,547.5"/>
+<use transform="translate(271,547.5) rotate(3.483) scale(0.8128)" href="#plate-track-arrowhead"/><text transform="translate(209,545.5) rotate(3.5)" class="ink" text-anchor="middle" font-size="7.8">R094</text><text transform="translate(249,543) rotate(3.5)" class="ink" text-anchor="middle" font-size="8.2">D26.3</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M186,582 271,551.5"/>
+<use transform="translate(271,551.5) rotate(-19.508) scale(0.8123)" href="#plate-track-arrowhead"/><text transform="translate(219,571.5) rotate(-19.5)" class="ink" text-anchor="middle" font-size="7.8">R070</text><text transform="translate(252,565) rotate(-19.5)" class="ink" text-anchor="middle" font-size="8.2">D32.0</text>
+<path fill="none" class="paper ink-edge" style="stroke-width:1.6" d="M34.5,143 169,143.5 168,321 33.5,321Z"/><text transform="translate(102,158) scale(0.94 1)" class="ink strong" text-anchor="middle" font-size="12.1">HOLDING OVER</text><text transform="translate(102,175) scale(0.94 1)" class="ink strong" text-anchor="middle" font-size="12.2">NARSO</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M113,184 113.5,219"/>
+<use transform="translate(113.5,220) rotate(88.997) scale(0.7495)" href="#plate-track-arrowhead"/><text transform="translate(116,198) rotate(89)" class="ink" text-anchor="middle" font-size="8">R176</text><text transform="translate(103.5,199) rotate(89)" class="ink" text-anchor="middle" font-size="8.4">D27.0</text><text transform="translate(92.5,198) rotate(89)" class="ink strong" text-anchor="middle" font-size="9.6">EEL</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.25" d="M114.5,280.5 114.5,230M114.5,228 114.05,225.16 112.74,222.59 110.71,220.56 108.14,219.25 105.3,218.8 102.46,219.25 99.89,220.56 97.86,222.59 96.55,225.16 96.1,228 96.1,266.5 96.55,269.34 97.86,271.91 99.89,273.94 102.46,275.25 105.3,275.7 108.14,275.25 110.71,273.94 112.74,271.91 114.05,269.34 114.5,266.5"/>
+<use transform="translate(114.5,255) rotate(-90) scale(1.0625)" href="#plate-track-arrowhead"/>
+<use transform="translate(96.1,238) rotate(90) scale(1.0625)" href="#plate-track-arrowhead"/>
+<use transform="translate(114.5,220.94) scale(0.6192)" href="#plate-reporting-fix"/><text transform="translate(113.5,295.5) rotate(89)" class="ink strong" text-anchor="middle" font-size="11">356°</text>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M118.5,309.5 118.5,315.5"/><text transform="translate(68,248) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="8.2">MAX 220 KT</text><text transform="translate(68,256.8) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="8">MHA FL200</text>
+<use transform="translate(561,166.48) scale(0.6754)" href="#plate-compulsory-fix"/>
+<use transform="translate(636,108.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(660,142.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(672,170.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(733,226.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(371,454.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(281,542.48) scale(0.6754)" href="#plate-compulsory-fix"/>
+<use transform="translate(405,553.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(592,453.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(526,561.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(601,620.48) scale(0.6754)" href="#plate-reporting-fix"/>
+<use transform="translate(664,674.98) scale(0.6754)" href="#plate-compulsory-fix"/><text transform="translate(344,454) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.5">NOVEN</text><text transform="translate(381,573) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.5">OSKUR</text><text transform="translate(622,460) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.5">NARSO</text><text transform="translate(548,561) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.5">ROBIS</text><text transform="translate(629,625) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.5">SONSA</text>
+<path fill="none" class="ink" d="M529,168 529,171.5 553,171Z"/><text transform="translate(526,171) scale(0.94 1)" class="ink strong" text-anchor="end" font-size="11.5">BEDUM</text><text transform="translate(526,181.6) scale(0.9 1)" class="ink strong" text-anchor="end" font-size="7.2">JET ONLY:</text><text transform="translate(526,192.4) scale(1.02 1)" class="warning strong" text-anchor="end" font-size="10.6">Between</text><text transform="translate(526,204.2) scale(1.02 1)" class="warning strong" text-anchor="end" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M490.5,209.2 526,209.2"/><text transform="translate(526,220.6) scale(1.02 1)" class="radio strong" text-anchor="end" font-size="10.8">FL260</text>
+<path fill="none" class="ink" d="M603,91.5 603,96 630,111Z"/><text transform="translate(601,96) scale(0.94 1)" class="ink strong" text-anchor="end" font-size="11.5">TEMLU</text><text transform="translate(601,106.6) scale(0.9 1)" class="ink strong" text-anchor="end" font-size="7.2">JET ONLY:</text><text transform="translate(601,117.4) scale(1.02 1)" class="warning strong" text-anchor="end" font-size="10.6">Between</text><text transform="translate(601,129.2) scale(1.02 1)" class="warning strong" text-anchor="end" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M565.5,134.2 601,134.2"/><text transform="translate(601,145.6) scale(1.02 1)" class="radio strong" text-anchor="end" font-size="10.8">FL260</text>
+<path fill="none" class="ink" d="M681,126 685,126 665,143Z"/><text transform="translate(666,73.5) scale(0.94 1)" class="ink strong" font-size="11.5">SOMPO</text><text transform="translate(666,84.1) scale(0.9 1)" class="ink strong" font-size="7.2">JET ONLY:</text><text transform="translate(666,94.9) scale(1.02 1)" class="warning strong" font-size="10.6">Between</text><text transform="translate(666,106.7) scale(1.02 1)" class="warning strong" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M666,111.7 701.5,111.7"/><text transform="translate(666,123.1) scale(1.02 1)" class="radio strong" font-size="10.8">FL260</text>
+<path fill="none" class="ink" d="M688,155 688,160 677,171Z"/><text transform="translate(689,145) scale(0.94 1)" class="ink strong" font-size="11.5">KUBAT</text><text transform="translate(689,155.6) scale(0.9 1)" class="ink strong" font-size="7.2">JET ONLY:</text><text transform="translate(689,166.4) scale(1.02 1)" class="warning strong" font-size="10.6">Between</text><text transform="translate(689,177.4) scale(1.02 1)" class="warning strong" font-size="10.6">260-</text><text transform="translate(689,188.4) scale(1.02 1)" class="warning strong" font-size="10.6">280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M689,192.6 724.5,192.6"/><text transform="translate(689,204) scale(1.02 1)" class="radio strong" font-size="10.8">FL260</text>
+<path fill="none" class="ink" d="M706,259 710,259 728,239Z"/><text transform="translate(672,267.5) scale(0.94 1)" class="ink strong" font-size="11.5">DOBAK</text><text transform="translate(672,278.1) scale(0.9 1)" class="ink strong" font-size="7.2">JET ONLY:</text><text transform="translate(672,288.9) scale(1.02 1)" class="warning strong" font-size="10.6">Between</text><text transform="translate(672,300.7) scale(1.02 1)" class="warning strong" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M672,305.7 707.5,305.7"/><text transform="translate(672,317.1) scale(1.02 1)" class="radio strong" font-size="10.8">FL260</text>
+<path fill="none" class="ink" d="M688,661 692,661 669,676Z"/><text transform="translate(674,595.5) scale(0.98 1)" class="ink strong" font-size="12.6">NORKU</text><text transform="translate(674,606.1) scale(0.9 1)" class="ink strong" font-size="7.2">JET ONLY:</text><text transform="translate(674,616.9) scale(1.02 1)" class="warning strong" font-size="10.6">Between</text><text transform="translate(674,628.3) scale(1.02 1)" class="warning strong" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M674,632.9 709.5,632.9"/><text transform="translate(674,644.3) scale(1.02 1)" class="radio strong" font-size="10.8">FL280</text><text transform="translate(674,655.7) scale(1.02 1)" class="radio strong" font-size="10.8">FL200</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M674,658.7 709.5,658.7"/><text transform="translate(286,561) scale(0.9 1)" class="ink strong" font-size="8">(IAF)</text><text transform="translate(286,572) scale(0.95 1)" class="ink strong" font-size="11.5">ARTIP</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M286,576 322,576"/><text transform="translate(286,587)" class="radio strong" font-size="10.8">FL100</text><text transform="translate(290,598.8)" class="radio strong" font-size="10.8">FL70</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M286,602.5 322,602.5"/><text transform="translate(286,613) scale(0.9 1)" class="ink strong" font-size="7.2">JET ONLY:</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M286,617 322,617"/><text transform="translate(286,628.5)" class="radio strong" font-size="10.8">FL100</text><text transform="translate(286,636.5) scale(0.84 1)" class="ink strong" font-size="7.5">or as instructed</text><text transform="translate(286,644.5) scale(0.86 1)" class="ink strong" font-size="7.5">by ATC</text>
+<use transform="translate(581,255)" href="#plate-vor-dme-shaded"/>
+<path fill="none" class="ink" d="M529,236.5 529,241 566,250.5Z"/>
+<rect fill="none" transform="translate(448,228.9)" class="ink" width="82" height="23" rx="2.2"/>
+<rect fill="none" transform="translate(447,227.5)" class="paper ink-edge" style="stroke-width:0.85" width="82" height="23" rx="2.2"/>
+<rect fill="none" transform="translate(473.5,224.5)" class="paper" width="29" height="6" rx="0"/><text transform="translate(488,230.3) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="8.4">EELDE</text><text transform="translate(452.2,236.1) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="6.6">D</text><text transform="translate(491.28,243.5) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="12.6">112.4 EEL</text>
+<use transform="translate(85,537)" href="#plate-vor-dme-open"/>
+<path fill="none" class="ink" d="M80,489 84.5,489 84.5,521Z"/>
+<rect fill="none" transform="translate(45,467.9)" class="ink" width="75" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(44,466.5)" class="paper ink-edge" style="stroke-width:0.85" width="75" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(52.5,463.5)" class="paper" width="58" height="6" rx="0"/><text transform="translate(81.5,469.3) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="8.4">SPIJKERBOOR</text><text transform="translate(49.2,475.1) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="6.6">D</text><text transform="translate(84.5,482.5) scale(0.87 1)" class="ink strong" text-anchor="middle" font-size="11.8">113.3 SPY</text>
+<path fill="none" class="ink" d="M100,636 100,640.5 71.5,632.5Z"/>
+<rect fill="none" transform="translate(101,629.4)" class="ink" width="75" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(100,628)" class="paper ink-edge" style="stroke-width:0.85" width="75" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(114.5,622)" class="paper" width="46" height="10" rx="0"/><text transform="translate(137.5,630.8) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="8.4">SCHIPHOL</text><text transform="translate(105.2,636.6) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="6.6">D</text><text transform="translate(140.5,644) scale(0.88 1)" class="ink strong" text-anchor="middle" font-size="11.8">108.4 SPL</text>
+<use transform="translate(607,716.5)" href="#plate-vor-dme-shaded"/>
+<path fill="none" class="ink" d="M551.5,696.5 551.5,701 591.5,712.5Z"/>
+<rect fill="none" transform="translate(484,687.9)" class="ink" width="68.5" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(483,686.5)" class="paper ink-edge" style="stroke-width:0.85" width="68.5" height="22.5" rx="2.2"/>
+<rect fill="none" transform="translate(500.25,683.5)" class="paper" width="34" height="6" rx="0"/><text transform="translate(517.25,689.3) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="8.4">REKKEN</text><text transform="translate(488.2,695.1) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="6.6">D</text><text transform="translate(519.99,702.5) scale(0.84 1)" class="ink strong" text-anchor="middle" font-size="11.8">116.8 RKN</text><text transform="translate(517,720) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="7.2">JET ONLY:</text><text transform="translate(517,730.8) scale(1.02 1)" class="warning strong" text-anchor="middle" font-size="10.6">Between</text><text transform="translate(517,742.6) scale(1.02 1)" class="warning strong" text-anchor="middle" font-size="10.6">260-280 KT</text>
+<path fill="none" class="radio-edge" style="stroke-width:1.65" d="M499.25,747.6 534.75,747.6"/><text transform="translate(517,759) scale(1.02 1)" class="radio strong" text-anchor="middle" font-size="10.8">FL180</text>
+<path stroke="none" d="M0 0h1.671v1h-1.671ZM6.682 0h1.671v1h-1.671ZM13.365 0h1.671v1h-1.671ZM16.706 0h5.012v1h-5.012ZM23.388 0h1.671v1h-1.671ZM26.729 0h1.671v1h-1.671Z" data-morse="EEL" transform="translate(474.8000035572301 246.10000098393886) scale(1 1.6)"/>
+<path stroke="none" d="M0 0h1.571v1h-1.571ZM3.143 0h1.571v1h-1.571ZM6.286 0h1.571v1h-1.571ZM12.571 0h1.571v1h-1.571ZM15.714 0h4.714v1h-4.714ZM22 0h4.714v1h-4.714ZM28.286 0h1.571v1h-1.571ZM34.571 0h4.714v1h-4.714ZM40.857 0h1.571v1h-1.571ZM44 0h4.714v1h-4.714ZM50.286 0h4.714v1h-4.714Z" data-morse="SPY" transform="translate(54.99999871114062 484.6000117063602) scale(1 1.6)"/>
+<path stroke="none" d="M0 0h1.71v1h-1.71ZM3.419 0h1.71v1h-1.71ZM6.839 0h1.71v1h-1.71ZM13.677 0h1.71v1h-1.71ZM17.097 0h5.129v1h-5.129ZM23.935 0h5.129v1h-5.129ZM30.774 0h1.71v1h-1.71ZM37.613 0h1.71v1h-1.71ZM41.032 0h5.129v1h-5.129ZM47.871 0h1.71v1h-1.71ZM51.29 0h1.71v1h-1.71Z" data-morse="SPL" transform="translate(112.00000251803169 646.1000219636658) scale(1 1.6)"/>
+<path stroke="none" d="M0 0h1.726v1h-1.726ZM3.452 0h5.178v1h-5.178ZM10.356 0h1.726v1h-1.726ZM17.259 0h5.178v1h-5.178ZM24.163 0h1.726v1h-1.726ZM27.615 0h5.178v1h-5.178ZM37.97 0h5.178v1h-5.178ZM44.874 0h1.726v1h-1.726Z" data-morse="RKN" transform="translate(494.9499946485969 704.600014053678) scale(1 1.6)"/>
+<path fill="none" class="paper" d="M745,63 977,63.2 975.5,530.5 743,530Z"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M745,63 743,530"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M744.5,153 976.5,153.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M805,63 804.8,153"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M853,63 852.8,153"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M743.8,363 976,363.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:0.85" d="M743.4,455 975.8,455.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M743,530 975.5,530.5"/><text transform="translate(775,98) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="7.6">D-ATIS</text><text transform="translate(775,111) scale(0.92 1)" class="ink strong" text-anchor="middle" font-size="11.2">108.4</text><text transform="translate(775,123) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="11.2">132.980</text><text transform="translate(829,98) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="8.4">Apt Elev</text><text transform="translate(831,111) scale(0.98 1)" class="ink strong" text-anchor="middle" letter-spacing="0.6" font-size="11.2">-11</text><text transform="translate(858,74) scale(0.94 1)" class="ink strong" font-size="8.25">Alt Set: hPa</text><text transform="translate(858,83.2) scale(0.94 1)" class="ink strong" font-size="8.25">Trans level: By ATC</text><text transform="translate(858,92.4) scale(0.94 1)" class="ink strong" font-size="8.25">1. B-RNAV equipment</text><text transform="translate(858,101.6) scale(0.94 1)" class="ink strong" font-size="8.25">MANDATORY.</text><text transform="translate(858,110.8) scale(0.94 1)" class="ink strong" font-size="8.25">2. Navigation in the initial</text><text transform="translate(858,120) scale(0.94 1)" class="ink strong" font-size="8.25">and intermediate approach</text><text transform="translate(858,129.2) scale(0.94 1)" class="ink strong" font-size="8.25">is primarily based on</text><text transform="translate(858,138.4) scale(0.94 1)" class="ink strong" font-size="8.25">RADAR vectors provided by</text><text transform="translate(858,147.6) scale(0.94 1)" class="ink strong" font-size="8.25">ATC.</text><text transform="translate(861.5,175) scale(0.79 1)" class="ink strong" text-anchor="middle" font-size="14.2">EELDE 1A [EEL1A]</text><text transform="translate(861.5,193) scale(0.77 1)" class="ink strong" text-anchor="middle" font-size="14.2">NORKU 2A [NORK2A]</text><text transform="translate(861.5,211) scale(0.77 1)" class="ink strong" text-anchor="middle" font-size="14.2">REKKEN 2A [RKN2A]</text><text transform="translate(861.5,233) scale(0.79 1)" class="ink strong" text-anchor="middle" font-size="14.2">EELDE 1B [EEL1B]</text><text transform="translate(861.5,251) scale(0.77 1)" class="ink strong" text-anchor="middle" font-size="14.2">NORKU 2B [NORK2B]</text><text transform="translate(861.5,269) scale(0.77 1)" class="ink strong" text-anchor="middle" font-size="14.2">REKKEN 2B [RKN2B]</text><text transform="translate(861.5,282) scale(0.8 1)" class="ink strong" text-anchor="middle" font-size="10.2">BY ATC</text><text transform="translate(861.5,304) scale(0.8 1)" class="ink strong" text-anchor="middle" font-size="14.8">ARRIVALS</text>
+<rect fill="none" transform="translate(785,307)" class="warning" width="43" height="12.5" rx="0"/><text transform="translate(806.5,316.8) scale(0.92 1)" class="paper strong" text-anchor="middle" font-size="10.5">SPEED:</text><text transform="translate(830.5,316.8)" class="warning strong" font-size="10.8">FOR JET AIRCRAFT:</text><text transform="translate(862,329.8)" class="warning strong" text-anchor="middle" font-size="10.8">MAX 250 KT BELOW FL100</text><text transform="translate(862,342.8)" class="warning strong" text-anchor="middle" font-size="10.8">UNLESS OTHERWISE INSTRUCTED</text><text transform="translate(858,355.5)" class="warning strong" text-anchor="middle" font-size="10.8">MAX 250 KT AT IAF</text>
+<ellipse fill="none" transform="translate(924.5,351.8)" class="ink" rx="4.3" ry="4.3"/><text transform="translate(924.5,354.5)" class="paper strong" text-anchor="middle" font-size="7.2">1</text>
+<ellipse fill="none" transform="translate(752.5,377.5)" class="ink" rx="4.3" ry="4.3"/><text transform="translate(752.5,380.2)" class="paper strong" text-anchor="middle" font-size="7.2">1</text><text transform="translate(759,380.5) scale(0.95 1)" class="ink strong" font-size="8.15">Additionally ATC may request specific speeds for</text><text transform="translate(759,389.8) scale(0.95 1)" class="ink strong" font-size="8.15">accurate spacing. Comply with any level or speed</text><text transform="translate(759,399.1) scale(0.95 1)" class="ink strong" font-size="8.15">adjustment as soon as possible within operational</text><text transform="translate(759,408.4) scale(0.95 1)" class="ink strong" font-size="8.15">requirements. If a level or speed change for</text><text transform="translate(759,417.7) scale(0.95 1)" class="ink strong" font-size="8.15">aircraft performance reasons or weather conditions</text><text transform="translate(759,427) scale(0.95 1)" class="ink strong" font-size="8.15">is necessary, advise ATC.</text><text transform="translate(759,436.2) scale(0.94 1)" class="ink strong" font-size="8.3">ACTUAL DESCENT CLEARANCE WILL BE AS</text><text transform="translate(759,445.5) scale(0.94 1)" class="ink strong" font-size="8.3">DIRECTED BY ATC.</text>
+<rect fill="none" transform="translate(792.5,465)" class="paper ink-edge" style="stroke-width:0.85" width="130.5" height="15" rx="1.2"/><text transform="translate(857.7,476) scale(0.9 1)" class="ink strong" text-anchor="middle" font-size="9.2">Clearance limit is ARTIP.</text>
+<path fill="none" class="ink" d="M803.8,492 814.2,492 809,496.5Z"/>
+<path fill="none" class="ink" d="M852.8,492 863.2,492 858,496.5Z"/>
+<path fill="none" class="ink" d="M902.8,492 913.2,492 908,496.5Z"/><text transform="translate(833.5,496) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">LOST COMMS</text><text transform="translate(883,496) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">LOST COMMS</text>
+<path fill="none" class="ink" d="M803.8,519 814.2,519 809,514.5Z"/>
+<path fill="none" class="ink" d="M852.8,519 863.2,519 858,514.5Z"/>
+<path fill="none" class="ink" d="M902.8,519 913.2,519 908,514.5Z"/><text transform="translate(833.5,519) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">LOST COMMS</text><text transform="translate(883,519) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">LOST COMMS</text><text transform="translate(805.5,505.5) rotate(-90) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">COMMS</text><text transform="translate(910.5,505.5) rotate(90) scale(0.86 1)" class="ink strong" text-anchor="middle" font-size="6.2">LOST</text><text transform="translate(858,508.5) scale(0.84 1)" class="ink strong" text-anchor="middle" font-size="9">Refer to 10-1P pages.</text><text transform="translate(36,47) scale(0.73 1)" class="ink strong" font-size="16.5">EHAM/AMS</text><text transform="translate(36,58) scale(0.92 1)" class="ink strong" font-size="11">SCHIPHOL</text><text transform="translate(119.5,45) scale(0.92 1)" class="ink strong" font-size="11.2">GSPRM</text>
+<path fill="none" class="ink" d="M172,33.5 200,33.5 199,35.1 176,35.1Z"/>
+<path fill="none" class="ink" d="M176,35.9 198.8,35.9 197.8,37.3 181,37.3Z"/>
+<path fill="none" class="ink" d="M182,38 197.4,38 196.4,39.3 187,39.3Z"/>
+<path fill="none" class="ink" d="M188,39.9 196,39.9 195,41.1 192,41.1Z"/><text transform="translate(201,41) scale(1.28 1)" class="ink strong" font-size="11">JEPPESEN</text><text transform="translate(166,55) scale(0.92 1)" class="ink strong" font-size="8.6">18 AUG 17</text>
+<rect fill="none" transform="translate(209.5,43.5)" class="ink" width="12" height="15.5" rx="0"/>
+<rect fill="none" transform="translate(213,43.5)" class="paper ink-edge" style="stroke-width:0.85" width="38.5" height="15.5" rx="7.75"/><text transform="translate(232.2,55.2) scale(0.98 1)" class="ink strong" text-anchor="middle" font-size="11.8">10-2</text><text transform="translate(976.5,45) scale(0.78 1)" class="ink strong" text-anchor="end" font-size="15.5">AMSTERDAM, NETHERLANDS</text>
+<rect fill="none" transform="translate(941.5,49)" class="ink" width="35" height="10.5" rx="0"/><text transform="translate(959,57.2)" class="paper strong" text-anchor="middle" letter-spacing="1.2" font-size="8.4">STAR</text><text transform="translate(31,780.5) scale(0.88 1)" class="ink strong" font-size="7.4">NOT FOR NAVIGATIONAL USE.</text>
+<ellipse fill="none" transform="translate(841,777.5)" class="ink-edge" style="stroke-width:0.8" rx="3.2" ry="3.2"/><text transform="translate(841,779.6)" class="ink strong" text-anchor="middle" font-size="5">C</text><text transform="translate(847,780.5) scale(0.85 1)" class="ink strong" font-size="7.3">JEPPESEN, 2017. ALL RIGHTS RESERVED.</text><text transform="translate(20,818.2) scale(0.83 1)" class="ink strong italic" font-size="9.2">Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATIONAL USE.</text><text transform="translate(20,830) scale(0.83 1)" class="ink strong italic" font-size="9.2">© Jeppesen Sanderson, Inc. 2018</text>
 </svg>

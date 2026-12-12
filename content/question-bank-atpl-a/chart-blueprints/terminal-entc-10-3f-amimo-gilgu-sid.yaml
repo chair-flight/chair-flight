@@ -1,327 +1,294 @@
-# Geometry in the original annex viewBox. Appearance is defined in the chart glossary.
-page: {"viewBox": "0 0 600 1016", "width": "600", "height": "1016", "class": "jeppesen-chart", "data-icao": "ENTC", "data-iata": "TOS", "data-procedure": "AMIMO 1A / GILGU 1A RNAV SID", "data-index": "10-3F"}
-title: "Jeppesen ENTC/TOS Tromso, Norway — AMIMO 1A / GILGU 1A RWY 01 P-RNAV Departures (10-3F)"
-description: "High-fidelity native vector SVG recreation of Jeppesen Terminal RNAV SID Chart 10-3F for Tromso/Langnes (ENTC/TOS), AMIMO 1A and GILGU 1A RWY 01 P-RNAV Departures, with semantic CSS classes."
-drawing:
-  - draw: definitions
-    children:
-      - {style: ["chart-css-1", "chart-css-2", "chart-css-3", "chart-css-4"]}
-      - {reuse: sym-wp}
-      - {reuse: sym-north-globe}
-      - draw: marker
-        geometry: {"id": "arr-trk", "viewBox": "0 0 13 8", "refX": "11.5", "refY": "4", "markerUnits": "userSpaceOnUse", "markerWidth": "13", "markerHeight": "8", "orient": "auto"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,.6L12.5,4L0,7.4L3.0,4Z"}}
-      - draw: marker
-        geometry: {"id": "arr-brg", "viewBox": "0 0 9 6", "refX": "8", "refY": "3", "markerUnits": "userSpaceOnUse", "markerWidth": "8.5", "markerHeight": "5.5", "orient": "auto"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,.6L8.5,3L0,5.4L2.2,3Z"}}
-  - {draw: rectangle, geometry: {"width": "600", "height": "1016", "class": "jeppesen-chart-bg"}}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-header"}
-    children:
-      - draw: group
-        geometry: {"class": "jeppesen-chart-airport-id"}
-        children:
-          - {draw: text-15, geometry: {"x": "16", "y": "31.5", "font-size": "20.5", "letter-spacing": ".2", "class": "t-cond"}, text: "ENTC/TOS"}
-          - {draw: text-15, geometry: {"x": "16", "y": "48", "font-size": "14.2", "letter-spacing": ".3", "class": "t-cond"}, text: "LANGNES"}
-          - {draw: text-35, geometry: {"x": "153", "y": "31.5", "font-size": "15.2", "letter-spacing": ".3"}, text: "GSPRM"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-logo", "transform": "translate(224,13)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H31L22,9.8L15.8,4.3H7.4Z"}}
-          - {draw: curve-9, geometry: {"d": "M8.6,6.0H18.8L21.2,8.5H13.2Z"}}
-          - {draw: text-35, geometry: {"x": "33.5", "y": "9.8", "font-size": "14.2", "letter-spacing": "1.15"}, text: "JEPPESEN"}
-      - {draw: text-15, geometry: {"x": "212", "y": "45", "font-size": "11.8", "letter-spacing": ".2", "class": "jeppesen-chart-date t-cond"}, text: "18 AUG 17"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-index-badge", "transform": "translate(274,26.5)"}
-        children:
-          - {draw: curve-6, geometry: {"d": "M0,0H42.5A11,11 0 0,1 42.5,22H0Z"}}
-          - {draw: curve-9, geometry: {"d": "M13,1.5H42.5A9.5,9.5 0 0,1 42.5,20.5H13A9.5,9.5 0 0,1 13,1.5Z"}}
-          - {draw: text-12, geometry: {"x": "28.2", "y": "15.8", "font-size": "15.2", "class": "t-cond"}, text: "10-3F"}
-      - draw: group-2
-        geometry: {"class": "jeppesen-chart-title"}
-        children:
-          - {draw: text-15, geometry: {"x": "589", "y": "27.5", "font-size": "20.2", "letter-spacing": ".2", "class": "t-cond"}, text: "TROMSO, NORWAY"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-type-badge", "data-chart-type": "RNAV SID"}
-        children:
-          - {draw: rectangle-19, geometry: {"x": "513.5", "y": "31.5", "width": "76.0", "height": "16.0", "rx": "1.2"}}
-          - {draw: text-5, geometry: {"x": "551.5", "y": "43.5", "font-size": "11.6", "letter-spacing": "1.1", "class": "t-cond"}, text: "RNAV SID"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-frame"}
-    children:
-      - {draw: rectangle-32, geometry: {"x": "16", "y": "53.5", "width": "573", "height": "946"}}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-briefing-strip"}
-    children:
-      - {draw: line-25, geometry: {"x1": "128", "y1": "53.5", "x2": "128", "y2": "184.5"}}
-      - {draw: line-25, geometry: {"x1": "190.5", "y1": "53.5", "x2": "190.5", "y2": "184.5"}}
-      - {draw: line-12, geometry: {"x1": "16", "y1": "184.5", "x2": "589", "y2": "184.5"}}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-comm-box", "data-service": "Tromso Approach"}
-        children:
-          - {draw: text-15, geometry: {"x": "72", "y": "111", "font-size": "10.6", "class": "t-cond"}, text: "*TROMSO Approach"}
-          - {draw: text-15, geometry: {"x": "72", "y": "128.5", "font-size": "16.2"}, text: "123.75"}
-      - draw: group-3
-        geometry: {"class": "jeppesen-chart-briefing-cell", "data-param": "AptElev"}
-        children:
-          - {draw: text-15, geometry: {"x": "159.2", "y": "111", "font-size": "11.2"}, text: "Apt Elev"}
-          - {draw: text-15, geometry: {"x": "159.2", "y": "128.5", "font-size": "16.2"}, text: "32′"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-notes"}
-        children:
-          - {draw: text-15, geometry: {"x": "197.5", "y": "68.5", "font-size": "11.6"}, text: "Trans level: By ATC"}
-          - {draw: text-15, geometry: {"x": "317", "y": "68.5", "font-size": "11.6"}, text: "Trans alt: 7000′"}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "80.5", "font-size": "11.0"}, text: "1. Contact TROMSO Approach when airborne."}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "92.8", "font-size": "11.0"}, text: "2. P-RNAV approval is required."}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "105", "font-size": "11.0"}, text: "3. Radar service shall be available."}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "117.3", "font-size": "11.0"}, text: "4. Non P-RNAV equipped ACFT: At first contact with TROMSO"}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "129", "font-size": "11.0"}, text: "Tower state ‘Non P-RNAV’."}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "141.3", "font-size": "11.0"}, text: "5. Vectoring deviating from SID may be used to expedite outbound"}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "153", "font-size": "11.0"}, text: "traffic."}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "165.3", "font-size": "11.0"}, text: "6. At MEA clearance for direct routing will be given as soon as"}
-          - {draw: text-6, geometry: {"x": "197.5", "y": "177", "font-size": "11.0"}, text: "traffic permits."}
-  - draw: group-13
-    geometry: {"class": "jeppesen-chart-procedure-title"}
-    children:
-      - draw: text-8
-        geometry: {"x": "249.5", "y": "221.5", "font-size": "18.6", "letter-spacing": ".2", "class": "t-cond"}
-        children:
-          - {draw: text-span-2, text: "AMIMO ONE ALFA (AMIMO 1A)"}
-          - {draw: text-span, geometry: {"dx": "4"}, text: "[AMIM1A]"}
-      - draw: text-8
-        geometry: {"x": "250.0", "y": "244.5", "font-size": "18.6", "letter-spacing": ".2", "class": "t-cond"}
-        children:
-          - {draw: text-span-2, text: "GILGU ONE ALFA (GILGU 1A)"}
-          - {draw: text-span, geometry: {"dx": "4"}, text: "[GILG1A]"}
-      - {draw: text-2, geometry: {"x": "250.0", "y": "267.5", "font-size": "18.2", "letter-spacing": ".2", "class": "t-cond"}, text: "RWY 01 P-RNAV DEPARTURES"}
-      - {draw: text-2, geometry: {"x": "250.0", "y": "284.5", "font-size": "12.4", "letter-spacing": ".15", "class": "t-cond"}, text: "P-RNAV (GNSS, EXCEPT CLASS A GNSS)"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-msa", "data-center": "ARP"}
-    children:
-      - {draw: curve-10, geometry: {"d": "M483,184.5V309.5H589"}}
-      - {draw: circle-20, geometry: {"cx": "536", "cy": "236", "r": "47.2"}}
-      - {draw: text-12, geometry: {"x": "536", "y": "241", "font-size": "12.2", "class": "jeppesen-chart-msa-altitude"}, text: "7100′"}
-      - {draw: text-12, geometry: {"x": "536", "y": "294.5", "font-size": "10.8"}, text: "MSA"}
-      - {draw: text-12, geometry: {"x": "536", "y": "305.5", "font-size": "10.8"}, text: "ARP"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-plan-view"}
-    children:
-      - draw: group
-        geometry: {"class": "jeppesen-chart-airport", "data-icao": "ENTC"}
-        children:
-          - {draw: circle-21, geometry: {"cx": "463.5", "cy": "476.5", "r": "29.0"}}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-runway", "data-runway": "01", "transform": "translate(463.5,476.5) rotate(12.6)"}
-            children:
-              - {draw: rectangle-31, geometry: {"x": "-2.7", "y": "-14.5", "width": "5.4", "height": "29.0"}}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-route-segment", "data-from": "RW01", "data-to": "TC603", "data-course": "006", "data-dist": "5.5"}
-        children:
-          - {draw: line-39, geometry: {"x1": "467.5", "y1": "458.4", "x2": "484.1", "y2": "384.7", "marker-end": "url(#arr-trk)"}}
-          - {draw: text-12, geometry: {"x": "466.5", "y": "422.5", "font-size": "12.2", "transform": "rotate(-77.4 466.5 422.5)"}, text: "5.5"}
-          - draw: group
-            geometry: {"transform": "translate(486.5,441) rotate(-77.4)"}
-            children:
-              - {draw: line-5, geometry: {"x1": "13.5", "y1": "-4.2", "x2": "27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
-              - {draw: text-13, geometry: {"x": "11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "006°"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-route-segment", "data-from": "TC603", "data-to": "TC604", "data-course": "276", "data-dist": "7.0"}
-        children:
-          - {draw: line-39, geometry: {"x1": "474.4", "y1": "368.5", "x2": "377.6", "y2": "345.2", "marker-end": "url(#arr-trk)"}}
-          - {draw: text-12, geometry: {"x": "433.5", "y": "348.5", "font-size": "12.2", "transform": "rotate(13.5 433.5 348.5)"}, text: "7.0"}
-          - draw: group
-            geometry: {"transform": "translate(451.5,378) rotate(13.5)"}
-            children:
-              - {draw: line-5, geometry: {"x1": "-13.5", "y1": "-4.2", "x2": "-27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
-              - {draw: text-49, geometry: {"x": "-11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "276°"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-route-segment", "data-sid": "GILGU 1A", "data-from": "TC604", "data-to": "GILGU", "data-course": "225", "data-dist": "30.8"}
-        children:
-          - {draw: line-39, geometry: {"x1": "354.2", "y1": "350", "x2": "87", "y2": "558.4", "marker-end": "url(#arr-trk)"}}
-          - draw: group
-            geometry: {"transform": "translate(344,379) rotate(-38)"}
-            children:
-              - {draw: line-5, geometry: {"x1": "-13.5", "y1": "-4.2", "x2": "-27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
-              - {draw: text-49, geometry: {"x": "-11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "225°"}
-          - {draw: text-12, geometry: {"x": "214.5", "y": "448.5", "font-size": "12.2", "transform": "rotate(-38 214.5 448.5)"}, text: "30.8"}
-          - {draw: text-12, geometry: {"x": "226.5", "y": "464.5", "font-size": "13.2", "transform": "rotate(-38 226.5 464.5)"}, text: "GILGU 1A"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-route-segment", "data-sid": "AMIMO 1A", "data-from": "TC604", "data-to": "ROSKO", "data-course": "191", "data-dist": "27.8"}
-        children:
-          - {draw: line-39, geometry: {"x1": "360.5", "y1": "354.4", "x2": "283.3", "y2": "591.2", "marker-end": "url(#arr-trk)"}}
-          - draw: group
-            geometry: {"transform": "translate(369.5,382.5) rotate(-72)"}
-            children:
-              - {draw: line-5, geometry: {"x1": "-13.5", "y1": "-4.2", "x2": "-27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
-              - {draw: text-49, geometry: {"x": "-11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "191°"}
-          - {draw: text-12, geometry: {"x": "318.0", "y": "468.5", "font-size": "12.2", "transform": "rotate(-72 318.0 468.5)"}, text: "27.8"}
-          - {draw: text-12, geometry: {"x": "335.5", "y": "473.5", "font-size": "13.2", "transform": "rotate(-72 335.5 473.5)"}, text: "AMIMO 1A"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-route-segment", "data-sid": "AMIMO 1A", "data-from": "ROSKO", "data-to": "AMIMO", "data-course": "198", "data-dist": "98.5"}
-        children:
-          - {draw: line-39, geometry: {"x1": "273.5", "y1": "616.8", "x2": "146.2", "y2": "901.7", "marker-end": "url(#arr-trk)"}}
-          - draw: group
-            geometry: {"transform": "translate(279,640) rotate(-65.9)"}
-            children:
-              - {draw: line-5, geometry: {"x1": "-13.5", "y1": "-4.2", "x2": "-27.5", "y2": "-4.2", "marker-end": "url(#arr-brg)"}}
-              - {draw: text-49, geometry: {"x": "-11", "y": "0", "font-size": "14.2", "class": "t-cond"}, text: "198°"}
-          - {draw: text-12, geometry: {"x": "206.0", "y": "756.5", "font-size": "12.2", "transform": "rotate(-65.9 206.0 756.5)"}, text: "98.5"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "TC604", "data-coords": "N69 48.7 E018 39.6"}
-        children:
-          - {draw: symbol, geometry: {"href": "#sym-wp", "transform": "translate(364.5,342) scale(1.18)"}}
-          - {draw: text-13, geometry: {"x": "294", "y": "314.0", "font-size": "11.6"}, text: "TC604"}
-          - {draw: text-13, geometry: {"x": "294", "y": "325.8", "font-size": "10.2", "class": "t-cond"}, text: "N69 48.7  E018 39.6"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-callout", "data-restriction": "MAX 230 KT"}
-            children:
-              - {draw: curve-38, geometry: {"d": "M244.5,331 H291.5 A4.5,4.5 0 0,1 296,335.5 V340.0 L351.0,339.8 L296,346.2 V361.5 A4.5,4.5 0 0,1 291.5,366.0 H244.5 A4.5,4.5 0 0,1 240,361.5 V335.5 A4.5,4.5 0 0,1 244.5,331 Z"}}
-              - {draw: text-12, geometry: {"x": "268", "y": "346.5", "font-size": "11.4"}, text: "MAX"}
-              - {draw: text-12, geometry: {"x": "268", "y": "360.0", "font-size": "12.6"}, text: "230 KT"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "TC603", "data-coords": "N69 47.1 E018 59.2"}
-        children:
-          - {draw: symbol, geometry: {"href": "#sym-wp", "transform": "translate(487,371.5) scale(1.18)"}}
-          - {draw: text-13, geometry: {"x": "422", "y": "389.0", "font-size": "11.6"}, text: "TC603"}
-          - {draw: text-13, geometry: {"x": "422", "y": "400.2", "font-size": "10.2", "class": "t-cond"}, text: "N69 47.1"}
-          - {draw: text-13, geometry: {"x": "422", "y": "411.5", "font-size": "10.2", "class": "t-cond"}, text: "E018 59.2"}
-          - draw: group
-            geometry: {"class": "jeppesen-chart-callout", "data-restriction": "At or above 2000' / MAX 230 KT"}
-            children:
-              - {draw: curve-38, geometry: {"d": "M358,416 H422.0 L476.5,378.0 L427.5,421.8 V474.0 A4.5,4.5 0 0,1 423.0,478.5 H358.0 A4.5,4.5 0 0,1 353.5,474.0 V420.5 A4.5,4.5 0 0,1 358,416 Z"}}
-              - {draw: line-5, geometry: {"x1": "353.5", "y1": "450.5", "x2": "427.5", "y2": "450.5"}}
-              - {draw: text-12, geometry: {"x": "390.5", "y": "430.5", "font-size": "10.8"}, text: "At or above"}
-              - {draw: text-12, geometry: {"x": "390.5", "y": "445.0", "font-size": "13.4"}, text: "2000′"}
-              - {draw: text-12, geometry: {"x": "390.5", "y": "462.5", "font-size": "11.0"}, text: "MAX"}
-              - {draw: text-12, geometry: {"x": "390.5", "y": "474.5", "font-size": "12.6"}, text: "230 KT"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "GILGU", "data-coords": "N69 29.6 E017 30.4"}
-        children:
-          - {draw: symbol, geometry: {"href": "#sym-wp", "transform": "translate(76,567) scale(1.18)"}}
-          - {draw: text-15, geometry: {"x": "59.5", "y": "593.5", "font-size": "15.8"}, text: "GILGU"}
-          - {draw: text-15, geometry: {"x": "59.5", "y": "606.0", "font-size": "10.2", "class": "t-cond"}, text: "N69 29.6  E017 30.4"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "ROSKO", "data-coords": "N69 22.2 E018 15.7"}
-        children:
-          - {draw: symbol, geometry: {"href": "#sym-wp", "transform": "translate(279,604.5) scale(1.18)"}}
-          - {draw: text-15, geometry: {"x": "292.5", "y": "606.5", "font-size": "11.8"}, text: "ROSKO"}
-          - {draw: text-15, geometry: {"x": "292.5", "y": "617.5", "font-size": "10.2", "class": "t-cond"}, text: "N69 22.2  E018 15.7"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-waypoint", "data-ident": "AMIMO", "data-coords": "N67 52.5 E016 26.5"}
-        children:
-          - {draw: symbol, geometry: {"href": "#sym-wp", "transform": "translate(140.5,914.5) scale(1.18)"}}
-          - {draw: text-13, geometry: {"x": "127.0", "y": "907.5", "font-size": "16.2"}, text: "AMIMO"}
-          - {draw: text-13, geometry: {"x": "127.0", "y": "920.0", "font-size": "10.2", "class": "t-cond"}, text: "N67 52.5  E016 26.5"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-not-to-scale"}
-        children:
-          - draw: group
-            geometry: {"class": "jeppesen-chart-north-arrow", "transform": "translate(425.5,703.0) scale(1.62)"}
-            children:
-              - {draw: symbol, geometry: {"href": "#sym-north-globe"}}
-          - {draw: text-12, geometry: {"x": "425.5", "y": "716.0", "font-size": "11.6", "letter-spacing": ".4"}, text: "NOT TO SCALE"}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-lost-comms"}
-        children:
-          - draw: group-7
-            geometry: {"class": "jeppesen-chart-lost-comms-border"}
-            children:
-              - {draw: text-37, geometry: {"x": "277", "y": "745.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond"}, text: "LOST COMMS"}
-              - {draw: text-37, geometry: {"x": "345", "y": "745.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond"}, text: "LOST COMMS"}
-              - {draw: text-37, geometry: {"x": "413", "y": "745.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond"}, text: "LOST COMMS"}
-              - {draw: text-37, geometry: {"x": "481", "y": "745.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond"}, text: "LOST COMMS"}
-              - {draw: text-37, geometry: {"x": "544", "y": "745.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond"}, text: "LOST CO"}
-              - {draw: area-3, geometry: {"points": "305.5,740.5 316.5,740.5 311,746.0"}}
-              - {draw: area-3, geometry: {"points": "373.5,740.5 384.5,740.5 379,746.0"}}
-              - {draw: area-3, geometry: {"points": "441.5,740.5 452.5,740.5 447,746.0"}}
-              - {draw: area-3, geometry: {"points": "509.5,740.5 520.5,740.5 515,746.0"}}
-              - {draw: text-50, geometry: {"x": "297", "y": "842.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(180 297 842.5)"}, text: "LOST COMMS"}
-              - {draw: text-50, geometry: {"x": "365", "y": "842.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(180 365 842.5)"}, text: "LOST COMMS"}
-              - {draw: text-50, geometry: {"x": "433", "y": "842.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(180 433 842.5)"}, text: "LOST COMMS"}
-              - {draw: text-50, geometry: {"x": "501", "y": "842.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(180 501 842.5)"}, text: "LOST COMMS"}
-              - {draw: text-50, geometry: {"x": "560", "y": "842.5", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(180 560 842.5)"}, text: "COMMS"}
-              - {draw: area-3, geometry: {"points": "257.5,845.2 268.5,845.2 263,839.7"}}
-              - {draw: area-3, geometry: {"points": "325.5,845.2 336.5,845.2 331,839.7"}}
-              - {draw: area-3, geometry: {"points": "393.5,845.2 404.5,845.2 399,839.7"}}
-              - {draw: area-3, geometry: {"points": "461.5,845.2 472.5,845.2 467,839.7"}}
-              - {draw: area-3, geometry: {"points": "529.5,845.2 540.5,845.2 535,839.7"}}
-              - {draw: area-3, geometry: {"points": "258.5,749.5 258.5,760.5 264.0,755.0"}}
-              - {draw: area-3, geometry: {"points": "258.5,821.5 258.5,832.5 264.0,827.0"}}
-              - {draw: text-37, geometry: {"x": "263.5", "y": "791.0", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(-90 263.5 791.0)"}, text: "LOST COMMS"}
-              - {draw: text-37, geometry: {"x": "568.5", "y": "766.0", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(90 568.5 766.0)"}, text: "LOST COMMS"}
-              - {draw: area-3, geometry: {"points": "573.5,794.0 573.5,805.0 568.0,799.5"}}
-              - {draw: text-37, geometry: {"x": "568.5", "y": "822.0", "font-size": "6.8", "letter-spacing": ".4", "class": "t-cond", "transform": "rotate(90 568.5 822.0)"}, text: "LOST CO"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "759", "font-size": "11.4"}, text: "Maintain last cleared and acknowledged level for"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "771.5", "font-size": "11.4"}, text: "two minutes, then climb to the cruising level stated"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "784", "font-size": "11.4"}, text: "in FPL. ACFT under radar vectoring shall continue"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "796.5", "font-size": "11.4"}, text: "on last cleared and acknowledged heading and"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "809", "font-size": "11.4"}, text: "level for two minutes, then proceed via the most"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "821.5", "font-size": "11.4"}, text: "direct route to join the cleared SID or route and"}
-          - {draw: text-6, geometry: {"x": "267.5", "y": "834", "font-size": "11.4"}, text: "climb to the cruising level stated in FPL."}
-      - draw: group
-        geometry: {"class": "jeppesen-chart-climb-gradient jeppesen-chart-descent-table"}
-        children:
-          - draw: group-14
-            geometry: {"font-size": "11.5"}
-            children:
-              - {draw: text-8, geometry: {"x": "311.5", "y": "861.5"}, text: "These SIDs require a minimum climb gradient"}
-              - {draw: text-8, geometry: {"x": "311.5", "y": "873.5"}, text: "of"}
-              - {draw: text-8, geometry: {"x": "311.5", "y": "885.5"}, text: "425′ per NM (7.0%) up to 5000′."}
-          - {draw: rectangle-7, geometry: {"x": "309.5", "y": "891", "width": "273.5", "height": "34"}}
-          - {draw: line-27, geometry: {"x1": "309.5", "y1": "907.5", "x2": "583", "y2": "907.5"}}
-          - {draw: curve-16, geometry: {"d": "M401,891V925M431.3,891V925M461.7,891V925M492,891V925M522.3,891V925M552.6,891V925"}}
-          - draw: group-14
-            geometry: {"font-size": "11.2", "class": "t-cond"}
-            children:
-              - {draw: text-8, geometry: {"x": "313.5", "y": "903.5"}, text: "Gnd speed-KT"}
-              - {draw: text-8, geometry: {"x": "313.5", "y": "920.5"}, text: "425′ per NM"}
-              - {draw: text-17, geometry: {"x": "416.2", "y": "903.5"}, text: "75"}
-              - {draw: text-17, geometry: {"x": "416.2", "y": "920.5"}, text: "532"}
-              - {draw: text-17, geometry: {"x": "446.5", "y": "903.5"}, text: "100"}
-              - {draw: text-17, geometry: {"x": "446.5", "y": "920.5"}, text: "709"}
-              - {draw: text-17, geometry: {"x": "476.8", "y": "903.5"}, text: "150"}
-              - {draw: text-17, geometry: {"x": "476.8", "y": "920.5"}, text: "1063"}
-              - {draw: text-17, geometry: {"x": "507.2", "y": "903.5"}, text: "200"}
-              - {draw: text-17, geometry: {"x": "507.2", "y": "920.5"}, text: "1418"}
-              - {draw: text-17, geometry: {"x": "537.5", "y": "903.5"}, text: "250"}
-              - {draw: text-17, geometry: {"x": "537.5", "y": "920.5"}, text: "1772"}
-              - {draw: text-17, geometry: {"x": "567.8", "y": "903.5"}, text: "300"}
-              - {draw: text-17, geometry: {"x": "567.8", "y": "920.5"}, text: "2127"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-initial-climb"}
-    children:
-      - {draw: line-12, geometry: {"x1": "16", "y1": "932", "x2": "589", "y2": "932"}}
-      - draw: text-12
-        geometry: {"x": "302.5", "y": "946.0", "font-size": "14.2"}
-        text: "Initial climb clearance"
-        children:
-          - {draw: text-span-3, geometry: {"dx": "14"}, text: "FL90"}
-  - draw: group
-    geometry: {"class": "jeppesen-chart-routing-table"}
-    children:
-      - {draw: line-12, geometry: {"x1": "16", "y1": "951", "x2": "589", "y2": "951"}}
-      - {draw: line-27, geometry: {"x1": "16", "y1": "965.5", "x2": "589", "y2": "965.5"}}
-      - {draw: line-27, geometry: {"x1": "16", "y1": "981.5", "x2": "589", "y2": "981.5"}}
-      - {draw: line-27, geometry: {"x1": "101", "y1": "951", "x2": "101", "y2": "999.5"}}
-      - draw: group-10
-        geometry: {"font-size": "10.8"}
-        children:
-          - {draw: text-8, geometry: {"x": "58.5", "y": "962.0"}, text: "SID"}
-          - {draw: text-8, geometry: {"x": "345.0", "y": "962.0"}, text: "ROUTING"}
-      - draw: group-14
-        geometry: {"font-size": "11.6", "data-sid": "AMIMO 1A"}
-        children:
-          - {draw: text-17, geometry: {"x": "58.5", "y": "977.5"}, text: "AMIMO 1A"}
-          - {draw: text-8, geometry: {"x": "112.0", "y": "977.5"}, text: "TC603 (2000′+; K230-) - TC604 (K230-) - ROSKO - AMIMO."}
-      - draw: group-14
-        geometry: {"font-size": "11.6", "data-sid": "GILGU 1A"}
-        children:
-          - {draw: text-17, geometry: {"x": "58.5", "y": "994.5"}, text: "GILGU 1A"}
-          - {draw: text-8, geometry: {"x": "112.0", "y": "994.5"}, text: "TC603 (2000′+; K230-) - TC604 (K230-) - GILGU."}
-  - draw: group-14
-    geometry: {"class": "jeppesen-chart-footer", "font-size": "9.0"}
-    children:
-      - {draw: text-8, geometry: {"x": "16", "y": "1011.5"}, text: "NOT FOR NAVIGATIONAL USE."}
-      - {draw: text-46, geometry: {"x": "589", "y": "1011.5"}, text: "© JEPPESEN, 2017. ALL RIGHTS RESERVED."}
+type: sid
+id: "ARQM"
+airport: "ENTC"
+index: "10-3F"
+canvas: [600, 1016]
+
+schematic:
+  TC604: [364.5, 342.0]
+  TC603: [487.0, 371.5]
+  GILGU: [76.0, 567.0]
+  ROSKO: [279.0, 604.5]
+  AMIMO: [140.5, 914.5]
+
+fixes:
+  TC604: {at: N69.8116667 E18.6600000, type: "rnav"}
+  TC603: {at: N69.7850000 E18.9866667, type: "rnav"}
+  GILGU: {at: N69.4933333 E17.5066667, type: "rnav"}
+  ROSKO: {at: N69.3700000 E18.2616667, type: "rnav"}
+  AMIMO: {at: N67.8750000 E16.4416667, type: "rnav"}
+
+frame:
+  - {at: [0.0, 0.0], extent: [600.0, 1016.0], surface: "paper"}
+  - {at: [16.0, 53.5], extent: [573.0, 946.0], boundary: "ink", weight: 2.0}
+
+header:
+  - {at: [16.0, 31.5], text: "ENTC/TOS", bold: true, size: 20.5, fit: 0.82, tracking: 0.2}
+  - {at: [16.0, 48.0], text: "LANGNES", bold: true, size: 14.2, fit: 0.82, tracking: 0.3}
+  - {at: [153.0, 31.5], text: "GSPRM", bold: true, size: 15.2, tracking: 0.3}
+  - {via: [[224.0, 13.0], [255.0, 13.0], [246.0, 22.8], [239.8, 17.3], [231.4, 17.3]], closed: true, surface: "ink"}
+  - {via: [[232.6, 19.0], [242.8, 19.0], [245.2, 21.5], [237.2, 21.5]], closed: true, surface: "paper"}
+  - {at: [257.5, 22.8], text: "JEPPESEN", bold: true, size: 14.2, tracking: 1.15}
+  - {at: [212.0, 45.0], text: "18 AUG 17", bold: true, size: 11.8, tracking: 0.2}
+  - {via: [[274.0, 26.5], [316.5, 26.5], [319.347, 26.875], [322.0, 27.974], [324.278, 29.722], [326.026, 32.0], [327.125, 34.653],
+      [327.5, 37.5], [327.125, 40.347], [326.026, 43.0], [324.278, 45.278], [322.0, 47.026], [319.347, 48.125], [316.5, 48.5],
+      [274.0, 48.5]], closed: true, surface: "ink"}
+  - {via: [[287.0, 28.0], [316.5, 28.0], [319.436, 28.465], [322.084, 29.814], [324.186, 31.916], [325.535, 34.564], [326.0, 37.5],
+      [325.535, 40.436], [324.186, 43.084], [322.084, 45.186], [319.436, 46.535], [316.5, 47.0], [287.0, 47.0], [284.064, 46.535],
+      [281.416, 45.186], [279.314, 43.084], [277.965, 40.436], [277.5, 37.5], [277.965, 34.564], [279.314, 31.916], [281.416, 29.814],
+      [284.064, 28.465], [287.0, 28.0]], closed: true, surface: "paper"}
+  - {at: [302.2, 42.3], text: "10-3F", align: "middle", bold: true, size: 15.2, fit: 0.82}
+  - {at: [589.0, 27.5], text: "TROMSO, NORWAY", align: "end", bold: true, size: 20.2, fit: 0.82, tracking: 0.2}
+  - {at: [513.5, 31.5], extent: [76.0, 16.0], corner: 1.2, surface: "ink"}
+  - {at: [551.5, 43.5], text: "RNAV SID", tone: "paper", align: "middle", bold: true, size: 11.6, fit: 0.82, tracking: 1.1}
+
+briefing:
+  - {via: [[128.0, 53.5], [128.0, 184.5]], weight: 1.3}
+  - {via: [[190.5, 53.5], [190.5, 184.5]], weight: 1.3}
+  - {via: [[16.0, 184.5], [589.0, 184.5]], weight: 1.8}
+  - commBox:
+      service: "Tromso Approach"
+      details:
+        - {at: [72.0, 111.0], text: "*TROMSO Approach", align: "middle", bold: true, size: 10.6, fit: 0.82}
+        - {at: [72.0, 128.5], frequency: "123.75", align: "middle", bold: true, size: 16.2}
+  - briefingCell:
+      param: "AptElev"
+      details:
+        - {at: [159.2, 111.0], text: "Apt Elev", align: "middle", bold: true, size: 11.2}
+        - {at: [159.2, 128.5], elevation: "32′", align: "middle", bold: true, size: 16.2}
+  - {at: [197.5, 68.5], text: "Trans level: By ATC", bold: true, size: 11.6}
+  - {at: [317.0, 68.5], text: "Trans alt: 7000′", bold: true, size: 11.6}
+  - {at: [197.5, 80.5], text: "1. Contact TROMSO Approach when airborne.", bold: true, size: 11.0}
+  - {at: [197.5, 92.8], text: "2. P-RNAV approval is required.", bold: true, size: 11.0}
+  - {at: [197.5, 105.0], text: "3. Radar service shall be available.", bold: true, size: 11.0}
+  - {at: [197.5, 117.3], text: "4. Non P-RNAV equipped ACFT: At first contact with TROMSO", bold: true, size: 11.0}
+  - {at: [197.5, 129.0], text: "Tower state ‘Non P-RNAV’.", bold: true, size: 11.0}
+  - {at: [197.5, 141.3], text: "5. Vectoring deviating from SID may be used to expedite outbound", bold: true, size: 11.0}
+  - {at: [197.5, 153.0], text: "traffic.", bold: true, size: 11.0}
+  - {at: [197.5, 165.3], text: "6. At MEA clearance for direct routing will be given as soon as", bold: true, size: 11.0}
+  - {at: [197.5, 177.0], text: "traffic permits.", bold: true, size: 11.0}
+
+procedureTitle:
+  - {at: [249.5, 221.5], text: "AMIMO ONE ALFA (AMIMO 1A)[AMIM1A]", align: "middle", size: 18.6, fit: 0.82, tracking: 0.2}
+  - {at: [250.0, 244.5], text: "GILGU ONE ALFA (GILGU 1A)[GILG1A]", align: "middle", size: 18.6, fit: 0.82, tracking: 0.2}
+  - {at: [250.0, 267.5], text: "RWY 01 P-RNAV DEPARTURES", align: "middle", bold: true, size: 18.2, fit: 0.82, tracking: 0.2}
+  - {at: [250.0, 284.5], text: "P-RNAV (GNSS, EXCEPT CLASS A GNSS)", align: "middle", bold: true, size: 12.4, fit: 0.82, tracking: 0.15}
+
+msa:
+  - msa:
+      center: "ARP"
+      details:
+        - {via: [[483.0, 184.5], [483.0, 309.5], [589.0, 309.5]], boundary: "ink", weight: 1.5}
+        - {at: [536.0, 236.0], radius: 47.2, surface: "paper", boundary: "ink", weight: 1.45}
+        - {at: [536.0, 241.0], elevation: "7100′", align: "middle", bold: true, size: 12.2}
+        - {at: [536.0, 294.5], text: "MSA", align: "middle", bold: true, size: 10.8}
+        - {at: [536.0, 305.5], text: "ARP", align: "middle", bold: true, size: 10.8}
+
+plan:
+  - aerodrome:
+      icao: "ENTC"
+      details:
+        - {at: [463.5, 476.5], radius: 29.0, surface: "pavement"}
+        - runway:
+            runway: "01"
+            details:
+              - {at: [464.028, 461.76], angle: 12.6, extent: [5.4, 29.0], surface: "paper", boundary: "ink", weight: 1.8}
+  - routeSegment:
+      from: [467.5, 458.4]
+      to: "TC603"
+      course: "006"
+      dist: "5.5"
+      origin: "RW01"
+      clearance: [0, 13.5]
+      weight: 2.2
+      termination: "track"
+      details:
+        - {at: [466.5, 422.5], angle: -77.4, align: "middle", size: 12.2, field: "dist"}
+        - {via: [[485.346, 426.909], [488.4, 413.246]], weight: 1.35, arrow: "bearing"}
+        - {at: [488.9, 430.265], angle: -77.4, align: "end", size: 14.2, fit: 0.82, field: "course"}
+  - routeSegment:
+      from: "TC603"
+      to: "TC604"
+      course: "276"
+      dist: "7.0"
+      clearance: [13.0, 13.5]
+      weight: 2.2
+      termination: "track"
+      details:
+        - {at: [433.5, 348.5], angle: 13.5, align: "middle", size: 12.2, field: "dist"}
+        - {via: [[439.353, 370.765], [425.74, 367.496]], weight: 1.35, arrow: "bearing"}
+        - {at: [440.804, 375.432], angle: 13.5, size: 14.2, fit: 0.82, field: "course"}
+  - routeSegment:
+      sid: "GILGU 1A"
+      from: "TC604"
+      to: "GILGU"
+      course: "225"
+      dist: "30.8"
+      clearance: [13.0, 14.0]
+      weight: 2.2
+      termination: "track"
+      details:
+        - {via: [[330.776, 384.002], [319.744, 392.621]], weight: 1.35, arrow: "bearing"}
+        - {at: [335.332, 385.772], angle: -38.0, size: 14.2, fit: 0.82, field: "course"}
+        - {at: [214.5, 448.5], angle: -38.0, align: "middle", size: 12.2, field: "dist"}
+        - {at: [226.5, 464.5], angle: -38.0, align: "middle", size: 13.2, field: "sid"}
+  - routeSegment:
+      sid: "AMIMO 1A"
+      from: "TC604"
+      to: "ROSKO"
+      course: "191"
+      dist: "27.8"
+      clearance: [13.0, 14.0]
+      weight: 2.2
+      termination: "track"
+      details:
+        - {via: [[361.334, 394.041], [357.008, 407.356]], weight: 1.35, arrow: "bearing"}
+        - {at: [366.101, 392.962], angle: -72.0, size: 14.2, fit: 0.82, field: "course"}
+        - {at: [318.0, 468.5], angle: -72.0, align: "middle", size: 12.2, field: "dist"}
+        - {at: [335.5, 473.5], angle: -72.0, align: "middle", size: 13.2, field: "sid"}
+  - routeSegment:
+      sid: "AMIMO 1A"
+      from: "ROSKO"
+      to: [146.2, 901.7]
+      course: "198"
+      dist: "98.5"
+      clearance: [13.5, 0]
+      weight: 2.2
+      termination: "track"
+      details:
+        - {via: [[269.654, 650.608], [263.937, 663.388]], weight: 1.35, arrow: "bearing"}
+        - {at: [274.508, 650.041], angle: -65.9, size: 14.2, fit: 0.82, field: "course"}
+        - {at: [206.0, 756.5], angle: -65.9, align: "middle", size: 12.2, field: "dist"}
+  - waypoint:
+      ref: "TC604"
+      details:
+        - {at: "TC604", nav: "TC604", scale: 1.18}
+        - {at: {ref: "TC604", offset: [-70.5, -28.0]}, ident: "TC604", align: "end", size: 11.6}
+        - {at: {ref: "TC604", offset: [-70.5, -16.2]}, text: "N69 48.7  E018 39.6", align: "end", size: 10.2, fit: 0.82}
+        - {via: [{ref: "TC604", offset: [-120.0, -11.0]}, {ref: "TC604", offset: [-73.0, -11.0]},
+            {ref: "TC604", offset: [-71.278, -10.657]}, {ref: "TC604", offset: [-69.818, -9.682]},
+            {ref: "TC604", offset: [-68.843, -8.222]}, {ref: "TC604", offset: [-68.5, -6.5]}, {ref: "TC604", offset: [-68.5, -2.0]},
+            {ref: "TC604", offset: [-13.5, -2.2]}, {ref: "TC604", offset: [-68.5, 4.2]}, {ref: "TC604", offset: [-68.5, 19.5]},
+            {ref: "TC604", offset: [-68.843, 21.222]}, {ref: "TC604", offset: [-69.818, 22.682]}, {ref: "TC604", offset: [-71.278, 23.657]},
+            {ref: "TC604", offset: [-73.0, 24.0]}, {ref: "TC604", offset: [-120.0, 24.0]}, {ref: "TC604", offset: [-121.722, 23.657]},
+            {ref: "TC604", offset: [-123.182, 22.682]}, {ref: "TC604", offset: [-124.157, 21.222]}, {ref: "TC604", offset: [-124.5, 19.5]},
+            {ref: "TC604", offset: [-124.5, -6.5]}, {ref: "TC604", offset: [-124.157, -8.222]}, {ref: "TC604", offset: [-123.182, -9.682]},
+            {ref: "TC604", offset: [-121.722, -10.657]}, {ref: "TC604", offset: [-120.0, -11.0]}],
+            closed: true, surface: "paper", boundary: "ink", weight: 1.45}
+        - {at: {ref: "TC604", offset: [-96.5, 4.5]}, text: "MAX", align: "middle", size: 11.4}
+        - {at: {ref: "TC604", offset: [-96.5, 18.0]}, text: "230 KT", align: "middle", size: 12.6}
+  - waypoint:
+      ref: "TC603"
+      details:
+        - {at: "TC603", nav: "TC603", scale: 1.18}
+        - {at: {ref: "TC603", offset: [-65.0, 17.5]}, ident: "TC603", align: "end", size: 11.6}
+        - {at: {ref: "TC603", offset: [-65.0, 28.7]}, text: "N69 47.1", align: "end", size: 10.2, fit: 0.82}
+        - {at: {ref: "TC603", offset: [-65.0, 40.0]}, text: "E018 59.2", align: "end", size: 10.2, fit: 0.82}
+        - {via: [{ref: "TC603", offset: [-129.0, 44.5]}, {ref: "TC603", offset: [-65.0, 44.5]}, {ref: "TC603", offset: [-10.5, 6.5]},
+            {ref: "TC603", offset: [-59.5, 50.3]}, {ref: "TC603", offset: [-59.5, 102.5]}, {ref: "TC603", offset: [-59.843, 104.222]},
+            {ref: "TC603", offset: [-60.818, 105.682]}, {ref: "TC603", offset: [-62.278, 106.657]}, {ref: "TC603", offset: [-64.0, 107.0]},
+            {ref: "TC603", offset: [-129.0, 107.0]}, {ref: "TC603", offset: [-130.722, 106.657]},
+            {ref: "TC603", offset: [-132.182, 105.682]}, {ref: "TC603", offset: [-133.157, 104.222]},
+            {ref: "TC603", offset: [-133.5, 102.5]}, {ref: "TC603", offset: [-133.5, 49.0]}, {ref: "TC603", offset: [-133.157, 47.278]},
+            {ref: "TC603", offset: [-132.182, 45.818]}, {ref: "TC603", offset: [-130.722, 44.843]}, {ref: "TC603", offset: [-129.0, 44.5]}],
+            closed: true, surface: "paper", boundary: "ink", weight: 1.45}
+        - {via: [{ref: "TC603", offset: [-133.5, 79.0]}, {ref: "TC603", offset: [-59.5, 79.0]}], boundary: "ink", weight: 1.35}
+        - {at: {ref: "TC603", offset: [-96.5, 59.0]}, text: "At or above", align: "middle", size: 10.8}
+        - {at: {ref: "TC603", offset: [-96.5, 73.5]}, elevation: "2000′", align: "middle", size: 13.4}
+        - {at: {ref: "TC603", offset: [-96.5, 91.0]}, text: "MAX", align: "middle", size: 11.0}
+        - {at: {ref: "TC603", offset: [-96.5, 103.0]}, text: "230 KT", align: "middle", size: 12.6}
+  - waypoint:
+      ref: "GILGU"
+      details:
+        - {at: "GILGU", nav: "GILGU", scale: 1.18}
+        - {at: {ref: "GILGU", offset: [-16.5, 26.5]}, ident: "GILGU", size: 15.8}
+        - {at: {ref: "GILGU", offset: [-16.5, 39.0]}, text: "N69 29.6  E017 30.4", size: 10.2, fit: 0.82}
+  - waypoint:
+      ref: "ROSKO"
+      details:
+        - {at: "ROSKO", nav: "ROSKO", scale: 1.18}
+        - {at: {ref: "ROSKO", offset: [13.5, 2.0]}, ident: "ROSKO", size: 11.8}
+        - {at: {ref: "ROSKO", offset: [13.5, 13.0]}, text: "N69 22.2  E018 15.7", size: 10.2, fit: 0.82}
+  - waypoint:
+      ref: "AMIMO"
+      details:
+        - {at: "AMIMO", nav: "AMIMO", scale: 1.18}
+        - {at: {ref: "AMIMO", offset: [-13.5, -7.0]}, ident: "AMIMO", align: "end", size: 16.2}
+        - {at: {ref: "AMIMO", offset: [-13.5, 5.5]}, text: "N67 52.5  E016 26.5", align: "end", size: 10.2, fit: 0.82}
+  - north:
+      details:
+        - {at: [425.5, 703.0], symbol: "north", scale: 1.62}
+  - {at: [425.5, 716.0], text: "NOT TO SCALE", align: "middle", bold: true, size: 11.6, tracking: 0.4}
+  - {at: [277.0, 745.5], text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [345.0, 745.5], text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [413.0, 745.5], text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [481.0, 745.5], text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [544.0, 745.5], text: "LOST CO", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {via: [[305.5, 740.5], [316.5, 740.5], [311.0, 746.0]], closed: true, surface: "ink"}
+  - {via: [[373.5, 740.5], [384.5, 740.5], [379.0, 746.0]], closed: true, surface: "ink"}
+  - {via: [[441.5, 740.5], [452.5, 740.5], [447.0, 746.0]], closed: true, surface: "ink"}
+  - {via: [[509.5, 740.5], [520.5, 740.5], [515.0, 746.0]], closed: true, surface: "ink"}
+  - {at: [297.0, 842.5], angle: 180.0, text: "LOST COMMS", align: "middle", center: true, size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [365.0, 842.5], angle: 180.0, text: "LOST COMMS", align: "middle", center: true, size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [433.0, 842.5], angle: 180.0, text: "LOST COMMS", align: "middle", center: true, size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [501.0, 842.5], angle: 180.0, text: "LOST COMMS", align: "middle", center: true, size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [560.0, 842.5], angle: 180.0, text: "COMMS", align: "middle", center: true, size: 6.8, fit: 0.82, tracking: 0.4}
+  - {via: [[257.5, 845.2], [268.5, 845.2], [263.0, 839.7]], closed: true, surface: "ink"}
+  - {via: [[325.5, 845.2], [336.5, 845.2], [331.0, 839.7]], closed: true, surface: "ink"}
+  - {via: [[393.5, 845.2], [404.5, 845.2], [399.0, 839.7]], closed: true, surface: "ink"}
+  - {via: [[461.5, 845.2], [472.5, 845.2], [467.0, 839.7]], closed: true, surface: "ink"}
+  - {via: [[529.5, 845.2], [540.5, 845.2], [535.0, 839.7]], closed: true, surface: "ink"}
+  - {via: [[258.5, 749.5], [258.5, 760.5], [264.0, 755.0]], closed: true, surface: "ink"}
+  - {via: [[258.5, 821.5], [258.5, 832.5], [264.0, 827.0]], closed: true, surface: "ink"}
+  - {at: [263.5, 791.0], angle: -90.0, text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [568.5, 766.0], angle: 90.0, text: "LOST COMMS", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {via: [[573.5, 794.0], [573.5, 805.0], [568.0, 799.5]], closed: true, surface: "ink"}
+  - {at: [568.5, 822.0], angle: 90.0, text: "LOST CO", align: "middle", size: 6.8, fit: 0.82, tracking: 0.4}
+  - {at: [267.5, 759.0], text: "Maintain last cleared and acknowledged level for", bold: true, size: 11.4}
+  - {at: [267.5, 771.5], text: "two minutes, then climb to the cruising level stated", bold: true, size: 11.4}
+  - {at: [267.5, 784.0], text: "in FPL. ACFT under radar vectoring shall continue", bold: true, size: 11.4}
+  - {at: [267.5, 796.5], text: "on last cleared and acknowledged heading and", bold: true, size: 11.4}
+  - {at: [267.5, 809.0], text: "level for two minutes, then proceed via the most", bold: true, size: 11.4}
+  - {at: [267.5, 821.5], text: "direct route to join the cleared SID or route and", bold: true, size: 11.4}
+  - {at: [267.5, 834.0], text: "climb to the cruising level stated in FPL.", bold: true, size: 11.4}
+  - {at: [311.5, 861.5], text: "These SIDs require a minimum climb gradient", bold: true, size: 11.5}
+  - {at: [311.5, 873.5], text: "of", bold: true, size: 11.5}
+  - {at: [311.5, 885.5], text: "425′ per NM (7.0%) up to 5000′.", bold: true, size: 11.5}
+  - {at: [309.5, 891.0], extent: [273.5, 34.0], surface: "paper", boundary: "ink", weight: 1.35}
+  - {via: [[309.5, 907.5], [583.0, 907.5]], weight: 1.2}
+  - {outlines: [[[401.0, 891.0], [401.0, 925.0]], [[431.3, 891.0], [431.3, 925.0]], [[461.7, 891.0], [461.7, 925.0]],
+      [[492.0, 891.0], [492.0, 925.0]], [[522.3, 891.0], [522.3, 925.0]], [[552.6, 891.0], [552.6, 925.0]]], weight: 1.2}
+  - {at: [313.5, 903.5], text: "Gnd speed-KT", bold: true, size: 11.2, fit: 0.82}
+  - {at: [313.5, 920.5], text: "425′ per NM", bold: true, size: 11.2, fit: 0.82}
+  - {at: [416.2, 903.5], value: "75", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [416.2, 920.5], value: "532", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [446.5, 903.5], value: "100", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [446.5, 920.5], value: "709", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [476.8, 903.5], value: "150", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [476.8, 920.5], value: "1063", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [507.2, 903.5], value: "200", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [507.2, 920.5], value: "1418", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [537.5, 903.5], value: "250", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [537.5, 920.5], value: "1772", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [567.8, 903.5], value: "300", align: "middle", bold: true, size: 11.2, fit: 0.82}
+  - {at: [567.8, 920.5], value: "2127", align: "middle", bold: true, size: 11.2, fit: 0.82}
+
+initialClimb:
+  - {via: [[16.0, 932.0], [589.0, 932.0]], boundary: "ink", weight: 1.8}
+  - {at: [302.5, 946.0], text: "Initial climb clearanceFL90", align: "middle", bold: true, size: 14.2}
+
+routingTable:
+  - {via: [[16.0, 951.0], [589.0, 951.0]], boundary: "ink", weight: 1.8}
+  - {via: [[16.0, 965.5], [589.0, 965.5]], boundary: "ink", weight: 1.2}
+  - {via: [[16.0, 981.5], [589.0, 981.5]], boundary: "ink", weight: 1.2}
+  - {via: [[101.0, 951.0], [101.0, 999.5]], boundary: "ink", weight: 1.2}
+  - {at: [58.5, 962.0], text: "SID", align: "middle", bold: true, size: 10.8}
+  - {at: [345.0, 962.0], text: "ROUTING", align: "middle", bold: true, size: 10.8}
+  - {at: [58.5, 977.5], text: "AMIMO 1A", align: "middle", bold: true, size: 11.6}
+  - {at: [112.0, 977.5], text: "TC603 (2000′+; K230-) - TC604 (K230-) - ROSKO - AMIMO.", bold: true, size: 11.6}
+  - {at: [58.5, 994.5], text: "GILGU 1A", align: "middle", bold: true, size: 11.6}
+  - {at: [112.0, 994.5], text: "TC603 (2000′+; K230-) - TC604 (K230-) - GILGU.", bold: true, size: 11.6}
+
+footer:
+  - {at: [16.0, 1011.5], text: "NOT FOR NAVIGATIONAL USE.", bold: true, size: 9.0}
+  - {at: [589.0, 1011.5], text: "© JEPPESEN, 2017. ALL RIGHTS RESERVED.", align: "end", bold: true, size: 9.0}

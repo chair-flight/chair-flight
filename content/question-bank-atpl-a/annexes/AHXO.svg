@@ -1,37 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1016" width="600" height="1016" class="jeppesen-chart" data-icao="LEAL" data-iata="ALC" data-procedure="VOR Y Rwy 28" data-index="13-4">
-<title>Jeppesen LEAL/ALC Alicante, Spain — VOR Y Rwy 28 (13-4)</title>
-<desc>High-fidelity native vector SVG recreation of Jeppesen Approach Chart 13-4 for Alicante-Elche (LEAL/ALC), VOR Y Rwy 28, with semantic CSS classes.</desc>
-<defs><style>.jeppesen-chart{font-family:"Helvetica Neue","Arial Narrow","Liberation Sans",Arial,Helvetica,sans-serif;fill:#111;background:#fff}
-.jeppesen-chart text{user-select:text}
-.t-cond{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation{transition:opacity .15s ease}
-.jeppesen-chart-contour-label{fill:#a8825e;font-size:7.2px}
-.jeppesen-chart-spot-elevation text{font-size:9px;font-weight:500;fill:#111}
-.jeppesen-chart-highest-elevation text{font-size:10.2px;font-weight:700;fill:#111}
-.jeppesen-chart-graticule text,.jeppesen-chart-scale-bar text{font-size:7.8px;fill:#111}
-.jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1016" width="600" height="1016" class="jeppesen-chart terminal" data-annex="AHXO" data-icao="LEAL" data-chart="approach">
+<title>LEAL 13-4 — APPROACH</title>
+<desc>Historical training reproduction. Not for navigation.</desc><style>
+.terminal{font-family:"Helvetica Neue",Arial,sans-serif;fill:#111;font-weight:500;stroke-linejoin:round;stroke-linecap:round}
+.terminal .strong{font-weight:700}.terminal .italic{font-style:italic}.terminal .center{dominant-baseline:central}
+.terminal .broken{stroke-dasharray:5 3}
+.terminal .ink{fill:#111}.terminal .ink-edge{stroke:#111}
+.terminal .paper{fill:#fff}.terminal .paper-edge{stroke:#fff}
+.terminal .water{fill:url(#plate-water-dots)}.terminal .water-edge{stroke:url(#plate-water-dots)}
+.terminal .peak{fill:url(#peak-tint)}.terminal .peak-edge{stroke:url(#peak-tint)}
+.terminal .contour{fill:#ad8565}.terminal .contour-edge{stroke:#ad8565}
+.terminal .coast{fill:#9bb9c3}.terminal .coast-edge{stroke:#9bb9c3}
+.terminal .hotspot{fill:#b42e61}.terminal .hotspot-edge{stroke:#b42e61}
+.terminal .radio{fill:#0068b4}.terminal .radio-edge{stroke:#0068b4}
+.terminal .warning{fill:#b71c1c}.terminal .warning-edge{stroke:#b71c1c}
+.terminal .lowland{fill:#fcf5e1}.terminal .lowland-edge{stroke:#fcf5e1}
+.terminal .upland{fill:#fae8c1}.terminal .upland-edge{stroke:#fae8c1}
+.terminal .mountain{fill:#f8dfa7}.terminal .mountain-edge{stroke:#f8dfa7}
+.terminal .pavement{fill:#dadad8}.terminal .pavement-edge{stroke:#dadad8}
+.terminal .muted{fill:#626763}.terminal .muted-edge{stroke:#626763}
+</style>
+<defs>
+<clipPath id="plan-clip">
+<path clip-rule="evenodd" d="M39,218 569,218 569,606 39,606 39,218Z"/>
+</clipPath>
+<path id="track-tip" d="M0 0L-10 -2L-7.4 0L-10 2Z" fill="#111" stroke="none"/>
+<marker id="arr-bearing" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="4.5" orient="auto" refX="0" refY="0" viewBox="-10 -2.5 10 5">
+<use href="#track-tip"/>
+</marker>
 <circle fill="#111" id="sym-spot" r="2"/>
 <g id="sym-obs-t">
-<path fill="none" stroke="#111" stroke-width=".85" d="M-2.6,2L0,-11L2.6,2M-1.5,-4.3H1.5M-2,-1.1H2"/>
-<circle fill="#111" cy="1.8" r="1.2"/>
-<path fill="none" stroke="#111" stroke-width=".85" d="M-4.5,-.4A5,4 0 1,0 4.5,-.4"/>
-<path fill="none" stroke="#111" stroke-dasharray="3,2" stroke-width=".65" d="M-6.5,-1.3A7.2,5.5 0 1,0 6.5,-1.3"/>
+<path fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width=".95" d="M-2.7,2.4L0,-11.5L2.7,2.4"/>
+<path fill="none" stroke="#111" stroke-linecap="round" stroke-width=".68" d="M-.65,-7.9L1.28,-4.7M.65,-7.9L-1.28,-4.7M-1.28,-4.7H1.28M-1.28,-4.7L1.95,-1.2M1.28,-4.7L-1.95,-1.2M-1.95,-1.2H1.95M-2.5,2.2Q0,1.4 2.5,2.2"/>
+<circle fill="#111" cy="2.1" r=".85"/>
+<path fill="none" stroke="#111" stroke-linecap="round" stroke-width=".95" d="M-3.7,-.3A5.5,3.4 0 1,0 3.7,-.3"/>
 </g>
-<marker id="arr-t" markerHeight="5" markerWidth="6.2" orient="auto" refX="9" refY="4" viewBox="0 0 10 8">
-<path d="M0,1.2L10,4L0,6.8L2.5,4Z" fill="#111"/>
-</marker><style>.jeppesen-chart-contour-label{fill:#8f6d4a;font-size:8px}</style>
-<clipPath id="plan-clip">
-<rect x="39" y="218" width="530" height="388"/>
-</clipPath>
-<marker id="arr-u-lg" viewBox="0 0 14 8" refX="12.5" refY="4" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="8" orient="auto">
-<path fill="#111" d="M0,.8L13.5,4L0,7.2L3.2,4Z"/>
+<marker id="arr-route" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="7" orient="auto" refX="0" refY="0" viewBox="-10 -2.5 10 5">
+<use href="#track-tip"/>
 </marker>
-<marker id="arr-u-md" viewBox="0 0 11 7" refX="9.8" refY="3.5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="7" orient="auto">
-<path fill="#111" d="M0,.7L10.5,3.5L0,6.3L2.6,3.5Z"/>
-</marker>
-<marker id="arr-u-sm" markerHeight="6" markerUnits="userSpaceOnUse" markerWidth="9" orient="auto" refX="8" refY="3" viewBox="0 0 9 6">
-<path d="M0,.6L8.8,3L0,5.4L2.2,3Z" fill="#111"/>
-</marker>
+<g id="sym-vor-hex">
+<rect fill="#fff" height="13" stroke="#111" stroke-width="1.15" width="15" x="-7.5" y="-6.5"/>
+<polygon fill="#fff" points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" stroke="#111" stroke-width="1.15"/>
+<circle fill="#111" r="1.7"/>
+</g>
 <g id="vor-dme-rose">
 <circle fill="none" stroke="#202326" stroke-width="1.15" cx="0" cy="0" r="25"/>
 <g transform="rotate(0)">
@@ -70,289 +80,203 @@
 <g transform="rotate(330)">
 <path fill="none" stroke="#202326" stroke-width="0.98" d="M0 -25v3.6"/>
 </g>
-<path fill="#202326" stroke="none" stroke-width="0" d="M0.00,-17.40 0.45,-17.30 0.89,-17.03 1.31,-16.67 1.71,-16.30 2.10,-15.99 2.50,-15.76 2.89,-15.61 3.30,-15.51 3.70,-15.41 4.10,-15.31 4.50,-15.20 4.90,-15.08 5.30,-14.97 5.72,-14.90 6.17,-14.90 6.67,-14.97 7.20,-15.09 7.74,-15.20 8.26,-15.21 8.70,-15.07 9.04,-14.76 9.29,-14.30 9.47,-13.78 9.63,-13.26 9.82,-12.79 10.04,-12.40 10.31,-12.08 10.61,-11.78 10.91,-11.50 11.21,-11.21 11.50,-10.91 11.78,-10.61 12.08,-10.31 12.40,-10.04 12.79,-9.82 13.26,-9.63 13.78,-9.47 14.30,-9.29 14.76,-9.04 15.07,-8.70 15.21,-8.26 15.20,-7.74 15.09,-7.20 14.97,-6.67 14.90,-6.17 14.90,-5.72 14.97,-5.30 15.08,-4.90 15.20,-4.50 15.31,-4.10 15.41,-3.70 15.51,-3.30 15.61,-2.89 15.76,-2.50 15.99,-2.10 16.30,-1.71 16.67,-1.31 17.03,-0.89 17.30,-0.45 17.40,-0.00 17.30,0.45 17.03,0.89 16.67,1.31 16.30,1.71 15.99,2.10 15.76,2.50 15.61,2.89 15.51,3.30 15.41,3.70 15.31,4.10 15.20,4.50 15.08,4.90 14.97,5.30 14.90,5.72 14.90,6.17 14.97,6.67 15.09,7.20 15.20,7.74 15.21,8.26 15.07,8.70 14.76,9.04 14.30,9.29 13.78,9.47 13.26,9.63 12.79,9.82 12.40,10.04 12.08,10.31 11.78,10.61 11.50,10.91 11.21,11.21 10.91,11.50 10.61,11.78 10.31,12.08 10.04,12.40 9.82,12.79 9.63,13.26 9.47,13.78 9.29,14.30 9.04,14.76 8.70,15.07 8.26,15.21 7.74,15.20 7.20,15.09 6.67,14.97 6.17,14.90 5.72,14.90 5.30,14.97 4.90,15.08 4.50,15.20 4.10,15.31 3.70,15.41 3.30,15.51 2.89,15.61 2.50,15.76 2.10,15.99 1.71,16.30 1.31,16.67 0.89,17.03 0.45,17.30 0.00,17.40 -0.45,17.30 -0.89,17.03 -1.31,16.67 -1.71,16.30 -2.10,15.99 -2.50,15.76 -2.89,15.61 -3.30,15.51 -3.70,15.41 -4.10,15.31 -4.50,15.20 -4.90,15.08 -5.30,14.97 -5.72,14.90 -6.17,14.90 -6.67,14.97 -7.20,15.09 -7.74,15.20 -8.26,15.21 -8.70,15.07 -9.04,14.76 -9.29,14.30 -9.47,13.78 -9.63,13.26 -9.82,12.79 -10.04,12.40 -10.31,12.08 -10.61,11.78 -10.91,11.50 -11.21,11.21 -11.50,10.91 -11.78,10.61 -12.08,10.31 -12.40,10.04 -12.79,9.82 -13.26,9.63 -13.78,9.47 -14.30,9.29 -14.76,9.04 -15.07,8.70 -15.21,8.26 -15.20,7.74 -15.09,7.20 -14.97,6.67 -14.90,6.17 -14.90,5.72 -14.97,5.30 -15.08,4.90 -15.20,4.50 -15.31,4.10 -15.41,3.70 -15.51,3.30 -15.61,2.89 -15.76,2.50 -15.99,2.10 -16.30,1.71 -16.67,1.31 -17.03,0.89 -17.30,0.45 -17.40,0.00 -17.30,-0.45 -17.03,-0.89 -16.67,-1.31 -16.30,-1.71 -15.99,-2.10 -15.76,-2.50 -15.61,-2.89 -15.51,-3.30 -15.41,-3.70 -15.31,-4.10 -15.20,-4.50 -15.08,-4.90 -14.97,-5.30 -14.90,-5.72 -14.90,-6.17 -14.97,-6.67 -15.09,-7.20 -15.20,-7.74 -15.21,-8.26 -15.07,-8.70 -14.76,-9.04 -14.30,-9.29 -13.78,-9.47 -13.26,-9.63 -12.79,-9.82 -12.40,-10.04 -12.08,-10.31 -11.78,-10.61 -11.50,-10.91 -11.21,-11.21 -10.91,-11.50 -10.61,-11.78 -10.31,-12.08 -10.04,-12.40 -9.82,-12.79 -9.63,-13.26 -9.47,-13.78 -9.29,-14.30 -9.04,-14.76 -8.70,-15.07 -8.26,-15.21 -7.74,-15.20 -7.20,-15.09 -6.67,-14.97 -6.17,-14.90 -5.72,-14.90 -5.30,-14.97 -4.90,-15.08 -4.50,-15.20 -4.10,-15.31 -3.70,-15.41 -3.30,-15.51 -2.89,-15.61 -2.50,-15.76 -2.10,-15.99 -1.71,-16.30 -1.31,-16.67 -0.89,-17.03 -0.45,-17.30Z"/>
-<circle fill="white" stroke="none" stroke-width="1.5" cx="0" cy="0" r="13.700000000000001"/>
-<circle fill="white" stroke="#202326" stroke-width="1.15" cx="0" cy="0" r="2.0"/>
+<use href="#sym-vor-hex" transform="scale(1.48)"/>
 </g>
 </defs>
-<rect fill="#fff" width="600" height="1016" class="jeppesen-chart-bg"/>
-<g transform="translate(0,16)">
-<g class="jeppesen-chart-header">
-<g class="jeppesen-chart-airport-id"><text font-weight="600" x="39" y="30" font-size="18.5" letter-spacing=".2" class="t-cond">LEAL/ALC</text><text font-weight="500" x="39" y="46" font-size="13.5" letter-spacing=".3" class="t-cond">ALICANTE-ELCHE</text><text font-weight="700" x="132" y="31" font-size="13.8" letter-spacing=".3">GSPRM</text>
+<rect fill="none" transform="translate(0,0)" class="paper" width="600" height="1016" rx="0"/><text transform="translate(39,46) scale(0.82 1)" class="ink strong" letter-spacing="0.2" font-size="18.5">LEAL/ALC</text><text transform="translate(39,62) scale(0.82 1)" class="ink" letter-spacing="0.3" font-size="13.5">ALICANTE-ELCHE</text><text transform="translate(132,47)" class="ink strong" letter-spacing="0.3" font-size="13.8">GSPRM</text>
+<path fill="none" class="ink" d="M237,29 265,29 257,38.2 251.5,33 243.8,33Z"/>
+<path fill="none" class="paper" d="M244.8,34.6 254,34.6 256.2,37 249,37Z"/><text transform="translate(267,38.2)" class="ink strong" letter-spacing="0.9" font-size="13">JEPPESEN</text><text transform="translate(223,57)" class="ink" letter-spacing="0.2" font-size="10">18 AUG 17</text>
+<path fill="none" class="ink" d="M279,42 308,42 310.82,42.41 313.41,43.59 315.56,45.45 317.1,47.85 317.9,50.58 317.9,53.42 317.1,56.15 315.56,58.55 313.41,60.41 310.82,61.59 308,62 279,62Z"/>
+<path fill="none" class="paper" d="M291.5,43.2 308,43.2 310.72,43.63 313.17,44.88 315.12,46.83 316.37,49.28 316.8,52 316.37,54.72 315.12,57.17 313.17,59.12 310.72,60.37 308,60.8 291.5,60.8 288.78,60.37 286.33,59.12 284.38,57.17 283.13,54.72 282.7,52 283.13,49.28 284.38,46.83 286.33,44.88 288.78,43.63 291.5,43.2Z"/><text transform="translate(300.2,56.6) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="13.5">13-4</text><text transform="translate(569,43) scale(0.82 1)" class="ink strong" text-anchor="end" letter-spacing="0.2" font-size="17.5">ALICANTE, SPAIN</text><text transform="translate(569,60) scale(0.82 1)" class="ink strong" text-anchor="end" letter-spacing="0.15" font-size="18.2">VOR Y Rwy 28</text>
+<rect fill="none" transform="translate(39,66)" class="ink-edge" style="stroke-width:1.8" width="530" height="876" rx="0"/><text transform="translate(34.5,131) rotate(-90)" class="ink strong" text-anchor="middle" letter-spacing="0.4" font-size="8.2">BRIEFING STRIP™</text><text transform="translate(33.5,913) rotate(-90)" class="ink strong" text-anchor="middle" letter-spacing="0.7" font-size="10.2">PANS OPS</text><text transform="translate(21,981)" class="ink italic" font-size="8.5">Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE.</text><text transform="translate(21,993)" class="ink italic" font-size="8.5">© Jeppesen Sanderson, Inc. 2020</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.1" d="M39,100 474,100M39,144 474,144M39,188 569,188M474,66 474,188M148,66 148,100M256,66 256,100M365,66 365,100M121,100 121,144M208,100 208,144M295,100 295,144M382,100 382,144"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M39,218 569,218"/><text transform="translate(93.5,79)" class="ink" text-anchor="middle" font-size="9.5">ATIS</text><text transform="translate(93.5,95.5)" class="ink" text-anchor="middle" font-size="14.5">120.075</text><text transform="translate(202,79) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="8.6">VALENCIA Control (APP)</text><text transform="translate(202,95.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14.2">120.4  118.8</text><text transform="translate(310.5,79) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.2">ALICANTE Tower</text><text transform="translate(310.5,95.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14.5">118.150</text><text transform="translate(419.5,79)" class="ink" text-anchor="middle" font-size="9.5">Ground</text><text transform="translate(419.5,95.5)" class="ink" text-anchor="middle" font-size="14.5">130.650</text><text transform="translate(80,113)" class="ink strong" text-anchor="middle" font-size="10.2">VOR</text><text transform="translate(80,124.5)" class="ink strong" text-anchor="middle" font-size="10.5">ALT</text><text transform="translate(80,140)" class="ink strong" text-anchor="middle" font-size="14.8">113.8</text><text transform="translate(164.5,113)" class="ink strong" text-anchor="middle" font-size="10.2">Final</text><text transform="translate(164.5,124.5)" class="ink strong" text-anchor="middle" font-size="10.2">Apch Crs</text><text transform="translate(164.5,140)" class="ink strong" text-anchor="middle" font-size="14.8">260°</text><text transform="translate(251.5,118.5)" class="ink strong" text-anchor="middle" font-size="10.2">Minimum Alt</text><text transform="translate(251.5,132)" class="ink strong" text-anchor="middle" font-size="10.8">No FAF</text><text transform="translate(338.5,116)" class="ink strong" text-anchor="middle" font-size="10.2">MDA(H)</text><text transform="translate(338.5,128)" class="ink strong" text-anchor="middle" font-size="10.2">Refer to</text><text transform="translate(338.5,139)" class="ink strong" text-anchor="middle" font-size="10.2">Minimums</text><text transform="translate(462,118)" class="ink strong" text-anchor="end" font-size="10.8">Apt Elev 142′</text><text transform="translate(462,135)" class="ink strong" text-anchor="end" font-size="10.8">RWY 44′</text><text transform="translate(48,162) scale(0.82 1)" class="ink strong" font-size="10.5">MISSED APCH: Turn LEFT (MAX 220 KT) onto 080° climbing to</text><text transform="translate(48,180) scale(0.82 1)" class="ink strong" font-size="14.5">4000′, then return to holding climbing to 4500′.</text>
+<ellipse fill="none" transform="translate(521.5,125)" class="paper ink-edge" style="stroke-width:1.35" rx="42.5" ry="42.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M517.8,82.7 518.4,89.1"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" marker-end="url(#arr-bearing)" d="M519.8,106.1 521,119.8"/><text transform="translate(519.1,97.6) rotate(85) scale(0.82 1)" class="ink strong center" text-anchor="middle" font-size="7">175°</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M560,107 554.6,109.6"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" marker-end="url(#arr-bearing)" d="M539.2,116.8 526.2,122.8"/><text transform="translate(546.9,113.2) rotate(-25) scale(0.82 1)" class="ink strong center" text-anchor="middle" font-size="7">245°</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M525.2,167.3 524.9,163.4"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" marker-end="url(#arr-bearing)" d="M523.4,146.4 522,130.2"/><text transform="translate(524.1,154.9) rotate(85) scale(0.82 1)" class="ink strong center" text-anchor="middle" font-size="7">355°</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M484.7,146.2 489.5,143.5"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" marker-end="url(#arr-bearing)" d="M504.2,135 517,127.6"/><text transform="translate(496.8,139.2) rotate(-30) scale(0.82 1)" class="ink strong center" text-anchor="middle" font-size="7">060°</text><text transform="translate(538,105.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.1">6900′</text><text transform="translate(542.5,137.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.1">3000′</text><text transform="translate(504,153.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.1">3500′</text><text transform="translate(501,117) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.1">5900′</text><text transform="translate(521.5,180.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="8.3">MSA ALT VOR</text><text transform="translate(43,200.5)" class="ink strong" font-size="10.2">Alt Set: hPa</text><text transform="translate(168,200.5)" class="ink strong" font-size="10.2">Rwy Elev: 2 hPa</text><text transform="translate(316,200.5)" class="ink strong" font-size="10.2">Trans level: By ATC</text><text transform="translate(564,200.5)" class="ink strong" text-anchor="end" font-size="10.2">Trans alt: 6000′</text><text transform="translate(43,213.5)" class="ink strong" font-size="10.5">Final approach track offset 20° from runway centerline.</text>
+<path fill="none" class="ink-edge" style="stroke-width:1" d="M32.5,274 39,274M32.5,391 39,391M32.5,508 39,508M34.5,531.4 39,531.4M34.5,554.8 39,554.8M34.5,578.2 39,578.2M34.5,601.6 39,601.6M32.5,625 39,625"/><text transform="translate(33.5,266) rotate(-90)" class="ink strong" text-anchor="middle" font-size="8.2">10</text><text transform="translate(33.5,384) rotate(-90)" class="ink strong" text-anchor="middle" font-size="8.2">5</text><text transform="translate(33.5,501) rotate(-90)" class="ink strong" text-anchor="middle" font-size="8.2">0</text><text transform="translate(33.5,618) rotate(-90)" class="ink strong" text-anchor="middle" font-size="8.2">5</text><text transform="translate(33.5,656) rotate(-90)" class="ink strong" text-anchor="middle" font-size="8.5">1 in=5 NM</text>
+<path fill="none" clip-path="url(#plan-clip)" class="coast-edge" style="stroke-width:0.58" d="M182.1,606 183.1,603.5 185,596.3 190.5,590 193.2,585.4 193.2,581.8 196.9,576.4 201.5,571.8 201.5,567.3 207.9,556.4 216.1,550.1 224.4,541 229.9,539.2 255.5,536.5 259.2,543.7 260.1,543.7 260.1,539.2 261,537.4 261.9,541 264.7,539.2 265.6,540.1 260.1,545.6 265.6,541.9 266.5,540.1 283,540.1 284.8,541.9 286.7,540.1 296.8,539.2 306.8,534.7 311.4,530.1 315.1,522 318.7,508.4 318.7,503.9 317.8,497.5 314.2,493 314.2,486.7 310.5,479.4M309.6,456.8 305,436.8M304.1,406.9 305.9,393.3 308.7,386.1 308.7,379.7 310.5,374.3 311.4,365.2 315.1,358 318.7,353.5 318.7,350.7 323.3,346.2 333.4,354.4 335.2,352.5 331.6,348 335.2,348 337.1,349.8 338,348.9 340.7,349.8 339.8,345.3 342.6,345.3 345.3,343.5 341.7,340.8 342.6,340.8 342.6,337.1 344.4,337.1 344.4,339.9 346.2,341.7 347.2,341.7 347.2,343.5 340.7,350.7 339.8,354.4 349.9,345.3 349,335.3 350.8,331.7 362.7,325.4 364.6,321.7 377.4,315.4 384.7,309.1 386.6,310 390.2,313.6 395.7,313.6 396.6,319 398.5,320.8 418.6,325.4 429.6,323.6 426.9,320.8 422.3,317.2 421.4,313.6 421.4,300M423.2,269.2 426.9,254.7 431.4,242.9 439.7,242 440.6,239.3 441.5,237.5 440.6,232.9 444.3,222.1 446.1,220.3 448.9,221.2 452.5,219.3 451.7,218"/>
+<path fill="none" clip-path="url(#plan-clip)" class="coast-edge" style="stroke-width:0.58" d="M227.1,522.9 228,522.9 235.4,522 239.9,523.8 241.8,526.5 248.2,526.5 250,523.8 252.8,527.4 255.5,528.3 253.7,530.1 249.1,528.3 243.6,528.3 228,535.6 226.2,532.9 222.5,534.7 221.6,539.2 223.5,536.5 224.4,536.5 221.6,541 218.9,540.1 218.9,543.7 213.4,545.6 207.9,544.6 201.5,536.5 213.4,526.5 215.2,523.8 214.3,517.5 215.2,515.7 223.5,513.8 226.2,513.8 228,515.7 227.1,522.9"/>
+<path fill="none" clip-path="url(#plan-clip)" class="coast-edge" style="stroke-width:0.58" d="M49.4,536.5 48.4,537.4 53,540.1 61.3,550.1 59.4,554.6 65.9,558.2 68.6,563.7 68.6,567.3 64,566.4 64,569.1 63.1,570.9 58.5,569.1 48.4,558.2 48.4,555.5 45.7,555.5 44.8,552.8 40.2,549.2 39.3,545.6 39,545.3M39,535.4 40.2,533.8 44.8,532.9 52.1,532.9 49.4,536.5"/>
+<path fill="none" clip-path="url(#plan-clip)" class="contour-edge" style="stroke-width:0.58" d="M236.3,218 235.3,220.3 232.9,224.7 229.6,227.5 225.6,229.6 221.9,230.4 218.6,230.8 216.2,230 210.5,226.3 208.1,225.5 205.6,225.9 198.7,229.6 194.2,231.2 190.2,231.2 185.3,230.4 182.8,229.6 180.4,227.9 178.3,227.5 166.5,230.4 164.9,231.2 163.3,232.8 158.8,239.2 149.9,248.1 146.6,256.2 147,257 151.9,259 155.2,259.4 161.3,258.2 170.2,254.2 177.5,252.2 182.8,251.8 187.3,253.4 190.2,255.4 192.6,257.8 194.6,260.6 196.3,264.3 197.5,271.5 197.1,276 196.3,278.8 194.2,283.6 191.8,287.3 187.7,291.3 182,295.4 177.5,301 174.3,304.2 170.2,306.2 164.1,308.3 158.8,310.7 150.7,312.7 147.4,313.9 146.2,314.7 144.2,319.2 143.4,323.6 143.4,326.8 146.6,342.2 146.6,345.8 145.8,349 144.2,352.7 142.5,354.7 138.1,356.7 128.7,365.6 123.8,368.8 121.4,370.8 119.3,376.1 117.7,377.7 113.6,377.7 103.5,373.7 97.4,368.8 95.3,364.8 92.5,355.5 92.5,352.3 93.3,349.8 94.1,348.6 98.2,344.2 101.4,342.6 112,340.6 115.3,338.9 116.9,336.9 119.8,329.3 121.8,318 123,313.5 125.4,308.7 129.9,303.4 131.1,301 131.1,296.6 129.1,285.7 129.5,280.8 130.7,274.8 132.8,271.5 142.9,260.6 144.2,258.2 143.4,257.4 140.9,256.6 127.1,255.4 118.5,253.4 116.1,253.4 113.6,253.8 105.1,257.4 102.7,257.8 96.6,256.2 94.1,256.6 92.9,257.4 90,261 87.2,263.5 83.5,265.1 79.9,265.9 76.2,265.1 70.9,263.5 68.1,261.8 62.4,257.4 59.5,256.6 44.5,257.8 40.8,257.8M39,339.6 40,338.9 45.3,338.1 53.4,338.1 58.7,336.9 66.4,334.5 69.3,334.9 70.9,335.7 73.8,338.1 75.4,342.2 73.8,347.8 70.1,351.5 65.6,355.5 66,356.7 73.4,361.1 79.1,368 81.1,371.2 82.3,374.5 82.7,378.1 81.9,380.1 79.9,383.3 75.4,384.6 71.7,384.6 60.7,381.7 58.7,381.7 57.1,382.9 55.5,385.4 54.2,398.7 53,403.1 47.7,415.2 44.5,425.3 43.2,427.7 40.8,429.8 39,430.3"/>
+<path fill="none" clip-path="url(#plan-clip)" class="contour-edge" style="stroke-width:0.58" d="M97.2,218 95.3,218.7 90.9,219.9 87.6,219.9 77,218.3 76.3,218"/>
+<path fill="none" clip-path="url(#plan-clip)" class="contour-edge" style="stroke-width:0.58" d="M229.2,298.2 227.2,299 224.3,299 219.9,299 217,298.2 215.4,297 214.2,295.8 212.9,293.7 212.5,291.7 212.5,288.5 213.3,283.2 214.2,280 215.4,278 217,276 219.9,274 224.3,271.5 226.8,271.1 229.2,271.5 230.8,272.3 232.1,273.6 233.7,276.4 235.3,282 235.3,287.3 234.1,291.7 232.5,295.4 230.8,297 229.2,298.2"/>
+<path fill="none" clip-path="url(#plan-clip)" class="contour-edge" style="stroke-width:0.58" d="M234.5,333.3 231.3,334.1 227.6,333.7 225.1,332.1 223.1,329.7 221.9,326.8 221.9,322.4 222.7,319.6 224.3,315.9 230,309.9 234.5,306.7 236.9,305.8 239,305.5M239,331.9 238.2,332.5 234.5,333.3"/>
+<path fill="none" clip-path="url(#plan-clip)" class="contour-edge" style="stroke-width:0.58" d="M239,305 243.4,304.4 247.2,304.2 249.7,304.7 251.3,305.8 252.4,306.9 253.2,309 253.7,312.3 252.9,316.9 251.3,320.4 248,324.7 241,330.4 239,331.5"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(122,382) rotate(-14)" class="contour strong" font-size="8">1000</text>
 </g>
-<g class="jeppesen-chart-logo" transform="translate(237,13)">
-<path fill="#111" d="M0,0H28L20,9.2L14.5,4H6.8Z"/>
-<path fill="#fff" d="M7.8,5.6H17L19.2,8H12Z"/><text font-weight="800" x="30" y="9.2" font-size="13" letter-spacing=".9">JEPPESEN</text>
-</g><text font-weight="500" x="223" y="41" font-size="10" letter-spacing=".2" class="jeppesen-chart-date">18 AUG 17</text>
-<g class="jeppesen-chart-index-badge" transform="translate(279,26)">
-<path fill="#111" d="M0,0H29A10,10 0 0,1 29,20H0Z"/>
-<path fill="#fff" d="M12.5,1.2H29A8.8,8.8 0 0,1 29,18.8H12.5A8.8,8.8 0 0,1 12.5,1.2Z"/><text font-weight="700" text-anchor="middle" x="21.2" y="14.6" font-size="13.5" class="t-cond">13-4</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(184,297) rotate(-48)" class="contour strong" font-size="8">1000</text>
 </g>
-<g text-anchor="end" class="jeppesen-chart-title"><text font-weight="700" x="569" y="27" font-size="17.5" letter-spacing=".2" class="t-cond">ALICANTE, SPAIN</text><text font-weight="600" x="569" y="44" font-size="18.2" letter-spacing=".15" class="t-cond">VOR Y Rwy 28</text>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-frame">
-<rect fill="none" stroke="#111" stroke-width="1.8" x="39" y="66" width="530" height="876"/><text font-weight="700" text-anchor="middle" x="34.5" y="131" font-size="8.2" transform="rotate(-90 34.5 131)" letter-spacing=".4">BRIEFING STRIP™</text><text font-weight="700" text-anchor="middle" x="33.5" y="913" font-size="10.2" transform="rotate(-90 33.5 913)" letter-spacing=".7">PANS OPS</text>
-</g>
-<g class="jeppesen-chart-briefing-strip">
-<path fill="none" stroke="#111" stroke-width="1.1" d="M39,100H474M39,144H474M39,188H569M474,66V188M148,66V100M256,66V100M365,66V100M121,100V144M208,100V144M295,100V144M382,100V144"/>
-<line stroke="#111" stroke-width="1.8" x1="39" y1="218" x2="569" y2="218"/>
-<g text-anchor="middle" class="jeppesen-chart-comm-row">
-<g class="jeppesen-chart-comm-box" data-service="ATIS"><text font-weight="600" x="93.5" y="79" font-size="9.5">ATIS</text><text font-weight="700" x="93.5" y="95.5" font-size="14.5" class="t-cond">120.075</text>
-</g>
-<g class="jeppesen-chart-comm-box" data-service="Approach"><text font-weight="600" x="202" y="79" font-size="8.6" class="t-cond">VALENCIA Control (APP)</text><text font-weight="700" x="202" y="95.5" font-size="14.2" class="t-cond">120.4  118.8</text>
-</g>
-<g class="jeppesen-chart-comm-box" data-service="Tower"><text font-weight="600" x="310.5" y="79" font-size="9.2" class="t-cond">ALICANTE Tower</text><text font-weight="700" x="310.5" y="95.5" font-size="14.5" class="t-cond">118.150</text>
-</g>
-<g class="jeppesen-chart-comm-box" data-service="Ground"><text font-weight="600" x="419.5" y="79" font-size="9.5">Ground</text><text font-weight="700" x="419.5" y="95.5" font-size="14.5" class="t-cond">130.650</text>
-</g>
-</g>
-<g text-anchor="middle" class="jeppesen-chart-briefing-params">
-<g class="jeppesen-chart-briefing-cell" data-param="VOR"><text font-weight="600" x="80" y="113" font-size="10.2">VOR</text><text font-weight="700" x="80" y="124.5" font-size="10.5">ALT</text><text font-weight="700" x="80" y="140" font-size="14.8">113.8</text>
-</g>
-<g class="jeppesen-chart-briefing-cell" data-param="FinalApchCrs"><text font-weight="600" x="164.5" y="113" font-size="10.2">Final</text><text font-weight="600" x="164.5" y="124.5" font-size="10.2">Apch Crs</text><text font-weight="700" x="164.5" y="140" font-size="14.8">260°</text>
-</g>
-<g class="jeppesen-chart-briefing-cell" data-param="MinimumAlt"><text font-weight="600" x="251.5" y="118.5" font-size="10.2">Minimum Alt</text><text font-weight="600" x="251.5" y="132" font-size="10.8">No FAF</text>
-</g>
-<g class="jeppesen-chart-briefing-cell" data-param="MDA"><text font-weight="600" x="338.5" y="116" font-size="10.2">MDA(H)</text><text font-weight="600" x="338.5" y="128" font-size="10.2">Refer to</text><text font-weight="600" x="338.5" y="139" font-size="10.2">Minimums</text>
-</g>
-<g class="jeppesen-chart-briefing-cell" data-param="Elevation"><text font-weight="600" text-anchor="end" x="462" y="118" font-size="10.8">Apt Elev 142′</text><text font-weight="600" text-anchor="end" x="462" y="135" font-size="10.8">RWY 44′</text>
-</g>
-</g>
-<g class="jeppesen-chart-missed-apch-text"><text font-weight="700" x="48" y="162" font-size="10.5" class="t-cond">MISSED APCH: <tspan font-weight="600" font-size="14.5">Turn LEFT (MAX 220 KT) onto 080° climbing to</tspan></text><text font-weight="600" x="48" y="180" font-size="14.5" class="t-cond">4000′, then return to holding climbing to 4500′.</text>
-</g>
-<g class="jeppesen-chart-msa" data-center="ALT VOR">
-<circle fill="#fff" stroke="#111" stroke-width="1.35" cx="521.5" cy="125" r="42.5"/>
-<line stroke="#111" stroke-width="1.05" x1="517.8" y1="82.7" x2="518.4" y2="89.1"/>
-<line stroke="#111" stroke-width="1.05" x1="519.8" y1="106.1" x2="521" y2="119.8" marker-end="url(#arr-t)"/><text dominant-baseline="central" font-weight="600" text-anchor="middle" x="519.1" y="97.6" font-size="7.0" transform="rotate(85 519.1 97.6)" class="t-cond">175°</text>
-<line stroke="#111" stroke-width="1.05" x1="560" y1="107" x2="554.6" y2="109.6"/>
-<line stroke="#111" stroke-width="1.05" x1="539.2" y1="116.8" x2="526.2" y2="122.8" marker-end="url(#arr-t)"/><text dominant-baseline="central" font-weight="600" text-anchor="middle" x="546.9" y="113.2" font-size="7.0" transform="rotate(-25 546.9 113.2)" class="t-cond">245°</text>
-<line stroke="#111" stroke-width="1.05" x1="525.2" y1="167.3" x2="524.9" y2="163.4"/>
-<line stroke="#111" stroke-width="1.05" x1="523.4" y1="146.4" x2="522" y2="130.2" marker-end="url(#arr-t)"/><text dominant-baseline="central" font-weight="600" text-anchor="middle" x="524.1" y="154.9" font-size="7.0" transform="rotate(85 524.1 154.9)" class="t-cond">355°</text>
-<line stroke="#111" stroke-width="1.05" x1="484.7" y1="146.2" x2="489.5" y2="143.5"/>
-<line stroke="#111" stroke-width="1.05" x1="504.2" y1="135" x2="517" y2="127.6" marker-end="url(#arr-t)"/><text dominant-baseline="central" font-weight="600" text-anchor="middle" x="496.8" y="139.2" font-size="7.0" transform="rotate(-30 496.8 139.2)" class="t-cond">060°</text><text font-weight="700" text-anchor="middle" x="538" y="105.5" font-size="9.1" class="t-cond jeppesen-chart-msa-altitude">6900′</text><text font-weight="700" text-anchor="middle" x="542.5" y="137.5" font-size="9.1" class="t-cond jeppesen-chart-msa-altitude">3000′</text><text font-weight="700" text-anchor="middle" x="504" y="153.5" font-size="9.1" class="t-cond jeppesen-chart-msa-altitude">3500′</text><text font-weight="700" text-anchor="middle" x="501" y="117" font-size="9.1" class="t-cond jeppesen-chart-msa-altitude">5900′</text><text font-weight="700" text-anchor="middle" x="521.5" y="180.5" font-size="8.3" class="t-cond">MSA ALT VOR</text>
-</g>
-<g class="jeppesen-chart-notes-bar"><text font-weight="600" x="43" y="200.5" font-size="10.2">Alt Set: hPa</text><text font-weight="600" x="168" y="200.5" font-size="10.2">Rwy Elev: 2 hPa</text><text font-weight="600" x="316" y="200.5" font-size="10.2">Trans level: By ATC</text><text font-weight="600" text-anchor="end" x="564" y="200.5" font-size="10.2">Trans alt: 6000′</text><text font-weight="600" x="43" y="213.5" font-size="10.5">Final approach track offset 20° from runway centerline.</text>
-</g>
-</g>
-<g class="jeppesen-chart-plan-view">
-<g text-anchor="middle" class="jeppesen-chart-scale-bar">
-<path fill="none" stroke="#111" stroke-width="1" d="M32.5,274H39M32.5,391H39M32.5,508H39M34.5,531.4H39M34.5,554.8H39M34.5,578.2H39M34.5,601.6H39M32.5,625H39" class="jeppesen-chart-scale-ticks"/><text font-weight="600" x="33.5" y="266" font-size="8.2" transform="rotate(-90 33.5 266)">10</text><text font-weight="600" x="33.5" y="384" font-size="8.2" transform="rotate(-90 33.5 384)">5</text><text font-weight="600" x="33.5" y="501" font-size="8.2" transform="rotate(-90 33.5 501)">0</text><text font-weight="600" x="33.5" y="618" font-size="8.2" transform="rotate(-90 33.5 618)">5</text><text font-weight="600" x="33.5" y="656" font-size="8.5" transform="rotate(-90 33.5 656)">1 in=5 NM</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(84,235) rotate(-20)" class="ink strong" font-size="9.6">2000</text>
 </g>
 <g clip-path="url(#plan-clip)">
-<g class="jeppesen-chart-terrain">
-<g fill="none" stroke="#9bb9c3" stroke-linecap="round" stroke-linejoin="round" stroke-width=".58">
-<path d="M182.1,606 183.1,603.5 185,596.3 190.5,590 193.2,585.4 193.2,581.8 196.9,576.4 201.5,571.8 201.5,567.3 207.9,556.4 216.1,550.1 224.4,541 229.9,539.2 255.5,536.5 259.2,543.7 260.1,543.7 260.1,539.2 261,537.4 261.9,541 264.7,539.2 265.6,540.1 260.1,545.6 265.6,541.9 266.5,540.1 283,540.1 284.8,541.9 286.7,540.1 296.8,539.2 306.8,534.7 311.4,530.1 315.1,522 318.7,508.4 318.7,503.9 317.8,497.5 314.2,493 314.2,486.7 310.5,479.4M309.6,456.8L305,436.8M304.1,406.9 305.9,393.3 308.7,386.1 308.7,379.7 310.5,374.3 311.4,365.2 315.1,358 318.7,353.5 318.7,350.7 323.3,346.2 333.4,354.4 335.2,352.5 331.6,348 335.2,348 337.1,349.8 338,348.9 340.7,349.8 339.8,345.3 342.6,345.3 345.3,343.5 341.7,340.8 342.6,340.8 342.6,337.1 344.4,337.1 344.4,339.9 346.2,341.7 347.2,341.7 347.2,343.5 340.7,350.7 339.8,354.4 349.9,345.3 349,335.3 350.8,331.7 362.7,325.4 364.6,321.7 377.4,315.4 384.7,309.1 386.6,310 390.2,313.6 395.7,313.6 396.6,319 398.5,320.8 418.6,325.4 429.6,323.6 426.9,320.8 422.3,317.2 421.4,313.6 421.4,300M423.2,269.2 426.9,254.7 431.4,242.9 439.7,242 440.6,239.3 441.5,237.5 440.6,232.9 444.3,222.1 446.1,220.3 448.9,221.2 452.5,219.3 451.7,218"/>
-<path d="M227.1,522.9L228,522.9 235.4,522 239.9,523.8 241.8,526.5 248.2,526.5 250,523.8 252.8,527.4 255.5,528.3 253.7,530.1 249.1,528.3 243.6,528.3 228,535.6 226.2,532.9 222.5,534.7 221.6,539.2 223.5,536.5 224.4,536.5 221.6,541 218.9,540.1 218.9,543.7 213.4,545.6 207.9,544.6 201.5,536.5 213.4,526.5 215.2,523.8 214.3,517.5 215.2,515.7 223.5,513.8 226.2,513.8 228,515.7 227.1,522.9"/>
-<path d="M49.4,536.5 48.4,537.4 53,540.1 61.3,550.1 59.4,554.6 65.9,558.2 68.6,563.7 68.6,567.3 64,566.4 64,569.1 63.1,570.9 58.5,569.1 48.4,558.2 48.4,555.5 45.7,555.5 44.8,552.8 40.2,549.2 39.3,545.6 39,545.3M39,535.4 40.2,533.8 44.8,532.9 52.1,532.9 49.4,536.5"/>
+<path d="M-5 -12Q0 -7 5 -12L3.6 -2.5L7 -3Q2 5 0 14Q-2 5 -7 -3L-3.6 -2.5Z" fill="#111" stroke="none" transform="translate(96.46,242.2) rotate(165) scale(0.68)"/>
 </g>
-<g fill="none" stroke="#bb9878" stroke-linecap="round" stroke-linejoin="round" stroke-width=".58">
-<path d="M236.3,218 235.3,220.3 232.9,224.7 229.6,227.5 225.6,229.6 221.9,230.4 218.6,230.8 216.2,230 210.5,226.3 208.1,225.5 205.6,225.9 198.7,229.6 194.2,231.2 190.2,231.2 185.3,230.4 182.8,229.6 180.4,227.9 178.3,227.5 166.5,230.4 164.9,231.2 163.3,232.8 158.8,239.2 149.9,248.1 146.6,256.2 147,257 151.9,259 155.2,259.4 161.3,258.2 170.2,254.2 177.5,252.2 182.8,251.8 187.3,253.4 190.2,255.4 192.6,257.8 194.6,260.6 196.3,264.3 197.5,271.5 197.1,276 196.3,278.8 194.2,283.6 191.8,287.3 187.7,291.3 182,295.4 177.5,301 174.3,304.2 170.2,306.2 164.1,308.3 158.8,310.7 150.7,312.7 147.4,313.9 146.2,314.7 144.2,319.2 143.4,323.6 143.4,326.8 146.6,342.2 146.6,345.8 145.8,349 144.2,352.7 142.5,354.7 138.1,356.7 128.7,365.6 123.8,368.8 121.4,370.8 119.3,376.1 117.7,377.7 113.6,377.7 103.5,373.7 97.4,368.8 95.3,364.8 92.5,355.5 92.5,352.3 93.3,349.8 94.1,348.6 98.2,344.2 101.4,342.6 112,340.6 115.3,338.9 116.9,336.9 119.8,329.3 121.8,318 123,313.5 125.4,308.7 129.9,303.4 131.1,301 131.1,296.6 129.1,285.7 129.5,280.8 130.7,274.8 132.8,271.5 142.9,260.6 144.2,258.2 143.4,257.4 140.9,256.6 127.1,255.4 118.5,253.4 116.1,253.4 113.6,253.8 105.1,257.4 102.7,257.8 96.6,256.2 94.1,256.6 92.9,257.4 90,261 87.2,263.5 83.5,265.1 79.9,265.9 76.2,265.1 70.9,263.5 68.1,261.8 62.4,257.4 59.5,256.6 44.5,257.8 40.8,257.8M39,339.6 40,338.9 45.3,338.1 53.4,338.1 58.7,336.9 66.4,334.5 69.3,334.9 70.9,335.7 73.8,338.1 75.4,342.2 73.8,347.8 70.1,351.5 65.6,355.5 66,356.7 73.4,361.1 79.1,368 81.1,371.2 82.3,374.5 82.7,378.1 81.9,380.1 79.9,383.3 75.4,384.6 71.7,384.6 60.7,381.7 58.7,381.7 57.1,382.9 55.5,385.4 54.2,398.7 53,403.1 47.7,415.2 44.5,425.3 43.2,427.7 40.8,429.8 39,430.3"/>
-<path d="M97.2,218L95.3,218.7 90.9,219.9 87.6,219.9 77,218.3 76.3,218"/>
-<path d="M229.2,298.2L227.2,299 224.3,299 219.9,299 217,298.2 215.4,297 214.2,295.8 212.9,293.7 212.5,291.7 212.5,288.5 213.3,283.2 214.2,280 215.4,278 217,276 219.9,274 224.3,271.5 226.8,271.1 229.2,271.5 230.8,272.3 232.1,273.6 233.7,276.4 235.3,282 235.3,287.3 234.1,291.7 232.5,295.4 230.8,297 229.2,298.2"/>
-<path d="M234.5,333.3 231.3,334.1 227.6,333.7 225.1,332.1 223.1,329.7 221.9,326.8 221.9,322.4 222.7,319.6 224.3,315.9 230,309.9 234.5,306.7 236.9,305.8 239,305.5M239,331.9L238.2,332.5 234.5,333.3"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1" d="M79,218 79,239 185,239 185,218"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(131,233.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.5">LE(D)-66</text>
 </g>
-<g fill="none" stroke="#bb9878" stroke-linecap="round" stroke-linejoin="round" stroke-width=".58">
-<path d="M239,305L243.4,304.4 247.2,304.2 249.7,304.7 251.3,305.8 252.4,306.9 253.2,309 253.7,312.3 252.9,316.9 251.3,320.4 248,324.7 241,330.4 239,331.5"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1" d="M150,218 150,223.5M326,218 326,223.5M502,218 502,223.5M39,349 44.5,349M39,571 44.5,571M563.5,349 569,349M563.5,571 569,571M150,600.5 150,606M326,600.5 326,606M502,600.5 502,606"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(46.5,352)" class="ink strong" font-size="8.2">38-20</text>
 </g>
-<g fill="#8f6d4a" font-weight="600" class="jeppesen-chart-contour-label" font-size="8"><text x="122" y="382" transform="rotate(-14 122 382)">1000</text><text x="184" y="297" transform="rotate(-48 184 297)">1000</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(46.5,574)" class="ink strong" font-size="8.2">38-10</text>
 </g>
-<g class="jeppesen-chart-highest-elevation"><text fill="#111" font-weight="700" x="84" y="235" font-size="9.6" transform="rotate(-20 84 235)">2000</text>
-<polygon fill="#111" points="94,232 104,244.5 100,244 101.8,249.5 97,248.2 93.8,250.2 94.8,244.5 91.5,245.2"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(150,598)" class="ink strong" text-anchor="middle" font-size="8.2">00-40</text>
 </g>
+<g clip-path="url(#plan-clip)"><text transform="translate(326,598)" class="ink strong" text-anchor="middle" font-size="8.2">00-30</text>
 </g>
-<g class="jeppesen-chart-airspace" data-airspace="LE(D)-66">
-<polyline fill="none" stroke="#111" stroke-width="1" points="79,218 79,239 185,239 185,218"/><text font-weight="600" text-anchor="middle" x="131" y="233.5" font-size="10.5" class="t-cond">LE(D)-66</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(502,598)" class="ink strong" text-anchor="middle" font-size="8.2">00-20</text>
 </g>
-<g font-weight="600" class="jeppesen-chart-graticule" font-size="8.2">
-<path fill="none" stroke="#111" stroke-width="1" d="M150,218V223.5M326,218V223.5M502,218V223.5M39,349H44.5M39,571H44.5M563.5,349H569M563.5,571H569M150,600.5V606M326,600.5V606M502,600.5V606"/><text x="46.5" y="352">38-20</text><text x="46.5" y="574">38-10</text>
-<g text-anchor="middle"><text x="150" y="598">00-40</text><text x="326" y="598">00-30</text><text x="502" y="598">00-20</text>
+<use transform="translate(41,404)" href="#sym-spot"/><text transform="translate(44.5,401.5)" class="ink" text-anchor="middle" font-size="10">1197′</text>
+<use transform="translate(223,283)" href="#sym-spot"/><text transform="translate(226.5,280.5)" class="ink" text-anchor="middle" font-size="10">1290′</text>
+<use transform="translate(231,322)" href="#sym-spot"/><text transform="translate(234.5,320)" class="ink" text-anchor="middle" font-size="10">1463′</text>
+<use transform="translate(250,372)" href="#sym-spot"/><text transform="translate(253.5,370)" class="ink" text-anchor="middle" font-size="10">771′</text>
+<use transform="translate(372,307)" href="#sym-spot"/><text transform="translate(375.5,305)" class="ink" text-anchor="middle" font-size="10">558′</text>
+<g clip-path="url(#plan-clip)">
+<use transform="translate(338,234)" href="#sym-obs-t"/>
 </g>
+<g clip-path="url(#plan-clip)"><text transform="translate(332,235)" class="ink strong" text-anchor="end" font-size="10.2">646′</text>
 </g>
-<g class="jeppesen-chart-spot-elevations">
-<g class="jeppesen-chart-spot-elevation" transform="translate(41,404)">
-<use href="#sym-spot"/><text font-weight="600" x="3.5" y="-2.5" font-size="10">1197′</text>
+<g clip-path="url(#plan-clip)">
+<use transform="translate(318,314)" href="#sym-obs-t"/>
 </g>
-<g class="jeppesen-chart-spot-elevation" transform="translate(223,283)">
-<use href="#sym-spot"/><text font-weight="600" x="3.5" y="-2.5" font-size="10">1290′</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(322,300)" class="ink strong" font-size="10.2">574′</text>
 </g>
-<g class="jeppesen-chart-spot-elevation" transform="translate(231,322)">
-<use href="#sym-spot"/><text font-weight="600" x="3.5" y="-2" font-size="10">1463′</text>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.35" d="M264,445.9 264.65,448.81 264.8,451.79 264.44,454.76 263.58,457.61 262.24,460.28 260.48,462.69 258.33,464.76 255.86,466.43 253.14,467.66 250.25,468.41 247.27,468.66 244.3,468.4 179.5,455.8 176.71,455.01 174.1,453.78 171.72,452.13 169.64,450.12 167.93,447.78 166.62,445.2 165.75,442.44 165.35,439.57 165.43,436.68 165.99,433.84 167,431.13 168.44,428.62 170.28,426.39 172.46,424.49 174.93,422.97 177.61,421.88 180.43,421.24 183.32,421.08 186.2,421.4 233.8,430.7"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.35" marker-end="url(#arr-bearing)" d="M192.1,422.6 204.9,425"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.35" marker-end="url(#arr-bearing)" d="M240.4,467.6 223.7,464.3"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(208.3,418.1) rotate(11) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="12.2">101°</text>
 </g>
-<g class="jeppesen-chart-spot-elevation" transform="translate(250,372)">
-<use href="#sym-spot"/><text font-weight="600" x="3.5" y="-2" font-size="10">771′</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(217.3,439.7) rotate(11) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="12">4500</text>
 </g>
-<g class="jeppesen-chart-spot-elevation" transform="translate(372,307)">
-<use href="#sym-spot"/><text font-weight="600" x="3.5" y="-2" font-size="10">558′</text>
+<g clip-path="url(#plan-clip)"><text transform="translate(205.8,472.6) rotate(11) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="12.2">281°</text>
 </g>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge broken" style="stroke-width:2.3" d="M239,446.8 238.14,449.56 237.67,452.41 237.59,455.3 237.92,458.17 238.63,460.97 239.72,463.65 241.17,466.15 242.95,468.43 245.02,470.44 247.35,472.15 249.89,473.52 252.6,474.53 255.42,475.16 258.3,475.4 352.8,458.7 355.6,457.97 358.24,456.79 360.65,455.19 362.76,453.22 364.52,450.93 365.88,448.37 366.8,445.63 367.26,442.78 367.24,439.88 366.74,437.04 365.79,434.31 364.39,431.77 362.6,429.5 360.46,427.56 358.03,425.99 355.37,424.85 352.56,424.16 349.68,423.94 346.8,424.2 329,427.3"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:2.3" marker-end="url(#arr-route)" d="M329,427.3 322.1,428.6"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(300.8,480.6) rotate(-10) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="12.5">080°</text>
 </g>
-<g class="jeppesen-chart-obstacles">
-<g class="jeppesen-chart-obstacle" transform="translate(338,234)">
-<use href="#sym-obs-t"/><text font-weight="600" text-anchor="end" x="-6" y="1" font-size="10.2">646′</text>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:2.6" d="M268.2,431 411,405.8"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(286.9,441.9) rotate(-10) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="12.2">080°</text>
 </g>
-<g class="jeppesen-chart-obstacle" transform="translate(318,314)">
-<use href="#sym-obs-t"/><text font-weight="600" x="4" y="-14" font-size="10.2">574′</text>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.35" marker-end="url(#arr-bearing)" d="M302.1,436 315.9,433.5"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(424.8,389.1) rotate(-10) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="20.5">260°</text>
 </g>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.5" marker-end="url(#arr-bearing)" d="M400.7,395.9 384.9,398.7"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:2.6" marker-end="url(#arr-route)" d="M411,405.8 471.6,448.2 474.09,449.64 476.79,450.64 479.62,451.14 482.5,451.15 485.34,450.66 488.04,449.68 490.54,448.24 492.75,446.4 494.6,444.2 496.04,441.71 497.04,439.01 497.54,436.18 497.55,433.3 497.06,430.46 496.08,427.76 494.64,425.26 492.8,423.05 490.6,421.2 460.7,400.3 459.55,399.57 458.33,398.97 457.06,398.5 455.72,398.17 454.33,397.98 452.88,397.92 451.37,397.99 449.8,398.2 429.7,402.2"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(445.4,419.5) rotate(35) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="11.5">125°</text>
 </g>
-<g class="jeppesen-chart-holding" data-fix="ALT">
-<path fill="none" stroke="#111" stroke-width="1.35" d="M264,445.9 A17.5,17.5 0 0,1 244.3,468.4 L179.5,455.8 A17.5,17.5 0 0,1 186.2,421.4 L233.8,430.7"/>
-<line stroke="#111" stroke-width="1.35" x1="192.1" y1="422.6" x2="204.9" y2="425" marker-end="url(#arr-u-md)"/>
-<line stroke="#111" stroke-width="1.35" x1="240.4" y1="467.6" x2="223.7" y2="464.3" marker-end="url(#arr-u-md)"/><text font-weight="600" text-anchor="middle" x="208.3" y="418.1" font-size="12.2" transform="rotate(11 208.3 418.1)" class="t-cond">101°</text><text font-weight="600" text-anchor="middle" x="217.3" y="439.7" font-size="12" transform="rotate(11 217.3 439.7)" class="t-cond">4500</text><text font-weight="600" text-anchor="middle" x="205.8" y="472.6" font-size="12.2" transform="rotate(11 205.8 472.6)" class="t-cond">281°</text>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.25" marker-end="url(#arr-bearing)" d="M457.3,427.8 469.2,436.1"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(474.2,423.7) rotate(35) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="11.5">305°</text>
 </g>
-<g class="jeppesen-chart-missed-approach-track">
-<path fill="none" stroke="#111" stroke-dasharray="6,3.2" stroke-width="2.3" d="M239,446.8 A21,21 0 0,0 258.3,475.4 L352.8,458.7 A17.5,17.5 0 0,0 346.8,424.2 L329,427.3"/>
-<line stroke="#111" stroke-width="2.3" x1="329" y1="427.3" x2="322.1" y2="428.6" marker-end="url(#arr-u-lg)"/><text font-weight="700" text-anchor="middle" x="300.8" y="480.6" font-size="12.5" transform="rotate(-10 300.8 480.6)" class="t-cond">080°</text>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.25" marker-end="url(#arr-bearing)" d="M464.1,415.5 453,407.7"/>
+<g clip-path="url(#plan-clip)">
+<rect fill="none" transform="translate(246.64,409.81) rotate(10)" class="paper ink-edge" style="stroke-width:1.35" width="36" height="4.2" rx="0"/>
 </g>
-<g class="jeppesen-chart-route-segment" data-course="260">
-<line stroke="#111" stroke-linecap="round" stroke-width="2.6" x1="268.2" y1="431" x2="411" y2="405.8"/><text font-weight="600" text-anchor="middle" x="286.9" y="441.9" font-size="12.2" transform="rotate(-10 286.9 441.9)" class="t-cond">080°</text>
-<line stroke="#111" stroke-width="1.35" x1="302.1" y1="436" x2="315.9" y2="433.5" marker-end="url(#arr-u-sm)"/><text font-weight="700" text-anchor="middle" x="424.8" y="389.1" font-size="20.5" transform="rotate(-10 424.8 389.1)" class="t-cond">260°</text>
-<line stroke="#111" stroke-width="1.5" x1="400.7" y1="395.9" x2="384.9" y2="398.7" marker-end="url(#arr-u-md)"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink" d="M204,365 243,418 209.5,365Z"/>
+<g clip-path="url(#plan-clip)">
+<use transform="translate(251,434) scale(0.7)" href="#vor-dme-rose"/>
 </g>
-<g class="jeppesen-chart-reversal" data-type="procedure-turn">
-<path fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M411,405.8 L471.6,448.2 A16.5,16.5 0 0,0 490.6,421.2 L460.7,400.3 Q456.2,397.1 449.8,398.2 L429.7,402.2" marker-end="url(#arr-u-lg)"/><text font-weight="700" text-anchor="middle" x="445.4" y="419.5" font-size="11.5" transform="rotate(35 445.4 419.5)" class="t-cond">125°</text>
-<line stroke="#111" stroke-width="1.25" x1="457.3" y1="427.8" x2="469.2" y2="436.1" marker-end="url(#arr-u-sm)"/><text font-weight="700" text-anchor="middle" x="474.2" y="423.7" font-size="11.5" transform="rotate(35 474.2 423.7)" class="t-cond">305°</text>
-<line stroke="#111" stroke-width="1.25" x1="464.1" y1="415.5" x2="453" y2="407.7" marker-end="url(#arr-u-sm)"/>
+<g clip-path="url(#plan-clip)">
+<rect fill="none" transform="translate(130,337)" class="paper" width="90" height="28" rx="3"/>
 </g>
-<g class="jeppesen-chart-runway" data-runway="10/28" transform="translate(264,415) rotate(10)">
-<rect fill="#fff" stroke="#111" stroke-width="1.35" x="-18" y="-2.1" width="36" height="4.2"/>
+<path fill="none" clip-path="url(#plan-clip)" class="ink-edge" style="stroke-width:1.8" d="M158,337 133,337 131.85,337.23 130.88,337.88 130.23,338.85 130,340 130,362 130.23,363.15 130.88,364.12 131.85,364.77 133,365 217,365 218.15,364.77 219.12,364.12 219.77,363.15 220,362 220,340 219.77,338.85 219.12,337.88 218.15,337.23 217,337 192,337"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(175,328)" class="ink" text-anchor="middle" font-size="8.5">(IAF)</text>
 </g>
-<polygon fill="#111" points="204,365 243,418 209.5,365" class="jeppesen-chart-leader"/>
-<g class="jeppesen-chart-vor" data-navaid="ALT" transform="translate(251,434)">
-<use href="#vor-dme-rose" transform="scale(0.70)"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(175,340.2)" class="ink strong" text-anchor="middle" font-size="9.2">ALTET</text>
 </g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="ALT">
-<rect fill="#fff" stroke="none" x="130" y="337" width="90" height="28" rx="3"/>
-<path fill="none" stroke="#111" stroke-width="1.8" d="M158,337H133A3,3 0 0,0 130,340V362A3,3 0 0,0 133,365H217A3,3 0 0,0 220,362V340A3,3 0 0,0 217,337H192"/><text text-anchor="middle" x="175" y="328" font-size="8.5">(IAF)</text><text font-weight="600" text-anchor="middle" x="175" y="340.2" font-size="9.2">ALTET</text><text font-weight="700" x="134.5" y="350" font-size="8.5">D</text><text font-weight="700" text-anchor="middle" x="178.5" y="354.5" font-size="12.5">113.8 ALT</text>
-<g fill="#111" stroke="none" class="jeppesen-chart-morse">
-<circle cx="159.8" cy="360.8" r="1"/>
-<rect x="162.5" y="359.9" width="5.3" height="1.7" rx="0.4"/>
-<circle cx="173.2" cy="360.8" r="1"/>
-<rect x="175.8" y="359.9" width="5.3" height="1.7" rx="0.4"/>
-<circle cx="183.8" cy="360.8" r="1"/>
-<circle cx="187.4" cy="360.8" r="1"/>
-<rect x="192.8" y="359.9" width="5.3" height="1.7" rx="0.4"/>
+<g clip-path="url(#plan-clip)"><text transform="translate(134.5,350)" class="ink strong" font-size="8.5">D</text>
 </g>
+<g clip-path="url(#plan-clip)"><text transform="translate(178.5,354.5)" class="ink strong" text-anchor="middle" font-size="12.5">113.8 ALT</text>
 </g>
+<g clip-path="url(#plan-clip)">
+<ellipse fill="none" transform="translate(159.8,360.8)" class="ink" rx="1" ry="1"/>
 </g>
+<g clip-path="url(#plan-clip)">
+<rect fill="none" transform="translate(162.5,359.9)" class="ink" width="5.3" height="1.7" rx="0.4"/>
 </g>
-<g class="jeppesen-chart-profile-view">
-<line stroke="#111" stroke-width="1.8" x1="39" y1="606" x2="569" y2="606"/>
-<g class="jeppesen-chart-profile-ground">
-<line stroke="#111" stroke-width="1" x1="39" y1="730" x2="569" y2="730"/>
-<rect fill="#111" x="148" y="730" width="43" height="4.4" class="jeppesen-chart-profile-runway"/><text font-weight="600" text-anchor="end" x="145" y="727.5" font-size="11">Rwy 44′</text>
+<g clip-path="url(#plan-clip)">
+<ellipse fill="none" transform="translate(173.2,360.8)" class="ink" rx="1" ry="1"/>
 </g>
-<g class="jeppesen-chart-profile-vor-cone" data-navaid="ALT">
-<polygon fill="#111" stroke="#111" stroke-width=".6" points="157.5,626 164.5,626 161,701"/>
-<line stroke="#111" stroke-width="1" x1="161" y1="714" x2="161" y2="730"/><text font-weight="700" text-anchor="middle" x="161" y="621" font-size="14.5">VOR</text><text font-weight="600" text-anchor="end" x="154" y="635" font-size="14.2">4500′</text>
+<g clip-path="url(#plan-clip)">
+<rect fill="none" transform="translate(175.8,359.9)" class="ink" width="5.3" height="1.7" rx="0.4"/>
 </g>
-<g class="jeppesen-chart-profile-reversal">
-<line stroke="#111" stroke-width="2.1" x1="161" y1="626" x2="408" y2="654"/>
-<line stroke="#111" stroke-width="2.2" x1="408" y1="654" x2="453" y2="654"/>
-<g transform="translate(212.9,631.9) rotate(6.5)">
-<rect fill="#fff" x="-17" y="-7.5" width="34" height="13.5"/><text font-weight="600" text-anchor="middle" y="4" font-size="13.5" class="t-cond">080°</text>
+<g clip-path="url(#plan-clip)">
+<ellipse fill="none" transform="translate(183.8,360.8)" class="ink" rx="1" ry="1"/>
 </g>
-<line stroke="#111" stroke-width="2.1" x1="231.4" y1="634" x2="246.2" y2="635.7" marker-end="url(#arr-u-md)"/><text font-weight="600" text-anchor="middle" x="434" y="648" font-size="14.2">1600′</text>
+<g clip-path="url(#plan-clip)">
+<ellipse fill="none" transform="translate(187.4,360.8)" class="ink" rx="1" ry="1"/>
 </g>
-<g class="jeppesen-chart-profile-path">
-<polyline fill="none" stroke="#111" stroke-linejoin="round" stroke-width="2.3" points="408,654 248,708 168,708"/>
-<g transform="translate(340.8,676.7) rotate(-18.6)">
-<rect fill="#fff" x="-20" y="-8.5" width="40" height="14.5"/><text font-weight="700" text-anchor="middle" y="4.2" font-size="15" class="t-cond">260°</text>
+<g clip-path="url(#plan-clip)">
+<rect fill="none" transform="translate(192.8,359.9)" class="ink" width="5.3" height="1.7" rx="0.4"/>
 </g>
-<line stroke="#111" stroke-width="2.3" x1="320" y1="683.7" x2="306.4" y2="688.3" marker-end="url(#arr-u-md)"/>
-</g>
-<g class="jeppesen-chart-map-symbol" data-fix="ALT VOR">
-<rect fill="#fff" x="154" y="700" width="14" height="14"/><text font-weight="800" text-anchor="middle" x="161" y="712.5" font-size="14">M</text>
-<line stroke="#111" stroke-width="1.8" x1="154" y1="707.5" x2="135" y2="696" marker-end="url(#arr-u-md)"/>
-</g>
-<g text-anchor="middle" class="jeppesen-chart-profile-annotation"><text font-weight="600" x="493" y="621" font-size="10.8">Start</text><text font-weight="600" x="493" y="632" font-size="10.8">turn at</text><text font-weight="700" x="493" y="646.5" font-size="11.5" class="t-cond">CAT A &amp; B:</text><text font-weight="700" x="493" y="662" font-size="14.8" class="t-cond">4 Min</text><text font-weight="700" x="493" y="675.5" font-size="11.5" class="t-cond">CAT C &amp; D:</text><text font-weight="700" x="493" y="692" font-size="14.8" class="t-cond">2½ Min</text>
-</g>
-</g>
-<g class="jeppesen-chart-lower-strip">
-<line stroke="#111" stroke-width="1.6" x1="39" y1="739" x2="569" y2="739"/>
-<line stroke="#111" stroke-width="1.8" x1="39" y1="790" x2="569" y2="790"/>
-<g class="jeppesen-chart-descent-table">
-<path fill="none" stroke="#111" stroke-width="1.05" d="M39,752H315M39,765H315M39,778H315M148,739V790M176,739V790M204,739V790M232,739V790M260,739V790M287,739V790M315,739V790"/><text font-weight="600" x="43" y="787.5" font-size="10">MAP at VOR</text>
-</g>
-<g class="jeppesen-chart-lighting-diagram">
-<line stroke="#111" stroke-width="1.4" x1="363" y1="739" x2="363" y2="790"/>
-<line stroke="#111" stroke-width="1.2" x1="419" y1="739" x2="419" y2="790"/><text font-weight="700" text-anchor="middle" x="391" y="748.5" font-size="9.5" class="t-cond">HIALS</text><text font-weight="700" x="365.5" y="767" font-size="8.2" class="t-cond">PAPI</text><text font-weight="700" text-anchor="end" x="416.5" y="767" font-size="8.2" class="t-cond">PAPI</text>
-<g fill="#111" class="jeppesen-chart-approach-lights" transform="translate(359.6667 740.5939) scale(0.6667 0.6604)">
-<rect x="38" y="15" width="18" height="6.3"/>
-<rect x="45.6" y="23.0" width="2.8" height="1.15"/>
-<rect x="45.57" y="25.15" width="2.855" height="1.15"/>
-<rect x="45.55" y="27.3" width="2.9099999999999997" height="1.15"/>
-<rect x="45.52" y="29.45" width="2.965" height="1.15"/>
-<rect x="41.77" y="29.45" width="2.745" height="1.1"/>
-<rect x="49.48" y="29.45" width="2.745" height="1.1"/>
-<rect x="45.49" y="31.6" width="3.02" height="1.15"/>
-<rect x="45.46" y="33.75" width="3.0749999999999997" height="1.15"/>
-<rect x="45.44" y="35.9" width="3.13" height="1.15"/>
-<rect x="45.41" y="38.05" width="3.1849999999999996" height="1.15"/>
-<rect x="41.2" y="38.05" width="3.205" height="1.1"/>
-<rect x="49.59" y="38.05" width="3.205" height="1.1"/>
-<rect x="45.38" y="40.2" width="3.2399999999999998" height="1.15"/>
-<rect x="45.35" y="42.35" width="3.295" height="1.15"/>
-<rect x="45.33" y="44.5" width="3.3499999999999996" height="1.15"/>
-<rect x="45.3" y="46.65" width="3.405" height="1.15"/>
-<rect x="45.27" y="48.8" width="3.46" height="1.15"/>
-<rect x="40.49" y="48.8" width="3.7800000000000002" height="1.1"/>
-<rect x="49.73" y="48.8" width="3.7800000000000002" height="1.1"/>
-<rect x="45.24" y="50.95" width="3.5149999999999997" height="1.15"/>
-<rect x="45.22" y="53.1" width="3.57" height="1.15"/>
-<rect x="45.19" y="55.25" width="3.625" height="1.15"/>
-<rect x="45.16" y="57.4" width="3.6799999999999997" height="1.15"/>
-<rect x="39.92" y="57.4" width="4.24" height="1.1"/>
-<rect x="49.84" y="57.4" width="4.24" height="1.1"/>
-<rect x="45.13" y="59.55" width="3.735" height="1.15"/>
-<rect x="45.1" y="61.7" width="3.79" height="1.15"/>
-<rect x="45.08" y="63.85" width="3.8449999999999998" height="1.15"/>
-<rect x="45.05" y="66.0" width="3.9" height="1.15"/>
-<rect x="45.02" y="68.15" width="3.955" height="1.15"/>
-<rect x="39.21" y="68.15" width="4.8149999999999995" height="1.1"/>
-<rect x="49.98" y="68.15" width="4.8149999999999995" height="1.1"/>
-<rect x="44.99" y="70.3" width="4.01" height="1.15"/>
-<rect x="44.97" y="72.45" width="4.0649999999999995" height="1.15"/>
-</g>
-</g>
-<g text-anchor="middle" class="jeppesen-chart-missed-apch-icons">
-<line stroke="#111" stroke-width="1.2" x1="469" y1="739" x2="469" y2="790"/>
-<line stroke="#111" stroke-width="1.2" x1="519" y1="739" x2="519" y2="790"/><text font-weight="700" x="444" y="758" font-size="14" class="t-cond">080°</text>
-<path fill="none" stroke="#111" stroke-width="1.9" d="M452,786V774A5,5 0 0,0 447,769H436" marker-end="url(#arr-u-md)"/><text font-weight="700" x="441" y="783.5" font-size="9.8">LT</text><text font-weight="700" x="494" y="763.5" font-size="13.5" class="t-cond">220 KT</text><text font-weight="700" x="494" y="775.5" font-size="10.2">MAX</text><text font-weight="700" x="544" y="757.5" font-size="14" class="t-cond">4000′</text>
-<line stroke="#111" stroke-width="2" x1="544" y1="785" x2="544" y2="764" marker-end="url(#arr-u-md)"/>
-</g>
-</g>
-<g class="jeppesen-chart-minimums">
-<rect fill="#111" x="39" y="790" width="54" height="12.5"/><text fill="#fff" font-weight="700" text-anchor="middle" x="66" y="799.5" font-size="9.5" letter-spacing=".4">Standard</text><text font-weight="700" text-anchor="middle" x="208" y="801" font-size="11.2" letter-spacing=".3" class="t-cond">STRAIGHT-IN LANDING RWY 28</text><text font-weight="700" text-anchor="middle" x="472.5" y="801" font-size="11.2" letter-spacing=".3" class="t-cond">CIRCLE-TO-LAND</text>
-<line stroke="#111" stroke-width="1.8" x1="376" y1="790" x2="376" y2="924"/>
-<line stroke="#111" stroke-width="1.5" x1="39" y1="924" x2="569" y2="924"/>
-<path fill="none" stroke="#111" stroke-width="1.05" d="M53,834H376M39,845H376M53,845V924M214,834V899M39,860H53M39,876H569M39,899H569M398,828V924M376,860H569M398,844.5H426M464,844.5H522M544,844.5H569"/>
-<g class="jeppesen-chart-minimums-vor"><text font-weight="600" x="96" y="825.5" font-size="9.2">DA(H) <tspan font-weight="700" font-size="11">AB:</tspan> <tspan font-weight="700" font-size="15">820′</tspan><tspan font-weight="600" font-size="10.8">(776′)</tspan></text><text font-weight="700" x="217" y="817" font-size="10.5">C: <tspan font-weight="700" font-size="14.5">1240′</tspan><tspan font-weight="600" font-size="10.5">(1098′)</tspan></text>
-<g class="jeppesen-chart-footnote-ref" transform="translate(309,808)">
-<rect fill="#111" width="9.5" height="9.5"/><text fill="#fff" font-weight="700" text-anchor="middle" x="4.75" y="7.8" font-size="8.2">1</text>
-</g><text font-weight="700" x="217" y="830.5" font-size="10.5">D: <tspan font-weight="700" font-size="14.5">1370′</tspan><tspan font-weight="600" font-size="10.5">(1228′)</tspan></text>
-<g class="jeppesen-chart-footnote-ref" transform="translate(309,821.5)">
-<rect fill="#111" width="9.5" height="9.5"/><text fill="#fff" font-weight="700" text-anchor="middle" x="4.75" y="7.8" font-size="8.2">1</text>
-</g><text font-weight="600" text-anchor="middle" x="295" y="843" font-size="9.8">ALS out</text>
-<g font-weight="600" text-anchor="middle" font-size="10.8" class="t-cond"><text x="133.5" y="864">CMV 3100m</text><text x="295" y="864">CMV 3800m</text><text x="133.5" y="891">CMV 4500m</text><text x="295" y="891">CMV 5000m</text><text x="214.5" y="915">CMV 5000m</text>
-</g>
-</g>
-<g font-weight="700" text-anchor="middle" class="jeppesen-chart-minimums-categories" font-size="10.5"><text x="46" y="856.5">A</text><text x="46" y="871.5">B</text><text x="46" y="891">C</text><text x="46" y="915">D</text>
-</g>
-<g class="jeppesen-chart-minimums-circling"><text font-weight="600" text-anchor="middle" x="472.5" y="820.5" font-size="11.2" class="t-cond">Not authorized North of airport</text>
-<g font-weight="600" text-anchor="middle" font-size="8.2"><text x="387" y="834.5">Max</text><text x="387" y="842.5">Kts</text><text x="445" y="844.5">MDA(H)</text><text x="533" y="844.5">VIS</text>
-</g>
-<g font-weight="600" text-anchor="middle" font-size="10" class="t-cond"><text x="387" y="856.5">100</text><text x="387" y="871.5">135</text><text x="387" y="891">180</text><text x="387" y="915">205</text>
-</g>
-<g class="t-cond"><text font-weight="700" text-anchor="end" x="444" y="857.5" font-size="13.2">960′</text><text font-weight="600" x="449" y="857" font-size="10">(818′)</text><text font-weight="600" text-anchor="middle" x="533" y="857" font-size="10.5">3800m</text><text font-weight="700" text-anchor="end" x="444" y="872.5" font-size="13.2">1090′</text><text font-weight="600" x="449" y="872" font-size="10">(948′)</text><text font-weight="600" text-anchor="middle" x="533" y="872" font-size="10.5">3800m</text><text font-weight="700" text-anchor="end" x="444" y="891.5" font-size="13.2">1240′</text><text font-weight="600" x="449" y="891" font-size="10">(1098′)</text><text font-weight="600" text-anchor="middle" x="533" y="891" font-size="10.5">5000m</text><text font-weight="700" text-anchor="end" x="444" y="915.5" font-size="13.2">1370′</text><text font-weight="600" x="449" y="915" font-size="10">(1228′)</text><text font-weight="600" text-anchor="middle" x="533" y="915" font-size="10.5">5000m</text>
-</g>
-</g>
-<g class="jeppesen-chart-minimums-footnote">
-<rect fill="#111" x="44" y="928.5" width="9.5" height="9.5"/><text fill="#fff" font-weight="700" text-anchor="middle" x="48.75" y="936.3" font-size="8.2">1</text><text font-weight="600" x="58" y="936.8" font-size="10.5">Height based on airport elevation of 142′.</text>
-</g>
-</g>
-<g font-weight="700" class="jeppesen-chart-footer" font-size="8.8"><text x="39" y="954">NOT FOR NAVIGATIONAL USE.</text><text text-anchor="end" x="569" y="954">© JEPPESEN, 1998, 2016. ALL RIGHTS RESERVED.</text>
-</g>
-<g font-family="Arial,sans-serif" font-style="italic" font-size="8.5"><text x="21" y="981">Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATION USE.</text><text x="21" y="993">© Jeppesen Sanderson, Inc. 2020</text>
-</g>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M39,606 569,606"/>
+<path fill="none" class="ink-edge" style="stroke-width:1" d="M39,730 569,730"/>
+<rect fill="none" transform="translate(148,730)" class="ink" width="43" height="4.4" rx="0"/><text transform="translate(145,727.5)" class="ink strong" text-anchor="end" font-size="11">Rwy 44′</text>
+<path fill="none" class="ink ink-edge" style="stroke-width:0.6" d="M157.5,626 164.5,626 161,701Z"/>
+<path fill="none" class="ink-edge" style="stroke-width:1" d="M161,714 161,730"/><text transform="translate(161,621)" class="ink strong" text-anchor="middle" font-size="14.5">VOR</text><text transform="translate(154,635)" class="ink strong" text-anchor="end" font-size="14.2">4500′</text>
+<path fill="none" class="ink-edge" style="stroke-width:2.1" d="M161,626 408,654"/>
+<path fill="none" class="ink-edge" style="stroke-width:2.2" d="M408,654 453,654"/>
+<rect fill="none" transform="translate(196.86,622.52) rotate(6.5)" class="paper" width="34" height="13.5" rx="0"/><text transform="translate(212.45,635.87) rotate(6.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="13.5">080°</text>
+<path fill="none" class="ink-edge" style="stroke-width:2.1" marker-end="url(#arr-bearing)" d="M231.4,634 246.2,635.7"/><text transform="translate(434,648)" class="ink strong" text-anchor="middle" font-size="14.2">1600′</text>
+<path fill="none" class="ink-edge" style="stroke-width:2.3" d="M408,654 248,708 168,708"/>
+<rect fill="none" transform="translate(319.13,675.02) rotate(-18.6)" class="paper" width="40" height="14.5" rx="0"/><text transform="translate(342.14,680.68) rotate(-18.6) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="15">260°</text>
+<path fill="none" class="ink-edge" style="stroke-width:2.3" marker-end="url(#arr-bearing)" d="M320,683.7 306.4,688.3"/>
+<rect fill="none" transform="translate(154,700)" class="paper" width="14" height="14" rx="0"/><text transform="translate(161,712.5)" class="ink strong" text-anchor="middle" font-size="14">M</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" marker-end="url(#arr-bearing)" d="M154,707.5 135,696"/><text transform="translate(493,621)" class="ink strong" text-anchor="middle" font-size="10.8">Start</text><text transform="translate(493,632)" class="ink strong" text-anchor="middle" font-size="10.8">turn at</text><text transform="translate(493,646.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="11.5">CAT A &amp; B:</text><text transform="translate(493,662) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14.8">4 Min</text><text transform="translate(493,675.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="11.5">CAT C &amp; D:</text><text transform="translate(493,692) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14.8">2½ Min</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.6" d="M39,739 569,739"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M39,790 569,790"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M39,752 315,752M39,765 315,765M39,778 315,778M148,739 148,790M176,739 176,790M204,739 204,790M232,739 232,790M260,739 260,790M287,739 287,790M315,739 315,790"/><text transform="translate(43,787.5)" class="ink strong" font-size="10">MAP at VOR</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.4" d="M363,739 363,790"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.2" d="M419,739 419,790"/><text transform="translate(391,748.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="9.5">HIALS</text><text transform="translate(365.5,767) scale(0.82 1)" class="ink strong" font-size="8.2">PAPI</text><text transform="translate(416.5,767) scale(0.82 1)" class="ink strong" text-anchor="end" font-size="8.2">PAPI</text>
+<rect fill="none" transform="translate(385,750.5)" class="ink" width="12.001" height="4.161" rx="0"/>
+<rect fill="none" transform="translate(390.07,755.78)" class="ink" width="1.867" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(390.05,757.2)" class="ink" width="1.903" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(390.04,758.62)" class="ink" width="1.94" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(390.01,760.04)" class="ink" width="1.977" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(387.51,760.04)" class="ink" width="1.83" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(392.65,760.04)" class="ink" width="1.83" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(390,761.46)" class="ink" width="2.013" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.98,762.88)" class="ink" width="2.05" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.96,764.3)" class="ink" width="2.087" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.94,765.72)" class="ink" width="2.123" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(387.13,765.72)" class="ink" width="2.137" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(392.73,765.72)" class="ink" width="2.137" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(389.92,767.14)" class="ink" width="2.16" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.9,768.56)" class="ink" width="2.197" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.89,769.98)" class="ink" width="2.233" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.87,771.4)" class="ink" width="2.27" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.85,772.82)" class="ink" width="2.307" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(386.66,772.82)" class="ink" width="2.52" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(392.82,772.82)" class="ink" width="2.52" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(389.83,774.24)" class="ink" width="2.343" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.81,775.66)" class="ink" width="2.38" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.8,777.08)" class="ink" width="2.417" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.77,778.5)" class="ink" width="2.453" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(386.28,778.5)" class="ink" width="2.827" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(392.89,778.5)" class="ink" width="2.827" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(389.75,779.92)" class="ink" width="2.49" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.74,781.34)" class="ink" width="2.527" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.72,782.76)" class="ink" width="2.563" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.7,784.18)" class="ink" width="2.6" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.68,785.6)" class="ink" width="2.637" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(385.81,785.6)" class="ink" width="3.21" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(392.99,785.6)" class="ink" width="3.21" height="0.726" rx="0"/>
+<rect fill="none" transform="translate(389.66,787.02)" class="ink" width="2.673" height="0.759" rx="0"/>
+<rect fill="none" transform="translate(389.65,788.44)" class="ink" width="2.71" height="0.759" rx="0"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.2" d="M469,739 469,790"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.2" d="M519,739 519,790"/><text transform="translate(444,758) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14">080°</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.9" marker-end="url(#arr-bearing)" d="M452,786 452,774 451.62,772.09 450.54,770.46 448.91,769.38 447,769 436,769"/><text transform="translate(441,783.5)" class="ink strong" text-anchor="middle" font-size="9.8">LT</text><text transform="translate(494,763.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="13.5">220 KT</text><text transform="translate(494,775.5)" class="ink strong" text-anchor="middle" font-size="10.2">MAX</text><text transform="translate(544,757.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="14">4000′</text>
+<path fill="none" class="ink-edge" style="stroke-width:2" marker-end="url(#arr-bearing)" d="M544,785 544,764"/>
+<rect fill="none" transform="translate(39,790)" class="ink" width="54" height="12.5" rx="0"/><text transform="translate(66,799.5)" class="paper strong" text-anchor="middle" letter-spacing="0.4" font-size="9.5">Standard</text><text transform="translate(208,801) scale(0.82 1)" class="ink strong" text-anchor="middle" letter-spacing="0.3" font-size="11.2">STRAIGHT-IN LANDING RWY 28</text><text transform="translate(472.5,801) scale(0.82 1)" class="ink strong" text-anchor="middle" letter-spacing="0.3" font-size="11.2">CIRCLE-TO-LAND</text>
+<path fill="none" class="ink-edge" style="stroke-width:1.8" d="M376,790 376,924"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.5" d="M39,924 569,924"/>
+<path fill="none" class="ink-edge" style="stroke-width:1.05" d="M53,834 376,834M39,845 376,845M53,845 53,924M214,834 214,899M39,860 53,860M39,876 569,876M39,899 569,899M398,828 398,924M376,860 569,860M398,844.5 426,844.5M464,844.5 522,844.5M544,844.5 569,844.5"/><text transform="translate(96,825.5)" class="ink strong" font-size="9.2">DA(H) AB: 820′(776′)</text><text transform="translate(217,817)" class="ink strong" font-size="10.5">C: 1240′(1098′)</text>
+<rect fill="none" transform="translate(309,808)" class="ink" width="9.5" height="9.5" rx="0"/><text transform="translate(313.75,815.8)" class="paper strong" text-anchor="middle" font-size="8.2">1</text><text transform="translate(217,830.5)" class="ink strong" font-size="10.5">D: 1370′(1228′)</text>
+<rect fill="none" transform="translate(309,821.5)" class="ink" width="9.5" height="9.5" rx="0"/><text transform="translate(313.75,829.3)" class="paper strong" text-anchor="middle" font-size="8.2">1</text><text transform="translate(295,843)" class="ink strong" text-anchor="middle" font-size="9.8">ALS out</text><text transform="translate(133.5,864) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.8">CMV 3100m</text><text transform="translate(295,864) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.8">CMV 3800m</text><text transform="translate(133.5,891) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.8">CMV 4500m</text><text transform="translate(295,891) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.8">CMV 5000m</text><text transform="translate(214.5,915) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.8">CMV 5000m</text><text transform="translate(46,856.5)" class="ink strong" text-anchor="middle" font-size="10.5">A</text><text transform="translate(46,871.5)" class="ink strong" text-anchor="middle" font-size="10.5">B</text><text transform="translate(46,891)" class="ink strong" text-anchor="middle" font-size="10.5">C</text><text transform="translate(46,915)" class="ink strong" text-anchor="middle" font-size="10.5">D</text><text transform="translate(472.5,820.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="11.2">Not authorized North of airport</text><text transform="translate(387,834.5)" class="ink strong" text-anchor="middle" font-size="8.2">Max</text><text transform="translate(387,842.5)" class="ink strong" text-anchor="middle" font-size="8.2">Kts</text><text transform="translate(445,844.5)" class="ink strong" text-anchor="middle" font-size="8.2">MDA(H)</text><text transform="translate(533,844.5)" class="ink strong" text-anchor="middle" font-size="8.2">VIS</text><text transform="translate(387,856.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10">100</text><text transform="translate(387,871.5) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10">135</text><text transform="translate(387,891) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10">180</text><text transform="translate(387,915) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10">205</text><text transform="translate(444,857.5) scale(0.82 1)" class="ink strong" text-anchor="end" font-size="13.2">960′</text><text transform="translate(449,857) scale(0.82 1)" class="ink strong" font-size="10">(818′)</text><text transform="translate(533,857) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.5">3800m</text><text transform="translate(444,872.5) scale(0.82 1)" class="ink strong" text-anchor="end" font-size="13.2">1090′</text><text transform="translate(449,872) scale(0.82 1)" class="ink strong" font-size="10">(948′)</text><text transform="translate(533,872) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.5">3800m</text><text transform="translate(444,891.5) scale(0.82 1)" class="ink strong" text-anchor="end" font-size="13.2">1240′</text><text transform="translate(449,891) scale(0.82 1)" class="ink strong" font-size="10">(1098′)</text><text transform="translate(533,891) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.5">5000m</text><text transform="translate(444,915.5) scale(0.82 1)" class="ink strong" text-anchor="end" font-size="13.2">1370′</text><text transform="translate(449,915) scale(0.82 1)" class="ink strong" font-size="10">(1228′)</text><text transform="translate(533,915) scale(0.82 1)" class="ink strong" text-anchor="middle" font-size="10.5">5000m</text>
+<rect fill="none" transform="translate(44,928.5)" class="ink" width="9.5" height="9.5" rx="0"/><text transform="translate(48.75,936.3)" class="paper strong" text-anchor="middle" font-size="8.2">1</text><text transform="translate(58,936.8)" class="ink strong" font-size="10.5">Height based on airport elevation of 142′.</text><text transform="translate(39,954)" class="ink strong" font-size="8.8">NOT FOR NAVIGATIONAL USE.</text><text transform="translate(569,954)" class="ink strong" text-anchor="end" font-size="8.8">© JEPPESEN, 1998, 2016. ALL RIGHTS RESERVED.</text>
 </svg>

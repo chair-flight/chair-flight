@@ -173,39 +173,13 @@ root.
 
 ## Authoring chart annexes
 
-Edit the chart in the bank's `chart-blueprints/<chart>.yaml` (prefixed `terminal-` with the airport or `enr-` with the E(LO) number, then chart index and subject). Layers and their entries draw in file order. Coordinates use the annex viewBox, with the origin at the top left and angles measured clockwise in degrees. Keep the existing dimensions when updating a chart with question annotations.
+Edit one self-contained YAML per output in the bank's `chart-blueprints/` directory. See [the chart authoring guide](../src/slop/charts.md) for the chart types, sections, coordinates and batch commands. Keep symbols and line patterns in [the chart glossary](../public/images/jeppesen/glossary.svg). Keep terrain data in each chart. Preserve the annex viewBox for existing annotations and viewports. Keep procedural text and minima from the annex edition when using a different year as a drawing reference.
 
-Every `draw` names a template in [the chart glossary](../public/images/jeppesen/glossary.svg). For example:
-
-```yaml
-runway:
-  - {draw: runway-end, at: [164, 495.5], angle: 27, fields: {number: "03", bearing: "028°"}}
-  - {draw: leader, points: [[295, 272], [312, 271.5]]}
-```
-
-A line follows its points and inherits its stroke, dashes and markers from the glossary. Grid and scale graduations repeat the glossary tick cycle using the chart's spacing, count, phase and direction. Add missing templates to the glossary's definitions with a unique `plate-` ID, a supported `data-chart` drawing kind and a visible example in the airport or terminal chart section. Keep airport-specific text and positions in YAML.
-
-For STARs and approach charts, name the mapped feature (for example `arrival-track`, `compulsory-fix` or `missed-approach`). Use `points` for straight legs and `path` for curved legs. Marks take a position, optional angle and optional scale. A `morse-ident` takes the station letters, position and printed size. Optional `clips` define a polygon for each layer that must stop at a map border. Keep procedural text and minima from the annex edition when using a different year as a drawing reference.
-
-Detailed plates can use a `drawing` tree for grouped geometry, map clipping and labels along curves. Each `draw` selects a glossary drawing template. Put coordinates and text in the chart and use `reuse` to bring in complete glossary definitions for navaids, arrowheads and hatch patterns. Set route strokes and dash patterns on the glossary template so they apply along the entire leg.
-
-Regenerate the standalone annex from the repository root:
+E(LO) 2 has two outputs. AASQ combines the seven western scans. ASNU covers the North Sea and Amsterdam. Define a named point once under `fixes` or `stations` and give the ordered names in `via` for a connected track. Only add an airway when the chart identifies it. A crossing between lines does not create a fix. Use the question annex's `viewport` for a snippet and `annotations` for question-specific marks.
 
 ```sh
-node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/terminal-lfrs-10-9-airport.yaml content/question-bank-atpl-a/annexes/ADDW.svg
-```
-
-E(LO) 2 has two independent charts. AASQ combines the seven western scans in ATAE coordinates. ASNU covers the North Sea and Amsterdam at half the original scan resolution. Define a named point once under `fixes`, reference it with `fix` when placing its symbol and give the ordered names in `via` for a connected track. Only add an `airway` when the chart identifies it. A crossing between lines does not create a fix. Keep the graticule and route geometry outside the local sector clips. See `chart-blueprints/enr-elo-2-registration.yaml` for alignment and coverage limits.
-
-```yaml
-- {airway: T256, via: [NORBO, NGY, OSMEG, RIPNO, DCS]}
-```
-
-Render each chart once into its single annex SVG. Question-specific marks go in the question's annex `annotations`, never in the blueprint.
-
-```sh
-node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/enr-elo-2-britain-and-ireland.yaml content/question-bank-atpl-a/annexes/AASQ.svg
-node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/enr-elo-2-north-sea-and-amsterdam.yaml content/question-bank-atpl-a/annexes/ASNU.svg
+node src/slop/render-chart-batch.ts AASQ ASNU ADDW
+node src/slop/render-chart-batch.ts --check
 ```
 
 ## Reviewing questions

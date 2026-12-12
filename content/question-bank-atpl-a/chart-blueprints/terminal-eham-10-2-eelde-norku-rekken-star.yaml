@@ -1,531 +1,577 @@
-# Training edition dated 18 AUG 17.
-title: "EHAM/AMS Amsterdam Schiphol (10-2) — EELDE 1A/1B, NORKU 2A/2B, REKKEN 2A/2B STAR"
-description: "Native vector Jeppesen STAR chart for Amsterdam Schiphol (EHAM/AMS), plate 10-2 (18 AUG 17), depicting EELDE 1A/1B, NORKU 2A/2B, and REKKEN 2A/2B arrivals, speed and flight level restrictions, NARSO and ARTIP holdings, SPL VOR MSA, and navaids."
-size: [1000, 836]
-icao: "EHAM"
-iata: "AMS"
-procedure: "EELDE 1A/1B, NORKU 2A/2B, REKKEN 2A/2B"
+type: star
+id: "AHUE"
+airport: "EHAM"
 index: "10-2"
-layers:
-  page:
-    - {draw: paper, at: [0, 0], size: [1000, 836]}
-  graticule:
-    - {draw: geographic-grid, points: [[127, 62.5], [126.4, 128]]}
-    - {draw: geographic-grid, points: [[125.5, 321], [123, 757]]}
-    - {draw: geographic-grid, points: [[401.5, 62.5], [396.1, 757]]}
-    - {draw: geographic-grid, points: [[674.5, 63], [671.1, 758]]}
-    - {draw: geographic-grid, points: [[945.5, 530.5], [944.5, 758]]}
-    - {draw: geographic-grid, points: [[34, 328.5], [38.5, 328.5]]}
-    - {draw: geographic-grid, points: [[58, 328.6], [744, 330.2]]}
-    - {draw: rule, points: [[264, 62.5], [264, 66.5]]}
-    - {draw: rule, points: [[537, 62.8], [537, 66.8]]}
-    - {draw: rule, points: [[123, 768.1], [123, 772.1]]}
-    - {draw: label-knockout, at: [123, 766.6], text: "05-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [123, 766.6], text: "05-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[259.5, 768.3], [259.5, 772.3]]}
-    - {draw: label-knockout, at: [259.5, 766.8], text: "05-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [259.5, 766.8], text: "05-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[396, 768.5], [396, 772.5]]}
-    - {draw: label-knockout, at: [396, 767], text: "06-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [396, 767], text: "06-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[533.5, 768.7], [533.5, 772.7]]}
-    - {draw: label-knockout, at: [533.5, 767.2], text: "06-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [533.5, 767.2], text: "06-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[671, 769], [671, 773]]}
-    - {draw: label-knockout, at: [671, 767.5], text: "07-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [671, 767.5], text: "07-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[807.5, 769.2], [807.5, 773.2]]}
-    - {draw: label-knockout, at: [807.5, 767.7], text: "07-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [807.5, 767.7], text: "07-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[944.5, 769.5], [944.5, 773.5]]}
-    - {draw: label-knockout, at: [944.5, 768], text: "08-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [944.5, 768], text: "08-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label-knockout, at: [127, 137], text: "05-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [127, 137], text: "05-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[35, 101], [39, 101]]}
-    - {draw: label-knockout, at: [48, 103.5], text: "53-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [48, 103.5], text: "53-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label-knockout, at: [48, 331], text: "53-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [48, 331], text: "53-00", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: rule, points: [[33, 554.5], [37, 554.5]]}
-    - {draw: label-knockout, at: [46, 557], text: "52-30", size: 6.8, anchor: "middle", stretch: 0.9}
-    - {draw: label, at: [46, 557], text: "52-30", size: 6.8, anchor: "middle", stretch: 0.9}
-  border:
-    - {draw: national-boundary, path: "M567 71 L578 82 L586 94 L598 106 L612 113 L628 118 L642 126 L646 138 L646 152 L651 166 L661 178 L674 188"}
-    - {draw: boundary-on-river, path: "M674 188 L686 194 L702 195 L718 194 L727 195 L728 206"}
-    - {draw: fir-boundary, path: "M728 206 L730 224 L733 244 L732 255 L725 261 L724 275 L728 290 L730 308 L732 326 L728 344 L721 362 L711 380 L700 398 L693 415 L690 434 L689.5 458 L688.5 480 L684 491 L675 492 L667 488 L655 490 L642 489 L632 484 L618 483 L607 486 L599 492 L596 503 L602 514 L609 521 L604 528 L599 540 L600 560 L605 571 L616 574 L630 577 L645 582 L658 586 L663 575 L668 569 L673 580 L678 598 L683 616 L686 631 L687 642 L681 651 L683 663 L688 670 L681 677 L668 685 L657 694 L649 704 L640 709 L636 720 L627 725 L614 729 L606 739 L597 745 L587 749 L587 759 L598 763 L612 772.5"}
-    - {draw: label, at: [685.5, 449], text: "NETHERLANDS", size: 8, angle: -89, anchor: "middle", tracking: 0.6}
-    - {draw: label, at: [698.5, 449], text: "GERMANY", size: 8, angle: -89, anchor: "middle", tracking: 0.8}
-  moras:
-    - {draw: terminal-heading, at: [74.5, 102], text: "1", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [83.9, 102], text: "5", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [259, 100], text: "1", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [268.4, 100], text: "6", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [497, 96], text: "1", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [506.4, 96], text: "7", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [695, 223], text: "2", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [704.4, 223], text: "3", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [71, 586], text: "1", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [80.4, 586], text: "7", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [351, 624], text: "2", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [360.4, 624], text: "4", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [540, 519], text: "2", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [549.4, 519], text: "2", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [803, 553], text: "2", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [812.4, 553], text: "5", size: 11.6, stretch: 0.88}
-    - {draw: terminal-heading, at: [952, 651], text: "2", size: 18, stretch: 0.86}
-    - {draw: terminal-heading, at: [961.4, 651], text: "7", size: 11.6, stretch: 0.88}
-  north-arrow:
-    - {draw: true-north, at: [285, 274]}
-  msa:
-    - {draw: msa-sector-curve, path: "M 33.0 446.0 A 186.2 186.2 0 0 1 178.4 772.2"}
-    - {draw: msa-sector, points: [[56.6, 646.5], [60, 715.5]]}
-    - {draw: msa-sector, points: [[61.5, 749.5], [62.5, 772]]}
-    - {draw: msa-label, at: [58.5, 732.5], text: "357°", size: 10, angle: 87, anchor: "middle"}
-    - {draw: msa-sector, points: [[68.3, 642], [151, 711.5]]}
-    - {draw: msa-sector, points: [[175, 731.5], [198.5, 751.2]]}
-    - {draw: msa-label, at: [163, 721.5], text: "310°", size: 10, angle: 40, anchor: "middle"}
-    - {draw: msa-label, at: [149, 581], text: "1700", size: 14.5, anchor: "middle", stretch: 0.92}
-    - {draw: msa-label, at: [101.5, 723], text: "2300", size: 14.5, anchor: "middle", stretch: 0.92}
-    - {draw: msa-label, at: [237.2, 625], text: "SPL VOR", size: 14.2, angle: -89, anchor: "middle", tracking: 0.8}
-  airports:
-    - {draw: airport-plan, at: [66, 363]}
-    - {draw: label, at: [91, 356], text: "DE KOOY", size: 7.8, anchor: "middle", stretch: 0.95}
-    - {draw: label, at: [91, 363.5], text: "EHKD", size: 7.8, anchor: "middle", stretch: 0.95}
-    - {draw: station-ring, at: [333, 226], radius: 5}
-    - {draw: label, at: [351, 208], text: "LEEUWARDEN", size: 7.8, anchor: "middle", stretch: 0.95}
-    - {draw: label, at: [351, 215.5], text: "EHLW", size: 7.8, anchor: "middle", stretch: 0.95}
-    - {draw: airport-plan, at: [560, 268.5]}
-    - {draw: label, at: [531, 265], text: "GRONINGEN", size: 7.6, anchor: "middle", stretch: 0.95}
-    - {draw: label, at: [531, 272.5], text: "Eelde", size: 7.6, anchor: "middle", stretch: 0.95}
-    - {draw: label, at: [531, 280], text: "EHGG", size: 7.6, anchor: "middle", stretch: 0.95}
-    - {draw: airport-plan, at: [736, 152]}
-    - {draw: pointer, points: [[729, 130], [732.5, 130], [736, 146]]}
-    - {draw: label, at: [731, 121], text: "EMDEN", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: label, at: [731, 128.5], text: "EDWE", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: airport-plan, at: [269, 572]}
-    - {draw: label, at: [265, 590], text: "LELYSTAD", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: label, at: [265, 597.5], text: "EHLE", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: airport-plan, at: [411, 669]}
-    - {draw: label, at: [423, 643], text: "DEVENTER", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: label, at: [423, 650.5], text: "Teuge", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: label, at: [423, 658], text: "EHTE", size: 7.8, anchor: "middle", stretch: 0.92}
-    - {draw: airport-plan, at: [860, 718]}
-    - {draw: label, at: [878, 697.5], text: "MUNSTER OSNABRUCK", size: 7.8, anchor: "middle", stretch: 0.95}
-    - {draw: label, at: [878, 705.5], text: "EDDG", size: 7.8, anchor: "middle", stretch: 0.95}
-  obstacle:
-    - {draw: ink-curve, path: "M-3.4 -7.5 Q0 -5.5 3.4 -7.5 L2.7 -1 H5 L0 9 L-5 -1 H-2.7 Z", at: [886, 601], angle: 12}
-    - {draw: terminal-heading, at: [884, 617.5], text: "1437", size: 8.6, anchor: "middle"}
-    - {draw: outline-curve, path: "M881 632 L884 622 L887 632"}
-    - {draw: note-disc, at: [884, 630.5], radius: 0.9}
-  airport:
-    - {draw: station-ring, at: [55.5, 630.5], radius: 20.6}
-    - {draw: vor-dme-open, at: [55.8, 630.5]}
-    - {draw: heavy-rule, points: [[43.8, 615], [42.8, 630]]}
-    - {draw: white-rule, points: [[43.8, 615], [42.8, 630]]}
-    - {draw: heavy-rule, points: [[51.8, 625], [50.8, 642]]}
-    - {draw: white-rule, points: [[51.8, 625], [50.8, 642]]}
-    - {draw: heavy-rule, points: [[57.8, 634], [57.3, 648]]}
-    - {draw: white-rule, points: [[57.8, 634], [57.3, 648]]}
-    - {draw: heavy-rule, points: [[52.8, 632], [69.8, 633]]}
-    - {draw: white-rule, points: [[52.8, 632], [69.8, 633]]}
-    - {draw: heavy-rule, points: [[51.8, 648], [68.8, 638]]}
-    - {draw: white-rule, points: [[51.8, 648], [68.8, 638]]}
-    - {draw: heavy-rule, points: [[61.3, 647], [68.8, 635]]}
-    - {draw: white-rule, points: [[61.3, 647], [68.8, 635]]}
-  routes:
-    - {draw: arrival-track, points: [[563, 180], [577, 239]]}
-    - {draw: track-arrowhead, at: [573.08, 222.48], angle: 76.6732, scale: 1.1876}
-    - {draw: terminal-heading, at: [559, 198], text: "165°", size: 9.8, angle: 76, anchor: "middle"}
-    - {draw: rule, points: [[561.41, 208.63], [563.1, 215.43]]}
-    - {draw: track-arrowhead, at: [563.59, 217.37], angle: 76.0143, scale: 0.6879}
-    - {draw: terminal-heading, at: [572, 196], text: "11", size: 8.5, angle: 76, anchor: "middle"}
-    - {draw: label-knockout, at: [574, 231], text: "R345", size: 7.8, angle: 76, anchor: "middle"}
-    - {draw: terminal-heading, at: [574, 231], text: "R345", size: 7.8, angle: 76, anchor: "middle"}
-    - {draw: arrival-track, points: [[633, 122], [587, 240]]}
-    - {draw: track-arrowhead, at: [598.96, 209.32], angle: 111.3254, scale: 1.1876}
-    - {draw: terminal-heading, at: [636, 140], text: "200°", size: 9.8, angle: -68, anchor: "middle"}
-    - {draw: rule, points: [[632.19, 149.83], [629.56, 156.32]]}
-    - {draw: track-arrowhead, at: [628.81, 158.17], angle: 112.0431, scale: 0.6878}
-    - {draw: terminal-heading, at: [613, 169], text: "20", size: 8.5, angle: -68, anchor: "middle"}
-    - {draw: label-knockout, at: [592, 230], text: "R020", size: 7.8, angle: -68, anchor: "middle"}
-    - {draw: terminal-heading, at: [592, 230], text: "R020", size: 7.8, angle: -68, anchor: "middle"}
-    - {draw: arrival-track, points: [[655, 155], [591, 242]]}
-    - {draw: track-arrowhead, at: [608.28, 218.51], angle: 126.3511, scale: 1.1873}
-    - {draw: terminal-heading, at: [650, 177], text: "215°", size: 9.8, angle: -53, anchor: "middle"}
-    - {draw: rule, points: [[643.71, 185.41], [639.5, 191]]}
-    - {draw: track-arrowhead, at: [638.29, 192.59], angle: 127.0158, scale: 0.6873}
-    - {draw: terminal-heading, at: [632, 181], text: "17", size: 8.5, angle: -53, anchor: "middle"}
-    - {draw: label-knockout, at: [602, 233], text: "R035", size: 7.8, angle: -53, anchor: "middle"}
-    - {draw: terminal-heading, at: [602, 233], text: "R035", size: 7.8, angle: -53, anchor: "middle"}
-    - {draw: arrival-track, points: [[665, 182], [593, 245]]}
-    - {draw: track-arrowhead, at: [613.16, 227.36], angle: 138.7999, scale: 1.187}
-    - {draw: terminal-heading, at: [655, 203], text: "228°", size: 9.8, angle: -40, anchor: "middle"}
-    - {draw: rule, points: [[646.45, 210.11], [641.08, 214.61]]}
-    - {draw: track-arrowhead, at: [639.55, 215.89], angle: 140.0543, scale: 0.6872}
-    - {draw: terminal-heading, at: [638, 201], text: "16", size: 8.5, angle: -40, anchor: "middle"}
-    - {draw: label-knockout, at: [602, 242], text: "R048", size: 7.8, angle: -40, anchor: "middle"}
-    - {draw: terminal-heading, at: [602, 242], text: "R048", size: 7.8, angle: -40, anchor: "middle"}
-    - {draw: arrival-track, points: [[725, 233.5], [597, 253]]}
-    - {draw: track-arrowhead, at: [626.44, 248.51], angle: 171.3708, scale: 1.1872}
-    - {draw: terminal-heading, at: [700, 245], text: "261°", size: 9.8, angle: -8, anchor: "middle"}
-    - {draw: rule, points: [[687.46, 246.87], [680.52, 247.85]]}
-    - {draw: track-arrowhead, at: [678.54, 248.13], angle: 171.9582, scale: 0.688}
-    - {draw: terminal-heading, at: [674, 238], text: "20", size: 8.5, angle: -8, anchor: "middle"}
-    - {draw: label-knockout, at: [609, 251], text: "R081", size: 7.8, angle: -8, anchor: "middle"}
-    - {draw: terminal-heading, at: [609, 251], text: "R081", size: 7.8, angle: -8, anchor: "middle"}
-    - {draw: arrival-track, points: [[570, 266], [377, 454]]}
-    - {draw: track-arrowhead, at: [377, 454], angle: 135.7463, scale: 1.1876}
-    - {draw: label-knockout, at: [561, 281], text: "226°", size: 10.2, angle: -44.5, anchor: "middle"}
-    - {draw: terminal-heading, at: [561, 281], text: "226°", size: 10.2, angle: -44.5, anchor: "middle"}
-    - {draw: terminal-heading, at: [466, 365], text: "39.0", size: 8.8, angle: -44.5, anchor: "middle"}
-    - {draw: terminal-heading, at: [475.5, 373], text: "EELDE 1A", size: 9, angle: -44.5, anchor: "middle"}
-    - {draw: rule, points: [[391.64, 448.44], [383.43, 456.5]]}
-    - {draw: track-arrowhead, at: [382.36, 457.56], angle: 135.5264, scale: 0.6254}
-    - {draw: terminal-heading, at: [392.26, 460.85], text: "D", size: 7.8, angle: -44.5, anchor: "middle"}
-    - {draw: arrival-track, points: [[365, 466], [287, 542]]}
-    - {draw: track-arrowhead, at: [287, 542], angle: 135.7463, scale: 1.1876}
-    - {draw: terminal-heading, at: [329, 499.5], text: "17", size: 8.8, angle: -44.5, anchor: "middle"}
-    - {draw: arrival-track, points: [[582, 271], [591.5, 450]]}
-    - {draw: track-arrowhead, at: [591.5, 450], angle: 86.9539, scale: 1.1879}
-    - {draw: label-knockout, at: [581.5, 283], text: "176°", size: 10.2, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [581.5, 283], text: "176°", size: 10.2, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [590, 370], text: "27.0", size: 8.8, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [578, 372], text: "EELDE 1B", size: 9, angle: 87, anchor: "middle"}
-    - {draw: rule, points: [[597.66, 436.51], [598.26, 447.99]]}
-    - {draw: track-arrowhead, at: [598.34, 449.49], angle: 87.0203, scale: 0.6252}
-    - {draw: terminal-heading, at: [604.99, 445.13], text: "D", size: 7.8, angle: 87, anchor: "middle"}
-    - {draw: arrival-track-curve, path: "M 588 453 Q 581 443 567 447.5 L 291 545"}
-    - {draw: track-arrowhead, at: [290, 545.3], angle: 160.9931, scale: 1.1879}
-    - {draw: terminal-heading, at: [558, 446], text: "250°", size: 10.2, angle: -19, anchor: "middle"}
-    - {draw: rule, points: [[545.25, 450.03], [538.64, 452.31]]}
-    - {draw: track-arrowhead, at: [536.75, 452.97], angle: 160.9387, scale: 0.687}
-    - {draw: terminal-heading, at: [441.5, 488], text: "43", size: 8.8, angle: -19, anchor: "middle"}
-    - {draw: rule, points: [[733, 743.5], [668, 686]]}
-    - {draw: label, at: [712, 717.5], text: "HMM", size: 9.6, angle: 40, anchor: "middle"}
-    - {draw: banner, at: [720.9107, 719.0079], size: [1.02, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [722.3202, 720.1907], size: [1.02, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [723.7297, 721.3734], size: [1.02, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [725.1393, 722.5561], size: [1.02, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [727.3838, 724.4395], size: [3, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [730.3101, 726.895], size: [3, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [734.0713, 730.051], size: [3, 1.2], angle: 40, rounding: 0.4}
-    - {draw: banner, at: [736.9976, 732.5065], size: [3, 1.2], angle: 40, rounding: 0.4}
-    - {draw: label, at: [709, 733.5], text: "115.65", size: 9.6, angle: 40, anchor: "middle"}
-    - {draw: label, at: [683, 689.5], text: "D34.6", size: 7.8, angle: 40, anchor: "middle"}
-    - {draw: label-knockout, at: [684, 702.5], text: "309°", size: 9.6, angle: 40, anchor: "middle"}
-    - {draw: label, at: [684, 702.5], text: "309°", size: 9.6, angle: 40, anchor: "middle"}
-    - {draw: rule, points: [[674.26, 694.23], [669.28, 690.05]]}
-    - {draw: track-arrowhead, at: [667.74, 688.77], angle: -140.0144, scale: 0.6876}
-    - {draw: arrival-track, points: [[657, 674.5], [608, 632]]}
-    - {draw: track-arrowhead, at: [608, 632], angle: -139.0552, scale: 1.1874}
-    - {draw: terminal-heading, at: [636, 653], text: "11", size: 8.8, angle: 40, anchor: "middle"}
-    - {draw: terminal-heading, at: [631, 669], text: "NORKU", size: 8.6, angle: 40, anchor: "middle"}
-    - {draw: terminal-heading, at: [625, 676], text: "2A, 2B", size: 8.6, angle: 40, anchor: "middle"}
-    - {draw: arrival-track, points: [[594, 620.5], [533, 572.5]]}
-    - {draw: track-arrowhead, at: [533, 572.5], angle: -141.797, scale: 1.1874}
-    - {draw: terminal-heading, at: [568, 596], text: "13", size: 8.8, angle: 38, anchor: "middle"}
-    - {draw: terminal-heading, at: [560, 605.5], text: "NORKU 2A", size: 8.6, angle: 38, anchor: "middle"}
-    - {draw: arrival-track, points: [[518, 566.5], [414, 559.5]]}
-    - {draw: track-arrowhead, at: [414, 559.5], angle: -176.1679, scale: 1.1877}
-    - {draw: label, at: [500, 559], text: "D58.5", size: 8.2, angle: 4, anchor: "middle"}
-    - {draw: rule, points: [[491.03, 562.16], [512.98, 563.7]]}
-    - {draw: track-arrowhead, at: [514.97, 563.84], angle: 4.0114, scale: 0.6879}
-    - {draw: terminal-heading, at: [507.5, 576.5], text: "274°", size: 10.2, angle: 4, anchor: "middle"}
-    - {draw: rule, points: [[490.49, 574.81], [483.51, 574.33]]}
-    - {draw: track-arrowhead, at: [481.51, 574.19], angle: -176.0924, scale: 0.6878}
-    - {draw: terminal-heading, at: [468, 560.5], text: "15.5", size: 8.8, angle: 4, anchor: "middle"}
-    - {draw: arrival-track, points: [[396, 558], [290, 549]]}
-    - {draw: track-arrowhead, at: [290, 549], angle: -175.1687, scale: 1.1873}
-    - {draw: label, at: [382, 551], text: "D43.0", size: 8.2, angle: 5, anchor: "middle"}
-    - {draw: rule, points: [[372.05, 553.95], [393.96, 555.87]]}
-    - {draw: track-arrowhead, at: [395.95, 556.05], angle: 5.0623, scale: 0.6871}
-    - {draw: terminal-heading, at: [345, 551.5], text: "16.7", size: 8.8, angle: 5, anchor: "middle"}
-    - {draw: arrival-track, points: [[600.5, 617], [592.5, 468]]}
-    - {draw: track-arrowhead, at: [592.5, 468], angle: -93.0762, scale: 1.188}
-    - {draw: label, at: [604, 480], text: "D35.0", size: 8.2, angle: 87, anchor: "middle"}
-    - {draw: rule, points: [[597.48, 472.01], [598.42, 489.99]]}
-    - {draw: track-arrowhead, at: [598.52, 491.99], angle: 87.031, scale: 0.6878}
-    - {draw: terminal-heading, at: [602.5, 545], text: "23.4", size: 8.8, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [588, 546], text: "NORKU 2B", size: 8.6, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [580, 546], text: "REKKEN 2B", size: 8.6, angle: 87, anchor: "middle"}
-    - {draw: arrival-track, points: [[594.5, 706.5], [412, 564.5]]}
-    - {draw: track-arrowhead, at: [412, 564.5], angle: -142.1171, scale: 1.1878}
-    - {draw: label-knockout, at: [585, 701], text: "308°", size: 10.2, angle: 38, anchor: "middle"}
-    - {draw: terminal-heading, at: [585, 701], text: "308°", size: 10.2, angle: 38, anchor: "middle"}
-    - {draw: terminal-heading, at: [499, 628.5], text: "34.7", size: 8.8, angle: 38, anchor: "middle"}
-    - {draw: terminal-heading, at: [491, 638.5], text: "REKKEN 2A", size: 8.8, angle: 38, anchor: "middle"}
-    - {draw: rule, points: [[419.12, 576], [410.06, 568.92]]}
-    - {draw: track-arrowhead, at: [408.88, 568], angle: -142.0295, scale: 0.6247}
-    - {draw: terminal-heading, at: [409.69, 580.02], text: "D", size: 7.8, angle: 38, anchor: "middle"}
-    - {draw: arrival-track, points: [[606, 700.5], [601.5, 635]]}
-    - {draw: track-arrowhead, at: [601.5, 635], angle: -93.9244, scale: 1.1872}
-    - {draw: label-knockout, at: [604.5, 688], text: "356°", size: 10.2, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [604.5, 688], text: "356°", size: 10.2, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [607, 657], text: "11.6", size: 8.5, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [592, 669], text: "REKKEN", size: 8.5, angle: 87, anchor: "middle"}
-    - {draw: terminal-heading, at: [583, 669], text: "2B", size: 8.5, angle: 87, anchor: "middle"}
-    - {draw: rule, points: [[596.34, 649.49], [595.74, 638.01]]}
-    - {draw: track-arrowhead, at: [595.66, 636.51], angle: -92.9797, scale: 0.6252}
-    - {draw: terminal-heading, at: [588, 644], text: "D", size: 7.8, angle: 87, anchor: "middle"}
-  holding:
-    - {draw: holding-track, path: "M 0 0 A 8 8 0 0 1 0 -16 L 38 -16 A 8 8 0 0 1 38 0 L 10 0", at: [281, 548], angle: -20}
-    - {draw: track-arrowhead, at: [296.2009, 525.4405], angle: -20, scale: 1}
-    - {draw: terminal-heading, at: [277.9184, 527.8381], text: "070°", size: 8.2, angle: -20, anchor: "middle"}
-    - {draw: terminal-heading, at: [281, 509], text: "MAX 250 KT", size: 8.2, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [286, 518], text: "MHA FL70", size: 8.2, anchor: "middle", stretch: 0.92}
-    - {draw: rule, points: [[180, 542], [271, 547.5]]}
-    - {draw: track-arrowhead, at: [271, 547.5], angle: 3.4829, scale: 0.8128}
-    - {draw: label-knockout, at: [209, 545.5], text: "R094", size: 7.8, angle: 3.5, anchor: "middle"}
-    - {draw: label, at: [209, 545.5], text: "R094", size: 7.8, angle: 3.5, anchor: "middle"}
-    - {draw: label, at: [249, 543], text: "D26.3", size: 8.2, angle: 3.5, anchor: "middle"}
-    - {draw: rule, points: [[186, 582], [271, 551.5]]}
-    - {draw: track-arrowhead, at: [271, 551.5], angle: -19.5085, scale: 0.8123}
-    - {draw: label-knockout, at: [219, 571.5], text: "R070", size: 7.8, angle: -19.5, anchor: "middle"}
-    - {draw: label, at: [219, 571.5], text: "R070", size: 7.8, angle: -19.5, anchor: "middle"}
-    - {draw: label, at: [252, 565], text: "D32.0", size: 8.2, angle: -19.5, anchor: "middle"}
-  fixes:
-    - {draw: compulsory-fix, at: [561, 166.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [636, 108.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [660, 142.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [672, 170.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [733, 226.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [371, 454.48], scale: 0.6754}
-    - {draw: compulsory-fix, at: [281, 542.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [405, 553.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [592, 453.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [526, 561.48], scale: 0.6754}
-    - {draw: reporting-fix, at: [601, 620.48], scale: 0.6754}
-    - {draw: compulsory-fix, at: [664, 674.98], scale: 0.6754}
-    - {draw: terminal-heading, at: [344, 454], text: "NOVEN", size: 11.5, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [381, 573], text: "OSKUR", size: 11.5, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [622, 460], text: "NARSO", size: 11.5, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [548, 561], text: "ROBIS", size: 11.5, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [629, 625], text: "SONSA", size: 11.5, anchor: "middle", stretch: 0.92}
-    - {draw: pointer, points: [[529, 168], [529, 171.5], [553, 171]]}
-    - {draw: terminal-heading, at: [526, 171], text: "BEDUM", size: 11.5, anchor: "end", stretch: 0.94}
-    - {draw: terminal-heading, at: [526, 181.6], text: "JET ONLY:", size: 7.2, anchor: "end", stretch: 0.9}
-    - {draw: speed-label, at: [526, 192.4], text: "Between", size: 10.6, anchor: "end", stretch: 1.02}
-    - {draw: speed-label, at: [526, 204.2], text: "260-280 KT", size: 10.6, anchor: "end", stretch: 1.02}
-    - {draw: altitude-limit, points: [[490.5, 209.2], [526, 209.2]]}
-    - {draw: altitude-label, at: [526, 220.6], text: "FL260", size: 10.8, anchor: "end", stretch: 1.02}
-    - {draw: pointer, points: [[603, 91.5], [603, 96], [630, 111]]}
-    - {draw: terminal-heading, at: [601, 96], text: "TEMLU", size: 11.5, anchor: "end", stretch: 0.94}
-    - {draw: terminal-heading, at: [601, 106.6], text: "JET ONLY:", size: 7.2, anchor: "end", stretch: 0.9}
-    - {draw: speed-label, at: [601, 117.4], text: "Between", size: 10.6, anchor: "end", stretch: 1.02}
-    - {draw: speed-label, at: [601, 129.2], text: "260-280 KT", size: 10.6, anchor: "end", stretch: 1.02}
-    - {draw: altitude-limit, points: [[565.5, 134.2], [601, 134.2]]}
-    - {draw: altitude-label, at: [601, 145.6], text: "FL260", size: 10.8, anchor: "end", stretch: 1.02}
-    - {draw: pointer, points: [[681, 126], [685, 126], [665, 143]]}
-    - {draw: terminal-heading, at: [666, 73.5], text: "SOMPO", size: 11.5, stretch: 0.94}
-    - {draw: terminal-heading, at: [666, 84.1], text: "JET ONLY:", size: 7.2, stretch: 0.9}
-    - {draw: speed-label, at: [666, 94.9], text: "Between", size: 10.6, stretch: 1.02}
-    - {draw: speed-label, at: [666, 106.7], text: "260-280 KT", size: 10.6, stretch: 1.02}
-    - {draw: altitude-limit, points: [[666, 111.7], [701.5, 111.7]]}
-    - {draw: altitude-label, at: [666, 123.1], text: "FL260", size: 10.8, stretch: 1.02}
-    - {draw: pointer, points: [[688, 155], [688, 160], [677, 171]]}
-    - {draw: terminal-heading, at: [689, 145], text: "KUBAT", size: 11.5, stretch: 0.94}
-    - {draw: terminal-heading, at: [689, 155.6], text: "JET ONLY:", size: 7.2, stretch: 0.9}
-    - {draw: speed-label, at: [689, 166.4], text: "Between", size: 10.6, stretch: 1.02}
-    - {draw: speed-label, at: [689, 177.4], text: "260-", size: 10.6, stretch: 1.02}
-    - {draw: speed-label, at: [689, 188.4], text: "280 KT", size: 10.6, stretch: 1.02}
-    - {draw: altitude-limit, points: [[689, 192.6], [724.5, 192.6]]}
-    - {draw: altitude-label, at: [689, 204], text: "FL260", size: 10.8, stretch: 1.02}
-    - {draw: pointer, points: [[706, 259], [710, 259], [728, 239]]}
-    - {draw: terminal-heading, at: [672, 267.5], text: "DOBAK", size: 11.5, stretch: 0.94}
-    - {draw: terminal-heading, at: [672, 278.1], text: "JET ONLY:", size: 7.2, stretch: 0.9}
-    - {draw: speed-label, at: [672, 288.9], text: "Between", size: 10.6, stretch: 1.02}
-    - {draw: speed-label, at: [672, 300.7], text: "260-280 KT", size: 10.6, stretch: 1.02}
-    - {draw: altitude-limit, points: [[672, 305.7], [707.5, 305.7]]}
-    - {draw: altitude-label, at: [672, 317.1], text: "FL260", size: 10.8, stretch: 1.02}
-    - {draw: pointer, points: [[688, 661], [692, 661], [669, 676]]}
-    - {draw: terminal-heading, at: [674, 595.5], text: "NORKU", size: 12.6, stretch: 0.98}
-    - {draw: terminal-heading, at: [674, 606.1], text: "JET ONLY:", size: 7.2, stretch: 0.9}
-    - {draw: speed-label, at: [674, 616.9], text: "Between", size: 10.6, stretch: 1.02}
-    - {draw: speed-label, at: [674, 628.3], text: "260-280 KT", size: 10.6, stretch: 1.02}
-    - {draw: altitude-limit, points: [[674, 632.9], [709.5, 632.9]]}
-    - {draw: altitude-label, at: [674, 644.3], text: "FL280", size: 10.8, stretch: 1.02}
-    - {draw: altitude-label, at: [674, 655.7], text: "FL200", size: 10.8, stretch: 1.02}
-    - {draw: altitude-limit, points: [[674, 658.7], [709.5, 658.7]]}
-    - {draw: terminal-heading, at: [286, 561], text: "(IAF)", size: 8, stretch: 0.9}
-    - {draw: terminal-heading, at: [286, 572], text: "ARTIP", size: 11.5, stretch: 0.95}
-    - {draw: altitude-limit, points: [[286, 576], [322, 576]]}
-    - {draw: altitude-label, at: [286, 587], text: "FL100", size: 10.8}
-    - {draw: altitude-label, at: [290, 598.8], text: "FL70", size: 10.8}
-    - {draw: altitude-limit, points: [[286, 602.5], [322, 602.5]]}
-    - {draw: terminal-heading, at: [286, 613], text: "JET ONLY:", size: 7.2, stretch: 0.9}
-    - {draw: altitude-limit, points: [[286, 617], [322, 617]]}
-    - {draw: altitude-label, at: [286, 628.5], text: "FL100", size: 10.8}
-    - {draw: terminal-heading, at: [286, 636.5], text: "or as instructed", size: 7.5, stretch: 0.84}
-    - {draw: terminal-heading, at: [286, 644.5], text: "by ATC", size: 7.5, stretch: 0.86}
-  vor:
-    - {draw: vor-dme-shaded, at: [581, 255]}
-    - {draw: pointer, points: [[529, 236.5], [529, 241], [566, 250.5]]}
-    - {draw: banner, at: [448, 228.9], size: [82, 23], rounding: 2.2}
-    - {draw: note-box, at: [447, 227.5], size: [82, 23], rounding: 2.2}
-    - {draw: paper, at: [473.5, 224.5], size: [29, 6]}
-    - {draw: terminal-heading, at: [488, 230.3], text: "EELDE", size: 8.4, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [452.2, 236.1], text: "D", size: 6.6, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [491.28, 243.5], text: "112.4 EEL", size: 12.6, anchor: "middle", stretch: 0.92}
-    - {draw: morse-ident, at: [474.8, 246.1], ident: "EEL", size: [28.4, 1.6]}
-    - {draw: vor-dme-open, at: [85, 537]}
-    - {draw: pointer, points: [[80, 489], [84.5, 489], [84.5, 521]]}
-    - {draw: banner, at: [45, 467.9], size: [75, 22.5], rounding: 2.2}
-    - {draw: note-box, at: [44, 466.5], size: [75, 22.5], rounding: 2.2}
-    - {draw: paper, at: [52.5, 463.5], size: [58, 6]}
-    - {draw: terminal-heading, at: [81.5, 469.3], text: "SPIJKERBOOR", size: 8.4, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [49.2, 475.1], text: "D", size: 6.6, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [84.5, 482.5], text: "113.3 SPY", size: 11.8, anchor: "middle", stretch: 0.87}
-    - {draw: morse-ident, at: [55, 484.6], ident: "SPY", size: [55, 1.6]}
-    - {draw: pointer, points: [[100, 636], [100, 640.5], [71.5, 632.5]]}
-    - {draw: banner, at: [101, 629.4], size: [75, 22.5], rounding: 2.2}
-    - {draw: note-box, at: [100, 628], size: [75, 22.5], rounding: 2.2}
-    - {draw: paper, at: [114.5, 622], size: [46, 10]}
-    - {draw: terminal-heading, at: [137.5, 630.8], text: "SCHIPHOL", size: 8.4, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [105.2, 636.6], text: "D", size: 6.6, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [140.5, 644], text: "108.4 SPL", size: 11.8, anchor: "middle", stretch: 0.88}
-    - {draw: morse-ident, at: [112, 646.1], ident: "SPL", size: [53, 1.6]}
-    - {draw: vor-dme-shaded, at: [607, 716.5]}
-    - {draw: pointer, points: [[551.5, 696.5], [551.5, 701], [591.5, 712.5]]}
-    - {draw: banner, at: [484, 687.9], size: [68.5, 22.5], rounding: 2.2}
-    - {draw: note-box, at: [483, 686.5], size: [68.5, 22.5], rounding: 2.2}
-    - {draw: paper, at: [500.25, 683.5], size: [34, 6]}
-    - {draw: terminal-heading, at: [517.25, 689.3], text: "REKKEN", size: 8.4, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [488.2, 695.1], text: "D", size: 6.6, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [519.99, 702.5], text: "116.8 RKN", size: 11.8, anchor: "middle", stretch: 0.84}
-    - {draw: morse-ident, at: [494.95, 704.6], ident: "RKN", size: [46.6, 1.6]}
-    - {draw: terminal-heading, at: [517, 720], text: "JET ONLY:", size: 7.2, anchor: "middle", stretch: 0.9}
-    - {draw: speed-label, at: [517, 730.8], text: "Between", size: 10.6, anchor: "middle", stretch: 1.02}
-    - {draw: speed-label, at: [517, 742.6], text: "260-280 KT", size: 10.6, anchor: "middle", stretch: 1.02}
-    - {draw: altitude-limit, points: [[499.25, 747.6], [534.75, 747.6]]}
-    - {draw: altitude-label, at: [517, 759], text: "FL180", size: 10.8, anchor: "middle", stretch: 1.02}
-  holding-2:
-    - {draw: callout-panel, points: [[34.5, 143], [169, 143.5], [168, 321], [33.5, 321]]}
-    - {draw: terminal-heading, at: [102, 158], text: "HOLDING OVER", size: 12.1, anchor: "middle", stretch: 0.94}
-    - {draw: terminal-heading, at: [102, 175], text: "NARSO", size: 12.2, anchor: "middle", stretch: 0.94}
-    - {draw: rule, points: [[113, 184], [113.5, 219]]}
-    - {draw: track-arrowhead, at: [113.5, 220], angle: 88.9966, scale: 0.7495}
-    - {draw: label, at: [116, 198], text: "R176", size: 8, angle: 89, anchor: "middle"}
-    - {draw: label, at: [103.5, 199], text: "D27.0", size: 8.4, angle: 89, anchor: "middle"}
-    - {draw: terminal-heading, at: [92.5, 198], text: "EEL", size: 9.6, angle: 89, anchor: "middle"}
-    - {draw: holding-track, path: "M 114.5 280.5 L 114.5 230 M 114.5 228 A 9.2 9.2 0 0 0 96.1 228 L 96.1 266.5 A 9.2 9.2 0 0 0 114.5 266.5"}
-    - {draw: track-arrowhead, at: [114.5, 255], angle: -90, scale: 1.0625}
-    - {draw: track-arrowhead, at: [96.1, 238], angle: 90, scale: 1.0625}
-    - {draw: reporting-fix, at: [114.5, 220.94], scale: 0.6192}
-    - {draw: terminal-heading, at: [113.5, 295.5], text: "356°", size: 11, angle: 89, anchor: "middle"}
-    - {draw: rule, points: [[118.5, 309.5], [118.5, 315.5]]}
-    - {draw: terminal-heading, at: [68, 248], text: "MAX 220 KT", size: 8.2, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [68, 256.8], text: "MHA FL200", size: 8, anchor: "middle", stretch: 0.9}
-  briefing:
-    - {draw: paper-area, points: [[745, 63], [977, 63.2], [975.5, 530.5], [743, 530]]}
-    - {draw: heavy-rule, points: [[745, 63], [743, 530]]}
-    - {draw: rule, points: [[744.5, 153], [976.5, 153.5]]}
-    - {draw: rule, points: [[805, 63], [804.8, 153]]}
-    - {draw: rule, points: [[853, 63], [852.8, 153]]}
-    - {draw: rule, points: [[743.8, 363], [976, 363.5]]}
-    - {draw: rule, points: [[743.4, 455], [975.8, 455.5]]}
-    - {draw: heavy-rule, points: [[743, 530], [975.5, 530.5]]}
-    - {draw: terminal-heading, at: [775, 98], text: "D-ATIS", size: 7.6, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [775, 111], text: "108.4", size: 11.2, anchor: "middle", stretch: 0.92}
-    - {draw: terminal-heading, at: [775, 123], text: "132.980", size: 11.2, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [829, 98], text: "Apt Elev", size: 8.4, anchor: "middle", stretch: 0.9}
-    - {draw: terminal-heading, at: [831, 111], text: "-11", size: 11.2, anchor: "middle", stretch: 0.98, tracking: 0.6}
-    - {draw: terminal-heading, at: [858, 74], text: "Alt Set: hPa", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 83.2], text: "Trans level: By ATC", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 92.4], text: "1. B-RNAV equipment", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 101.6], text: "MANDATORY.", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 110.8], text: "2. Navigation in the initial", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 120], text: "and intermediate approach", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 129.2], text: "is primarily based on", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 138.4], text: "RADAR vectors provided by", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [858, 147.6], text: "ATC.", size: 8.25, stretch: 0.94}
-    - {draw: terminal-heading, at: [861.5, 175], text: "EELDE 1A [EEL1A]", size: 14.2, anchor: "middle", stretch: 0.79}
-    - {draw: terminal-heading, at: [861.5, 193], text: "NORKU 2A [NORK2A]", size: 14.2, anchor: "middle", stretch: 0.77}
-    - {draw: terminal-heading, at: [861.5, 211], text: "REKKEN 2A [RKN2A]", size: 14.2, anchor: "middle", stretch: 0.77}
-    - {draw: terminal-heading, at: [861.5, 233], text: "EELDE 1B [EEL1B]", size: 14.2, anchor: "middle", stretch: 0.79}
-    - {draw: terminal-heading, at: [861.5, 251], text: "NORKU 2B [NORK2B]", size: 14.2, anchor: "middle", stretch: 0.77}
-    - {draw: terminal-heading, at: [861.5, 269], text: "REKKEN 2B [RKN2B]", size: 14.2, anchor: "middle", stretch: 0.77}
-    - {draw: terminal-heading, at: [861.5, 282], text: "BY ATC", size: 10.2, anchor: "middle", stretch: 0.8}
-    - {draw: terminal-heading, at: [861.5, 304], text: "ARRIVALS", size: 14.8, anchor: "middle", stretch: 0.8}
-    - {draw: speed-banner, at: [785, 307], size: [43, 12.5]}
-    - {draw: reverse-label, at: [806.5, 316.8], text: "SPEED:", size: 10.5, anchor: "middle", stretch: 0.92}
-    - {draw: speed-label, at: [830.5, 316.8], text: "FOR JET AIRCRAFT:", size: 10.8, stretch: 1.01}
-    - {draw: speed-label, at: [862, 329.8], text: "MAX 250 KT BELOW FL100", size: 10.8, anchor: "middle"}
-    - {draw: speed-label, at: [862, 342.8], text: "UNLESS OTHERWISE INSTRUCTED", size: 10.8, anchor: "middle"}
-    - {draw: speed-label, at: [858, 355.5], text: "MAX 250 KT AT IAF", size: 10.8, anchor: "middle"}
-    - {draw: note-disc, at: [924.5, 351.8], radius: 4.3}
-    - {draw: reverse-label, at: [924.5, 354.5], text: "1", size: 7.2, anchor: "middle"}
-    - {draw: note-disc, at: [752.5, 377.5], radius: 4.3}
-    - {draw: reverse-label, at: [752.5, 380.2], text: "1", size: 7.2, anchor: "middle"}
-    - {draw: terminal-heading, at: [759, 380.5], text: "Additionally ATC may request specific speeds for", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 389.8], text: "accurate spacing. Comply with any level or speed", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 399.1], text: "adjustment as soon as possible within operational", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 408.4], text: "requirements. If a level or speed change for", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 417.7], text: "aircraft performance reasons or weather conditions", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 427], text: "is necessary, advise ATC.", size: 8.15, stretch: 0.95}
-    - {draw: terminal-heading, at: [759, 436.2], text: "ACTUAL DESCENT CLEARANCE WILL BE AS", size: 8.3, stretch: 0.94}
-    - {draw: terminal-heading, at: [759, 445.5], text: "DIRECTED BY ATC.", size: 8.3, stretch: 0.94}
-    - {draw: note-box, at: [792.5, 465], size: [130.5, 15], rounding: 1.2}
-    - {draw: terminal-heading, at: [857.7, 476], text: "Clearance limit is ARTIP.", size: 9.2, anchor: "middle", stretch: 0.9}
-    - {draw: pointer, points: [[803.8, 492], [814.2, 492], [809, 496.5]]}
-    - {draw: pointer, points: [[852.8, 492], [863.2, 492], [858, 496.5]]}
-    - {draw: pointer, points: [[902.8, 492], [913.2, 492], [908, 496.5]]}
-    - {draw: terminal-heading, at: [833.5, 496], text: "LOST COMMS", size: 6.2, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [883, 496], text: "LOST COMMS", size: 6.2, anchor: "middle", stretch: 0.86}
-    - {draw: pointer, points: [[803.8, 519], [814.2, 519], [809, 514.5]]}
-    - {draw: pointer, points: [[852.8, 519], [863.2, 519], [858, 514.5]]}
-    - {draw: pointer, points: [[902.8, 519], [913.2, 519], [908, 514.5]]}
-    - {draw: terminal-heading, at: [833.5, 519], text: "LOST COMMS", size: 6.2, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [883, 519], text: "LOST COMMS", size: 6.2, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [805.5, 505.5], text: "COMMS", size: 6.2, angle: -90, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [910.5, 505.5], text: "LOST", size: 6.2, angle: 90, anchor: "middle", stretch: 0.86}
-    - {draw: terminal-heading, at: [858, 508.5], text: "Refer to 10-1P pages.", size: 9, anchor: "middle", stretch: 0.84}
-  frame:
-    - {draw: neatline, points: [[35, 62], [977, 63.2], [974, 773.5], [31.5, 772]]}
-    - {draw: rule, points: [[28.52, 261], [34.02, 261]]}
-    - {draw: terminal-heading, at: [27.02, 260.5], text: "50", size: 7.6, angle: -90}
-    - {draw: rule, points: [[28.15, 335.5], [33.65, 335.5]]}
-    - {draw: terminal-heading, at: [26.65, 335], text: "40", size: 7.6, angle: -90}
-    - {draw: rule, points: [[27.78, 410], [33.28, 410]]}
-    - {draw: terminal-heading, at: [26.28, 409.5], text: "30", size: 7.6, angle: -90}
-    - {draw: rule, points: [[27.42, 484.5], [32.92, 484.5]]}
-    - {draw: terminal-heading, at: [25.92, 484], text: "20", size: 7.6, angle: -90}
-    - {draw: rule, points: [[27.05, 559], [32.55, 559]]}
-    - {draw: terminal-heading, at: [25.55, 558.5], text: "10", size: 7.6, angle: -90}
-    - {draw: rule, points: [[26.68, 633.5], [32.18, 633.5]]}
-    - {draw: terminal-heading, at: [25.18, 633], text: "0", size: 7.6, angle: -90}
-    - {draw: rule, points: [[26.32, 708], [31.82, 708]]}
-    - {draw: terminal-heading, at: [24.82, 707.5], text: "10", size: 7.6, angle: -90}
-    - {draw: rule, points: [[28.95, 640.95], [32.15, 640.95]]}
-    - {draw: rule, points: [[28.91, 648.4], [32.11, 648.4]]}
-    - {draw: rule, points: [[28.87, 655.85], [32.07, 655.85]]}
-    - {draw: rule, points: [[28.84, 663.3], [32.04, 663.3]]}
-    - {draw: rule, points: [[27, 670.75], [32, 670.75]]}
-    - {draw: rule, points: [[28.76, 678.2], [31.96, 678.2]]}
-    - {draw: rule, points: [[28.73, 685.65], [31.93, 685.65]]}
-    - {draw: rule, points: [[28.69, 693.1], [31.89, 693.1]]}
-    - {draw: rule, points: [[28.65, 700.55], [31.85, 700.55]]}
-    - {draw: terminal-heading, at: [25.5, 769], text: "1 in=12.5 NM", size: 7.8, angle: -90, stretch: 0.92}
-  header:
-    - {draw: terminal-heading, at: [36, 47], text: "EHAM/AMS", size: 16.5, stretch: 0.73}
-    - {draw: terminal-heading, at: [36, 58], text: "SCHIPHOL", size: 11, stretch: 0.92}
-    - {draw: terminal-heading, at: [119.5, 45], text: "GSPRM", size: 11.2, stretch: 0.92}
-    - {draw: pointer, points: [[172, 33.5], [200, 33.5], [199, 35.1], [176, 35.1]]}
-    - {draw: pointer, points: [[176, 35.9], [198.8, 35.9], [197.8, 37.3], [181, 37.3]]}
-    - {draw: pointer, points: [[182, 38], [197.4, 38], [196.4, 39.3], [187, 39.3]]}
-    - {draw: pointer, points: [[188, 39.9], [196, 39.9], [195, 41.1], [192, 41.1]]}
-    - {draw: terminal-heading, at: [201, 41], text: "JEPPESEN", size: 11, stretch: 1.28}
-    - {draw: terminal-heading, at: [166, 55], text: "18 AUG 17", size: 8.6, stretch: 0.92}
-    - {draw: banner, at: [209.5, 43.5], size: [12, 15.5]}
-    - {draw: note-box, at: [213, 43.5], size: [38.5, 15.5], rounding: 7.75}
-    - {draw: terminal-heading, at: [232.2, 55.2], text: "10-2", size: 11.8, anchor: "middle", stretch: 0.98}
-    - {draw: terminal-heading, at: [976.5, 45], text: "AMSTERDAM, NETHERLANDS", size: 15.5, anchor: "end", stretch: 0.78}
-    - {draw: banner, at: [941.5, 49], size: [35, 10.5]}
-    - {draw: reverse-label, at: [959, 57.2], text: "STAR", size: 8.4, anchor: "middle", tracking: 1.2}
-  footer:
-    - {draw: terminal-heading, at: [31, 780.5], text: "NOT FOR NAVIGATIONAL USE.", size: 7.4, stretch: 0.88}
-    - {draw: outline-disc, at: [841, 777.5], radius: 3.2}
-    - {draw: terminal-heading, at: [841, 779.6], text: "C", size: 5, anchor: "middle"}
-    - {draw: terminal-heading, at: [847, 780.5], text: "JEPPESEN, 2017. ALL RIGHTS RESERVED.", size: 7.3, stretch: 0.85}
-    - {draw: italic-label, at: [20, 818.2], text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATIONAL USE.", size: 9.2, stretch: 0.83}
-    - {draw: italic-label, at: [20, 830], text: "© Jeppesen Sanderson, Inc. 2018", size: 9.2, stretch: 0.83}
+canvas: [1000, 836]
+
+projection:
+  origin: N53.0000000 E6.0000000
+  at: [396, 329]
+  east: [451, 0]
+  north: [0, -451]
+
+fixes:
+  BEDUM: {at: N53.3587917 E6.6130188, type: "compulsory-fix"}
+  TEMLU: {at: N53.4856410 E6.8943254, type: "reporting-fix"}
+  KUBAT: {at: N53.4095635 E6.9820132, type: "reporting-fix"}
+  DOBAK: {at: N53.2208173 E7.2480705, type: "reporting-fix"}
+  NOVEN: {at: N52.7217385 E5.9084811, type: "reporting-fix"}
+  ARTIP: {at: N52.5259071 E5.5808998, type: "compulsory-fix"}
+  OSKUR: {at: N52.5022571 E6.0327812, type: "reporting-fix"}
+  NARSO: {at: N52.7218179 E6.7175209, type: "reporting-fix"}
+  ROBIS: {at: N52.4835724 E6.4733072, type: "reporting-fix"}
+  SONSA: {at: N52.3513455 E6.7441250, type: "reporting-fix"}
+  NORKU: {at: N52.2288426 E6.9701078, type: "compulsory-fix"}
+
+stations:
+  SPL: {at: N52.3249971 E4.7658187, type: "vor-dme-open"}
+  EEL: {at: N53.1621238 E6.6841835, type: "vor-dme-shaded"}
+  SPY: {at: N52.5333544 E4.8663730, type: "vor-dme-open"}
+  RKN: {at: N52.1383129 E6.7621998, type: "vor-dme-shaded"}
+
+frame:
+  - {at: [0.0, 0.0], extent: [1000.0, 836.0], surface: "paper"}
+  - {via: [[567.0, 71.0], [578.0, 82.0], [586.0, 94.0], [598.0, 106.0], [612.0, 113.0], [628.0, 118.0], [642.0, 126.0],
+      [646.0, 138.0], [646.0, 152.0], [651.0, 166.0], [661.0, 178.0], [674.0, 188.0]], boundary: "muted", broken: true}
+  - {via: [[674.0, 188.0], [686.0, 194.0], [702.0, 195.0], [718.0, 194.0], [727.0, 195.0], [728.0, 206.0]], boundary: "muted", weight: 1.05, broken: true}
+  - {via: [[728.0, 206.0], [730.0, 224.0], [733.0, 244.0], [732.0, 255.0], [725.0, 261.0], [724.0, 275.0], [728.0, 290.0],
+      [730.0, 308.0], [732.0, 326.0], [728.0, 344.0], [721.0, 362.0], [711.0, 380.0], [700.0, 398.0], [693.0, 415.0], [690.0, 434.0],
+      [689.5, 458.0], [688.5, 480.0], [684.0, 491.0], [675.0, 492.0], [667.0, 488.0], [655.0, 490.0], [642.0, 489.0], [632.0, 484.0],
+      [618.0, 483.0], [607.0, 486.0], [599.0, 492.0], [596.0, 503.0], [602.0, 514.0], [609.0, 521.0], [604.0, 528.0], [599.0, 540.0],
+      [600.0, 560.0], [605.0, 571.0], [616.0, 574.0], [630.0, 577.0], [645.0, 582.0], [658.0, 586.0], [663.0, 575.0], [668.0, 569.0],
+      [673.0, 580.0], [678.0, 598.0], [683.0, 616.0], [686.0, 631.0], [687.0, 642.0], [681.0, 651.0], [683.0, 663.0], [688.0, 670.0],
+      [681.0, 677.0], [668.0, 685.0], [657.0, 694.0], [649.0, 704.0], [640.0, 709.0], [636.0, 720.0], [627.0, 725.0], [614.0, 729.0],
+      [606.0, 739.0], [597.0, 745.0], [587.0, 749.0], [587.0, 759.0], [598.0, 763.0], [612.0, 772.5]],
+      boundary: "muted", broken: true}
+  - {at: [685.5, 449.0], angle: -89.0, text: "NETHERLANDS", align: "middle", size: 8.0, tracking: 0.6}
+  - {at: [698.5, 449.0], angle: -89.0, text: "GERMANY", align: "middle", size: 8.0, tracking: 0.8}
+  - {via: [[35.0, 62.0], [977.0, 63.2], [974.0, 773.5], [31.5, 772.0]], closed: true, weight: 1.85}
+  - {via: [[28.52, 261.0], [34.02, 261.0]], weight: 0.85}
+  - {at: [27.02, 260.5], angle: -90.0, value: "50", bold: true, size: 7.6}
+  - {via: [[28.15, 335.5], [33.65, 335.5]], weight: 0.85}
+  - {at: [26.65, 335.0], angle: -90.0, value: "40", bold: true, size: 7.6}
+  - {via: [[27.78, 410.0], [33.28, 410.0]], weight: 0.85}
+  - {at: [26.28, 409.5], angle: -90.0, value: "30", bold: true, size: 7.6}
+  - {via: [[27.42, 484.5], [32.92, 484.5]], weight: 0.85}
+  - {at: [25.92, 484.0], angle: -90.0, value: "20", bold: true, size: 7.6}
+  - {via: [[27.05, 559.0], [32.55, 559.0]], weight: 0.85}
+  - {at: [25.55, 558.5], angle: -90.0, value: "10", bold: true, size: 7.6}
+  - {via: [[26.68, 633.5], [32.18, 633.5]], weight: 0.85}
+  - {at: [25.18, 633.0], angle: -90.0, value: "0", bold: true, size: 7.6}
+  - {via: [[26.32, 708.0], [31.82, 708.0]], weight: 0.85}
+  - {at: [24.82, 707.5], angle: -90.0, value: "10", bold: true, size: 7.6}
+  - {via: [[28.95, 640.95], [32.15, 640.95]], weight: 0.85}
+  - {via: [[28.91, 648.4], [32.11, 648.4]], weight: 0.85}
+  - {via: [[28.87, 655.85], [32.07, 655.85]], weight: 0.85}
+  - {via: [[28.84, 663.3], [32.04, 663.3]], weight: 0.85}
+  - {via: [[27.0, 670.75], [32.0, 670.75]], weight: 0.85}
+  - {via: [[28.76, 678.2], [31.96, 678.2]], weight: 0.85}
+  - {via: [[28.73, 685.65], [31.93, 685.65]], weight: 0.85}
+  - {via: [[28.69, 693.1], [31.89, 693.1]], weight: 0.85}
+  - {via: [[28.65, 700.55], [31.85, 700.55]], weight: 0.85}
+  - {at: [25.5, 769.0], angle: -90.0, text: "1 in=12.5 NM", bold: true, size: 7.8, fit: 0.92}
+
+grid:
+  - {via: [N53.5867322 E4.9952241, N53.4414950 E4.9964055], boundary: "muted", weight: 0.5}
+  - {via: [N53.0135709 E5.0030389, N52.0468459 E5.0158679], boundary: "muted", weight: 0.5}
+  - {via: [N53.5909073 E6.0205451, N52.0509978 E6.0003605], boundary: "muted", weight: 0.5}
+  - {via: [N53.5853235 E7.0402286, N52.0445647 E6.9916515], boundary: "muted", weight: 0.5}
+  - {via: [N52.5362029 E8.0032917, N52.0320239 E7.9768006], boundary: "muted", weight: 0.5}
+  - {via: [N52.9936481 E4.6663861, N52.9938324 E4.6829604], boundary: "muted", weight: 0.5}
+  - {via: [N52.9943828 E4.7547905, N52.9904452 E7.2819370], boundary: "muted", weight: 0.5}
+  - {via: [N53.5899033 E5.5069256, N53.5810343 E5.5070283], weight: 0.85}
+  - {via: [N53.5890963 E6.5266837, N53.5802274 E6.5265740], weight: 0.85}
+  - {via: [N52.0222363 E5.0164165, N52.0133679 E5.0166140], weight: 0.85}
+  - {at: N52.0255619 E5.0163424, coordinate: "05-00", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0249049 E5.5081901, N52.0160360 E5.5082888], weight: 0.85}
+  - {at: N52.0282308 E5.5081530, coordinate: "05-30", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0254989 E6.0000000, N52.0166297 E6.0000000], weight: 0.85}
+  - {at: N52.0288248 E6.0000000, coordinate: "06-00", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0240028 E6.4954029, N52.0151338 E6.4953034], weight: 0.85}
+  - {at: N52.0273286 E6.4954402, coordinate: "06-30", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0201799 E6.9907436, N52.0113115 E6.9905446], weight: 0.85}
+  - {at: N52.0235055 E6.9908182, coordinate: "07-00", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0145200 E7.4823810, N52.0056527 E7.4820834], weight: 0.85}
+  - {at: N52.0178452 E7.4824927, coordinate: "07-30", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.0065347 E7.9756595, N51.9976688 E7.9752629], weight: 0.85}
+  - {at: N52.0098593 E7.9758083, coordinate: "08-00", align: "middle", size: 6.8, fit: 0.9}
+  - {at: N53.4215599 E4.9991061, coordinate: "05-00", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N53.4980362 E4.6543507, N53.4982016 E4.6692575], weight: 0.85}
+  - {at: N53.4930247 E4.7029667, coordinate: "53-30", align: "middle", size: 6.8, fit: 0.9}
+  - {at: N52.9886716 E4.7181156, coordinate: "53-00", align: "middle", size: 6.8, fit: 0.9}
+  - {via: [N52.4925842 E4.6780428, N52.4927468 E4.6926066], weight: 0.85}
+  - {at: N52.4875635 E4.7255372, coordinate: "52-30", align: "middle", size: 6.8, fit: 0.9}
+
+moras:
+  - {at: N53.4973720 E4.8016226, value: "1", bold: true, size: 18.0, fit: 0.86}
+  - {at: N53.4977151 E4.8366544, value: "5", bold: true, size: 11.6, fit: 0.88}
+  - {at: N53.5066792 E5.4892464, value: "1", bold: true, size: 18.0, fit: 0.86}
+  - {at: N53.5068225 E5.5242898, value: "6", bold: true, size: 11.6, fit: 0.88}
+  - {at: N53.5160419 E6.3766221, value: "1", bold: true, size: 18.0, fit: 0.86}
+  - {at: N53.5159274 E6.4116734, value: "7", bold: true, size: 11.6, fit: 0.88}
+  - {at: N53.2299157 E7.1075612, value: "2", bold: true, size: 18.0, fit: 0.86}
+  - {at: N53.2295888 E7.1423751, value: "3", bold: true, size: 11.6, fit: 0.88}
+  - {at: N52.4242202 E4.8182924, value: "1", bold: true, size: 18.0, fit: 0.86}
+  - {at: N52.4245585 E4.8524651, value: "7", bold: true, size: 11.6, fit: 0.88}
+  - {at: N52.3457844 E5.8366790, value: "2", bold: true, size: 18.0, fit: 0.86}
+  - {at: N52.3458269 E5.8707949, value: "4", bold: true, size: 11.6, fit: 0.88}
+  - {at: N52.5775448 E6.5254097, value: "2", bold: true, size: 18.0, fit: 0.86}
+  - {at: N52.5773872 E6.5597059, value: "2", bold: true, size: 11.6, fit: 0.88}
+  - {at: N52.4940030 E7.4822641, value: "2", bold: true, size: 18.0, fit: 0.86}
+  - {at: N52.4935674 E7.5164882, value: "5", bold: true, size: 11.6, fit: 0.88}
+  - {at: N52.2687201 E8.0146430, value: "2", bold: true, size: 18.0, fit: 0.86}
+  - {at: N52.2681299 E8.0486851, value: "7", bold: true, size: 11.6, fit: 0.88}
+
+north:
+  - {at: [285.0, 274.0], symbol: "true-north"}
+
+msa:
+  - {via: [[33.0, 446.0], [46.213, 444.723], [59.483, 444.39], [72.743, 445.004], [85.926, 446.561], [98.965, 449.053],
+      [111.792, 452.467], [124.344, 456.787], [136.556, 461.99], [148.367, 468.051], [159.715, 474.937], [170.545, 482.614],
+      [180.799, 491.043], [190.427, 500.181], [199.38, 509.982], [207.611, 520.396], [215.08, 531.37], [221.748, 542.849],
+      [227.581, 554.773], [232.55, 567.082], [236.629, 579.714], [239.798, 592.605], [242.04, 605.689], [243.344, 618.899],
+      [243.704, 632.169], [243.118, 645.43], [241.588, 658.616], [239.123, 671.659], [235.735, 684.494], [231.441, 697.055],
+      [226.263, 709.278], [220.227, 721.101], [213.364, 732.463], [205.709, 743.308], [197.301, 753.58], [188.183, 763.227],
+      [178.4, 772.2]], boundary: "warning", weight: 1.8}
+  - {via: [[56.6, 646.5], [60.0, 715.5]], boundary: "warning", weight: 1.9}
+  - {via: [[61.5, 749.5], [62.5, 772.0]], boundary: "warning", weight: 1.9}
+  - {at: [58.5, 732.5], angle: 87.0, bearing: "357°", tone: "warning", align: "middle", size: 10.0}
+  - {via: [[68.3, 642.0], [151.0, 711.5]], boundary: "warning", weight: 1.9}
+  - {via: [[175.0, 731.5], [198.5, 751.2]], boundary: "warning", weight: 1.9}
+  - {at: [163.0, 721.5], angle: 40.0, bearing: "310°", tone: "warning", align: "middle", size: 10.0}
+  - {at: [149.0, 581.0], value: "1700", tone: "warning", align: "middle", size: 14.5, fit: 0.92}
+  - {at: [101.5, 723.0], value: "2300", tone: "warning", align: "middle", size: 14.5, fit: 0.92}
+  - {arcLabel: {center: {ref: "SPL", offset: [-0.2, 0.3]}, radius: 181.5, angle: -2, text: "SPL VOR", size: 13.4, reverse: true}}
+
+airports:
+  - {at: N52.9184230 E4.7864008, symbol: "airport-plan"}
+  - {at: N52.9348443 E4.8779219, text: "DE KOOY", align: "middle", size: 7.8, fit: 0.95}
+  - {at: N52.9182166 E4.8783533, text: "EHKD", align: "middle", size: 7.8, fit: 0.95}
+  - {at: N53.2281542 E5.7666527, radius: 5.0, surface: "paper", boundary: "ink", weight: 1.2}
+  - {at: N53.2681767 E5.8331680, text: "LEEUWARDEN", align: "middle", size: 7.8, fit: 0.95}
+  - {at: N53.2515470 E5.8332327, text: "EHLW", align: "middle", size: 7.8, fit: 0.95}
+  - {at: N53.1326103 E6.6061016, symbol: "airport-plan"}
+  - {at: N53.1408658 E6.4990189, text: "GRONINGEN", align: "middle", size: 7.6, fit: 0.95}
+  - {at: N53.1242365 E6.4988261, text: "Eelde", align: "middle", size: 7.6, fit: 0.95}
+  - {at: N53.1076072 E6.4986335, text: "EHGG", align: "middle", size: 7.6, fit: 0.95}
+  - {at: N53.3858196 E7.2640381, symbol: "airport-plan"}
+  - {via: [N53.4348635 E7.2394319, N53.4347287 E7.2524563, N53.3991213 E7.2644312], closed: true, surface: "ink"}
+  - {at: N53.4547393 E7.2474568, text: "EMDEN", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N53.4381121 E7.2469715, text: "EDWE", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.4602904 E5.5378617, symbol: "airport-plan"}
+  - {at: N52.4203219 E5.5237414, text: "LELYSTAD", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.4036926 E5.5239223, text: "EHLE", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.2461071 E6.0543168, symbol: "airport-plan"}
+  - {at: N52.3037286 E6.0978986, text: "DEVENTER", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.2870989 E6.0978615, text: "Teuge", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.2704692 E6.0978245, text: "EHTE", align: "middle", size: 7.8, fit: 0.92}
+  - {at: N52.1254561 E7.6757488, symbol: "airport-plan"}
+  - {at: N52.1699470 E7.7425292, text: "MUNSTER OSNABRUCK", align: "middle", size: 7.8, fit: 0.95}
+  - {at: N52.1522139 E7.7418271, text: "EDDG", align: "middle", size: 7.8, fit: 0.95}
+
+obstacles:
+  - {via: [N52.4013413 E7.7744018, N52.3999604 E7.7770374, N52.3988490 E7.7797782, N52.3980071 E7.7826243, N52.3974347 E7.7855758,
+      N52.3971319 E7.7886327, N52.3970985 E7.7917951, N52.3973347 E7.7950629, N52.3978403 E7.7984364, N52.3841827 E7.7904767,
+      N52.3829980 E7.7986029, N52.3640052 E7.7725086, N52.3881449 E7.7632686, N52.3869621 E7.7713962], closed: true, surface: "ink"}
+  - {at: N52.3469517 E7.7713512, value: "1437", align: "middle", bold: true, size: 8.6}
+  - {via: [N52.3149743 E7.7591758, N52.3369769 E7.7709480, N52.3146461 E7.7809299], boundary: "ink", weight: 0.7}
+  - {at: N52.3181356 E7.7701871, radius: 0.9, surface: "ink"}
+
+aerodrome:
+  - {at: {ref: "SPL", offset: [-0.3, 0.0]}, radius: 20.6, surface: "paper", boundary: "ink", weight: 1.2}
+  - {at: "SPL", nav: "SPL"}
+  - {via: [N52.3588939 E4.7212919, {ref: "SPL", offset: [-13.0, -0.5]}], weight: 1.8}
+  - {via: [N52.3588939 E4.7212919, {ref: "SPL", offset: [-13.0, -0.5]}], boundary: "paper", weight: 1.2}
+  - {via: [{ref: "SPL", offset: [-4.0, -5.5]}, {ref: "SPL", offset: [-5.0, 11.5]}], weight: 1.8}
+  - {via: [{ref: "SPL", offset: [-4.0, -5.5]}, {ref: "SPL", offset: [-5.0, 11.5]}], boundary: "paper", weight: 1.2}
+  - {via: [{ref: "SPL", offset: [2.0, 3.5]}, N52.2862572 E4.7723456], weight: 1.8}
+  - {via: [{ref: "SPL", offset: [2.0, 3.5]}, N52.2862572 E4.7723456], boundary: "paper", weight: 1.2}
+  - {via: [{ref: "SPL", offset: [-3.0, 1.5]}, N52.3199776 E4.8167482], weight: 1.8}
+  - {via: [{ref: "SPL", offset: [-3.0, 1.5]}, N52.3199776 E4.8167482], boundary: "paper", weight: 1.2}
+  - {via: [N52.2860468 E4.7524143, N52.3088560 E4.8134215], weight: 1.8}
+  - {via: [N52.2860468 E4.7524143, N52.3088560 E4.8134215], boundary: "paper", weight: 1.2}
+  - {via: [N52.2886251 E4.7867800, {ref: "SPL", offset: [13.0, 4.5]}], weight: 1.8}
+  - {via: [N52.2886251 E4.7867800, {ref: "SPL", offset: [13.0, 4.5]}], boundary: "paper", weight: 1.2}
+
+routes:
+  - {via: [{ref: "BEDUM", offset: [2.0, 13.52]}, N53.2603816 E6.6461052], weight: 1.8}
+  - {at: N53.2452478 E6.6518656, angle: 76.651, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N53.2201908 E6.6515557, angle: 76.651, text: "R345", align: "middle", bold: true, size: 7.4}
+  - {at: N53.2889427 E6.6046017, angle: 76.0, bearing: "165°", align: "middle", bold: true, size: 9.8}
+  - {via: [N53.2653284 E6.6132035, N53.2502191 E6.6192507], weight: 0.85}
+  - {at: N53.2459083 E6.6210043, angle: 76.014, symbol: "track-arrowhead", scale: 0.6879}
+  - {at: N53.2931245 E6.6528864, angle: 76.0, value: "11", align: "middle", bold: true, size: 8.5}
+  - {via: [{ref: "TEMLU", offset: [-3.0, 13.52]}, N53.2549243 E6.7469410], weight: 1.8}
+  - {at: N53.2405222 E6.7372718, angle: 111.297, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N53.2157479 E6.7309847, angle: -68.703, text: "R020", align: "middle", bold: true, size: 7.4}
+  - {at: N53.4157573 E6.8928637, angle: -68.0, bearing: "200°", align: "middle", bold: true, size: 9.8}
+  - {via: [N53.3940672 E6.8782433, N53.3797490 E6.8681729], weight: 0.85}
+  - {at: N53.3756674 E6.8653024, angle: 112.043, symbol: "track-arrowhead", scale: 0.6878}
+  - {at: N53.3520640 E6.8060930, angle: -68.0, value: "20", align: "middle", bold: true, size: 8.5}
+  - {via: [{ref: "KUBAT", offset: [-5.0, 12.52]}, N53.2421228 E6.7861838], weight: 1.8}
+  - {at: N53.2297200 E6.7705914, angle: 126.339, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N53.2067769 E6.7537751, angle: -53.661, text: "R035", align: "middle", bold: true, size: 7.4}
+  - {at: N53.3333269 E6.9431321, angle: -53.0, bearing: "215°", align: "middle", bold: true, size: 9.8}
+  - {via: [N53.3148620 E6.9193791, N53.3025869 E6.9034940], weight: 0.85}
+  - {at: N53.2990954 E6.8989309, angle: 127.016, symbol: "track-arrowhead", scale: 0.6873}
+  - {at: N53.3249644 E6.8761215, angle: -53.0, value: "17", align: "middle", bold: true, size: 8.5}
+  - {via: [N53.3217913 E6.9985635, N53.2258557 E6.8104839], weight: 1.8}
+  - {at: N53.2157650 E6.7907857, angle: 138.814, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N53.1955407 E6.7660848, angle: -41.186, text: "R048", align: "middle", bold: true, size: 7.4}
+  - {at: N53.2755352 E6.9604032, angle: -40.0, bearing: "228°", align: "middle", bold: true, size: 9.8}
+  - {via: [N53.2600211 E6.9283613, N53.2501965 E6.9082469], weight: 0.85}
+  - {at: N53.2474014 E6.9025177, angle: 140.054, symbol: "track-arrowhead", scale: 0.6872}
+  - {at: N53.2804575 E6.8974648, angle: -40.0, value: "16", align: "middle", bold: true, size: 8.5}
+  - {via: [{ref: "DOBAK", offset: [-8.0, 7.02]}, N53.1751840 E6.8496473], weight: 1.8}
+  - {at: N53.1730239 E6.8240046, angle: 171.338, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N53.1639348 E6.7850542, angle: -8.662, text: "R081", align: "middle", bold: true, size: 7.4}
+  - {at: N53.1809686 E7.1248017, angle: -8.0, bearing: "261°", align: "middle", bold: true, size: 9.8}
+  - {via: [N53.1772496 E7.0783068, N53.1753055 E7.0525816], weight: 0.85}
+  - {at: N53.1747489 E7.0452425, angle: 171.958, symbol: "track-arrowhead", scale: 0.688}
+  - {at: N53.1973532 E7.0289868, angle: -8.0, value: "20", align: "middle", bold: true, size: 8.5}
+  - {via: [N53.1379603 E6.6431399, N53.1209885 E6.6135900], weight: 1.8}
+  - {at: N53.0972529 E6.5904378, angle: -44.248, bearing: "226°", align: "middle", bold: true, size: 9.7}
+  - {at: N52.9198012 E6.2554187, angle: -44.248, value: "39.0", align: "middle", bold: true, size: 8.5}
+  - {at: N52.9036696 E6.2812809, angle: -44.248, text: "EELDE 1A", align: "middle", bold: true, size: 8.5}
+  - {via: [N53.0843791 E6.5499667, {ref: "NOVEN", offset: [11.014, -5.364]}], weight: 1.8}
+  - {at: {ref: "NOVEN", offset: [6.0, -0.48]}, angle: 135.752, symbol: "track-arrowhead", scale: 1.4}
+  - {via: [N52.7351652 E5.9840342, {ref: "NOVEN", offset: [12.43, 2.02]}], weight: 0.85}
+  - {at: {ref: "NOVEN", offset: [11.36, 3.08]}, angle: 135.526, symbol: "track-arrowhead", scale: 0.6254}
+  - {at: N52.7076489 E5.9863132, angle: -44.5, text: "D", align: "middle", bold: true, size: 7.8}
+  - {via: [{ref: "NOVEN", offset: [-6.0, 11.52]}, {ref: "ARTIP", offset: [6.0, -0.48]}], weight: 1.8}
+  - {at: {ref: "ARTIP", offset: [6.0, -0.48]}, angle: 135.746, symbol: "track-arrowhead", scale: 1.1876}
+  - {at: N52.6216979 E5.7552924, angle: -44.5, value: "17", align: "middle", bold: true, size: 8.8}
+  - {via: [N53.1266275 E6.6873147, N53.1198284 E6.6878084], weight: 1.8}
+  - {at: N53.0930718 E6.6771974, angle: 86.962, bearing: "176°", align: "middle", bold: true, size: 9.7}
+  - {at: N52.9052986 E6.7106260, angle: 86.962, value: "27.0", align: "middle", bold: true, size: 8.5}
+  - {at: N52.9043241 E6.6734566, angle: 86.962, text: "EELDE 1B", align: "middle", bold: true, size: 8.5}
+  - {via: [N53.0669702 E6.6916295, {ref: "NARSO", offset: [-0.871, -10.47]}], weight: 1.8}
+  - {at: {ref: "NARSO", offset: [-0.5, -3.48]}, angle: 86.962, symbol: "track-arrowhead", scale: 1.4}
+  - {via: [N52.7593160 E6.7388795, {ref: "NARSO", offset: [6.26, -5.49]}], weight: 0.85}
+  - {at: {ref: "NARSO", offset: [6.34, -3.99]}, angle: 87.02, symbol: "track-arrowhead", scale: 0.6252}
+  - {at: N52.7400336 E6.7653975, angle: 87.0, text: "D", align: "middle", bold: true, size: 7.8}
+  - {via: [N52.7229699 E6.7028957, N52.7280507 E6.6961699, N52.7321312 E6.6886256, N52.7352111 E6.6802632, N52.7372903 E6.6710830,
+      N52.7383686 E6.6610855, N52.7384457 E6.6502714, N52.7375216 E6.6386414, N52.7355958 E6.6261964, N52.5204435 E5.6173915],
+      weight: 1.8}
+  - {at: {ref: "ARTIP", offset: [9.0, 2.82]}, angle: 160.993, symbol: "track-arrowhead", scale: 1.1879}
+  - {at: N52.7390912 E6.5932857, angle: -19.0, bearing: "250°", align: "middle", bold: true, size: 10.2}
+  - {via: [N52.7303804 E6.5464814, N52.7254343 E6.5222188], weight: 0.85}
+  - {at: N52.7240012 E6.5152823, angle: 160.939, symbol: "track-arrowhead", scale: 0.687}
+  - {at: N52.6473332 E6.1662797, angle: -19.0, value: "43", align: "middle", bold: true, size: 8.8}
+  - {via: [N52.0746004 E7.2156290, N52.1500316 E7.0811944], weight: 0.85}
+  - {at: N52.1619071 E7.0423040, angle: 41.496, bearing: "309°", align: "middle", size: 9.4}
+  - {at: N52.1869153 E7.0501046, angle: 41.496, text: "D34.6", align: "middle", size: 7.6}
+  - {via: [N52.1845613 E7.0194064, N52.1975750 E6.9960787], weight: 0.85}
+  - {at: {ref: "NORKU", offset: [4.0, 11.02]}, angle: -138.504, symbol: "track-arrowhead", scale: 0.9}
+  - {at: N52.1330072 E7.1413828, angle: 40.0, text: "HMM", align: "middle", size: 9.6}
+  - {at: N52.1293454 E7.1734732, angle: 40.0, extent: [1.02, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1266719 E7.1784928, angle: 40.0, extent: [1.02, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1239984 E7.1835118, angle: 40.0, extent: [1.02, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1213247 E7.1885305, angle: 40.0, extent: [1.02, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1170665 E7.1965205, angle: 40.0, extent: [3.0, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1115141 E7.2069353, angle: 40.0, extent: [3.0, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.1043762 E7.2203177, angle: 40.0, extent: [3.0, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.0988216 E7.2307265, angle: 40.0, extent: [3.0, 1.2], corner: 0.4, surface: "ink"}
+  - {at: N52.0976402 E7.1296388, angle: 40.0, frequency: "115.65", align: "middle", size: 9.6}
+  - {at: N52.2717515 E6.8792682, angle: 40.937, value: "11", align: "middle", bold: true, size: 8.5}
+  - {at: {ref: "NORKU", offset: [-31.773, -11.599]}, angle: 40.937, ident: "NORKU", align: "middle", bold: true, size: 8.1}
+  - {at: N52.2421942 E6.8363682, angle: 40.937, text: "2A, 2B", align: "middle", bold: true, size: 8.1}
+  - {via: [{ref: "NORKU", offset: [-7.0, -0.48]}, N52.3153427 E6.7880832], weight: 1.8}
+  - {at: {ref: "SONSA", offset: [7.0, 11.52]}, angle: -139.063, symbol: "track-arrowhead", scale: 1.4}
+  - {at: N52.4076371 E6.6155942, angle: 38.199, value: "13", align: "middle", bold: true, size: 8.5}
+  - {at: N52.3903693 E6.5929384, angle: 38.199, text: "NORKU 2A", align: "middle", bold: true, size: 8.3}
+  - {via: [{ref: "SONSA", offset: [-7.0, 0.02]}, N52.4493484 E6.5184158], weight: 1.8}
+  - {at: {ref: "ROBIS", offset: [7.0, 11.02]}, angle: -141.801, symbol: "track-arrowhead", scale: 1.4}
+  - {via: [{ref: "ROBIS", offset: [-8.0, 5.02]}, {ref: "OSKUR", offset: [9.0, 6.02]}], weight: 1.8}
+  - {at: {ref: "OSKUR", offset: [9.0, 6.02]}, angle: -176.168, symbol: "track-arrowhead", scale: 1.1877}
+  - {at: N52.4894136 E6.3786954, angle: 4.0, text: "D58.5", align: "middle", size: 8.2}
+  - {via: [N52.4825074 E6.3459780, {ref: "ROBIS", offset: [-13.02, 2.22]}], weight: 0.85}
+  - {at: {ref: "ROBIS", offset: [-11.03, 2.36]}, angle: 4.011, symbol: "track-arrowhead", scale: 0.6879}
+  - {at: N52.4505206 E6.4056443, angle: 4.0, bearing: "274°", align: "middle", bold: true, size: 10.2}
+  - {via: [N52.4544647 E6.3437913, N52.4556005 E6.3184034], weight: 0.85}
+  - {at: N52.4559303 E6.3111288, angle: -176.092, symbol: "track-arrowhead", scale: 0.6878}
+  - {at: N52.4864045 E6.2621550, angle: 4.0, value: "15.5", align: "middle", bold: true, size: 8.8}
+  - {via: [{ref: "OSKUR", offset: [-9.0, 4.52]}, {ref: "ARTIP", offset: [9.0, 6.52]}], weight: 1.8}
+  - {at: {ref: "ARTIP", offset: [9.0, 6.52]}, angle: -175.169, symbol: "track-arrowhead", scale: 1.1873}
+  - {at: N52.5077495 E5.9490006, angle: 5.0, text: "D43.0", align: "middle", size: 8.2}
+  - {via: [N52.5011872 E5.9127677, {ref: "OSKUR", offset: [-11.04, 2.39]}], weight: 0.85}
+  - {at: {ref: "OSKUR", offset: [-9.05, 2.57]}, angle: 5.062, symbol: "track-arrowhead", scale: 0.6871}
+  - {at: N52.5065055 E5.8142216, angle: 5.0, value: "16.7", align: "middle", bold: true, size: 8.8}
+  - {via: [{ref: "SONSA", offset: [-0.5, -3.48]}, N52.6896133 E6.7188186], weight: 1.8}
+  - {at: N52.6896133 E6.7188186, angle: -93.076, symbol: "track-arrowhead", scale: 1.188}
+  - {at: N52.6627443 E6.7604185, angle: 87.0, text: "D35.0", align: "middle", size: 8.2}
+  - {via: [N52.6806103 E6.7368840, N52.6407240 E6.7396438], weight: 0.85}
+  - {at: N52.6362874 E6.7399338, angle: 87.031, symbol: "track-arrowhead", scale: 0.6878}
+  - {at: N52.5186632 E6.7524429, angle: 87.0, value: "23.4", align: "middle", bold: true, size: 8.8}
+  - {at: N52.5167713 E6.6995759, angle: 87.0, text: "NORKU 2B", align: "middle", bold: true, size: 8.6}
+  - {at: N52.5169407 E6.6704286, angle: 87.0, text: "REKKEN 2B", align: "middle", bold: true, size: 8.6}
+  - {via: [N52.1607705 E6.7174101, N52.1650033 E6.7087245], weight: 1.8}
+  - {at: N52.1755511 E6.6673128, angle: 37.886, bearing: "308°", align: "middle", bold: true, size: 9.7}
+  - {at: N52.3347308 E6.3696052, angle: 37.886, value: "34.7", align: "middle", bold: true, size: 8.5}
+  - {at: N52.3172140 E6.3470787, angle: 37.886, text: "REKKEN 2A", align: "middle", bold: true, size: 8.4}
+  - {via: [N52.1978847 E6.6411297, N52.4682688 E6.0783408], weight: 1.8}
+  - {at: {ref: "OSKUR", offset: [7.0, 11.02]}, angle: -142.114, symbol: "track-arrowhead", scale: 1.4}
+  - {via: [N52.4522981 E6.0841151, N52.4680155 E6.0511714], weight: 0.85}
+  - {at: N52.4700572 E6.0468790, angle: -142.03, symbol: "track-arrowhead", scale: 0.6247}
+  - {at: N52.4434041 E6.0497967, angle: 38.0, text: "D", align: "middle", bold: true, size: 7.8}
+  - {via: [N52.1738112 E6.7591994, N52.1767222 E6.7589242], weight: 1.8}
+  - {at: N52.2021602 E6.7444656, angle: 86.07, bearing: "356°", align: "middle", bold: true, size: 9.5}
+  - {at: N52.2499765 E6.7152781, angle: 86.07, text: "REKKEN", align: "middle", bold: true, size: 7.8}
+  - {at: N52.2489343 E6.6863578, angle: 86.07, text: "2B", align: "middle", bold: true, size: 7.8}
+  - {at: N52.2670373 E6.7576122, angle: 86.07, value: "11.6", align: "middle", bold: true, size: 8.2}
+  - {via: [N52.2284530 E6.7540186, N52.3036448 E6.7468695], weight: 1.8}
+  - {at: N52.3191406 E6.7453922, angle: -93.93, symbol: "track-arrowhead", scale: 1.4}
+  - {via: [N52.2922149 E6.7251780, N52.3125978 E6.7243907], weight: 0.85}
+  - {at: N52.3159253 E6.7241555, angle: -92.98, symbol: "track-arrowhead", scale: 0.6252}
+  - {at: N52.2994867 E6.6961113, angle: 87.0, text: "D", align: "middle", bold: true, size: 7.8}
+
+holding:
+  - {via: [N52.5136678 E5.5810172, N52.5125622 E5.5710592, N52.5135953 E5.5610803, N52.5166425 E5.5522825, N52.5213367 E5.5457265,
+      N52.5271121 E5.5422032, N52.5332725 E5.5421386, N52.5390747 E5.5455419, N52.5438187 E5.5520037, N52.5469319 E5.5607449,
+      N52.5761622 E5.6907350, N52.5772577 E5.7007106, N52.5762128 E5.7107008, N52.5731538 E5.7194994, N52.5684499 E5.7260445,
+      N52.5626690 E5.7295468, N52.5565086 E5.7295850, N52.5507117 E5.7261559, N52.5459772 E5.7196742, N52.5428759 E5.7109218,
+      N52.5213680 E5.6151858], weight: 1.25}
+  - {at: N52.5638721 E5.6359810, angle: -20.0, symbol: "track-arrowhead"}
+  - {at: N52.5583315 E5.5693493, angle: -20.0, bearing: "070°", align: "middle", bold: true, size: 8.2}
+  - {at: N52.6001409 E5.5801858, text: "MAX 250 KT", align: "middle", bold: true, size: 8.2, fit: 0.92}
+  - {at: N52.5802490 E5.5986220, text: "MHA FL70", align: "middle", bold: true, size: 8.2, fit: 0.92}
+  - {via: [N52.5250886 E5.2128238, {ref: "ARTIP", offset: [-10.0, 5.02]}], weight: 0.85}
+  - {at: {ref: "ARTIP", offset: [-10.0, 5.02]}, angle: 3.483, symbol: "track-arrowhead", scale: 0.8128}
+  - {at: N52.5179866 E5.3186238, angle: 3.5, text: "R094", align: "middle", size: 7.8}
+  - {at: N52.5242820 E5.4642986, angle: 3.5, text: "D26.3", align: "middle", size: 8.2}
+  - {via: [N52.4365458 E5.2362400, {ref: "ARTIP", offset: [-10.0, 9.02]}], weight: 0.85}
+  - {at: {ref: "ARTIP", offset: [-10.0, 9.02]}, angle: -19.508, symbol: "track-arrowhead", scale: 0.8123}
+  - {at: N52.4605442 E5.3559095, angle: -19.5, text: "R070", align: "middle", size: 7.8}
+  - {at: N52.4755520 E5.4758166, angle: -19.5, text: "D32.0", align: "middle", size: 8.2}
+  - {via: [N53.4049054 E4.6554212, N53.4083463 E5.1556484, N53.0147775 E5.1596622, N53.0102543 E4.6640300], closed: true, surface: "paper", weight: 1.6}
+  - {at: N53.3741929 E4.9072900, text: "HOLDING OVER", align: "middle", bold: true, size: 12.1, fit: 0.94}
+  - {at: N53.3365032 E4.9082515, ident: "NARSO", align: "middle", bold: true, size: 12.2, fit: 0.94}
+  - {via: [N53.3169139 E4.9495826, N53.2393331 E4.9533333], weight: 0.85}
+  - {at: N53.2371160 E4.9533874, angle: 88.997, symbol: "track-arrowhead", scale: 0.7495}
+  - {at: N53.2859719 E4.9614683, angle: 89.0, text: "R176", align: "middle", size: 8.0}
+  - {at: N53.2833447 E4.9151683, angle: 89.0, text: "D27.0", align: "middle", size: 8.4}
+  - {at: N53.2851860 E4.8743196, angle: 89.0, ident: "EEL", align: "middle", bold: true, size: 9.6}
+  - {outlines: [[N53.1030161 E4.9603396, N53.2149777 E4.9576299], [N53.2194118 E4.9575223, N53.2257003 E4.9557018,
+      N53.2313441 E4.9507235, N53.2357903 E4.9430740, N53.2386033 E4.9335021, N53.2395074 E4.9229456, N53.2384140 E4.9124392,
+      N53.2354303 E4.9030128, N53.2308487 E4.8955897, N53.2251180 E4.8908967, N53.2187997 E4.8893922, N53.1334440 E4.8915948,
+      N53.1271565 E4.8934208, N53.1215151 E4.8983945, N53.1170718 E4.9060284, N53.1142610 E4.9155751, N53.1133575 E4.9261010,
+      N53.1144497 E4.9365772, N53.1174308 E4.9459795, N53.1220093 E4.9533884, N53.1277375 E4.9580784, N53.1340550 E4.9595898]],
+      weight: 1.25}
+  - {at: N53.1595512 E4.9589731, angle: -90.0, symbol: "track-arrowhead", scale: 1.0625}
+  - {at: N53.1966294 E4.8899652, angle: 90.0, symbol: "track-arrowhead", scale: 1.0625}
+  - {at: N53.2350643 E4.9571423, symbol: "reporting-fix", scale: 0.6192}
+  - {at: N53.0697280 E4.9574519, angle: 89.0, bearing: "356°", align: "middle", bold: true, size: 11.0}
+  - {via: [N53.0388487 E4.9766384, N53.0255463 E4.9769540], weight: 0.85}
+  - {at: N53.1734504 E4.7866022, text: "MAX 220 KT", align: "middle", bold: true, size: 8.2, fit: 0.9}
+  - {at: N53.1539410 E4.7871525, text: "MHA FL200", align: "middle", bold: true, size: 8.0, fit: 0.9}
+
+reportingPoints:
+  - fixes:
+      details:
+        - {at: "BEDUM", nav: "BEDUM", scale: 0.6754}
+        - {at: "TEMLU", nav: "TEMLU", scale: 0.6754}
+        - {at: "KUBAT", nav: "KUBAT", scale: 0.6754}
+        - {at: N53.3471131 E7.0251560, symbol: "reporting-fix", scale: 0.6754}
+        - {at: "DOBAK", nav: "DOBAK", scale: 0.6754}
+        - {at: "NOVEN", nav: "NOVEN", scale: 0.6754}
+        - {at: "ARTIP", nav: "ARTIP", scale: 0.6754}
+        - {at: "OSKUR", nav: "OSKUR", scale: 0.6754}
+        - {at: "NARSO", nav: "NARSO", scale: 0.6754}
+        - {at: "ROBIS", nav: "ROBIS", scale: 0.6754}
+        - {at: "SONSA", nav: "SONSA", scale: 0.6754}
+        - {at: "NORKU", nav: "NORKU", scale: 0.6754}
+        - {at: {ref: "NOVEN", offset: [-27.0, -0.48]}, ident: "NOVEN", align: "middle", bold: true, size: 11.5, fit: 0.92}
+        - {at: {ref: "OSKUR", offset: [-24.0, 19.52]}, ident: "OSKUR", align: "middle", bold: true, size: 11.5, fit: 0.92}
+        - {at: {ref: "NARSO", offset: [30.0, 6.52]}, ident: "NARSO", align: "middle", bold: true, size: 11.5, fit: 0.92}
+        - {at: {ref: "ROBIS", offset: [22.0, -0.48]}, ident: "ROBIS", align: "middle", bold: true, size: 11.5, fit: 0.92}
+        - {at: {ref: "SONSA", offset: [28.0, 4.52]}, ident: "SONSA", align: "middle", bold: true, size: 11.5, fit: 0.92}
+        - {via: [N53.3559690 E6.4940956, N53.3482086 E6.4940061, N53.3489177 E6.5831615], closed: true, surface: "ink"}
+        - {at: {ref: "BEDUM", offset: [-35.0, 4.52]}, ident: "BEDUM", align: "end", bold: true, size: 11.5, fit: 0.94}
+        - {at: N53.3258597 E6.4826110, text: "JET ONLY:", align: "end", bold: true, size: 7.2, fit: 0.9}
+        - {at: N53.3019135 E6.4823415, text: "Between", tone: "warning", align: "end", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.2757500 E6.4820473, text: "260-280 KT", tone: "warning", align: "end", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N53.2651203 E6.3503233, N53.2646638 E6.4819228], boundary: "radio", weight: 1.65}
+        - {at: N53.2393872 E6.4816391, level: "FL260", tone: "radio", align: "end", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N53.5241379 E6.7720468, N53.5141606 E6.7718662, N53.4802176 E6.8718554], closed: true, surface: "ink"}
+        - {at: {ref: "TEMLU", offset: [-35.0, -12.48]}, ident: "TEMLU", align: "end", bold: true, size: 11.5, fit: 0.94}
+        - {at: N53.4907061 E6.7639883, text: "JET ONLY:", align: "end", bold: true, size: 7.2, fit: 0.9}
+        - {at: N53.4667607 E6.7635599, text: "Between", tone: "warning", align: "end", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.4405981 E6.7630924, text: "260-280 KT", tone: "warning", align: "end", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N53.4302768 E6.6307910, N53.4295122 E6.7628945], boundary: "radio", weight: 1.65}
+        - {at: N53.4042365 E6.7624437, level: "FL260", tone: "radio", align: "end", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N53.4454378 E7.0610234, N53.4453058 E7.0759128, N53.4082574 E7.0005825], closed: true, surface: "ink"}
+        - {at: N53.5623133 E7.0079334, text: "SOMPO", bold: true, size: 11.5, fit: 0.94}
+        - {at: N53.5388123 E7.0073778, text: "JET ONLY:", bold: true, size: 7.2, fit: 0.9}
+        - {at: N53.5148679 E7.0068124, text: "Between", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.4887064 E7.0061953, text: "260-280 KT", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N53.4776210 E7.0059340, N53.4764448 E7.1381748], boundary: "radio", weight: 1.65}
+        - {at: N53.4523463 E7.0053389, level: "FL260", tone: "radio", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N53.3809113 E7.0854464, N53.3698261 E7.0851653, N53.3458004 E7.0436970], closed: true, surface: "ink"}
+        - {at: {ref: "KUBAT", offset: [29.0, 2.52]}, ident: "KUBAT", bold: true, size: 11.5, fit: 0.94}
+        - {at: N53.3795475 E7.0891292, text: "JET ONLY:", bold: true, size: 7.2, fit: 0.9}
+        - {at: N53.3556035 E7.0885202, text: "Between", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.3312160 E7.0879005, text: "260-", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.3068286 E7.0872816, text: "280 KT", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N53.2975170 E7.0870454, N53.2962521 E7.2187284], boundary: "radio", weight: 1.65}
+        - {at: N53.2722427 E7.0864050, level: "FL260", tone: "radio", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N53.1497198 E7.1461705, N53.1495772 E7.1609572, N53.1932523 E7.2287627], closed: true, surface: "ink"}
+        - {at: {ref: "DOBAK", offset: [-61.0, 41.02]}, ident: "DOBAK", bold: true, size: 11.5, fit: 0.94}
+        - {at: N53.1085121 E7.0194760, text: "JET ONLY:", bold: true, size: 7.2, fit: 0.9}
+        - {at: N53.0845677 E7.0189095, text: "Between", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {at: N53.0584063 E7.0182912, text: "260-280 KT", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N53.0473209 E7.0180295, N53.0461322 E7.1489505], boundary: "radio", weight: 1.65}
+        - {at: N53.0220463 E7.0174332, level: "FL260", tone: "radio", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N52.2590852 E7.0577171, N52.2589536 E7.0722042, N52.2264298 E6.9881537], closed: true, surface: "ink"}
+        - {at: N52.4047504 E7.0103526, ident: "NORKU", bold: true, size: 12.6, fit: 0.98}
+        - {at: N52.3812494 E7.0098104, text: "JET ONLY:", bold: true, size: 7.2, fit: 0.9}
+        - {at: N52.3573050 E7.0092586, text: "Between", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {at: N52.3320303 E7.0086767, text: "260-280 KT", tone: "warning", bold: true, size: 10.6, fit: 1.02}
+        - {via: [N52.3218317 E7.0084421, N52.3206547 E7.1371976], boundary: "radio", weight: 1.65}
+        - {at: N52.2965571 E7.0078612, level: "FL280", tone: "radio", bold: true, size: 10.8, fit: 1.02}
+        - {at: N52.2712824 E7.0072810, level: "FL200", tone: "radio", bold: true, size: 10.8, fit: 1.02}
+        - {via: [N52.2646312 E7.0071284, N52.2634557 E7.1357162], boundary: "radio", weight: 1.65}
+        - {at: N52.4849068 E5.5994979, text: "(IAF)", bold: true, size: 8.0, fit: 0.9}
+        - {at: {ref: "ARTIP", offset: [5.0, 29.52]}, ident: "ARTIP", bold: true, size: 11.5, fit: 0.95}
+        - {via: [N52.4516479 E5.5998025, N52.4520203 E5.7307747], boundary: "radio", weight: 1.65}
+        - {at: N52.4272580 E5.6000257, level: "FL100", tone: "radio", bold: true, size: 10.8}
+        - {at: N52.4011429 E5.6148003, level: "FL70", tone: "radio", bold: true, size: 10.8}
+        - {via: [N52.3928905 E5.6003396, N52.3932624 E5.7311360], boundary: "radio", weight: 1.65}
+        - {at: N52.3696092 E5.6005520, text: "JET ONLY:", bold: true, size: 7.2, fit: 0.9}
+        - {via: [N52.3607402 E5.6006329, N52.3611118 E5.7313333], boundary: "radio", weight: 1.65}
+        - {at: N52.3352417 E5.6008652, level: "FL100", tone: "radio", bold: true, size: 10.8}
+        - {at: N52.3175036 E5.6010266, text: "or as instructed", bold: true, size: 7.5, fit: 0.84}
+        - {at: N52.2997655 E5.6011879, text: "by ATC", bold: true, size: 7.5, fit: 0.86}
+
+stationDetails:
+  - stations:
+      details:
+        - {at: "EEL", nav: "EEL"}
+        - {via: [N53.2040879 E6.4923492, N53.1941103 E6.4922349, N53.1724056 E6.6288580], closed: true, surface: "ink"}
+        - {at: N53.2217965 E6.1925755, extent: [82.0, 23.0], corner: 2.2, surface: "ink"}
+        - {at: N53.2249066 E6.1888858, extent: [82.0, 23.0], corner: 2.2, surface: "paper", boundary: "ink", weight: 0.85}
+        - {at: N53.2313635 E6.2870759, extent: [29.0, 6.0], surface: "paper"}
+        - {at: N53.2183627 E6.3406842, text: "EELDE", align: "middle", size: 8.4, fit: 0.86}
+        - {at: N53.2058060 E6.2080523, text: "D", align: "middle", size: 6.6, fit: 0.9}
+        - {at: N53.1890596 E6.3525899, text: "112.4 EEL", align: "middle", size: 12.6, fit: 0.92}
+        - {at: "SPY", nav: "SPY"}
+        - {via: [N52.6395942 E4.8453349, N52.6397536 E4.8617751, N52.5688091 E4.8636271], closed: true, surface: "ink"}
+        - {at: N52.6850535 E4.7160910, extent: [75.0, 22.5], corner: 2.2, surface: "ink"}
+        - {at: N52.6881175 E4.7123420, extent: [75.0, 22.5], corner: 2.2, surface: "paper", boundary: "ink", weight: 0.85}
+        - {at: N52.6951025 E4.7432374, extent: [58.0, 6.0], surface: "paper"}
+        - {at: N52.6833227 E4.8496608, text: "SPIJKERBOOR", align: "middle", size: 8.4, fit: 0.86}
+        - {at: N52.6692571 E4.7319163, text: "D", align: "middle", size: 6.6, fit: 0.9}
+        - {at: N52.6541642 E4.8613982, text: "113.3 SPY", align: "middle", size: 11.8, fit: 0.87}
+        - {via: [N52.3143797 E4.9264408, N52.3044030 E4.9266849, N52.3211481 E4.8228839], closed: true, surface: "ink"}
+        - {at: N52.3290454 E4.9297101, extent: [75.0, 22.5], corner: 2.2, surface: "ink"}
+        - {at: N52.3321161 E4.9260065, extent: [75.0, 22.5], corner: 2.2, surface: "paper", boundary: "ink", weight: 0.85}
+        - {at: N52.3458880 E4.9783003, extent: [46.0, 10.0], surface: "paper"}
+        - {at: N52.3270741 E5.0621860, text: "SCHIPHOL", align: "middle", size: 8.4, fit: 0.86}
+        - {at: N52.3132205 E4.9453299, text: "D", align: "middle", size: 6.6, fit: 0.9}
+        - {at: N52.2978947 E5.0736868, text: "108.4 SPL", align: "middle", size: 11.8, fit: 0.88}
+        - {at: "RKN", nav: "RKN"}
+        - {via: [N52.1837929 E6.5622919, N52.1738154 E6.5621644, N52.1475334 E6.7063549], closed: true, surface: "ink"}
+        - {at: N52.2037799 E6.3183526, extent: [68.5, 22.5], corner: 2.2, surface: "ink"}
+        - {at: N52.2068939 E6.3147573, extent: [68.5, 22.5], corner: 2.2, surface: "paper", boundary: "ink", weight: 0.85}
+        - {at: N52.2133613 E6.3772220, extent: [34.0, 6.0], surface: "paper"}
+        - {at: N52.2002868 E6.4386057, text: "REKKEN", align: "middle", size: 8.4, fit: 0.86}
+        - {at: N52.1877733 E6.3334255, text: "D", align: "middle", size: 6.6, fit: 0.9}
+        - {at: N52.1709815 E6.4482187, text: "116.8 RKN", align: "middle", size: 11.8, fit: 0.84}
+        - {at: N52.1322205 E6.4370249, text: "JET ONLY:", align: "middle", size: 7.2, fit: 0.9}
+        - {at: N52.1082742 E6.4367874, text: "Between", tone: "warning", align: "middle", size: 10.6, fit: 1.02}
+        - {at: N52.0821106 E6.4365283, text: "260-280 KT", tone: "warning", align: "middle", size: 10.6, fit: 1.02}
+        - {via: [N52.0712462 E6.3723997, N52.0707673 E6.5004367], boundary: "radio", weight: 1.65}
+        - {at: N52.0457476 E6.4361686, level: "FL180", tone: "radio", align: "middle", size: 10.8, fit: 1.02}
+  - {morse: "EEL", at: N53.1834587 E6.2915662, extent: [28.4, 1.6]}
+  - {morse: "SPY", at: N52.6484214 E4.7537232, extent: [55, 1.6]}
+  - {morse: "SPL", at: N52.2923774 E4.9704830, extent: [53, 1.6]}
+  - {morse: "RKN", at: N52.1666371 E6.3576640, extent: [46.6, 1.6]}
+
+briefing:
+  - {via: [[745.0, 63.0], [977.0, 63.2], [975.5, 530.5], [743.0, 530.0]], closed: true, surface: "paper"}
+  - {via: [[745.0, 63.0], [743.0, 530.0]], weight: 1.8}
+  - {via: [[744.5, 153.0], [976.5, 153.5]], weight: 0.85}
+  - {via: [[805.0, 63.0], [804.8, 153.0]], weight: 0.85}
+  - {via: [[853.0, 63.0], [852.8, 153.0]], weight: 0.85}
+  - {via: [[743.8, 363.0], [976.0, 363.5]], weight: 0.85}
+  - {via: [[743.4, 455.0], [975.8, 455.5]], weight: 0.85}
+  - {via: [[743.0, 530.0], [975.5, 530.5]], weight: 1.8}
+  - {at: [775.0, 98.0], text: "D-ATIS", align: "middle", bold: true, size: 7.6, fit: 0.92}
+  - {at: [775.0, 111.0], frequency: "108.4", align: "middle", bold: true, size: 11.2, fit: 0.92}
+  - {at: [775.0, 123.0], frequency: "132.980", align: "middle", bold: true, size: 11.2, fit: 0.9}
+  - {at: [829.0, 98.0], text: "Apt Elev", align: "middle", bold: true, size: 8.4, fit: 0.9}
+  - {at: [831.0, 111.0], text: "-11", align: "middle", bold: true, size: 11.2, fit: 0.98, tracking: 0.6}
+  - {at: [858.0, 74.0], text: "Alt Set: hPa", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 83.2], text: "Trans level: By ATC", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 92.4], text: "1. B-RNAV equipment", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 101.6], text: "MANDATORY.", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 110.8], text: "2. Navigation in the initial", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 120.0], text: "and intermediate approach", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 129.2], text: "is primarily based on", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 138.4], text: "RADAR vectors provided by", bold: true, size: 8.25, fit: 0.94}
+  - {at: [858.0, 147.6], text: "ATC.", bold: true, size: 8.25, fit: 0.94}
+  - {at: [861.5, 175.0], text: "EELDE 1A [EEL1A]", align: "middle", bold: true, size: 14.2, fit: 0.79}
+  - {at: [861.5, 193.0], text: "NORKU 2A [NORK2A]", align: "middle", bold: true, size: 14.2, fit: 0.77}
+  - {at: [861.5, 211.0], text: "REKKEN 2A [RKN2A]", align: "middle", bold: true, size: 14.2, fit: 0.77}
+  - {at: [861.5, 233.0], text: "EELDE 1B [EEL1B]", align: "middle", bold: true, size: 14.2, fit: 0.79}
+  - {at: [861.5, 251.0], text: "NORKU 2B [NORK2B]", align: "middle", bold: true, size: 14.2, fit: 0.77}
+  - {at: [861.5, 269.0], text: "REKKEN 2B [RKN2B]", align: "middle", bold: true, size: 14.2, fit: 0.77}
+  - {at: [861.5, 282.0], text: "BY ATC", align: "middle", bold: true, size: 10.2, fit: 0.8}
+  - {at: [861.5, 304.0], text: "ARRIVALS", align: "middle", bold: true, size: 14.8, fit: 0.8}
+  - {at: [785.0, 307.0], extent: [43.0, 12.5], surface: "warning"}
+  - {at: [806.5, 316.8], text: "SPEED:", tone: "paper", align: "middle", bold: true, size: 10.5, fit: 0.92}
+  - {at: [830.5, 316.8], text: "FOR JET AIRCRAFT:", tone: "warning", bold: true, size: 10.8}
+  - {at: [862.0, 329.8], text: "MAX 250 KT BELOW FL100", tone: "warning", align: "middle", bold: true, size: 10.8}
+  - {at: [862.0, 342.8], text: "UNLESS OTHERWISE INSTRUCTED", tone: "warning", align: "middle", bold: true, size: 10.8}
+  - {at: [858.0, 355.5], text: "MAX 250 KT AT IAF", tone: "warning", align: "middle", bold: true, size: 10.8}
+  - {at: [924.5, 351.8], radius: 4.3, surface: "ink"}
+  - {at: [924.5, 354.5], value: "1", tone: "paper", align: "middle", bold: true, size: 7.2}
+  - {at: [752.5, 377.5], radius: 4.3, surface: "ink"}
+  - {at: [752.5, 380.2], value: "1", tone: "paper", align: "middle", bold: true, size: 7.2}
+  - {at: [759.0, 380.5], text: "Additionally ATC may request specific speeds for", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 389.8], text: "accurate spacing. Comply with any level or speed", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 399.1], text: "adjustment as soon as possible within operational", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 408.4], text: "requirements. If a level or speed change for", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 417.7], text: "aircraft performance reasons or weather conditions", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 427.0], text: "is necessary, advise ATC.", bold: true, size: 8.15, fit: 0.95}
+  - {at: [759.0, 436.2], text: "ACTUAL DESCENT CLEARANCE WILL BE AS", bold: true, size: 8.3, fit: 0.94}
+  - {at: [759.0, 445.5], text: "DIRECTED BY ATC.", bold: true, size: 8.3, fit: 0.94}
+  - {at: [792.5, 465.0], extent: [130.5, 15.0], corner: 1.2, surface: "paper", boundary: "ink", weight: 0.85}
+  - {at: [857.7, 476.0], text: "Clearance limit is ARTIP.", align: "middle", bold: true, size: 9.2, fit: 0.9}
+  - {via: [[803.8, 492.0], [814.2, 492.0], [809.0, 496.5]], closed: true, surface: "ink"}
+  - {via: [[852.8, 492.0], [863.2, 492.0], [858.0, 496.5]], closed: true, surface: "ink"}
+  - {via: [[902.8, 492.0], [913.2, 492.0], [908.0, 496.5]], closed: true, surface: "ink"}
+  - {at: [833.5, 496.0], text: "LOST COMMS", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {at: [883.0, 496.0], text: "LOST COMMS", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {via: [[803.8, 519.0], [814.2, 519.0], [809.0, 514.5]], closed: true, surface: "ink"}
+  - {via: [[852.8, 519.0], [863.2, 519.0], [858.0, 514.5]], closed: true, surface: "ink"}
+  - {via: [[902.8, 519.0], [913.2, 519.0], [908.0, 514.5]], closed: true, surface: "ink"}
+  - {at: [833.5, 519.0], text: "LOST COMMS", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {at: [883.0, 519.0], text: "LOST COMMS", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {at: [805.5, 505.5], angle: -90.0, text: "COMMS", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {at: [910.5, 505.5], angle: 90.0, text: "LOST", align: "middle", bold: true, size: 6.2, fit: 0.86}
+  - {at: [858.0, 508.5], text: "Refer to 10-1P pages.", align: "middle", bold: true, size: 9.0, fit: 0.84}
+
+header:
+  - {at: [36.0, 47.0], text: "EHAM/AMS", bold: true, size: 16.5, fit: 0.73}
+  - {at: [36.0, 58.0], text: "SCHIPHOL", bold: true, size: 11.0, fit: 0.92}
+  - {at: [119.5, 45.0], text: "GSPRM", bold: true, size: 11.2, fit: 0.92}
+  - {via: [[172.0, 33.5], [200.0, 33.5], [199.0, 35.1], [176.0, 35.1]], closed: true, surface: "ink"}
+  - {via: [[176.0, 35.9], [198.8, 35.9], [197.8, 37.3], [181.0, 37.3]], closed: true, surface: "ink"}
+  - {via: [[182.0, 38.0], [197.4, 38.0], [196.4, 39.3], [187.0, 39.3]], closed: true, surface: "ink"}
+  - {via: [[188.0, 39.9], [196.0, 39.9], [195.0, 41.1], [192.0, 41.1]], closed: true, surface: "ink"}
+  - {at: [201.0, 41.0], text: "JEPPESEN", bold: true, size: 11.0, fit: 1.28}
+  - {at: [166.0, 55.0], text: "18 AUG 17", bold: true, size: 8.6, fit: 0.92}
+  - {at: [209.5, 43.5], extent: [12.0, 15.5], surface: "ink"}
+  - {at: [213.0, 43.5], extent: [38.5, 15.5], corner: 7.75, surface: "paper", boundary: "ink", weight: 0.85}
+  - {at: [232.2, 55.2], text: "10-2", align: "middle", bold: true, size: 11.8, fit: 0.98}
+  - {at: [976.5, 45.0], text: "AMSTERDAM, NETHERLANDS", align: "end", bold: true, size: 15.5, fit: 0.78}
+  - {at: [941.5, 49.0], extent: [35.0, 10.5], surface: "ink"}
+  - {at: [959.0, 57.2], text: "STAR", tone: "paper", align: "middle", bold: true, size: 8.4, tracking: 1.2}
+
+footer:
+  - {at: [31.0, 780.5], text: "NOT FOR NAVIGATIONAL USE.", bold: true, size: 7.4, fit: 0.88}
+  - {at: [841.0, 777.5], radius: 3.2, boundary: "ink", weight: 0.8}
+  - {at: [841.0, 779.6], text: "C", align: "middle", bold: true, size: 5.0}
+  - {at: [847.0, 780.5], text: "JEPPESEN, 2017. ALL RIGHTS RESERVED.", bold: true, size: 7.3, fit: 0.85}
+  - {at: [20.0, 818.2], text: "Reproduced with permission of Jeppesen Sanderson, Inc. NOT FOR NAVIGATIONAL USE.", bold: true, italic: true, size: 9.2, fit: 0.83}
+  - {at: [20.0, 830.0], text: "© Jeppesen Sanderson, Inc. 2018", bold: true, italic: true, size: 9.2, fit: 0.83}

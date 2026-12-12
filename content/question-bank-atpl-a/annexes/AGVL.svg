@@ -1,909 +1,262 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 1000" width="708" height="1000" class="jeppesen-chart jeppesen-chart-enroute" data-chart="E(LO) 5" data-annex="AGVL">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 1000" width="708" height="1000" class="jeppesen-chart jeppesen-chart-enroute enr" data-annex="AGVL">
 <title>E(LO) 5 — Ligurian Sea and Corsica</title>
-<desc>Historical en-route training reconstruction. Not for navigation. Geography adapted from Natural Earth.</desc>
-<defs><style>.jeppesen-chart{font-family:"Helvetica Neue","Arial Narrow","Liberation Sans",Arial,Helvetica,sans-serif;fill:#111;background:#fff}
-.jeppesen-chart text{user-select:text}
-.t-cond{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.jeppesen-chart-vor,.jeppesen-chart-ndb,.jeppesen-chart-waypoint,.jeppesen-chart-fix,.jeppesen-chart-localizer,.jeppesen-chart-route-segment,.jeppesen-chart-reversal,.jeppesen-chart-holding,.jeppesen-chart-missed-approach-track,.jeppesen-chart-taa,.jeppesen-chart-msa,.jeppesen-chart-obstacle,.jeppesen-chart-spot-elevation,.jeppesen-chart-highest-elevation,.jeppesen-chart-mora,.jeppesen-chart-moca,.jeppesen-chart-airway,.jeppesen-chart-airspace,.jeppesen-chart-hotspot{transition:opacity .15s ease}
-.jeppesen-chart-mora{font-weight:500}
-.jeppesen-chart-hotspot text,.jeppesen-chart-hotspot circle,.jeppesen-chart-hotspot rect{stroke:#c62828}
-.jeppesen-chart-speed-warning{fill:#b71c1c}
-.jeppesen-chart-contour{fill:none;stroke:#d2b494;stroke-width:.55;stroke-linecap:round;stroke-linejoin:round}
-.jeppesen-chart-contour-label{fill:#a8825e;font-size:7.2px}
-.jeppesen-chart-spot-elevation text{font-size:9px;font-weight:500;fill:#111}
-.jeppesen-chart-highest-elevation text{font-size:10.2px;font-weight:700;fill:#111}
-.jeppesen-chart-note-badge circle{fill:#111}
-.jeppesen-chart-note-badge text{fill:#fff;font-size:7.4px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-graticule text,.jeppesen-chart-scale-bar text{font-size:7.8px;fill:#111}
-.jeppesen-chart-morse rect,.jeppesen-chart-morse circle{fill:#111;stroke:none}
-.jeppesen-chart-enroute-airway{fill:none;stroke:#111;stroke-width:1.15}
-.jeppesen-chart-airway-designator rect{fill:#111;stroke:none}
-.jeppesen-chart-airway-designator text{fill:#fff;font-size:8px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-airway-designator-white rect{fill:#fff;stroke:#111;stroke-width:.9}
-.jeppesen-chart-airway-designator-white text{fill:#111;font-size:8px;font-weight:700;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-mea{font-size:7.6px;font-weight:600;fill:#111}
-.jeppesen-chart-moca{font-size:7.4px;font-weight:600;fill:#111}
-.jeppesen-chart-fir{fill:none;stroke:#3c8c4a;stroke-width:1.4;stroke-dasharray:8,3,2,3}
-.jeppesen-chart-cta,.jeppesen-chart-tma{fill:none;stroke:#007aa8;stroke-width:1.15}
-.jeppesen-chart-restricted-area{fill:none;stroke:#007aa8;stroke-width:1.05}
-.jeppesen-chart-coastline{fill:none;stroke:#6ba3be;stroke-width:.9}</style>
-<g id="sym-vor-only">
-<polygon fill="#fff" points="-7.5,0 -3.8,-6.5 3.8,-6.5 7.5,0 3.8,6.5 -3.8,6.5" stroke="#111" stroke-width="1.15"/>
-<circle fill="#111" r="1.7"/>
-</g>
-<g id="sym-vor-dme">
-<rect stroke-width="1.05" x="-6.5" y="-5.6" width="13" height="11.2" fill="#fff" stroke="#111"/>
-<polygon stroke-width="1" points="-6.5,0 -3.2,-5.6 3.2,-5.6 6.5,0 3.2,5.6 -3.2,5.6" fill="#fff" stroke="#111"/>
-<circle r="1.4" fill="#111"/>
-</g><style>.jeppesen-chart-enroute{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif}
-.jeppesen-chart-fir{fill:none;stroke:#9e6862;stroke-width:1.1;stroke-dasharray:none}
-.jeppesen-chart-fir text{stroke:none;fill:#111}
-.jeppesen-chart-restricted-area{fill:none;stroke:none}
-.jeppesen-chart-graticule text{font-size:7.6px;font-weight:600;fill:#3c8c4a;stroke:none;opacity:.82}
-.jeppesen-chart-airway-designator{fill:#111;stroke:none}
-.jeppesen-chart-airway-designator text{font-size:7.4px;font-weight:700;fill:#fff;stroke:none;text-anchor:middle;dominant-baseline:central}
-.jeppesen-chart-route-distance text{font-size:7.7px;font-weight:700;fill:#111;stroke:none;text-anchor:middle}
-.jeppesen-chart-track text{font-size:8.5px;font-weight:600;fill:#111;stroke:none;text-anchor:middle}
-.jeppesen-chart-mea text{font-size:7.1px;font-weight:600;fill:#111;stroke:none;text-anchor:middle}
-.jeppesen-chart-moca text{font-size:6.9px;font-weight:600;fill:#111;stroke:none;text-anchor:middle}
-.jeppesen-chart-note text{font-size:6.3px;font-style:italic;fill:#111;stroke:none;text-anchor:middle}
-.jeppesen-chart-waypoints text{font-size:7.5px;font-weight:700;fill:#111;stroke:none}
-.jeppesen-chart-waypoints .sub{font-size:6.1px;font-weight:400;font-style:italic}
-.jeppesen-chart-airspace text{font-size:6.9px;stroke:none}
-.jeppesen-chart-coastline{fill:none;stroke:none}
-.jeppesen-chart-mora{font-style:italic}</style>
-<pattern id="sua-hatch-agvl" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-<line stroke-opacity=".55" stroke-width=".9" x1="0" y1="0" x2="0" y2="3.6" stroke="#8f524a"/>
+<desc>Historical training reproduction. Not for navigation.</desc><style>
+.enr text{font-family:Arial,Helvetica,sans-serif;font-weight:600;dominant-baseline:central;text-anchor:middle}
+.enr text[class]{paint-order:stroke;stroke:white;stroke-opacity:.86;stroke-width:2.1;stroke-linejoin:round}
+.enr .fix,.enr .station,.enr .sea,.enr .mora{font-style:italic}
+.enr .mea,.enr .restricted{fill:#833e42}
+.enr .airport,.enr .helicopter{fill:#087d9a}
+.enr .radio,.enr .grid{fill:#317857}
+.enr .sea{fill:#568ca2;letter-spacing:2px}
+.enr .mora{fill:#589e6a;opacity:.82;stroke:none}
+.enr .grid{font-weight:500;stroke-width:1.6}
+.enr .airspace{fill:#753c41}
+.enr .course{stroke-width:3}
+</style>
+<defs>
+<clipPath id="map">
+<rect x="0" y="0" width="659" height="975"/>
+</clipPath>
+<pattern id="enr-fringe" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<line stroke="#a83232" stroke-opacity=".62" stroke-width=".95" x1="0" y1="0" x2="0" y2="4.2"/>
 </pattern>
-<radialGradient id="ndb-glow" cx="50%" cy="50%" r="50%">
-<stop offset="0%" stop-color="#7cd470" stop-opacity=".55"/>
-<stop offset="70%" stop-color="#9ae08f" stop-opacity=".22"/>
-<stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-</radialGradient>
-<clipPath id="chart-clip">
-<rect width="659" height="975"/>
-</clipPath>
-<clipPath id="inset-clip">
-<rect x="94" y="662" width="166" height="313"/>
-</clipPath>
-<clipPath id="stp-clip">
-<polygon points="0,664 84,659 93,777 0,783"/>
-</clipPath>
-<g id="sym-fix-o">
-<polygon stroke-width="1.05" points="0,-5.3 4.6,3.5 -4.6,3.5" fill="#fff" stroke="#111"/>
+<pattern id="enr-fir" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+<line stroke="#2d3533" stroke-opacity=".75" stroke-width="1.15" x1="0" y1="0" x2="0" y2="3.4"/>
+</pattern>
+<g id="enr-airport">
+<circle fill="#fff" stroke="#007aa8" stroke-width="1.25" r="4.4"/>
+<path fill="none" stroke="#007aa8" stroke-width="1.15" d="M0,-4.4V-6.4M0,4.4V6.4M-4.4,0H-6.4M4.4,0H6.4"/>
 </g>
-<g id="sym-fix-f">
-<polygon stroke-width="1.05" points="0,-5.3 4.6,3.5 -4.6,3.5" fill="#8c8c8c" stroke="#111"/>
+<g id="enr-rose" stroke="#161616" stroke-width=".8">
+<circle fill="white" r="17.5"/>
+<path d="M0 -13V-17.5M0 13V17.5M-13 0H-17.5M13 0H17.5M7.5 -13L8.75 -15.16M13 -7.5L15.16 -8.75M13 7.5L15.16 8.75M7.5 13L8.75 15.16M-7.5 13L-8.75 15.16M-13 7.5L-15.16 8.75M-13 -7.5L-15.16 -8.75M-7.5 -13L-8.75 -15.16"/>
 </g>
-<g id="sym-wp-o">
-<path stroke-width="1" d="M0,-7.3L1.7,-1.7L7.3,0L1.7,1.7L0,7.3L-1.7,1.7L-7.3,0L-1.7,-1.7Z" fill="#fff" stroke="#111"/>
+<g id="enr-vor-dme">
+<rect fill="#fff" stroke="#111" stroke-width="1" x="-6.4" y="-5.4" width="12.8" height="10.8"/>
+<polygon fill="#fff" stroke="#111" stroke-width=".95" points="-6.4,0 -3.2,-5.4 3.2,-5.4 6.4,0 3.2,5.4 -3.2,5.4"/>
+<circle fill="#111" r="1.35"/>
 </g>
-<g id="sym-wp-f">
-<path stroke-width="1" d="M0,-7.3L1.7,-1.7L7.3,0L1.7,1.7L0,7.3L-1.7,1.7L-7.3,0L-1.7,-1.7Z" fill="#8c8c8c" stroke="#111"/>
+<g id="sym-wp">
+<path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#fff" stroke="#111" stroke-width="1.15"/>
 </g>
-<g id="sym-dme-sq">
-<rect stroke-width="1.05" x="-5.8" y="-5" width="11.6" height="10" fill="#fff" stroke="#111"/>
-<polygon stroke-width=".9" points="-5.4,0 -2.7,-4.6 2.7,-4.6 5.4,0 2.7,4.6 -2.7,4.6" fill="#a8a8a8" stroke="#111"/>
-<circle r="1.2" fill="#111"/>
+<g id="sym-wp-c">
+<path d="M0,-9L2.2,-2.2L9,0L2.2,2.2L0,9L-2.2,2.2L-9,0L-2.2,-2.2Z" fill="#111" stroke="#111" stroke-width="1.1"/>
 </g>
-<g id="sym-apt-b">
-<circle stroke-width="1.1" r="4" fill="#fff" stroke="#0082b4"/>
-<path fill="none" stroke-width="1" d="M0,-4V-5.8M0,4V5.8M-4,0H-5.8M4,0H5.8" stroke="#0082b4"/>
+<g id="sym-fix">
+<polygon fill="#fff" points="0,-5.8 5,3.9 -5,3.9" stroke="#111" stroke-width="1.15"/>
 </g>
-<g id="sym-ndb-g">
-<circle r="12" fill="url(#ndb-glow)"/>
-<circle stroke-width=".9" r="3.4" fill="#fff" stroke="#3c8c4a"/>
-<circle fill="none" stroke-dasharray=".1,2.4" stroke-linecap="round" stroke-width="1" r="5.6" stroke="#3c8c4a"/>
-<circle fill="none" stroke-dasharray=".1,2.4" stroke-linecap="round" stroke-width=".9" r="7.5" transform="rotate(14)" stroke="#3c8c4a"/>
+<g id="sym-fix-c">
+<polygon fill="#111" points="0,-5.8 5,3.9 -5,3.9" stroke="#111" stroke-width="1.1"/>
+<circle r="1.3" fill="white" stroke="none"/>
 </g>
 </defs>
-<rect width="708" height="1000" fill="#fff"/>
-<g id="geography" clip-path="url(#chart-clip)">
-<path fill="#e1f3f5" d="M6,6H659V975H6Z"/>
+<g transform="translate(0 0) scale(1)">
+<rect fill="#ffffff" width="708" height="1000"/>
+<g clip-path="url(#map)">
+<g id="geography">
+<path fill="#e1f3f5" d="M0 0H659V975H0Z"/>
 <path fill="#fffefb" stroke="#80b5be" stroke-width="1.05" fill-rule="evenodd" d="M13.9,459.3 17.8,459.1 20.7,460 23.9,458.6 22.7,454.4 23,451.9 24.1,450.7 25.9,453.1 26.4,455 32,454.1 32.8,450.5 37.9,446.4 38.6,438.5 45.1,428.8 44.9,427.3 41.5,425 42.3,420 46.1,415.4 49.3,412.8 53.6,411.8 62.6,411.4 64.5,415.2 72.2,406.4 76.3,403.4 80.1,403.2 82.3,404.3 85.8,409.6 88.9,407.3 84.6,390.3 86.3,378.4 88.1,376.8 89.7,373.5 92.8,372.9 95.9,371.3 100.6,371.9 102.6,376 105,374.3 109,369.1 107.9,365.6 110.9,361.8 114.5,359.2 120.1,358.2 125.2,359.6 129.7,360.1 132.5,359.5 134.8,352.1 140.2,346.7 143.9,347.5 149.6,347.5 152.6,342.9 160.9,333.4 162.8,331.6 164.2,331.6 166,330.5 165.6,323.9 168.6,323.3 171.6,320.8 174.2,320.6 178.8,322.8 182,322.5 188.6,319.6 218.4,317.1 228.3,313.9 239.7,304.9 281,290.9 297.5,277.8 303.2,275.7 306,273.9 307.5,269.5 310.6,265.8 316.7,262.6 323.2,253.7 328.7,251.8 328.5,249.8 324.3,243.3 327.6,235.2 338,221.3 340.5,211.9 339.9,204 340.4,201.5 345.4,192.8 351.7,185.5 358.3,180.8 371.4,175.2 377.2,171.7 380.2,167.7 379.2,160.5 380.1,156.4 385.4,151.4 386,147.1 388.2,143.2 386.4,136.8 391,129.5 407.8,115.9 413.2,109.7 420,107.1 433.8,95.1 439.4,94.5 449.7,83.7 452.5,81.8 458.4,80.1 474,79.8 477,83.2 478.9,84.3 484.5,85 495.6,84.1 497.7,83 505.1,86.2 517.1,89.2 541.6,91.1 548.7,93.9 553.8,101.2 553.7,105 558.5,108 569.8,111.1 569.1,106 569.7,101.7 573.1,94.6 581.3,99.5 607.9,110.7 610.2,118 622.2,121.8 626.2,127.1 630.4,127.3 634.8,126.1 637.5,124.4 639.2,128.6 641.7,131.4 644.9,133.2 656.2,137 659,138.6 659,6 6,6 6,462.2ZM657.4,535.1 647.3,536.3 643.6,539.3 642.8,543.7 643.7,549.5 645.8,554.6 648.6,557 647.9,561.3 649.3,563.8 642.7,572.9 642,576.3 642.3,579.1 644.2,582.1 644.5,584.9 638.7,594.9 647,604.6 648.9,610.3 647.5,616.8 650.6,623.8 647.9,633.9 640.5,649.8 638.8,650 635.9,643.8 632.6,639.2 630.8,637.7 625.4,635.4 612.3,633.2 610.1,633.6 607.3,633.1 601.5,633.8 595.7,635.4 593.3,637.7 581.3,653.7 581.1,660.3 573.7,665.1 546.6,673.8 531.7,683.5 522.4,684.9 524.5,687 523.6,692 521.8,696.6 519.2,700.1 515.4,701.8 512.4,700.9 510,698.8 507.3,697.9 503.4,700.5 502.1,697.2 499.4,696.4 499.6,698.8 501.7,701.9 501,709.3 502.7,712.3 498.1,714 494,716.4 491.1,720.4 489.4,730.5 490.1,731.4 493.2,731.5 494.5,732.6 491.3,739.8 491.5,747.1 489.5,749.5 481.6,751.5 479.2,755.9 478.4,761.1 477.6,762.7 474.4,761.2 472.9,763.7 470.8,765.3 468.4,765.5 466.1,764.1 465.6,767.3 466.1,771.1 469.1,777.3 467.4,779.9 476.9,774.9 482.1,774 487.9,777.9 479.8,784.4 480.4,786.8 481.4,788.1 482.9,788.1 486.1,784.7 488.9,789.2 498.6,792.9 503,795.8 503,798.5 501.3,798.8 494.3,803.6 484.4,806.5 478.6,810.8 472,811.2 469.5,812.1 468.7,815.3 474,817.2 476.3,818.9 474.5,822.9 477.6,824 478.9,827.2 478.2,830.5 475.3,831.9 475.5,834.2 482.5,833.5 482.7,836 477,840.4 474.5,841.1 479.1,840.6 483.3,842.8 481.8,847.3 486.8,846.7 492.6,847.4 497.4,849.6 499.6,853.6 501.2,854.8 507.9,852.2 510.6,852.5 517.7,864.3 521.9,866.8 523.5,868.9 523.5,873.1 522.2,873.3 514.6,878.6 509.3,880.7 504.7,884.9 502.9,888.9 506.3,890.8 503.3,897 498.6,899.5 486.5,901.9 494.2,909.5 495.6,913.9 493.3,919.7 495.4,923.9 499.1,920.9 503.4,919.4 513.6,917.7 518.9,915.5 527,910 531.9,909 534.7,909.4 536.3,910.4 539.4,915.1 543,917.1 542.7,919.2 537.2,929.1 538,928.7 541,933.3 539.1,935.3 531.1,938.8 534.1,939 536.7,940 538.8,941.9 540.3,945 532.5,950.6 527.6,952.9 521.9,953.5 522.1,955.9 525,957.4 525.8,960.5 524.9,964 523.1,967.1 520,969.2 513.1,971 509.9,972.9 518.6,974.8 522.2,974.2 521.9,975 531.9,975 536.5,972.7 542.7,972.1 542,975 659,975 659,534.3ZM67.6,419 65.4,419.9 63.6,419.9 64.8,421.8 73.7,421.3Z"/>
-</g>
-<g class="jeppesen-chart-graticule" clip-path="url(#chart-clip)">
-<path fill="none" stroke-opacity=".52" stroke-width=".55" d="M0,261L659,227M0,608L659,562M0,954L659,908M36,0L82,975M284,0L325,975M522,0L552,975" stroke="#74b876"/>
-<path fill="none" stroke-opacity=".45" stroke-width=".48" d="M36.6,256.8V261.4M73.2,254.9V259.5M109.8,253V257.6M146.4,251.1V255.7M183.1,249.3V253.9M219.7,247.4V252M256.3,245.5V250.1M292.9,243.6V248.2M329.5,241.7V246.3M366.1,239.8V244.4M402.7,237.9V242.5M439.3,236V240.6M475.9,234.1V238.7M512.6,232.3V236.9M549.2,230.4V235M585.8,228.5V233.1M622.4,226.6V231.2M36.6,603.1V607.7M73.2,600.6V605.2M109.8,598V602.6M146.4,595.5V600.1M183.1,592.9V597.5M219.7,590.4V595M256.3,587.8V592.4M292.9,585.3V589.9M329.5,582.7V587.3M366.1,580.1V584.7M402.7,577.6V582.2M439.3,575V579.6M475.9,572.5V577.1M512.6,569.9V574.5M549.2,567.4V572M585.8,564.8V569.4M622.4,562.3V566.9M36.6,949.1V953.7M73.2,946.6V951.2M109.8,944V948.6M146.4,941.5V946.1M183.1,938.9V943.5M219.7,936.4V941M256.3,933.8V938.4M292.9,931.3V935.9M329.5,928.7V933.3M366.1,926.1V930.7M402.7,923.6V928.2M439.3,921V925.6M475.9,918.5V923.1M512.6,915.9V920.5M549.2,913.4V918M585.8,910.8V915.4M622.4,908.3V912.9M36.3,54.2H40.9M38.8,108.3H43.4M41.4,162.5H46M43.9,216.7H48.5M46.5,270.8H51.1M49,325H53.6M51.6,379.2H56.2M54.1,433.3H58.7M56.7,487.5H61.3M59.3,541.7H63.9M61.8,595.8H66.4M64.4,650H69M66.9,704.2H71.5M69.5,758.3H74.1M72,812.5H76.6M74.6,866.7H79.2M77.1,920.8H81.7M284,54.2H288.6M286.3,108.3H290.9M288.5,162.5H293.1M290.8,216.7H295.4M293.1,270.8H297.7M295.4,325H300M297.6,379.2H302.2M299.9,433.3H304.5M302.2,487.5H306.8M304.5,541.7H309.1M306.8,595.8H311.4M309,650H313.6M311.3,704.2H315.9M313.6,758.3H318.2M315.9,812.5H320.5M318.1,866.7H322.7M320.4,920.8H325M521.4,54.2H526M523,108.3H527.6M524.7,162.5H529.3M526.4,216.7H531M528,270.8H532.6M529.7,325H534.3M531.4,379.2H536M533,433.3H537.6M534.7,487.5H539.3M536.4,541.7H541M538,595.8H542.6M539.7,650H544.3M541.4,704.2H546M543,758.3H547.6M544.7,812.5H549.3M546.4,866.7H551M548,920.8H552.6" stroke="#74b876"/>
-<g transform="rotate(-3)"><text x="13.6" y="257.1">N44</text><text x="259.1" y="253.9">N44</text><text x="530.3" y="257.1">N44</text>
-</g>
-<g transform="rotate(-4)"><text x="-8" y="601.9">N43</text><text x="293.7" y="603">N43</text><text x="5.8" y="934.7">N42</text><text x="221" y="939.7">N42</text>
-</g>
-<g transform="rotate(87)"><text x="274.4" y="-38.7">E007</text><text x="580.5" y="-32.7">E007</text><text x="913" y="-34.3">E007</text>
-</g>
-<g transform="rotate(88)"><text x="234.1" y="-284">E008</text><text x="236.2" y="-518.1">E009</text>
-</g>
-</g>
-<g opacity=".72" class="jeppesen-chart-mora-layer" clip-path="url(#chart-clip)"><text opacity=".85" x="110" y="82" class="jeppesen-chart-mora" data-mora="15000" fill="#9c4a2d"><tspan font-weight="600" font-size="26">15</tspan><tspan font-weight="600" font-size="18" dy="-5" dx=".6">0</tspan></text><text opacity=".85" x="328" y="78" class="jeppesen-chart-mora" data-mora="9500" fill="#4b8a4e"><tspan font-weight="600" font-size="25">9</tspan><tspan font-weight="600" font-size="17.5" dy="-5" dx=".6">5</tspan></text><text opacity=".85" x="612" y="88" class="jeppesen-chart-mora" data-mora="8500" fill="#4b8a4e"><tspan font-weight="600" font-size="25">8</tspan><tspan font-weight="600" font-size="17.5" dy="-5" dx=".6">5</tspan></text><text opacity=".85" x="206" y="434" class="jeppesen-chart-mora" data-mora="12100" fill="#9c4a2d"><tspan font-weight="600" font-size="25">12</tspan><tspan font-weight="600" font-size="17.5" dy="-5" dx=".6">1</tspan></text><text opacity=".85" x="386" y="456" class="jeppesen-chart-mora" data-mora="5900" fill="#4b8a4e"><tspan font-weight="600" font-size="24">5</tspan><tspan font-weight="600" font-size="16.5" dy="-5" dx=".6">9</tspan></text><text opacity=".85" x="574" y="356" class="jeppesen-chart-mora" data-mora="3500" fill="#4b8a4e"><tspan font-weight="600" font-size="23">3</tspan><tspan font-weight="600" font-size="16" dy="-5" dx=".6">5</tspan></text><text opacity=".85" x="356" y="680" class="jeppesen-chart-mora" data-mora="11300" fill="#9c4a2d"><tspan font-weight="600" font-size="26">11</tspan><tspan font-weight="600" font-size="18" dy="-5" dx=".6">3</tspan></text><text opacity=".85" x="614" y="712" class="jeppesen-chart-mora" data-mora="11300" fill="#9c4a2d"><tspan font-weight="600" font-size="25">11</tspan><tspan font-weight="600" font-size="17.5" dy="-5" dx=".6">3</tspan></text><text opacity=".85" x="622" y="908" class="jeppesen-chart-mora" data-mora="10100" fill="#9c4a2d"><tspan font-weight="600" font-size="24">10</tspan><tspan font-weight="600" font-size="17" dy="-5" dx=".6">1</tspan></text><text opacity=".85" x="386" y="956" class="jeppesen-chart-mora" data-mora="9100" fill="#4b8a4e"><tspan font-weight="600" font-size="22">9</tspan><tspan font-weight="600" font-size="15.5" dy="-5" dx=".6">1</tspan></text>
-</g>
-<g class="jeppesen-chart-fir-sua" clip-path="url(#chart-clip)">
-<path fill="none" stroke-linejoin="round" stroke-opacity=".30" stroke-width="4.6" d="M82,0L110,122L132,198L238,212L322,112L218,0" stroke="#9e6862"/>
-<path fill="none" stroke-linejoin="round" stroke-opacity=".75" stroke-width=".9" d="M82,0L110,122L132,198L238,212L322,112L218,0" stroke="#9e6862"/>
-<path fill="none" stroke-dasharray="5,2,1.5,2" stroke-opacity=".72" stroke-width=".85" d="M0,124L22,144L4,162L44,205L132,198L166,214L204,225L218,262L198,292L206,314L228,328L252,338" stroke="#5a4542"/>
-<path fill="none" stroke-opacity=".22" stroke-width="4.8" d="M252,338L659,460" stroke="#9e6862"/>
-<path fill="none" stroke-width="1" d="M252,338L659,460" stroke="#3c2f2d"/>
-<path fill="none" stroke-width=".8" d="M265.4,342L264.4,345.4M286.5,348.3L287.5,345M307.6,354.7L306.6,358M328.6,361L329.6,357.6M349.7,367.3L348.7,370.6M370.8,373.6L371.8,370.3M391.9,379.9L390.8,383.3M412.9,386.2L413.9,382.9M434,392.6L433,395.9M455.1,398.9L456.1,395.5M476.1,405.2L475.1,408.5M497.2,411.5L498.2,408.2M518.3,417.8L517.3,421.2M539.4,424.1L540.4,420.8M560.4,430.5L559.4,433.8M581.5,436.8L582.5,433.4M602.6,443.1L601.6,446.4M623.7,449.4L624.7,446.1M644.7,455.7L643.7,459.1" stroke="#3c2f2d"/>
-<g stroke="none" class="jeppesen-chart-fir" fill="#111" text-anchor="middle"><text font-weight="700" x="354" y="355" transform="rotate(16.7 354 355)" font-size="7.8">MILAN LIMM FIR (G)</text><text font-weight="600" x="335" y="377" transform="rotate(16.7 335 377)" font-size="7.5">MARSEILLE LFMM FIR (G)/</text><text font-weight="600" x="331" y="387" transform="rotate(16.7 331 387)" font-size="7.3">LTA (Above FL115 (D))</text>
-</g>
-<path fill="none" stroke-linejoin="round" stroke-opacity=".24" stroke-width="3.4" d="M284,274L562,245L622,422L530,418L345,365L268,342Z" stroke="#8f524a"/>
-<path fill="none" stroke-linejoin="round" stroke-opacity=".62" stroke-width=".8" d="M284,274L562,245L622,422L530,418L345,365L268,342Z" stroke="#8f524a"/>
-<line stroke-dasharray="4,3" stroke-opacity=".55" stroke-width=".65" x1="468" y1="255" x2="495" y2="405" stroke="#8f524a"/>
-<path fill="none" stroke-linejoin="round" stroke-opacity=".28" stroke-width="4.6" d="M0,564L196,578L244,598L352,764L416,868L428,975" stroke="#8f524a"/>
-<path fill="none" stroke-linejoin="round" stroke-opacity=".68" stroke-width=".9" d="M0,564L196,578L244,598L352,764L416,868L428,975" stroke="#8f524a"/>
-<polygon stroke-width=".85" points="602,670 618,660 626,675 612,684" fill="url(#sua-hatch-agvl)" stroke="#8f524a"/>
-<path fill="none" stroke-opacity=".3" stroke-width="3" d="M659,832L642,844L650,910L659,922" stroke="#8f524a"/>
-<path fill="none" stroke-opacity=".68" stroke-width=".8" d="M659,832L642,844L650,910L659,922" stroke="#8f524a"/>
-<g font-weight="600" class="jeppesen-chart-restricted-area" font-size="7.3" fill="#523633">
-<g transform="rotate(-2)"><text x="278.7" y="41.8">LI(R)-102</text><text x="179.2" y="140.3">LI(R)-64</text><text x="142" y="323">LF(R)-106</text><text x="-10.8" y="423.9">R)-50</text><text x="-11.5" y="443.9">R)-95C</text><text x="380.6" y="333.5">LI(D)-91</text><text x="380.2" y="343.5">LI(D)-91B</text><text x="474.4" y="340.8">LI(D)-91</text><text x="577.5" y="712.6">LF(R)-223</text><text x="597.3" y="889.4">LF(R)-65</text>
-</g><text transform="translate(364,884)rotate(-3)">LF(D)-54C1-3</text>
-<path fill="none" stroke-width=".75" d="M151 339L155 332L161 331L164 335L158 341Z" stroke="#8a7779"/>
-</g>
-<g font-weight="600" opacity=".72" font-size="6.7" fill="#3c8c4a" text-anchor="middle">
-<g transform="rotate(-3)"><text x="47.6" y="84.6">LI FIRING AREA</text><text x="47.2" y="92.6">COL MAURIN</text><text x="124.3" y="188.8">LI FIRING AREA</text><text x="123.9" y="196.8">PIAN MADORO</text><text x="195.1" y="175.5">LI FIRING AREA</text><text x="194.7" y="183.4">CASTELLO QUARZINA</text>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-airspace" clip-path="url(#chart-clip)">
-<path fill="none" stroke-dasharray="6,3" stroke-width=".9" d="M90,0H125L165,108L108,112ZM275,98L352,94L358,132L288,136M0,290H98L165,305L202,334L178,392L124,442L40,456L0,452M402,578L520,564L600,590L659,642L532,748L434,682L396,620ZM466,832H592L659,890V975H478L466,895Z" stroke="#0082b4"/>
-<path fill="none" opacity=".72" stroke-linejoin="round" stroke-width="6.5" d="M578,0L598,86L628,194L622,216L596,225L518,233L424,239L358,220L342,205" stroke="#cdeaf5"/>
-<path fill="none" stroke-dasharray="7,3" stroke-width="1" d="M578,0L598,86L628,194L622,216L596,225L518,233L424,239L358,220L342,205" stroke="#0082b4"/>
-<use href="#sym-apt-b" x="185" y="58"/>
-<use href="#sym-apt-b" x="465" y="112"/>
-<use href="#sym-apt-b" x="308" y="270"/>
-<use href="#sym-apt-b" x="106" y="368"/>
-<use href="#sym-apt-b" x="521" y="719"/>
-<use href="#sym-apt-b" x="566" y="926"/>
-<g transform="translate(112,34) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.4">TORINO</text><text font-weight="700" y="7.8" font-size="7.4">CTR</text>
-</g>
-<g transform="translate(204,72) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">*ATIS 119.55</text><text font-weight="700" y="7.8" font-size="7.6">CUNEO</text><text font-weight="600" y="15.6">Levaldigi</text><text font-weight="600" y="23.4">LIMZ 1267-69</text>
-</g>
-<g transform="translate(324,94) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.5">MILAN</text><text font-weight="700" y="7.8" font-size="7.3">CTA</text>
-</g>
-<g class="jeppesen-chart-airspace-class" transform="translate(326,112) rotate(-2.5)">
-<rect fill-opacity=".88" stroke-width="1" x="-22" y="-6.2" width="44" height="12.5" fill="#fff" stroke="#0082b4"/>
-<rect x="-22" y="-6.2" width="2.6" height="12.5" fill="#0082b4"/>
-<rect x="19.4" y="-6.2" width="2.6" height="12.5" fill="#0082b4"/><text dominant-baseline="central" font-weight="700" y=".4" font-size="7" fill="#0082b4" text-anchor="middle">Class (D)</text>
-</g>
-<g transform="translate(448,56) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">ATIS 122.82</text><text font-weight="700" y="7.8" font-size="7.7">GENOA</text><text font-weight="600" y="15.6">Sestri</text><text font-weight="600" y="23.4">LIMJ 13-93</text>
-</g>
-<g transform="translate(316,250) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">*ATIS 123.85</text><text font-weight="700" y="7.8" font-size="7.3">ALBENGA</text><text font-weight="600" y="15.6">LIMG 149-47</text>
-</g>
-<g transform="translate(40,304) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.5">NICE</text><text font-weight="700" y="7.8" font-size="7.3">TMA</text>
-</g>
-<g class="jeppesen-chart-airspace-class" transform="translate(42,323) rotate(-2.5)">
-<rect fill-opacity=".88" stroke-width="1" x="-30" y="-6.5" width="60" height="13" fill="#fff" stroke="#0082b4"/>
-<rect x="-30" y="-6.5" width="2.6" height="13" fill="#0082b4"/>
-<rect x="27.4" y="-6.5" width="2.6" height="13" fill="#0082b4"/><text dominant-baseline="central" font-weight="700" y=".4" font-size="7" fill="#0082b4" text-anchor="middle">Class (C/D/E)</text>
-</g>
-<g transform="translate(68,342) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">ATIS 136.57</text><text font-weight="600" y="7.8" font-size="5.7">(129.6 French only)</text><text font-weight="700" y="15.6" font-size="7.2">NICE/COTE D'AZUR</text><text font-weight="600" y="23.4">LFMN 12-97</text>
-</g>
-<g transform="translate(424,592) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.4">BASTIA</text><text font-weight="700" y="7.8" font-size="7.2">TMA</text>
-</g>
-<g class="jeppesen-chart-airspace-class" transform="translate(424,610) rotate(-2.5)">
-<rect fill-opacity=".88" stroke-width="1" x="-26" y="-6.2" width="52" height="12.5" fill="#fff" stroke="#0082b4"/>
-<rect x="-26" y="-6.2" width="2.6" height="12.5" fill="#0082b4"/>
-<rect x="23.4" y="-6.2" width="2.6" height="12.5" fill="#0082b4"/><text dominant-baseline="central" font-weight="700" y=".4" font-size="7" fill="#0082b4" text-anchor="middle">Class (D/E)</text>
-</g><text font-weight="600" font-size="6.3" transform="translate(424,622)rotate(-2)" fill="#0082b4" text-anchor="middle">(UP TO FL115(E))</text>
-<g transform="translate(512,746) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">ATIS 131.17</text><text font-weight="700" y="7.8" font-size="7.4">CALVI</text><text font-weight="600" y="15.6">St Catherine</text><text font-weight="600" y="23.4">LFKC 210-76</text>
-</g>
-<g transform="translate(506,856) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="6.8">AJACCIO</text><text font-weight="700" y="7.8" font-size="6.6">TMA</text>
-</g>
-<g class="jeppesen-chart-airspace-class" transform="translate(508,872) rotate(-2.5)">
-<rect fill-opacity=".88" stroke-width="1" x="-22" y="-5.5" width="44" height="11" fill="#fff" stroke="#0082b4"/>
-<rect x="-22" y="-5.5" width="2.6" height="11" fill="#0082b4"/>
-<rect x="19.4" y="-5.5" width="2.6" height="11" fill="#0082b4"/><text dominant-baseline="central" font-weight="700" y=".4" font-size="6.4" fill="#0082b4" text-anchor="middle">Class (D/E)</text>
-</g>
-<g transform="translate(588,907) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0">ATIS 126.92</text><text font-weight="700" y="7.8" font-size="7.4">AJACCIO</text><text font-weight="600" y="15.6" font-size="6.3">Napoleon Bonaparte</text><text font-weight="600" y="23.4">LFKJ 19-79</text>
-</g>
-<g transform="translate(634,792) rotate(-2.5)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.3">CORSICA</text><text font-weight="700" y="7.8" font-size="7.3">INSET</text>
-</g>
-<g transform="translate(292,279) rotate(-2.5)" fill="#111"><text font-weight="700" font-size="5.8">D</text><text font-weight="600" x="-3" y="6" font-size="5.4">(H)</text><text font-weight="700" x="32" y="4" font-size="7.8" text-anchor="middle">116.95 ALB</text>
-</g>
-<g font-size="6.3" fill="#0082b4"><text x="4" y="376">25</text><text x="4" y="384">leu</text><text x="4" y="392">4-50</text>
-</g>
-<g font-weight="700" fill="#111"><text x="4" y="276" font-size="7.2">IRO</text><text font-weight="600" x="14" y="336" font-size="6.5">-138TA</text><text x="4" y="400" font-size="6.9">CNM</text>
-</g>
-<use href="#sym-vor-only" transform="translate(26,406) scale(.75)"/>
-<polygon points="555,693 593,690 575,708" fill="#777"/>
-<g font-weight="700" transform="translate(574,680) rotate(-2.5)" fill="#111" text-anchor="middle"><text font-size="7.1">AJACCIO</text><text y="8" font-size="6.9">LFKJ</text>
-</g>
-<g font-weight="700" fill="#0082b4" text-anchor="middle">
-<g transform="rotate(-2)"><text x="126" y="116.5">(D)</text><text x="409.5" y="364.5">FL105</text><text x="481.2" y="689.2">(D)</text><text x="480.3" y="915.3">(D)</text><text x="555.3" y="888.9">10AGL-FL115(E)</text><text x="554.9" y="901.9">FL115(D)</text><text x="348.6" y="906.7">20AGL</text><text x="287.3" y="454.3">25</text><text x="338.9" y="754.3">6</text><text x="337.2" y="944.3">14</text>
-</g><text transform="translate(382,224)rotate(14)">(D)</text><text transform="translate(405,715)rotate(88)">13</text>
-</g>
-<path fill="none" stroke-width=".85" d="M410,352L434,351M598,770H659M556,873L616,870M366,897L394,895" stroke="#0082b4"/>
-<g class="jeppesen-chart-comm-box" transform="translate(398,479) rotate(-2)">
-<rect fill-opacity=".65" stroke-dasharray="5,3" stroke-width=".85" x="-22" y="-14" width="44" height="28" fill="#f2faf0" stroke="#3c8c4a"/><text font-weight="600" y="-5.9" font-size="6.2" fill="#3c8c4a" text-anchor="middle">SECTOR W1</text><text font-weight="600" y="2.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">MARSEILLE</text><text font-weight="700" y="10.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">126.955</text>
-</g>
-<g class="jeppesen-chart-comm-box" transform="translate(510,392) rotate(-90)">
-<rect fill-opacity=".65" stroke-dasharray="5,3" stroke-width=".85" x="-21" y="-9" width="42" height="18" fill="#f2faf0" stroke="#3c8c4a"/><text font-weight="600" y="-1.9" font-size="6.2" fill="#3c8c4a" text-anchor="middle">BASTIA APP</text><text font-weight="700" y="6.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">Below FL115</text>
-</g>
-<g class="jeppesen-chart-comm-box" transform="translate(48,626) rotate(-2.5)">
-<rect fill-opacity=".65" stroke-dasharray="5,3" stroke-width=".85" x="-23" y="-14" width="46" height="28" fill="#f2faf0" stroke="#3c8c4a"/><text font-weight="600" y="-5.9" font-size="6.2" fill="#3c8c4a" text-anchor="middle">SECTOR ST</text><text font-weight="600" y="2.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">MARSEILLE</text><text font-weight="700" y="10.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">127.855</text>
-</g>
-<g class="jeppesen-chart-comm-box" transform="translate(24,835) rotate(-2)">
-<rect fill-opacity=".65" stroke-dasharray="5,3" stroke-width=".85" x="-21" y="-14" width="42" height="28" fill="#f2faf0" stroke="#3c8c4a"/><text font-weight="600" y="-5.9" font-size="6.2" fill="#3c8c4a" text-anchor="middle">SECTOR A1</text><text font-weight="600" y="2.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">MARSEILLE</text><text font-weight="700" y="10.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">135.880</text>
-</g>
-<g class="jeppesen-chart-comm-box" transform="translate(580,842) rotate(-2.5)">
-<rect fill-opacity=".65" stroke-dasharray="5,3" stroke-width=".85" x="-22" y="-13" width="44" height="26" fill="#f2faf0" stroke="#3c8c4a"/><text font-weight="600" y="-5.9" font-size="6.2" fill="#3c8c4a" text-anchor="middle">SECTOR M</text><text font-weight="600" y="2.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">MARSEILLE</text><text font-weight="700" y="10.1" font-size="6.2" fill="#3c8c4a" text-anchor="middle">126.955</text>
-</g>
-</g>
-<g class="jeppesen-chart-enroute-airway" clip-path="url(#chart-clip)">
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M421.52,37.3L397.48,94.7" data-via="TESTO LAGEN"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M387.33,109.04L358.67,134.96" data-via="LAGEN ENOBA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M344.73,146.31L281.27,192.69" data-via="ENOBA ASBOP"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M267.15,203.83L233.85,232.17" data-via="ASBOP BORDI"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M400.73,108.97L449.27,152.03" data-via="LAGEN ANAKI"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M462.36,164.36L469.64,171.64" data-via="ANAKI IXITO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M482.2,184.52L528.8,233.48" data-via="IXITO UNITA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M541.58,246.14L573.42,275.86" data-via="UNITA TIDKA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M433.3,32.47L518.95,68.29" data-via="TESTO GEN"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M481.12,125.96L476.88,169.04" data-via="DORAV IXITO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M489.05,111.41L521.36,85.81" data-via="DORAV GEN"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M460.82,150.4L477.18,124.6" data-via="ANAKI DORAV"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M480.47,170.19L526.35,90.1" data-via="IXITO GEN"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M544.76,89.4L590.95,157.55" data-via="GEN LUKIM"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M601.33,172.25L626.67,206.75" data-via="LUKIM IDONA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M538.79,414.2L593.99,173.77" data-via="TORTU LUKIM"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M539.08,290.46L589.27,428.48" data-via="OLETI MEGER"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M89.36,430.33L206.57,477.04" data-via="XAMAL DIVUL"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M411.37,567.1L586.63,640.9" data-airway="G374" data-via="SODRI RATAP"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(508.37,580.97) rotate(95.19)"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(515.52,647.12) rotate(80.54)"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M508.37,580.97L507.63,589.03M508.15,602.9L515.52,647.12" data-airway="ATS" data-via="NORKA SOUKA ILROU"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M143.06,383.44L110.94,464.56" data-via="PIGOS ADUDU"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M105.2,479.5L85.8,531.5" data-via="ADUDU LERMA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M88.34,432.21L143.48,471.37" data-via="XAMAL EBORA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M155.09,482.17L205.91,543.83" data-via="EBORA OMARD"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M214.32,557.28L322.68,794.72" data-via="OMARD VAREK"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M327.57,809.84L346.23,903.17" data-via="VAREK LOKDU"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M41.97,466.65L100.03,471.35" data-via="RAPED ADUDU"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M115.96,472.76L142.04,475.24" data-via="ADUDU EBORA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M157.98,476.5L206.02,479.5" data-via="EBORA DIVUL"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M332.38,806.82L525.84,953.05" data-via="VAREK AJO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M422.82,521.18L502.18,569.82" data-via="NIRDO NORKA"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M445.55,836.98L452.45,937.02" data-via="BEBEV OBOBO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M592.08,444L593.92,636" data-via="MEGER RATAP"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(537.18,432) rotate(88.96)"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(538,567) rotate(90)"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M537.18,432L537.84,468M538,486L538,567" data-airway="A9" data-via="TORTU AKUTI SUDAS"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(538,587) rotate(90)"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M538,587L538,630M538,648L538,798M538.06,816L538.89,946.5" data-airway="A9" data-via="SUDAS RECIF LIBLO AJO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M534.78,92.4L534.11,145M534.1,163L534.9,231M535.21,249L535.79,273M536.1,291L536.9,359M537,377L537,414" data-airway="M858" data-via="GEN OTMUV UNITA OLETI LIGUR TORTU"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M303.63,398.39L441.37,441.61M456.5,446.78L530.5,474.22M545.59,479.53L593.41,495.47" data-airway="R16" data-via="PIRAM KERIT AKUTI GUNPI"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M221.87,481.44L408.13,515.56M423.95,517.88L570.05,534.12" data-airway="P856" data-via="DIVUL NIRDO EVIRI"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M90.97,539.68L203.03,549.32M218.97,550.64L253.03,553.36M268.98,554.58L377.02,562.42M392.99,563.42L396.01,563.58M411.96,564.76L501.04,573.24M516.96,574.82L530.04,576.18M545.98,577.63L606.02,582.37" data-airway="A3" data-via="LERMA OMARD MERLU GURPA SODRI NORKA SUDAS MILNO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M122.17,345.86L141.04,369.72M150.38,382.7L209.62,473.3M218.29,486.75L256.71,547.25M265.42,560.67L321.58,645.33M330.46,658.64L440.54,822.36M449.59,835.55L529.52,949.49" data-airway="M622" data-via="NIZ PIGOS DIVUL MERLU LONSU BEBEV AJO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M356.61,914.61L372.39,919.39M389.57,924.74L445.38,942.57M460.83,946.64L522.75,959.6" data-airway="Z154" data-via="LOKDU URATO OBOBO AJO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M542.54,483.59L573.46,528.41M582.8,541.4L609.2,576.6" data-airway="G702" data-via="AKUTI EVIRI MILNO"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(529.47,582.23) rotate(148.5)"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M529.47,582.23L512.97,592.34M502.31,601.19L456.36,652.06" data-airway="Y48" data-via="SUDAS SOUKA GORIT"/>
-<path d="M0 -4V4" stroke="#171719" stroke-width="1.4" fill="none" transform="translate(450.61,668.99) rotate(92.01)"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M450.61,668.99L445.28,821" data-airway="Y48" data-via="GORIT BEBEV"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M268.04,557.8L401.96,630.2M415.95,637.97L444.05,654.03" data-airway="A32" data-via="MERLU CALNO GORIT"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M275.48,283.2L248.52,308.8M235.64,321.36L233.36,323.64M219.19,334.47L192.81,349.53M177.16,358.42L152.97,372.07M139.71,380.94L88.08,421.44M74.07,432.75L40.16,460.89" data-airway="Y15" data-via="BASIP TIVNO USANO MIKRU PIGOS XAMAL RAPED"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M222.28,245.66L183.72,308.34M174.13,323.57L165.87,336.43M157.18,352.15L149.4,368.76" data-airway="N736" data-via="BORDI IVLAM PETUR PIGOS"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M402.83,101.25L517.93,78.39M552.13,78.06L650.12,95.59" data-airway="M859" data-via="LAGEN GEN KALMO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M484.32,174.56L525.68,157.44M542.18,150.24L650.73,100.34" data-airway="Z388" data-via="IXITO OTMUV KALMO"/>
-<path fill="none" stroke="#171719" stroke-width="1.15" stroke-linejoin="round" d="M593.15,443.92L599.85,490.08M602.21,505.91L612.79,575.09" data-airway="Y16" data-via="MEGER GUNPI MILNO"/>
-<path fill="none" stroke-width="1.12" d="M437,0L428.48,20.7 M334,0L230.72,229.82 M322.14,0.2L388.83,95.65 M360,0L391.13,94.49 M586.24,288.48L659,364 M384,0L417.66,23.82 M433.93,27.91L622,4 M515,0L530.49,58.19 M570,0L542.35,59.27 M515,0L400.82,97.15 M466,0L480.79,108.08 M552.15,72.24L659,55 M349.6,201.2L474.42,121.82 M350.3,202.5L447.71,161.49 M350.8,204.2L467.2,179.81 M566,0L594.44,156.15 M637.18,221.34L659,252 M350.6,208.7L571.45,279.24 M350.1,210L659,364 M336.2,212.9L287.79,270.13 M27.94,471.19L0,495 M0,340L74.89,420.41 M221.31,483.22L383.84,555.09 M391.62,558.53L396.69,560.78 M601.21,647.43L659,675 M77.11,544.39L0,614 M349.93,920.77L362,975 M0,463L26.05,465.27 M585.89,536.24L659,548 M608.55,500.6L659,518 M0,528L75.08,537.9 M621.94,583.86L659,588 M0,622L203.44,552.56 M0,560L319.6,797.21 M260,886L339.37,909.48 M457.88,662.07L513.27,695.4 M453.5,952.97L455,975 M618.65,589.49L659,646 M526.59,692.96L609.06,589.28 M544.12,801.87L659,706 M594.62,651.96L622,975 M0,932L68,975 M66,816L94,826" stroke="#111"/>
-<path fill="none" stroke-dasharray="3,2" stroke-width=".7" d="M521,696L516,665L524,665Z" stroke="#111"/>
-<g class="jeppesen-chart-airway-designator">
-<g data-airway="Z185" transform="translate(312,169)rotate(-36)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">Z185</text>
-</g>
-<g data-airway="N736" transform="translate(201,279)rotate(-58)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">N736</text>
-</g>
-<g data-airway="N736" transform="translate(153,359) rotate(-65) scale(.79)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">N736</text>
-</g>
-<g data-airway="Y15" transform="translate(262,296)rotate(-44)">
-<path d="M-9.9,-5.2H9.5V-7.7L17.6,0L9.5,7.7V5.2H-9.9Z"/><text y=".4">Y15</text>
-</g>
-<g data-airway="Y15" transform="translate(165,365) rotate(-29) scale(.79)">
-<path d="M-9.9,-5.2H9.5V-7.7L17.6,0L9.5,7.7V5.2H-9.9Z"/><text y=".4">Y15</text>
-</g>
-<g data-airway="Y15" transform="translate(110,404)rotate(-38)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">Y15</text>
-</g>
-<g data-airway="Y15" transform="translate(54,450)rotate(-40)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">Y15</text>
-</g>
-<g data-airway="Y15" transform="translate(417,174)rotate(-23)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">Y15</text>
-</g>
-<g data-airway="Q712" transform="translate(374,121)rotate(-42)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Q712</text>
-</g>
-<g data-airway="Q712" transform="translate(411,64)rotate(-67)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Q712</text>
-</g>
-<g data-airway="L50" transform="translate(348,52)rotate(55)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">L50</text>
-</g>
-<g data-airway="L445" transform="translate(366,15)rotate(72)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">L445</text>
-</g>
-<g data-airway="L50" transform="translate(502,206)rotate(46)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">L50</text>
-</g>
-<g data-airway="L50" transform="translate(618,322)rotate(46)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">L50</text>
-</g>
-<g data-airway="M859" transform="translate(456,94)rotate(-11)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M859</text>
-</g>
-<g data-airway="M985" transform="translate(398,170)rotate(-32)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">M985</text>
-</g>
-<g data-airway="M985" transform="translate(555,34)rotate(-65)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">M985</text>
-</g>
-<g data-airway="Q985" transform="translate(494,20)rotate(-40)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Q985</text>
-</g>
-<g data-airway="850" transform="translate(472,16)rotate(82)">
-<path d="M-9.9,-5.2H9.5V-7.7L17.6,0L9.5,7.7V5.2H-9.9Z"/><text y=".4">850</text>
-</g>
-<g data-airway="Z906" transform="translate(595,7)rotate(-7)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">Z906</text>
-</g>
-<g data-airway="Q713" transform="translate(504,130)rotate(-60)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Q713</text>
-</g>
-<g data-airway="Z388" transform="translate(416,198)rotate(-12)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Z388</text>
-</g>
-<g data-airway="Z388" transform="translate(510,166)rotate(-22)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Z388</text>
-</g>
-<g data-airway="Z388" transform="translate(610,120)rotate(-25)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Z388</text>
-</g>
-<g data-airway="M729" transform="translate(614,192)rotate(54)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">M729</text>
-</g>
-<g data-airway="M858" transform="translate(535,198)rotate(-90)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M858</text>
-</g>
-<g data-airway="M858" transform="translate(536,336)rotate(-90)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M858</text>
-</g>
-<g data-airway="N851" transform="translate(584,214)rotate(-77)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">N851</text>
-</g>
-<g data-airway="Z929" transform="translate(494,256)rotate(18)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">Z929</text>
-<rect stroke-width=".9" x="-20.7" y="-5.2" width="8.2" height="10.4" fill="#fff" stroke="#111"/><text x="-16.6" y=".4" font-size="6.8" fill="#111">3</text>
-</g>
-<g data-airway="D" transform="translate(468,276)rotate(26)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">D</text>
-</g>
-<g data-airway="Z911" transform="translate(568,372)rotate(70)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">Z911</text>
-</g>
-<g data-airway="Y16" transform="translate(602,472)rotate(82)">
-<path d="M9.9,-5.2H-9.5V-7.7L-17.6,0L-9.5,7.7V5.2H9.9Z"/><text y=".4">Y16</text>
-</g>
-<g data-airway="Y16" transform="translate(595,608)rotate(-52)">
-<path d="M-9.9,-5.2H9.5V-7.7L17.6,0L9.5,7.7V5.2H-9.9Z"/><text y=".4">Y16</text>
-</g>
-<g data-airway="G374" transform="translate(22,366)rotate(47)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">G374</text>
-</g>
-<g data-airway="G374" transform="translate(156,456)rotate(22)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">G374</text>
-</g>
-<g data-airway="G374" transform="translate(328,528)rotate(24)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">G374</text>
-</g>
-<g data-airway="G374" transform="translate(552,626)rotate(25)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">G374</text>
-</g>
-<g data-airway="N866" transform="translate(132,424)rotate(-68)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">N866</text>
-</g>
-<g data-airway="M622" transform="translate(181,426)rotate(57)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M622</text>
-<rect stroke-width=".9" x="12.5" y="-5.2" width="8.2" height="10.4" fill="#fff" stroke="#111"/><text x="16.6" y=".4" font-size="6.8" fill="#111">5</text>
-</g>
-<g data-airway="M622" transform="translate(236,514)rotate(58)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M622</text>
-<rect stroke-width=".9" x="12.5" y="-5.2" width="8.2" height="10.4" fill="#fff" stroke="#111"/><text x="16.6" y=".4" font-size="6.8" fill="#111">5</text>
-</g>
-<g data-airway="M622" transform="translate(295,608)rotate(56)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M622</text>
-</g>
-<g data-airway="M623" transform="translate(114,452)rotate(35)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M623</text>
-</g>
-<g data-airway="M623" transform="translate(182,514)rotate(51)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">M623</text>
-</g>
-<g data-airway="M623" transform="translate(251,638)rotate(65)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">M623</text>
-</g>
-<g data-airway="P856" transform="translate(318,500)rotate(10)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">P856</text>
-</g>
-<g data-airway="P856" transform="translate(498,526)rotate(6)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4">P856</text>
-</g>
-<g data-airway="R16" transform="translate(490,460)rotate(20)">
-<path d="M9.9,-5.2H-9.5V-7.7L-17.6,0L-9.5,7.7V5.2H9.9Z"/><text y=".4">R16</text>
-</g>
-<g data-airway="R16" transform="translate(568,487)rotate(18)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">R16</text>
-</g>
-<g data-airway="A3" transform="translate(148,544)rotate(5)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A3</text>
-</g>
-<g data-airway="A3" transform="translate(322,559)rotate(4)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A3</text>
-</g>
-<g data-airway="A3" transform="translate(562,579)rotate(5)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A3</text>
-</g>
-<g data-airway="N163" transform="translate(114,584)rotate(-19)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">N163</text>
-</g>
-<g data-airway="W54" transform="translate(85,622)rotate(37)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">W54</text>
-</g>
-<g data-airway="W54" transform="translate(380,845)rotate(37)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">W54</text>
-</g>
-<g data-airway="Z154" transform="translate(312,900)rotate(16)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">Z154</text>
-</g>
-<g data-airway="A32" transform="translate(336,594)rotate(28)">
-<path d="M9.9,-5.2H-9.5V-7.7L-17.6,0L-9.5,7.7V5.2H9.9Z"/><text y=".4">A32</text>
-</g>
-<g data-airway="G116" transform="translate(464,546)rotate(32)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">G116</text>
-</g>
-<g data-airway="ATS" transform="translate(512,625)rotate(-99.46)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">ATS</text>
-</g>
-<g data-airway="A9" transform="translate(534,514)rotate(-90)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A9</text>
-</g>
-<g data-airway="A9" transform="translate(538,732)rotate(-90)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A9</text>
-</g>
-<g data-airway="Y48" transform="translate(481,630)rotate(-44)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">Y48</text>
-</g>
-<g data-airway="Y48" transform="translate(448,756)rotate(-90)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4">Y48</text>
-</g>
-<g data-airway="L978" transform="translate(448,875)rotate(86)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">L978</text>
-</g>
-<g data-airway="G702" transform="translate(638,616)rotate(54)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">G702</text>
-</g>
-<g data-airway="L146" transform="translate(578,774)rotate(-40)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4">L146</text>
-</g>
-<g data-airway="P980" transform="translate(608,822)rotate(85)">
-<path d="M12.2,-5.2H-11.8V-7.7L-20,0L-11.8,7.7V5.2H12.2Z"/><text y=".4">P980</text>
-</g>
-</g>
-<g class="jeppesen-chart-route-distance" data-total-dist="44" transform="translate(430,146) rotate(-34)">
-<ellipse stroke-width=".9" rx="10.3" ry="6.2" fill="#fff" stroke="#111"/><text dominant-baseline="central" font-weight="600" y=".4" font-size="7.8" fill="#111" text-anchor="middle">44</text>
-</g>
-<g class="jeppesen-chart-route-distance" data-total-dist="44" transform="translate(443,161) rotate(-25)">
-<ellipse stroke-width=".9" rx="10.3" ry="6.2" fill="#fff" stroke="#111"/><text dominant-baseline="central" font-weight="600" y=".4" font-size="7.8" fill="#111" text-anchor="middle">44</text>
-</g>
-<g class="jeppesen-chart-route-distance" data-total-dist="138" transform="translate(318,632) rotate(55)">
-<ellipse stroke-width=".9" rx="13.7" ry="6.2" fill="#fff" stroke="#111"/><text dominant-baseline="central" font-weight="600" y=".4" font-size="7.8" fill="#111" text-anchor="middle">138</text>
-</g>
-<g class="jeppesen-chart-route-distance"><text transform="translate(303,161)rotate(-37)">19</text>
-<g transform="rotate(-39)"><text x="58.5" y="320.2">11</text><text x="-241.3" y="375.9">11</text>
-</g><text transform="translate(192,274)rotate(-56)">17</text><text transform="translate(165,326)rotate(-55)">6</text><text transform="translate(-0,-1.54) translate(305,245)rotate(-47)">15</text>
-<g transform="rotate(-44)"><text x="-18" y="384.3">10</text><text x="-54.7" y="392">4</text><text x="-91.8" y="777.4">21</text>
-</g>
-<g transform="rotate(-28)"><text x="21.9" y="395.6">8</text><text transform="translate(-10,1)" x="-23.7" y="391.7">065° 8</text>
-</g>
-<g transform="rotate(-38)"><text x="-161.1" y="376.7">15</text><text transform="translate(-1.18,-0.92)" x="324.6" y="386.9">12</text>
-</g><text transform="translate(371,112)rotate(-41)">10</text>
-<g transform="rotate(-66)"><text x="111.8" y="391.3">14</text><text x="163.5" y="396.8">7</text>
-</g><text transform="translate(355,44)rotate(49)">24</text>
-<g transform="rotate(70)"><text x="139.2" y="-347.3">44</text><text x="544.8" y="-417.9">30</text>
-</g>
-<g transform="rotate(43)"><text x="397.5" y="-198.4">15</text><text x="454.1" y="-197.8">5</text><text x="582.7" y="-194.7">11</text>
-</g>
-<g transform="rotate(45)"><text x="499.9" y="-219.9">15</text><text x="665.4" y="-219.9">23</text>
-</g><text transform="translate(1.1,2.65) translate(454,83)rotate(-11)">25</text><text transform="translate(460,38)rotate(23)">21</text><text transform="translate(551,22)rotate(-62)">14</text>
-<g transform="rotate(79)"><text x="182.1" y="-559.5">29</text><text x="921.6" y="-171.3">20</text><text x="988.5" y="-169.5">34</text>
-</g><text transform="translate(488,12)rotate(-42)">143</text><text transform="translate(394,160)rotate(-33)">32</text>
-<g transform="rotate(-24)"><text x="307" y="318.4">24</text><text x="507.5" y="347.5">25</text>
-</g><text transform="translate(406,189)rotate(-12)">26</text><text transform="translate(506,157)rotate(-23)">11</text><text transform="translate(497,122)rotate(-59)">21</text><text transform="translate(467,141)rotate(-48)">048° 20</text><text transform="translate(476,152)rotate(-83)">12</text>
-<g transform="rotate(55)"><text x="432.2" y="-399.3">20</text><text x="990.9" y="110.3">31</text>
-</g>
-<g transform="rotate(53)"><text x="523.3" y="-387">11</text><text x="795.7" y="-145.4">11</text><text x="875.9" y="-148.8">23</text>
-</g>
-<g transform="rotate(-90)"><text x="-130" y="528">14</text><text x="-198" y="524">15</text><text x="-260" y="529">8</text><text x="-336" y="525">16</text><text x="-390" y="529">9</text><text x="-450" y="530">10</text><text x="-514" y="523">17</text><text x="-610" y="531">11</text><text x="-732" y="527">30</text><text x="-888" y="531">29</text>
-</g><text transform="translate(574,212)rotate(-78)">48</text>
-<g transform="rotate(18)"><text x="548.1" y="81.6">45</text><text x="486.5" y="280.4">29</text>
-</g><text transform="translate(472,268)rotate(26)">61</text><text transform="translate(28,358)rotate(47)">30</text>
-<g transform="rotate(22)"><text x="313.6" y="354.3">25</text><text x="749.9" y="350.6">37</text>
-</g>
-<g transform="rotate(24)"><text x="515.7" y="339.6">37</text><text x="830.4" y="340.7">19</text>
-</g><text transform="translate(1.6,3.85) translate(124,421)rotate(-68)">18</text><text transform="translate(93,492)rotate(-69)">12</text>
-<g transform="rotate(56)"><text transform="translate(3.93,-2.6)" x="374.8" y="86.3">10</text><text x="668.5" y="85.4">21</text><text x="806.6" y="88.1">39</text>
-</g>
-<g transform="rotate(57)"><text x="454.6" y="71.1">22</text><text x="559.2" y="73.4">15</text>
-</g><text transform="translate(118,444)rotate(35)">15</text><text transform="translate(188,507)rotate(51)">17</text><text transform="translate(259,634)rotate(65)">51</text>
-<g transform="rotate(5)"><text transform="translate(1.94,3.73)" x="108.2" y="456.3">13</text><text x="168.4" y="456.1">8</text><text x="194" y="519.1">23</text><text x="281.9" y="525.4">9</text><text x="499.5" y="523.5">19</text><text x="572.8" y="523.1">5</text><text x="609.5" y="518.8">14</text>
-</g>
-<g transform="rotate(4)"><text transform="translate(1.46,-0.1)" x="208.6" y="459.6">11</text><text x="359.5" y="525.2">22</text><text x="432" y="530.2">4</text>
-</g><text transform="translate(316,490)rotate(10)">37</text><text transform="translate(494,515)rotate(6)">29</text>
-<g transform="rotate(20)"><text x="621.6" y="254.8">17</text><text x="702.3" y="254.1">12</text>
-</g><text transform="translate(42,528)rotate(8)">21</text><text transform="translate(109,576)rotate(-19)">48</text>
-<g transform="rotate(37)"><text x="443" y="435">82</text><text x="812" y="436.2">48</text>
-</g>
-<g transform="rotate(17)"><text x="560.8" y="760.3">69</text><text x="615.7" y="765.4">6</text><text x="671.3" y="766.2">14</text>
-</g><text transform="translate(480,948)rotate(15)">16</text>
-<g transform="rotate(29)"><text x="583.2" y="346.7">30</text><text x="689.1" y="352.1">9</text>
-</g><text transform="translate(486,672)rotate(31)">15</text><text transform="translate(470,538)rotate(32)">19</text><text transform="translate(524,622)rotate(84)">11</text>
-<g transform="rotate(-88)"><text x="-740.3" y="463.1">30</text><text x="-859.2" y="467.3">21</text><text x="-945.6" y="485.3">32</text><text x="-499.3" y="602.8">37</text>
-</g><text transform="translate(570,511)rotate(54)">12</text><text transform="translate(612,472)rotate(82)">11</text><text transform="translate(611,524)rotate(81)">15</text><text transform="translate(587,602)rotate(-51)">26</text><text transform="translate(572,766)rotate(-40)">35</text><text transform="translate(599,822)rotate(-85)">71</text>
-</g>
-<g class="jeppesen-chart-track"><text transform="translate(338,145)rotate(-37)">235°</text><text transform="translate(257,206)rotate(-39)">234°</text><text transform="translate(215,249)rotate(-56)">214°</text><text transform="translate(171,331)rotate(-55)">213°</text><text transform="translate(344,194)rotate(-47)">043°</text>
-<g transform="rotate(-44)"><text x="-53.7" y="408.3">048°</text><text x="-74" y="784.9">232°</text><text x="-117.2" y="780.7">052°</text>
-</g>
-<g transform="rotate(-38)"><text x="-138" y="384.6">233°</text><text x="346.8" y="387.7">238°</text>
-</g>
-<g transform="rotate(-41)"><text x="195" y="325.9">055°</text><text x="221.4" y="327.6">235°</text>
-</g><text transform="translate(408,86)rotate(-66)">029°</text><text transform="translate(448,28)rotate(-5)">087°</text>
-<g transform="rotate(70)"><text x="199.6" y="-334.9">344°</text><text x="590.5" y="-411.9">345°</text>
-</g><text transform="translate(642,344)rotate(45)">320°</text><text transform="translate(498,84)rotate(-11)">265°</text><text transform="translate(505,62)rotate(23)">299°</text><text transform="translate(524,42)rotate(78)">351°</text><text transform="translate(552,54)rotate(-62)">030°</text>
-<g transform="rotate(79)"><text x="252.7" y="-556">354°</text><text x="876.3" y="-168.9">172°</text><text x="1012.6" y="-167.9">352°</text>
-</g><text transform="translate(373,192)rotate(-33)">058°</text>
-<g transform="rotate(-24)"><text x="274.1" y="333.3">067°</text><text x="538.8" y="355.9">251°</text>
-</g><text transform="translate(369,207)rotate(-12)">078°</text><text transform="translate(492,183)rotate(-23)">071°</text><text transform="translate(520,111)rotate(-59)">214°</text><text transform="translate(501,106)rotate(-48)">228°</text><text transform="translate(486,145)rotate(-83)">189°</text>
-<g transform="rotate(55)"><text x="404.6" y="-393">149°</text><text x="1048.4" y="110.3">330°</text>
-</g>
-<g transform="rotate(53)"><text x="547.5" y="-387.6">330°</text><text x="902.3" y="-134">328°</text>
-</g>
-<g transform="rotate(-90)"><text x="-110" y="533">184°</text><text x="-405" y="529">004°</text><text x="-444" y="545">185°</text><text x="-934" y="541">005°</text>
-</g><text transform="translate(547,406)rotate(-78)">017°</text><text transform="translate(394,232)rotate(18)">109°</text>
-<g transform="rotate(26)"><text x="424.3" y="53.4">123°</text><text x="728.2" y="39.8">303°</text>
-</g><text transform="translate(75,412)rotate(47)">320°</text><text transform="translate(192,464)rotate(22)">294°</text>
-<g transform="rotate(24)"><text x="417.3" y="357.1">117°</text><text x="857.4" y="347.3">297°</text>
-</g><text transform="translate(143,398)rotate(-68)">204°</text><text transform="translate(96,518)rotate(-69)">024°</text><text transform="translate(66,560)rotate(-43)">234°</text>
-<g transform="rotate(56)"><text x="629.6" y="100.2">150°</text>
-</g><text transform="translate(244,540)rotate(57)">329°</text><text transform="translate(87,444)rotate(35)">127°</text><text transform="translate(168,491)rotate(51)">142°</text>
-<g transform="rotate(65)"><text x="613.2" y="43.2">159°</text><text x="839.6" y="45.1">339°</text>
-</g>
-<g transform="rotate(5)"><text x="165.6" y="470.4">097°</text><text transform="translate(4.44,3.73)" x="483.3" y="521.9">100°</text><text x="631.6" y="518.9">279°</text>
-</g><text transform="translate(240,478)rotate(10)">103°</text><text transform="translate(440,520)rotate(6)">099°</text>
-<g transform="rotate(20)"><text x="650.8" y="259">293°</text><text x="683.3" y="254.7">113°</text><text x="718.3" y="274.9">293°</text>
-</g><text transform="translate(8,529)rotate(8)">8°</text>
-<g transform="rotate(4)"><text x="399.3" y="534.5">278°</text><text x="437.3" y="547.8">274°</text><text x="431.9" y="557.2">094°</text>
-</g><text transform="translate(174,566)rotate(-19)">253°</text>
-<g transform="rotate(37)"><text x="720.2" y="444">310°</text><text x="972.2" y="444.4">311°</text>
-</g><text transform="translate(499,956)rotate(15)">289°</text><text transform="translate(502,692)rotate(31)">303°</text><text transform="translate(428,534)rotate(32)">125°</text>
-<g transform="rotate(84)"><text x="645.1" y="-455.1">180°</text><text x="693.3" y="-454">360°</text>
-</g>
-<g transform="rotate(-88)"><text x="-661.6" y="481.4">187°</text><text x="-787.9" y="475.8">007°</text><text x="-948" y="476.4">359°</text><text x="-610.6" y="624.7">003°</text>
-</g><text transform="translate(550,502)rotate(54)">147°</text><text transform="translate(612,558)rotate(81)">355°</text><text transform="translate(548,677)rotate(-51)">041°</text><text transform="translate(642,722)rotate(-40)">236°</text><text transform="translate(632,964)rotate(-85)">358°</text><text style="paint-order:stroke;stroke:white;stroke-width:2" transform="translate(-2.2,-5.32) translate(127,350) rotate(56)">149°</text>
-</g>
-<g class="jeppesen-chart-mea"><text transform="translate(319,178)rotate(-37)">FL130</text><text transform="translate(213,286)rotate(-56)">FL130</text><text transform="translate(176,338)rotate(-55)">FL120</text>
-<g transform="rotate(-62)"><text x="-244.7" y="285.3">6000</text><text x="231.7" y="516.7">FL120</text>
-</g>
-<g transform="rotate(-44)"><text x="-15.5" y="409">FL100</text><text x="-91.5" y="797.2">FL120</text>
-</g><text transform="translate(171,374)rotate(-28)">FL150</text>
-<g transform="rotate(-38)"><text x="-160.7" y="397.3">FL150</text><text x="-291" y="391.9">120</text>
-</g><text transform="translate(60,458)rotate(-39)">FL140</text><text transform="translate(380,128)rotate(-41)">FL110</text><text transform="translate(421,66)rotate(-66)">FL90</text><text transform="translate(338,59)rotate(49)">FL90</text>
-<g transform="rotate(70)"><text x="138.7" y="-328.4">FL100</text><text x="544.2" y="-395.7">FL120</text>
-</g>
-<g transform="rotate(45)"><text x="500.6" y="-198">FL100</text><text x="663.3" y="-198">FL90</text>
-</g><text transform="translate(458,105)rotate(-11)">FL90</text><text transform="translate(502,26)rotate(-42)">FL140</text><text transform="translate(461,18)rotate(81)">110</text><text transform="translate(595,16)rotate(-4)">FL100</text><text transform="translate(405,178)rotate(-33)">FL120</text>
-<g transform="rotate(-24)"><text x="313.8" y="340">FL100</text><text x="509" y="368.9">FL110</text>
-</g><text transform="translate(418,208)rotate(-12)">FL100</text><text transform="translate(514,175)rotate(-23)">FL100</text><text transform="translate(513,134)rotate(-59)">FL110</text>
-<g transform="rotate(53)"><text x="521.6" y="-363.2">FL100</text><text x="875.3" y="-128">7000</text>
-</g>
-<g transform="rotate(-90)"><text x="-198" y="546">6000</text><text x="-336" y="547">FL110</text><text x="-514" y="545">FL60</text><text x="-732" y="548">11000</text>
-</g><text transform="translate(594,217)rotate(-78)">FL140</text><text transform="translate(492,266)rotate(18)">FL110</text><text transform="translate(463,285)rotate(26)">9500a</text><text transform="translate(40,384)rotate(47)">FL140</text>
-<g transform="rotate(22)"><text x="305.1" y="376.1">FL140</text><text x="749.8" y="358.2">8000</text>
-</g><text transform="translate(315,535)rotate(24)">FL60</text><text transform="translate(141,426)rotate(-68)">FL150</text>
-<g transform="rotate(56)"><text x="376.4" y="101.9">13000</text><text x="667.6" y="106.5">FL60</text>
-</g>
-<g transform="rotate(57)"><text x="457.7" y="92.1">9000</text><text x="559.2" y="93.7">FL60</text>
-</g><text transform="translate(1.47,3.55) translate(115,462)rotate(35)">FL150</text><text transform="translate(171,520)rotate(51)">FL60</text><text transform="translate(242,642)rotate(65)">FL60</text><text transform="translate(312,511)rotate(10)">FL60</text><text transform="translate(490,536)rotate(6)">FL60</text>
-<g transform="rotate(20)"><text x="609.2" y="276.3">FL60</text><text x="698.1" y="274.8">FL60</text>
-</g>
-<g transform="rotate(5)"><text x="195.8" y="540">FL60</text><text x="611.2" y="537.8">FL60</text>
-</g><text transform="translate(322,569)rotate(4)">FL60</text><text transform="translate(117,594)rotate(-19)">FL60 3500T</text>
-<g transform="rotate(37)"><text x="442.2" y="455.6">FL60</text><text x="811.2" y="456.8">FL60</text>
-</g><text transform="translate(308,910)rotate(17)">FL60</text><text transform="translate(333,603)rotate(29)">FL60</text><text transform="translate(458,554)rotate(32)">FL60</text><text transform="translate(503,622)rotate(84)">11200a</text>
-<g transform="rotate(-88)"><text x="-739.6" y="484.1">FL120</text><text x="-858.5" y="488.3">FL150</text>
-</g><text transform="translate(560,520)rotate(54)">FL60</text><text transform="translate(592,472)rotate(82)">FL60</text><text transform="translate(606,614)rotate(-51)">FL60</text><text transform="translate(618,822)rotate(-85)">FL150</text>
-</g>
-<g class="jeppesen-chart-moca"><text transform="translate(182,344)rotate(-55)">10200T</text><text transform="translate(144,354)rotate(-62)">6900T</text><text transform="translate(175,381)rotate(-28)">8900T</text>
-<g transform="rotate(-38)"><text x="-161" y="405.9">8900T</text><text x="-290.7" y="399.7">6100T</text>
-</g><text transform="translate(65,464)rotate(-39)">8200T</text><text transform="translate(57,402)rotate(47)">8700T</text>
-<g transform="rotate(22)"><text x="329.8" y="375.8">8200T</text><text x="749.6" y="365.8">7400T</text>
-</g><text transform="translate(335,543)rotate(24)">3500T</text><text transform="translate(148,429)rotate(-68)">8900T</text><text transform="translate(106,498)rotate(-69)">3500T</text><text transform="translate(18,599)rotate(-43)">3500T</text><text transform="translate(120,374)rotate(56)">12700T</text>
-<g transform="rotate(57)"><text x="458.6" y="99.9">8900T</text><text x="559.6" y="102.3">3500T</text>
-</g><text transform="translate(111,468)rotate(35)">8900T</text><text transform="translate(165,525)rotate(51)">3500T</text><text transform="translate(235,646)rotate(65)">3500T</text><text transform="translate(68,476)rotate(5)">3500T</text><text transform="translate(310,519)rotate(10)">3500T</text><text transform="translate(488,544)rotate(6)">3500T</text><text transform="translate(496,475)rotate(20)">3500T</text><text transform="translate(329,610)rotate(29)">3500T</text>
-<g transform="rotate(-90)"><text x="-514" y="553">1600T</text><text x="-610" y="546">1600T</text><text x="-732" y="556">11000T</text><text x="-888" y="545">9100T</text>
-</g><text transform="translate(494,643)rotate(-44)">3500T</text><text transform="translate(465,756)rotate(-88)">3700T</text><text transform="translate(584,782)rotate(-40)">11200T</text>
-</g>
-<g class="jeppesen-chart-note">
-<g transform="rotate(-37)"><text x="148.2" y="343.3">Strict adherence</text><text x="148.2" y="353.3">to Awy axis</text>
-</g>
-<g transform="rotate(-39)"><text x="58" y="335.2">Strict adherence</text><text x="57.6" y="345.2">to Awy axis</text>
-</g>
-<g transform="rotate(-24)"><text x="512.5" y="378.1">Strict adherence</text><text x="512" y="386.7">to Awy axis</text>
-</g>
-<g transform="rotate(55)"><text x="435.4" y="-381.2">Strict adherence</text><text x="435.5" y="-372.6">to Awy axis</text>
-</g>
-<g transform="rotate(53)"><text x="523.1" y="-408.4">Strict adherence</text><text x="524.3" y="-400">to Awy axis</text>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-waypoints jeppesen-chart-waypoint" clip-path="url(#chart-clip)">
-<use href="#sym-wp-o" transform="translate(314,4)" data-ident="NEDED"/><text x="288" y="11" text-anchor="end">NEDED</text>
-<use href="#sym-wp-f" transform="translate(425,29)" data-ident="TESTO"/><text x="411" y="32" text-anchor="end">TESTO</text>
-<use href="#sym-wp-o" transform="translate(394,103)" data-ident="LAGEN"/><text x="396" y="123" text-anchor="middle">LAGEN</text>
-<use href="#sym-wp-f" transform="translate(352,141)" data-ident="ENOBA"/><text x="358" y="154">ENOBA</text>
-<use href="#sym-wp-f" transform="translate(274,198)" data-ident="ASBOP"/><text x="264" y="189" text-anchor="end">ASBOP</text>
-<use href="#sym-wp-f" transform="translate(227,238)" data-ident="BORDI"/><text x="237" y="248">BORDI</text>
-<use href="#sym-wp-f" transform="translate(282,277)" data-ident="BASIP"/><text x="270" y="279" text-anchor="end">BASIP</text>
-<use href="#sym-wp-o" transform="translate(242,315)" data-ident="TIVNO"/><text x="231" y="312" text-anchor="end">TIVNO</text>
-<use href="#sym-wp-o" transform="translate(227,330)" data-ident="USANO"/><text x="229" y="345" text-anchor="middle">USANO</text>
-<use href="#sym-wp-f" transform="translate(179,316)" data-ident="IVLAM"/><text transform="translate(-0.57,-1.39)" x="167" y="313" text-anchor="end">IVLAM</text>
-<use href="#sym-wp-o" transform="translate(161,344)" data-ident="PETUR"/><text x="160" y="334" text-anchor="end">PETUR</text>
-<use href="#sym-wp-f" transform="translate(185,354)" data-ident="MIKRU"/><text x="194" y="367">MIKRU</text>
-<use href="#sym-fix-o" transform="translate(146,376)" data-ident="PIGOS"/><text x="170" y="393">PIGOS</text><text x="170" y="400.3" class="sub">(On request M-622)</text>
-<use href="#sym-wp-o" transform="translate(81,427)" data-ident="XAMAL"/><text x="93" y="429">XAMAL</text>
-<use href="#sym-fix-f" transform="translate(34,466)" data-ident="RAPED"/><text x="40" y="478" text-anchor="middle">RAPED</text>
-<use href="#sym-fix-o" transform="translate(108,472)" data-ident="ADUDU"/><text x="96" y="464" text-anchor="end">ADUDU</text>
-<use href="#sym-fix-f" transform="translate(150,476)" data-ident="EBORA"/><text x="138" y="492" text-anchor="middle">EBORA</text>
-<use href="#sym-fix-f" transform="translate(214,480)" data-ident="DIVUL"/><text x="224" y="463">DIVUL</text><text x="224" y="470.3" class="sub">(On request M-622)</text>
-<use href="#sym-fix-f" transform="translate(296,396)" data-ident="PIRAM"/><text x="286" y="399" text-anchor="end">PIRAM</text>
-<use href="#sym-fix-f" transform="translate(658,97)" data-ident="KALMO"/><text x="646" y="93" text-anchor="end">KALMO</text>
-<use href="#sym-wp-o" transform="translate(482,117)" data-ident="DORAV"/><text x="470" y="119" text-anchor="end">DORAV</text>
-<use href="#sym-wp-o" transform="translate(456,158)" data-ident="ANAKI"/><text x="452" y="175" text-anchor="middle">ANAKI</text>
-<use href="#sym-wp-o" transform="translate(476,178)" data-ident="IXITO"/><text x="468" y="193" text-anchor="middle">IXITO</text>
-<use href="#sym-wp-o" transform="translate(534,154)" data-ident="OTMUV"/><text x="546" y="161">OTMUV</text>
-<use href="#sym-wp-o" transform="translate(596,165)" data-ident="LUKIM"/><text x="586" y="172" text-anchor="end">LUKIM</text>
-<use href="#sym-wp-o" transform="translate(632,214)" data-ident="IDONA"/><text x="622" y="223" text-anchor="end">IDONA</text>
-<use href="#sym-wp-o" transform="translate(535,240)" data-ident="UNITA"/><text x="523" y="243" text-anchor="end">UNITA</text>
-<use href="#sym-wp-o" transform="translate(536,282)" data-ident="OLETI"/><text x="524" y="285" text-anchor="end">OLETI</text>
-<use href="#sym-wp-o" transform="translate(580,282)" data-ident="TIDKA"/><text x="590" y="276">TIDKA</text>
-<use href="#sym-wp-o" transform="translate(537,368)" data-ident="LIGUR"/><text x="526" y="364" text-anchor="end">LIGUR</text>
-<use href="#sym-fix-o" transform="translate(449,444)" data-ident="KERIT"/><text x="459" y="440">KERIT</text>
-<use href="#sym-fix-f" transform="translate(537,422)" data-ident="TORTU"/><text x="526" y="429" text-anchor="end">TORTU</text>
-<use href="#sym-fix-f" transform="translate(592,436)" data-ident="MEGER"/><text x="602" y="433">MEGER</text>
-<use href="#sym-fix-f" transform="translate(538,477)" data-ident="AKUTI"/><text x="524" y="486" text-anchor="end">AKUTI</text><text x="524" y="493.3" class="sub" text-anchor="end">(On request A-9)</text>
-<use href="#sym-fix-o" transform="translate(601,498)" data-ident="GUNPI"/><text x="611" y="494">GUNPI</text>
-<use href="#sym-fix-f" transform="translate(83,539)" data-ident="LERMA"/><text x="93" y="549">LERMA</text><text x="93" y="556.3" class="sub">(On request A-3)</text>
-<use href="#sym-fix-f" transform="translate(211,550)" data-ident="OMARD"/><text x="197" y="566" text-anchor="middle">OMARD</text><text x="197" y="573.3" class="sub" text-anchor="middle">(On request A-3)</text>
-<use href="#sym-fix-f" transform="translate(261,554)" data-ident="MERLU"/><text x="273" y="548">MERLU</text>
-<use href="#sym-fix-o" transform="translate(385,563)" data-ident="GURPA"/><text x="371" y="577" text-anchor="middle">GURPA</text>
-<use href="#sym-fix-f" transform="translate(404,564)" data-ident="SODRI"/><text x="420" y="552" text-anchor="middle">SODRI</text><text x="420" y="559.3" class="sub" text-anchor="middle">(On request A-3)</text>
-<use href="#sym-fix-f" transform="translate(416,517)" data-ident="NIRDO"/><text x="426" y="507" text-anchor="middle">NIRDO</text>
-<use href="#sym-fix-f" transform="translate(509,574)" data-ident="NORKA"/><text x="485" y="585" text-anchor="middle">NORKA</text><text x="485" y="592.3" class="sub" text-anchor="middle">(On request A-3)</text>
-<use href="#sym-fix-f" transform="translate(538,577)" data-ident="SUDAS"/><text x="541" y="564">SUDAS</text>
-<use href="#sym-fix-f" transform="translate(578,535)" data-ident="EVIRI"/><text x="564" y="547" text-anchor="middle">EVIRI</text><text x="564" y="554.3" class="sub" text-anchor="middle">(On request G-702)</text>
-<use href="#sym-fix-f" transform="translate(614,583)" data-ident="MILNO"/><text x="630" y="571">MILNO</text><text x="630" y="578.3" class="sub">(On request G-702)</text>
-<use href="#sym-fix-o" transform="translate(507,596)" data-ident="SOUKA"/><text x="481" y="609" text-anchor="middle">SOUKA</text>
-<use href="#sym-fix-o" transform="translate(517,656)" data-ident="ILROU"/><text x="501" y="660" text-anchor="end">ILROU</text>
-<use href="#sym-fix-o" transform="translate(594,644)" data-ident="RATAP"/><text x="580" y="656" text-anchor="middle">RATAP</text>
-<use href="#sym-fix-f" transform="translate(326,652)" data-ident="LONSU"/><text x="338" y="647">LONSU</text>
-<use href="#sym-fix-o" transform="translate(409,634)" data-ident="CALNO"/><text x="397" y="647" text-anchor="middle">CALNO</text>
-<use href="#sym-fix-f" transform="translate(451,658)" data-ident="GORIT"/><text x="435" y="670" text-anchor="end">GORIT</text><text x="435" y="677.3" class="sub" text-anchor="end">(On request Y-48)</text>
-<use href="#sym-fix-f" transform="translate(538,807)" data-ident="LIBLO"/><text x="526" y="804" text-anchor="end">LIBLO</text>
-<use href="#sym-fix-f" transform="translate(326,802)" data-ident="VAREK"/><text x="338" y="796">VAREK</text>
-<use href="#sym-fix-o" transform="translate(445,829)" data-ident="BEBEV"/><text x="464" y="825">BEBEV</text><text x="464" y="832.3" class="sub">(Compulsory Y-48)</text>
-<use href="#sym-wp-o" transform="translate(348,912)" data-ident="LOKDU"/><text x="334" y="923" text-anchor="middle">LOKDU</text>
-<use href="#sym-wp-o" transform="translate(381,922)" data-ident="URATO"/><text x="395" y="916" text-anchor="middle">URATO</text>
-<use href="#sym-fix-o" transform="translate(453,945)" data-ident="OBOBO"/><text x="439" y="948" text-anchor="end">OBOBO</text>
-<use href="#sym-fix-o" transform="translate(538,639)" data-ident="RECIF"/><text x="558" y="645" text-anchor="middle">RECIF</text>
-</g>
-<g class="jeppesen-chart-navaids" clip-path="url(#chart-clip)">
-<g class="jeppesen-chart-vor" data-navaid="NIZ" transform="translate(112,333)" data-ident="NIZ">
-<circle fill="none" opacity=".75" stroke-width=".75" r="15" stroke="#111"/>
-<path fill="none" opacity=".8" stroke-width=".8" d="M0,-10.5L0,-15M6.1,-10.6L7.5,-13M10.6,-6.1L13,-7.5M10.5,0L15,0M10.6,6.1L13,7.5M6.1,10.6L7.5,13M0,10.5L0,15M-6.1,10.6L-7.5,13M-10.6,6.1L-13,7.5M-10.5,0L-15,0M-10.6,-6.1L-13,-7.5M-6.1,-10.6L-7.5,-13" stroke="#111"/>
-<use href="#sym-vor-dme"/>
-</g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="NIZ">
-<line stroke-width="1.15" x1="95" y1="280.5" x2="105" y2="319" stroke="#111"/>
-<g transform="translate(62,267) rotate(-2.5)">
-<rect width="66" height="27" rx="2.6" fill="#fff"/>
-<rect x="7.9" y="-10.5" width="50.2" height="11" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M7.4,0H2.6A2.6,2.6 0 0,0 0,2.6V24.4A2.6,2.6 0 0,0 2.6,27H63.4A2.6,2.6 0 0,0 66,24.4V2.6A2.6,2.6 0 0,0 63.4,0H58.6" stroke="#111"/><text font-weight="700" x="33" y="-4.4" font-size="7.0" fill="#111" text-anchor="middle">NICE</text><text font-weight="700" x="33" y="2.3" font-size="6.9" fill="#111" text-anchor="middle">COTE D'AZUR</text><text font-weight="700" x="3.2" y="10.8" font-size="6.0" fill="#111">D</text><text font-weight="600" x="2.0" y="17.2" font-size="5.6" fill="#111">(H)</text><text font-weight="700" x="37.8" y="15.2" font-size="9.3" fill="#111" text-anchor="middle">112.4 NIZ</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#111">
-<path stroke="none" d="M0 0h3.792v1h-3.792ZM5.056 0h1.264v1h-1.264ZM10.112 0h1.264v1h-1.264ZM12.64 0h1.264v1h-1.264ZM17.696 0h3.792v1h-3.792ZM22.752 0h3.792v1h-3.792ZM27.808 0h1.264v1h-1.264ZM30.336 0h1.264v1h-1.264Z" data-morse="NIZ" transform="translate(22 22.4) scale(1 1.3)"/>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-vor" data-navaid="GEN" transform="translate(535,75)" data-ident="GEN">
-<circle fill="none" opacity=".75" stroke-width=".75" r="16" stroke="#111"/>
-<path fill="none" opacity=".8" stroke-width=".8" d="M0,-11.5L0,-16M6.6,-11.4L8,-13.9M11.4,-6.6L13.9,-8M11.5,0L16,0M11.4,6.6L13.9,8M6.6,11.4L8,13.9M0,11.5L0,16M-6.6,11.4L-8,13.9M-11.4,6.6L-13.9,8M-11.5,0L-16,0M-11.4,-6.6L-13.9,-8M-6.6,-11.4L-8,-13.9" stroke="#111"/>
-<use href="#sym-vor-dme"/>
-</g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="GEN">
-<line stroke-width="1.15" x1="614" y1="33" x2="549" y2="66" stroke="#111"/>
-<g transform="translate(581,20) rotate(-2.5)">
-<rect width="66" height="26" rx="2.6" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M20.2,0H2.6A2.6,2.6 0 0,0 0,2.6V23.4A2.6,2.6 0 0,0 2.6,26H63.4A2.6,2.6 0 0,0 66,23.4V2.6A2.6,2.6 0 0,0 63.4,0H45.8" stroke="#111"/><text font-weight="700" x="33" y="2.2" font-size="7.1" fill="#111" text-anchor="middle">GENOA</text><text font-weight="700" x="3.2" y="10.8" font-size="6.0" fill="#111">D</text><text font-weight="600" x="2.0" y="17.2" font-size="5.6" fill="#111">(H)</text><text font-weight="700" x="37.8" y="15.2" font-size="9.3" fill="#111" text-anchor="middle">112.8 GEN</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#111">
-<path stroke="none" d="M0 0h3.771v1h-3.771ZM5.029 0h3.771v1h-3.771ZM10.057 0h1.257v1h-1.257ZM15.086 0h1.257v1h-1.257ZM20.114 0h3.771v1h-3.771ZM25.143 0h1.257v1h-1.257Z" data-morse="GEN" transform="translate(24.6 21.4) scale(1 1.3)"/>
-</g>
-</g>
-</g>
-<use href="#sym-ndb-g" x="342" y="206"/>
-<use href="#sym-dme-sq" x="318" y="212"/>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-ndb-box" data-ident="ABN">
-<g transform="translate(358,262) rotate(-2.5)">
-<rect width="58" height="25" rx="2.6" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M12,0H2.6A2.6,2.6 0 0,0 0,2.6V22.4A2.6,2.6 0 0,0 2.6,25H55.4A2.6,2.6 0 0,0 58,22.4V2.6A2.6,2.6 0 0,0 55.4,0H46" stroke="#3c8c4a"/><text font-weight="700" x="29" y="2.2" font-size="7.1" fill="#3c8c4a" text-anchor="middle">ALBENGA</text><text font-weight="700" x="29" y="15.2" font-size="9.3" fill="#3c8c4a" text-anchor="middle">420 ABN</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#3c8c4a">
-<path stroke="none" d="M0 0h1.264v1h-1.264ZM2.528 0h3.792v1h-3.792ZM10.112 0h3.792v1h-3.792ZM15.168 0h1.264v1h-1.264ZM17.696 0h1.264v1h-1.264ZM20.224 0h1.264v1h-1.264ZM25.28 0h3.792v1h-3.792ZM30.336 0h1.264v1h-1.264Z" data-morse="ABN" transform="translate(13.2 20.3) scale(1 1.4)"/>
-</g><text font-style="italic" x="29" y="32.5" font-size="6.3" fill="#111" text-anchor="middle">(On request Z-929)</text>
-</g>
-</g>
-<use href="#sym-ndb-g" x="521" y="700"/>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-ndb-box" data-ident="CV">
-<g transform="translate(436,695) rotate(-2.5)">
-<rect width="62" height="25" rx="2.6" fill="#fff"/>
-<rect x="3.8" y="-10.5" width="54.4" height="11" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M9.7,0H2.6A2.6,2.6 0 0,0 0,2.6V22.4A2.6,2.6 0 0,0 2.6,25H59.4A2.6,2.6 0 0,0 62,22.4V2.6A2.6,2.6 0 0,0 59.4,0H52.3" stroke="#3c8c4a"/><text font-weight="700" x="31" y="-4.4" font-size="7.0" fill="#3c8c4a" text-anchor="middle">CALVI/SAINTE</text><text font-weight="700" x="31" y="2.3" font-size="6.9" fill="#3c8c4a" text-anchor="middle">CATHERINE</text><text font-weight="700" x="31" y="15.2" font-size="9.3" fill="#3c8c4a" text-anchor="middle">375 CV</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#3c8c4a">
-<path stroke="none" d="M0 0h3.861v1h-3.861ZM5.148 0h1.287v1h-1.287ZM7.722 0h3.861v1h-3.861ZM12.87 0h1.287v1h-1.287ZM18.017 0h1.287v1h-1.287ZM20.591 0h1.287v1h-1.287ZM23.165 0h1.287v1h-1.287ZM25.739 0h3.861v1h-3.861Z" data-morse="CV" transform="translate(16.2 20.4) scale(1 1.3)"/>
-</g><text font-style="italic" x="31" y="32.5" font-size="6.3" fill="#111" text-anchor="middle">(On request A-32)</text>
-</g>
-</g>
-<g class="jeppesen-chart-vor" data-navaid="AJO" transform="translate(539,963)" data-ident="AJO">
-<circle fill="none" opacity=".75" stroke-width=".75" r="15" stroke="#111"/>
-<path fill="none" opacity=".8" stroke-width=".8" d="M0,-10.5L0,-15M6.1,-10.6L7.5,-13M10.6,-6.1L13,-7.5M10.5,0L15,0M10.6,6.1L13,7.5M6.1,10.6L7.5,13M0,10.5L0,15M-6.1,10.6L-7.5,13M-10.6,6.1L-13,7.5M-10.5,0L-15,0M-10.6,-6.1L-13,-7.5M-6.1,-10.6L-7.5,-13" stroke="#111"/>
-<use href="#sym-vor-dme"/>
-</g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="AJO">
-<line stroke-width="1.15" x1="596" y1="951" x2="553" y2="960" stroke="#111"/>
-<g transform="translate(562,938) rotate(-2.5)">
-<rect width="68" height="26" rx="2.6" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M17,0H2.6A2.6,2.6 0 0,0 0,2.6V23.4A2.6,2.6 0 0,0 2.6,26H65.4A2.6,2.6 0 0,0 68,23.4V2.6A2.6,2.6 0 0,0 65.4,0H51" stroke="#111"/><text font-weight="700" x="34" y="2.2" font-size="7.1" fill="#111" text-anchor="middle">AJACCIO</text><text font-weight="700" x="3.2" y="10.8" font-size="6.0" fill="#111">D</text><text font-weight="600" x="2.0" y="17.2" font-size="5.6" fill="#111">(H)</text><text font-weight="700" x="38.8" y="15.2" font-size="9.1" fill="#111" text-anchor="middle">114.8 AJO</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#111">
-<path stroke="none" d="M0 0h1.274v1h-1.274ZM2.549 0h3.823v1h-3.823ZM10.194 0h1.274v1h-1.274ZM12.743 0h3.823v1h-3.823ZM17.84 0h3.823v1h-3.823ZM22.937 0h3.823v1h-3.823ZM30.583 0h3.823v1h-3.823ZM35.68 0h3.823v1h-3.823ZM40.777 0h3.823v1h-3.823Z" data-morse="AJO" transform="translate(16.5 21.3) scale(1 1.4)"/>
-</g><text font-style="italic" x="34" y="33.5" font-size="6.3" fill="#111" text-anchor="middle">(On request M-622)</text>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-info-box" transform="translate(36,120) rotate(-3.2)">
-<rect stroke-width=".95" width="138" height="40" fill="#fff" stroke="#111"/><text font-weight="700" x="69" y="10.5" font-size="7.8" fill="#111" text-anchor="middle">AIRSPACE CLASSIFICATION</text><text font-weight="700" x="69" y="19.2" font-size="7.8" fill="#111" text-anchor="middle">WITHIN ITALY</text><text x="8" y="28.2" font-size="6.8" fill="#111">Airways between FL115-FL195<tspan font-weight="700">(D)</tspan>,</text><text x="8" y="36.2" font-size="6.8" fill="#111">below FL115<tspan font-weight="700">(E)</tspan>.</text>
-</g>
-<g class="jeppesen-chart-stp-inset">
-<polygon stroke-width=".95" points="0,664 84,659 93,777 0,783" fill="#fff" stroke="#111"/>
-<g clip-path="url(#stp-clip)"><text font-weight="700" x="12" y="694" font-size="11.5" fill="#111">C'</text>
-<path fill="none" stroke-width="1.12" d="M0,712L21,754M26,754L57,753" stroke="#111"/><text font-weight="700" transform="translate(16,738) rotate(62)" font-size="7.4" fill="#111">12</text>
-<use href="#sym-fix-o" x="22" y="754"/><text font-weight="700" x="8" y="768" font-size="7" fill="#111">BIT</text>
-<g class="jeppesen-chart-airway-designator">
-<g data-airway="A3" transform="translate(42,753)rotate(-2)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4">A3</text>
-</g>
-</g>
-<g fill="#111" text-anchor="middle"><text font-weight="700" x="42" y="744" font-size="7.6">8</text><text font-weight="600" x="42" y="764" font-size="6.8">6000</text><text font-weight="600" x="42" y="772" font-size="6.8">3900T</text><text font-weight="600" x="54" y="737" font-size="8.4">270°</text><text font-weight="700" x="76" y="732" font-size="7.8">'STP'</text>
-</g>
-<g class="jeppesen-chart-vor" data-navaid="STP" transform="translate(72,752)" data-ident="STP">
-<circle fill="none" opacity=".75" stroke-width=".75" r="14" stroke="#111"/>
-<path fill="none" opacity=".8" stroke-width=".8" d="M0,-9.5L0,-14M5.6,-9.7L7,-12.1M9.7,-5.6L12.1,-7M9.5,0L14,0M9.7,5.6L12.1,7M5.6,9.7L7,12.1M0,9.5L0,14M-5.6,9.7L-7,12.1M-9.7,5.6L-12.1,7M-9.5,0L-14,0M-9.7,-5.6L-12.1,-7M-5.6,-9.7L-7,-12.1" stroke="#111"/>
-<use href="#sym-vor-dme"/>
-</g>
-</g>
-</g>
-<g class="jeppesen-chart-inset" data-inset="CORSICA INSET">
-<rect stroke-width=".95" x="94" y="662" width="166" height="313" fill="#fff" stroke="#111"/>
-<g clip-path="url(#inset-clip)">
-<path fill="none" opacity=".58" stroke-linejoin="round" stroke-width="12" d="M164,975L164,938L156,892L162,854L172,832L176,804L182,772L192,764L198,782L196,818L198,856L202,894L200,938L202,975" stroke="#cdeaf5"/>
-<path d="M164,975L164,938L156,892L162,854L172,832L176,804L182,772L192,764L198,782L196,818L198,856L202,894L200,938L202,975Z" fill="#fff"/>
-<path fill="none" stroke-linejoin="round" stroke-width=".9" d="M164,975L164,938L156,892L162,854L172,832L176,804L182,772L192,764L198,782L196,818L198,856L202,894L200,938L202,975" stroke="#5da3bf"/>
-<line stroke-opacity=".55" stroke-width=".5" x1="94" y1="749" x2="260" y2="749" stroke="#74b876"/><text font-weight="600" x="184" y="747" font-size="7.2" fill="#3c8c4a" text-anchor="middle">N43°</text>
-<g opacity=".72"><text opacity=".85" x="206" y="722" class="jeppesen-chart-mora" data-mora="3500" fill="#4b8a4e"><tspan font-weight="600" font-size="22">3</tspan><tspan font-weight="600" font-size="15" dy="-5" dx=".6">5</tspan></text><text opacity=".85" x="188" y="846" class="jeppesen-chart-mora" data-mora="11300" fill="#9c4a2d"><tspan font-weight="600" font-size="23">11</tspan><tspan font-weight="600" font-size="16" dy="-5" dx=".6">3</tspan></text>
-</g>
-<path fill="none" stroke-opacity=".26" stroke-width="4" d="M186,662L238,684V975" stroke="#9e6862"/>
-<path fill="none" stroke-width=".9" d="M186,662L238,684V975" stroke="#3c2f2d"/>
-<line stroke-opacity=".26" stroke-width="3.4" x1="112" y1="964" x2="238" y2="964" stroke="#9e6862"/>
-<g font-weight="600" font-size="6" fill="#111" text-anchor="middle"><text transform="translate(224,916) rotate(-90)">MARSEILLE LFMM FIR(G)/</text><text transform="translate(232,916) rotate(-90)">LTA (Above FL115 (D))</text><text font-weight="700" transform="translate(246,916) rotate(-90)">ROME LIRR FIR (G)</text>
-</g><text font-weight="700" x="103" y="676" font-size="9.2" fill="#111">CORSICA INSET</text><text font-weight="600" x="112" y="684" font-size="6.2" fill="#111">1 INCH = 15 NM</text>
-<g transform="translate(184,684)" fill="#0082b4" text-anchor="middle"><text font-weight="700" y="0" font-size="7.2">BASTIA</text><text font-weight="700" y="7.8" font-size="7">TMA</text>
-</g>
-<g class="jeppesen-chart-airspace-class" transform="translate(184,701)">
-<rect fill-opacity=".88" stroke-width="1" x="-25" y="-5.8" width="50" height="11.5" fill="#fff" stroke="#0082b4"/>
-<rect x="-25" y="-5.8" width="2.6" height="11.5" fill="#0082b4"/>
-<rect x="22.4" y="-5.8" width="2.6" height="11.5" fill="#0082b4"/><text dominant-baseline="central" font-weight="700" y=".4" font-size="6.8" fill="#0082b4" text-anchor="middle">Class (D/E)</text>
-</g>
-<path fill="none" stroke-dasharray="5,3" stroke-width=".85" d="M94,855Q150,835 206,862Q228,895 212,945Q172,965 94,955" stroke="#0082b4"/>
-<g transform="translate(164,826)" fill="#0082b4" text-anchor="middle"><text font-weight="600" y="0" font-size="6.4">ATIS 125.92</text><text font-weight="700" y="7.8" font-size="7">BASTIA</text><text font-weight="600" y="15.6" font-size="6.4">Poretta</text><text font-weight="600" y="23.4" font-size="6.4">LFKB 26-82</text>
-</g>
-<g font-weight="600" font-size="5.7" fill="#0082b4" text-anchor="middle"><text x="126" y="882">UP TO FL115(E)</text><text x="200" y="971">UP TO FL115(E)</text>
-</g>
-<g transform="translate(136,766)"><text font-weight="700" y="-8" font-size="6.5" fill="#111" text-anchor="middle">N</text>
-<path stroke-width=".6" d="M0,-6V6M-18,-2L-4,1L0,-3L4,1L18,-2L6,4L0,2L-6,4Z" fill="#666" stroke="#111"/>
-<circle stroke-width=".7" r="2.2" fill="#fff" stroke="#111"/>
-</g>
-<path fill="none" stroke-width="1.05" d="M103,694L201,739.7M211,744.4L232,754.6M241.9,759.5L260,769M103,738L192.6,755M203.4,757L260,768M108.4,775.1L187.6,790.9M198.4,793L231.6,799M242.4,800.9L260,804M105.8,778.8L160.7,873.5M173.9,899.3L196.8,951M201.4,961L208,975M94,932L155.7,893.7M182,882.3L231.7,869.4M242.3,866.6L260,862M94,848L155.1,879.4" stroke="#111"/>
-<g class="jeppesen-chart-airway-designator">
-<g data-airway="R16" transform="translate(165,723)rotate(25)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4" font-size="6.8">R16</text>
-</g>
-<g data-airway="P856" transform="translate(157,748)rotate(11)">
-<path d="M-12.2,-5.2H11.8V-7.7L20,0L11.8,7.7V5.2H-12.2Z"/><text y=".4" font-size="6.8">P856</text>
-</g>
-<g data-airway="A3" transform="translate(153,785)rotate(11)">
-<rect x="-9.2" y="-5.2" width="18.5" height="10.4"/><text y=".4" font-size="6.8">A3</text>
-</g>
-<g data-airway="G702" transform="translate(130,824)rotate(60)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4" font-size="6.8">G702</text>
-</g>
-<g data-airway="L146" transform="translate(208,875)rotate(-15)">
-<rect x="-12.2" y="-5.2" width="24.4" height="10.4"/><text y=".4" font-size="6.6">L146</text>
-</g>
-<g data-airway="ATS" transform="translate(180,916)rotate(66)">
-<rect x="-9.9" y="-5.2" width="19.7" height="10.4"/><text y=".4" font-size="6.2">ATS</text>
-</g>
-</g>
-<g class="jeppesen-chart-route-distance" data-total-dist="9" transform="translate(193,910) rotate(66)">
-<ellipse stroke-width=".9" rx="7.5" ry="6.2" fill="#fff" stroke="#111"/><text dominant-baseline="central" font-weight="600" y=".4" font-size="7.8" fill="#111" text-anchor="middle">9</text>
-</g>
-<g class="jeppesen-chart-route-distance">
-<g transform="rotate(25)"><text x="456.7" y="574.8">21</text><text x="517.9" y="580.5">6</text>
-</g>
-<g transform="rotate(11)"><text x="296.3" y="696.3">24</text><text x="301.4" y="733">16</text><text x="362" y="735.4">8</text>
-</g><text transform="translate(136,818)rotate(59)">23</text><text transform="translate(205,867)rotate(-14)">13</text>
-</g>
-<g class="jeppesen-chart-track">
-<g transform="rotate(11)"><text x="260" y="698.2">107°</text><text x="376.1" y="729.6">279°</text>
-</g><text transform="translate(156,862)rotate(59)">328°</text><text transform="translate(192,872)rotate(-14)">075°</text>
-<g transform="rotate(66)"><text x="899.5" y="222">161°</text><text x="915.7" y="185.5">341°</text><text x="947.4" y="222.6">341°</text><text x="945.4" y="197.6">161°</text>
-</g>
-</g>
-<g class="jeppesen-chart-mea">
-<g transform="rotate(25)"><text x="455.3" y="595.4">FL60</text><text x="518" y="592.6">FL80</text>
-</g>
-<g transform="rotate(11)"><text x="295.8" y="714.7">5000</text><text x="300.9" y="751.4">6000</text><text x="362.5" y="748.6">FL90</text>
-</g><text transform="translate(122,829)rotate(59)">7000</text>
-<g transform="rotate(-14)"><text x="-10.1" y="908.5">FL150</text><text x="-10.8" y="915.6">5300T</text>
-</g>
-<g transform="rotate(66)"><text x="912.7" y="217">11200a</text><text x="947" y="213.6">11200a</text>
-</g>
-</g>
-<g class="jeppesen-chart-waypoints" text-anchor="middle"><text transform="translate(105,694)rotate(-90)">GUNPI</text><text transform="translate(107,738)rotate(-90)">EVIRI</text>
-<use href="#sym-fix-f" transform="translate(103,774) scale(.88)"/><text x="117" y="789">MILNO</text><text x="117" y="795.8" class="sub">(On request G-702)</text>
-<use href="#sym-fix-f" transform="translate(206,742) scale(.88)"/><text x="214" y="733">GIRAG</text>
-<use href="#sym-fix-o" transform="translate(198,756) scale(.88)"/><text x="196" y="769">ALISO</text>
-<use href="#sym-fix-f" transform="translate(237,757) scale(.88)"/><text x="227" y="770">DOBIM</text>
-<use href="#sym-fix-o" transform="translate(193,792) scale(.88)"/><text x="183" y="804">CAPCO</text>
-<use href="#sym-fix-f" transform="translate(237,800) scale(.88)"/><text x="225" y="812">MIRSA</text>
-<use href="#sym-fix-f" transform="translate(237,868) scale(.88)"/><text x="221" y="860">MOULE</text>
-<use href="#sym-fix-o" transform="translate(199,956) scale(.88)"/><text x="216" y="958">BREMO</text>
-</g>
-<g class="jeppesen-chart-vor" data-navaid="BTA" transform="translate(168,886)" data-ident="BTA">
-<circle fill="none" opacity=".75" stroke-width=".75" r="13.5" stroke="#111"/>
-<path fill="none" opacity=".8" stroke-width=".8" d="M0,-9L0,-13.5M5.4,-9.3L6.8,-11.7M9.3,-5.3L11.7,-6.7M9,0L13.5,0M9.3,5.3L11.7,6.7M5.4,9.3L6.8,11.7M0,9L0,13.5M-5.3,9.3L-6.7,11.7M-9.3,5.3L-11.7,6.7M-9,0L-13.5,0M-9.3,-5.4L-11.7,-6.8M-5.4,-9.3L-6.8,-11.7" stroke="#111"/>
-<use href="#sym-vor-dme"/>
-</g>
-<g class="jeppesen-chart-navaid-box jeppesen-chart-vor-box" data-ident="BTA">
-<line stroke-width="1.15" x1="140" y1="936.5" x2="161" y2="898" stroke="#111"/>
-<g transform="translate(112,924)">
-<rect width="56" height="25" rx="2.6" fill="#fff"/>
-<rect x="11.3" y="-10.5" width="33.4" height="11" fill="#fff"/>
-<path fill="none" stroke-width="1.2" d="M11,0H2.6A2.6,2.6 0 0,0 0,2.6V22.4A2.6,2.6 0 0,0 2.6,25H53.4A2.6,2.6 0 0,0 56,22.4V2.6A2.6,2.6 0 0,0 53.4,0H45" stroke="#111"/><text font-weight="700" x="28" y="-4.4" font-size="7.0" fill="#111" text-anchor="middle">BASTIA</text><text font-weight="700" x="28" y="2.3" font-size="6.9" fill="#111" text-anchor="middle">PORETTA</text><text font-weight="700" x="3.2" y="10.8" font-size="6.0" fill="#111">D</text><text font-weight="600" x="2.0" y="17.2" font-size="5.6" fill="#111">(H)</text><text font-weight="700" x="32.8" y="15.2" font-size="8.2" fill="#111" text-anchor="middle">114.15 BTA</text>
-<g stroke="none" class="jeppesen-chart-morse" fill="#111">
-<path stroke="none" d="M0 0h3.77v1h-3.77ZM5.026 0h1.257v1h-1.257ZM7.539 0h1.257v1h-1.257ZM10.052 0h1.257v1h-1.257ZM15.078 0h3.77v1h-3.77ZM22.617 0h1.257v1h-1.257ZM25.13 0h3.77v1h-3.77Z" data-morse="BTA" transform="translate(18.3 20.4) scale(1 1.3)"/>
-</g>
-</g>
-</g>
-</g>
-</g>
-<g font-weight="700" class="jeppesen-chart-border" font-size="7.6" fill="#111" text-anchor="middle">
-<path fill="none" stroke-width="1.2" d="M659,0V975H0" stroke="#0080b0"/><text x="667" y="12" font-size="8" text-anchor="start">E</text><text transform="translate(669,362) rotate(90)">KONER</text><text transform="translate(669,680) rotate(-90)">BASTIA PORETTA (114.15 BTA)</text><text x="58" y="991" font-size="14.5" fill="#9e6862">C</text><text x="90" y="987">MAGOP</text><text x="361" y="987">AMPES</text><text x="462" y="987">GOPAT</text><text x="484" y="991" font-size="14.5" fill="#9e6862">D</text><text x="625" y="987">DIKEL</text>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M123.71,2280.19 -15.86,-1068.79"/><text transform="translate(81.94,950.89)" font-size="8" class="grid">N42°</text><text transform="translate(62.94,927.89) rotate(-90)" font-size="8" class="grid">E007°</text><text transform="translate(67.92,614.7)" font-size="8" class="grid">N43°</text><text transform="translate(48.92,591.7) rotate(-90)" font-size="8" class="grid">E007°</text><text transform="translate(53.91,278.51)" font-size="8" class="grid">N44°</text><text transform="translate(34.91,255.51) rotate(-90)" font-size="8" class="grid">E007°</text>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M388.65,2267.54 209.35,-1079.54"/><text transform="translate(331,939)" font-size="8" class="grid">N42°</text><text transform="translate(312,916) rotate(-90)" font-size="8" class="grid">E008°</text><text transform="translate(313,603)" font-size="8" class="grid">N43°</text><text transform="translate(294,580) rotate(-90)" font-size="8" class="grid">E008°</text><text transform="translate(295,267)" font-size="8" class="grid">N44°</text><text transform="translate(276,244) rotate(-90)" font-size="8" class="grid">E008°</text>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M653.43,2251.73 434.41,-1092.98"/><text transform="translate(579.91,924.14)" font-size="8" class="grid">N42°</text><text transform="translate(560.91,901.14) rotate(-90)" font-size="8" class="grid">E009°</text><text transform="translate(557.92,588.37)" font-size="8" class="grid">N43°</text><text transform="translate(538.92,565.37) rotate(-90)" font-size="8" class="grid">E009°</text><text transform="translate(535.93,252.61)" font-size="8" class="grid">N44°</text><text transform="translate(516.93,229.61) rotate(-90)" font-size="8" class="grid">E009°</text>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M-1173.75,956.8 -1143.93,957.31 -1114.1,957.78 -1084.28,958.2 -1054.46,958.58 -1024.63,958.92 -994.81,959.21 -964.98,959.46 -935.16,959.67 -905.33,959.84 -875.51,959.96 -845.68,960.04 -815.85,960.08 -786.03,960.08 -756.2,960.03 -726.38,959.94 -696.55,959.81 -666.72,959.64 -636.9,959.42 -607.07,959.16 -577.25,958.86 -547.42,958.51 -517.6,958.13 -487.78,957.7 -457.96,957.22 -428.13,956.71 -398.31,956.15 -368.49,955.55 -338.67,954.91 -308.86,954.22 -279.04,953.5 -249.22,952.73 -219.41,951.91 -189.59,951.06 -159.78,950.16 -129.97,949.22 -100.16,948.23 -70.35,947.21 -40.54,946.14 -10.74,945.03 19.06,943.88 48.87,942.68 78.67,941.44 108.47,940.16 138.26,938.84 168.06,937.47 197.85,936.06 227.64,934.61 257.43,933.12 287.22,931.58 317,930 346.78,928.38 376.56,926.71 406.34,925.01 436.11,923.26 465.89,921.47 495.66,919.63 525.42,917.76 555.19,915.84 584.95,913.88 614.71,911.87 644.46,909.82 674.22,907.74 703.97,905.6 733.71,903.43 763.46,901.21 793.2,898.95 822.94,896.65 852.67,894.31 882.4,891.92 912.13,889.49 941.85,887.02 971.57,884.51 1001.29,881.95 1031,879.35 1060.71,876.71 1090.42,874.03 1120.12,871.3 1149.82,868.53 1179.51,865.72 1209.2,862.87 1238.88,859.97 1268.57,857.04 1298.24,854.06 1327.92,851.03 1357.58,847.97 1387.25,844.86 1416.91,841.71 1446.56,838.52 1476.22,835.28 1505.86,832.01 1535.5,828.69 1565.14,825.33 1594.77,821.92 1624.4,818.48 1654.02,814.99 1683.64,811.46 1713.25,807.88 1742.86,804.27 1772.46,800.61 1802.05,796.91"/>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M-1167.87,620.38 -1138.53,620.87 -1109.19,621.33 -1079.84,621.75 -1050.49,622.12 -1021.15,622.45 -991.8,622.74 -962.45,622.99 -933.1,623.2 -903.76,623.36 -874.41,623.48 -845.06,623.56 -815.71,623.6 -786.36,623.6 -757.01,623.55 -727.67,623.46 -698.32,623.33 -668.97,623.16 -639.62,622.95 -610.27,622.69 -580.93,622.4 -551.58,622.06 -522.24,621.68 -492.89,621.25 -463.55,620.79 -434.2,620.28 -404.86,619.73 -375.52,619.14 -346.17,618.51 -316.83,617.84 -287.49,617.12 -258.15,616.36 -228.82,615.56 -199.48,614.72 -170.15,613.84 -140.81,612.91 -111.48,611.94 -82.15,610.93 -52.82,609.88 -23.49,608.79 5.84,607.65 35.16,606.48 64.48,605.26 93.8,604 123.12,602.69 152.44,601.35 181.76,599.96 211.07,598.54 240.38,597.07 269.69,595.55 299,594 328.31,592.4 357.61,590.77 386.91,589.09 416.21,587.37 445.5,585.6 474.79,583.8 504.09,581.95 533.37,580.06 562.66,578.13 591.94,576.16 621.22,574.15 650.5,572.09 679.77,569.99 709.04,567.85 738.31,565.67 767.57,563.45 796.83,561.19 826.09,558.88 855.35,556.53 884.6,554.14 913.84,551.71 943.09,549.24 972.33,546.72 1001.57,544.16 1030.8,541.56 1060.03,538.92 1089.26,536.24 1118.48,533.52 1147.7,530.75 1176.91,527.94 1206.12,525.1 1235.33,522.2 1264.53,519.27 1293.73,516.3 1322.92,513.28 1352.11,510.22 1381.29,507.12 1410.47,503.98 1439.65,500.8 1468.82,497.58 1497.99,494.31 1527.15,491 1556.31,487.65 1585.46,484.26 1614.61,480.83 1643.75,477.36 1672.89,473.84 1702.02,470.28 1731.15,466.68 1760.27,463.04"/>
+<path stroke="#7ea69b" stroke-width="0.97" fill="none" d="M-1162,283.95 -1133.13,284.44 -1104.27,284.89 -1075.4,285.3 -1046.53,285.66 -1017.66,285.99 -988.79,286.27 -959.92,286.52 -931.05,286.72 -902.18,286.88 -873.31,287 -844.44,287.08 -815.57,287.12 -786.7,287.11 -757.83,287.07 -728.96,286.98 -700.09,286.86 -671.22,286.69 -642.35,286.48 -613.48,286.23 -584.61,285.93 -555.74,285.6 -526.87,285.23 -498,284.81 -469.13,284.35 -440.27,283.85 -411.4,283.31 -382.54,282.73 -353.67,282.11 -324.81,281.45 -295.95,280.74 -267.09,280 -238.23,279.21 -209.37,278.38 -180.51,277.51 -151.65,276.6 -122.8,275.65 -93.95,274.66 -65.09,273.62 -36.24,272.55 -7.39,271.43 21.45,270.27 50.3,269.07 79.14,267.83 107.99,266.55 136.83,265.23 165.67,263.87 194.5,262.46 223.34,261.02 252.17,259.53 281,258 309.83,256.43 338.65,254.82 367.48,253.17 396.3,251.47 425.12,249.74 453.93,247.96 482.75,246.15 511.56,244.29 540.37,242.39 569.17,240.45 597.98,238.47 626.78,236.45 655.57,234.38 684.37,232.28 713.16,230.13 741.95,227.95 770.73,225.72 799.51,223.45 828.29,221.14 857.07,218.79 885.84,216.4 914.61,213.96 943.37,211.49 972.13,208.97 1000.89,206.42 1029.64,203.82 1058.39,201.18 1087.14,198.5 1115.88,195.78 1144.62,193.02 1173.36,190.22 1202.09,187.37 1230.81,184.49 1259.54,181.56 1288.26,178.6 1316.97,175.59 1345.68,172.54 1374.38,169.45 1403.09,166.32 1431.78,163.15 1460.47,159.93 1489.16,156.68 1517.84,153.38 1546.52,150.05 1575.2,146.67 1603.86,143.25 1632.53,139.79 1661.19,136.3 1689.84,132.75 1718.49,129.17"/><text transform="translate(115,74)" font-size="24" class="mora">15</text><text transform="translate(128,71)" font-size="16" class="mora">0</text><text transform="translate(333,70)" font-size="24" class="mora">9</text><text transform="translate(346,67)" font-size="16" class="mora">5</text><text transform="translate(617,80)" font-size="24" class="mora">8</text><text transform="translate(630,77)" font-size="16" class="mora">5</text><text transform="translate(211,426)" font-size="24" class="mora">12</text><text transform="translate(224,423)" font-size="16" class="mora">1</text><text transform="translate(391,448)" font-size="24" class="mora">5</text><text transform="translate(404,445)" font-size="16" class="mora">9</text><text transform="translate(579,348)" font-size="24" class="mora">3</text><text transform="translate(592,345)" font-size="16" class="mora">5</text><text transform="translate(361,672)" font-size="24" class="mora">11</text><text transform="translate(374,669)" font-size="16" class="mora">3</text><text transform="translate(619,704)" font-size="24" class="mora">11</text><text transform="translate(632,701)" font-size="16" class="mora">3</text><text transform="translate(627,900)" font-size="24" class="mora">10</text><text transform="translate(640,897)" font-size="16" class="mora">1</text><text transform="translate(391,948)" font-size="24" class="mora">9</text><text transform="translate(404,945)" font-size="16" class="mora">1</text><text transform="translate(211,714)" font-size="24" class="mora">3</text><text transform="translate(224,711)" font-size="16" class="mora">5</text><text transform="translate(193,838)" font-size="24" class="mora">11</text><text transform="translate(206,835)" font-size="16" class="mora">3</text>
+</g>
+<g id="airspace">
+<path fill="none" stroke="url(#enr-fringe)" stroke-width="5" d="M151,339 155,332 161,331 164,335 158,341Z"/>
+<path fill="none" stroke="#a83232" stroke-linejoin="miter" stroke-width="1.05" d="M151,339 155,332 161,331 164,335 158,341Z"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M82,0 110,122 132,198 238,212 322,112 218,0"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M0,124 22,144 4,162 44,205 132,198 166,214 204,225 218,262 198,292 206,314 228,328 252,338"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M252,338 659,460"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M284,274 562,245 622,422 530,418 345,365 268,342"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M468,255 495,405"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M0,564 196,578 244,598 352,764 416,868 428,975"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M602,670 618,660 626,675 612,684"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M659,832 642,844 650,910 659,922"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M90,0 125,0 165,108 108,112"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M275,98 352,94 358,132 288,136"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M0,290 98,290 165,305 202,334 178,392 124,442 40,456 0,452"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M402,578 520,564 600,590 659,642 532,748 434,682 396,620"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M466,832 592,832 659,890 659,975 478,975 466,895"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M578,0 598,86 628,194 622,216 596,225 518,233 424,239 358,220 342,205"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M555,693 593,690 575,708"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M410,352 434,351"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M598,770 659,770"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M556,873 616,870"/>
+<path fill="none" stroke="#3c4442" stroke-width=".9" d="M366,897 394,895"/><text transform="translate(354,355) rotate(16.7)" font-size="7.5" class="restricted">MILAN LIMM FIR (G)</text><text transform="translate(335,377) rotate(16.7)" font-size="7.5" class="restricted">MARSEILLE LFMM FIR (G)/</text><text transform="translate(331,387) rotate(16.7)" font-size="7.5" class="restricted">LTA (Above FL115 (D))</text><text transform="translate(279.99,32.05) rotate(-2)" font-size="7.5" class="restricted">LI(R)-102</text><text transform="translate(183.99,133.96) rotate(-2)" font-size="7.5" class="restricted">LI(R)-64</text><text transform="translate(153.19,317.85) rotate(-2)" font-size="7.5" class="restricted">LF(R)-106</text><text transform="translate(4,424.02) rotate(-2)" font-size="7.5" class="restricted">R)-50</text><text transform="translate(4,444.03) rotate(-2)" font-size="7.5" class="restricted">R)-95C</text><text transform="translate(392.01,320.01) rotate(-2)" font-size="7.5" class="restricted">LI(D)-91</text><text transform="translate(391.96,330.02) rotate(-2)" font-size="7.5" class="restricted">LI(D)-91B</text><text transform="translate(486,324.04) rotate(-2)" font-size="7.5" class="restricted">LI(D)-91</text><text transform="translate(602.02,692.01) rotate(-2)" font-size="7.5" class="restricted">LF(R)-223</text><text transform="translate(627.98,868.01) rotate(-2)" font-size="7.5" class="restricted">LF(R)-65</text><text transform="translate(364,884) rotate(-3)" font-size="7.5" class="restricted">LF(D)-54C1-3</text><text transform="translate(51.96,81.99) rotate(-3)" font-size="7.5" class="restricted">LI FIRING AREA</text><text transform="translate(51.98,90) rotate(-3)" font-size="7.5" class="restricted">COL MAURIN</text><text transform="translate(134.01,182.04) rotate(-3)" font-size="7.5" class="restricted">LI FIRING AREA</text><text transform="translate(134.03,190.05) rotate(-3)" font-size="7.5" class="restricted">PIAN MADORO</text><text transform="translate(204.02,165.05) rotate(-3)" font-size="7.5" class="restricted">LI FIRING AREA</text><text transform="translate(204.03,172.96) rotate(-3)" font-size="7.5" class="restricted">CASTELLO QUARZINA</text><text transform="translate(112,34) rotate(-2.5)" font-size="7.5" class="airspace">TORINO</text><text transform="translate(112.34,41.79) rotate(-2.5)" font-size="7.5" class="airspace">CTR</text><text transform="translate(204,72) rotate(-2.5)" font-size="7.5" class="airspace">*ATIS 119.55</text><text transform="translate(204.34,79.79) rotate(-2.5)" font-size="7.5" class="airspace">CUNEO</text><text transform="translate(204.68,87.59) rotate(-2.5)" font-size="7.5" class="airspace">Levaldigi</text><text transform="translate(205.02,95.38) rotate(-2.5)" font-size="7.5" class="airspace">LIMZ 1267-69</text><text transform="translate(324,94) rotate(-2.5)" font-size="7.5" class="airspace">MILAN</text><text transform="translate(324.34,101.79) rotate(-2.5)" font-size="7.5" class="airspace">CTA</text><text transform="translate(326.02,112.4) rotate(-2.5)" font-size="7.5" class="airspace">Class (D)</text><text transform="translate(448,56) rotate(-2.5)" font-size="7.5" class="airspace">ATIS 122.82</text><text transform="translate(448.34,63.79) rotate(-2.5)" font-size="7.5" class="airspace">GENOA</text><text transform="translate(448.68,71.59) rotate(-2.5)" font-size="7.5" class="airspace">Sestri</text><text transform="translate(449.02,79.38) rotate(-2.5)" font-size="7.5" class="airspace">LIMJ 13-93</text><text transform="translate(316,250) rotate(-2.5)" font-size="7.5" class="airspace">*ATIS 123.85</text><text transform="translate(316.34,257.79) rotate(-2.5)" font-size="7.5" class="airspace">ALBENGA</text><text transform="translate(316.68,265.59) rotate(-2.5)" font-size="7.5" class="airspace">LIMG 149-47</text><text transform="translate(40,304) rotate(-2.5)" font-size="7.5" class="airspace">NICE</text><text transform="translate(40.34,311.79) rotate(-2.5)" font-size="7.5" class="airspace">TMA</text><text transform="translate(42.02,323.4) rotate(-2.5)" font-size="7.5" class="airspace">Class (C/D/E)</text><text transform="translate(68,342) rotate(-2.5)" font-size="7.5" class="airspace">ATIS 136.57</text><text transform="translate(68.34,349.79) rotate(-2.5)" font-size="7.5" class="airspace">(129.6 French only)</text><text transform="translate(68.68,357.59) rotate(-2.5)" font-size="7.5" class="airspace">NICE/COTE D'AZUR</text><text transform="translate(69.02,365.38) rotate(-2.5)" font-size="7.5" class="airspace">LFMN 12-97</text><text transform="translate(424,592) rotate(-2.5)" font-size="7.5" class="airspace">BASTIA</text><text transform="translate(424.34,599.79) rotate(-2.5)" font-size="7.5" class="airspace">TMA</text><text transform="translate(424.02,610.4) rotate(-2.5)" font-size="7.5" class="airspace">Class (D/E)</text><text transform="translate(424,622) rotate(-2)" font-size="7.5" class="airspace">(UP TO FL115(E))</text><text transform="translate(512,746) rotate(-2.5)" font-size="7.5" class="airspace">ATIS 131.17</text><text transform="translate(512.34,753.79) rotate(-2.5)" font-size="7.5" class="airspace">CALVI</text><text transform="translate(512.68,761.59) rotate(-2.5)" font-size="7.5" class="airspace">St Catherine</text><text transform="translate(513.02,769.38) rotate(-2.5)" font-size="7.5" class="airspace">LFKC 210-76</text><text transform="translate(506,856) rotate(-2.5)" font-size="7.5" class="airspace">AJACCIO</text><text transform="translate(506.34,863.79) rotate(-2.5)" font-size="7.5" class="airspace">TMA</text><text transform="translate(508.02,872.4) rotate(-2.5)" font-size="7.5" class="airspace">Class (D/E)</text><text transform="translate(588,907) rotate(-2.5)" font-size="7.5" class="airspace">ATIS 126.92</text><text transform="translate(588.34,914.79) rotate(-2.5)" font-size="7.5" class="airspace">AJACCIO</text><text transform="translate(588.68,922.59) rotate(-2.5)" font-size="7.5" class="airspace">Napoleon Bonaparte</text><text transform="translate(589.02,930.38) rotate(-2.5)" font-size="7.5" class="airspace">LFKJ 19-79</text><text transform="translate(634,792) rotate(-2.5)" font-size="7.5" class="airspace">CORSICA</text><text transform="translate(634.34,799.79) rotate(-2.5)" font-size="7.5" class="airspace">INSET</text><text transform="translate(292,279) rotate(-2.5)" font-size="7.5" class="airspace">D</text><text transform="translate(289.26,285.13) rotate(-2.5)" font-size="7.5" class="airspace">(H)</text><text transform="translate(324.14,281.6) rotate(-2.5)" font-size="7.5" class="airspace">116.95 ALB</text><text transform="translate(4,376)" font-size="7.5" class="airspace">25</text><text transform="translate(4,384)" font-size="7.5" class="airspace">leu</text><text transform="translate(4,392)" font-size="7.5" class="airspace">4-50</text><text transform="translate(4,276)" font-size="7.5" class="airspace">IRO</text><text transform="translate(14,336)" font-size="7.5" class="airspace">-138TA</text><text transform="translate(4,400)" font-size="7.5" class="airspace">CNM</text><text transform="translate(574,680) rotate(-2.5)" font-size="7.5" class="airspace">AJACCIO</text><text transform="translate(574.35,687.99) rotate(-2.5)" font-size="7.5" class="airspace">LFKJ</text><text transform="translate(129.99,112.03) rotate(-2)" font-size="7.5" class="airspace">(D)</text><text transform="translate(421.97,349.99) rotate(-2)" font-size="7.5" class="airspace">FL105</text><text transform="translate(504.96,671.99) rotate(-2)" font-size="7.5" class="airspace">(D)</text><text transform="translate(511.95,897.98) rotate(-2)" font-size="7.5" class="airspace">(D)</text><text transform="translate(585.98,868.98) rotate(-2)" font-size="7.5" class="airspace">10AGL-FL115(E)</text><text transform="translate(586.04,881.98) rotate(-2)" font-size="7.5" class="airspace">FL115(D)</text><text transform="translate(380.03,893.98) rotate(-2)" font-size="7.5" class="airspace">20AGL</text><text transform="translate(302.98,444) rotate(-2)" font-size="7.5" class="airspace">25</text><text transform="translate(365.02,742.01) rotate(-2)" font-size="7.5" class="airspace">6</text><text transform="translate(369.95,931.96) rotate(-2)" font-size="7.5" class="airspace">14</text><text transform="translate(382,224) rotate(14)" font-size="7.5" class="airspace">(D)</text><text transform="translate(405,715) rotate(88)" font-size="7.5" class="airspace">13</text><text transform="translate(397.79,473.1) rotate(-2)" font-size="7.5" class="airspace">SECTOR W1</text><text transform="translate(398.07,481.1) rotate(-2)" font-size="7.5" class="airspace">MARSEILLE</text><text transform="translate(398.35,489.09) rotate(-2)" font-size="7.5" class="airspace">126.955</text><text transform="translate(508.1,392) rotate(-90)" font-size="7.5" class="airspace">BASTIA APP</text><text transform="translate(516.1,392) rotate(-90)" font-size="7.5" class="airspace">Below FL115</text><text transform="translate(47.74,620.11) rotate(-2.5)" font-size="7.5" class="airspace">SECTOR ST</text><text transform="translate(48.09,628.1) rotate(-2.5)" font-size="7.5" class="airspace">MARSEILLE</text><text transform="translate(48.44,636.09) rotate(-2.5)" font-size="7.5" class="airspace">127.855</text><text transform="translate(23.79,829.1) rotate(-2)" font-size="7.5" class="airspace">SECTOR A1</text><text transform="translate(24.07,837.1) rotate(-2)" font-size="7.5" class="airspace">MARSEILLE</text><text transform="translate(24.35,845.09) rotate(-2)" font-size="7.5" class="airspace">135.880</text><text transform="translate(579.74,836.11) rotate(-2.5)" font-size="7.5" class="airspace">SECTOR M</text><text transform="translate(580.09,844.1) rotate(-2.5)" font-size="7.5" class="airspace">MARSEILLE</text><text transform="translate(580.44,852.09) rotate(-2.5)" font-size="7.5" class="airspace">126.955</text><text transform="translate(184,701.4)" font-size="7.5" class="airspace">Class (D/E)</text><text transform="translate(154.61,362.55) rotate(-28)" font-size="7.5" class="reference">065° 8</text><text transform="translate(467,141) rotate(-48)" font-size="7.5" class="reference">048° 20</text><text transform="translate(8,529) rotate(8)" font-size="7.5" class="reference">8°</text><text transform="translate(324.96,184.98) rotate(-37)" font-size="7.5" class="reference">Strict adherence</text><text transform="translate(330.98,192.97) rotate(-37)" font-size="7.5" class="reference">to Awy axis</text><text transform="translate(256.02,224) rotate(-39)" font-size="7.5" class="reference">Strict adherence</text><text transform="translate(262,232.02) rotate(-39)" font-size="7.5" class="reference">to Awy axis</text><text transform="translate(621.98,136.96) rotate(-24)" font-size="7.5" class="reference">Strict adherence</text><text transform="translate(625.02,145.02) rotate(-24)" font-size="7.5" class="reference">to Awy axis</text><text transform="translate(562,138.01) rotate(55)" font-size="7.5" class="reference">Strict adherence</text><text transform="translate(555.01,143.03) rotate(55)" font-size="7.5" class="reference">to Awy axis</text><text transform="translate(640.97,171.98) rotate(53)" font-size="7.5" class="reference">Strict adherence</text><text transform="translate(634.99,178) rotate(53)" font-size="7.5" class="reference">to Awy axis</text><text transform="translate(170,400.3)" font-size="7.5" class="reference">(On request M-622)</text><text transform="translate(224,470.3)" font-size="7.5" class="reference">(On request M-622)</text><text transform="translate(524,493.3)" font-size="7.5" class="reference">(On request A-9)</text><text transform="translate(93,556.3)" font-size="7.5" class="reference">(On request A-3)</text><text transform="translate(197,573.3)" font-size="7.5" class="reference">(On request A-3)</text><text transform="translate(420,559.3)" font-size="7.5" class="reference">(On request A-3)</text><text transform="translate(485,592.3)" font-size="7.5" class="reference">(On request A-3)</text><text transform="translate(564,554.3)" font-size="7.5" class="reference">(On request G-702)</text><text transform="translate(630,578.3)" font-size="7.5" class="reference">(On request G-702)</text><text transform="translate(435,677.3)" font-size="7.5" class="reference">(On request Y-48)</text><text transform="translate(464,832.3)" font-size="7.5" class="reference">(Compulsory Y-48)</text><text transform="translate(105.48,126.63) rotate(-3.2)" font-size="7.5" class="reference">AIRSPACE CLASSIFICATION</text><text transform="translate(105.96,135.32) rotate(-3.2)" font-size="7.5" class="reference">WITHIN ITALY</text><text transform="translate(45.56,147.71) rotate(-3.2)" font-size="7.5" class="reference">Airways between FL115-FL195(D),</text><text transform="translate(46.01,155.7) rotate(-3.2)" font-size="7.5" class="reference">below FL115(E).</text><text transform="translate(12,694)" font-size="7.5" class="reference">C'</text><text transform="translate(16,738) rotate(62)" font-size="7.5" class="reference">12</text><text transform="translate(8,768)" font-size="7.5" class="reference">BIT</text><text transform="translate(42,744)" font-size="7.5" class="reference">8</text><text transform="translate(42,764)" font-size="7.5" class="reference">6000</text><text transform="translate(42,772)" font-size="7.5" class="reference">3900T</text><text transform="translate(76,732)" font-size="7.5" class="reference">'STP'</text><text transform="translate(184,747)" font-size="7.5" class="reference">N43°</text><text transform="translate(224,916) rotate(-90)" font-size="7.5" class="reference">MARSEILLE LFMM FIR(G)/</text><text transform="translate(232,916) rotate(-90)" font-size="7.5" class="reference">LTA (Above FL115 (D))</text><text transform="translate(246,916) rotate(-90)" font-size="7.5" class="reference">ROME LIRR FIR (G)</text><text transform="translate(103,676)" font-size="7.5" class="reference">CORSICA INSET</text><text transform="translate(112,684)" font-size="7.5" class="reference">1 INCH = 15 NM</text><text transform="translate(184,684)" font-size="7.5" class="reference">BASTIA</text><text transform="translate(184,691.8)" font-size="7.5" class="reference">TMA</text><text transform="translate(164,826)" font-size="7.5" class="reference">ATIS 125.92</text><text transform="translate(164,833.8)" font-size="7.5" class="reference">BASTIA</text><text transform="translate(164,841.6)" font-size="7.5" class="reference">Poretta</text><text transform="translate(164,849.4)" font-size="7.5" class="reference">LFKB 26-82</text><text transform="translate(126,882)" font-size="7.5" class="reference">UP TO FL115(E)</text><text transform="translate(200,971)" font-size="7.5" class="reference">UP TO FL115(E)</text><text transform="translate(136,758)" font-size="7.5" class="reference">N</text><text transform="translate(117,795.8)" font-size="7.5" class="reference">(On request G-702)</text><text transform="translate(214,733)" font-size="7.5" class="reference">GIRAG</text><text transform="translate(196,769)" font-size="7.5" class="reference">ALISO</text><text transform="translate(227,770)" font-size="7.5" class="reference">DOBIM</text><text transform="translate(183,804)" font-size="7.5" class="reference">CAPCO</text><text transform="translate(225,812)" font-size="7.5" class="reference">MIRSA</text><text transform="translate(221,860)" font-size="7.5" class="reference">MOULE</text><text transform="translate(216,958)" font-size="7.5" class="reference">BREMO</text><text transform="translate(667,12)" font-size="7.5" class="reference">E</text><text transform="translate(669,362) rotate(90)" font-size="7.5" class="reference">KONER</text><text transform="translate(669,680) rotate(-90)" font-size="7.5" class="reference">BASTIA PORETTA (114.15 BTA)</text><text transform="translate(58,991)" font-size="7.5" class="reference">C</text><text transform="translate(90,987)" font-size="7.5" class="reference">MAGOP</text><text transform="translate(361,987)" font-size="7.5" class="reference">AMPES</text><text transform="translate(462,987)" font-size="7.5" class="reference">GOPAT</text><text transform="translate(484,991)" font-size="7.5" class="reference">D</text><text transform="translate(625,987)" font-size="7.5" class="reference">DIKEL</text>
+</g>
+<g id="airways">
+<path stroke="#171719" stroke-width="1.85" fill="none" stroke-linejoin="round" d="M466,0 481.46,113.04M86.99,539.34 207.01,549.66M214.99,550.32 257.01,553.68M264.99,554.29 381.01,562.71M388.99,563.21 400.01,563.79M407.98,564.38 505.02,573.62M512.98,574.41 534.02,576.59M541.99,577.31 610.01,582.69M264.52,555.9 405.48,632.1M412.47,635.98 447.53,656.02M537.07,426 537.93,473M538,481 538,573M538,581 538,635M538,643 538,803M538.03,811 538.89,945.5M508.64,577.98 507.36,592.02M507.66,599.95 516.34,652.05M350.1,210 659,364M419.41,519.09 505.59,571.91M84.72,428.48 210.28,478.52M217.6,481.75 381.4,561.25M407.69,565.55 590.31,642.45M0,340 78.27,424.07M540.27,480.29 575.73,531.71M580.4,538.2 611.6,579.8M616.32,586.25 659,646M541.07,804.44 659,706M360,0 392.75,99.2M478.76,180.9 532.24,237.1M316.51,7.11 391.49,99.89M582.78,284.88 659,364M445.28,832.99 452.72,941.01M122.85,346.73 143.52,372.86M148.19,379.35 211.81,476.65M216.14,483.38 258.86,550.62M263.21,557.33 323.79,648.67M328.23,655.32 442.77,825.68M447.3,832.27 528.95,948.67M84.26,429.32 146.74,473.68M152.54,479.09 208.46,546.91M212.66,553.64 324.34,798.36M598.37,168.22 629.63,210.78M534.78,92.5 534.05,150M534.05,158 534.95,236M535.1,244 535.9,278M536.05,286 536.95,364M537,372 537,418M397.92,102.22 517.84,78.41M552.23,78.08 654.06,96.3M570,0 542.4,59.14M349.6,201.2 478.62,119.15M0,622 207.21,551.29M224.9,241.41 181.1,312.59M176.84,319.36 163.16,340.64M159.3,347.62 147.7,372.38M537.9,418.1 595.1,168.9M144.53,379.72 109.47,468.28M217.93,480.72 412.07,516.28M419.98,517.44 574.02,534.56M594.34,647.99 622,975M423.45,32.69 395.55,99.31M391.03,105.68 354.97,138.32M477.99,174.53 526.3,90.19M515,0 397.05,100.41M299.82,397.2 445.18,442.8M452.75,445.39 534.25,475.61M541.79,478.26 597.21,496.74M329.19,804.41 525.04,952.45M0,560 322.79,799.62M279.1,279.76 244.9,312.24M239.17,317.83 229.83,327.17M223.53,331.98 188.47,352.02M181.52,355.97 149.48,374.03M142.85,378.47 84.15,424.53M77.92,429.55 37.08,463.45M350.3,202.5 452.31,159.55M592.57,439.96 600.43,494.04M601.6,501.95 613.4,579.05M526.59,692.96 611.51,586.13M534.59,579.09 510.41,593.91M504.32,598.97 453.68,655.03M450.86,662 445.14,825M351.83,913.16 377.17,920.84M384.81,923.22 449.19,943.78M456.92,945.82 521.87,959.41M260,886 344.16,910.87M348.77,143.36 277.23,195.64M479.7,176.47 530.3,155.53M537.63,152.33 654.37,98.67M350.8,204.2 472.08,178.82M428.97,28.5 622,4M537.37,285.76 590.63,432.24M350.6,208.7 576.19,280.78M270.95,200.59 230.05,235.41M396.99,105.65 453.01,155.35M458.83,160.83 473.17,175.17M537.92,242.73 577.08,279.27M428.69,30.54 518.85,68.25M481.61,120.98 476.39,174.02M485.13,114.52 521.28,85.87M544.82,89.49 593.76,161.69M106.6,475.75 84.4,535.25M326.78,805.92 347.22,908.08M37.99,466.32 104.01,471.68M111.98,472.38 146.02,475.62M153.99,476.25 210.01,479.75M592.04,440 593.96,640M437,0 426.53,25.3M515,0 530.49,58.09M566,0 595.28,161.06M336.2,212.9 284.58,273.95M30.96,468.6 0,495M597.61,645.72 659,675M80.03,541.68 0,614M348.87,915.9 362,975M0,528 79.03,538.47M454.43,660.06 513.27,695.4M453.27,948.99 455,975M458.14,154.62 479.86,120.38M334,0 228.64,234.35M384,0 421.73,26.69M552.28,72.21 659,55M634.32,217.26 659,252M0,463 30.02,465.65M581.95,535.63 659,548M604.78,499.3 659,518M617.98,583.44 659,588M0,932 68,975M66,816 94,826M521,696 517.4,659.98M519.46,659.16 524,665"/>
+</g>
+<g id="navigation">
+<use href="#enr-airport" transform="translate(185,58)"/>
+<use href="#enr-airport" transform="translate(465,112)"/>
+<use href="#enr-airport" transform="translate(308,270)"/>
+<use href="#enr-airport" transform="translate(106,368)"/>
+<use href="#enr-airport" transform="translate(521,719)"/>
+<use href="#enr-airport" transform="translate(566,926)"/>
+<use href="#enr-rose" transform="translate(112,333)"/>
+<use href="#enr-vor-dme" transform="translate(112,333)"/>
+<polygon fill="#111" points="108.22,315.91 96.49,281.36 104.31,279.64"/>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="65.45" y="266.5" width="69.91" height="28"/><text transform="translate(100.4,271.5)" font-size="7" class="station">NICE COTE D'AZUR</text><text transform="translate(104.4,280.5)" font-size="9" class="station">112.4 NIZ</text><text transform="translate(70.45,278.5)" font-size="6" class="station">D</text>
+<use href="#enr-rose" transform="translate(535,75)"/>
+<use href="#enr-vor-dme" transform="translate(535,75)"/>
+<polygon fill="#111" points="550.7,67.28 621.16,37.09 617.63,29.91"/>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="588.4" y="19.5" width="62" height="28"/><text transform="translate(619.4,24.5)" font-size="7" class="station">GENOA</text><text transform="translate(623.4,33.5)" font-size="9" class="station">112.8 GEN</text><text transform="translate(593.4,31.5)" font-size="6" class="station">D</text>
+<use href="#enr-rose" transform="translate(539,963)"/>
+<use href="#enr-vor-dme" transform="translate(539,963)"/>
+<polygon fill="#111" points="556.21,959.83 602.12,955.43 600.68,947.57"/>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="570.4" y="937.5" width="62" height="28"/><text transform="translate(601.4,942.5)" font-size="7" class="station">AJACCIO</text><text transform="translate(605.4,951.5)" font-size="9" class="station">114.8 AJO</text><text transform="translate(575.4,949.5)" font-size="6" class="station">D</text>
+<use href="#enr-rose" transform="translate(168,886)"/>
+<use href="#enr-vor-dme" transform="translate(168,886)"/>
+<polygon fill="#111" points="161,902.04 148.47,940.8 141.13,937.6"/>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="113.03" y="925.2" width="63.54" height="28"/><text transform="translate(144.8,930.2)" font-size="7" class="station">BASTIA PORETTA</text><text transform="translate(148.8,939.2)" font-size="9" class="station">114.15 BTA</text><text transform="translate(118.03,937.2)" font-size="6" class="station">D</text>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="368.7" y="265.42" width="37.87" height="21"/><text transform="translate(387.64,271.92)" font-size="6.8" class="note">ALBENGA</text><text transform="translate(387.64,279.92)" font-size="6.8" class="note">420 ABN</text>
+<rect rx="1.8" fill="white" stroke="#191919" stroke-width="1.25" x="419.47" y="698.33" width="96.32" height="21"/><text transform="translate(467.63,704.83)" font-size="6.8" class="note">CALVI/SAINTE CATHERINE</text><text transform="translate(467.63,712.83)" font-size="6.8" class="note">375 CV</text>
+<use href="#sym-wp" transform="translate(314,4) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(425,29) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(394,103) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(352,141) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(274,198) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(227,238) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(282,277) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(242,315) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(227,330) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(179,316) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(161,344) scale(0.69)"/>
+<use href="#sym-wp-c" transform="translate(185,354) scale(0.69)"/>
+<use href="#sym-fix" transform="translate(146,376) scale(0.91)"/>
+<use href="#sym-wp" transform="translate(81,427) scale(0.69)"/>
+<use href="#sym-fix-c" transform="translate(34,466) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(108,472) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(150,476) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(214,480) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(296,396) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(658,97) scale(0.91)"/>
+<use href="#sym-wp" transform="translate(482,117) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(456,158) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(476,178) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(534,154) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(596,165) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(632,214) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(535,240) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(536,282) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(580,282) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(537,368) scale(0.69)"/>
+<use href="#sym-fix" transform="translate(449,444) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(537,422) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(592,436) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(538,477) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(601,498) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(83,539) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(211,550) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(261,554) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(385,563) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(404,564) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(416,517) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(509,574) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(538,577) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(578,535) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(614,583) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(507,596) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(517,656) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(594,644) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(326,652) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(409,634) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(451,658) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(538,807) scale(0.91)"/>
+<use href="#sym-fix-c" transform="translate(326,802) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(445,829) scale(0.91)"/>
+<use href="#sym-wp" transform="translate(348,912) scale(0.69)"/>
+<use href="#sym-wp" transform="translate(381,922) scale(0.69)"/>
+<use href="#sym-fix" transform="translate(453,945) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(538,639) scale(0.91)"/>
+<use href="#sym-fix" transform="translate(72,752) scale(0.91)"/>
+</g>
+<g id="labels">
+<path fill="#151515" stroke="none" transform="translate(42,753) rotate(-2)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(42,753) rotate(-2)">A3</text>
+<path fill="#151515" stroke="none" transform="translate(165,723) rotate(25)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(165,723) rotate(25)">R16</text>
+<path fill="#151515" stroke="none" transform="translate(157,748) rotate(11)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(157,748) rotate(11)">P856</text>
+<path fill="#151515" stroke="none" transform="translate(153,785) rotate(11)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(153,785) rotate(11)">A3</text>
+<path fill="#151515" stroke="none" transform="translate(130,824) rotate(60)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(130,824) rotate(60)">G702</text>
+<path fill="#151515" stroke="none" transform="translate(208,875) rotate(-15)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(208,875) rotate(-15)">L146</text>
+<path fill="#151515" stroke="none" transform="translate(180,916) rotate(66)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(180,916) rotate(66)">ATS</text><text transform="translate(394,160) rotate(-33)" font-size="8.5" class="distance">32</text><text transform="translate(409.96,166) rotate(-24)" font-size="8.5" class="distance">24</text><text transform="translate(563.96,605.99) rotate(22)" font-size="8.5" class="distance">37</text><text transform="translate(332.99,519.99) rotate(24)" font-size="8.5" class="distance">37</text><text transform="translate(303.02,601.97) rotate(56)" font-size="8.5" class="distance">21</text><text transform="translate(192.63,910.16) rotate(66)" font-size="8.5" class="distance">9</text><text transform="translate(170.99,713.96) rotate(25)" font-size="8.5" class="distance">21</text><text transform="translate(224.05,744.99) rotate(25)" font-size="8.5" class="distance">6</text><text transform="translate(158,740.04) rotate(11)" font-size="8.5" class="distance">24</text><text transform="translate(156,777.04) rotate(11)" font-size="8.5" class="distance">16</text><text transform="translate(215.03,790.96) rotate(11)" font-size="8.5" class="distance">8</text><text transform="translate(136,818) rotate(59)" font-size="8.5" class="distance">23</text><text transform="translate(205,867) rotate(-14)" font-size="8.5" class="distance">13</text><text transform="translate(344,194) rotate(-47)" font-size="9" class="course">043°</text><text transform="translate(357.95,234) rotate(26)" font-size="9" class="course">123°</text><text transform="translate(391.98,585.97) rotate(4)" font-size="9" class="course">094°</text><text transform="translate(632,964) rotate(-85)" font-size="9" class="course">358°</text><text transform="translate(54,737)" font-size="9" class="course">270°</text><text transform="translate(122,734.98) rotate(11)" font-size="9" class="course">107°</text><text transform="translate(229.98,787.96) rotate(11)" font-size="9" class="course">279°</text><text transform="translate(156,862) rotate(59)" font-size="9" class="course">328°</text><text transform="translate(192,872) rotate(-14)" font-size="9" class="course">075°</text><text transform="translate(163.05,912.03) rotate(66)" font-size="9" class="course">161°</text><text transform="translate(202.99,911.98) rotate(66)" font-size="9" class="course">341°</text><text transform="translate(181.99,956.03) rotate(66)" font-size="9" class="course">341°</text><text transform="translate(204.01,944.04) rotate(66)" font-size="9" class="course">161°</text><text transform="translate(137.03,350) rotate(-62)" font-size="7.5" class="mea">6000</text><text transform="translate(338,59) rotate(49)" font-size="7.5" class="mea">FL90</text><text transform="translate(418,208) rotate(-12)" font-size="7.5" class="mea">FL100</text><text transform="translate(463,285) rotate(26)" font-size="7.5" class="mea">9500a</text><text transform="translate(182,344) rotate(-55)" font-size="7.5" class="mea">10200T</text><text transform="translate(175,381) rotate(-28)" font-size="7.5" class="mea">8900T</text><text transform="translate(123.03,418.98) rotate(-38)" font-size="7.5" class="mea">8900T</text><text transform="translate(17.01,493.94) rotate(-38)" font-size="7.5" class="mea">6100T</text><text transform="translate(65,464) rotate(-39)" font-size="7.5" class="mea">8200T</text><text transform="translate(57,402) rotate(47)" font-size="7.5" class="mea">8700T</text><text transform="translate(165.01,471.98) rotate(22)" font-size="7.5" class="mea">8200T</text><text transform="translate(557.99,619.97) rotate(22)" font-size="7.5" class="mea">7400T</text><text transform="translate(335,543) rotate(24)" font-size="7.5" class="mea">3500T</text><text transform="translate(148,429) rotate(-68)" font-size="7.5" class="mea">8900T</text><text transform="translate(120,374) rotate(56)" font-size="7.5" class="mea">12700T</text><text transform="translate(165.99,439.02) rotate(57)" font-size="7.5" class="mea">8900T</text><text transform="translate(218.98,525.04) rotate(57)" font-size="7.5" class="mea">3500T</text><text transform="translate(111,468) rotate(35)" font-size="7.5" class="mea">8900T</text><text transform="translate(165,525) rotate(51)" font-size="7.5" class="mea">3500T</text><text transform="translate(235,646) rotate(65)" font-size="7.5" class="mea">3500T</text><text transform="translate(310,519) rotate(10)" font-size="7.5" class="mea">3500T</text><text transform="translate(488,544) rotate(6)" font-size="7.5" class="mea">3500T</text><text transform="translate(496,475) rotate(20)" font-size="7.5" class="mea">3500T</text><text transform="translate(329,610) rotate(29)" font-size="7.5" class="mea">3500T</text><text transform="translate(553,514) rotate(-90)" font-size="7.5" class="mea">1600T</text><text transform="translate(556,732) rotate(-90)" font-size="7.5" class="mea">11000T</text><text transform="translate(494,643) rotate(-44)" font-size="7.5" class="mea">3500T</text><text transform="translate(465,756) rotate(-88)" font-size="7.5" class="mea">3700T</text><text transform="translate(161.02,732.03) rotate(25)" font-size="7.5" class="mea">FL60</text><text transform="translate(219.02,755.99) rotate(25)" font-size="7.5" class="mea">FL80</text><text transform="translate(153.99,758.01) rotate(11)" font-size="7.5" class="mea">5000</text><text transform="translate(152,795.01) rotate(11)" font-size="7.5" class="mea">6000</text><text transform="translate(213,804.01) rotate(11)" font-size="7.5" class="mea">FL90</text><text transform="translate(122,829) rotate(59)" font-size="7.5" class="mea">7000</text><text transform="translate(209.99,883.96) rotate(-14)" font-size="7.5" class="mea">FL150</text><text transform="translate(211.02,891.02) rotate(-14)" font-size="7.5" class="mea">5300T</text><text transform="translate(172.99,922.05) rotate(66)" font-size="7.5" class="mea">11200a</text><text transform="translate(190.05,952.01) rotate(66)" font-size="7.5" class="mea">11200a</text>
+<path fill="#151515" stroke="none" transform="translate(474,58.5) rotate(82.21)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(474,58.5) rotate(82.21)">850</text><text transform="translate(463.15,59.98) rotate(82.21)" font-size="7.5" class="mea">110</text>
+<path fill="#151515" stroke="none" transform="translate(147,544.5) rotate(4.91)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(147,544.5) rotate(4.91)">A3</text><text transform="translate(147.94,533.59) rotate(4.91)" font-size="8.5" class="distance">23</text><text transform="translate(146.06,555.41) rotate(4.91)" font-size="7.5" class="mea">FL60</text><text transform="translate(236.55,545.07) rotate(4.57)" font-size="8.5" class="distance">9</text>
+<path fill="#151515" stroke="none" transform="translate(323,558.5) rotate(4.15)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(323,558.5) rotate(4.15)">A3</text><text transform="translate(366.05,561.62) rotate(4.15)" font-size="9" class="course">278°</text><text transform="translate(316.35,547.04) rotate(4.15)" font-size="8.5" class="distance">22</text><text transform="translate(322.21,569.42) rotate(4.15)" font-size="7.5" class="mea">FL60</text><text transform="translate(394.5,563.5) rotate(3.01)" font-size="9" class="course">274°</text><text transform="translate(395.31,548.07) rotate(3.01)" font-size="8.5" class="distance">4</text><text transform="translate(422.91,565.8) rotate(5.44)" font-size="9" class="course">100°</text><text transform="translate(457.16,562.08) rotate(5.44)" font-size="8.5" class="distance">19</text><text transform="translate(524.22,568.59) rotate(5.91)" font-size="8.5" class="distance">5</text>
+<path fill="#151515" stroke="none" transform="translate(576,580) rotate(4.51)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(576,580) rotate(4.51)">A3</text><text transform="translate(595.06,581.5) rotate(4.51)" font-size="9" class="course">279°</text><text transform="translate(576.86,569.08) rotate(4.51)" font-size="8.5" class="distance">14</text><text transform="translate(575.14,590.92) rotate(4.51)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(335,594) rotate(28.39)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(335,594) rotate(28.39)">A32</text><text transform="translate(340.21,584.37) rotate(28.39)" font-size="8.5" class="distance">30</text><text transform="translate(303.15,589.23) rotate(28.39)" font-size="7.5" class="mea">FL60</text><text transform="translate(433.45,639.97) rotate(29.74)" font-size="8.5" class="distance">9</text><text transform="translate(537.35,441) rotate(88.96)" font-size="9" class="course">185°</text><text transform="translate(544.63,459.27) rotate(88.96)" font-size="8.5" class="distance">10</text>
+<path fill="#151515" stroke="none" transform="translate(538,527) rotate(90)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(538,527) rotate(90)">A9</text><text transform="translate(548.95,533) rotate(90)" font-size="8.5" class="distance">17</text><text transform="translate(527.05,527) rotate(90)" font-size="7.5" class="mea">FL60</text><text transform="translate(531.05,608) rotate(-90)" font-size="8.5" class="distance">11</text><text transform="translate(544.95,596.84) rotate(-90)" font-size="7.5" class="mea">1600T</text>
+<path fill="#151515" stroke="none" transform="translate(538,723) rotate(90)" d="M-8.051 -5H8.051V5H-8.051Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(538,723) rotate(-90)">A9</text><text transform="translate(527.05,723) rotate(-90)" font-size="8.5" class="distance">30</text><text transform="translate(548.95,702.84) rotate(-90)" font-size="7.5" class="mea">11000</text><text transform="translate(538.79,930.5) rotate(89.63)" font-size="9" class="course">005°</text><text transform="translate(545.45,884.96) rotate(89.63)" font-size="8.5" class="distance">29</text><text transform="translate(531.55,885.04) rotate(89.63)" font-size="7.5" class="mea">9100T</text>
+<path fill="#151515" stroke="none" transform="translate(512,626) rotate(80.54)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(512,626) rotate(80.54)">ATS</text><text transform="translate(510.12,614.74) rotate(80.54)" font-size="9" class="course">180°</text><text transform="translate(513.88,637.26) rotate(80.54)" font-size="9" class="course">000°</text><text transform="translate(522.8,624.2) rotate(80.54)" font-size="8.5" class="distance">11</text><text transform="translate(499.4,617) rotate(80.54)" font-size="7.5" class="mea">11200a</text>
+<path fill="#151515" stroke="none" transform="translate(504.55,287) rotate(26.5)" d="M-5.625500000000001 -5H5.625500000000001V5H-5.625500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(504.55,287) rotate(26.5)">D</text><text transform="translate(363.52,216.69) rotate(26.5)" font-size="9" class="course">109°</text><text transform="translate(645.58,357.31) rotate(26.5)" font-size="9" class="course">303°</text><text transform="translate(509.44,277.2) rotate(26.5)" font-size="8.5" class="distance">61</text>
+<path fill="#151515" stroke="none" transform="translate(451.34,538.66) rotate(31.5)" d="M-10.977 -5H10.977V5H-10.977Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(451.34,538.66) rotate(31.5)">G116</text><text transform="translate(432.73,517.87) rotate(31.5)" font-size="9" class="course">125°</text><text transform="translate(457.06,529.32) rotate(31.5)" font-size="8.5" class="distance">19</text><text transform="translate(445.62,548) rotate(31.5)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(147.5,453.5) rotate(21.73)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(147.5,453.5) rotate(21.73)">G374</text><text transform="translate(196.35,472.97) rotate(21.73)" font-size="9" class="course">294°</text><text transform="translate(127.61,433.79) rotate(21.73)" font-size="8.5" class="distance">25</text><text transform="translate(135.47,460.49) rotate(21.73)" font-size="7.5" class="mea">FL140</text>
+<path fill="#151515" stroke="none" transform="translate(268.72,506.56) rotate(25.89)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(268.72,506.56) rotate(25.89)">G374</text><text transform="translate(231.09,488.3) rotate(25.89)" font-size="9" class="course">117°</text><text transform="translate(263.94,516.41) rotate(25.89)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(476.2,594.4) rotate(22.83)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(476.2,594.4) rotate(22.83)">G374</text><text transform="translate(471.95,604.49) rotate(22.83)" font-size="7.5" class="mea">8000</text>
+<path fill="#151515" stroke="none" transform="translate(30.78,373.06) rotate(47.05)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(30.78,373.06) rotate(47.05)">G374</text><text transform="translate(73.91,407.64) rotate(47.05)" font-size="9" class="course">320°</text><text transform="translate(38.79,365.6) rotate(47.05)" font-size="8.5" class="distance">30</text><text transform="translate(22.77,380.52) rotate(47.05)" font-size="7.5" class="mea">FL140</text><text transform="translate(555.37,488.1) rotate(55.41)" font-size="9" class="course">147°</text><text transform="translate(563.72,502.05) rotate(55.41)" font-size="8.5" class="distance">12</text><text transform="translate(538.9,503.76) rotate(55.41)" font-size="7.5" class="mea">FL60</text><text transform="translate(601.56,554.83) rotate(53.13)" font-size="8.5" class="distance">11</text>
+<path fill="#151515" stroke="none" transform="translate(636.5,614.5) rotate(54.46)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(636.5,614.5) rotate(54.46)">G702</text><text transform="translate(644.88,626.23) rotate(54.46)" font-size="9" class="course">328°</text><text transform="translate(645.41,608.14) rotate(54.46)" font-size="8.5" class="distance">23</text><text transform="translate(627.59,620.86) rotate(54.46)" font-size="7.5" class="mea">7000</text>
+<path fill="#151515" stroke="none" transform="translate(598.5,756.5) rotate(-39.85)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(598.5,756.5) rotate(-39.85)">L146</text><text transform="translate(640.22,721.67) rotate(-39.85)" font-size="9" class="course">236°</text><text transform="translate(591.48,748.09) rotate(-39.85)" font-size="8.5" class="distance">35</text><text transform="translate(605.52,764.91) rotate(-39.85)" font-size="7.5" class="mea">11200T</text>
+<path fill="#151515" stroke="none" transform="translate(377,51.5) rotate(71.73)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(377,51.5) rotate(71.73)">L445</text><text transform="translate(388.04,84.96) rotate(71.73)" font-size="9" class="course">344°</text><text transform="translate(387.4,48.07) rotate(71.73)" font-size="8.5" class="distance">44</text><text transform="translate(366.6,54.93) rotate(71.73)" font-size="7.5" class="mea">FL100</text>
+<path fill="#151515" stroke="none" transform="translate(505.5,209) rotate(46.42)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(505.5,209) rotate(46.42)">L50</text><text transform="translate(513.43,201.45) rotate(46.42)" font-size="8.5" class="distance">15</text><text transform="translate(497.57,216.55) rotate(46.42)" font-size="7.5" class="mea">FL100</text>
+<path fill="#151515" stroke="none" transform="translate(344.4,41.62) rotate(51.06)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(344.4,41.62) rotate(51.06)">L50</text><text transform="translate(352.92,34.74) rotate(51.06)" font-size="8.5" class="distance">24</text>
+<path fill="#151515" stroke="none" transform="translate(619.5,323) rotate(46.07)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(619.5,323) rotate(46.07)">L50</text><text transform="translate(644.87,337.81) rotate(46.07)" font-size="9" class="course">320°</text><text transform="translate(627.39,315.4) rotate(46.07)" font-size="8.5" class="distance">23</text><text transform="translate(611.61,330.6) rotate(46.07)" font-size="7.5" class="mea">FL90</text>
+<path fill="#151515" stroke="none" transform="translate(449,887) rotate(86.05)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(449,887) rotate(86.05)">L978</text><text transform="translate(459.92,886.25) rotate(86.05)" font-size="8.5" class="distance">21</text><text transform="translate(438.08,887.75) rotate(86.05)" font-size="7.5" class="mea">FL150</text><text transform="translate(134.2,361.07) rotate(51.67)" font-size="9" class="course">149°</text><text transform="translate(147.24,352.66) rotate(51.67)" font-size="8.5" class="distance">10</text><text transform="translate(118.57,364.61) rotate(51.67)" font-size="7.5" class="mea">13000</text>
+<path fill="#151515" stroke="none" transform="translate(180,428) rotate(56.82)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(180,428) rotate(56.82)">M622</text>
+<rect fill="white" stroke="#833e42" stroke-width="1.2" x="165.1" y="408.24" width="9.2" height="8" transform="rotate(56.82 169.7,412.24)"/><text transform="translate(169.7,412.24) rotate(56.82)" font-size="5.6" class="reference">5</text><text transform="translate(189.16,422.01) rotate(56.82)" font-size="8.5" class="distance">22</text><text transform="translate(170.84,433.99) rotate(56.82)" font-size="7.5" class="mea">9000</text>
+<path fill="#151515" stroke="none" transform="translate(237.5,517) rotate(57.58)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(237.5,517) rotate(57.58)">M622</text>
+<rect fill="white" stroke="#833e42" stroke-width="1.2" x="222.81" y="497.11" width="9.2" height="8" transform="rotate(57.58 227.41,501.11)"/><text transform="translate(227.41,501.11) rotate(57.58)" font-size="5.6" class="reference">5</text><text transform="translate(250.81,537.96) rotate(57.58)" font-size="9" class="course">329°</text><text transform="translate(246.74,511.13) rotate(57.58)" font-size="8.5" class="distance">15</text><text transform="translate(228.26,522.87) rotate(57.58)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(281.8,585.36) rotate(56.45)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(281.8,585.36) rotate(56.45)">M622</text><text transform="translate(271.5,569.83) rotate(56.45)" font-size="9" class="course">150°</text><text transform="translate(287.03,573.43) rotate(56.45)" font-size="8.5" class="distance">138</text><text transform="translate(272.67,591.41) rotate(56.45)" font-size="7.5" class="mea">FL60</text><text transform="translate(391.27,736.62) rotate(56.09)" font-size="8.5" class="distance">39</text><text transform="translate(514.7,928.35) rotate(54.95)" font-size="9" class="course">330°</text><text transform="translate(497.69,892.01) rotate(54.95)" font-size="8.5" class="distance">31</text>
+<path fill="#151515" stroke="none" transform="translate(107.22,445.62) rotate(35.38)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(107.22,445.62) rotate(35.38)">M623</text><text transform="translate(96.49,438) rotate(35.38)" font-size="9" class="course">127°</text><text transform="translate(113.56,436.69) rotate(35.38)" font-size="8.5" class="distance">15</text><text transform="translate(88.46,445.73) rotate(35.38)" font-size="7.5" class="mea">FL150</text>
+<path fill="#151515" stroke="none" transform="translate(180.5,513) rotate(50.5)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(180.5,513) rotate(50.5)">M623</text><text transform="translate(162.09,490.66) rotate(50.5)" font-size="9" class="course">142°</text><text transform="translate(188.95,506.04) rotate(50.5)" font-size="8.5" class="distance">17</text><text transform="translate(172.05,519.96) rotate(50.5)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(268.5,676) rotate(65.47)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(268.5,676) rotate(65.47)">M623</text><text transform="translate(218.89,567.29) rotate(65.47)" font-size="9" class="course">159°</text><text transform="translate(318.11,784.71) rotate(65.47)" font-size="9" class="course">339°</text><text transform="translate(278.46,671.45) rotate(65.47)" font-size="8.5" class="distance">51</text><text transform="translate(258.54,680.55) rotate(65.47)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(614,189.5) rotate(53.7)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(614,189.5) rotate(53.7)">M729</text><text transform="translate(620.75,198.69) rotate(53.7)" font-size="9" class="course">330°</text><text transform="translate(622.82,183.02) rotate(53.7)" font-size="8.5" class="distance">11</text><text transform="translate(605.18,195.98) rotate(53.7)" font-size="7.5" class="mea">FL100</text><text transform="translate(534.59,107.5) rotate(-89.27)" font-size="9" class="course">184°</text><text transform="translate(527.43,123.89) rotate(-89.27)" font-size="8.5" class="distance">14</text>
+<path fill="#151515" stroke="none" transform="translate(534.5,197) rotate(89.33)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(534.5,197) rotate(89.33)">M858</text><text transform="translate(545.45,196.87) rotate(89.33)" font-size="8.5" class="distance">15</text><text transform="translate(523.55,197.13) rotate(89.33)" font-size="7.5" class="mea">6000</text><text transform="translate(542.45,260.83) rotate(88.64)" font-size="8.5" class="distance">8</text>
+<path fill="#151515" stroke="none" transform="translate(536.5,325) rotate(89.33)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(536.5,325) rotate(89.33)">M858</text><text transform="translate(547.45,324.87) rotate(89.33)" font-size="8.5" class="distance">16</text><text transform="translate(525.55,325.13) rotate(89.33)" font-size="7.5" class="mea">FL110</text><text transform="translate(537,403) rotate(90)" font-size="9" class="course">004°</text><text transform="translate(543.95,385.28) rotate(90)" font-size="8.5" class="distance">9</text>
+<path fill="#151515" stroke="none" transform="translate(464.5,89) rotate(-11.23)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(464.5,89) rotate(-11.23)">M859</text><text transform="translate(503.12,81.33) rotate(-11.23)" font-size="9" class="course">265°</text><text transform="translate(462.37,78.26) rotate(-11.23)" font-size="8.5" class="distance">25</text><text transform="translate(466.63,99.74) rotate(-11.23)" font-size="7.5" class="mea">FL90</text>
+<path fill="#151515" stroke="none" transform="translate(552.5,37.5) rotate(115.02)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(552.5,37.5) rotate(-64.98)">M985</text><text transform="translate(550.84,41.05) rotate(-64.98)" font-size="9" class="course">030°</text><text transform="translate(542.58,32.87) rotate(-64.98)" font-size="8.5" class="distance">14</text><text transform="translate(562.42,42.13) rotate(-64.98)" font-size="7.5" class="mea">FL120</text>
+<path fill="#151515" stroke="none" transform="translate(431.69,149) rotate(-32.45)" d="M-13.826 -5H13.826V5H-13.826Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(431.69,149) rotate(-32.45)">M985</text><text transform="translate(362.26,193.15) rotate(-32.45)" font-size="9" class="course">058°</text><text transform="translate(425.81,139.76) rotate(-32.45)" font-size="8.5" class="distance">44</text>
+<path fill="#151515" stroke="none" transform="translate(105.5,586) rotate(-18.84)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(105.5,586) rotate(-18.84)">N163</text><text transform="translate(193.02,556.14) rotate(-18.84)" font-size="9" class="course">253°</text><text transform="translate(101.96,575.64) rotate(-18.84)" font-size="8.5" class="distance">48</text><text transform="translate(109.04,596.36) rotate(-18.84)" font-size="7.5" class="mea">FL60 3500T</text>
+<path fill="#151515" stroke="none" transform="translate(203,277) rotate(121.61)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(203,277) rotate(-58.39)">N736</text><text transform="translate(212.47,246.34) rotate(-58.39)" font-size="9" class="course">214°</text><text transform="translate(193.67,271.26) rotate(-58.39)" font-size="8.5" class="distance">17</text><text transform="translate(212.33,282.74) rotate(-58.39)" font-size="7.5" class="mea">FL130</text><text transform="translate(164.31,324.05) rotate(-57.26)" font-size="9" class="course">213°</text><text transform="translate(164.15,326.24) rotate(-57.26)" font-size="8.5" class="distance">6</text><text transform="translate(175.85,333.76) rotate(-57.26)" font-size="7.5" class="mea">FL120</text>
+<path fill="#151515" stroke="none" transform="translate(153.5,360) rotate(115.11)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(153.5,360) rotate(-64.89)">N736</text><text transform="translate(163.41,364.65) rotate(-64.89)" font-size="7.5" class="mea">6900T</text>
+<path fill="#151515" stroke="none" transform="translate(562.96,308.92) rotate(-77.07)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(562.96,308.92) rotate(-77.07)">N851</text><text transform="translate(551.87,357.22) rotate(-77.07)" font-size="9" class="course">017°</text><text transform="translate(552.29,306.47) rotate(-77.07)" font-size="8.5" class="distance">48</text><text transform="translate(573.63,311.37) rotate(-77.07)" font-size="7.5" class="mea">FL140</text>
+<path fill="#151515" stroke="none" transform="translate(131.56,412.48) rotate(111.6)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(131.56,412.48) rotate(-68.4)">N866</text><text transform="translate(139.01,393.67) rotate(-68.4)" font-size="9" class="course">204°</text><text transform="translate(123.66,402.69) rotate(-68.4)" font-size="8.5" class="distance">18</text><text transform="translate(141.74,416.51) rotate(-68.4)" font-size="7.5" class="mea">FL150</text>
+<path fill="#151515" stroke="none" transform="translate(315,498.5) rotate(10.38)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(315,498.5) rotate(10.38)">P856</text><text transform="translate(256.93,487.86) rotate(10.38)" font-size="9" class="course">103°</text><text transform="translate(316.97,487.73) rotate(10.38)" font-size="8.5" class="distance">37</text><text transform="translate(313.03,509.27) rotate(10.38)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(497,526) rotate(6.34)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(497,526) rotate(6.34)">P856</text><text transform="translate(455.21,513.31) rotate(6.34)" font-size="9" class="course">099°</text><text transform="translate(498.21,515.12) rotate(6.34)" font-size="8.5" class="distance">29</text><text transform="translate(495.79,536.88) rotate(6.34)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(608,809.5) rotate(85.16)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(608,809.5) rotate(85.16)">P980</text><text transform="translate(618.91,808.58) rotate(85.16)" font-size="8.5" class="distance">71</text><text transform="translate(597.09,810.42) rotate(85.16)" font-size="7.5" class="mea">FL150</text>
+<path fill="#151515" stroke="none" transform="translate(409.5,66) rotate(112.73)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(409.5,66) rotate(-67.27)">Q712</text><text transform="translate(405.06,76.6) rotate(-67.27)" font-size="9" class="course">029°</text><text transform="translate(399.4,61.77) rotate(-67.27)" font-size="8.5" class="distance">14</text><text transform="translate(419.6,70.23) rotate(-67.27)" font-size="7.5" class="mea">FL90</text>
+<path fill="#151515" stroke="none" transform="translate(373,122) rotate(137.86)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(373,122) rotate(-42.14)">Q712</text><text transform="translate(379.91,115.75) rotate(-42.14)" font-size="9" class="course">235°</text><text transform="translate(366.09,128.25) rotate(-42.14)" font-size="9" class="course">055°</text><text transform="translate(365.65,113.88) rotate(-42.14)" font-size="8.5" class="distance">10</text><text transform="translate(380.35,130.12) rotate(-42.14)" font-size="7.5" class="mea">FL110</text>
+<path fill="#151515" stroke="none" transform="translate(505.5,126.5) rotate(-60.2)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(505.5,126.5) rotate(-60.2)">Q713</text><text transform="translate(518.85,103.2) rotate(-60.2)" font-size="9" class="course">214°</text><text transform="translate(496,121.06) rotate(-60.2)" font-size="8.5" class="distance">21</text><text transform="translate(511.46,138.12) rotate(-60.2)" font-size="7.5" class="mea">FL110</text>
+<path fill="#151515" stroke="none" transform="translate(483.54,26.78) rotate(139.59)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(483.54,26.78) rotate(-40.41)">Q985</text><text transform="translate(476.44,18.44) rotate(-40.41)" font-size="8.5" class="distance">143</text><text transform="translate(490.64,35.12) rotate(-40.41)" font-size="7.5" class="mea">FL140</text><text transform="translate(374.58,413.37) rotate(17.42)" font-size="8.5" class="distance">29</text>
+<path fill="#151515" stroke="none" transform="translate(493.5,460.5) rotate(20.34)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(493.5,460.5) rotate(20.34)">R16</text><text transform="translate(520.19,470.39) rotate(20.34)" font-size="9" class="course">293°</text><text transform="translate(497.31,450.23) rotate(20.34)" font-size="8.5" class="distance">17</text><text transform="translate(468.33,462.85) rotate(20.34)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(580.84,491.28) rotate(18.43)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(580.84,491.28) rotate(18.43)">R16</text><text transform="translate(556.02,483.01) rotate(18.43)" font-size="9" class="course">113°</text><text transform="translate(582.98,491.99) rotate(18.43)" font-size="9" class="course">293°</text><text transform="translate(584.3,480.89) rotate(18.43)" font-size="8.5" class="distance">12</text><text transform="translate(581.16,502.93) rotate(18.43)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(406.94,863.18) rotate(37.08)" d="M-11.400500000000001 -5H11.400500000000001V5H-11.400500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(406.94,863.18) rotate(37.08)">W54</text><text transform="translate(500.29,933.74) rotate(37.08)" font-size="9" class="course">311°</text><text transform="translate(413.54,854.44) rotate(37.08)" font-size="8.5" class="distance">48</text><text transform="translate(400.34,871.92) rotate(37.08)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(163,681) rotate(36.59)" d="M-11.400500000000001 -5H11.400500000000001V5H-11.400500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(163,681) rotate(36.59)">W54</text><text transform="translate(291.18,776.16) rotate(36.59)" font-size="9" class="course">310°</text><text transform="translate(169.53,672.21) rotate(36.59)" font-size="8.5" class="distance">82</text><text transform="translate(156.47,689.79) rotate(36.59)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(262,296) rotate(136.47)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(262,296) rotate(-43.53)">Y15</text><text transform="translate(254.46,288.06) rotate(-43.53)" font-size="8.5" class="distance">10</text><text transform="translate(269.54,303.94) rotate(-43.53)" font-size="7.5" class="mea">FL100</text><text transform="translate(234.5,322.5) rotate(-45)" font-size="9" class="course">048°</text><text transform="translate(223.58,311.58) rotate(-45)" font-size="8.5" class="distance">4</text><text transform="translate(202.55,335.97) rotate(-29.74)" font-size="8.5" class="distance">8</text>
+<path fill="#151515" stroke="none" transform="translate(165.5,365) rotate(150.57)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(165.5,365) rotate(-29.43)">Y15</text><text transform="translate(176.12,371.58) rotate(-29.43)" font-size="7.5" class="mea">FL150</text>
+<path fill="#151515" stroke="none" transform="translate(101.8,410.68) rotate(141.88)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(101.8,410.68) rotate(-38.12)">Y15</text><text transform="translate(126.11,381.43) rotate(-38.12)" font-size="9" class="course">233°</text><text transform="translate(95.04,402.07) rotate(-38.12)" font-size="8.5" class="distance">15</text><text transform="translate(108.56,419.29) rotate(-38.12)" font-size="7.5" class="mea">FL150</text>
+<path fill="#151515" stroke="none" transform="translate(57.5,446.5) rotate(140.31)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(57.5,446.5) rotate(-39.69)">Y15</text><text transform="translate(50.51,438.07) rotate(-39.69)" font-size="8.5" class="distance">11</text><text transform="translate(64.49,454.93) rotate(-39.69)" font-size="7.5" class="mea">FL140</text>
+<path fill="#151515" stroke="none" transform="translate(403.15,180.25) rotate(-22.83)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(403.15,180.25) rotate(-22.83)">Y15</text><text transform="translate(373.57,201.38) rotate(-22.83)" font-size="9" class="course">067°</text><text transform="translate(392.56,172.83) rotate(-22.83)" font-size="8.5" class="distance">44</text><text transform="translate(407.4,190.34) rotate(-22.83)" font-size="7.5" class="mea">FL120</text>
+<path fill="#151515" stroke="none" transform="translate(596.5,467) rotate(81.74)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(596.5,467) rotate(81.74)">Y16</text><text transform="translate(607.34,465.43) rotate(81.74)" font-size="8.5" class="distance">11</text><text transform="translate(585.12,464.85) rotate(81.74)" font-size="7.5" class="mea">FL60</text><text transform="translate(619.04,563.01) rotate(81.3)" font-size="9" class="course">355°</text><text transform="translate(614.37,539.45) rotate(81.3)" font-size="8.5" class="distance">15</text>
+<path fill="#151515" stroke="none" transform="translate(565.05,644.58) rotate(-51.52)" d="M-9.514 -5H9.514V5H-9.514Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(565.05,644.58) rotate(-51.52)">Y16</text><text transform="translate(535.92,681.22) rotate(-51.52)" font-size="9" class="course">041°</text><text transform="translate(556.48,637.76) rotate(-51.52)" font-size="8.5" class="distance">26</text><text transform="translate(573.62,651.39) rotate(-51.52)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(479,627) rotate(132.09)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(479,627) rotate(-47.91)">Y48</text><text transform="translate(480.82,624.98) rotate(-47.91)" font-size="9" class="course">232°</text><text transform="translate(463.74,643.9) rotate(-47.91)" font-size="9" class="course">052°</text><text transform="translate(470.87,619.66) rotate(-47.91)" font-size="8.5" class="distance">21</text><text transform="translate(483.77,638.06) rotate(-47.91)" font-size="7.5" class="mea">FL120</text>
+<path fill="#151515" stroke="none" transform="translate(448,743.5) rotate(92.01)" d="M-10.476500000000001 -5H10.476500000000001V5H-10.476500000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(448,743.5) rotate(-87.99)">Y48</text><text transform="translate(450.33,676.99) rotate(-87.99)" font-size="9" class="course">187°</text><text transform="translate(445.67,810.01) rotate(-87.99)" font-size="9" class="course">007°</text><text transform="translate(437.06,743.12) rotate(-87.99)" font-size="8.5" class="distance">30</text><text transform="translate(457.5,784.92) rotate(-87.99)" font-size="7.5" class="mea">FL120</text><text transform="translate(366.52,910.35) rotate(16.86)" font-size="8.5" class="distance">6</text><text transform="translate(419.11,926.88) rotate(17.72)" font-size="8.5" class="distance">14</text><text transform="translate(507.19,956.34) rotate(11.82)" font-size="9" class="course">289°</text><text transform="translate(492.26,946.12) rotate(11.82)" font-size="8.5" class="distance">16</text>
+<path fill="#151515" stroke="none" transform="translate(304,899) rotate(16.46)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(304,899) rotate(16.46)">Z154</text><text transform="translate(307.1,888.5) rotate(16.46)" font-size="8.5" class="distance">69</text><text transform="translate(300.9,909.5) rotate(16.46)" font-size="7.5" class="mea">FL60</text>
+<path fill="#151515" stroke="none" transform="translate(313,169.5) rotate(143.84)" d="M-11.939499999999999 -5H11.939499999999999V5H-11.939499999999999Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(313,169.5) rotate(-36.16)">Z185</text><text transform="translate(336.66,152.21) rotate(-36.16)" font-size="9" class="course">235°</text><text transform="translate(306.54,160.66) rotate(-36.16)" font-size="8.5" class="distance">19</text><text transform="translate(319.46,178.34) rotate(-36.16)" font-size="7.5" class="mea">FL130</text>
+<path fill="#151515" stroke="none" transform="translate(505,166) rotate(-22.48)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(505,166) rotate(-22.48)">Z388</text><text transform="translate(493.56,170.74) rotate(-22.48)" font-size="9" class="course">071°</text><text transform="translate(500.81,155.88) rotate(-22.48)" font-size="8.5" class="distance">11</text><text transform="translate(509.19,176.12) rotate(-22.48)" font-size="7.5" class="mea">FL100</text>
+<path fill="#151515" stroke="none" transform="translate(596,125.5) rotate(-24.69)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(596,125.5) rotate(-24.69)">Z388</text><text transform="translate(640.74,104.94) rotate(-24.69)" font-size="9" class="course">251°</text><text transform="translate(591.43,115.55) rotate(-24.69)" font-size="8.5" class="distance">25</text><text transform="translate(600.57,135.45) rotate(-24.69)" font-size="7.5" class="mea">FL110</text>
+<path fill="#151515" stroke="none" transform="translate(443.45,184.81) rotate(-11.82)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(443.45,184.81) rotate(-11.82)">Z388</text><text transform="translate(380.51,197.98) rotate(-11.82)" font-size="9" class="course">078°</text><text transform="translate(441.21,174.09) rotate(-11.82)" font-size="8.5" class="distance">26</text><text transform="translate(445.69,195.53) rotate(-11.82)" font-size="7.5" class="mea">FL100</text>
+<path fill="#151515" stroke="none" transform="translate(523.5,16.5) rotate(-7.23)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(523.5,16.5) rotate(-7.23)">Z906</text><text transform="translate(443.85,26.61) rotate(-7.23)" font-size="9" class="course">087°</text><text transform="translate(524.88,27.36) rotate(-7.23)" font-size="7.5" class="mea">FL100</text>
+<path fill="#151515" stroke="none" transform="translate(570.72,377.48) rotate(70.02)" d="M-10.977 -5H10.977V5H-10.977Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(570.72,377.48) rotate(70.02)">Z911</text><text transform="translate(585.51,418.14) rotate(70.02)" font-size="9" class="course">345°</text><text transform="translate(581.01,373.74) rotate(70.02)" font-size="8.5" class="distance">30</text><text transform="translate(560.43,381.22) rotate(70.02)" font-size="7.5" class="mea">FL120</text>
+<path fill="#151515" stroke="none" transform="translate(465.3,245.35) rotate(17.72)" d="M-12.902000000000001 -5H12.902000000000001V5H-12.902000000000001Z"/><text text-anchor="middle" dominant-baseline="central" fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.7" transform="translate(465.3,245.35) rotate(17.72)">Z929</text>
+<rect fill="white" stroke="#833e42" stroke-width="1.2" x="443.65" y="235.9" width="9.2" height="8" transform="rotate(17.72 448.25,239.9)"/><text transform="translate(448.25,239.9) rotate(17.72)" font-size="5.6" class="reference">3</text><text transform="translate(468.63,234.92) rotate(17.72)" font-size="8.5" class="distance">45</text><text transform="translate(461.97,255.78) rotate(17.72)" font-size="7.5" class="mea">FL110</text><text transform="translate(259.53,210.31) rotate(-40.4)" font-size="9" class="course">234°</text><text transform="translate(240.36,217.51) rotate(-40.4)" font-size="8.5" class="distance">11</text><text transform="translate(429.61,125.3) rotate(41.58)" font-size="8.5" class="distance">15</text><text transform="translate(470.91,163.09) rotate(45)" font-size="8.5" class="distance">5</text><text transform="translate(562.24,255.92) rotate(43.03)" font-size="8.5" class="distance">11</text><text transform="translate(498.42,59.7) rotate(22.69)" font-size="9" class="course">299°</text><text transform="translate(499.16,43.27) rotate(22.69)" font-size="8.5" class="distance">21</text><text transform="translate(480.14,135.91) rotate(-84.38)" font-size="9" class="course">189°</text><text transform="translate(463.62,145.99) rotate(-84.38)" font-size="8.5" class="distance">12</text><text transform="translate(496.89,105.2) rotate(-38.4)" font-size="9" class="course">228°</text><text transform="translate(506.35,97.71) rotate(-38.4)" font-size="9" class="course">238°</text><text transform="translate(498.9,83.89) rotate(-38.4)" font-size="8.5" class="distance">12</text><text transform="translate(556.89,107.3) rotate(55.87)" font-size="9" class="course">149°</text><text transform="translate(574.91,121.5) rotate(55.87)" font-size="8.5" class="distance">20</text><text transform="translate(89.64,521.2) rotate(-69.54)" font-size="9" class="course">024°</text><text transform="translate(88.99,503.07) rotate(-69.54)" font-size="8.5" class="distance">12</text><text transform="translate(105.01,499.89) rotate(-69.54)" font-size="7.5" class="mea">3500T</text><text transform="translate(329.73,820.63) rotate(78.69)" font-size="9" class="course">172°</text><text transform="translate(343.82,855.64) rotate(78.69)" font-size="8.5" class="distance">20</text><text transform="translate(84.88,463.15) rotate(4.64)" font-size="8.5" class="distance">13</text><text transform="translate(74.88,476.29) rotate(4.64)" font-size="7.5" class="mea">3500T</text><text transform="translate(126.91,473.8) rotate(5.44)" font-size="9" class="course">097°</text><text transform="translate(127.14,466.84) rotate(5.44)" font-size="8.5" class="distance">8</text><text transform="translate(179.12,462.34) rotate(3.58)" font-size="8.5" class="distance">11</text><text transform="translate(593.82,625) rotate(89.45)" font-size="9" class="course">003°</text><text transform="translate(599.95,539.93) rotate(89.45)" font-size="8.5" class="distance">37</text><text transform="translate(424.58,11.84) rotate(-67.52)" font-size="8.5" class="distance">7</text><text transform="translate(526.63,43.6) rotate(75.07)" font-size="9" class="course">351°</text><text transform="translate(585.4,106.71) rotate(79.7)" font-size="9" class="course">354°</text><text transform="translate(587.84,81.26) rotate(79.7)" font-size="8.5" class="distance">29</text><text transform="translate(303.79,240.46) rotate(-49.78)" font-size="8.5" class="distance">15</text><text transform="translate(21.51,485.79) rotate(-40.46)" font-size="7.5" class="mea">120</text><text transform="translate(645.46,668.54) rotate(25.5)" font-size="9" class="course">297°</text><text transform="translate(629.49,653.23) rotate(25.5)" font-size="8.5" class="distance">19</text><text transform="translate(68.9,551.74) rotate(-42.1)" font-size="9" class="course">234°</text><text transform="translate(46.16,581.66) rotate(-42.1)" font-size="7.5" class="mea">3500T</text><text transform="translate(358.75,960.36) rotate(77.47)" font-size="9" class="course">352°</text><text transform="translate(360.94,938.21) rotate(77.47)" font-size="8.5" class="distance">34</text><text transform="translate(42.41,526.61) rotate(7.55)" font-size="8.5" class="distance">21</text><text transform="translate(500.41,687.68) rotate(30.99)" font-size="9" class="course">303°</text><text transform="translate(485.71,670.74) rotate(30.99)" font-size="8.5" class="distance">15</text><text transform="translate(454.15,962.19) rotate(86.19)" font-size="9" class="course">359°</text><text transform="translate(469.42,958.97) rotate(86.19)" font-size="8.5" class="distance">32</text><text transform="translate(295.4,14.5)" font-size="8" class="fix">NEDED</text><text transform="translate(406.4,29)" font-size="8" class="fix">TESTO</text><text transform="translate(412.6,113.5)" font-size="8" class="fix">LAGEN</text><text transform="translate(333.4,130.5)" font-size="8" class="fix">ENOBA</text><text transform="translate(292.6,208.5)" font-size="8" class="fix">ASBOP</text><text transform="translate(209.4,227.5)" font-size="8" class="fix">BORDI</text><text transform="translate(299.6,277)" font-size="8" class="fix">BASIP</text><text transform="translate(259.6,325.5)" font-size="8" class="fix">TIVNO</text><text transform="translate(208.4,319.5)" font-size="8" class="fix">USANO</text><text transform="translate(160.44,305.5)" font-size="8" class="fix">IVLAM</text><text transform="translate(179.6,344)" font-size="8" class="fix">PETUR</text><text transform="translate(203.56,364.5)" font-size="8" class="fix">MIKRU</text><text transform="translate(163.6,386.5)" font-size="8" class="fix">PIGOS</text><text transform="translate(61.44,427)" font-size="8" class="fix">XAMAL</text><text transform="translate(15.4,455.5)" font-size="8" class="fix">RAPED</text><text transform="translate(108,482.5)" font-size="8" class="fix">ADUDU</text><text transform="translate(131.4,486.5)" font-size="8" class="fix">EBORA</text><text transform="translate(231.6,469.5)" font-size="8" class="fix">DIVUL</text><text transform="translate(277.44,396)" font-size="8" class="fix">PIRAM</text><text transform="translate(638.44,86.5)" font-size="8" class="fix">KALMO</text><text transform="translate(463.4,117)" font-size="8" class="fix">DORAV</text><text transform="translate(438.4,168.5)" font-size="8" class="fix">ANAKI</text><text transform="translate(476,188.5)" font-size="8" class="fix">IXITO</text><text transform="translate(553.56,164.5)" font-size="8" class="fix">OTMUV</text><text transform="translate(614.56,165)" font-size="8" class="fix">LUKIM</text><text transform="translate(614.4,224.5)" font-size="8" class="fix">IDONA</text><text transform="translate(517.4,240)" font-size="8" class="fix">UNITA</text><text transform="translate(553.6,282)" font-size="8" class="fix">OLETI</text><text transform="translate(597.6,282)" font-size="8" class="fix">TIDKA</text><text transform="translate(519.4,368)" font-size="8" class="fix">LIGUR</text><text transform="translate(449,433.5)" font-size="8" class="fix">KERIT</text><text transform="translate(555.6,422)" font-size="8" class="fix">TORTU</text><text transform="translate(611.56,436)" font-size="8" class="fix">MEGER</text><text transform="translate(555.6,466.5)" font-size="8" class="fix">AKUTI</text><text transform="translate(618.6,487.5)" font-size="8" class="fix">GUNPI</text><text transform="translate(63.44,528.5)" font-size="8" class="fix">LERMA</text><text transform="translate(191.44,539.5)" font-size="8" class="fix">OMARD</text><text transform="translate(280.56,543.5)" font-size="8" class="fix">MERLU</text><text transform="translate(385,573.5)" font-size="8" class="fix">GURPA</text><text transform="translate(421.6,553.5)" font-size="8" class="fix">SODRI</text><text transform="translate(398.4,527.5)" font-size="8" class="fix">NIRDO</text><text transform="translate(490.4,563.5)" font-size="8" class="fix">NORKA</text><text transform="translate(556.6,566.5)" font-size="8" class="fix">SUDAS</text><text transform="translate(561.4,545.5)" font-size="8" class="fix">EVIRI</text><text transform="translate(632.56,583)" font-size="8" class="fix">MILNO</text><text transform="translate(525.6,596)" font-size="8" class="fix">SOUKA</text><text transform="translate(534.6,656)" font-size="8" class="fix">ILROU</text><text transform="translate(612.6,633.5)" font-size="8" class="fix">RATAP</text><text transform="translate(344.6,652)" font-size="8" class="fix">LONSU</text><text transform="translate(427.6,623.5)" font-size="8" class="fix">CALNO</text><text transform="translate(433.4,668.5)" font-size="8" class="fix">GORIT</text><text transform="translate(520.4,807)" font-size="8" class="fix">LIBLO</text><text transform="translate(344.6,791.5)" font-size="8" class="fix">VAREK</text><text transform="translate(463.6,829)" font-size="8" class="fix">BEBEV</text><text transform="translate(329.4,922.5)" font-size="8" class="fix">LOKDU</text><text transform="translate(381,932.5)" font-size="8" class="fix">URATO</text><text transform="translate(471.6,934.5)" font-size="8" class="fix">OBOBO</text><text transform="translate(538,649.5)" font-size="8" class="fix">RECIF</text><text transform="translate(85.56,752)" font-size="8" class="fix">STP</text>
+</g>
+<path stroke="none" d="M0 0h4.08v1h-4.08ZM5.44 0h1.36v1h-1.36ZM10.88 0h1.36v1h-1.36ZM13.6 0h1.36v1h-1.36ZM19.04 0h4.08v1h-4.08ZM24.48 0h4.08v1h-4.08ZM29.92 0h1.36v1h-1.36ZM32.64 0h1.36v1h-1.36Z" data-morse="NIZ" transform="translate(83.4000107274411 288.49999153170165) scale(1 1.3)"/>
+<path stroke="none" d="M0 0h4.857v1h-4.857ZM6.476 0h4.857v1h-4.857ZM12.952 0h1.619v1h-1.619ZM19.429 0h1.619v1h-1.619ZM25.905 0h4.857v1h-4.857ZM32.381 0h1.619v1h-1.619Z" data-morse="GEN" transform="translate(602.3999914559319 41.50000577792338) scale(1 1.3)"/>
+<path stroke="none" d="M0 0h0.971v1h-0.971ZM1.943 0h2.914v1h-2.914ZM7.771 0h0.971v1h-0.971ZM9.714 0h2.914v1h-2.914ZM13.6 0h2.914v1h-2.914ZM17.486 0h2.914v1h-2.914ZM23.314 0h2.914v1h-2.914ZM27.2 0h2.914v1h-2.914ZM31.086 0h2.914v1h-2.914Z" data-morse="AJO" transform="translate(584.4000033769262 959.5000012269247) scale(1 1.3)"/>
+<path stroke="none" d="M0 0h4.435v1h-4.435ZM5.913 0h1.478v1h-1.478ZM8.87 0h1.478v1h-1.478ZM11.826 0h1.478v1h-1.478ZM17.739 0h4.435v1h-4.435ZM26.609 0h1.478v1h-1.478ZM29.565 0h4.435v1h-4.435Z" data-morse="BTA" transform="translate(127.80000020398685 947.2000031603422) scale(1 1.3)"/>
+</g>
+<path fill="none" stroke="#007bb0" stroke-width="1.25" d="M659 0V975H0M649 975v-4M599 975v-4M549 975v-4M499 975v-4M449 975v-4M399 975v-4M349 975v-4M299 975v-4M249 975v-4M199 975v-4M149 975v-4M99 975v-4M49 975v-4M659 965h-4M659 915h-4M659 865h-4M659 815h-4M659 765h-4M659 715h-4M659 665h-4M659 615h-4M659 565h-4M659 515h-4M659 465h-4M659 415h-4M659 365h-4M659 315h-4M659 265h-4M659 215h-4M659 165h-4M659 115h-4M659 65h-4M659 15h-4"/><text transform="translate(354,986)" font-size="9" class="footer">E(LO) 5 — Ligurian Sea and Corsica   •   NOT FOR NAVIGATION</text>
 </g>
 </svg>
