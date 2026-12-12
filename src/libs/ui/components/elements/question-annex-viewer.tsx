@@ -22,6 +22,7 @@ import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../..
 type Tool = "hand" | "pencil" | "line" | "circle";
 
 const MAX_SCALE = 12;
+const MAX_CANVAS_SIDE = 3072;
 const DRAWING_COLORS = [
   { name: "Red", value: "#e11d48" },
   { name: "Green", value: "#16a34a" },
@@ -29,6 +30,36 @@ const DRAWING_COLORS = [
 ] as const;
 const DRAWING_WIDTH_IN_PIXELS = 3;
 const VIEW_MARGIN_IN_PIXELS = 8;
+
+const paintRegion = (
+  canvas: HTMLCanvasElement,
+  image: HTMLImageElement,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  density: number,
+) => {
+  const context = canvas.getContext("2d");
+  if (!context) return false;
+  const ratio = Math.min(density, MAX_CANVAS_SIDE / Math.max(width, height));
+  canvas.width = Math.max(1, Math.round(width * ratio));
+  canvas.height = Math.max(1, Math.round(height * ratio));
+  context.fillStyle = "white";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(
+    image,
+    x,
+    y,
+    width,
+    height,
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+  );
+  return true;
+};
 
 const TOOLS = [
   { tool: "hand", label: "Move", icon: HandIcon },
@@ -156,6 +187,12 @@ export const QuestionAnnexViewer: FC<{
   const [panning, setPanning] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const overviewRef = useRef<HTMLCanvasElement>(null);
+  const detailRef = useRef<HTMLCanvasElement>(null);
+  const [cache, setCache] = useState<{
+    src: string;
+    image: HTMLImageElement;
+  }>();
   const panStartRef = useRef({ pointerX: 0, pointerY: 0, x: 0, y: 0 });
   const pointersRef = useRef(new Map<number, { x: number; y: number }>());
   const pinchRef = useRef<{
@@ -197,6 +234,74 @@ export const QuestionAnnexViewer: FC<{
   const fittedHeight = dimensions ? dimensions.height * fitScale : 0;
   const baseLeft = (viewport.width - fittedWidth) / 2;
   const baseTop = (viewport.height - fittedHeight) / 2;
+  const cachedImage = cache?.src === src ? cache.image : undefined;
+  const hasSurface = fittedWidth > 0 && fittedHeight > 0;
+
+  useEffect(() => {
+    const canvas = overviewRef.current;
+    if (!canvas || !hasSurface || !/\.svg($|[?#])/i.test(src)) return;
+    const image = new Image();
+    image.onload = () => {
+      const { naturalWidth: w, naturalHeight: h } = image;
+      if (!w || !h) return;
+      const density = Math.min(3, MAX_CANVAS_SIDE / Math.max(w, h));
+      if (paintRegion(canvas, image, 0, 0, w, h, density)) {
+        setCache({ src, image });
+      }
+    };
+    image.src = src;
+    return () => {
+      image.onload = null;
+      setCache(undefined);
+    };
+  }, [src, hasSurface]);
+
+  useEffect(() => {
+    const detail = detailRef.current;
+    if (!detail || !cachedImage || !hasSurface) return;
+    const { naturalWidth: w, naturalHeight: h } = cachedImage;
+    const width = fittedWidth * view.scale;
+    const height = fittedHeight * view.scale;
+    const density = (width * window.devicePixelRatio) / w;
+    if (width * window.devicePixelRatio <= (overviewRef.current?.width ?? 0)) {
+      detail.hidden = true;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const left = baseLeft + view.x;
+      const top = baseTop + view.y;
+      const x = Math.max(0, -left / width);
+      const y = Math.max(0, -top / height);
+      const dx = Math.min(1, (viewport.width - left) / width) - x;
+      const dy = Math.min(1, (viewport.height - top) / height) - y;
+      if (dx <= 0 || dy <= 0) return;
+      const painted = paintRegion(
+        detail,
+        cachedImage,
+        x * w,
+        y * h,
+        dx * w,
+        dy * h,
+        density,
+      );
+      if (!painted) return;
+      detail.style.left = `${100 * x}%`;
+      detail.style.top = `${100 * y}%`;
+      detail.style.width = `${100 * dx}%`;
+      detail.style.height = `${100 * dy}%`;
+      detail.hidden = false;
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [
+    cachedImage,
+    hasSurface,
+    view,
+    viewport,
+    fittedWidth,
+    fittedHeight,
+    baseLeft,
+    baseTop,
+  ]);
   const draft = drawing
     ? buildDraft(tool, drawing.points, drawing.width, color, drawing.straightTo)
     : undefined;
@@ -519,7 +624,7 @@ export const QuestionAnnexViewer: FC<{
         {dimensions && viewport.width > 0 && (
           <div
             ref={contentRef}
-            className="absolute origin-top-left"
+            className="absolute origin-top-left will-change-transform"
             style={{
               left: baseLeft,
               top: baseTop,
@@ -528,14 +633,28 @@ export const QuestionAnnexViewer: FC<{
               transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
             }}
           >
+            <canvas
+              ref={overviewRef}
+              hidden={!cachedImage}
+              className="absolute inset-0 size-full"
+            />
+            <canvas
+              ref={detailRef}
+              key={src}
+              hidden
+              className="absolute pointer-events-none"
+            />
             <AnnexCanvas
               href={src}
-              width={width}
-              height={height}
+              width={dimensions.width}
+              height={dimensions.height}
               annotations={annotations}
               drawings={drawings}
               draft={draft}
-              className="pointer-events-none size-full"
+              className={cn(
+                "pointer-events-none relative size-full",
+                cachedImage && "bg-transparent! [&>image]:hidden",
+              )}
             />
           </div>
         )}

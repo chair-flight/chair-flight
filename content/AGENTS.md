@@ -46,7 +46,7 @@ answerable from the same explanation.
 - `definition`: `{term}` is substituted into the stem, so put the article in the term when needed (`an irreversible`, `A reversible`). Plausible distractors go in `fakeOptions`. The same pair under different stems are separate templates of one question. `{table}` in the explanation is replaced by the generated term table.
 - Annexes in a stem or explanation: `![alt](annex:ID)`, optionally sized `annex:ID:sm` (default), `:md` or `:lg` (the largest). In a `definition` template make the annex the term: `term: QHRLJ-ANLK` (an entry `id`) on each option and `![alt](annex:{{term}})` (or `annex:{{term}}:md`) in the stem; `{table}` then shows each image next to its meaning. Never add an `annex` field to an option.
 - Always reference an annex explicitly in every stem that needs it, as an image (`![Figure](annex:ID:md)`): an unreferenced entry in `annexes` is never shown, and a link `[text](annex:ID)` does not render. Pick the preview size by whether the reader has to open the side panel. `:sm` if they do anyway (charts, load sheets, multi-row flight logs and dense tables, anything to plot, measure or read off a curve) and for several annexes together. `:md` if the figure can be taken in at that size. `:lg` is very rare: only a medium-size annex that is unreadable at `:md` and can be completely digested at `:lg` without opening the panel.
-- A question lists every annex it uses, in stems and explanations, in `annexes`, shared by all its templates. An entry is `{ id: QVAOB-APIJ-1, annexId: APIJ, annotations: [...] }`: `id` is `<questionId>-<annexId>`, with `-1`, `-2`, … appended when the question uses that annex more than once, and is what `![alt](annex:QVAOB-APIJ-1:sm)` references; `annexId` the annex in `metadata.yaml`, and `annotations` (default empty) drawn over it. The same annex may have several entries. `/content/annexes/<bank>/<entry id>.svg` serves an entry as SVG (raster sources embedded) with its annotations drawn. Annotation text is literal, never `{{variables}}`: when the labels differ between presets, give each preset its own template, with its own entry referenced in its stem. In a `definition` template `term` is an entry `id`. Every annex in `metadata.yaml` has `id`, `format`, `width` and `height`: the SVG `viewBox` size or the raster pixel size of its file. Annotation coordinates use that space.
+- A question lists every annex it uses, in stems and explanations, in `annexes`, shared by all its templates. An entry is `{ id: QVAOB-APIJ-1, annexId: APIJ, annotations: [...] }`: `id` is `<questionId>-<annexId>`, with `-1`, `-2`, … appended when the question uses that annex more than once, and is what `![alt](annex:QVAOB-APIJ-1:sm)` references; `annexId` the annex in `metadata.yaml`, `viewport` (optional `[x, y, width, height]` in annex coordinates) keeps only that part of the annex as a sub annex, sized like the viewport, and `annotations` (default empty) drawn over it in annex coordinates. The same annex may have several entries. `/content/annexes/<bank>/<entry id>.svg` serves an entry as SVG (raster sources embedded) with its annotations drawn. Annotation text is literal, never `{{variables}}`: when the labels differ between presets, give each preset its own template, with its own entry referenced in its stem. In a `definition` template `term` is an entry `id`. Every annex in `metadata.yaml` has `id`, `format`, `width` and `height`: the SVG `viewBox` size or the raster pixel size of its file. Annotation coordinates use that space.
 - A wrong answer in a `simple` preset may carry a `mistake` (the reasoning that leads to it).
 
 ### Stems and answers
@@ -170,6 +170,17 @@ root.
 - Names: lowercase kebab-case, no hashes, dates or download ids. Easy Access Rules: `easy-access-rules-<subject>-<regulation>`.
 - Before downloading, check the existing originals, extractions and indexes. Delete failed downloads, duplicates and anything not used by a question, tool or note; keep no scratch files.
 - Tools read from `.external/originals`; the LO importer expects `easa/tk-syllabus-comparison-v{2..6}.xlsx`.
+
+## Authoring chart annexes
+
+Edit one self-contained YAML per output in the bank's `chart-blueprints/` directory. See [the chart authoring guide](../src/slop/charts.md) for the chart types, sections, coordinates and batch commands. Keep symbols and line patterns in [the chart glossary](../public/images/jeppesen/glossary.svg). Keep terrain data in each chart. Preserve the annex viewBox for existing annotations and viewports. Keep procedural text and minima from the annex edition when using a different year as a drawing reference.
+
+E(LO) 2 has two outputs. AASQ combines the seven western scans. ASNU covers the North Sea and Amsterdam. Define a named point once under `fixes` or `stations` and give the ordered names in `via` for a connected track. Only add an airway when the chart identifies it. A crossing between lines does not create a fix. Use the question annex's `viewport` for a snippet and `annotations` for question-specific marks.
+
+```sh
+node src/slop/render-chart-batch.ts AASQ ASNU ADDW
+node src/slop/render-chart-batch.ts --check
+```
 
 ## Reviewing questions
 
