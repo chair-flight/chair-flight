@@ -5,12 +5,16 @@ import type { QuestionBankRawQuestionAnnexAnnotation } from "./question-bank-raw
 export type QuestionBankRawQuestionAnnex = {
   id: string;
   annexId: string;
+  viewport?: [number, number, number, number];
   annotations: QuestionBankRawQuestionAnnexAnnotation[];
 };
 
 export const questionBankRawQuestionAnnexSchema = z.strictObject({
   id: z.string(),
   annexId: z.string(),
+  viewport: z.optional(
+    z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  ),
   annotations: z._default(
     z.array(questionBankRawQuestionAnnexAnnotationSchema),
     [],
