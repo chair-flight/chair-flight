@@ -642,7 +642,8 @@
 - id: QDVMW
   subjectId: "022"
   chapterId: "022.13"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QINLX
   externalQuestionIds:
     - ATPLQ-223381
     - ATPLQ-227895
@@ -759,35 +760,112 @@
 - id: QINLX
   subjectId: "022"
   chapterId: "022.13"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDVMW
+    - QOXES
   externalQuestionIds:
     - ATPLQ-221624
+    - ATPLQ-222409
+    - ATPLQ-225137
+    - ATPLQ-623325
+    - ATPLQ-623444
+    - ATPLQ-626669
+    - ATPLQ-629290
     - AVEXAM-41432
+    - BGS-222620
+    - BGS-222632
+    - BGS-222634
+    - BGS-222635
+    - BGS-222636
+    - BGS-222637
+    - BGS-222638
+    - BGS-222639
+    - BGS-222647
   annexes:
-    - id: AZRIT
+    - id: AYXDH
       annexId: instrument-nd-set-six
+      annotations:
+        - { type: text, x: 144, y: 341, text: "Figure 1", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 432, y: 341, text: "Figure 2", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 720, y: 341, text: "Figure 3", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 144, y: 705, text: "Figure 4", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 432, y: 705, text: "Figure 5", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 720, y: 705, text: "Figure 6", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+    - id: APVGH
+      annexId: instrument-nd-set-six
+      annotations:
+        - { type: text, x: 144, y: 341, text: "Full VOR", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 432, y: 341, text: "PLAN", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 720, y: 341, text: "MAP", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 144, y: 705, text: "Expanded VOR", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 432, y: 705, text: "Expanded ILS", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 720, y: 705, text: "Full ILS", size: 25, anchor: middle, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
+    - 022.13.03.03.03
     - 022.13.03.03.04
+    - 022.13.03.03.06
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Which of the figures depicts an Electronic Flight Instrument System (EFIS) display in {{mode}}?
 
-        Which of the figures depicts an Electronic Flight Instrument System (EFIS) display in Expanded (EXP) VOR/ILS mode with an ILS frequency selected?
-
-        ![](annex:AZRIT:md)
-      explanation: ""
+        ![](annex:AYXDH:md:centered:expandable)
+      explanation: |-
+        ![](annex:APVGH:lg:centered:expandable)
       presets:
-        - correctAnswers:
+        - variables:
+            mode: Expanded (EXP) VOR/ILS mode with an ILS frequency selected
+          correctAnswers:
             - text: Figure 5
           wrongAnswers:
             - text: Figure 2
             - text: Figure 3
             - text: Figure 6
+        - variables:
+            mode: full VOR/ILS mode with a VOR frequency selected
+          correctAnswers:
+            - text: Figure 1
+          wrongAnswers:
+            - text: Figure 2
+            - text: Figure 3
+            - text: Figure 4
+        - variables:
+            mode: plan mode
+          correctAnswers:
+            - text: Figure 2
+          wrongAnswers:
+            - text: Figure 3
+            - text: Figure 1
+            - text: Figure 4
+        - variables:
+            mode: map mode
+          correctAnswers:
+            - text: Figure 3
+          wrongAnswers:
+            - text: Figure 1
+            - text: Figure 2
+            - text: Figure 4
+        - variables:
+            mode: Expanded (EXP) VOR/ILS mode with a VOR frequency selected
+          correctAnswers:
+            - text: Figure 4
+          wrongAnswers:
+            - text: Figure 1
+            - text: Figure 5
+            - text: Figure 6
+        - variables:
+            mode: full VOR/ILS mode with an ILS frequency selected
+          correctAnswers:
+            - text: Figure 6
+          wrongAnswers:
+            - text: Figure 2
+            - text: Figure 3
+            - text: Figure 5
 - id: QOXES
   subjectId: "022"
   chapterId: "022.13"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QINLX
   externalQuestionIds:
     - ATPLQ-621423
   annexes:

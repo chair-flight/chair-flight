@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="728" viewBox="0 0 864 728" font-family="Arial, Helvetica, sans-serif" font-size="12.5" text-anchor="middle" fill="#000">
+  <title>Six EFIS navigation displays</title>
+  <rect width="864" height="728" fill="#fff"/>
+  <defs>
+    <rect id="bezel" x="13.2" y="6.3" width="262.1" height="308" rx="4.8" fill="none" stroke="#000" stroke-width="2"/>
+    <g id="readout">
+      <rect x="-18" y="-8" width="36" height="16" rx="2.1" fill="none" stroke="#000" stroke-width="1.25"/>
+      <path d="M-5 8H5L0 20.6Z"/>
+      <text x="29.7" y="4.7">M</text>
+    </g>
+    <g id="hdg">
+      <use href="#readout"/>
+      <text x="-37.1" y="4.55">HDG</text>
+    </g>
+    <g id="tick-pair" fill="none" stroke="#000">
+      <path d="M0 -93.3V-81.6" stroke-width=".92"/>
+      <path transform="rotate(5)" d="M0 -93.3V-83.8" stroke-width=".77"/>
+    </g>
+    <g id="sector">
+      <use href="#tick-pair"/>
+      <use href="#tick-pair" transform="rotate(10)"/>
+      <use href="#tick-pair" transform="rotate(20)"/>
+    </g>
+    <g id="rose-card" font-size="12.15" font-weight="bold">
+      <g><use href="#sector"/><text y="-70.65">21</text></g>
+      <g transform="rotate(30)"><use href="#sector"/><text y="-70.65">24</text></g>
+      <g transform="rotate(60)"><use href="#sector"/><text y="-70.65">27</text></g>
+      <g transform="rotate(90)"><use href="#sector"/><text y="-70.65">30</text></g>
+      <g transform="rotate(120)"><use href="#sector"/><text y="-70.65">33</text></g>
+      <g transform="rotate(150)"><use href="#sector"/><text y="-70.65">0</text></g>
+      <g transform="rotate(180)"><use href="#sector"/><text y="-70.65">03</text></g>
+      <g transform="rotate(210)"><use href="#sector"/><text y="-70.65">06</text></g>
+      <g transform="rotate(240)"><use href="#sector"/><text y="-70.65">09</text></g>
+      <g transform="rotate(270)"><use href="#sector"/><text y="-70.65">12</text></g>
+      <g transform="rotate(300)"><use href="#sector"/><text y="-70.65">15</text></g>
+      <g transform="rotate(330)"><use href="#sector"/><text y="-70.65">18</text></g>
+    </g>
+    <g id="full">
+      <g transform="translate(144.3 41.6)">
+        <use href="#hdg"/>
+        <text y="4.7">201</text>
+      </g>
+      <g fill="none" stroke="#000">
+        <circle cx="144.25" cy="160.3" r="98.3" stroke-width="1.2"/>
+        <circle cx="144.3" cy="160.4" r="93.3" stroke-width="1.2"/>
+        <circle cx="144.3" cy="160.4" r="50.3" stroke-width=".95"/>
+        <path d="M198.1 78.1L201.8 73.1L211 79.9L207.4 85.1" stroke-width=".95"/>
+        <path d="M150.9 103.5L149.1 119.5M139.5 202.9L137.5 218.4" stroke-width="1.8"/>
+        <path d="M138.9 133.6L148.1 125.1L155.2 135.5Z" stroke-width="1.2"/>
+        <path d="M132.1 157.3H156.7M144.3 151V169.7M139.1 165.3H149.5M162.9 136.8L156.7 190" stroke-width="2.15"/>
+      </g>
+      <path d="M198 78.2L202.2 73L203 81.6L211.5 79.7L207.2 85.3Z"/>
+      <circle cx="100.9" cy="155.4" r="2.15"/>
+      <circle cx="121.3" cy="158.2" r="2.15"/>
+      <circle cx="163.4" cy="163.3" r="2.15"/>
+      <circle cx="185.1" cy="166.3" r="2.15"/>
+    </g>
+    <g id="track-readout">
+      <use href="#readout"/>
+      <text x="-35.2" y="3.45">TRK</text>
+      <text y="4.9">073</text>
+    </g>
+    <g id="track">
+      <g fill="none" stroke="#000">
+        <path d="M13.3 86.16A242.71 242.71 0 0 1 275.4 79.42" stroke-width="1.45"/>
+        <path d="M19.2 82.3L29.9 99.7M55.9 62.9L64.8 81.9M96.3 50.3L101.2 70.7M138.8 44.6L139.6 64.5M148.8 44.2V66.3M181 46.5L178.4 66.8M222 55.1L215.6 75M261.4 71.4L251.4 89.4" stroke-width="1.5"/>
+        <path d="M13.5 111.2L16.3 114.2M37.1 72.7L43.4 83.9M76 56L80.7 69M117.8 46.2L119.5 59.4M159.7 44.6L159 57.7M201.6 49.9L197.8 63.4M242 62.5L236.9 75.5M275 90.2L271.3 95.1" stroke-width=".85"/>
+      </g>
+      <path d="M29.1 76.6L25.2 68.5L27.8 66.5L37.1 72L39.2 61.2L42.2 60.2L46.1 67.7ZM183.1 55.3L189.2 47.8L193.1 57Z"/>
+      <text transform="translate(32 61.4) rotate(-27)" font-size="12">045</text>
+      <text transform="translate(105.3 80.8) rotate(-15)">06</text>
+      <text transform="translate(211.8 85.25) rotate(19)">09</text>
+    </g>
+    <path id="waypoint" d="M0 -10L2 -2L10 0L2 2L0 10L-2 2L-10 0L-2 -2Z"/>
+    <g id="station" fill="none" stroke="#000" stroke-width=".6">
+      <path d="M-4.4 -1.6L-2.2 -4.7H2.2L4.4 -1.6L1.9 2.9H-1.9ZM-4.4 -1.6L-6.4 -3.2L-4.2 -6L-2.2 -4.7M2.2 -4.7L4.2 -6L6.4 -3.2L4.4 -1.6M-1.9 2.9V5.1H1.9V2.9"/>
+    </g>
+    <circle id="airport" r="3.7" stroke-width=".55" fill="white" stroke="#000"/>
+    <clipPath id="arc-window"><rect x="12" y="9" width="262" height="302"/></clipPath>
+    <g id="expanded">
+      <g transform="translate(142.8 21.1)">
+        <use href="#hdg"/>
+        <text y="4.7">280</text>
+      </g>
+      <g stroke="#000" fill="none">
+        <path d="M13.25 80.35A246 246 0 0 1 275.5 82.75" stroke-width="1.45"/>
+        <path d="M20 77.1L29.6 94.7M58.2 58.9L65.6 77.3M99.4 47.9L103.2 67.7M108.3 46.2L110.1 59.2M142.8 43.8V64.4M185.5 47.6L181.7 67.7M226.7 58.5L219.6 77.8M265.2 76.3L255.2 94.4" stroke-width="1.48"/>
+        <path d="M13.5 106.3L15.4 108.7M39 66.9L44.3 79.6M78.9 52.3L82.7 65.5M121.3 44.9L122.6 57.8M164.1 44.7L162.8 58.1M206.3 52L202.7 65M246.3 66.65L241.1 79.3" stroke-width=".85"/>
+      </g>
+      <g transform="translate(54.9 51.8) rotate(-19)">
+        <rect x="-18.1" y="-8" width="36.2" height="16" rx="2" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text y="4.6">260</text>
+      </g>
+      <text transform="translate(106.8 81.6) rotate(-11)" font-size="17">27</text>
+      <text transform="translate(214.6 91.25) rotate(19)" font-size="17">30</text>
+      <path d="M209.4 93.3L164.5 215" fill="none" stroke="#000" stroke-width="1.85"/>
+      <path d="M162.8 219.9L149.1 252.9M120.2 235.7L106.6 268.5M135 291.3L127.3 308.8" fill="none" stroke="#000" stroke-width="4.6"/>
+      <circle cx="102" cy="250.1" r="3.1"/>
+      <circle cx="124.8" cy="256.6" r="3.1"/>
+      <circle cx="167.4" cy="269.4" r="3.1"/>
+      <circle cx="190" cy="275.3" r="3.1"/>
+      <path d="M39.4 221.6L25.2 256.5" stroke="#000" stroke-width="2"/>
+      <path d="M21 252.1L31.3 256.2L22.1 264.1Z"/>
+      <text x="45.9" y="253.9" font-size="13">30</text>
+    </g>
+  </defs>
+  <g id="figure-1">
+    <use href="#bezel"/>
+    <use href="#full"/>
+    <use href="#rose-card" transform="translate(144.3 160.4) rotate(6.4)"/>
+    <text x="22.45" y="28.2" font-size="11.9" font-weight="bold" text-anchor="start">DME 21.0 NM</text>
+    <path d="M41.1 221.6L28 254.8" stroke="#000" stroke-width="1.4"/>
+    <path d="M22.8 250.7L33.8 255L24 262.7Z"/>
+    <text x="47.2" y="253.9" font-size="13">30</text>
+    <text x="72" y="298.6">VOR</text>
+    <text x="212.5" y="298.5" font-size="12.9">114.75</text>
+  </g>
+  <g id="figure-2" transform="translate(288 0)">
+    <use href="#bezel" x=".35"/>
+    <use href="#track-readout" x="150.2" y="22"/>
+    <use href="#track" x=".47"/>
+    <text x="52.1" y="35.6" font-weight="bold">120</text>
+    <text x="243.5" y="35.6" font-weight="bold">1642.5</text>
+    <g fill="none" stroke="#000" stroke-width=".76">
+      <path d="M45 237.1L69.7 192M76.5 182.3L125.6 143M139.2 140.1L239 155.7"/>
+      <path d="M224.5 252.7H264.4M244.7 223V286.5"/>
+      <circle cx="244.7" cy="252.7" r="7.2"/>
+      <path d="M193.2 280.5L198.3 271.5L203.5 280.5Z"/>
+    </g>
+    <path d="M241.5 225.4L244.7 219.7L247.9 225.4Z"/>
+    <use href="#waypoint" x="41.4" y="243.4"/>
+    <use href="#waypoint" x="73.7" y="186.2"/>
+    <use href="#waypoint" x="129.6" y="137.3"/>
+    <use href="#waypoint" x="251" y="157.8"/>
+    <use href="#station" x="54.4" y="127.7"/>
+    <use href="#station" x="177.5" y="106.6"/>
+    <use href="#station" x="84" y="249.8"/>
+    <use href="#airport" x="29" y="198.1"/>
+    <use href="#airport" x="161.6" y="202.7"/>
+    <use href="#airport" x="177.3" y="214.1"/>
+    <g font-size="9" letter-spacing="-.15" text-anchor="start">
+      <text x="59.8" y="135">HSM</text>
+      <text x="183.5" y="115.2">QTX</text>
+      <text x="104.4" y="127.5">TBX</text>
+      <text x="230.8" y="146.8">YTB</text>
+      <text x="42.7" y="179.5">UOC</text>
+      <text x="35.6" y="200.2">KABC</text>
+      <text x="168.2" y="204.8">KEFJ</text>
+      <text x="184.2" y="216.5">KLKN</text>
+      <text x="18.2" y="231.3">FGL</text>
+      <text x="86.8" y="258">OLV</text>
+      <text x="197.1" y="289.8">EDI</text>
+    </g>
+  </g>
+  <g id="figure-3" transform="translate(576 0)">
+    <use href="#bezel" y="-.1"/>
+    <use href="#track-readout" x="148.8" y="22"/>
+    <use href="#track"/>
+    <text x="50.3" y="35.2" font-weight="bold">10.0</text>
+    <text x="239.8" y="35.2" font-weight="bold">1501.6</text>
+    <g stroke="#000" fill="none">
+      <path d="M149.6 85V244.5" stroke-width="1.45" stroke-dasharray="13 12.2"/>
+      <path d="M141.6 77.8L151.5 114.8L157 135.2L162.1 203.3L155 244.3" stroke-width="1.35"/>
+      <path d="M47.6 91.4L146.7 250.5" stroke-linecap="round" stroke-width="2.45" stroke-dasharray=".1 14.25"/>
+      <path d="M95.1 181.4C124.7 161.9 171.2 159.5 198.3 181.4" stroke-width="1.5"/>
+      <path d="M142.3 152.9H157.7" stroke-width=".9"/>
+      <path d="M207.7 90Q201.1 117.6 199.4 150.4" stroke-dasharray="4.3 3.9" stroke-width=".56"/>
+      <path d="M142.3 270.2L149.7 248.2L157 270.2ZM149.5 280.8V295.3" stroke-width="1.2"/>
+      <path d="M52.1 230.2L25.9 263.6L26.8 255.9M25.9 263.6L33.4 260.8" stroke-width="1.15"/>
+      <path d="M211.6 230.6L215.6 223.4L219.8 230.6Z" stroke-width=".8"/>
+      <path d="M244.2 201.7H253.7V267.7H245.2M245.4 234.5H253.7M256.1 219.2L261.6 216.2L267 219.2L261.6 222.1Z" stroke-width="1"/>
+    </g>
+    <use href="#waypoint" x="141.5" y="77.8"/>
+    <use href="#waypoint" x="151.8" y="114.9"/>
+    <use href="#waypoint" x="156.5" y="135.2"/>
+    <use href="#waypoint" x="162.4" y="203.2"/>
+    <use href="#waypoint" x="154.7" y="244.2"/>
+    <use href="#station" x="34.7" y="130.2"/>
+    <use href="#station" x="29.5" y="166.5"/>
+    <use href="#station" x="197.7" y="159.5"/>
+    <use href="#station" x="66.3" y="246.8"/>
+    <use href="#airport" x="108.2" y="91.1"/>
+    <use href="#airport" x="147.1" y="85.1"/>
+    <use href="#airport" x="165.4" y="81.5"/>
+    <use href="#airport" x="84.7" y="123.3"/>
+    <use href="#airport" x="172.9" y="194"/>
+    <use href="#airport" x="96" y="255.4"/>
+    <g font-size="9" letter-spacing="-.15" text-anchor="start">
+      <text x="147.5" y="75.5">GHT</text>
+      <text x="172.2" y="84.9">KNTR</text>
+      <text x="115.1" y="94.9">KLKN</text>
+      <text x="153.8" y="94.9">KEFJ</text>
+      <text x="160.5" y="110.9">AST</text>
+      <text x="159.9" y="131">GVS</text>
+      <text x="91.7" y="126.7">KLMI</text>
+      <text x="38.4" y="138.8">TBX</text>
+      <text x="33.6" y="173.4">OLV</text>
+      <text x="129.6" y="155.6">80</text>
+      <text x="164.9" y="161.6">QTX</text>
+      <text x="174.5" y="168.8" font-size="5.4">11000</text>
+      <text x="199.8" y="169.9">HSM</text>
+      <text x="180.4" y="197.4">KABC</text>
+      <text x="169.1" y="213">YTB</text>
+      <text x="160.5" y="240.7">EDI</text>
+      <text x="71.5" y="254.7">FGL</text>
+      <text x="103" y="259.2">KLMI</text>
+      <text x="210.5" y="241">BDC</text>
+      <text x="27.6" y="274.8">20</text>
+    </g>
+    <text transform="translate(215 106) rotate(-82)" font-size="8">079</text>
+    <path d="M157.1 276.7L162.5 273.8L168.1 276.7L162.5 279.7Z"/>
+    <circle cx="106" cy="288.3" r="2.35"/>
+    <circle cx="128.8" cy="288.3" r="2.35"/>
+    <circle cx="170.6" cy="288.3" r="2.35"/>
+    <circle cx="193.4" cy="288.3" r="2.35"/>
+    <text x="231.2" y="293.4" font-size="12.4">110.9</text>
+  </g>
+  <g id="figure-4" transform="translate(0 364)">
+    <use href="#bezel" x=".35" y="-.1"/>
+    <use href="#expanded"/>
+    <text x="19.1" y="32.1" font-size="11" font-weight="bold" text-anchor="start">DME 30.0 NM</text>
+    <path d="M113 85.2L139.1 266M112.4 120.8L122.5 118.5M120.2 171.8L130 169.9M126.9 227.6L137 225.5" fill="none" stroke="#000" stroke-width="1.8"/>
+    <path d="M66.7 80.8L134.1 252.3" fill="none" stroke="#000" stroke-width="3.15" stroke-linecap="round" stroke-dasharray=".1 18.27"/>
+    <text transform="translate(97.9 161.6) rotate(-23)" font-size="10">20</text>
+    <text transform="translate(180.5 250.5) rotate(22)">TO</text>
+    <path d="M128.9 287.8L142.8 254.8L156.6 287.8Z" stroke="#000" stroke-width="1.4" fill="white"/>
+    <text x="70.6" y="301.1">VOR</text>
+    <text x="210.7" y="301.1" font-size="12.9">114.75</text>
+  </g>
+  <g id="figure-5" transform="translate(288 364)">
+    <use href="#bezel"/>
+    <use href="#expanded" x="1.3" clip-path="url(#arc-window)"/>
+    <text x="19.4" y="32.1" font-size="11" font-weight="bold" text-anchor="start">DME 16.5 NM</text>
+    <path d="M116.3 84.9L142.9 262M116.9 120.4L126.9 118.3M124.8 171.5L134.4 169.6M133 226.9L143.3 224.6" fill="none" stroke="#000" stroke-width="1.8"/>
+    <path d="M67.9 80.7L138.1 251.5" fill="none" stroke="#000" stroke-width="3.15" stroke-linecap="round" stroke-dasharray=".1 18.27"/>
+    <text transform="translate(100.9 161.1) rotate(-23)" font-size="10">20</text>
+    <path d="M128.4 285.9L145.9 255.2L155.7 289.4Z" stroke="#000" stroke-width="1.4" fill="white"/>
+    <circle cx="246.5" cy="145.5" r="3.1"/>
+    <circle cx="246.5" cy="176.9" r="3.1"/>
+    <circle cx="246.5" cy="232.9" r="3.1"/>
+    <circle cx="246.5" cy="261.4" r="3.1"/>
+    <path d="M231 180.4V192.4L246.4 186.4Z"/>
+    <path d="M233 205L259.9 204.7" stroke="#000" stroke-width="3.25"/>
+    <text x="68.5" y="298.6">ILS</text>
+    <text x="208.5" y="298.6" font-size="12.9">110.9</text>
+  </g>
+  <g id="figure-6" transform="translate(576 364)">
+    <use href="#bezel" x=".35"/>
+    <use href="#full" x=".35"/>
+    <use href="#rose-card" transform="translate(144.65 160.4) rotate(6.7)"/>
+    <text x="23.0" y="28.2" font-size="11.8" font-weight="bold" text-anchor="start">DME 8.0 NM</text>
+    <path d="M47.7 224.9L27.8 255.1" stroke="#000" stroke-width="1.4"/>
+    <path d="M24.2 249.6L33.8 256.7L23.1 261.7Z"/>
+    <text x="47.7" y="253.9" font-size="13">20</text>
+    <circle cx="262.4" cy="118.6" r="2.25"/>
+    <circle cx="262.4" cy="141.3" r="2.25"/>
+    <circle cx="262.4" cy="181.8" r="2.25"/>
+    <circle cx="262.4" cy="202.6" r="2.25"/>
+    <path d="M248.1 137.1V145.6L258.1 141.3Z"/>
+    <path d="M252.1 161.7L272.2 161.5" stroke="#000" stroke-width="2.4"/>
+    <text x="68.9" y="298.6">ILS</text>
+    <text x="209" y="298.6" font-size="12.9">110.9</text>
+  </g>
+</svg>
