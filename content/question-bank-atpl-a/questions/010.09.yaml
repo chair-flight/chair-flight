@@ -865,52 +865,220 @@
             - text: At a place where it is visible from the meteorological station.
             - text: At a place where it is visible from the terminal area.
             - text: At a place where it is visible from the control tower.
-- id: QAKBD
+- id: QNXRZ
   subjectId: "010"
   chapterId: "010.09"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-104457
+    - AVEXAM-63448
+    - ATPLQ-104748
+    - AVEXAM-29471
+    - BGS-100418
+    - ATPLQ-105533
+    - AVEXAM-44664
+    - BGS-100416
+    - ATPLQ-102991
+    - BGS-100417
+    - AIR-236146
     - ATPLQ-106223
-  annexes: []
-  learningObjectiveIds:
-    - 010.09.04.01.02
-  templates:
-    - type: simple
-      question: What shape and colour typically signify the Landing Direction indicator when displaying the runway direction?
-      explanation: |-
-        ### CS ADR-DSN.K.495, Landing direction indicator
-
-        > (b) (1) The landing direction indicator should be in the form of a ‘**T**’. […] (3) The colour of the landing ‘T’ should be either **white or orange** […] (4) Where used at night, the landing ‘T’ should either be illuminated or outlined by white lights.
-      presets:
-        - correctAnswers:
-            - text: In the shape of a T and be White or Orange and surrounded by white lights when used at night.
-          wrongAnswers:
-            - text: In the shape of a T and be White or red and surrounded by green lights at night.
-            - text: In the shape of a T and be Red or Orange surrounded by white lights at night.
-            - text: In the shape of a T and be White or Yellow surrounded by white lights at night.
-- id: QQBGJ
-  subjectId: "010"
-  chapterId: "010.09"
-  relatedQuestionIds: []
-  externalQuestionIds:
     - ATPLQ-102429
     - BGS-101202
-  annexes: []
+  annexes:
+    - id: ANQJB
+      annexId: sign-aerodrome-markers
+    - id: AGTMV
+      annexId: sign-aerodrome-markers
+      viewport: [118, 6, 124, 124]
+    - id: AZXNB
+      annexId: sign-aerodrome-markers
+      viewport: [478, 6, 124, 124]
+    - id: AVDJH
+      annexId: sign-aerodrome-markers
+      viewport: [838, 6, 124, 124]
+    - id: AYJKX
+      annexId: sign-aerodrome-markers
+      viewport: [412, 542, 256, 116]
+    - id: AQKNC
+      annexId: sign-aerodrome-markers
+      viewport: [732, 542, 336, 116]
+    - id: AQXJW
+      annexId: sign-aerodrome-markers
+      viewport: [838, 272, 124, 124]
+    - id: AXFRM
+      annexId: sign-aerodrome-markers
+      viewport: [118, 272, 124, 124]
+    - id: AZDHV
+      annexId: sign-aerodrome-markers
+      viewport: [478, 272, 124, 124]
+    - id: AVQNK
+      annexId: sign-aerodrome-markers
+      viewport: [118, 538, 124, 124]
   learningObjectiveIds:
     - 010.09.04.01.02
+    - 010.09.04.01.05
+    - 010.09.04.04.09
+    - 010.09.04.04.11
   templates:
+    - type: simple
+      question: |-
+        What does the following {{type}} indicate?
+
+        ![](annex:{{symbol}}:{{size}})
+      explanation: |-
+        ![](annex:ANQJB:lg:centered:expandable)
+
+        Sources: ICAO Annex 2, Appendix 1, 4.2.1–4.2.3, 4.2.5.1, 4.2.6 and 4.2.8, and ICAO Annex 14, Volume I, 5.4.2.14 and 5.4.3.30.
+      presets:
+        - variables:
+            type: sign
+            symbol: AQKNC
+            size: md
+          correctAnswers:
+            - text: The joint CAT II/III holding position for runway 11
+          wrongAnswers:
+            - text: The point where aircraft have vacated runway 11
+            - text: The road-holding position for vehicles approaching runway 11
+            - text: The start of the CAT II/III touchdown zone on runway 11
+        - variables:
+            type: ground signal
+            symbol: AGTMV
+            size: sm
+          correctAnswers:
+            - text: Aircraft must land, take off and taxi only on runways and taxiways.
+          wrongAnswers:
+            - text: Aircraft must land and take off on runways but may taxi elsewhere.
+            - text: Aircraft may land on grass but must take off on runways.
+            - text: Aircraft must taxi on taxiways but may land and take off on grass.
+        - variables:
+            type: ground signal
+            symbol: AZXNB
+            size: sm
+          correctAnswers:
+            - text: Aircraft must land and take off on runways but may taxi elsewhere.
+          wrongAnswers:
+            - text: Aircraft must land, take off and taxi only on runways and taxiways.
+            - text: Aircraft may take off on grass but must land on runways.
+            - text: Aircraft must taxi on taxiways but may land and take off on grass.
+        - variables:
+            type: ground signal
+            symbol: AVDJH
+            size: sm
+          correctAnswers:
+            - text: Glider flights are in progress.
+          wrongAnswers:
+            - text: Landings at the aerodrome are prohibited.
+            - text: Two intersecting runways are closed.
+            - text: Aircraft must make right-hand turns in the circuit.
+        - variables:
+            type: sign
+            symbol: AYJKX
+            size: md
+          correctAnswers:
+            - text: The route to runway 11 is to the right.
+          wrongAnswers:
+            - text: The aircraft is on runway 11 and must exit to the right.
+            - text: Right-hand circuits are in use for runway 11.
+            - text: The holding position for runway 11 is on the right.
+        - variables:
+            type: ground signal
+            symbol: AQXJW
+            size: sm
+          correctAnswers:
+            - text: Make right turns before landing and after take-off.
+          wrongAnswers:
+            - text: Turn right to vacate the runway after landing.
+            - text: Turn right when backtracking on the runway.
+            - text: Make right turns after take-off and left turns before landing.
+        - variables:
+            type: ground signal
+            symbol: AXFRM
+            size: sm
+          correctAnswers:
+            - text: Special precautions are required on approach or landing.
+          wrongAnswers:
+            - text: Landings are prohibited for an extended period.
+            - text: Aircraft must land on the grass beside the runway.
+            - text: Only gliders may land at the aerodrome.
+        - variables:
+            type: ground signal
+            symbol: AZDHV
+            size: sm
+          correctAnswers:
+            - text: Landings are prohibited and the restriction is likely to be prolonged.
+          wrongAnswers:
+            - text: Landings are permitted if special precautions are taken.
+            - text: The taxiway nearest the signal area is closed.
+            - text: Take-offs are prohibited but landings are permitted.
+        - variables:
+            type: ground signal
+            symbol: AVQNK
+            size: sm
+          correctAnswers:
+            - text: Land and take off parallel to the shaft towards the crossbar.
+          wrongAnswers:
+            - text: Land and take off parallel to the shaft away from the crossbar.
+            - text: Land towards the crossbar and take off in the opposite direction.
+            - text: Land and take off parallel to the crossbar from left to right.
+    - type: simple
+      question: What does a horizontal white dumb-bell with a black bar across each end mean in an aerodrome signal area?
+      explanation: |-
+        The **black bars** mean that only landing and take-off are restricted to runways. Without the bars, taxiing must also be confined to runways and taxiways.
+
+        ![](annex:ANQJB:lg:centered:expandable)
+
+        Source: ICAO Annex 2, Appendix 1, 4.2.
+      presets:
+        - correctAnswers:
+            - text: Aircraft must land and take off on runways, but other manoeuvres need not be confined to runways and taxiways.
+          wrongAnswers:
+            - text: Glider flights are in progress on a parallel runway.
+            - text: A parallel runway system is in use.
+            - text: Aircraft must land, take off and taxi only on runways and taxiways.
+    - type: simple
+      question: What does a double white cross displayed horizontally in the signal area indicate?
+      explanation: |-
+        The double white cross indicates that **glider flights are in progress**. A yellow cross on a red square indicates that landings are prohibited.
+
+        ![](annex:ANQJB:lg:centered:expandable)
+
+        Source: ICAO Annex 2, Appendix 1, 4.2.
+      presets:
+        - correctAnswers:
+            - text: Glider flights are in progress at the aerodrome.
+          wrongAnswers:
+            - text: Special precautions are required on approach or landing.
+            - text: The taxiway nearest the signal area is closed.
+            - text: The area is unfit for aircraft movement.
+    - type: simple
+      question: Which description of the landing direction indicator is correct?
+      explanation: |-
+        The landing **T** is white or orange. At night, it is illuminated or outlined with white lights.
+
+        ![](annex:ANQJB:lg:centered:expandable)
+
+        Source: ICAO Annex 2, Appendix 1, 4.2.
+      presets:
+        - correctAnswers:
+            - text: A white or orange T, illuminated or outlined with white lights at night
+          wrongAnswers:
+            - text: A white or red T, outlined with green lights at night
+            - text: A red or orange T, outlined with white lights at night
+            - text: A white or yellow T, outlined with white lights at night
     - type: simple
       question: What is the shape of the ground symbol that indicates landing direction?
       explanation: |-
-        ### CS ADR-DSN.K.495, Landing direction indicator
+        The landing **T** is white or orange. At night, it is illuminated or outlined with white lights.
 
-        > (b) (1) The landing direction indicator should be in the form of a ‘**T**’. […] (3) The colour of the landing ‘T’ should be either **white or orange** […] (4) Where used at night, the landing ‘T’ should either be illuminated or outlined by white lights.
+        ![](annex:ANQJB:lg:centered:expandable)
+
+        Source: ICAO Annex 2, Appendix 1, 4.2.
       presets:
         - correctAnswers:
             - text: T
           wrongAnswers:
             - text: V
-            - text: ->
+            - text: Arrow
             - text: L
 - id: QFMAZ
   subjectId: "010"
@@ -937,58 +1105,6 @@
             - text: Red, white and blue
             - text: White, blue and green
             - text: Blue, green and red
-- id: QBSJW
-  subjectId: "010"
-  chapterId: "010.09"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-104748
-    - AVEXAM-29471
-    - BGS-100418
-  annexes: []
-  learningObjectiveIds:
-    - 010.09.04.01.05
-  templates:
-    - type: simple
-      question: Visual ground signals – A horizontal white dumb-bell with a black bar placed perpendicular to the shaft across each circular portion placed in the signal area indicates that..
-      explanation: |-
-        ### SERA, Appendix 1, Signals, 3.2.3 Use of runways and taxiways
-
-        > 3.2.3.2. The same horizontal white dumb-bell […] but with a **black bar placed perpendicular to the shaft across each circular portion** of the dumb-bell […] when displayed in a signal area indicates that aircraft are required to **land and take off on runways only**, but other manoeuvres need not be confined to runways and taxiways.
-
-        Without the black bars, the white dumb-bell means that aircraft must land, take off and taxi on runways and taxiways only.
-      presets:
-        - correctAnswers:
-            - text: aircraft are required to land and take off on runways only, but other manoeuvres need not be confined to runways or taxiways.
-          wrongAnswers:
-            - text: the aerodrome is being used by gliders and glider flights are being performed on a parallel runway.
-            - text: a parallel runway system is used at this aerodrome.
-            - text: aircraft are required to land, take off and taxi on runways and taxiways only.
-- id: QCXJF
-  subjectId: "010"
-  chapterId: "010.09"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-105533
-    - AVEXAM-44664
-    - BGS-100416
-  annexes: []
-  learningObjectiveIds:
-    - 010.09.04.01.05
-  templates:
-    - type: simple
-      question: A double white cross displayed horizontally in the signal area indicates that..
-      explanation: |-
-        ### SERA, Appendix 1, Signals, 3.2.8
-
-        > 3.2.8.1. A double white cross displayed horizontally in the signal area indicates that the aerodrome is being used by **sailplanes** and that sailplane flights are being performed.
-      presets:
-        - correctAnswers:
-            - text: the aerodrome is being used by gliders and that glider flights are being performed.
-          wrongAnswers:
-            - text: special precautions are needed for landing on the runway in use.
-            - text: special precautions must be observed due to the condition of this taxiway.
-            - text: this area is unfit for the movement of aircraft.
 - id: QLLJA
   subjectId: "010"
   chapterId: "010.09"
@@ -1877,32 +1993,6 @@
             - text: taxiway location sign.
             - text: No entry sign.
             - text: ILS warning sign.
-- id: QNXRZ
-  subjectId: "010"
-  chapterId: "010.09"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-104457
-    - AVEXAM-63448
-  annexes:
-    - id: AQNFZ
-      annexId: sign-aerodrome-markers
-  learningObjectiveIds:
-    - 010.09.04.04.09
-  templates:
-    - type: simple
-      question: |-
-        The symbol number 5 in the figure is:
-
-        ![](annex:AQNFZ:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: a holding position sign for aircraft.
-          wrongAnswers:
-            - text: a stand sign.
-            - text: a runway vacated sign.
-            - text: a road-holding position sign.
 - id: QQBPP
   subjectId: "010"
   chapterId: "010.09"
