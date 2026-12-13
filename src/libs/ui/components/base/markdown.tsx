@@ -47,6 +47,7 @@ const renderNode = (
 
   if (node.tag === "img") {
     // `annex:<id>`, optionally followed by modifiers: `annex:<id>:lg:editable`.
+    // Only `expandable` and `editable` annexes can be opened.
     const [, annexId, ...modifiers] = (node.props?.src ?? "").split(":");
     const annex = annexes.find((annex) => annex.id === annexId);
     if (!annex) return <span key={key}>[annex]</span>;
@@ -74,7 +75,10 @@ const renderNode = (
       />
     );
 
-    if (!onAnnexClick) {
+    const editable = modifiers.includes("editable");
+    const expandable = editable || modifiers.includes("expandable");
+
+    if (!onAnnexClick || !expandable) {
       return (
         <span key={key} className={wrapperClassName}>
           {image}
@@ -87,7 +91,7 @@ const renderNode = (
         type="button"
         aria-label="Open annex"
         className={cn("cursor-zoom-in", wrapperClassName)}
-        onClick={() => onAnnexClick(annex, modifiers.includes("editable"))}
+        onClick={() => onAnnexClick(annex, editable)}
       >
         {image}
       </button>

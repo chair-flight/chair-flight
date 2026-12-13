@@ -82,6 +82,10 @@ const IMAGES = `
 
 ![Large annex](annex:AUQBH:lg)
 
+![Expandable annex](annex:AUQBH:expandable) ![Editable annex](annex:AUQBH:editable)
+
+![Expandable medium annex](annex:AUQBH:md:expandable)
+
 ![Missing annex](annex:missing)
 `;
 
