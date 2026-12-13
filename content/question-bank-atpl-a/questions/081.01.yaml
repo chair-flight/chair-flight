@@ -3694,9 +3694,22 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-813505
+    - ATPLQ-815065
+    - ATPLQ-818608
+    - BGS-812627
   annexes:
     - id: AROGC
       annexId: graph-drag-numbered-lines
+      annotations:
+        - { type: text, x: 316, y: 95, text: "Line 1", size: 16, anchor: middle, rotation: 60, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 265, y: 257, text: "Line 2", size: 16, anchor: middle, rotation: 51, weight: bold, color: "#1e2328" }
+        - { type: text, x: 270, y: 354, text: "Line 3", size: 16, anchor: middle, rotation: -9, weight: bold, color: "#1e2328" }
+    - id: AQPZM
+      annexId: graph-drag-numbered-lines
+      annotations:
+        - { type: text, x: 316, y: 95, text: "Total drag", size: 16, anchor: middle, rotation: 60, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 265, y: 257, text: "Parasite drag", size: 16, anchor: middle, rotation: 51, weight: bold, color: "#1e2328" }
+        - { type: text, x: 270, y: 354, text: "Induced drag", size: 16, anchor: middle, rotation: -9, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
     - 081.01.05.05.01
   templates:
@@ -3704,15 +3717,40 @@
       question: |-
         Refer to figure.
 
-        What does line 3 represent?
+        What does line {{line}} represent?
 
         ![](annex:AROGC:md)
-      explanation: ""
+      explanation: |-
+        Read the graph from left to right as airspeed increases in steady, level flight. Assume the same weight and configuration throughout.
+
+        ![](annex:AQPZM:md:centered)
+
+        - **Line 1 — Total drag.** The blue curve is the sum of lines 2 and 3. It falls at first as induced drag decreases, then rises as parasite drag takes over.
+        - **Line 2 — Parasite drag.** The solid black curve rises because dynamic pressure increases with the square of airspeed.
+        - **Line 3 — Induced drag.** The dashed curve falls because you need a lower angle of attack to produce the same lift at a higher airspeed. This reduces downwash and induced drag.
       presets:
-        - correctAnswers:
+        - variables:
+            line: "3"
+          correctAnswers:
             - text: Induced drag
           wrongAnswers:
             - text: Parasite drag
+            - text: Profile drag
+            - text: Total drag
+        - variables:
+            line: "1"
+          correctAnswers:
+            - text: Total drag
+          wrongAnswers:
+            - text: Induced drag
+            - text: Parasite drag
+            - text: Profile drag
+        - variables:
+            line: "2"
+          correctAnswers:
+            - text: Parasite drag
+          wrongAnswers:
+            - text: Induced drag
             - text: Profile drag
             - text: Total drag
 - id: QIZZA
