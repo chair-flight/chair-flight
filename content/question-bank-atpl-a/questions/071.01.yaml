@@ -4166,9 +4166,12 @@
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds:
-    - QYVAP
+    - QQSRK
+    - QQVCC
   externalQuestionIds:
+    - ATPLQ-716860
     - ATPLQ-717467
+    - AVEXAM-79318
     - BGS-712166
   annexes: []
   learningObjectiveIds:
@@ -4180,7 +4183,21 @@
         However, the aeroplane Operator notices that the aeroplane does NOT contain a first-aid kit.
 
         What must the Operator do?
-      explanation: ""
+      explanation: |-
+        ### Regulation (EU) No 965/2012, CAT.IDE.A.220(a), Table 1
+
+        > Aeroplanes shall be equipped with **first-aid kits**, in accordance with Table 1.
+        >
+        > | Number of passenger seats installed | Number of first-aid kits required |
+        > | --- | --- |
+        > | 0–100 | 1 |
+        > | 101–200 | 2 |
+        > | 201–300 | 3 |
+        > | 301–400 | 4 |
+        > | 401–500 | 5 |
+        > | 501 or more | 6 |
+
+        Even a 19-seat aeroplane needs **one kit**. The rule counts installed passenger seats. Neither a short flight nor an empty seat reduces the requirement. Replace the missing kit before departure.
       presets:
         - correctAnswers:
             - text: Install an appropriate first-aid kit or cancel the flight, as at least one kit is required for an aeroplane of this size.
@@ -4188,28 +4205,107 @@
             - text: Proceed with the flight as normal if the aeroplane is carrying 50 % or less of its total passenger capacity.
             - text: Proceed with the flight as normal, as there are NO formal requirements for first-aid kits in aeroplanes of this size.
             - text: Leave the decision as to whether to proceed with the flight or NOT to the Commander.
-- id: QYVAP
+- id: QQSRK
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds:
     - QAOCS
-  externalQuestionIds:
-    - ATPLQ-716860
-    - AVEXAM-79318
+    - QQVCC
+  externalQuestionIds: []
   annexes: []
   learningObjectiveIds:
     - 071.01.02.06.19
   templates:
     - type: simple
-      question: An operator with an aircraft with an MOPSC of 19 notices the first aid kit is missing. Which of the following applies?
-      explanation: ""
+      question: |-
+        You are preparing for a commercial air transport flight with {{passengers}} passengers. Your {{aircraft}} has {{seats}} passenger seats installed.
+
+        What is the minimum number of first-aid kits required on board?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, CAT.IDE.A.220(a), Table 1
+
+        > Aeroplanes shall be equipped with **first-aid kits**, in accordance with Table 1.
+        >
+        > | Number of passenger seats installed | Number of first-aid kits required |
+        > | --- | --- |
+        > | 0–100 | 1 |
+        > | 101–200 | 2 |
+        > | 201–300 | 3 |
+        > | 301–400 | 4 |
+        > | 401–500 | 5 |
+        > | 501 or more | 6 |
+
+        Passenger count does not matter. The requirement is based on the **number of seats**.
+      presets:
+        - variables:
+            aircraft: Boeing 737-800
+            passengers: "86"
+            seats: "187"
+          correctAnswers:
+            - text: 2 kits
+          wrongAnswers:
+            - text: 1 kit
+            - text: 3 kits
+            - text: 4 kits
+        - variables:
+            aircraft: Boeing 737-800
+            passengers: "174"
+            seats: "187"
+          correctAnswers:
+            - text: 2 kits
+          wrongAnswers:
+            - text: 1 kit
+            - text: 3 kits
+            - text: 4 kits
+        - variables:
+            aircraft: Airbus A380-800
+            passengers: "485"
+            seats: "517"
+          correctAnswers:
+            - text: 6 kits
+          wrongAnswers:
+            - text: 4 kits
+            - text: 5 kits
+            - text: 7 kits
+        - variables:
+            aircraft: Airbus A330-300
+            passengers: "174"
+            seats: "282"
+          correctAnswers:
+            - text: 3 kits
+          wrongAnswers:
+            - text: 1 kit
+            - text: 2 kits
+            - text: 4 kits
+- id: QQVCC
+  subjectId: "070"
+  chapterId: "071.01"
+  relatedQuestionIds:
+    - QAOCS
+    - QQSRK
+  externalQuestionIds:
+    - ATPLQ-709704
+  annexes: []
+  learningObjectiveIds:
+    - 071.01.02.06.19
+  templates:
+    - type: simple
+      question: First-aid kits on an aircraft shall be…
+      explanation: |-
+        ### Regulation (EU) No 965/2012, CAT.IDE.A.220(b)
+
+        > First-aid kits shall be:
+        >
+        > (1) **readily accessible for use**; and
+        >
+        > (2) kept up to date.
       presets:
         - correctAnswers:
-            - text: The operator must replace the first aid kit before any further flights can be carried out.
+            - text: readily accessible to the cabin crew.
           wrongAnswers:
-            - text: The flight can go ahead as long as there are no babies and elderly passengers onboard.
-            - text: The aircraft is allowed to operate one flight before the first-aid kit has to be added.
-            - text: The flight can go ahead since a first aid kit is not required for this aircraft.
+            - text: stocked with drugs that can only be administered by qualified doctors.
+            - text: painted red or yellow for ease of identification.
+            - text: kept away from passengers in the cockpit and rear galley areas.
 - id: QKLWM
   subjectId: "070"
   chapterId: "071.01"
