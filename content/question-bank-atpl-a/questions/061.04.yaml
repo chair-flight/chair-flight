@@ -4767,44 +4767,151 @@
   annexes:
     - id: ACOXY
       annexId: symbol-chart-set
+    - id: ATHOH
+      annexId: symbol-chart-set
+      viewport: [488, 7, 104, 104]
+    - id: ASJPI
+      annexId: symbol-chart-set
+      viewport: [488, 197, 104, 104]
+    - id: AOFEB
+      annexId: symbol-chart-set
+      viewport: [488, 387, 104, 104]
+    - id: AUUUW
+      annexId: symbol-chart-set
+      viewport: [488, 577, 104, 104]
+    - id: AWSVA
+      annexId: symbol-chart-set
+      viewport: [128, 7, 104, 104]
+    - id: AKTTV
+      annexId: symbol-chart-set
+      viewport: [128, 197, 104, 104]
+    - id: AQVYV
+      annexId: symbol-chart-set
+      viewport: [128, 387, 104, 104]
+    - id: AAGUY
+      annexId: symbol-chart-set
+      viewport: [128, 577, 104, 104]
+    - id: AEMFR
+      annexId: symbol-chart-set
+      viewport: [848, 7, 104, 104]
+    - id: AFNEV
+      annexId: symbol-chart-set
+      viewport: [848, 197, 104, 104]
+    - id: ALMBJ
+      annexId: symbol-chart-set
+      viewport: [848, 387, 104, 104]
+    - id: AEPAU
+      annexId: symbol-chart-set
+      viewport: [848, 577, 104, 104]
   learningObjectiveIds:
     - 061.04.03.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figure.   
-        According to ICAO Annex 4, what does symbol 5 represent?
+        According to ICAO Annex 4, what does the following symbol represent?
 
-        ![](annex:ACOXY:md)
-      explanation: ""
+        ![](annex:{{symbol}}:sm)
+      explanation: |-
+        ![](annex:ACOXY:lg:centered:expandable)
+
+        Source: ICAO Annex 4, Chapter 2, 2.4.1 and Appendix 2, symbols 91, 121, 125, 151–153 and 162.
       presets:
-        - correctAnswers:
+        - variables:
+            symbol: ATHOH
+          correctAnswers:
             - text: VOR check-point
           wrongAnswers:
-            - text: Aerodrome Reference Point (ARP)
-            - text: Compulsory RP
+            - text: Aerodrome reference point (ARP)
+            - text: Compulsory reporting point
             - text: Fly-by waypoint
-    - type: simple
-      question: |-
-        Refer to figure. 
-         
-        According to ICAO Annex 4, which symbol represents a VOR check-point?
-
-        ![](annex:ACOXY:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: "5"
+        - variables:
+            symbol: ASJPI
+          correctAnswers:
+            - text: Runway visual range (RVR) observation site
           wrongAnswers:
-            - text: "6"
-            - text: "7"
-            - text: "8"
-        - correctAnswers:
-            - text: Symbol 5
+            - text: Landing direction indicator
+            - text: Wind direction indicator
+            - text: VOR check-point
+        - variables:
+            symbol: AOFEB
+          correctAnswers:
+            - text: Aerodrome reference point (ARP)
           wrongAnswers:
-            - text: Symbol 6
-            - text: Symbol 7
-            - text: Symbol 8
+            - text: VOR check-point
+            - text: Helicopter alighting area
+            - text: Runway visual range (RVR) observation site
+        - variables:
+            symbol: AUUUW
+          correctAnswers:
+            - text: Tree or shrub
+          wrongAnswers:
+            - text: Tower or antenna
+            - text: Obstacle light
+            - text: Aeronautical ground light
+        - variables:
+            symbol: AWSVA
+          correctAnswers:
+            - text: Compulsory reporting point
+          wrongAnswers:
+            - text: Reporting point on request
+            - text: Flyover waypoint
+            - text: Final approach fix
+        - variables:
+            symbol: AKTTV
+          correctAnswers:
+            - text: Flyover point, reporting on request
+          wrongAnswers:
+            - text: Flyover point, compulsory reporting
+            - text: Fly-by point, reporting on request
+            - text: Fly-by point, compulsory reporting
+        - variables:
+            symbol: AQVYV
+          correctAnswers:
+            - text: Fly-by waypoint, reporting on request
+          wrongAnswers:
+            - text: Flyover waypoint, reporting on request
+            - text: Fly-by waypoint, compulsory reporting
+            - text: Flyover waypoint, compulsory reporting
+        - variables:
+            symbol: AAGUY
+          correctAnswers:
+            - text: Abandoned or closed aerodrome
+          wrongAnswers:
+            - text: Emergency aerodrome
+            - text: Civil land aerodrome
+            - text: Military land aerodrome
+        - variables:
+            symbol: AEMFR
+          correctAnswers:
+            - text: At or above FL 070
+          wrongAnswers:
+            - text: At or below FL 070
+            - text: At FL 070
+            - text: Recommended FL 070
+        - variables:
+            symbol: AFNEV
+          correctAnswers:
+            - text: At or below FL 050
+          wrongAnswers:
+            - text: At or above FL 050
+            - text: At FL 050
+            - text: Recommended FL 050
+        - variables:
+            symbol: ALMBJ
+          correctAnswers:
+            - text: At FL 030
+          wrongAnswers:
+            - text: At or above FL 030
+            - text: At or below FL 030
+            - text: Recommended FL 030
+        - variables:
+            symbol: AEPAU
+          correctAnswers:
+            - text: Recommended FL 050
+          wrongAnswers:
+            - text: At or above FL 050
+            - text: At or below FL 050
+            - text: At FL 050
 - id: QABLL
   subjectId: "061"
   chapterId: "061.04"
