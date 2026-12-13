@@ -45,30 +45,288 @@
             - text: Flight crew and engineers.
             - text: The operations manager and flight crew.
             - text: All employees of the operator.
-- id: QFELW
+- id: QFSHR
   subjectId: "070"
   chapterId: "071.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QHCPR
+    - QXCMR
   externalQuestionIds:
+    - ATPLQ-322579
+    - ATPLQ-326584
+    - ATPLQ-327470
     - ATPLQ-701078
+    - ATPLQ-701205
+    - ATPLQ-701932
+    - ATPLQ-702207
+    - ATPLQ-703119
+    - ATPLQ-704234
+    - ATPLQ-705190
+    - ATPLQ-705248
+    - ATPLQ-706220
+    - ATPLQ-707211
+    - ATPLQ-707633
+    - ATPLQ-707977
+    - ATPLQ-708444
+    - ATPLQ-708761
+    - ATPLQ-709174
+    - ATPLQ-709469
+    - ATPLQ-713036
+    - ATPLQ-714650
+    - ATPLQ-716922
+    - AVEXAM-15882
+    - AVEXAM-19761
+    - AVEXAM-29428
+    - AVEXAM-64287
+    - AVEXAM-65242
+    - AVEXAM-85906
+    - AVEXAM-88104
+    - AVEXAM-92199
+    - AVEXAM-98112
+    - BGS-321137
+    - BGS-321209
+    - BGS-710021
+    - BGS-710418
+    - BGS-711247
+    - BGS-711248
     - BGS-711274
+    - BGS-711278
+    - BGS-711343
+    - BGS-711344
+    - BGS-711364
+    - BGS-711404
+    - BGS-711422
+    - BGS-711462
+    - BGS-711463
+    - BGS-711505
+    - BGS-711811
+    - BGS-711996
+    - BGS-712095
   annexes: []
   learningObjectiveIds:
     - 071.02.01.01.02
+    - 071.02.01.01.06
+    - 071.02.01.01.07
+    - 071.02.01.01.08
+    - 071.02.01.02.01
+    - 071.02.01.02.02
+    - 071.02.02.02.06
+    - 071.02.12.03.08
   templates:
     - type: simple
-      question: For Commercial Air Transport operators, which part of the OM (Operations Manual) normally contains instructions and information on routes, aerodromes and operating sites?
+      question: "{{stem}}"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.101, Operations manual – structure for CAT and IAM operations
+        {{reason}}
 
-        > (a) **Part A**: General/Basic, comprising all non-type-related operational policies, instructions and procedures; (b) **Part B**: Aircraft operating matters, comprising all type-related instructions and procedures […]; (c) **Part C**: CAT operations with aeroplanes and helicopters, comprising **route/role/area and aerodrome / operating site instructions and information** […]; (d) **Part D**: Training, comprising all training instructions for personnel required to ensure safe operations.
+        | Part | Subject | What it covers |
+        | --- | --- | --- |
+        | **A** | General | Company policies and crew responsibilities, including fuel planning, ground de-icing, TCAS use, dangerous goods reporting and how to use the MEL and CDL. |
+        | **B** | Aircraft type | Limitations, procedures, performance data and evacuation instructions for each type, plus its minimum equipment list (MEL) and configuration deviation list (CDL). |
+        | **C** | Routes and aerodromes | Route altitudes, aerodrome minima and local procedures for the areas where you fly. |
+        | **D** | Training | Training syllabi and checking programmes for flight crew, cabin crew and other operations personnel. |
+
+        ### Cues in the questions
+
+        **Part A**
+
+        - How to determine the quantities of fuel needed for each stage of flight
+        - The commander’s responsibilities for handling and reporting dangerous goods accidents or incidents
+        - How to **use** the MEL and CDL
+        - General operating policies and procedures across the fleet
+        - Company policy and procedures for using TCAS/ACAS
+        - Ground de-icing and anti-icing procedures
+        - General procedures for flight in icing conditions
+
+        **Part B**
+
+        - The MEL and CDL **for your aircraft type**
+        - Type-specific instructions, procedures and performance data
+        - Emergency evacuation, crew coordination and emergency station assignments
+        - Aircraft limitations for flight in known icing conditions
+        - Wind limits, take-off and landing procedures and performance data for contaminated runways
+
+        **Part C**
+
+        - Routes, aerodromes and operating sites
+        - Authorised areas of operation and route structure
+
+        **Part D**
+
+        - Training syllabi and checking programmes for flight and cabin crew
+
+        Source — Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general.
       presets:
-        - correctAnswers:
+        - variables:
+            stem: "In case of contaminated runways, wind limitations may apply. Where are those limitations found?"
+            reason: "Wind limits on contaminated runways depend on the aircraft type. Look under **Limitations in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
             - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Wind limitations may apply when the runways are contaminated. Where can you find these limitations?"
+            reason: "Wind limits on contaminated runways depend on the aircraft type. Look under **Limitations in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the training syllabi and checking programmes for flight and cabin crew?"
+            reason: "**Part D** sets out what crew members must learn and how the operator checks their competence."
+          correctAnswers:
+            - text: Part D
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part C
+        - variables:
+            stem: "An AOC holder operates a fleet of complex motor-powered aircraft.\nWhich Part of the Operations Manual should describe how the quantities of fuel needed for the various stages of flight are determined (the fuel policy)?"
+            reason: "The operator sets its fuel policy in **Part A**. The fuel consumption data for a particular aircraft type are in Part B."
+          correctAnswers:
+            - text: Part A
           wrongAnswers:
             - text: Part B
-            - text: Part A
+            - text: Part C
             - text: Part D
+        - variables:
+            stem: "An aircraft commander flies for an AOC holder operating complex motor-powered aircraft.\n\nIn which part of the Operations Manual would they find their responsibilities with respect to the handling and reporting of Dangerous Goods accidents or incidents?"
+            reason: "The commander’s responsibilities for handling and reporting dangerous goods accidents and incidents are company procedures in **Part A**."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find information about the use of the Minimum Equipment and Configuration Deviation Lists?"
+            reason: "**Part A** explains how to use the MEL and CDL when deciding whether to dispatch. The lists for each aircraft type are in Part B."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the minimum equipment list (MEL) and configuration deviation list (CDL) for your aircraft type?"
+            reason: "The lists themselves are specific to the aircraft type. **Part B** contains the CDL in Section 8 and the MEL in Section 9. Part A explains how to use them."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "For Commercial Air Transport operators, which part of the OM (Operations Manual) normally contains instructions and information on routes, aerodromes and operating sites?"
+            reason: "**Part C** contains the information you need to operate on a particular route or at a particular aerodrome."
+          correctAnswers:
+            - text: Part C
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the operator’s authorised areas of operation, aerodromes and route structure?"
+            reason: "The operating areas, aerodromes and routes describe where the operator flies. Look in **Part C**."
+          correctAnswers:
+            - text: Part C
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part D
+        - variables:
+            stem: "Which part of the Operations Manual contains the general operating policies, instructions and procedures that apply across the fleet?"
+            reason: "The operator’s general policies and procedures belong in **Part A**."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the company policy and procedures for the use of TCAS/ACAS?"
+            reason: "The operator’s policy for using TCAS/ACAS belongs in **Part A**. Part B covers the response to a warning on a particular aircraft type."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the company’s procedures for de-icing and anti-icing on the ground?"
+            reason: "The operator’s ground de-icing and anti-icing procedures are in **Part A**. Part B covers the effect of the fluids on aircraft performance."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find type-related instructions and procedures for the aircraft flown?"
+            reason: "Use **Part B** for instructions and procedures specific to the aircraft type you fly."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the performance data for your aircraft type?"
+            reason: "The performance data for each aircraft type are in **Part B**, Section 4."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A flight crew member in Commercial Air Transport operations is looking for the instructions on preparing for emergency evacuation, including crew coordination and emergency station assignment.\n\nIn which part of the Operations Manual would they find these instructions?"
+            reason: "**Part B** describes how the crew prepare to evacuate that aircraft, including who goes to each emergency station. Part D covers evacuation training."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find the applicable limitations for flight in known icing conditions?"
+            reason: "The limitations for flying a particular aircraft type in known icing conditions are in **Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Where are the procedures associated with take-off and landing on contaminated runways found?"
+            reason: "Take-off and landing procedures for a contaminated runway depend on the aircraft type. Look under **Normal procedures in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the performance data for operations on contaminated runways?"
+            reason: "Look under **Performance in Part B** for the data you need to calculate take-off and landing distances on a contaminated runway."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Which two parts of the Operations Manual cover the operator’s general procedures for flight in icing conditions and the aircraft-specific icing limitations?"
+            reason: "**Part A** covers the operator’s general procedures for adverse weather, including icing. **Part B** gives the aircraft’s icing limitations and performance data."
+          correctAnswers:
+            - text: Parts A and B
+          wrongAnswers:
+            - text: Parts A and C
+            - text: Parts B and D
+            - text: Parts C and D
 - id: QWFOR
   subjectId: "070"
   chapterId: "071.02"
@@ -97,96 +355,6 @@
             - text: 6 months
             - text: 1 year
             - text: 1 month
-- id: QADFS
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-705190
-    - ATPLQ-705248
-    - BGS-711463
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.01.06
-    - 071.02.12.03.08
-  templates:
-    - type: simple
-      question: |-
-        An AOC holder operates a fleet of complex motor-powered aircraft.
-        Which Part of the Operations Manual should describe how the quantities of fuel needed for the various stages of flight are determined (the fuel policy)?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.1.7 **Determination of the quantities of fuel** or amount of energy, oil and water methanol carried. […]
-        >
-        > 9 **DANGEROUS GOODS AND WEAPONS** […] (c) special notification requirements in the event of an accident or occurrence when dangerous goods are involved; […]
-        >
-        > 11 **HANDLING, NOTIFYING AND REPORTING ACCIDENTS, INCIDENTS AND OCCURRENCES** […]
-
-        Fuel quantities and the handling and reporting of dangerous goods occurrences are both described in Part A of the operations manual.
-      presets:
-        - correctAnswers:
-            - text: Part A
-          wrongAnswers:
-            - text: Part D
-            - text: Part C
-            - text: Part B
-    - type: simple
-      question: |-
-        An aircraft commander flies for an AOC holder operating complex motor-powered aircraft.
-
-        In which part of the Operations Manual would he/she find his/her responsibilities with respect to the handling and reporting of Dangerous Goods accidents or incidents?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.1.7 **Determination of the quantities of fuel** or amount of energy, oil and water methanol carried. […]
-        >
-        > 9 **DANGEROUS GOODS AND WEAPONS** […] (c) special notification requirements in the event of an accident or occurrence when dangerous goods are involved; […]
-        >
-        > 11 **HANDLING, NOTIFYING AND REPORTING ACCIDENTS, INCIDENTS AND OCCURRENCES** […]
-
-        Fuel quantities and the handling and reporting of dangerous goods occurrences are both described in Part A of the operations manual.
-      presets:
-        - correctAnswers:
-            - text: Part A.
-          wrongAnswers:
-            - text: Part D.
-            - text: Part B.
-            - text: Part C.
-- id: QUIDD
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-704234
-    - ATPLQ-706220
-    - ATPLQ-707977
-    - ATPLQ-708761
-    - AVEXAM-64287
-    - BGS-710418
-    - BGS-711404
-    - BGS-711462
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.01.07
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which part of the Operations Manual will he/she find information about the use of the Minimum Equipment and Configuration Deviation Lists?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.6 **Use of the minimum equipment and configuration deviation list(s).**
-
-        The list itself, for each aircraft type, sits in Part B (item 9, MEL, and item 8, CDL). The instructions on how to use them are in Part A.
-      presets:
-        - correctAnswers:
-            - text: Part A
-          wrongAnswers:
-            - text: Part C
-            - text: Part D
-            - text: Part B
 - id: QGNLL
   subjectId: "070"
   chapterId: "071.02"
@@ -213,37 +381,11 @@
             - text: start looking outside the flight deck to identify the obstacle or terrain causing the alert, to visually avoid it.
             - text: continue the approach. The decision for corrective actions rests with the Commander of the aircraft.
             - text: change the lateral track of the aircraft by at least 15 degrees left or right, but maintain the vertical path.
-- id: QNFRB
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-707633
-    - BGS-712095
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.02.01
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which document will he/she find type-related instructions and procedures for the aircraft flown?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.101, Operations manual – structure for CAT and IAM operations
-
-        > (b) **Part B**: Aircraft operating matters, comprising **all type-related instructions and procedures**, taking into account differences between types/classes, variants or individual aircraft used by the operator;
-      presets:
-        - correctAnswers:
-            - text: Operations Manual Part B.
-          wrongAnswers:
-            - text: Aircraft Operating Manual Part A.
-            - text: Aircraft User Manual Part B.
-            - text: Aircraft Flight Manual Part A.
 - id: QHCPR
   subjectId: "070"
   chapterId: "071.02"
   relatedQuestionIds:
-    - QNLVB
+    - QFSHR
   externalQuestionIds:
     - ATPLQ-702638
     - BGS-710257
@@ -268,35 +410,6 @@
             - text: repair manual.
             - text: maintenance manual.
             - text: aircraft flight manual.
-- id: QNLVB
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QHCPR
-  externalQuestionIds:
-    - ATPLQ-709469
-    - AVEXAM-65242
-    - BGS-710021
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.02.02
-  templates:
-    - type: simple
-      question: |-
-        A flight crew member in Commercial Air Transport operations is looking for the instructions on preparing for emergency evacuation, including crew coordination and emergency station assignment.
-
-        They would expect to find these instructions in..
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 11 **EMERGENCY EVACUATION PROCEDURES**: 11.1 Instructions for **preparation for emergency evacuation, including crew coordination and emergency station assignment**.
-      presets:
-        - correctAnswers:
-            - text: the Operations Manual Part B.
-          wrongAnswers:
-            - text: "the Ground-Handling Manual.  "
-            - text: Airline Crew Notices.
-            - text: the Operations Manual Part C.
 - id: QQDWQ
   subjectId: "070"
   chapterId: "071.02"
@@ -1623,71 +1736,6 @@
             - text: It collects more on the leading edges of the lift-producing surfaces.
             - text: De-icing fluid tends to remain on critical flight surfaces when the aircraft is on the ground and may become a hazard.
             - text: Any rain coming down has more of a chance to turn into drizzle and therefore be more difficult to remove.
-- id: QFSHR
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QVZXC
-  externalQuestionIds:
-    - ATPLQ-713036
-    - AVEXAM-29428
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.02.02.06
-  templates:
-    - type: simple
-      question: In case of contaminated runways, wind limitations may apply. Where are those limitations found?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (h) **wind limits, including operations on contaminated runways**; […]
-      presets:
-        - correctAnswers:
-            - text: Part B of the Operations Manual.
-          wrongAnswers:
-            - text: Part A of the Operations Manual.
-            - text: Part C of the Operations Manual.
-            - text: Part D of the Operations Manual.
-    - type: simple
-      question: Wind limitations may apply when the runways are contaminated. Where can you find these limitations?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (h) **wind limits, including operations on contaminated runways**; […]
-      presets:
-        - correctAnswers:
-            - text: Part B of the Operations Manual.
-          wrongAnswers:
-            - text: Part C of the Operations Manual.
-            - text: Part A of the Operations Manual.
-            - text: Part D of the Operations Manual.
-- id: QVZXC
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QFSHR
-  externalQuestionIds:
-    - ATPLQ-703119
-    - BGS-711344
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.02.02.06
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which document will he/she find the applicable limitations for flight in known icing conditions?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (c) types of operation that are approved (e.g. VFR/IFR, CAT II/III, RNP, **flights in known icing conditions**, etc.); […]
-      presets:
-        - correctAnswers:
-            - text: Operations Manual Part B.
-          wrongAnswers:
-            - text: Operational Suitability Data (OSD).
-            - text: Operations Manual Part A.
-            - text: Minimum Equipment and Limitations List (MELL).
 - id: QLEMU
   subjectId: "070"
   chapterId: "071.02"
