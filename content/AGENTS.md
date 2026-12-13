@@ -172,6 +172,54 @@ root.
 - Before downloading, check the existing originals, extractions and indexes. Delete failed downloads, duplicates and anything not used by a question, tool or note; keep no scratch files.
 - Tools read from `.external/originals`; the LO importer expects `easa/tk-syllabus-comparison-v{2..6}.xlsx`.
 
+## Authoring chart annexes
+
+Edit one self-contained YAML per output in the bank's `chart-blueprints/` directory. Its `id` matches the annex name in `metadata.yaml` and the filename without the extension. The renderer also accepts the four-letter codes in `aliases` on the command line. Keep symbols and line patterns in [the chart glossary](../public/images/jeppesen/glossary.svg). Keep terrain data in each chart. Preserve the annex viewBox for existing annotations and viewports. Keep procedural text and minima from the annex edition when using a different year as a drawing reference.
+
+Define a named point once under `fixes` or `stations` and give the ordered names in `via` for a connected track. Only add an airway when the chart identifies it. A crossing between lines does not create a fix. Use the question annex's `viewport` for a snippet and `annotations` for question-specific marks.
+
+Run from the root with Node 24 or newer. Supply one YAML and an output path to preview a sheet, or choose annex IDs or families (`elo`, `ehi`, `terminal`). With no arguments the script runs the full batch. Use `--check` to compare SVG bytes without updating the bank.
+
+```sh
+node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/enr-ehi-3-odin-to-bottna.yaml .workdir/chart-jeppesen-ehi-3.svg
+node src/slop/render-chart-blueprint.ts chart-jeppesen-ehi-3 chart-jeppesen-lfrs-10-9
+node src/slop/render-chart-blueprint.ts --check
+node src/slop/render-chart-blueprint.ts --test
+```
+
+### Geographic blueprints
+
+The chart type selects the schema. See `chart-jeppesen-ehi-3` for `enr` and the Alicante and Nantes 19-1 plates for `vfr`. The compiler rejects untyped drawing and layer blueprints. Each geographic chart contains its own terrain. The renderer reads the shared definitions in `public/images/jeppesen/glossary.svg`.
+
+Use unsigned decimal degrees with hemispheres, latitude first. Positions reconstructed from the historical grid are estimates. The projection maps its origin to `at`. The two vectors describe a degree of northing and equatorial easting in canvas units. The conic projection applies latitude scaling. Page dimensions, frame and deconfliction offsets use canvas units.
+
+Define a fix or station once. Reference its ID in ordered route lists. For an unnamed junction shared between VFR routes use a waypoint such as Alicante's JUNCTION. Route direction is relative to the list, with outbound pointing to the last entry. Off-map reporting points retain their geographic positions and have an inset location for the printed box. Enroute leg keys use the two IDs in route order. Enter published courses and distances directly. Deconfliction changes placement only.
+
+### Terminal blueprints
+
+Use `star` for arrivals, `sid` for departures, `approach` for instrument approaches, `airport` for airport plans, `radar` for radar minima, and `procedures` for text pages. Ordered sections keep map content, the profile and printed tables separate. Use names in `fixes` and `stations` for the plan. A `schematic` entry gives the printed position on a diagram explicitly marked as not to scale. A page position is a pair of numbers. Use a named reference with an offset for a label that should follow a fix.
+
+For example, the following STAR leg uses the MABUX and KOVAM positions from `chart-jeppesen-leal-10-2a`. The renderer trims the centerline at each end and places the track arrow. Clearance is in page units.
+
+```yaml
+routes:
+  - routeSegment:
+      from: MABUX
+      to: KOVAM
+      clearance: [11.2, 12]
+      termination: track
+      weight: 2.1
+      course: "120"
+      details:
+        - {field: course, at: {ref: MABUX, offset: [10.316, 3.751]}, angle: 28.2, size: 13.2}
+```
+
+A `courseBlock` joins course, aircraft category and arrow. Use `runwayEnd` for a number and bearing, `graduations` for grid and scale ticks, and `arcLabel` for curved sector names. See `chart-jeppesen-eham-16-2`, `chart-jeppesen-lfrs-10-9` and `chart-jeppesen-eham-10-2b`. The compiler uses the common glossary for these marks. Terrain outlines, irregular table rulings, annotation placements and some legacy map features still have explicit geometry in the terminal files. Those placements need review when changing the layout.
+
+### Accuracy
+
+These are historical study reproductions, unsuitable for navigation. The migrated geographic positions are estimates from chart registration and existing drawings. Printed numbers, the assignment of labels to legs, and map intersections need checking against the source edition. The batch check verifies reproducibility and does not establish that the source data is correct.
+
 ## Reviewing questions
 
 For a read-only lookup, search the active YAML in
