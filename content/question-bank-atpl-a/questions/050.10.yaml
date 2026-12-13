@@ -1637,6 +1637,29 @@
   annexes:
     - id: AWWZZ
       annexId: chart-weather-surface-europe-4
+    - id: APJTX
+      annexId: chart-weather-surface-europe-4
+      annotations:
+        - { type: line, from: [680, 242], to: [865, 197], color: "#79431c", width: 5 }
+        - { type: rect, x: 576, y: 208, width: 208, height: 68, radius: 11, fill: "#ffffff", stroke: "#79431c", strokeWidth: 4 }
+        - { type: text, x: 680, y: 242, text: "T · Trough", size: 36, anchor: middle, weight: bold, color: "#79431c" }
+        - { type: line, from: [185, 401], to: [342, 488], color: "#12684e", width: 5 }
+        - { type: rect, x: 90, y: 367, width: 190, height: 68, radius: 11, fill: "#ffffff", stroke: "#12684e", strokeWidth: 4 }
+        - { type: text, x: 185, y: 401, text: "U · Ridge", size: 36, anchor: middle, weight: bold, color: "#12684e" }
+        - { type: line, from: [1580, 253], to: [1274, 377], color: "#783c99", width: 5 }
+        - { type: rect, x: 1405, y: 219, width: 350, height: 68, radius: 11, fill: "#ffffff", stroke: "#783c99", strokeWidth: 4 }
+        - { type: text, x: 1580, y: 253, text: "V · Cold occlusion", size: 36, anchor: middle, weight: bold, color: "#783c99" }
+        - { type: line, from: [565, 1245], to: [782, 1198], color: "#b52b36", width: 5 }
+        - { type: rect, x: 417, y: 1211, width: 296, height: 68, radius: 11, fill: "#ffffff", stroke: "#b52b36", strokeWidth: 4 }
+        - { type: text, x: 565, y: 1245, text: "W · Warm front", size: 36, anchor: middle, weight: bold, color: "#b52b36" }
+        - { type: line, from: [1355, 1275], to: [1142, 1236], color: "#0b6bcb", width: 5 }
+        - { type: rect, x: 1223, y: 1241, width: 264, height: 68, radius: 11, fill: "#ffffff", stroke: "#0b6bcb", strokeWidth: 4 }
+        - { type: text, x: 1355, y: 1275, text: "Y · Cold front", size: 36, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: line, from: [1630, 922], to: [1420, 1064], color: "#12684e", width: 5 }
+        - { type: rect, x: 1480, y: 888, width: 300, height: 68, radius: 11, fill: "#ffffff", stroke: "#12684e", strokeWidth: 4 }
+        - { type: text, x: 1630, y: 922, text: "Z · Anticyclone", size: 36, anchor: middle, weight: bold, color: "#12684e" }
+    - id: ANFXR
+      annexId: diagram-weather-occlusions
   learningObjectiveIds:
     - 050.10.02.02.01
   templates:
@@ -1646,8 +1669,25 @@
 
         Which choice provides the most accurate description of the meteorological feature at coordinates V (57°N, 022°E)?
 
-        ![](annex:AWWZZ:md)
-      explanation: ""
+        ![](annex:AWWZZ:sm:expandable)
+      explanation: |-
+        ![The six marked locations on the surface chart.](annex:APJTX:lg:expandable:centered)
+
+        - **T — Trough.** The short, bold line beside T has no triangles or semicircles.
+        - **U — Ridge.** The isobars bulge towards U as higher pressure extends northwards along Greenland. The front to the right of U is a separate feature.
+        - **V — Cold occlusion.** Triangles and semicircles alternate on the same side of the line. At the junction just below V, the cold front curves smoothly into the occlusion and the warm front branches off.
+        - **W — Warm front.** The line just below W carries semicircles.
+        - **Y — Cold front.** The line just to the right of Y carries triangles.
+        - **Z — Anticyclone.** Z lies within a broad area of high pressure with widely spaced isobars. The nearby 1019 hPa value is a local pressure minimum within that area.
+
+        ### Cold or warm occlusion?
+
+        As the cold front catches up with the warm front, it lifts the warm sector off the ground. Both types of occlusion use the same chart symbol. To tell them apart, compare the two air masses that meet **at the surface**.
+
+        - **Cold occlusion** — the air behind is colder and denser. It slides under the air ahead and lifts the warm front off the ground.
+        - **Warm occlusion** — the air ahead is colder and denser. The approaching air rides up over it and the cold front lifts off the ground.
+
+        ![The dashed lines show where each vertical section is taken. Temperatures are illustrative.](annex:ANFXR:lg:centered)
       presets:
         - correctAnswers:
             - text: Cold occlusion.
