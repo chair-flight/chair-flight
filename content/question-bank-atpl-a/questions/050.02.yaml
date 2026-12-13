@@ -2233,9 +2233,17 @@
   subjectId: "050"
   chapterId: "050.02"
   relatedQuestionIds:
-    - QGTKZ
+    - QKJVN
   externalQuestionIds:
     - ATPLQ-502773
+    - ATPLQ-501017
+    - ATPLQ-503745
+    - BGS-500310
+    - BGS-500303
+    - BGS-500302
+    - AVEXAM-24742
+    - AVEXAM-7150
+    - AVEXAM-90564
   annexes:
     - id: AZXVU
       annexId: diagram-weather-globe-arrows
@@ -2246,51 +2254,36 @@
       question: |-
         Refer to figure.
 
-        What name is given to the jet stream lying across India (A)?
+        What name is given to the jet stream lying {{location}} ({{label}})?
 
         ![](annex:AZXVU:md)
-      explanation: ""
+      explanation: |-
+        - **A — Tropical easterly jet.** The arrow points west across India. This seasonal jet develops during the summer monsoon.
+        - **B — Subtropical jet.** This is the more southerly of the two eastward jets marked on the map. It crosses North Africa near the northern edge of the Hadley cell.
+        - **C — Polar front jet.** The eastward jet over Scandinavia follows the boundary between cold polar air and warmer air to the south.
       presets:
-        - correctAnswers:
+        - variables:
+            location: across India
+            label: A
+          correctAnswers:
             - text: Tropical jet stream.
           wrongAnswers:
             - text: Polar front jet stream.
             - text: Arctic jet stream.
             - text: Subtropical jet stream.
-- id: QGTKZ
-  subjectId: "050"
-  chapterId: "050.02"
-  relatedQuestionIds:
-    - QCEHV
-    - QKJVN
-  externalQuestionIds:
-    - ATPLQ-503745
-    - AVEXAM-24742
-    - AVEXAM-7150
-    - AVEXAM-90564
-    - AVEXAM-9903
-    - BGS-500299
-    - BGS-500302
-    - BGS-500303
-    - BGS-500308
-    - BGS-500310
-    - BGS-501284
-  annexes:
-    - id: AUZSL
-      annexId: diagram-weather-globe-arrows
-  learningObjectiveIds:
-    - 050.02.07.02.01
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        What name is given to the jet stream lying over Scandinavia (C)?
-
-        ![](annex:AUZSL:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
+        - variables:
+            location: over North Africa
+            label: B
+          correctAnswers:
+            - text: Subtropical jet stream.
+          wrongAnswers:
+            - text: Polar front jet stream.
+            - text: Equatorial jet stream.
+            - text: Arctic jet stream.
+        - variables:
+            location: over Scandinavia
+            label: C
+          correctAnswers:
             - text: Polar front jet stream.
           wrongAnswers:
             - text: Low level jet stream.
@@ -2300,12 +2293,15 @@
   subjectId: "050"
   chapterId: "050.02"
   relatedQuestionIds:
-    - QGTKZ
+    - QCEHV
   externalQuestionIds:
     - ATPLQ-504717
     - AVEXAM-18708
     - AVEXAM-66426
+    - AVEXAM-9903
+    - BGS-500299
     - BGS-500306
+    - BGS-500308
   annexes: []
   learningObjectiveIds:
     - 050.02.07.02.01
@@ -2393,6 +2389,7 @@
     - AVEXAM-41593
     - AVEXAM-69611
     - BGS-500325
+    - BGS-501284
   annexes: []
   learningObjectiveIds:
     - 050.02.07.03.01
