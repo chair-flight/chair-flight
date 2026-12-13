@@ -1222,7 +1222,8 @@
 - id: QQBQM
   subjectId: "062"
   chapterId: "062.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQBTK
   externalQuestionIds:
     - ATPLQ-626719
     - ATPLQ-629555
@@ -1256,10 +1257,14 @@
 - id: QQBTK
   subjectId: "062"
   chapterId: "062.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQBQM
   externalQuestionIds:
     - ATPLQ-628220
     - BGS-621371
+    - ATPLQ-628626
+    - ATPLQ-622014
+    - ATPLQ-624838
   annexes:
     - id: AYMAB
       annexId: diagram-antennas
@@ -1270,17 +1275,47 @@
       question: |-
         Refer to figure.
 
-        Which figure represents an ADF receiver antenna?
+        Which figure represents {{antenna}}?
 
         ![](annex:AYMAB:md)
-      explanation: ""
+      explanation: |-
+        - **Figure 1** has a curved dish that focuses radio waves onto a feed. This is a **parabolic antenna**, used in older weather radars.
+        - **Figure 2** has a ring of vertical dipoles. A **VHF direction finder (VDF)** compares the phase of the signal at the dipoles to determine its direction.
+        - **Figure 3** shows a single **loop antenna** with two terminals, as used in older ADF receivers.
+        - **Figure 4** has a flat face with rows of slots. This is the **slotted planar array** used in modern airborne weather radar.
       presets:
-        - correctAnswers:
+        - variables:
+            antenna: an ADF receiver antenna
+          correctAnswers:
             - text: Figure 3
           wrongAnswers:
             - text: Figure 2
             - text: Figure 4
             - text: Figure 1
+        - variables:
+            antenna: a parabolic antenna
+          correctAnswers:
+            - text: Figure 1
+          wrongAnswers:
+            - text: Figure 2
+            - text: Figure 3
+            - text: Figure 4
+        - variables:
+            antenna: a VDF antenna
+          correctAnswers:
+            - text: Figure 2
+          wrongAnswers:
+            - text: Figure 1
+            - text: Figure 3
+            - text: Figure 4
+        - variables:
+            antenna: a planar antenna
+          correctAnswers:
+            - text: Figure 4
+          wrongAnswers:
+            - text: Figure 1
+            - text: Figure 2
+            - text: Figure 3
 - id: QTZHV
   subjectId: "062"
   chapterId: "062.01"
