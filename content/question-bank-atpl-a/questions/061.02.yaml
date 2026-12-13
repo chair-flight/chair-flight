@@ -1067,24 +1067,91 @@
   annexes:
     - id: ATISB
       annexId: map-contours
+      annotations:
+        - { type: circle, x: 195, y: 140, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 195, y: 140, text: "1", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 355, y: 337, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 355, y: 337, text: "2", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 179, y: 404, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 179, y: 404, text: "3", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 704, y: 268, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 704, y: 268, text: "4", size: 25, anchor: middle, weight: bold, color: "#000000" }
+    - id: ADVQN
+      annexId: map-contours-ridge
+      annotations:
+        - { type: circle, x: 726, y: 138, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 726, y: 138, text: "1", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 195, y: 410, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 195, y: 410, text: "2", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 710, y: 400, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 710, y: 400, text: "3", size: 25, anchor: middle, weight: bold, color: "#000000" }
+        - { type: circle, x: 365, y: 365, r: 17, stroke: "#000000", fill: "#ffffff", width: 2.5 }
+        - { type: text, x: 365, y: 365, text: "4", size: 25, anchor: middle, weight: bold, color: "#000000" }
   learningObjectiveIds:
     - 061.02.02.01.13
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
-        Which point on the annex represents a terrain with the steepest slope?
+        Which point on the annex represents {{terrain}}?
 
-        ![](annex:ATISB:md)
-      explanation: ""
+        ![](annex:{{figure}}:sm:expandable)
+      explanation: |-
+        Each solid contour line joins points of equal elevation. On this map, adjacent contours differ in elevation by **10 m**. The dashed lines form the map grid.
+
+        Compare the gaps between contours at right angles to the lines. Where the lines are close together, the ground rises or falls 10 m over a short horizontal distance, so the slope is steep. Where the lines are far apart, the same change in elevation takes a longer distance, so the ground is flatter.
+
+        Of the four marked points, **point {{point}}** has the **{{slope}}** slope because the contours are {{spacing}} there.
       presets:
-        - correctAnswers:
+        - variables:
+            figure: ATISB
+            terrain: a terrain with the steepest slope
+            slope: steepest
+            point: 4
+            spacing: closest together
+          correctAnswers:
             - text: Number 4
           wrongAnswers:
+            - text: Number 1
             - text: Number 2
+            - text: Number 3
+        - variables:
+            figure: ADVQN
+            terrain: a terrain with the steepest slope
+            slope: steepest
+            point: 2
+            spacing: closest together
+          correctAnswers:
+            - text: Number 2
+          wrongAnswers:
             - text: Number 1
             - text: Number 3
+            - text: Number 4
+        - variables:
+            figure: ATISB
+            terrain: the flattest part of the terrain
+            slope: flattest
+            point: 3
+            spacing: furthest apart
+          correctAnswers:
+            - text: Number 3
+          wrongAnswers:
+            - text: Number 1
+            - text: Number 2
+            - text: Number 4
+        - variables:
+            figure: ADVQN
+            terrain: the flattest part of the terrain
+            slope: flattest
+            point: 1
+            spacing: furthest apart
+          correctAnswers:
+            - text: Number 1
+          wrongAnswers:
+            - text: Number 2
+            - text: Number 3
+            - text: Number 4
 - id: QBQTZ
   subjectId: "061"
   chapterId: "061.02"
