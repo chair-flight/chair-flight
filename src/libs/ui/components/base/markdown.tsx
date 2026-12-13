@@ -47,7 +47,8 @@ const renderNode = (
 
   if (node.tag === "img") {
     // `annex:<id>`, optionally followed by modifiers: `annex:<id>:lg:editable`.
-    // Only `expandable` and `editable` annexes can be opened.
+    // Only `expandable` and `editable` annexes can be opened. The alt text, when
+    // there is one, is the caption.
     const [, annexId, ...modifiers] = (node.props?.src ?? "").split(":");
     const annex = annexes.find((annex) => annex.id === annexId);
     if (!annex) return <span key={key}>[annex]</span>;
@@ -55,15 +56,20 @@ const renderNode = (
     const large = modifiers.includes("lg");
     const medium = !large && modifiers.includes("md");
     const small = !large && !medium;
+    const centered = modifiers.includes("centered");
+    const caption = node.props?.alt;
     const wrapperClassName = cn(
-      small ? "mr-2 inline-block align-top" : "block w-full",
+      small ? "w-20" : "block w-full",
+      small && !centered && "mr-2 inline-block align-top",
+      small && centered && "block",
       medium && "max-w-xs",
       large && "max-w-2xl",
+      centered && "mx-auto",
     );
     const image = (
       <img
         src={annex.href}
-        alt={node.props?.alt ?? "Annex"}
+        alt={caption || "Annex"}
         width={annex.width}
         height={annex.height}
         className={cn(
@@ -75,13 +81,27 @@ const renderNode = (
       />
     );
 
+    const content = (
+      <>
+        {image}
+        {caption && (
+          <span
+            aria-hidden
+            className="mt-1 block text-center text-muted text-xs leading-4"
+          >
+            {caption}
+          </span>
+        )}
+      </>
+    );
+
     const editable = modifiers.includes("editable");
     const expandable = editable || modifiers.includes("expandable");
 
     if (!onAnnexClick || !expandable) {
       return (
         <span key={key} className={wrapperClassName}>
-          {image}
+          {content}
         </span>
       );
     }
@@ -93,7 +113,7 @@ const renderNode = (
         className={cn("cursor-zoom-in", wrapperClassName)}
         onClick={() => onAnnexClick(annex, editable)}
       >
-        {image}
+        {content}
       </button>
     );
   }

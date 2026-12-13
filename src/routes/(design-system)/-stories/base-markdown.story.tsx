@@ -89,6 +89,19 @@ const IMAGES = `
 ![Missing annex](annex:missing)
 `;
 
+const CAPTIONS = `![Figure 5-2 of ICAO Annex 14, Volume I](annex:AUQBH:md)
+
+![](annex:AUQBH:md)
+
+![Figure 5-2 of ICAO Annex 14, Volume I](annex:AUQBH:md:centered)
+
+![A small annex with a caption](annex:AUQBH) ![](annex:AUQBH)
+
+![Centred small annex](annex:AUQBH:centered)
+
+![An expandable, centred annex](annex:AUQBH:md:expandable:centered)
+`;
+
 export const BaseMarkdownStory: Story = () => (
   <div className="flex max-w-2xl flex-col gap-8">
     <StoryBlock title="Text">
@@ -121,6 +134,11 @@ export const BaseMarkdownStory: Story = () => (
     <StoryBlock title="Images">
       <Markdown renderAnnexes annexes={ANNEXES}>
         {IMAGES}
+      </Markdown>
+    </StoryBlock>
+    <StoryBlock title="Captions and centring">
+      <Markdown renderAnnexes annexes={ANNEXES}>
+        {CAPTIONS}
       </Markdown>
     </StoryBlock>
     <StoryBlock title="Clickable images">

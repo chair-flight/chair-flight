@@ -28,7 +28,7 @@ export const BaseQuestionMultipleChoiceStory: Story = () => {
     <StoryBlock title="Question with an annex">
       <div className="max-w-2xl">
         <QuestionMultipleChoice
-          question={`What is the flight crew maximum oxygen pressure for the first flight of the day?\n\n![Figure](annex:${ANNEX.id}:md)`}
+          question={`What is the flight crew maximum oxygen pressure for the first flight of the day?\n\n![](annex:${ANNEX.id}:md)`}
           title="QCJDM"
           flagButton={{
             active: flagged,
