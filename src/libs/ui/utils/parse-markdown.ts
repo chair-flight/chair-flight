@@ -10,6 +10,7 @@ export type MarkdownNode =
     };
 
 const HEADING = /^ {0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
+const HORIZONTAL_RULE = /^ {0,3}<hr\s*\/?>\s*$/;
 const MATH_FENCE = /^ {0,3}\$\$/;
 const QUOTE = /^ {0,3}>/;
 const BULLET = /^( {0,3})-\s+(.*)$/;
@@ -154,6 +155,7 @@ const splitTableRow = (line: string) =>
 
 const startsBlock = (line: string) =>
   HEADING.test(line) ||
+  HORIZONTAL_RULE.test(line) ||
   MATH_FENCE.test(line) ||
   QUOTE.test(line) ||
   BULLET.test(line) ||
@@ -167,6 +169,9 @@ const parseBlocks = (lines: string[]): MarkdownNode[] => {
     const heading = HEADING.exec(line);
     const ordered = ORDERED.test(line);
     if (!line.trim()) {
+      index += 1;
+    } else if (HORIZONTAL_RULE.test(line)) {
+      blocks.push({ tag: "hr" });
       index += 1;
     } else if (heading) {
       blocks.push({

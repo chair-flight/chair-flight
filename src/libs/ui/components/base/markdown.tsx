@@ -15,10 +15,23 @@ const renderNode = (
   onAnnexClick?: (annex: Annex, editable: boolean) => void,
 ): ReactNode => {
   if (typeof node === "string") {
-    return (
-      <Highlight key={key} highlight={highlight}>
-        {node}
-      </Highlight>
+    // Runs of underscores are answer gaps. Glyphs leave seams between them in
+    // some fonts, so a border draws one continuous line over the hidden text.
+    return node.split(/(_{3,})/).map((part, index) =>
+      part.startsWith("___") ? (
+        <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: parts of a static string
+          key={`${key}-${index}`}
+          className="border-current border-b [-webkit-text-fill-color:transparent]"
+        >
+          {part}
+        </span>
+      ) : (
+        // biome-ignore lint/suspicious/noArrayIndexKey: parts of a static string
+        <Highlight key={`${key}-${index}`} highlight={highlight}>
+          {part}
+        </Highlight>
+      ),
     );
   }
 

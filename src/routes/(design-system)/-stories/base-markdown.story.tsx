@@ -45,6 +45,8 @@ const LISTS = `- First item
 
 const QUOTES = `> Check the quantity before the first flight of the day.
 
+<hr />
+
 > **Quoted bold** next to normal quoted text, then a list:
 >
 > - First quoted item
@@ -74,6 +76,9 @@ $$`;
 
 const SEARCH =
   "Pressure is **pressure** again, inside `pressure` it stays plain.";
+
+const GAPS =
+  "The inbound leg is on the track ______ and the outbound leg ends at the ______ end.";
 
 const IMAGES = `
 ![Small annex](annex:AUQBH) ![Small annex](annex:AUQBH)
@@ -130,6 +135,9 @@ export const BaseMarkdownStory: Story = () => (
     </StoryBlock>
     <StoryBlock title="Large text">
       <Markdown large>{TEXT}</Markdown>
+    </StoryBlock>
+    <StoryBlock title="Answer gaps">
+      <Markdown large>{GAPS}</Markdown>
     </StoryBlock>
     <StoryBlock title="Images">
       <Markdown renderAnnexes annexes={ANNEXES}>
