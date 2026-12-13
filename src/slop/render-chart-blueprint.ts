@@ -3223,38 +3223,83 @@ function compileEnroute(input: unknown, metric: (key: string) => number) {
 // VFR area charts
 
 function compileVfr(input: unknown) {
-  const str = z.string().check(z.minLength(1)),
-    num = z.number(),
-    pairSchema = z.tuple([num, num]);
+  const str = z.string().check(z.minLength(1));
+  const num = z.number();
   const line = z.array(coordinate).check(z.minLength(2));
-  const kinds = ["coast", "lake", "urban", "river", "stream", "road"] as const;
+  const box = z.tuple([num, num, num, num]);
+  const kinds = [
+    "urban",
+    "river",
+    "lake",
+    "coast",
+    "stream",
+    "secondary",
+    "road",
+    "rail",
+  ] as const;
   const chartSchema = z.strictObject({
     type: z.literal("vfr"),
     id: str,
     aliases: chartAliases,
     airport: str,
     location: str,
+    city: str,
     index: str,
     date: str,
     scale: str,
-    canvas: pairSchema,
-    frame: z.tuple([num, num, num, num]),
+    canvas: pointSchema,
+    frame: box,
     projection: projectionSchema,
-    information: z.array(str),
-    communications: z.array(z.tuple([str, str])),
+    header: z.strictObject({
+      left: num,
+      split: num,
+      bottom: num,
+      rows: z.array(num),
+      dateX: num,
+      indexX: num,
+      manualX: num,
+      elevation: str,
+      position: coordinate,
+      distance: str,
+      atis: str,
+      runway: str,
+      ils: str,
+      copyright: str,
+    }),
+    communications: z.array(
+      z.strictObject({
+        service: str,
+        name: str,
+        frequencies: str,
+        vdf: z.optional(str),
+        language: z.optional(str),
+        ground: z.optional(z.tuple([str, str])),
+      }),
+    ),
     terrain: z.partialRecord(z.enum(kinds), z.array(line)),
-    places: z.array(
+    landmarks: z.array(
       z.strictObject({
         at: coordinate,
-        name: str,
-        water: z.optional(z.boolean()),
+        symbol: z.enum([
+          "heliport",
+          "marsh",
+          "beacon",
+          "church",
+          "model",
+          "junction",
+          "aerodrome",
+          "parachute",
+        ]),
+        angle: z.optional(num),
       }),
     ),
     elevations: z.array(
       z.strictObject({
         at: coordinate,
         feet: num,
-        obstacle: z.optional(z.boolean()),
+        symbol: z.enum(["spot", "obstacle", "lit", "turbines", "mast"]),
+        offset: pointSchema,
+        boxed: z.optional(z.boolean()),
       }),
     ),
     boundaries: z.array(
@@ -3266,17 +3311,30 @@ function compileVfr(input: unknown) {
           "restricted",
           "corridor",
           "limit",
-          "failure",
+          "perimeter",
+          "reserve",
+          "wire",
         ]),
         via: line,
       }),
     ),
-    airspace: z.array(z.strictObject({ at: coordinate, limits: z.array(str) })),
+    airspace: z.array(
+      z.strictObject({
+        box,
+        title: z.optional(str),
+        limits: z.array(str),
+        divide: z.int(),
+        size: z.optional(num),
+        classes: z.optional(z.tuple([str, str])),
+      }),
+    ),
     notes: z.array(
       z.strictObject({
-        at: coordinate,
+        box,
         lines: z.array(str),
-        emphasis: z.optional(z.boolean()),
+        size: num,
+        divide: z.optional(z.int()),
+        footnote: z.optional(str),
       }),
     ),
     waypoints: z.optional(z.record(str, coordinate)),
@@ -3284,20 +3342,24 @@ function compileVfr(input: unknown) {
       str,
       z.strictObject({
         ident: z.optional(str),
-        inset: z.optional(coordinate),
+        inset: z.optional(box),
+        connection: z.optional(pointSchema),
         at: coordinate,
         reporting: z.enum(["compulsory", "request", "hold"]),
         landmark: z.optional(str),
         radial: z.optional(str),
-        coordinates: z.optional(z.boolean()),
+        coordinates: z.optional(z.enum(["stack", "line"])),
+        align: z.optional(z.enum(["start", "end"])),
       }),
     ),
     stations: z.record(
       str,
       z.strictObject({
         at: coordinate,
-        type: z.enum(["ndb", "vor-dme"]),
+        type: z.enum(["vor-dme", "ndb"]),
         frequency: str,
+        label: z.optional(str),
+        rose: z.optional(z.boolean()),
       }),
     ),
     runway: z.tuple([coordinate, coordinate]),
@@ -3305,30 +3367,56 @@ function compileVfr(input: unknown) {
       z.strictObject({
         via: z.array(str).check(z.minLength(2)),
         advisory: z.optional(z.boolean()),
-        direction: z.enum(["inbound", "both", "outbound", "none"]),
+        failure: z.optional(z.boolean()),
+        direction: z.enum(["inbound", "outbound", "both", "none"]),
+        clearance: z.optional(pointSchema),
         name: z.optional(str),
-        courses: z.optional(z.array(num)),
         segment: z.optional(z.int()),
+        nameAt: z.optional(num),
+        courses: z.optional(
+          z.array(
+            z.strictObject({
+              course: num,
+              along: num,
+              side: num,
+              segment: z.optional(z.int()),
+            }),
+          ),
+        ),
       }),
     ),
-    annotations: z.array(
+    labels: z.array(
       z.strictObject({
         at: coordinate,
         text: str,
         angle: z.optional(num),
-        zone: z.optional(z.boolean()),
+        size: num,
+        role: z.enum([
+          "town",
+          "hydro",
+          "major",
+          "ident",
+          "zone",
+          "special",
+          "green",
+          "landmark",
+          "plain",
+          "display",
+        ]),
       }),
     ),
-    deconfliction: z.record(str, pairSchema),
+    north: pointSchema,
+    kilometres: pointSchema,
+    deconfliction: z.record(str, pointSchema),
   });
-  function minutes(n: number, lat: boolean) {
+  const minutes = (n: number, lat: boolean) => {
     const m = Math.round(Math.abs(n) * 600);
-    return `${(lat ? (n < 0 ? "S" : "N") : n < 0 ? "W" : "E") + String(Math.floor(m / 600)).padStart(lat ? 2 : 3, "0")} ${((m % 600) / 10).toFixed(1).padStart(4, "0")}`;
-  }
-
+    const hemi = lat ? (n < 0 ? "S" : "N") : n < 0 ? "W" : "E";
+    return `${hemi}${String(Math.floor(m / 600)).padStart(lat ? 2 : 3, "0")} ${((m % 600) / 10).toFixed(1).padStart(4, "0")}`;
+  };
   const c = chartSchema.parse(input);
-  const [width, height] = c.canvas,
-    [l, t, r, b] = c.frame;
+  const [width, height] = c.canvas;
+  const [l, t, r, b] = c.frame;
   const project = projection(c.projection);
   const geo = (s: string) => project(...degrees(s));
   const defs = new Set<string>();
@@ -3346,14 +3434,37 @@ function compileVfr(input: unknown) {
     ),
     text,
   });
-  const map: ReturnType<typeof element>[] = [],
-    page: typeof map = [];
+  const map: ReturnType<typeof element>[] = [];
+  const page: typeof map = [];
   let target = map;
-  const path = (type: string, points: Point[]) =>
+  const path = (type: string, points: Point[], weight?: number) => {
+    const d = `M${points.map(pair).join(" ")}`;
     target.push(
-      element(`vfr-${type}`, { d: `M${points.map(pair).join(" ")}` }),
+      element(`vfr-${type}`, weight ? { d, "stroke-width": weight } : { d }),
     );
+  };
+  const rule = (x: number, y: number, u: number, v: number, weight = 1.6) =>
+    path(
+      "rule",
+      [
+        [x, y],
+        [u, v],
+      ],
+      weight,
+    );
+  const rect = ([x, y, width, height]: number[], weight = 2, blue = false) => {
+    target.push(
+      element(blue ? "vfr-airspace" : "vfr-panel", {
+        x,
+        y,
+        width,
+        height,
+        "stroke-width": weight,
+      }),
+    );
+  };
   const mark = (name: string, p: Point, angle = 0, scale = 1) => {
+    if (name === "vfr-model") defs.add("vfr-blue");
     defs.add(name);
     target.push(
       element("symbol", {
@@ -3365,79 +3476,69 @@ function compileVfr(input: unknown) {
   const text = (
     p: Point,
     value: string,
-    size = 13,
-    role = "major",
+    size: number,
+    role = "plain",
     angle = 0,
-  ) =>
+    anchor = "middle",
+  ) => {
     target.push(
       element(
         "enr-label",
         {
           transform: `translate(${pair(p)}) rotate(${round(angle)})`,
           "font-size": size,
+          "text-anchor": anchor,
           class: role,
         },
         value,
       ),
     );
-  function panel(
-    [x, y]: Point,
-    lines: string[],
-    size: number,
-    zone = false,
-    w = Math.max(...lines.map((s) => s.length)) * size * 0.62 + 12,
-  ) {
-    const step = size + 3,
-      h = lines.length * step + 6;
-    target.push(
-      element(zone ? "vfr-airspace" : "vfr-panel", {
-        x: x - w / 2,
-        y: y - h / 2,
-        width: w,
-        height: h,
-      }),
-    );
-    lines.forEach((s, i) => {
-      text(
-        [x, y + (i - (lines.length - 1) / 2) * step],
-        s,
-        size,
-        zone ? "zone" : "major",
-      );
-    });
-  }
+  };
   for (const kind of kinds) {
     const lines = (c.terrain[kind] ?? []).map((line) => line.map(geo));
-    for (const points of lines) {
-      path(kind, points);
-    }
+    for (const points of lines) path(kind, points);
     if (kind === "road") {
-      for (const points of lines) {
-        path("median", points);
+      for (const points of lines) path("median", points);
+      for (const points of lines) path("divider", points);
+    }
+  }
+  for (const a of c.boundaries) {
+    if (a.type === "restricted") defs.add("vfr-blue");
+    if (a.type === "corridor") defs.add("vfr-hatch");
+    if (a.type === "reserve") defs.add("vfr-green");
+    const points = a.via.map(geo);
+    path(a.type, points);
+    if (a.type === "wire") {
+      for (const [i, p] of points.slice(1).entries()) {
+        const leg = legGeometry(points[i], p);
+        const count = Math.floor(leg.length / 95);
+        for (let tick = 0; tick < count; tick++) {
+          text(
+            leg.at(((tick + 0.5) * leg.length) / count, 5),
+            "T",
+            14,
+            "zone",
+            leg.upright,
+          );
+        }
       }
     }
   }
-  for (const area of c.boundaries) {
-    if (area.type === "restricted") {
-      defs.add("vfr-blue");
-    }
-    if (area.type === "corridor") {
-      defs.add("vfr-hatch");
-    }
-    path(area.type, area.via.map(geo));
-  }
-  for (const place of c.places) {
-    text(geo(place.at), place.name, 12, place.water ? "hydro" : "town");
-  }
+  for (const m of c.landmarks) mark(`vfr-${m.symbol}`, geo(m.at), m.angle);
   for (const e of c.elevations) {
     const p = geo(e.at);
-    mark(e.obstacle ? "vfr-obstacle" : "vfr-spot", p);
+    mark(`vfr-${e.symbol}`, p);
+    const q = offset(p, e.offset);
+    if (e.boxed) rect([q[0] - 37, q[1] - 14, 74, 28]);
     text(
-      offset(p, [0, -14]),
+      q,
       `${e.feet}′`,
-      12,
-      e.obstacle ? "height" : "ident",
+      e.boxed ? 24 : 16,
+      e.boxed ? "display" : e.symbol === "spot" ? "ident" : "height",
     );
+  }
+  for (const label of c.labels) {
+    text(geo(label.at), label.text, label.size, label.role, label.angle);
   }
   const positions = new Map(
     Object.entries({ ...c.fixes, ...c.stations }).map(([id, f]) => [
@@ -3446,182 +3547,363 @@ function compileVfr(input: unknown) {
     ]),
   );
   for (const [id, pos] of Object.entries(c.waypoints ?? {})) {
-    if (positions.has(id)) {
-      throw new Error(`Duplicate waypoint ${id}`);
-    }
+    if (positions.has(id)) throw new Error(`Duplicate waypoint ${id}`);
     positions.set(id, geo(pos));
   }
   const resolve = (id: string) => {
-    const inset = c.fixes[id]?.inset;
-    if (inset) {
-      return geo(inset);
+    const f = c.fixes[id];
+    if (f?.inset && f.connection) {
+      return offset([f.inset[0], f.inset[1]], f.connection);
     }
     const p = positions.get(id);
-    if (p) {
-      return p;
-    }
-    if (!/^[NS]\d/.test(id)) {
-      throw new Error(`Unknown VFR point ${id}`);
-    }
+    if (p) return p;
+    if (!/^[NS]\d/.test(id)) throw new Error(`Unknown VFR point ${id}`);
     return geo(id);
   };
   for (const route of c.routes) {
     const points = route.via.map(resolve);
-    path(route.advisory ? "advisory" : "route", points);
     const legs = points.slice(1).map((p, i) => legGeometry(points[i], p));
-    const start = legs[0],
-      end = legs[legs.length - 1];
+    const first = legs[0],
+      last = legs[legs.length - 1];
+    const [start, end] = route.clearance ?? [0, 0];
+    const startPoint = first.at(start);
+    const endPoint = last.at(last.length - end);
+    path(route.failure ? "failure" : route.advisory ? "advisory" : "route", [
+      startPoint,
+      ...points.slice(1, -1),
+      endPoint,
+    ]);
+    const scale = route.advisory ? 0.9 : 1;
     if (["inbound", "both"].includes(route.direction)) {
-      mark("vfr-direction", start.at(12), start.angle + 180);
+      mark("vfr-direction", startPoint, first.angle + 180, scale);
     }
     if (["outbound", "both"].includes(route.direction)) {
-      mark("vfr-direction", end.at(end.length - 12), end.angle);
+      mark("vfr-direction", endPoint, last.angle, scale);
     }
     const leg = legs[route.segment ?? 0];
-    if (!leg) {
-      throw new Error("Missing route label segment");
-    }
+    if (!leg) throw new Error("Missing route label segment");
     if (route.name) {
-      text(leg.at(leg.length / 2, -10), route.name, 15, "major", leg.upright);
-    }
-    route.courses?.forEach((course, i) => {
       text(
-        leg.at(leg.length * (i ? 0.8 : 0.2), 11),
-        `${String(course).padStart(3, "0")}°`,
-        15,
-        "course",
+        leg.at(leg.length * (route.nameAt ?? 0.5), -15),
+        route.name,
+        21,
+        "major",
         leg.upright,
       );
-    });
-  }
-  path("runway", c.runway.map(geo));
-  for (const a of c.annotations) {
-    text(geo(a.at), a.text, 13, a.zone ? "zone" : "major", a.angle);
+    }
+    for (const { course, along, side, segment } of route.courses ?? []) {
+      const track = legs[segment ?? 0];
+      if (!track) throw new Error("Missing VFR course segment");
+      text(
+        track.at(track.length * along, side),
+        `${String(course).padStart(3, "0")}°`,
+        23,
+        "course",
+        track.upright,
+      );
+    }
   }
   for (const a of c.airspace) {
-    panel(geo(a.at), a.limits, 14, true);
+    const [x, y, w, h] = a.box;
+    const step = h / a.limits.length;
+    const size = a.size ?? 20;
+    rect(a.box, 1.3, true);
+    if (a.title) text([x + w / 2, y - 2], a.title, size, "airspace");
+    rule(x, y + a.divide * step, x + w, y + a.divide * step, 1.25);
+    for (const [i, line] of a.limits.entries()) {
+      const small = a.classes && i > 1 && i < a.limits.length - 1;
+      text(
+        [x + w / 2, y + (i + 0.5) * step],
+        line,
+        small ? size * 0.72 : size,
+        "zone",
+      );
+    }
+    if (a.classes) {
+      text([x + w - 18, y + a.divide * step], a.classes[0], size, "special");
+      text([x + w - 18, y + h - step], a.classes[1], size, "special");
+      rule(x, y + h - step, x + w - 40, y + h - step, 1.2);
+    }
   }
-  for (const n of c.notes) {
-    panel(geo(n.at), n.lines, n.emphasis ? 23 : 14);
+  for (const note of c.notes) {
+    const [x, y, w, h] = note.box;
+    const step = h / note.lines.length;
+    rect(note.box, note.lines.length > 1 ? 4 : 2);
+    if (note.divide) {
+      rule(x, y + step * note.divide, x + w, y + step * note.divide, 2.4);
+    }
+    note.lines.forEach((s, i) => {
+      text([x + w / 2, y + step * (i + 0.5)], s, note.size, "display");
+    });
+    if (note.footnote) {
+      rect([x, y + h, w, 24], 3);
+      text([x + w / 2, y + h + 12], note.footnote, 15, "major");
+    }
   }
   for (const [id, s] of Object.entries(c.stations)) {
     const p = resolve(id),
-      q = offset(p, c.deconfliction[id] ?? [0, -52]);
-    path("rule", [p, q]);
-    if (s.type === "vor-dme") {
-      mark("enr-rose", p, 0, 1.43);
+      q = offset(p, c.deconfliction[id] ?? [0, -55]);
+    const [x, y] = q;
+    const leg = legGeometry(q, p);
+    path("route", [q, leg.at(leg.length - 16)]);
+    mark(
+      "vfr-direction",
+      leg.at(leg.length - (s.rose ? 36 : 16)),
+      leg.angle,
+      0.8,
+    );
+    if (s.rose) {
+      mark("vfr-rose", p);
+      text(offset(p, [0, -21]), "0", 12, "major");
+      text(offset(p, [0, 21]), "18", 12, "major");
     }
-    mark(`enr-${s.type}`, p);
-    panel(
-      q,
-      [s.type === "ndb" ? "NDB" : "VOR/DME", `${s.frequency} ${id}`],
-      13,
+    if (s.type === "ndb") {
+      mark("vfr-ndb", p);
+    } else {
+      mark("enr-vor-dme", p, 0, 1.35);
+    }
+    rect([x - 63, y - 22, 126, 44], 2.7);
+    if (s.label) text([x, y - 22], s.label, 15, "major");
+    text([x, y - 1], `${s.frequency} ${id}`, 21, "display");
+    const { pulses, unit } = chartMorse(id, 52);
+    pulses.reduce(
+      (end, pulse) => {
+        const start = end + pulse.gap * unit;
+        const next = start + pulse.width * unit;
+        rule(start, y + 14, next, y + 14, 3);
+        return next;
+      },
+      x - 26 - unit,
     );
   }
-  for (const [id, f] of Object.entries(c.fixes)) {
-    const p = resolve(id),
-      [lat, lon] = degrees(f.at);
-    if (f.inset) {
-      panel(
-        p,
-        [
-          `${id}  ${f.radial}`,
-          `${minutes(lat, true)}  ${minutes(lon, false)}`,
-          f.landmark ?? "",
-        ],
-        12,
-      );
-      mark(`vfr-${f.reporting}`, offset(p, [68, -15]), 0, 0.78);
-      continue;
-    }
-    mark(`vfr-${f.reporting}`, p);
-    const q = offset(p, c.deconfliction[id] ?? [0, 30]);
-    const lines = [
-      f.ident ?? id,
-      ...(f.radial ? [f.radial] : []),
-      ...(f.coordinates ? [minutes(lat, true), minutes(lon, false)] : []),
-      ...(f.landmark ? [f.landmark] : []),
-    ];
-    lines.forEach((s, i) => {
-      text(
-        offset(q, [0, (i - (lines.length - 1) / 2) * 13]),
-        s,
-        i === 0 ? 15 : 11.5,
-        i === 0 ? "ident" : "major",
-      );
-    });
-  }
-  for (const id of Object.keys(c.deconfliction))
-    if (!positions.has(id)) {
-      throw new Error(`Unknown VFR label ${id}`);
-    }
-  target = page;
-  path("rule", [
-    [l, t],
-    [l, b],
-    [r, b],
-    [r, t],
-    [l, t],
-  ]);
-  // Minute ticks are projected with the same calibration as the map.
+  path("runway", c.runway.map(geo));
+  path("centre", c.runway.map(geo));
+  const { header: h } = c;
   const [lat, lon] = degrees(c.projection.origin);
   for (let i = -60; i <= 60; i++) {
-    const [x] = project(lat, lon + i / 60),
-      [, y] = project(lat + i / 60, lon);
-    const tick = i % 5 ? 7 : 13;
+    const [x] = project(lat, lon + i / 60);
+    const [, y] = project(lat + i / 60, lon);
+    const tick = i % 5 ? 12 : 21;
     if (x > l && x < r) {
-      for (const [edge, d] of [
-        [t, 1],
-        [b, -1],
-      ]) {
-        path("rule", [
-          [x, edge],
-          [x, edge + d * tick],
-        ]);
+      const edge = x < h.left ? t : h.bottom;
+      if (!c.notes.some((n) => n.box[1] <= t + 1 && x < n.box[0] + n.box[2])) {
+        rule(x, edge, x, edge + tick);
       }
-      if (i % 10 === 0 && height > 1100) {
-        text([x, b - 22], minutes(lon + i / 60, false).slice(0, -2), 10);
+      rule(x, b, x, b - tick);
+      if (i % 10 === 0) {
+        const label = minutes(lon + i / 60, false)
+          .slice(2, -2)
+          .replace(" ", "-");
+        text([x, edge + 30], label, 13, "major");
+        text([x, b - 30], label, 13, "major");
       }
     }
     if (y > t && y < b) {
-      for (const [edge, d] of [
-        [l, 1],
-        [r, -1],
-      ]) {
-        path("rule", [
-          [edge, y],
-          [edge + d * tick, y],
-        ]);
-      }
-      if (i % 5 === 0 && y > t + 65 && y < b - 65) {
-        text([l + 31, y], minutes(lat + i / 60, true).slice(0, -2), 10);
+      rule(l, y, l + tick, y);
+      if (y > h.bottom) rule(r, y, r - tick, y);
+      if (i % 10 === 0) {
+        const label = minutes(lat + i / 60, true)
+          .slice(1, -2)
+          .replace(" ", "-");
+        text([l + 38, y], label, 13, "major");
+        if (y > h.bottom) text([r - 38, y], label, 13, "major");
       }
     }
   }
-  text([l + 100, t - 15], `GSPRM    ${c.date}`, 14);
-  text([r - 180, t - 15], `${c.airport}     ${c.index}     ${c.location}`, 16);
-  const h = c.communications.length * (height > 1100 ? 46 : 38);
-  const w = height > 1100 ? 326 : 260;
-  target.push(
-    element("vfr-panel", { x: r - 328 - w, y: t, width: w, height: h }),
-  );
-  for (const [i, [name, freq]] of c.communications.entries()) {
-    text(
-      [r - 328 - w / 2, t + ((i + 0.5) * h) / c.communications.length],
-      `${name}    ${freq}`,
-      height > 1100 ? 14 : 12,
-    );
+  for (const [id, f] of Object.entries(c.fixes)) {
+    const p = resolve(id);
+    const [lat, lon] = degrees(f.at);
+    const latitude = minutes(lat, true),
+      longitude = minutes(lon, false);
+    if (f.inset) {
+      const [x, y, w, h] = f.inset;
+      const right = f.align === "end";
+      const anchor = right ? "end" : "start";
+      const left = right ? x + w - 6 : x + 6;
+      rect(f.inset, 3.8);
+      mark(`vfr-${f.reporting}`, [right ? x + 22 : x + w - 24, y + 21]);
+      text([left, y + 13], id, 21, "rep", 0, anchor);
+      const mid = left + (right ? -56 : 56);
+      rect([mid - 56, y + 25, 112, 21]);
+      text([mid, y + 35], f.radial ?? "", 17, "major");
+      const lines =
+        h > 100 ? [latitude, longitude] : [`${latitude}  ${longitude}`];
+      lines.forEach((s, i) => {
+        text([left, y + 58 + i * 19], s, 17, "major", 0, anchor);
+      });
+      const names = f.landmark?.split("\n") ?? [];
+      names.forEach((s, i) => {
+        text(
+          [left, y + h - 11 - (names.length - i - 1) * 18],
+          s,
+          15,
+          "landmark",
+          0,
+          anchor,
+        );
+      });
+      continue;
+    }
+    mark(`vfr-${f.reporting}`, p);
+    const [x, y] = offset(p, c.deconfliction[id] ?? [0, 30]);
+    const align = f.align ?? "start";
+    text([x, y], f.ident ?? id, 21, "rep", 0, align);
+    if (f.radial) {
+      const mid = x + (align === "end" ? -57 : 57);
+      rect([mid - 58, y + 12, 116, 22]);
+      text([mid, y + 23], f.radial, 16.5, "major");
+    }
+    const coords =
+      f.coordinates === "line"
+        ? [`${latitude}  ${longitude}`]
+        : f.coordinates
+          ? [latitude, longitude]
+          : [];
+    const baseline = y + (f.radial ? 45 : 22);
+    coords.forEach((s, i) => {
+      text([x, baseline + i * 19], s, 17, "major", 0, align);
+    });
+    f.landmark?.split("\n").forEach((s, i) => {
+      text(
+        [x, baseline + (coords.length + i) * 19],
+        s,
+        15.5,
+        "landmark",
+        0,
+        align,
+      );
+    });
   }
-  target.push(
-    element("vfr-panel", { x: r - 328, y: t, width: 328, height: h }),
+  for (const id of Object.keys(c.deconfliction)) {
+    if (!positions.has(id)) throw new Error(`Unknown VFR label ${id}`);
+  }
+  const [nx, ny] = c.north;
+  mark("vfr-wind", c.north);
+  text([nx - 16, ny - 23], "1° W", 13, "special", -101);
+  text([nx, ny + 9], "Altitudes in ft", 13, "special");
+  text([nx, ny + 24], "Distances in NM", 13, "special");
+  target = page;
+  const { left, split, bottom } = h;
+  path(
+    "rule",
+    [
+      [l, t],
+      [l, b],
+      [r, b],
+      [r, bottom],
+      [left, bottom],
+      [left, t],
+      [l, t],
+    ],
+    3.8,
   );
-  c.information.forEach((s, i) => {
-    text([r - 164, t + ((i + 0.5) * h) / c.information.length], s, 14);
-  });
+
+  rect([left, t, split - left, bottom - t], 3.7);
+  if (
+    h.rows.length !== c.communications.length ||
+    h.rows.reduce((a, b) => a + b, t) !== bottom
+  ) {
+    throw new Error("Invalid communications table height");
+  }
+  for (const [i, row] of c.communications.entries()) {
+    const y = h.rows.slice(0, i).reduce((a, b) => a + b, t);
+    const baseline = y + (row.ground ? 58 : h.rows[i] * 0.66);
+    if (i) rule(left, y, split, y);
+    text([left + 18, y + 15], row.service, 16, "plain", 0, "start");
+    if (row.vdf) text([split - 16, y + 15], row.vdf, 16, "plain", 0, "end");
+    text([left + 26, baseline], row.name, 16.5, "plain", 0, "start");
+    text([left + 225, baseline], row.frequencies, 21, "display", 0, "start");
+    if (row.language) text([left + 167, baseline + 21], row.language, 16);
+    if (row.ground) {
+      text([left + 26, bottom - 19], row.ground[0], 17, "plain", 0, "start");
+      text([left + 193, bottom - 19], row.ground[1], 21, "display", 0, "start");
+    }
+  }
+  const [fieldLat, fieldLon] = degrees(h.position);
+  const [airport, country] = c.location.split(", ");
+  text([split + 12, t + 14], c.airport, 25, "display", 0, "start");
+  text([split + 12, t + 45], `Elev ${h.elevation}`, 23, "plain", 0, "start");
+  text([split + 12, t + 80], minutes(fieldLat, true), 20, "plain", 0, "start");
   text(
-    [(l + r) / 2, b + 21],
-    `${c.airport}   •   ${c.index}   •   ${c.scale}    HISTORICAL TRAINING CHART    •    NOT FOR NAVIGATION`,
-    13,
+    [split + 12, t + 101],
+    minutes(fieldLon, false),
+    20,
+    "plain",
+    0,
+    "start",
+  );
+  text([r, t - 18], c.city, 25, "display", 0, "end");
+  text([r, t + 13], airport, 22, "plain", 0, "end");
+  text([r, t + 44], country, 22, "display", 0, "end");
+  text([r, t + 100], h.distance, 19, "plain", 0, "end");
+  const y = bottom - 141;
+  rect([split, y, r - split, 141], 3.5);
+  text([split + 16, y + 18], "ATIS", 16, "plain", 0, "start");
+  text([split + 73, y + 18], h.atis, 22, "display", 0, "start");
+  text([split + 16, y + 52], "*ILS/DME freq paired.", 17, "plain", 0, "start");
+  rule(split, y + 69, r, y + 69);
+  rule(split, y + 90, r, y + 90);
+  const half = (r - split) / 2;
+  for (const x of [split, split + half]) {
+    rule(x, y + 69, x, bottom, 2.4);
+    rule(x + 52, y + 69, x + 52, bottom);
+    text([x + 26, y + 79], "RWY", 16);
+    text([x + half / 2 + 26, y + 79], "ILS", 16);
+  }
+  text([split + 26, y + 108], h.runway, 17);
+  text([split + half / 2 + 26, y + 108], h.ils, 17);
+  mark("vfr-brand", [l + 3, t - 22]);
+  text([l + 55, t - 14], "JEPPESEN", 21, "display", 0, "start");
+  text([h.dateX, t - 13], c.date, 17);
+  const indexX = h.indexX;
+  mark("vfr-index", [indexX, t - 16]);
+  text([indexX + 3, t - 16], c.index, 20, "fine");
+  text([h.manualX, t - 19], "GSPRM", 22, "display");
+  text([r + 15, bottom - 70], `SCALE ${c.scale}`, 16, "plain", 90);
+  text([l, b + 13], "NOT FOR NAVIGATIONAL USE.", 14, "major", 0, "start");
+  text([r, b + 13], h.copyright, 14, "major", 0, "end");
+  const mile = Math.abs(c.projection.north[1]) / 60;
+  const [zero, count] = c.kilometres;
+  for (let i = 0; i <= count; i++) {
+    const y = zero - (i * mile) / 1.852;
+    const major = i % 5 === 0;
+    rule(l - (major ? 21 : 12), y, l, y);
+    if (major && i > 0) text([l - 14, y - 11], String(i), 15);
+  }
+  text([l - 14, zero - 13], "km", 15, "plain", -90);
+  const scaleLength = mile * 22;
+  const scaleY = b - scaleLength;
+  for (let i = 0; i <= 22; i++) {
+    const y = scaleY + i * mile;
+    const x = r + (i % 2 === 0 ? 22 : 12);
+    if (y > bottom + 14) rule(r, y, x, y);
+    if (y > bottom + 16 && i < 22 && i % 2 === 0) {
+      text([r + 13, y - 12], String(22 - i), 15);
+    }
+  }
+  text([r + 12, b - 16], "NM", 14, "plain", 90);
+  text(
+    [l - 16, b - 175],
+    "Historical training chart   •   Altitudes in ft   •   Distances in NM",
+    12,
+    "plain",
+    -90,
+  );
+  text(
+    [l - 16, height - 42],
+    "Historical study reproduction. NOT FOR NAVIGATIONAL USE.",
+    17,
+    "landmark",
+    0,
+    "start",
+  );
+  text(
+    [l - 16, height - 20],
+    "Source: Jeppesen Sanderson, Inc. 2018",
+    17,
+    "landmark",
+    0,
+    "start",
   );
   return {
     page: {
@@ -3632,7 +3914,7 @@ function compileVfr(input: unknown) {
       "data-annex": c.id,
     },
     title: `${c.location} VFR ${c.index}`,
-    description: "Generalized historical reproduction. Not for navigation.",
+    description: "Historical training reproduction. Not for navigation.",
     drawing: [
       { style: ["chart-css-vfr"] },
       {
@@ -4753,7 +5035,10 @@ if (args.length === 1 && args[0] === "--test") {
   test("Nantes insets retain the published coordinates and departure note", () => {
     const c = chart("terminal-lfrs-19-1-vfr-area");
     const output = JSON.stringify(compileVfr(c));
-    assert.match(output, /N46 50.8 {2}W001 52.9/);
+    assert.match(output, /N46 50\.8/);
+    assert.match(output, /W001 52\.9/);
+    assert.match(output, /W001 27\.0/);
+    assert.match(output, /016°\/17 NTS/);
     assert.match(output, /ARR 1500′ \/ DEP 1000′/);
   });
   test("enroute rejects unresolved navigation points and stale offsets", () => {

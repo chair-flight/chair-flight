@@ -1504,41 +1504,72 @@
 </g></g>
 <!-- End terminal cartography -->
 <desc id="chart-css-vfr">
-.vfr text{font-family:Arial,Helvetica,sans-serif;dominant-baseline:central;text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#151515}
-.vfr .major,.vfr .ident,.vfr .course{font-weight:bold}
-.vfr .ident,.vfr .course,.vfr .height{font-style:italic}
-.vfr .zone,.vfr .height{fill:#005487}
-.vfr .hydro{fill:#036c89;font-style:italic}
-.vfr .town{fill:#404040}
+.vfr text{font-family:"Helvetica Neue",Arial,sans-serif;dominant-baseline:central;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#121212}
+.vfr .major,.vfr .ident,.vfr .course,.vfr .rep,.vfr .display{font-weight:700}
+.vfr .rep{text-decoration:underline}
+.vfr .ident,.vfr .rep,.vfr .course,.vfr .height,.vfr .landmark,.vfr .hydro{font-style:italic}
+.vfr .display{font-weight:900;letter-spacing:-.4px}
+.vfr .zone,.vfr .height,.vfr .airspace,.vfr .special{fill:#004781}
+.vfr .special{font-weight:700}
+.vfr .airspace{stroke-width:6}
+.vfr .green{fill:#087136;font-weight:bold}
+.vfr .hydro{fill:#00507b}
+.vfr .town{fill:#393935;stroke-width:2}
+.vfr .course{stroke-width:1.6}
+.vfr .fine{stroke:none}
 </desc>
-<rect id="drawing-vfr-panel" stroke="#111" stroke-width="1.8" fill="white"/>
-<rect id="drawing-vfr-airspace" stroke="#005487" stroke-width="1" fill="white"/>
-<path id="drawing-vfr-coast" fill="#effaff" stroke="#27829c" stroke-width="1.3"/>
-<path id="drawing-vfr-lake" fill="#c6ecf4" stroke="#27829c"/>
-<path id="drawing-vfr-river" fill="none" stroke="#87cfe2" stroke-width="6" stroke-linejoin="round"/>
-<path id="drawing-vfr-stream" fill="none" stroke="#4594af" stroke-width="1"/>
-<path id="drawing-vfr-urban" fill="#e8e8e5" stroke="#bdbdb7"/>
-<path id="drawing-vfr-road" fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round"/>
-<path id="drawing-vfr-median" fill="none" stroke="white" stroke-width="2"/>
-<path id="drawing-vfr-ctr" fill="none" stroke="#004daa" stroke-width="2.6" stroke-dasharray="17 8"/>
-<path id="drawing-vfr-atz" fill="none" stroke="#004daa" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 10"/>
-<path id="drawing-vfr-tma" fill="none" stroke="#005487" stroke-width="1.4" stroke-dasharray="26 6 6 6"/>
-<path id="drawing-vfr-restricted" fill="none" stroke="url(#vfr-blue)" stroke-width="10"/>
-<path id="drawing-vfr-corridor" fill="none" stroke="url(#vfr-hatch)" stroke-width="10"/>
-<path id="drawing-vfr-limit" fill="none" stroke="#111" stroke-width="5" stroke-dasharray=".1 10" stroke-linecap="round"/>
-<path id="drawing-vfr-failure" fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="2 2"/>
-<path id="drawing-vfr-route" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/>
-<path id="drawing-vfr-advisory" fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="13 4"/>
-<path id="drawing-vfr-runway" stroke="#111" stroke-width="10"/>
-<path id="drawing-vfr-rule" stroke="#111" stroke-width="1.2" fill="none"/>
-<g id="drawing-definition-vfr-blue"><pattern id="vfr-blue" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#005487" stroke-width="1.6"/></pattern></g>
-<g id="drawing-definition-vfr-hatch"><pattern id="vfr-hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#222" stroke-width="1.6"/></pattern></g>
-<g id="drawing-definition-vfr-compulsory"><g id="vfr-compulsory"><circle r="10" stroke="#111" stroke-width="1.4" fill="white"/><path d="M0 -7L6 4H-6Z"/></g></g>
-<g id="drawing-definition-vfr-request"><g id="vfr-request" stroke="#111" stroke-width="1.4" fill="white"><circle r="10"/><path d="M0 -7L6 4H-6Z"/></g></g>
-<g id="drawing-definition-vfr-hold"><g id="vfr-hold"><circle r="10"/><path stroke="white" stroke-width="2.6" d="M-4 -6V6M4 -6V6M-4 0H4"/></g></g>
-<g id="drawing-definition-vfr-direction"><path id="vfr-direction" d="M0 0L-26 -4L-20 0L-26 4Z"/></g>
-<g id="drawing-definition-vfr-spot"><circle id="vfr-spot" r="2.6"/></g>
-<g id="drawing-definition-vfr-obstacle"><path id="vfr-obstacle" stroke="#005487" fill="none" d="M-5 5L0 -8L5 5"/></g>
+<rect id="drawing-vfr-panel" stroke="#111" stroke-width="2" fill="white"/>
+<rect id="drawing-vfr-airspace" stroke="#004781" stroke-width="1.25" fill="white"/>
+<path id="drawing-vfr-coast" fill="none" stroke="#669ba1" stroke-width="1.15" opacity=".74"/>
+<path id="drawing-vfr-lake" fill="#e1faf9" stroke="#317b95" stroke-width="1.5"/>
+<path id="drawing-vfr-river" fill="none" stroke="#a9eeef" stroke-width="24" stroke-linejoin="round" opacity=".58"/>
+<path id="drawing-vfr-stream" fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round"/>
+<path id="drawing-vfr-urban" fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1"/>
+<path id="drawing-vfr-road" fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round"/>
+<path id="drawing-vfr-median" fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round"/>
+<path id="drawing-vfr-divider" fill="none" stroke="#514d46" stroke-width="1"/>
+<path id="drawing-vfr-secondary" fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round"/>
+<path id="drawing-vfr-rail" fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9"/>
+<path id="drawing-vfr-perimeter" stroke="#0046a9" stroke-width="3.2" fill="none"/>
+<path id="drawing-vfr-ctr" fill="none" stroke="#004cad" stroke-width="4.3" stroke-dasharray="23 11"/>
+<path id="drawing-vfr-atz" fill="none" stroke="#003ea3" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 14"/>
+<path id="drawing-vfr-tma" fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7"/>
+<path id="drawing-vfr-wire" fill="none" stroke="#1b4357" stroke-width="1.4"/>
+<path id="drawing-vfr-restricted" fill="none" stroke="url(#vfr-blue)" stroke-width="15"/>
+<path id="drawing-vfr-reserve" fill="none" stroke="url(#vfr-green)" stroke-width="13"/>
+<path id="drawing-vfr-corridor" fill="none" stroke="url(#vfr-hatch)" stroke-width="13"/>
+<path id="drawing-vfr-limit" fill="none" stroke="#111" stroke-width="7" stroke-dasharray=".1 14" stroke-linecap="round"/>
+<path id="drawing-vfr-failure" fill="none" stroke="#111" stroke-width="3.8" stroke-dasharray="1 4.5" stroke-linecap="round"/>
+<path id="drawing-vfr-route" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<path id="drawing-vfr-advisory" fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6"/>
+<path id="drawing-vfr-runway" stroke="#111" stroke-width="17"/>
+<path id="drawing-vfr-centre" stroke="#fff" stroke-width="3"/>
+<path id="drawing-vfr-rule" stroke="#111" stroke-width="1.6" fill="none"/>
+<g id="drawing-definition-vfr-blue"><pattern id="vfr-blue" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#00498c" stroke-width="2.8"/></pattern></g>
+<g id="drawing-definition-vfr-green"><pattern id="vfr-green" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#379753" stroke-width="2"/></pattern></g>
+<g id="drawing-definition-vfr-hatch"><pattern id="vfr-hatch" patternTransform="rotate(74)" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#111" stroke-width="1.65"/></pattern></g>
+<g id="drawing-definition-vfr-compulsory"><g id="vfr-compulsory"><circle r="15.5" stroke="#111" stroke-width="2" fill="white"/><path d="M0 -10L9 6H-9Z"/></g></g>
+<g id="drawing-definition-vfr-request"><g id="vfr-request" stroke="#111" stroke-width="2" fill="white"><circle r="15.5"/><path d="M0 -10L9 6H-9Z"/></g></g>
+<g id="drawing-definition-vfr-hold"><g id="vfr-hold"><circle r="16"/><path stroke="white" stroke-width="4.4" d="M-6 -9V9M6 -9V9M-6 0H6"/></g></g>
+<g id="drawing-definition-vfr-direction"><path id="vfr-direction" d="M0 0L-41 -6.5L-33 0L-41 6.5Z"/></g>
+<g id="drawing-definition-vfr-spot"><circle id="vfr-spot" r="3.7"/></g>
+<g id="drawing-definition-vfr-obstacle"><path id="vfr-obstacle" stroke="#003e77" stroke-width="1.7" fill="none" d="M-7 9L0 -10L7 9"/></g>
+<g id="drawing-definition-vfr-lit"><g id="vfr-lit" stroke="#004879" stroke-width="1.5" fill="white"><ellipse cy="9" rx="9" ry="3"/><path d="M-4 9L-2 -10H2L4 9Z" fill="#0072a8"/><circle cy="-12" r="2.6"/></g></g>
+<g id="drawing-definition-vfr-turbines"><g id="vfr-turbines" stroke="#044878" stroke-width="1.8" fill="none"><path d="M-10 15V-8L-11 -24M-10 -8L-22 -1M-10 -8L-1 1M9 15V-8L14 -23M9 -8L-2 -14M9 -8L20 2"/><ellipse cx="-10" cy="15" rx="9" ry="3"/><ellipse cx="9" cy="15" rx="9" ry="3"/></g></g>
+<g id="drawing-definition-vfr-mast"><g id="vfr-mast" fill="none" stroke="#044878" stroke-width="1.6"><path d="M-8 12L0 -9L8 12M-8 -14L-4 -11M0 -19V-14M5 -12L9 -16"/><circle cy="-9" r="2.2"/></g></g>
+<g id="drawing-definition-vfr-heliport"><g id="vfr-heliport"><rect x="-9" y="-9" width="18" height="18" fill="#004781"/><path stroke="white" stroke-width="3" d="M-5 -7V7M5 -7V7M-5 0H5"/></g></g>
+<g id="drawing-definition-vfr-marsh"><path id="vfr-marsh" fill="none" stroke="#4796af" stroke-width="1.1" d="M-10 3H10M-5 6H5M-4 -5L-1 2M0 -8V2M4 -5L1 2"/></g>
+<g id="drawing-definition-vfr-beacon"><path id="vfr-beacon" fill="#0085c1" stroke="#004781" stroke-width="1.4" d="M-4 0L0 -8L4 0ZM-4 -3H-37L-44 -9L-40 -3L-44 3L-37 -2"/></g>
+<g id="drawing-definition-vfr-church"><g id="vfr-church" stroke="#004c8c" fill="#effaff" stroke-width="1.3"><path d="M-11 0L-4 -5L10 1V12L-11 6Z" fill="#0070ad"/><path d="M-9 0V-8L-6 -16L-3 -8V2M0 2L5 -3L11 1V11L5 7Z"/></g></g>
+<g id="drawing-definition-vfr-model"><g id="vfr-model"><circle r="13" fill="#edfcff" stroke="#036695" stroke-width="1.8"/><circle r="11.5" fill="url(#vfr-blue)"/></g></g>
+<g id="drawing-definition-vfr-junction"><circle id="vfr-junction" r="5.6" stroke="#333" stroke-width="1.5" fill="white"/></g>
+<g id="drawing-definition-vfr-aerodrome"><g id="vfr-aerodrome" stroke="#111" stroke-width="3.4"><circle r="13" fill="white"/><path d="M-18 0H18" stroke-width="6"/></g></g>
+<g id="drawing-definition-vfr-parachute"><g id="vfr-parachute" fill="#0058a8"><path d="M-15 -15H15V15H-15Z"/><path stroke="white" stroke-width="2.6" d="M-14 -14L14 14M-14 14L14 -14"/></g></g>
+<g id="drawing-definition-vfr-ndb"><g id="vfr-ndb" stroke="#111" fill="white"><circle r="16" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 3.1"/><circle r="12" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 3.1"/><circle r="5"/><circle r="2" fill="#111"/></g></g>
+<g id="drawing-definition-vfr-rose"><g id="vfr-rose" stroke="#111" fill="white" stroke-width="2"><circle r="35"/><path stroke-width="5" stroke-dasharray="1.9 3.77" fill="none" d="M0 -32.5A32.5 32.5 0 1 1 -.01 -32.5"/><path fill="none" d="M0 -35V-25M0 35V25M-35 0H-26M35 0H26M0 -10V-19M-17.5 -30L-14 -24M17.5 -30L14 -24M-30 -17.5L-24 -14M30 -17.5L24 -14M-30 17.5L-24 14M30 17.5L24 14"/></g></g>
+<g id="drawing-definition-vfr-wind"><path id="vfr-wind" stroke="#004281" fill="none" stroke-width="1.7" d="M0 0V-97L-4 -83M0 -97L4 -83M0 0L-16 -75L-17 -64M-16 -75L-10 -66"/></g>
+<g id="drawing-definition-vfr-index"><g id="vfr-index"><path d="M-32 -16H17A16 16 0 0 1 17 16H-32Z"/><rect x="-24" y="-14" width="54" height="28" rx="14" fill="white"/></g></g>
+<g id="drawing-definition-vfr-brand"><path id="vfr-brand" d="M0 0H48L39 16L26 11H15L12 8H23L20 6H9L6 4H21Z"/></g>
 <g id="enr-rules" data-corridor-nm="10" data-fir-spacing="11" data-fir-tick="2.1" data-label-gap="1.7" data-shield-height="9.35" data-shield-head="12" data-designator-size="7.4" data-designator-padding="1.95" data-rose-radius="15.3" data-fix-gap="9" data-tip-gap="1.35" data-field-scale=".56" data-tacan-scale=".66" data-tight-fix-spacing="15" data-tight-fix-scale=".71" data-beacon-gap="12" data-hold-radius="7.5" data-hold-length="36" data-course-size="9" data-distance-size="8.1" data-mea-size="7.3" data-fix-size="7.45"/>
 <text id="drawing-enr-label"/>
 <path id="drawing-enr-variation" fill="none" stroke="#709983" stroke-dasharray="9,4" stroke-width=".8" opacity=".72"/>

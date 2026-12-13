@@ -1,327 +1,623 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1003" width="1200" height="1003" class="jeppesen-chart vfr" data-annex="chart-jeppesen-lfrs-19-1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1671" width="2000" height="1671" class="jeppesen-chart vfr" data-annex="chart-jeppesen-lfrs-19-1">
 <title>NANTES/ATLANTIQUE, FRANCE VFR 19-1</title>
-<desc>Generalized historical reproduction. Not for navigation.</desc><style>
-.vfr text{font-family:Arial,Helvetica,sans-serif;dominant-baseline:central;text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#151515}
-.vfr .major,.vfr .ident,.vfr .course{font-weight:bold}
-.vfr .ident,.vfr .course,.vfr .height{font-style:italic}
-.vfr .zone,.vfr .height{fill:#005487}
-.vfr .hydro{fill:#036c89;font-style:italic}
-.vfr .town{fill:#404040}
+<desc>Historical training reproduction. Not for navigation.</desc><style>
+.vfr text{font-family:"Helvetica Neue",Arial,sans-serif;dominant-baseline:central;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round;fill:#121212}
+.vfr .major,.vfr .ident,.vfr .course,.vfr .rep,.vfr .display{font-weight:700}
+.vfr .rep{text-decoration:underline}
+.vfr .ident,.vfr .rep,.vfr .course,.vfr .height,.vfr .landmark,.vfr .hydro{font-style:italic}
+.vfr .display{font-weight:900;letter-spacing:-.4px}
+.vfr .zone,.vfr .height,.vfr .airspace,.vfr .special{fill:#004781}
+.vfr .special{font-weight:700}
+.vfr .airspace{stroke-width:6}
+.vfr .green{fill:#087136;font-weight:bold}
+.vfr .hydro{fill:#00507b}
+.vfr .town{fill:#393935;stroke-width:2}
+.vfr .course{stroke-width:1.6}
+.vfr .fine{stroke:none}
 </style>
 <defs>
 <clipPath id="map">
-<rect x="67" y="74" width="1066" height="836"/>
+<rect x="112" y="124" width="1776" height="1391"/>
 </clipPath>
-<pattern id="vfr-blue" width="4" height="4" patternUnits="userSpaceOnUse">
-<path d="M0 4L4 0" stroke="#005487" stroke-width="1.6"/>
+<pattern id="vfr-blue" width="5" height="5" patternUnits="userSpaceOnUse">
+<path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#00498c" stroke-width="2.8"/>
 </pattern>
-<circle id="vfr-spot" r="2.6"/>
-<path id="vfr-obstacle" stroke="#005487" fill="none" d="M-5 5L0 -8L5 5"/>
-<path id="vfr-direction" d="M0 0L-26 -4L-20 0L-26 4Z"/>
-<g id="enr-rose" stroke="#161616" stroke-width=".8">
-<circle fill="white" r="17.5"/>
-<path d="M0 -13V-17.5M0 13V17.5M-13 0H-17.5M13 0H17.5M7.5 -13L8.75 -15.16M13 -7.5L15.16 -8.75M13 7.5L15.16 8.75M7.5 13L8.75 15.16M-7.5 13L-8.75 15.16M-13 7.5L-15.16 8.75M-13 -7.5L-15.16 -8.75M-7.5 -13L-8.75 -15.16"/>
+<pattern id="vfr-green" width="5" height="5" patternUnits="userSpaceOnUse">
+<path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#379753" stroke-width="2"/>
+</pattern>
+<circle id="vfr-junction" r="5.6" stroke="#333" stroke-width="1.5" fill="white"/>
+<g id="vfr-church" stroke="#004c8c" fill="#effaff" stroke-width="1.3">
+<path d="M-11 0L-4 -5L10 1V12L-11 6Z" fill="#0070ad"/>
+<path d="M-9 0V-8L-6 -16L-3 -8V2M0 2L5 -3L11 1V11L5 7Z"/>
+</g>
+<g id="vfr-model">
+<circle r="13" fill="#edfcff" stroke="#036695" stroke-width="1.8"/>
+<circle r="11.5" fill="url(#vfr-blue)"/>
+</g>
+<g id="vfr-parachute" fill="#0058a8">
+<path d="M-15 -15H15V15H-15Z"/>
+<path stroke="white" stroke-width="2.6" d="M-14 -14L14 14M-14 14L14 -14"/>
+</g>
+<g id="vfr-heliport">
+<rect x="-9" y="-9" width="18" height="18" fill="#004781"/>
+<path stroke="white" stroke-width="3" d="M-5 -7V7M5 -7V7M-5 0H5"/>
+</g>
+<path id="vfr-marsh" fill="none" stroke="#4796af" stroke-width="1.1" d="M-10 3H10M-5 6H5M-4 -5L-1 2M0 -8V2M4 -5L1 2"/>
+<circle id="vfr-spot" r="3.7"/>
+<g id="vfr-lit" stroke="#004879" stroke-width="1.5" fill="white">
+<ellipse cy="9" rx="9" ry="3"/>
+<path d="M-4 9L-2 -10H2L4 9Z" fill="#0072a8"/>
+<circle cy="-12" r="2.6"/>
+</g>
+<path id="vfr-obstacle" stroke="#003e77" stroke-width="1.7" fill="none" d="M-7 9L0 -10L7 9"/>
+<g id="vfr-mast" fill="none" stroke="#044878" stroke-width="1.6">
+<path d="M-8 12L0 -9L8 12M-8 -14L-4 -11M0 -19V-14M5 -12L9 -16"/>
+<circle cy="-9" r="2.2"/>
+</g>
+<g id="vfr-turbines" stroke="#044878" stroke-width="1.8" fill="none">
+<path d="M-10 15V-8L-11 -24M-10 -8L-22 -1M-10 -8L-1 1M9 15V-8L14 -23M9 -8L-2 -14M9 -8L20 2"/>
+<ellipse cx="-10" cy="15" rx="9" ry="3"/>
+<ellipse cx="9" cy="15" rx="9" ry="3"/>
+</g>
+<path id="vfr-direction" d="M0 0L-41 -6.5L-33 0L-41 6.5Z"/>
+<g id="vfr-rose" stroke="#111" fill="white" stroke-width="2">
+<circle r="35"/>
+<path stroke-width="5" stroke-dasharray="1.9 3.77" fill="none" d="M0 -32.5A32.5 32.5 0 1 1 -.01 -32.5"/>
+<path fill="none" d="M0 -35V-25M0 35V25M-35 0H-26M35 0H26M0 -10V-19M-17.5 -30L-14 -24M17.5 -30L14 -24M-30 -17.5L-24 -14M30 -17.5L24 -14M-30 17.5L-24 14M30 17.5L24 14"/>
 </g>
 <g id="enr-vor-dme">
 <rect fill="#fff" stroke="#111" stroke-width="1" x="-6.4" y="-5.4" width="12.8" height="10.8"/>
 <polygon fill="#fff" stroke="#111" stroke-width=".95" points="-6.4,0 -3.2,-5.4 3.2,-5.4 6.4,0 3.2,5.4 -3.2,5.4"/>
 <circle fill="none" stroke="#111" stroke-width=".76" r="1.4"/>
 </g>
-<g id="enr-ndb">
-<circle fill="#fff" fill-opacity=".85" stroke="none" r="8.8"/>
-<circle fill="#fff" stroke="#2a8646" stroke-width=".9" r="3.4"/>
-<circle fill="#2a8646" r="1.15"/>
-<circle fill="none" stroke="#2a8646" stroke-dasharray="0.1,2.35" stroke-linecap="round" stroke-width="1.15" r="5.3"/>
-<circle fill="none" stroke="#2a8646" stroke-dasharray="0.1,2.4" stroke-linecap="round" stroke-width="1.1" r="7.0" transform="rotate(10)"/>
-<circle fill="none" stroke="#2a8646" stroke-dasharray="0.1,2.45" stroke-linecap="round" stroke-width="1.0" r="8.5" transform="rotate(4)"/>
+<g id="vfr-ndb" stroke="#111" fill="white">
+<circle r="16" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 3.1"/>
+<circle r="12" stroke-width="2.2" stroke-linecap="round" stroke-dasharray=".1 3.1"/>
+<circle r="5"/>
+<circle r="2" fill="#111"/>
 </g>
-<g id="vfr-request" stroke="#111" stroke-width="1.4" fill="white">
-<circle r="10"/>
-<path d="M0 -7L6 4H-6Z"/>
+<g id="vfr-request" stroke="#111" stroke-width="2" fill="white">
+<circle r="15.5"/>
+<path d="M0 -10L9 6H-9Z"/>
 </g>
 <g id="vfr-compulsory">
-<circle r="10" stroke="#111" stroke-width="1.4" fill="white"/>
-<path d="M0 -7L6 4H-6Z"/>
+<circle r="15.5" stroke="#111" stroke-width="2" fill="white"/>
+<path d="M0 -10L9 6H-9Z"/>
 </g>
 <g id="vfr-hold">
-<circle r="10"/>
-<path stroke="white" stroke-width="2.6" d="M-4 -6V6M4 -6V6M-4 0H4"/>
+<circle r="16"/>
+<path stroke="white" stroke-width="4.4" d="M-6 -9V9M6 -9V9M-6 0H6"/>
+</g>
+<path id="vfr-wind" stroke="#004281" fill="none" stroke-width="1.7" d="M0 0V-97L-4 -83M0 -97L4 -83M0 0L-16 -75L-17 -64M-16 -75L-10 -66"/>
+<path id="vfr-brand" d="M0 0H48L39 16L26 11H15L12 8H23L20 6H9L6 4H21Z"/>
+<g id="vfr-index">
+<path d="M-32 -16H17A16 16 0 0 1 17 16H-32Z"/>
+<rect x="-24" y="-14" width="54" height="28" rx="14" fill="white"/>
 </g>
 </defs>
-<rect fill="#ffffff" width="1200" height="1003"/>
+<rect fill="#ffffff" width="2000" height="1671"/>
 <g clip-path="url(#map)">
-<path fill="#c6ecf4" stroke="#27829c" d="M394,641 426,638 457,662 453,707 442,749 425,775 388,744 360,712 375,689 393,682 394,641"/>
-<path fill="#e8e8e5" stroke="#bdbdb7" d="M449,415 482,381 541,354 589,356 630,375 656,412 651,448 671,480 639,505 608,501 570,527 545,507 529,461 494,480 458,459 449,415"/>
-<path fill="#e8e8e5" stroke="#bdbdb7" d="M366,473 379,454 412,466 428,484 398,495 366,473"/>
-<path fill="#e8e8e5" stroke="#bdbdb7" d="M693,514 733,517 741,540 712,545 693,514"/>
-<path fill="#e8e8e5" stroke="#bdbdb7" d="M222,660 254,651 268,676 243,694 222,660"/>
-<path fill="none" stroke="#87cfe2" stroke-width="6" stroke-linejoin="round" d="M66,281 112,299 164,323 218,354 264,393 303,412 313,450 353,461 393,488 438,505 475,508 515,488 540,473 581,467 610,451 671,433 712,405 750,367 791,331 832,306 901,241 1012,151"/>
-<path fill="none" stroke="#87cfe2" stroke-width="6" stroke-linejoin="round" d="M612,452 607,418 613,389 609,347 624,298 614,262 629,233"/>
-<path fill="none" stroke="#4594af" stroke-width="1" d="M263,74 263,121 214,235 175,282 153,360 127,398"/>
-<path fill="none" stroke="#4594af" stroke-width="1" d="M609,452 639,471 677,517 739,543 815,578 874,610 913,657 964,702 1039,778 1134,822"/>
-<path fill="none" stroke="#4594af" stroke-width="1" d="M689,512 688,574 703,633 759,705 791,799 800,860"/>
-<path fill="none" stroke="#4594af" stroke-width="1" d="M72,761 133,748 179,707 221,693 257,665 298,595 314,537 333,463"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M68,122 117,165 176,194 279,225 311,252 353,323 399,367 428,382 479,381 551,357 601,357 648,384 682,412 711,442 746,490 817,546 904,569 999,574 1134,593"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M68,522 89,545 107,612 150,656 203,679 244,684 309,648 379,628 432,565 453,508 445,431 429,381"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M68,188 141,256 222,316 275,339 321,378 363,410 403,447 459,476 507,494 565,497 614,489 650,465 685,467 747,496"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M482,74 482,136 465,187 487,274 526,309 555,358 590,406 612,466 659,542 661,594 706,662 794,790 826,908"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M852,181 779,266 710,301 671,317 646,343 603,341 561,361 501,384 478,451 511,499 528,550 580,573 639,568 686,521 707,432 696,345 708,300"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M228,910 246,839 235,792 249,732 244,685 294,621 364,594 446,551 519,540 603,506 667,514 698,489 744,420 846,326 926,305 1135,348"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M282,910 363,883 443,824 516,762 568,747 591,718"/>
-<path fill="none" stroke="#605d58" stroke-width="4" stroke-linejoin="round" d="M1032,910 1050,831 1035,778 986,716 946,650 922,570"/>
-<path fill="none" stroke="white" stroke-width="2" d="M68,122 117,165 176,194 279,225 311,252 353,323 399,367 428,382 479,381 551,357 601,357 648,384 682,412 711,442 746,490 817,546 904,569 999,574 1134,593"/>
-<path fill="none" stroke="white" stroke-width="2" d="M68,522 89,545 107,612 150,656 203,679 244,684 309,648 379,628 432,565 453,508 445,431 429,381"/>
-<path fill="none" stroke="white" stroke-width="2" d="M68,188 141,256 222,316 275,339 321,378 363,410 403,447 459,476 507,494 565,497 614,489 650,465 685,467 747,496"/>
-<path fill="none" stroke="white" stroke-width="2" d="M482,74 482,136 465,187 487,274 526,309 555,358 590,406 612,466 659,542 661,594 706,662 794,790 826,908"/>
-<path fill="none" stroke="white" stroke-width="2" d="M852,181 779,266 710,301 671,317 646,343 603,341 561,361 501,384 478,451 511,499 528,550 580,573 639,568 686,521 707,432 696,345 708,300"/>
-<path fill="none" stroke="white" stroke-width="2" d="M228,910 246,839 235,792 249,732 244,685 294,621 364,594 446,551 519,540 603,506 667,514 698,489 744,420 846,326 926,305 1135,348"/>
-<path fill="none" stroke="white" stroke-width="2" d="M282,910 363,883 443,824 516,762 568,747 591,718"/>
-<path fill="none" stroke="white" stroke-width="2" d="M1032,910 1050,831 1035,778 986,716 946,650 922,570"/>
-<path fill="none" stroke="#004daa" stroke-width="2.6" stroke-dasharray="17 8" d="M68,286 146,266 93,76"/>
-<path fill="none" stroke="#004daa" stroke-width="2.6" stroke-dasharray="17 8" d="M162,787 488,163 893,372 610,910"/>
-<path fill="none" stroke="#004daa" stroke-width="2.6" stroke-dasharray="17 8" d="M161,787 395,910"/>
-<path fill="none" stroke="#005487" stroke-width="1.4" stroke-dasharray="26 6 6 6" d="M68,119 550,361 723,427 1047,779"/>
-<path fill="none" stroke="#005487" stroke-width="1.4" stroke-dasharray="26 6 6 6" d="M138,117 242,346 301,541 302,624 382,853 576,785 685,746 743,678 760,574 742,425 656,370 533,345 433,364 342,424 302,541"/>
-<path fill="none" stroke="#005487" stroke-width="1.4" stroke-dasharray="26 6 6 6" d="M1087,239 1130,318 1044,498 935,718 859,855 829,910"/>
-<path fill="none" stroke="url(#vfr-blue)" stroke-width="10" d="M1134,359 1109,457 1088,534 1056,622 1029,741 1012,874 1035,910"/><text transform="translate(566,393) rotate(0)" font-size="12" class="town">NANTES</text><text transform="translate(492,458) rotate(0)" font-size="12" class="town">Herblain</text><text transform="translate(411,601) rotate(0)" font-size="12" class="town">Bouaye</text><text transform="translate(509,636) rotate(0)" font-size="12" class="town">St-Aignan</text><text transform="translate(564,655) rotate(0)" font-size="12" class="town">Pont St-Martin</text><text transform="translate(494,689) rotate(0)" font-size="12" class="hydro">Lac de Grand Lieu</text><text transform="translate(555,709) rotate(0)" font-size="12" class="town">La Chevrolière</text><text transform="translate(543,787) rotate(0)" font-size="12" class="town">St-Philbert-de-Grand-Lieu</text><text transform="translate(365,455) rotate(0)" font-size="12" class="town">Couëron</text><text transform="translate(408,491) rotate(0)" font-size="12" class="town">Le Pellerin</text><text transform="translate(425,510) rotate(0)" font-size="12" class="town">La Montagne</text><text transform="translate(137,285) rotate(0)" font-size="12" class="town">Cordemais</text><text transform="translate(107,177) rotate(0)" font-size="12" class="town">Savenay</text><text transform="translate(214,190) rotate(0)" font-size="12" class="town">Malville</text><text transform="translate(313,329) rotate(0)" font-size="12" class="town">St-Etienne</text><text transform="translate(377,240) rotate(0)" font-size="12" class="town">Vigneux-de-Bretagne</text><text transform="translate(435,350) rotate(0)" font-size="12" class="town">Sautron</text><text transform="translate(504,247) rotate(0)" font-size="12" class="town">Treillières</text><text transform="translate(567.99,316.7) rotate(0)" font-size="12" class="town">La Chapelle-sur-Erdre</text><text transform="translate(653,296) rotate(0)" font-size="12" class="town">Carquefou</text><text transform="translate(835,370) rotate(0)" font-size="12" class="town">St-Julien</text><text transform="translate(941,417) rotate(0)" font-size="12" class="town">Le Loroux-Bottereau</text><text transform="translate(718,530) rotate(0)" font-size="12" class="town">Vertou</text><text transform="translate(953,555) rotate(0)" font-size="12" class="town">Vallet</text><text transform="translate(965,681) rotate(0)" font-size="12" class="town">Clisson</text><text transform="translate(772,727) rotate(0)" font-size="12" class="town">Aigrefeuille</text><text transform="translate(96,654) rotate(0)" font-size="12" class="town">Chéméré</text><text transform="translate(781,356) rotate(0)" font-size="12" class="hydro">Loire</text><text transform="translate(355,478) rotate(0)" font-size="12" class="hydro">Loire</text><text transform="translate(907,648) rotate(0)" font-size="12" class="hydro">Sèvre Nantaise</text><text transform="translate(995,353) rotate(0)" font-size="12" class="town">Landemont</text><text transform="translate(1050,306) rotate(0)" font-size="12" class="town">St-Laurent-des-Autels</text>
-<use href="#vfr-spot" transform="translate(274,249) rotate(0) scale(1)"/><text transform="translate(274,235) rotate(0)" font-size="12" class="ident">299′</text>
-<use href="#vfr-spot" transform="translate(352,352) rotate(0) scale(1)"/><text transform="translate(352,338) rotate(0)" font-size="12" class="ident">273′</text>
-<use href="#vfr-spot" transform="translate(380,309) rotate(0) scale(1)"/><text transform="translate(380,295) rotate(0)" font-size="12" class="ident">252′</text>
-<use href="#vfr-spot" transform="translate(434,272) rotate(0) scale(1)"/><text transform="translate(434,258) rotate(0)" font-size="12" class="ident">247′</text>
-<use href="#vfr-spot" transform="translate(700,648) rotate(0) scale(1)"/><text transform="translate(700,634) rotate(0)" font-size="12" class="ident">188′</text>
-<use href="#vfr-spot" transform="translate(784,504) rotate(0) scale(1)"/><text transform="translate(784,490) rotate(0)" font-size="12" class="ident">912′</text>
-<use href="#vfr-spot" transform="translate(1045,378) rotate(0) scale(1)"/><text transform="translate(1045,364) rotate(0)" font-size="12" class="ident">354′</text>
-<use href="#vfr-spot" transform="translate(439,863) rotate(0) scale(1)"/><text transform="translate(439,849) rotate(0)" font-size="12" class="ident">168′</text>
-<use href="#vfr-obstacle" transform="translate(303,269) rotate(0) scale(1)"/><text transform="translate(303,255) rotate(0)" font-size="12" class="height">515′</text>
-<use href="#vfr-obstacle" transform="translate(371,326) rotate(0) scale(1)"/><text transform="translate(371,312) rotate(0)" font-size="12" class="height">509′</text>
-<use href="#vfr-obstacle" transform="translate(459,335) rotate(0) scale(1)"/><text transform="translate(459,321) rotate(0)" font-size="12" class="height">384′</text>
-<use href="#vfr-obstacle" transform="translate(527,402) rotate(0) scale(1)"/><text transform="translate(527,388) rotate(0)" font-size="12" class="height">541′</text>
-<use href="#vfr-obstacle" transform="translate(591,430) rotate(0) scale(1)"/><text transform="translate(591,416) rotate(0)" font-size="12" class="height">505′</text>
-<use href="#vfr-obstacle" transform="translate(617,449) rotate(0) scale(1)"/><text transform="translate(617,435) rotate(0)" font-size="12" class="height">522′</text>
-<use href="#vfr-obstacle" transform="translate(588,525) rotate(0) scale(1)"/><text transform="translate(588,511) rotate(0)" font-size="12" class="height">289′</text>
-<use href="#vfr-obstacle" transform="translate(695,519) rotate(0) scale(1)"/><text transform="translate(695,505) rotate(0)" font-size="12" class="height">338′</text>
-<use href="#vfr-obstacle" transform="translate(717,337) rotate(0) scale(1)"/><text transform="translate(717,323) rotate(0)" font-size="12" class="height">312′</text>
-<use href="#vfr-obstacle" transform="translate(806,471) rotate(0) scale(1)"/><text transform="translate(806,457) rotate(0)" font-size="12" class="height">397′</text>
-<use href="#vfr-obstacle" transform="translate(670,636) rotate(0) scale(1)"/><text transform="translate(670,622) rotate(0)" font-size="12" class="height">282′</text>
-<use href="#vfr-obstacle" transform="translate(796,843) rotate(0) scale(1)"/><text transform="translate(796,829) rotate(0)" font-size="12" class="height">348′</text>
-<use href="#vfr-obstacle" transform="translate(567,639) rotate(0) scale(1)"/><text transform="translate(567,625) rotate(0)" font-size="12" class="height">142′</text>
-<use href="#vfr-obstacle" transform="translate(1038,565) rotate(0) scale(1)"/><text transform="translate(1038,551) rotate(0)" font-size="12" class="height">549′</text>
-<use href="#vfr-obstacle" transform="translate(310,671) rotate(0) scale(1)"/><text transform="translate(310,657) rotate(0)" font-size="12" class="height">312′</text>
-<use href="#vfr-spot" transform="translate(999,446) rotate(0) scale(1)"/><text transform="translate(999,432) rotate(0)" font-size="12" class="ident">296′</text>
-<path fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round" d="M524,562 479,506 436.75,380.52"/>
-<use href="#vfr-direction" transform="translate(440.58,391.89) rotate(-108.61) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round" d="M524,562 479,559 399,542 320,510 305.48,474.13"/>
-<use href="#vfr-direction" transform="translate(309.98,485.25) rotate(-112.04) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round" d="M479,559 472,611 453,633 327,660 302.64,658.99"/>
-<use href="#vfr-direction" transform="translate(314.63,659.49) rotate(-177.62) scale(1)"/><text transform="translate(387.9,636.72) rotate(-12.09)" font-size="15" class="major">ATC CLEARANCE</text>
-<path fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round" d="M524,562 559,598 724.51,681.59"/>
-<use href="#vfr-direction" transform="translate(713.8,676.18) rotate(26.79) scale(1)"/><text transform="translate(587.14,624.54) rotate(26.79)" font-size="15" class="course">300°</text><text transform="translate(686.45,674.69) rotate(26.79)" font-size="15" class="course">120°</text>
-<path fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="13 4" d="M188.1,313.83 443,110"/>
-<use href="#vfr-direction" transform="translate(197.47,306.34) rotate(141.35) scale(1)"/>
-<use href="#vfr-direction" transform="translate(433.63,117.49) rotate(-38.65) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="13 4" d="M188.1,313.83 159,876"/>
-<use href="#vfr-direction" transform="translate(187.48,325.82) rotate(272.96) scale(1)"/>
-<use href="#vfr-direction" transform="translate(159.62,864.02) rotate(92.96) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="13 4" d="M974.32,706.23 891,870"/>
-<use href="#vfr-direction" transform="translate(968.88,716.92) rotate(296.96) scale(1)"/>
-<use href="#vfr-direction" transform="translate(896.44,859.31) rotate(116.96) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="1.8" stroke-dasharray="13 4" d="M974.32,706.23 1043,467"/>
-<use href="#vfr-direction" transform="translate(977.63,694.69) rotate(106.02) scale(1)"/>
-<use href="#vfr-direction" transform="translate(1039.69,478.54) rotate(-73.98) scale(1)"/>
-<path stroke="#111" stroke-width="10" d="M514,602 539,554"/><text transform="translate(417,718) rotate(0)" font-size="13" class="zone">MNM 1000′ SFC</text><text transform="translate(648,271) rotate(0)" font-size="13" class="zone">Model FLTs 500′ SFC</text><text transform="translate(703.21,406.74) rotate(0)" font-size="13" class="zone">Model FLTs 350′ SFC</text><text transform="translate(255,390) rotate(0)" font-size="13" class="zone">Model FLTs 1000′ SFC</text><text transform="translate(261,521) rotate(0)" font-size="13" class="zone">Model FLTs 650′ SFC</text><text transform="translate(655,365) rotate(0)" font-size="13" class="zone">3000′ SFC</text><text transform="translate(430,552) rotate(-65)" font-size="13" class="zone">1100′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="152.58" y="139" width="124.84" height="74"/><text transform="translate(215,150.5) rotate(0)" font-size="14" class="zone">CTR (D)</text><text transform="translate(215,167.5) rotate(0)" font-size="14" class="zone">St. Nazaire 2</text><text transform="translate(215,184.5) rotate(0)" font-size="14" class="zone">2500′</text><text transform="translate(215,201.5) rotate(0)" font-size="14" class="zone">1500′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="91.78" y="215.69" width="124.84" height="74"/><text transform="translate(154.2,227.19) rotate(0)" font-size="14" class="zone">CTR (D)</text><text transform="translate(154.2,244.19) rotate(0)" font-size="14" class="zone">St. Nazaire 1</text><text transform="translate(154.2,261.19) rotate(0)" font-size="14" class="zone">1500′</text><text transform="translate(154.2,278.19) rotate(0)" font-size="14" class="zone">SFC</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="459.28" y="228" width="81.44" height="74"/><text transform="translate(500,239.5) rotate(0)" font-size="14" class="zone">TMA (D)</text><text transform="translate(500,256.5) rotate(0)" font-size="14" class="zone">Nantes 3</text><text transform="translate(500,273.5) rotate(0)" font-size="14" class="zone">FL 115</text><text transform="translate(500,290.5) rotate(0)" font-size="14" class="zone">FL 55</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="307.28" y="542" width="81.44" height="74"/><text transform="translate(348,553.5) rotate(0)" font-size="14" class="zone">CTR (D)</text><text transform="translate(348,570.5) rotate(0)" font-size="14" class="zone">Nantes 1</text><text transform="translate(348,587.5) rotate(0)" font-size="14" class="zone">1500′</text><text transform="translate(348,604.5) rotate(0)" font-size="14" class="zone">SFC</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="291.28" y="730" width="81.44" height="74"/><text transform="translate(332,741.5) rotate(0)" font-size="14" class="zone">CTR (D)</text><text transform="translate(332,758.5) rotate(0)" font-size="14" class="zone">Nantes 2</text><text transform="translate(332,775.5) rotate(0)" font-size="14" class="zone">2500′</text><text transform="translate(332,792.5) rotate(0)" font-size="14" class="zone">1500′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="782.6" y="376" width="98.8" height="74"/><text transform="translate(832,387.5) rotate(0)" font-size="14" class="zone">TMA (D)</text><text transform="translate(832,404.5) rotate(0)" font-size="14" class="zone">Nantes 1.1</text><text transform="translate(832,421.5) rotate(0)" font-size="14" class="zone">3500′</text><text transform="translate(832,438.5) rotate(0)" font-size="14" class="zone">2500′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="853.28" y="471" width="81.44" height="74"/><text transform="translate(894,482.5) rotate(0)" font-size="14" class="zone">TMA (D)</text><text transform="translate(894,499.5) rotate(0)" font-size="14" class="zone">Nantes 2</text><text transform="translate(894,516.5) rotate(0)" font-size="14" class="zone">FL 55</text><text transform="translate(894,533.5) rotate(0)" font-size="14" class="zone">3500′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="967.28" y="786" width="81.44" height="74"/><text transform="translate(1008,797.5) rotate(0)" font-size="14" class="zone">TMA (D)</text><text transform="translate(1008,814.5) rotate(0)" font-size="14" class="zone">Nantes 3</text><text transform="translate(1008,831.5) rotate(0)" font-size="14" class="zone">FL 115</text><text transform="translate(1008,848.5) rotate(0)" font-size="14" class="zone">FL 55</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="204.3" y="546" width="55.4" height="40"/><text transform="translate(232,557.5) rotate(0)" font-size="14" class="zone">FL 55</text><text transform="translate(232,574.5) rotate(0)" font-size="14" class="zone">1700′</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="991.94" y="563.5" width="90.12" height="57"/><text transform="translate(1037,575) rotate(0)" font-size="14" class="zone">LF-R149B</text><text transform="translate(1037,592) rotate(0)" font-size="14" class="zone">1800′ SFC</text><text transform="translate(1037,609) rotate(0)" font-size="14" class="zone">800′ SFC</text>
-<rect stroke="#005487" stroke-width="1" fill="white" x="1039.94" y="696.5" width="90.12" height="57"/><text transform="translate(1085,708) rotate(0)" font-size="14" class="zone">LF-R149D</text><text transform="translate(1085,725) rotate(0)" font-size="14" class="zone">2200′ SFC</text><text transform="translate(1085,742) rotate(0)" font-size="14" class="zone">800′ SFC</text>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="72.86" y="81.5" width="194.28" height="57"/><text transform="translate(170,93) rotate(0)" font-size="14" class="major">REPs NE, E, SW, W, NW</text><text transform="translate(170,110) rotate(0)" font-size="14" class="major">ARR 1500′ / DEP 1000′</text><text transform="translate(170,127) rotate(0)" font-size="14" class="major">Recommended</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M524,562 636,513"/>
-<use href="#enr-rose" transform="translate(524,562) rotate(0) scale(1.43)"/>
-<use href="#enr-vor-dme" transform="translate(524,562) rotate(0) scale(1)"/>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="589.7" y="494" width="92.6" height="38"/><text transform="translate(636,505) rotate(0)" font-size="13" class="major">VOR/DME</text><text transform="translate(636,521) rotate(0)" font-size="13" class="major">115.50 NTS</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M424,775 499,738"/>
-<use href="#enr-ndb" transform="translate(424,775) rotate(0) scale(1)"/>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="468.82" y="719" width="60.36" height="38"/><text transform="translate(499,730) rotate(0)" font-size="13" class="major">NDB</text><text transform="translate(499,746) rotate(0)" font-size="13" class="major">369 GL</text>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="966.32" y="441.5" width="153.36" height="51"/><text transform="translate(1043,452) rotate(0)" font-size="12" class="major">E1  063°/27 NTS</text><text transform="translate(1043,467) rotate(0)" font-size="12" class="major">N47 22.3  W001 01.3</text><text transform="translate(1043,482) rotate(0)" font-size="12" class="major">Pont de Varades</text>
-<use href="#vfr-request" transform="translate(1111,452) rotate(0) scale(0.78)"/>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="814.32" y="844.5" width="153.36" height="51"/><text transform="translate(891,855) rotate(0)" font-size="12" class="major">E3  158°/21 NTS</text><text transform="translate(891,870) rotate(0)" font-size="12" class="major">N46 50.3  W001 25.0</text><text transform="translate(891,885) rotate(0)" font-size="12" class="major">St-Denis Les Lucs</text>
-<use href="#vfr-request" transform="translate(959,855) rotate(0) scale(0.78)"/>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="82.32" y="850.5" width="153.36" height="51"/><text transform="translate(159,861) rotate(0)" font-size="12" class="major">W4  211°/22 NTS</text><text transform="translate(159,876) rotate(0)" font-size="12" class="major">N46 50.8  W001 52.9</text><text transform="translate(159,891) rotate(0)" font-size="12" class="major">Challans</text>
-<use href="#vfr-request" transform="translate(227,861) rotate(0) scale(0.78)"/>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="366.32" y="84.5" width="153.36" height="51"/><text transform="translate(443,95) rotate(0)" font-size="12" class="major">W1  018°/17 NTS</text><text transform="translate(443,110) rotate(0)" font-size="12" class="major">N47 26.4  W001 30.0</text><text transform="translate(443,125) rotate(0)" font-size="12" class="major">Nort sur Erdre</text>
-<use href="#vfr-request" transform="translate(511,95) rotate(0) scale(0.78)"/>
-<use href="#vfr-request" transform="translate(436.75,380.52) rotate(0) scale(1)"/><text transform="translate(394.75,399.02) rotate(0)" font-size="15" class="ident">NW</text><text transform="translate(394.75,412.02) rotate(0)" font-size="11.5" class="major">334°/6.5 NTS</text><text transform="translate(394.75,425.02) rotate(0)" font-size="11.5" class="major">N47 15.4</text><text transform="translate(394.75,438.02) rotate(0)" font-size="11.5" class="major">W001 41.1</text>
-<use href="#vfr-compulsory" transform="translate(305.48,474.13) rotate(0) scale(1)"/><text transform="translate(235.48,414.13) rotate(0)" font-size="15" class="ident">W</text><text transform="translate(235.48,427.13) rotate(0)" font-size="11.5" class="major">292°/7.6 NTS</text><text transform="translate(235.48,440.13) rotate(0)" font-size="11.5" class="major">N47 12.4</text><text transform="translate(235.48,453.13) rotate(0)" font-size="11.5" class="major">W001 47.2</text><text transform="translate(235.48,466.13) rotate(0)" font-size="11.5" class="major">Martinière canal lock</text>
-<use href="#vfr-request" transform="translate(816.94,578.1) rotate(0) scale(1)"/><text transform="translate(873.94,553.1) rotate(0)" font-size="15" class="ident">NE</text><text transform="translate(873.94,566.1) rotate(0)" font-size="11.5" class="major">094°/9.1 NTS</text><text transform="translate(873.94,579.1) rotate(0)" font-size="11.5" class="major">N47 09.1</text><text transform="translate(873.94,592.1) rotate(0)" font-size="11.5" class="major">W001 23.4</text><text transform="translate(873.94,605.1) rotate(0)" font-size="11.5" class="major">La Haye Fouassière</text>
-<use href="#vfr-compulsory" transform="translate(724.51,681.59) rotate(0) scale(1)"/><text transform="translate(778.51,641.59) rotate(0)" font-size="15" class="ident">E</text><text transform="translate(778.51,654.59) rotate(0)" font-size="11.5" class="major">121°/7.7 NTS</text><text transform="translate(778.51,667.59) rotate(0)" font-size="11.5" class="major">N47 05.8</text><text transform="translate(778.51,680.59) rotate(0)" font-size="11.5" class="major">W001 27.7</text><text transform="translate(778.51,693.59) rotate(0)" font-size="11.5" class="major">Butay roundabout</text>
-<use href="#vfr-request" transform="translate(302.64,658.99) rotate(0) scale(1)"/><text transform="translate(250.64,654.99) rotate(0)" font-size="15" class="ident">SW</text><text transform="translate(250.64,667.99) rotate(0)" font-size="11.5" class="major">247°/7.9 NTS</text><text transform="translate(250.64,680.99) rotate(0)" font-size="11.5" class="major">N47 06.5</text><text transform="translate(250.64,693.99) rotate(0)" font-size="11.5" class="major">W001 47.3</text><text transform="translate(250.64,706.99) rotate(0)" font-size="11.5" class="major">Sainte Pazanne</text>
-<use href="#vfr-request" transform="translate(188.1,313.83) rotate(0) scale(1)"/><text transform="translate(134.1,327.83) rotate(0)" font-size="15" class="ident">W2</text><text transform="translate(134.1,340.83) rotate(0)" font-size="11.5" class="major">307°/13 NTS</text><text transform="translate(134.1,353.83) rotate(0)" font-size="11.5" class="major">N47 17.5</text><text transform="translate(134.1,366.83) rotate(0)" font-size="11.5" class="major">W001 52.7</text><text transform="translate(134.1,379.83) rotate(0)" font-size="11.5" class="major">Cordemais</text>
-<use href="#vfr-request" transform="translate(88.85,780.18) rotate(0) scale(1)"/><text transform="translate(137.85,768.18) rotate(0)" font-size="15" class="ident">W3</text><text transform="translate(137.85,781.18) rotate(0)" font-size="11.5" class="major">244°/16 NTS</text><text transform="translate(137.85,794.18) rotate(0)" font-size="11.5" class="major">N47 02.6</text><text transform="translate(137.85,807.18) rotate(0)" font-size="11.5" class="major">W001 57.2</text><text transform="translate(137.85,820.18) rotate(0)" font-size="11.5" class="major">Bourgneuf en Retz</text>
-<use href="#vfr-request" transform="translate(974.32,706.23) rotate(0) scale(1)"/><text transform="translate(930.32,699.23) rotate(0)" font-size="15" class="ident">E2</text><text transform="translate(930.32,712.23) rotate(0)" font-size="11.5" class="major">109°/15 NTS</text><text transform="translate(930.32,725.23) rotate(0)" font-size="11.5" class="major">N47 05.0</text><text transform="translate(930.32,738.23) rotate(0)" font-size="11.5" class="major">W001 16.1</text><text transform="translate(930.32,751.23) rotate(0)" font-size="11.5" class="major">Clisson</text>
-<use href="#vfr-hold" transform="translate(479,559) rotate(0) scale(1)"/><text transform="translate(489,579) rotate(0)" font-size="15" class="ident">HW</text>
-<use href="#vfr-hold" transform="translate(559,598) rotate(0) scale(1)"/><text transform="translate(539,616) rotate(0)" font-size="15" class="ident">HE</text>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M754,653 775,630 808,645 830,610 870,607 907,582 943,601 987,584 1016,605 1020,633 1068,634 1083,670 1111,669 1100,703 1063,720 1073,750 1030,783 1020,829 968,862 930,843 894,855 875,798 834,809 796,793 751,756 737,716"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M1096,506 1111,495 1149,512 1139,547 1110,544"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M579,727 605,701 651,722 660,753 617,773 575,764"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M669,987 691,967 727,983 755,1003 734,1023 698,1018"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M591,1098 614,1109 627,1138 598,1159 574,1141"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M411,294 455,263 468,291 444,335 409,331"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M928,370 963,390 971,411 925,431 906,410"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M833,1017 870,1018 915,1055 877,1075 832,1060"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M1121,825 1156,824 1171,858 1142,891 1104,881"/>
+<path fill="#e8e9e6" fill-opacity=".46" stroke="#d6d7d4" stroke-width="1" d="M1581,1118 1613,1113 1644,1159 1612,1176 1582,1167"/>
+<path fill="none" stroke="#a9eeef" stroke-width="24" stroke-linejoin="round" opacity=".58" d="M86,472 146,485 218,505 257,532 304,537 337,560 385,611 424,621 471,666 520,686 549,706 548,744 530,782 541,798 579,803 633,786 683,777 719,787 773,805 816,820 848,834 896,827 934,820 965,812 992,792 1025,785 1058,760 1100,734 1166,701 1222,649 1326,540 1393,507 1470,440 1540,362"/>
+<path fill="#e1faf9" stroke="#317b95" stroke-width="1.5" d="M654,1078 682,1056 722,1061 753,1082 760,1123 749,1149 752,1181 727,1214 737,1243 719,1286 694,1274 685,1240 661,1229 650,1182 618,1176 603,1156 634,1138 652,1124 654,1078"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M112,469 164,472 205,491 251,501 295,530 348,552 408,586 447,617 505,652 537,659 564,691 574,714 566,756 575,784 631,766 680,767 740,777 805,802 871,817 903,816 971,794 1008,787 1049,761 1111,716 1140,709 1199,662 1260,594 1322,532 1391,501 1440,454 1523,380"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M114,490 185,503 243,536 308,551 337,572 378,623 418,641 472,679 530,708 526,740 510,788 526,815 570,818 632,800 694,789 764,808 814,827 864,843 916,832 976,820 1010,801 1065,771 1120,733 1176,708 1235,645 1282,590 1340,548 1409,516 1480,450 1550,376"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M273,548 343,619 395,677 466,753 489,787 504,798"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M933,131 944,190 974,210 935,251 928,290 961,348 1011,392 1006,479 1028,534 986,607 989,664 1021,721 1007,782"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M1010,784 1041,803 1064,832 1113,846 1160,880 1210,897 1265,948 1363,978 1410,1017 1463,1007 1483,1022 1500,1051 1533,1077 1572,1127 1612,1165 1626,1194 1668,1263 1730,1292 1780,1285 1820,1325 1905,1354"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M1020,814 1057,874 1027,911 1028,933 1083,995 1102,1067 1139,1089 1170,1124 1173,1186 1213,1231 1244,1318 1268,1381 1289,1517"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M712,1070 707,1036 690,1009 668,988 672,930 656,897 621,886 589,845 577,809"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M607,487 583,521 546,536 517,559 475,566 478,601 466,646"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M112,342 171,329 185,360 171,394 125,402 110,434"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M293,124 309,185 370,213 378,265 348,302 322,362 329,445 311,503"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M418,127 445,172 438,242 463,273 482,319 539,369 570,405 597,474"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M556,126 567,157 552,204 574,239 620,269 637,309 682,330 767,351 781,406"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M1347,515 1478,485 1540,469 1587,485 1613,527 1633,555 1658,638 1709,655 1733,671"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M1456,701 1491,737 1509,784 1498,818 1471,841 1482,919 1511,964 1483,1034"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M272,1373 398,1314 444,1295 468,1236 500,1229 510,1182 561,1127 620,1112 660,1136"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M985,1169 1042,1124 1068,1188 1043,1253 1055,1290 1128,1348 1195,1364"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M804,1192 851,1246 898,1263 913,1315 1024,1330 1059,1362 1072,1420 1114,1441"/>
+<path fill="none" stroke="#668e96" stroke-width="1.15" opacity=".72" stroke-linejoin="round" d="M1611,1498 1627,1440 1661,1394 1709,1307 1728,1285 1839,1212 1898,1182"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M170,715 202,764 240,799 257,793 300,804 349,791 439,749 506,702"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M198,125 201,199 195,259 225,304 248,374 267,464 302,510 317,541 349,549 378,563"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M327,510 379,488 401,454 431,439 487,427 511,411 570,410 620,443 701,464"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M488,414 510,474 509,521 483,558 507,606 559,638 570,711 609,731"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M547,498 591,486 656,495 719,555 768,588 803,602 833,622"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M607,265 656,289 692,378 753,417 786,433 817,463 853,490 866,534"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M730,632 824,639 877,676 907,691 936,759 952,786 976,799"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M847,734 924,791 959,825 1029,813 1089,775 1141,719 1189,665"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M865,550 877,577 865,618 885,664 946,701 977,718 1002,765 1027,779"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M1047,506 1041,552 1024,590 1007,670 987,698 959,741 927,814 873,846 777,853"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M907,1015 960,1064 940,1116 925,1150 904,1234 870,1276 858,1355 803,1395 720,1442 680,1519"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M596,1140 653,1257 735,1301 847,1295 931,1308 1020,1270 1098,1264 1157,1215 1216,1217 1227,1173"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M1184,634 1273,660 1366,753 1437,777 1504,766 1604,751 1669,710 1767,729"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M1221,792 1316,784 1379,818 1435,844 1494,871 1583,948 1656,1072 1639,1171"/>
+<path fill="none" stroke="#858984" stroke-width="1.15" opacity=".58" stroke-linejoin="round" d="M1399,919 1512,1027 1541,1024 1660,1054 1742,1025 1798,991 1900,1008"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M109,270 158,252 193,256 226,285 261,308 307,334 354,347 431,365 469,375 507,415 539,460 579,505 619,552 655,596 689,621 712,625 746,636 791,634 844,619 898,603 930,601 967,587 994,584 1019,566 1042,565 1062,570 1084,564 1104,535 1139,514 1174,516 1238,490 1307,454 1361,369"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M804,118 802,188 806,235 786,275 774,327 781,366 805,429 832,477 874,513 899,562 929,600 942,618 954,630"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M724,639 747,674 748,701 788,708 819,717 847,730 855,685 846,643 858,620 899,604 925,602 946,608 970,593 991,588 1000,611 1033,624 1083,642 1120,665 1163,702 1205,747 1237,807 1325,884 1407,918 1497,949 1584,951 1667,952 1768,955 1821,978 1897,1018"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M1170,515 1165,579 1178,637 1177,682 1167,710 1145,762 1159,808 1148,849 1119,883 1098,915 1077,934 1034,945 991,937 937,909 895,901 876,875 877,830 853,807 837,768 849,733 882,748 899,751"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M1048,813 1082,856 1098,917 1090,967 1098,1015 1112,1044 1151,1097 1228,1170 1286,1252 1327,1316 1348,1399 1378,1453 1404,1525"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M307,1037 388,1030 407,1039 528,1050 627,1013 649,1008 696,972 726,936 739,906 762,903 798,910 842,936 875,919 890,901"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M454,1522 466,1498 562,1481 613,1450 690,1401 748,1358 798,1323 870,1274 902,1265 947,1245 981,1197"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M878,830 925,824 967,809 1004,810 1041,803"/>
+<path fill="none" stroke="#282724" stroke-width="9" stroke-linejoin="round" d="M884,592 905,606 916,625 942,631"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M109,270 158,252 193,256 226,285 261,308 307,334 354,347 431,365 469,375 507,415 539,460 579,505 619,552 655,596 689,621 712,625 746,636 791,634 844,619 898,603 930,601 967,587 994,584 1019,566 1042,565 1062,570 1084,564 1104,535 1139,514 1174,516 1238,490 1307,454 1361,369"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M804,118 802,188 806,235 786,275 774,327 781,366 805,429 832,477 874,513 899,562 929,600 942,618 954,630"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M724,639 747,674 748,701 788,708 819,717 847,730 855,685 846,643 858,620 899,604 925,602 946,608 970,593 991,588 1000,611 1033,624 1083,642 1120,665 1163,702 1205,747 1237,807 1325,884 1407,918 1497,949 1584,951 1667,952 1768,955 1821,978 1897,1018"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M1170,515 1165,579 1178,637 1177,682 1167,710 1145,762 1159,808 1148,849 1119,883 1098,915 1077,934 1034,945 991,937 937,909 895,901 876,875 877,830 853,807 837,768 849,733 882,748 899,751"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M1048,813 1082,856 1098,917 1090,967 1098,1015 1112,1044 1151,1097 1228,1170 1286,1252 1327,1316 1348,1399 1378,1453 1404,1525"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M307,1037 388,1030 407,1039 528,1050 627,1013 649,1008 696,972 726,936 739,906 762,903 798,910 842,936 875,919 890,901"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M454,1522 466,1498 562,1481 613,1450 690,1401 748,1358 798,1323 870,1274 902,1265 947,1245 981,1197"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M878,830 925,824 967,809 1004,810 1041,803"/>
+<path fill="none" stroke="white" stroke-width="6.4" stroke-linejoin="round" d="M884,592 905,606 916,625 942,631"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M109,270 158,252 193,256 226,285 261,308 307,334 354,347 431,365 469,375 507,415 539,460 579,505 619,552 655,596 689,621 712,625 746,636 791,634 844,619 898,603 930,601 967,587 994,584 1019,566 1042,565 1062,570 1084,564 1104,535 1139,514 1174,516 1238,490 1307,454 1361,369"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M804,118 802,188 806,235 786,275 774,327 781,366 805,429 832,477 874,513 899,562 929,600 942,618 954,630"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M724,639 747,674 748,701 788,708 819,717 847,730 855,685 846,643 858,620 899,604 925,602 946,608 970,593 991,588 1000,611 1033,624 1083,642 1120,665 1163,702 1205,747 1237,807 1325,884 1407,918 1497,949 1584,951 1667,952 1768,955 1821,978 1897,1018"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M1170,515 1165,579 1178,637 1177,682 1167,710 1145,762 1159,808 1148,849 1119,883 1098,915 1077,934 1034,945 991,937 937,909 895,901 876,875 877,830 853,807 837,768 849,733 882,748 899,751"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M1048,813 1082,856 1098,917 1090,967 1098,1015 1112,1044 1151,1097 1228,1170 1286,1252 1327,1316 1348,1399 1378,1453 1404,1525"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M307,1037 388,1030 407,1039 528,1050 627,1013 649,1008 696,972 726,936 739,906 762,903 798,910 842,936 875,919 890,901"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M454,1522 466,1498 562,1481 613,1450 690,1401 748,1358 798,1323 870,1274 902,1265 947,1245 981,1197"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M878,830 925,824 967,809 1004,810 1041,803"/>
+<path fill="none" stroke="#514d46" stroke-width="1" d="M884,592 905,606 916,625 942,631"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M103,276 169,316 209,349 231,391 298,426 339,469 387,515 441,541 491,574 590,664 609,730 658,764 744,779 792,824 885,826 944,804 978,789 1050,771 1113,724 1190,661 1343,521 1438,462 1539,369"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M1044,373 1029,446 1007,491 1015,569 1024,620 1096,652 1155,526 1156,486 1211,410 1212,375"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M943,828 1012,826 1106,838 1169,858 1262,881 1323,901 1361,935 1380,977 1461,1006 1505,1076 1574,1149 1640,1207 1674,1261 1744,1299 1782,1280 1848,1296 1899,1304"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M95,817 147,869 178,959 206,1047 237,1084 302,1114 360,1125 412,1144 495,1124 545,1113 653,1028 740,973 788,933 823,904 885,860 927,836 986,796"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M301,1115 259,1234 220,1265 122,1324 201,1366 301,1395"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M426,1132 401,1255 389,1363 386,1437 428,1522"/>
+<path fill="none" stroke="#222" stroke-width="2.6" stroke-dasharray="22 9 5 9" d="M1510,1524 1594,1408 1603,1320 1623,1256 1637,1189"/>
+<path stroke="#0046a9" stroke-width="3.2" fill="none" d="M858,1004 836,1004 778,974 767,962 768,946 814,858 826,847 842,846 901,876 912,888 912,902"/>
+<path fill="none" stroke="#004cad" stroke-width="4.3" stroke-dasharray="23 11" d="M108,477 242,446 177,195"/>
+<path fill="none" stroke="#004cad" stroke-width="4.3" stroke-dasharray="23 11" d="M662,1520 265,1312 811,270 1485,621 1011,1521"/>
+<path fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7" d="M112,181 312,261 525,334 809,431 806,504 771,655 738,708 763,845 844,947 994,995 1099,1057 1180,1135 1259,1279 1325,1437"/>
+<path fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7" d="M490,906 515,807 547,707 615,644 686,609 765,581 850,571 915,573 1009,599 1086,635 1149,681 1204,746 1243,829 1262,909 1263,999 1245,1064 1202,1167 1151,1226 1098,1266 1022,1303 640,1423 499,965 499,913"/>
+<path fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7" d="M1883,544 1811,382"/>
+<path fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7" d="M1882,536 1360,1524"/>
+<path fill="none" stroke="#00487e" stroke-width="2.1" stroke-dasharray="27 7 6 7" d="M1742,1269 1583,1428 1542,1516"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M1892,580 1868,649 1834,808 1802,948 1779,1046 1750,1136 1720,1284 1686,1463 1728,1519"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M778,767 789,716 830,684 845,687 850,733 838,768 791,790 775,764"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M808,884 829,855 861,857 888,880 861,910 824,901 808,884"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M669,977 700,967 733,980 766,1002 765,1024 742,1036 700,1028 667,1004 669,977"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M790,1045 818,1031 869,1039 902,1053 905,1074 870,1090 809,1073 790,1059 790,1045"/>
+<path fill="none" stroke="url(#vfr-blue)" stroke-width="15" d="M913,1072 938,1047 958,1054 962,1072"/>
+<path fill="none" stroke="url(#vfr-green)" stroke-width="13" d="M660,1064 672,1038 711,1032 754,1048 762,1114 759,1169 741,1221 740,1290 698,1292 684,1251 644,1228 628,1186 601,1174 600,1148 646,1139 660,1064"/>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M103,234 338,306 407,288 543,123"/><text transform="translate(160.29,256.78) rotate(17.03)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(277.79,292.78) rotate(17.03)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(444.86,249.93) rotate(-50.5)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(512.86,167.43) rotate(-50.5)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M102,365 215,449 368,543 473,629 544,643 612,651 696,644 792,654 893,782 982,926 1203,1192"/><text transform="translate(155.52,411.01) rotate(36.63)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(288.88,500.26) rotate(31.57)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(417.33,589.87) rotate(39.32)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(743.48,653.97) rotate(5.95)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(838.57,721.1) rotate(51.72)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(933.25,856.63) rotate(58.28)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1014.99,973.53) rotate(50.28)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1088.65,1062.2) rotate(50.28)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1162.32,1150.86) rotate(50.28)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M117,223 400,320 664,456 786,511 965,580 1145,664 1302,744 1386,560 1492,550 1626,569 1773,543 1885,542"/><text transform="translate(162.55,243.9) rotate(18.92)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(256.88,276.23) rotate(18.92)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(351.21,308.56) rotate(18.92)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(441.71,347.11) rotate(27.26)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(529.71,392.44) rotate(27.26)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(617.71,437.78) rotate(27.26)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(722.95,488.06) rotate(24.27)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(828.95,532.92) rotate(21.08)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(918.45,567.42) rotate(21.08)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1007.89,605.53) rotate(25.02)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1097.89,647.53) rotate(25.02)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1221.23,708.45) rotate(27)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1327.55,700.08) rotate(-65.46)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1369.55,608.08) rotate(-65.46)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1439.47,559.98) rotate(-5.39)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1558.3,564.45) rotate(8.07)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1700.37,560.92) rotate(-10.03)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1829.04,547.5) rotate(-0.51)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M407,293 341,465 248,518"/><text transform="translate(378.67,380.79) rotate(-69.01)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(296.98,495.84) rotate(-29.68)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M574,729 539,593 391,502 322,354 112,222"/><text transform="translate(551.66,662.25) rotate(75.57)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(462.38,551.76) rotate(31.59)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(351.97,430.11) rotate(65)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(266.84,325.23) rotate(32.15)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(161.84,259.23) rotate(32.15)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M822,1514 881,1439 923,1326 950,1180 1018,970 1048,825 1157,740 1306,676"/><text transform="translate(855.43,1479.59) rotate(-51.81)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(906.69,1384.24) rotate(-69.61)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(941.42,1253.91) rotate(-79.52)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(971.76,1129.04) rotate(-72.06)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1005.76,1024.04) rotate(-72.06)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1037.9,898.51) rotate(-78.31)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1105.57,786.44) rotate(-37.95)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1233.47,712.59) rotate(-23.24)" font-size="14" text-anchor="middle" class="zone">T</text>
+<path fill="none" stroke="#1b4357" stroke-width="1.4" d="M753,728 664,725 606,742 538,807 417,835 370,873 353,936 404,990 476,962 565,918 648,940 772,876 849,862 1083,960 1281,928 1516,976 1898,1061"/><text transform="translate(478.63,825.87) rotate(-13.03)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(522.72,944.48) rotate(-26.31)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(712.29,912.44) rotate(-27.3)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(905.57,891.11) rotate(22.72)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1022.57,940.11) rotate(22.72)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1133.3,956.94) rotate(-9.18)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1232.3,940.94) rotate(-9.18)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1338.75,944.9) rotate(11.54)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1456.25,968.9) rotate(11.54)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1562.66,991.51) rotate(12.54)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1658.16,1012.76) rotate(12.54)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1753.66,1034.01) rotate(12.54)" font-size="14" text-anchor="middle" class="zone">T</text><text transform="translate(1849.16,1055.26) rotate(12.54)" font-size="14" text-anchor="middle" class="zone">T</text>
+<use href="#vfr-junction" transform="translate(310,334) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(468,375) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(510,415) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(615,551) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(749,670) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(749,698) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(793,600) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(821,718) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(848,730) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(844,618) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(856,616) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(900,560) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(889,588) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(931,600) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(942,615) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(954,630) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(999,612) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1104,533) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1177,501) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1174,516) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1178,637) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1176,680) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1166,704) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1144,764) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1238,807) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1325,884) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1584,951) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1767,955) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1048,813) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1098,1015) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(1034,945) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(854,778) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(874,789) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(868,815) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(741,907) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(635,1014) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(306,1036) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(466,1497) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(870,1274) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(902,1265) rotate(0) scale(1)"/>
+<use href="#vfr-junction" transform="translate(981,1197) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(1684,422) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(1675,507) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(1312,474) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(1025,757) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(1340,782) rotate(0) scale(1)"/>
+<use href="#vfr-church" transform="translate(214,999) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(470,681) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(455,828) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(1069,413) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(1164,708) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(1731,1162) rotate(0) scale(1)"/>
+<use href="#vfr-model" transform="translate(663,1458) rotate(0) scale(1)"/>
+<use href="#vfr-parachute" transform="translate(1109,592) rotate(0) scale(1)"/>
+<use href="#vfr-heliport" transform="translate(994,784) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(693,1091) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(710,1116) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(684,1217) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(716,1241) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(637,1151) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(741,1124) rotate(0) scale(1)"/>
+<use href="#vfr-marsh" transform="translate(806,1169) rotate(0) scale(1)"/>
+<use href="#vfr-spot" transform="translate(458,411) rotate(0) scale(1)"/><text transform="translate(438,395) rotate(0)" font-size="16" text-anchor="middle" class="ident">299′</text>
+<use href="#vfr-spot" transform="translate(522,466) rotate(0) scale(1)"/><text transform="translate(521,484) rotate(0)" font-size="16" text-anchor="middle" class="ident">299′</text>
+<use href="#vfr-spot" transform="translate(642,491) rotate(0) scale(1)"/><text transform="translate(664,482) rotate(0)" font-size="16" text-anchor="middle" class="ident">252′</text>
+<use href="#vfr-spot" transform="translate(600,565) rotate(0) scale(1)"/><text transform="translate(590,580) rotate(0)" font-size="16" text-anchor="middle" class="ident">273′</text>
+<use href="#vfr-spot" transform="translate(721,447) rotate(0) scale(1)"/><text transform="translate(749,449) rotate(0)" font-size="16" text-anchor="middle" class="ident">247′</text>
+<use href="#vfr-spot" transform="translate(872,513) rotate(0) scale(1)"/><text transform="translate(845,514) rotate(0)" font-size="16" text-anchor="middle" class="ident">217′</text>
+<use href="#vfr-spot" transform="translate(1750,626) rotate(0) scale(1)"/><text transform="translate(1725,624) rotate(0)" font-size="16" text-anchor="middle" class="ident">354′</text>
+<use href="#vfr-spot" transform="translate(1633,750) rotate(0) scale(1)"/><text transform="translate(1655,741) rotate(0)" font-size="16" text-anchor="middle" class="ident">296′</text>
+<use href="#vfr-spot" transform="translate(1172,1082) rotate(0) scale(1)"/><text transform="translate(1183,1067) rotate(0)" font-size="16" text-anchor="middle" class="ident">188′</text>
+<use href="#vfr-spot" transform="translate(732,1440) rotate(0) scale(1)"/><text transform="translate(760,1430) rotate(0)" font-size="16" text-anchor="middle" class="ident">168′</text>
+<use href="#vfr-lit" transform="translate(507,448) rotate(0) scale(1)"/><text transform="translate(533,416) rotate(0)" font-size="16" text-anchor="middle" class="height">515′</text>
+<use href="#vfr-lit" transform="translate(620,537) rotate(0) scale(1)"/><text transform="translate(644,513) rotate(0)" font-size="16" text-anchor="middle" class="height">509′</text>
+<use href="#vfr-lit" transform="translate(768,550) rotate(0) scale(1)"/><text transform="translate(753,520) rotate(0)" font-size="16" text-anchor="middle" class="height">384′</text>
+<use href="#vfr-lit" transform="translate(1197,563) rotate(0) scale(1)"/><text transform="translate(1218,539) rotate(0)" font-size="16" text-anchor="middle" class="height">312′</text>
+<use href="#vfr-lit" transform="translate(1510,626) rotate(0) scale(1)"/><text transform="translate(1537,601) rotate(0)" font-size="16" text-anchor="middle" class="height">413′</text>
+<use href="#vfr-lit" transform="translate(1264,843) rotate(0) scale(1)"/>
+<rect stroke="#111" stroke-width="2" fill="white" x="1282" y="808" width="74" height="28"/><text transform="translate(1319,822) rotate(0)" font-size="24" text-anchor="middle" class="display">912′</text>
+<use href="#vfr-lit" transform="translate(1728,928) rotate(0) scale(1)"/><text transform="translate(1748,900) rotate(0)" font-size="16" text-anchor="middle" class="height">548′</text>
+<use href="#vfr-lit" transform="translate(529,1122) rotate(0) scale(1)"/><text transform="translate(520,1067) rotate(0)" font-size="16" text-anchor="middle" class="height">312′</text>
+<use href="#vfr-lit" transform="translate(1158,859) rotate(0) scale(1)"/><text transform="translate(1180,825) rotate(0)" font-size="16" text-anchor="middle" class="height">338′</text>
+<use href="#vfr-lit" transform="translate(811,910) rotate(0) scale(1)"/><text transform="translate(781,886) rotate(0)" font-size="16" text-anchor="middle" class="height">270′</text>
+<use href="#vfr-lit" transform="translate(982,873) rotate(0) scale(1)"/><text transform="translate(951,851) rotate(0)" font-size="16" text-anchor="middle" class="height">194′</text>
+<use href="#vfr-lit" transform="translate(1101,945) rotate(0) scale(1)"/><text transform="translate(1127,911) rotate(0)" font-size="16" text-anchor="middle" class="height">295′</text>
+<use href="#vfr-lit" transform="translate(1119,1077) rotate(0) scale(1)"/><text transform="translate(1132,1056) rotate(0)" font-size="16" text-anchor="middle" class="height">282′</text>
+<use href="#vfr-lit" transform="translate(1334,1368) rotate(0) scale(1)"/><text transform="translate(1358,1330) rotate(0)" font-size="16" text-anchor="middle" class="height">348′</text>
+<use href="#vfr-lit" transform="translate(1317,1395) rotate(0) scale(1)"/><text transform="translate(1344,1414) rotate(0)" font-size="16" text-anchor="middle" class="height">335′</text>
+<use href="#vfr-lit" transform="translate(1867,1463) rotate(0) scale(1)"/><text transform="translate(1849,1429) rotate(0)" font-size="16" text-anchor="middle" class="height">541′</text>
+<use href="#vfr-lit" transform="translate(753,1389) rotate(0) scale(1)"/><text transform="translate(721,1369) rotate(0)" font-size="16" text-anchor="middle" class="height">397′</text>
+<use href="#vfr-lit" transform="translate(1285,474) rotate(0) scale(1)"/><text transform="translate(1261,447) rotate(0)" font-size="16" text-anchor="middle" class="height">472′</text>
+<use href="#vfr-obstacle" transform="translate(880,656) rotate(0) scale(1)"/><text transform="translate(903,634) rotate(0)" font-size="16" text-anchor="middle" class="height">541′</text>
+<use href="#vfr-obstacle" transform="translate(945,778) rotate(0) scale(1)"/><text transform="translate(963,758) rotate(0)" font-size="16" text-anchor="middle" class="height">297′</text>
+<use href="#vfr-obstacle" transform="translate(940,1036) rotate(0) scale(1)"/><text transform="translate(966,1022) rotate(0)" font-size="16" text-anchor="middle" class="height">142′</text>
+<use href="#vfr-obstacle" transform="translate(923,872) rotate(0) scale(1)"/><text transform="translate(954,892) rotate(0)" font-size="16" text-anchor="middle" class="height">289′</text>
+<use href="#vfr-mast" transform="translate(988,705) rotate(0) scale(1)"/><text transform="translate(966,684) rotate(0)" font-size="16" text-anchor="middle" class="height">505′</text>
+<use href="#vfr-mast" transform="translate(996,744) rotate(0) scale(1)"/><text transform="translate(1021,714) rotate(0)" font-size="16" text-anchor="middle" class="height">522′</text>
+<use href="#vfr-mast" transform="translate(868,710) rotate(0) scale(1)"/><text transform="translate(898,689) rotate(0)" font-size="16" text-anchor="middle" class="height">544′</text>
+<use href="#vfr-mast" transform="translate(773,1353) rotate(0) scale(1)"/><text transform="translate(752,1332) rotate(0)" font-size="16" text-anchor="middle" class="height">237′</text>
+<use href="#vfr-mast" transform="translate(682,632) rotate(0) scale(1)"/><text transform="translate(647,633) rotate(0)" font-size="16" text-anchor="middle" class="height">378′</text>
+<use href="#vfr-mast" transform="translate(285,539) rotate(0) scale(1)"/><text transform="translate(261,517) rotate(0)" font-size="16" text-anchor="middle" class="height">735′</text>
+<use href="#vfr-mast" transform="translate(1010,810) rotate(0) scale(1)"/><text transform="translate(1034,785) rotate(0)" font-size="16" text-anchor="middle" class="height">287′</text>
+<use href="#vfr-turbines" transform="translate(962,299) rotate(0) scale(1)"/><text transform="translate(918,293) rotate(0)" font-size="16" text-anchor="middle" class="height">667′</text>
+<use href="#vfr-turbines" transform="translate(1657,710) rotate(0) scale(1)"/><text transform="translate(1703,682) rotate(0)" font-size="16" text-anchor="middle" class="height">739′</text>
+<use href="#vfr-turbines" transform="translate(206,1233) rotate(0) scale(1)"/><text transform="translate(227,1203) rotate(0)" font-size="16" text-anchor="middle" class="height">508′</text>
+<use href="#vfr-turbines" transform="translate(691,1482) rotate(0) scale(1)"/><text transform="translate(713,1446) rotate(0)" font-size="16" text-anchor="middle" class="height">528′</text>
+<use href="#vfr-turbines" transform="translate(820,1479) rotate(0) scale(1)"/><text transform="translate(855,1451) rotate(0)" font-size="16" text-anchor="middle" class="height">518′</text>
+<use href="#vfr-turbines" transform="translate(1124,1440) rotate(0) scale(1)"/><text transform="translate(1098,1420) rotate(0)" font-size="16" text-anchor="middle" class="height">528′</text>
+<use href="#vfr-turbines" transform="translate(1186,1438) rotate(0) scale(1)"/><text transform="translate(1219,1409) rotate(0)" font-size="16" text-anchor="middle" class="height">527′</text>
+<use href="#vfr-lit" transform="translate(1339,948) rotate(0) scale(1)"/><text transform="translate(1312,957) rotate(0)" font-size="16" text-anchor="middle" class="height">420′</text>
+<use href="#vfr-lit" transform="translate(884,755) rotate(0) scale(1)"/><text transform="translate(902,753) rotate(0)" font-size="16" text-anchor="middle" class="height">348′</text>
+<use href="#vfr-lit" transform="translate(750,697) rotate(0) scale(1)"/><text transform="translate(762,665) rotate(0)" font-size="16" text-anchor="middle" class="height">453′</text><text transform="translate(159,290) rotate(0)" font-size="18" text-anchor="middle" class="town">Savenay</text><text transform="translate(351,319) rotate(0)" font-size="18" text-anchor="middle" class="town">Malville</text><text transform="translate(594,195) rotate(0)" font-size="18" text-anchor="middle" class="town">N.D. des-</text><text transform="translate(604,217) rotate(0)" font-size="18" text-anchor="middle" class="town">Landes</text><text transform="translate(915,242) rotate(0)" font-size="18" text-anchor="middle" class="town">Grandchamps des-</text><text transform="translate(948,264) rotate(0)" font-size="18" text-anchor="middle" class="town">Fontaines</text><text transform="translate(238,477) rotate(0)" font-size="18" text-anchor="middle" class="town">Cordemais</text><text transform="translate(650,394) rotate(0)" font-size="18" text-anchor="middle" class="town">Vigneux-</text><text transform="translate(664,416) rotate(0)" font-size="18" text-anchor="middle" class="town">de-Bretagne</text><text transform="translate(821,412) rotate(0)" font-size="18" text-anchor="middle" class="town">Treillières</text><text transform="translate(934,480) rotate(0)" font-size="18" text-anchor="middle" class="town">La Chapelle-</text><text transform="translate(946,500) rotate(0)" font-size="18" text-anchor="middle" class="town">sur-Erdre</text><text transform="translate(1085,490) rotate(0)" font-size="18" text-anchor="middle" class="town">Carquefou</text><text transform="translate(533,527) rotate(0)" font-size="18" text-anchor="middle" class="town">St-Etienne</text><text transform="translate(540,548) rotate(0)" font-size="18" text-anchor="middle" class="town">de-Montluc</text><text transform="translate(723,576) rotate(0)" font-size="18" text-anchor="middle" class="town">Sautron</text><text transform="translate(823,600) rotate(0)" font-size="18" text-anchor="middle" class="town">Orvault</text><text transform="translate(1522,522) rotate(0)" font-size="18" text-anchor="middle" class="town">La Chapelle-</text><text transform="translate(1510,543) rotate(0)" font-size="18" text-anchor="middle" class="town">Basse-Mer</text><text transform="translate(1741,504) rotate(0)" font-size="18" text-anchor="middle" class="town">St.-Laurent-</text><text transform="translate(1746,524) rotate(0)" font-size="18" text-anchor="middle" class="town">des-Autels</text><text transform="translate(1639,583) rotate(0)" font-size="18" text-anchor="middle" class="town">Landemont</text><text transform="translate(1394,608) rotate(0)" font-size="18" text-anchor="middle" class="town">St-Julien-</text><text transform="translate(1416,627) rotate(0)" font-size="18" text-anchor="middle" class="town">de-Concelles</text><text transform="translate(1528,681) rotate(0)" font-size="18" text-anchor="middle" class="town">Le Loroux-</text><text transform="translate(1527,700) rotate(0)" font-size="18" text-anchor="middle" class="town">Bottereau</text><text transform="translate(1529,850) rotate(0)" font-size="18" text-anchor="middle" class="town">La Chapelle-</text><text transform="translate(1517,870) rotate(0)" font-size="18" text-anchor="middle" class="town">Heulin</text><text transform="translate(608,763) rotate(0)" font-size="18" text-anchor="middle" class="town">Couëron</text><text transform="translate(280,788) rotate(0)" font-size="18" text-anchor="middle" class="town">Vue</text><text transform="translate(648,816) rotate(0)" font-size="18" text-anchor="middle" class="town">Le Pellerin</text><text transform="translate(716,849) rotate(0)" font-size="18" text-anchor="middle" class="town">La Montagne</text><text transform="translate(811,742) rotate(0)" font-size="18" text-anchor="middle" class="town">St</text><text transform="translate(802,765) rotate(0)" font-size="18" text-anchor="middle" class="town">Herblain</text><text transform="translate(1212,883) rotate(0)" font-size="18" text-anchor="middle" class="town">Vertou</text><text transform="translate(1588,924) rotate(0)" font-size="18" text-anchor="middle" class="town">Vallet</text><text transform="translate(183,1085) rotate(0)" font-size="18" text-anchor="middle" class="town">Chéméré</text><text transform="translate(484,1155) rotate(0)" font-size="18" text-anchor="middle" class="town">Ste-Pazanne</text><text transform="translate(709,997) rotate(0)" font-size="18" text-anchor="middle" class="town">Bouaye</text><text transform="translate(851,1047) rotate(0)" font-size="18" text-anchor="middle" class="town">St-Aignan-</text><text transform="translate(847,1066) rotate(0)" font-size="18" text-anchor="middle" class="town">Grandlieu</text><text transform="translate(942,1081) rotate(0)" font-size="18" text-anchor="middle" class="town">Pont</text><text transform="translate(942,1102) rotate(0)" font-size="18" text-anchor="middle" class="town">St-Martin</text><text transform="translate(895,1174) rotate(0)" font-size="18" text-anchor="middle" class="town">La Chevrolière</text><text transform="translate(880,1299) rotate(0)" font-size="18" text-anchor="middle" class="town">St.-Philbert-</text><text transform="translate(887,1318) rotate(0)" font-size="18" text-anchor="middle" class="town">de-Grand-Lieu</text><text transform="translate(1439,1140) rotate(0)" font-size="18" text-anchor="middle" class="town">Maisdon-</text><text transform="translate(1431,1161) rotate(0)" font-size="18" text-anchor="middle" class="town">sur-Sèvre</text><text transform="translate(1290,1199) rotate(0)" font-size="18" text-anchor="middle" class="town">Aigrefeuille</text><text transform="translate(1616,1135) rotate(0)" font-size="18" text-anchor="middle" class="town">Clisson</text><text transform="translate(1687,1242) rotate(0)" font-size="18" text-anchor="middle" class="town">Gétigné</text><text transform="translate(1548,1290) rotate(0)" font-size="18" text-anchor="middle" class="town">St.-Hilaire-</text><text transform="translate(1533,1309) rotate(0)" font-size="18" text-anchor="middle" class="town">de-Clisson</text><text transform="translate(1848,1329) rotate(0)" font-size="18" text-anchor="middle" class="town">Cugand</text><text transform="translate(943,657) rotate(0)" font-size="23" text-anchor="middle" class="plain">N A N T E S</text><text transform="translate(264,680) rotate(38)" font-size="16" text-anchor="middle" class="hydro">Canal de</text><text transform="translate(271,702) rotate(38)" font-size="16" text-anchor="middle" class="hydro">la Martinière</text><text transform="translate(1066,523) rotate(69)" font-size="16" text-anchor="middle" class="hydro">Erdre</text><text transform="translate(809,1139) rotate(0)" font-size="16" text-anchor="middle" class="hydro">Lac de</text><text transform="translate(829,1157) rotate(0)" font-size="16" text-anchor="middle" class="hydro">Grand-Lieu</text><text transform="translate(1546,1066) rotate(47)" font-size="16" text-anchor="middle" class="hydro">Sèvre Nantaise</text><text transform="translate(1363,1196) rotate(70)" font-size="16" text-anchor="middle" class="hydro">Maine</text><text transform="translate(1088,725) rotate(-30)" font-size="16" text-anchor="middle" class="hydro">Loire</text><text transform="translate(575,483) rotate(48)" font-size="14" text-anchor="middle" class="major">N165</text><text transform="translate(873,621) rotate(-19)" font-size="14" text-anchor="middle" class="major">A844</text><text transform="translate(1158,557) rotate(-81)" font-size="14" text-anchor="middle" class="major">N844</text><text transform="translate(1255,474) rotate(-27)" font-size="14" text-anchor="middle" class="major">A11</text><text transform="translate(1302,1257) rotate(57)" font-size="14" text-anchor="middle" class="major">A83</text><text transform="translate(421,642) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(414,662) rotate(0)" font-size="16" text-anchor="middle" class="zone">1000′ SFC</text><text transform="translate(481,858) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(485,877) rotate(0)" font-size="16" text-anchor="middle" class="zone">650′ SFC</text><text transform="translate(1089,440) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(1074,461) rotate(0)" font-size="16" text-anchor="middle" class="zone">500′ SFC</text><text transform="translate(1224,683) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(1215,704) rotate(0)" font-size="16" text-anchor="middle" class="zone">350′ SFC</text><text transform="translate(1167,610) rotate(0)" font-size="16" text-anchor="middle" class="zone">3000′ SFC</text><text transform="translate(1696,1188) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(1690,1207) rotate(0)" font-size="16" text-anchor="middle" class="zone">800′ SFC</text><text transform="translate(619,1436) rotate(0)" font-size="16" text-anchor="middle" class="zone">Model FLTs</text><text transform="translate(601,1456) rotate(0)" font-size="16" text-anchor="middle" class="zone">720′ SFC</text><text transform="translate(756,927) rotate(-65)" font-size="19" text-anchor="middle" class="special">1100′</text><text transform="translate(853,1013) rotate(27)" font-size="13" text-anchor="middle" class="major">03</text><text transform="translate(692,1155) rotate(0)" font-size="18" text-anchor="middle" class="green">Grand Lieu</text><text transform="translate(687,1181) rotate(0)" font-size="18" text-anchor="middle" class="green">MNM</text><text transform="translate(688,1202) rotate(0)" font-size="18" text-anchor="middle" class="green">1000′ SFC</text><text transform="translate(1051,1054) rotate(29)" font-size="21" text-anchor="middle" class="ident">7.5</text><text transform="translate(554,364) rotate(-34)" font-size="16" text-anchor="middle" class="major">❶</text><text transform="translate(289,951) rotate(-88)" font-size="16" text-anchor="middle" class="major">❶</text><text transform="translate(1564,1332) rotate(-68)" font-size="16" text-anchor="middle" class="major">❶</text><text transform="translate(1692,1068) rotate(-60)" font-size="16" text-anchor="middle" class="major">❶</text>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M851.45,908.67 806,846 759,745 729.36,648.27"/>
+<use href="#vfr-direction" transform="translate(851.45,908.67) rotate(54.05) scale(1)"/>
+<use href="#vfr-direction" transform="translate(729.36,648.27) rotate(-107.04) scale(1)"/>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M872,937 799,933 729,918 640,892 548,854 518,837 509.48,804.78"/>
+<use href="#vfr-direction" transform="translate(509.48,804.78) rotate(-104.81) scale(1)"/>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M796.95,949.88 790,1007 778,1034 762,1053 745,1059 556.17,1089.97"/>
+<use href="#vfr-direction" transform="translate(796.95,949.88) rotate(276.93) scale(1)"/><text transform="translate(637.61,1061.41) rotate(-9.31)" font-size="21" text-anchor="middle" class="major">ATC CLEARANCE</text>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M906.2,953.56 1029,1013 1217.26,1128.4"/>
+<use href="#vfr-direction" transform="translate(906.2,953.56) rotate(205.83) scale(1)"/>
+<use href="#vfr-direction" transform="translate(1217.26,1128.4) rotate(31.51) scale(1)"/><text transform="translate(983.9,970.06) rotate(25.83)" font-size="23" text-anchor="middle" class="course">300°</text><text transform="translate(1156.81,1117.15) rotate(31.51)" font-size="23" text-anchor="middle" class="course">120°</text>
+<path fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6" d="M324.02,513.63 818.3,209.05"/>
+<use href="#vfr-direction" transform="translate(324.02,513.63) rotate(148.36) scale(0.9)"/>
+<use href="#vfr-direction" transform="translate(818.3,209.05) rotate(-31.64) scale(0.9)"/>
+<path fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6" d="M309.21,540.55 293.07,1409"/>
+<use href="#vfr-direction" transform="translate(309.21,540.55) rotate(271.06) scale(0.9)"/>
+<use href="#vfr-direction" transform="translate(293.07,1409) rotate(91.06) scale(0.9)"/>
+<path fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6" d="M1617.92,1193.08 1537,1431"/>
+<use href="#vfr-direction" transform="translate(1617.92,1193.08) rotate(288.78) scale(0.9)"/>
+<use href="#vfr-direction" transform="translate(1537,1431) rotate(108.78) scale(0.9)"/>
+<path fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6" d="M1631.66,1164.44 1830,853"/>
+<use href="#vfr-direction" transform="translate(1631.66,1164.44) rotate(122.49) scale(0.9)"/>
+<use href="#vfr-direction" transform="translate(1830,853) rotate(-57.51) scale(0.9)"/>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="284" y="230" width="107" height="74"/><text transform="translate(337.5,228) rotate(0)" font-size="16" text-anchor="middle" class="airspace">CTR(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M284,279.33 391,279.33"/><text transform="translate(337.5,242.33) rotate(0)" font-size="16" text-anchor="middle" class="zone">St. Nazaire 2</text><text transform="translate(337.5,267) rotate(0)" font-size="16" text-anchor="middle" class="zone">2500′</text><text transform="translate(337.5,291.67) rotate(0)" font-size="16" text-anchor="middle" class="zone">1500′</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="261" y="385" width="106" height="74"/><text transform="translate(314,383) rotate(0)" font-size="16" text-anchor="middle" class="airspace">CTR(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M261,434.33 367,434.33"/><text transform="translate(314,397.33) rotate(0)" font-size="16" text-anchor="middle" class="zone">St. Nazaire 1</text><text transform="translate(314,422) rotate(0)" font-size="16" text-anchor="middle" class="zone">1500′</text><text transform="translate(314,446.67) rotate(0)" font-size="16" text-anchor="middle" class="zone">SFC</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="865" y="336" width="113" height="92"/><text transform="translate(921.5,334) rotate(0)" font-size="19" text-anchor="middle" class="airspace">TMA(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M865,397.33 978,397.33"/><text transform="translate(921.5,351.33) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 3</text><text transform="translate(921.5,382) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 115</text><text transform="translate(921.5,412.67) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 55</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="333" y="913" width="110" height="50"/>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M333,938 443,938"/><text transform="translate(388,925.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 55</text><text transform="translate(388,950.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">1700′</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="525" y="916" width="114" height="93"/><text transform="translate(582,914) rotate(0)" font-size="19" text-anchor="middle" class="airspace">CTR(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M525,978 639,978"/><text transform="translate(582,931.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 1</text><text transform="translate(582,962.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">1500′</text><text transform="translate(582,993.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">SFC</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="484" y="1220" width="113" height="94"/><text transform="translate(540.5,1218) rotate(0)" font-size="19" text-anchor="middle" class="airspace">CTR(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M484,1282.67 597,1282.67"/><text transform="translate(540.5,1235.67) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 2</text><text transform="translate(540.5,1267) rotate(0)" font-size="19" text-anchor="middle" class="zone">2500′</text><text transform="translate(540.5,1298.33) rotate(0)" font-size="19" text-anchor="middle" class="zone">1500′</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="1326" y="648" width="109" height="94"/><text transform="translate(1380.5,646) rotate(0)" font-size="19" text-anchor="middle" class="airspace">TMA(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M1326,710.67 1435,710.67"/><text transform="translate(1380.5,663.67) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 1.1</text><text transform="translate(1380.5,695) rotate(0)" font-size="19" text-anchor="middle" class="zone">3500′</text><text transform="translate(1380.5,726.33) rotate(0)" font-size="19" text-anchor="middle" class="zone">2500′</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="1618" y="807" width="113" height="93"/><text transform="translate(1674.5,805) rotate(0)" font-size="19" text-anchor="middle" class="airspace">TMA(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M1618,869 1731,869"/><text transform="translate(1674.5,822.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 2</text><text transform="translate(1674.5,853.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 55</text><text transform="translate(1674.5,884.5) rotate(0)" font-size="19" text-anchor="middle" class="zone">3500′</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="1631" y="1333" width="112" height="92"/><text transform="translate(1687,1331) rotate(0)" font-size="19" text-anchor="middle" class="airspace">TMA(D)</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M1631,1394.33 1743,1394.33"/><text transform="translate(1687,1348.33) rotate(0)" font-size="19" text-anchor="middle" class="zone">Nantes 3</text><text transform="translate(1687,1379) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 115</text><text transform="translate(1687,1409.67) rotate(0)" font-size="19" text-anchor="middle" class="zone">FL 55</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="1678" y="970" width="102" height="50"/><text transform="translate(1729,968) rotate(0)" font-size="17" text-anchor="middle" class="airspace">LF-R149B</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M1678,995 1780,995"/><text transform="translate(1729,982.5) rotate(0)" font-size="17" text-anchor="middle" class="zone">1800′ SFC</text><text transform="translate(1729,1007.5) rotate(0)" font-size="17" text-anchor="middle" class="zone">800′ SFC</text>
+<rect stroke="#004781" stroke-width="1.3" fill="white" x="1764" y="1192" width="106" height="50"/><text transform="translate(1817,1190) rotate(0)" font-size="17" text-anchor="middle" class="airspace">LF-R149D</text>
+<path stroke="#111" stroke-width="1.25" fill="none" d="M1764,1217 1870,1217"/><text transform="translate(1817,1204.5) rotate(0)" font-size="17" text-anchor="middle" class="zone">2200′ SFC</text><text transform="translate(1817,1229.5) rotate(0)" font-size="17" text-anchor="middle" class="zone">800′ SFC</text>
+<rect stroke="#111" stroke-width="4" fill="white" x="112" y="125" width="252" height="50"/><text transform="translate(238,137.5) rotate(0)" font-size="20" text-anchor="middle" class="display">REPs NE, E, SW, W, NW</text><text transform="translate(238,162.5) rotate(0)" font-size="20" text-anchor="middle" class="display">ARR 1500′ / DEP 1000′</text>
+<rect stroke="#111" stroke-width="3" fill="white" x="112" y="175" width="252" height="24"/><text transform="translate(238,187) rotate(0)" font-size="15" text-anchor="middle" class="major">❶  Recommended/Recommandé</text>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M1060,857 886.72,930.74"/>
+<use href="#vfr-direction" transform="translate(905.13,922.9) rotate(156.95) scale(0.8)"/>
+<use href="#vfr-rose" transform="translate(872,937) rotate(0) scale(1)"/><text transform="translate(872,916) rotate(0)" font-size="12" text-anchor="middle" class="major">0</text><text transform="translate(872,958) rotate(0)" font-size="12" text-anchor="middle" class="major">18</text>
+<use href="#enr-vor-dme" transform="translate(872,937) rotate(0) scale(1.35)"/>
+<rect stroke="#111" stroke-width="2.7" fill="white" x="997" y="835" width="126" height="44"/><text transform="translate(1060,835) rotate(0)" font-size="15" text-anchor="middle" class="major">VOR/DME</text><text transform="translate(1060,856) rotate(0)" font-size="21" text-anchor="middle" class="display">115.50 NTS</text>
+<path stroke="#111" stroke-width="3" fill="none" d="M1034,871 1042.21,871"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M1044.95,871 1047.68,871"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M1055.89,871 1064.11,871"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M1072.32,871 1075.05,871"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M1077.79,871 1080.53,871"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M1083.26,871 1086,871"/>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M830,1233 720.54,1283.32"/>
+<use href="#vfr-direction" transform="translate(720.54,1283.32) rotate(155.31) scale(0.8)"/>
+<use href="#vfr-ndb" transform="translate(706,1290) rotate(0) scale(1)"/>
+<rect stroke="#111" stroke-width="2.7" fill="white" x="767" y="1211" width="126" height="44"/><text transform="translate(830,1211) rotate(0)" font-size="15" text-anchor="middle" class="major">NDB</text><text transform="translate(830,1232) rotate(0)" font-size="21" text-anchor="middle" class="display">369 GL</text>
+<path stroke="#111" stroke-width="3" fill="none" d="M804,1247 811.43,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M813.9,1247 821.33,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M823.81,1247 826.29,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M833.71,1247 836.19,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M838.67,1247 846.1,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M848.57,1247 851.05,1247"/>
+<path stroke="#111" stroke-width="3" fill="none" d="M853.52,1247 856,1247"/>
+<path stroke="#111" stroke-width="17" d="M858,1004 900,925"/>
+<path stroke="#fff" stroke-width="3" d="M858,1004 900,925"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M117.25,1515 117.25,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M153.17,1515 153.17,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M189.09,1515 189.09,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M225.01,1515 225.01,1494"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M260.93,1515 260.93,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M296.85,1515 296.85,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M332.77,1515 332.77,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M368.69,124 368.69,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M368.69,1515 368.69,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M404.61,124 404.61,145"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M404.61,1515 404.61,1494"/><text transform="translate(404.61,154) rotate(0)" font-size="13" text-anchor="middle" class="major">01-50</text><text transform="translate(404.61,1485) rotate(0)" font-size="13" text-anchor="middle" class="major">01-50</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M440.53,124 440.53,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M440.53,1515 440.53,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M476.45,124 476.45,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M476.45,1515 476.45,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M512.37,124 512.37,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M512.37,1515 512.37,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M548.29,124 548.29,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M548.29,1515 548.29,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M584.21,124 584.21,145"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M584.21,1515 584.21,1494"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M620.13,124 620.13,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M620.13,1515 620.13,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M656.04,124 656.04,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M656.04,1515 656.04,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M691.96,124 691.96,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M691.96,1515 691.96,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M727.88,124 727.88,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M727.88,1515 727.88,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1492.67 124,1492.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1492.67 1876,1492.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M763.8,124 763.8,145"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M763.8,1515 763.8,1494"/><text transform="translate(763.8,154) rotate(0)" font-size="13" text-anchor="middle" class="major">01-40</text><text transform="translate(763.8,1485) rotate(0)" font-size="13" text-anchor="middle" class="major">01-40</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1440.33 133,1440.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1440.33 1867,1440.33"/><text transform="translate(150,1440.33) rotate(0)" font-size="13" text-anchor="middle" class="major">47-00</text><text transform="translate(1850,1440.33) rotate(0)" font-size="13" text-anchor="middle" class="major">47-00</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M799.72,124 799.72,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M799.72,1515 799.72,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1388 124,1388"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1388 1876,1388"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M835.64,124 835.64,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M835.64,1515 835.64,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1335.67 124,1335.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1335.67 1876,1335.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M871.56,124 871.56,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M871.56,1515 871.56,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1283.33 124,1283.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1283.33 1876,1283.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M907.48,124 907.48,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M907.48,1515 907.48,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1231 124,1231"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1231 1876,1231"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M943.4,124 943.4,145"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M943.4,1515 943.4,1494"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1178.67 133,1178.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1178.67 1867,1178.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M979.32,124 979.32,136"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M979.32,1515 979.32,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1126.33 124,1126.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1126.33 1876,1126.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1015.24,379 1015.24,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1015.24,1515 1015.24,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1074 124,1074"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1074 1876,1074"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1051.16,379 1051.16,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1051.16,1515 1051.16,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,1021.67 124,1021.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1021.67 1876,1021.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1087.08,379 1087.08,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1087.08,1515 1087.08,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,969.33 124,969.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,969.33 1876,969.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1123,379 1123,400"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1123,1515 1123,1494"/><text transform="translate(1123,409) rotate(0)" font-size="13" text-anchor="middle" class="major">01-30</text><text transform="translate(1123,1485) rotate(0)" font-size="13" text-anchor="middle" class="major">01-30</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,917 133,917"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,917 1867,917"/><text transform="translate(150,917) rotate(0)" font-size="13" text-anchor="middle" class="major">47-10</text><text transform="translate(1850,917) rotate(0)" font-size="13" text-anchor="middle" class="major">47-10</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1158.92,379 1158.92,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1158.92,1515 1158.92,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,864.67 124,864.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,864.67 1876,864.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1194.84,379 1194.84,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1194.84,1515 1194.84,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,812.33 124,812.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,812.33 1876,812.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1230.76,379 1230.76,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1230.76,1515 1230.76,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,760 124,760"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,760 1876,760"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1266.68,379 1266.68,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1266.68,1515 1266.68,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,707.67 124,707.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,707.67 1876,707.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1302.6,379 1302.6,400"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1302.6,1515 1302.6,1494"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,655.33 133,655.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,655.33 1867,655.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1338.52,379 1338.52,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1338.52,1515 1338.52,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,603 124,603"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,603 1876,603"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1374.44,379 1374.44,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1374.44,1515 1374.44,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,550.67 124,550.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,550.67 1876,550.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1410.36,379 1410.36,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1410.36,1515 1410.36,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,498.33 124,498.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,498.33 1876,498.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1446.28,379 1446.28,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1446.28,1515 1446.28,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,446 124,446"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,446 1876,446"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1482.2,379 1482.2,400"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1482.2,1515 1482.2,1494"/><text transform="translate(1482.2,409) rotate(0)" font-size="13" text-anchor="middle" class="major">01-20</text><text transform="translate(1482.2,1485) rotate(0)" font-size="13" text-anchor="middle" class="major">01-20</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,393.67 133,393.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,393.67 1867,393.67"/><text transform="translate(150,393.67) rotate(0)" font-size="13" text-anchor="middle" class="major">47-20</text><text transform="translate(1850,393.67) rotate(0)" font-size="13" text-anchor="middle" class="major">47-20</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1518.12,379 1518.12,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1518.12,1515 1518.12,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,341.33 124,341.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1554.04,379 1554.04,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1554.04,1515 1554.04,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,289 124,289"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1589.96,379 1589.96,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1589.96,1515 1589.96,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,236.67 124,236.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1625.87,379 1625.87,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1625.87,1515 1625.87,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,184.33 124,184.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1661.79,379 1661.79,400"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1661.79,1515 1661.79,1494"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M112,132 133,132"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1697.71,379 1697.71,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1697.71,1515 1697.71,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1733.63,379 1733.63,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1733.63,1515 1733.63,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1769.55,379 1769.55,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1769.55,1515 1769.55,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1805.47,379 1805.47,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1805.47,1515 1805.47,1503"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1841.39,379 1841.39,400"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1841.39,1515 1841.39,1494"/><text transform="translate(1841.39,409) rotate(0)" font-size="13" text-anchor="middle" class="major">01-10</text><text transform="translate(1841.39,1485) rotate(0)" font-size="13" text-anchor="middle" class="major">01-10</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1877.31,379 1877.31,391"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1877.31,1515 1877.31,1503"/>
+<rect stroke="#111" stroke-width="3.8" fill="white" x="820" y="124" width="185" height="84"/>
+<use href="#vfr-request" transform="translate(981,145) rotate(0) scale(1)"/><text transform="translate(826,137) rotate(0)" font-size="21" text-anchor="start" class="rep">W1</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="826" y="149" width="112" height="21"/><text transform="translate(882,159) rotate(0)" font-size="17" text-anchor="middle" class="major">016°/17 NTS</text><text transform="translate(826,182) rotate(0)" font-size="17" text-anchor="start" class="major">N47 26.4  W001 30.0</text><text transform="translate(826,197) rotate(0)" font-size="15" text-anchor="start" class="landmark">Nort sur Erdre</text>
+<rect stroke="#111" stroke-width="3.8" fill="white" x="112" y="1413" width="198" height="102"/>
+<use href="#vfr-request" transform="translate(286,1434) rotate(0) scale(1)"/><text transform="translate(118,1426) rotate(0)" font-size="21" text-anchor="start" class="rep">W4</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="118" y="1438" width="112" height="21"/><text transform="translate(174,1448) rotate(0)" font-size="17" text-anchor="middle" class="major">211°/22 NTS</text><text transform="translate(118,1471) rotate(0)" font-size="17" text-anchor="start" class="major">N46 50.8</text><text transform="translate(118,1490) rotate(0)" font-size="17" text-anchor="start" class="major">W001 52.9</text><text transform="translate(118,1504) rotate(0)" font-size="15" text-anchor="start" class="landmark">Challans</text>
+<rect stroke="#111" stroke-width="3.8" fill="white" x="1762" y="717" width="126" height="136"/>
+<use href="#vfr-request" transform="translate(1864,738) rotate(0) scale(1)"/><text transform="translate(1768,730) rotate(0)" font-size="21" text-anchor="start" class="rep">E1</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="1768" y="742" width="112" height="21"/><text transform="translate(1824,752) rotate(0)" font-size="17" text-anchor="middle" class="major">063°/27 NTS</text><text transform="translate(1768,775) rotate(0)" font-size="17" text-anchor="start" class="major">N47 22.3</text><text transform="translate(1768,794) rotate(0)" font-size="17" text-anchor="start" class="major">W001 01.3</text><text transform="translate(1768,824) rotate(0)" font-size="15" text-anchor="start" class="landmark">Varades bridge/</text><text transform="translate(1768,842) rotate(0)" font-size="15" text-anchor="start" class="landmark">Pont de Varades</text>
+<rect stroke="#111" stroke-width="3.8" fill="white" x="1383" y="1431" width="182" height="84"/>
+<use href="#vfr-request" transform="translate(1541,1452) rotate(0) scale(1)"/><text transform="translate(1389,1444) rotate(0)" font-size="21" text-anchor="start" class="rep">E3</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="1389" y="1456" width="112" height="21"/><text transform="translate(1445,1466) rotate(0)" font-size="17" text-anchor="middle" class="major">158°/21 NTS</text><text transform="translate(1389,1489) rotate(0)" font-size="17" text-anchor="start" class="major">N46 50.3  W001 25.0</text><text transform="translate(1389,1504) rotate(0)" font-size="15" text-anchor="start" class="landmark">St-Denis Les Lucs</text>
+<use href="#vfr-request" transform="translate(309.55,522.55) rotate(0) scale(1)"/><text transform="translate(287.55,551.55) rotate(0)" font-size="21" text-anchor="end" class="rep">W2</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="172.55" y="563.55" width="116" height="22"/><text transform="translate(230.55,574.55) rotate(0)" font-size="16.5" text-anchor="middle" class="major">307°/13 NTS</text><text transform="translate(287.55,596.55) rotate(0)" font-size="17" text-anchor="end" class="major">N47 17.5</text><text transform="translate(287.55,615.55) rotate(0)" font-size="17" text-anchor="end" class="major">W001 52.7</text><text transform="translate(287.55,634.55) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">Cordemais</text>
+<use href="#vfr-request" transform="translate(143.72,1301.45) rotate(0) scale(1)"/><text transform="translate(166.72,1250.45) rotate(0)" font-size="21" text-anchor="start" class="rep">W3</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="165.72" y="1262.45" width="116" height="22"/><text transform="translate(223.72,1273.45) rotate(0)" font-size="16.5" text-anchor="middle" class="major">244°/16 NTS</text><text transform="translate(166.72,1295.45) rotate(0)" font-size="17" text-anchor="start" class="major">N47 02.6</text><text transform="translate(166.72,1314.45) rotate(0)" font-size="17" text-anchor="start" class="major">W001 57.2</text><text transform="translate(166.72,1333.45) rotate(0)" font-size="15.5" text-anchor="start" class="landmark">Bourgneuf en Retz</text>
+<use href="#vfr-compulsory" transform="translate(724.97,633.93) rotate(0) scale(1)"/><text transform="translate(703.97,664.93) rotate(0)" font-size="21" text-anchor="end" class="rep">NW</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="588.97" y="676.93" width="116" height="22"/><text transform="translate(646.97,687.93) rotate(0)" font-size="16.5" text-anchor="middle" class="major">334°/6.5 NTS</text><text transform="translate(703.97,709.93) rotate(0)" font-size="17" text-anchor="end" class="major">N47 15.4</text><text transform="translate(703.97,728.93) rotate(0)" font-size="17" text-anchor="end" class="major">W001 41.1</text><text transform="translate(703.97,747.93) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">Sautron</text>
+<use href="#vfr-compulsory" transform="translate(505.65,790.28) rotate(0) scale(1)"/><text transform="translate(472.65,702.28) rotate(0)" font-size="21" text-anchor="end" class="rep">W</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="357.65" y="714.28" width="116" height="22"/><text transform="translate(415.65,725.28) rotate(0)" font-size="16.5" text-anchor="middle" class="major">292°/7.6 NTS</text><text transform="translate(472.65,747.28) rotate(0)" font-size="17" text-anchor="end" class="major">N47 12.4</text><text transform="translate(472.65,766.28) rotate(0)" font-size="17" text-anchor="end" class="major">W001 47.2</text><text transform="translate(472.65,785.28) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">Martinière</text><text transform="translate(472.65,804.28) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">canal lock</text>
+<use href="#vfr-request" transform="translate(500.91,1099.03) rotate(0) scale(1)"/><text transform="translate(471.91,1024.03) rotate(0)" font-size="21" text-anchor="end" class="rep">SW</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="356.91" y="1036.03" width="116" height="22"/><text transform="translate(414.91,1047.03) rotate(0)" font-size="16.5" text-anchor="middle" class="major">247°/7.9 NTS</text><text transform="translate(471.91,1069.03) rotate(0)" font-size="17" text-anchor="end" class="major">N47 06.5</text><text transform="translate(471.91,1088.03) rotate(0)" font-size="17" text-anchor="end" class="major">W001 47.3</text><text transform="translate(471.91,1107.03) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">Sainte Pazanne</text>
+<use href="#vfr-request" transform="translate(1360.14,963.93) rotate(0) scale(1)"/><text transform="translate(1383.14,910.93) rotate(0)" font-size="21" text-anchor="start" class="rep">NE</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="1382.14" y="922.93" width="116" height="22"/><text transform="translate(1440.14,933.93) rotate(0)" font-size="16.5" text-anchor="middle" class="major">094°/9.1 NTS</text><text transform="translate(1383.14,955.93) rotate(0)" font-size="17" text-anchor="start" class="major">N47 09.1</text><text transform="translate(1383.14,974.93) rotate(0)" font-size="17" text-anchor="start" class="major">W001 23.4</text><text transform="translate(1383.14,993.93) rotate(0)" font-size="15.5" text-anchor="start" class="landmark">La Haye Fouassière</text>
+<use href="#vfr-compulsory" transform="translate(1230.9,1136.76) rotate(0) scale(1)"/><text transform="translate(1256.9,1078.76) rotate(0)" font-size="21" text-anchor="start" class="rep">E</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="1255.9" y="1090.76" width="116" height="22"/><text transform="translate(1313.9,1101.76) rotate(0)" font-size="16.5" text-anchor="middle" class="major">121°/7.7 NTS</text><text transform="translate(1256.9,1123.76) rotate(0)" font-size="17" text-anchor="start" class="major">N47 05.8</text><text transform="translate(1256.9,1142.76) rotate(0)" font-size="17" text-anchor="start" class="major">W001 27.0</text><text transform="translate(1256.9,1161.76) rotate(0)" font-size="15.5" text-anchor="start" class="landmark">Butay roundabout</text>
+<use href="#vfr-request" transform="translate(1623.07,1177.93) rotate(0) scale(1)"/><text transform="translate(1599.07,1173.93) rotate(0)" font-size="21" text-anchor="end" class="rep">E2</text>
+<rect stroke="#111" stroke-width="2" fill="white" x="1484.07" y="1185.93" width="116" height="22"/><text transform="translate(1542.07,1196.93) rotate(0)" font-size="16.5" text-anchor="middle" class="major">109°/15 NTS</text><text transform="translate(1599.07,1218.93) rotate(0)" font-size="17" text-anchor="end" class="major">N47 05.0</text><text transform="translate(1599.07,1237.93) rotate(0)" font-size="17" text-anchor="end" class="major">W001 16.1</text><text transform="translate(1599.07,1256.93) rotate(0)" font-size="15.5" text-anchor="end" class="landmark">Clisson</text>
+<use href="#vfr-hold" transform="translate(799,933) rotate(0) scale(1)"/><text transform="translate(800,962) rotate(0)" font-size="21" text-anchor="start" class="rep">HW</text>
+<use href="#vfr-hold" transform="translate(930,998) rotate(0) scale(1)"/><text transform="translate(884,1016) rotate(0)" font-size="21" text-anchor="start" class="rep">HE</text>
+<use href="#vfr-wind" transform="translate(524,273) rotate(0) scale(1)"/><text transform="translate(508,250) rotate(-101)" font-size="13" text-anchor="middle" class="special">1° W</text><text transform="translate(524,282) rotate(0)" font-size="13" text-anchor="middle" class="special">Altitudes in ft</text><text transform="translate(524,297) rotate(0)" font-size="13" text-anchor="middle" class="special">Distances in NM</text>
 </g>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,74 67,910 1133,910 1133,74 67,74"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M73,74 73,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M73,910 73,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M94.5,74 94.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M94.5,910 94.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M116,74 116,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M116,910 116,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M137.5,74 137.5,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M137.5,910 137.5,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M159,74 159,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M159,910 159,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M180.5,74 180.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M180.5,910 180.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M202,74 202,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M202,910 202,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M223.5,74 223.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M223.5,910 223.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M245,74 245,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M245,910 245,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M266.5,74 266.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M266.5,910 266.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M288,74 288,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M288,910 288,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M309.5,74 309.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M309.5,910 309.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M331,74 331,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M331,910 331,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M352.5,74 352.5,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M352.5,910 352.5,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M374,74 374,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M374,910 374,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M395.5,74 395.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M395.5,910 395.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M417,74 417,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M417,910 417,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M438.5,74 438.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M438.5,910 438.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,894.67 74,894.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,894.67 1126,894.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M460,74 460,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M460,910 460,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,863.33 80,863.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,863.33 1120,863.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M481.5,74 481.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M481.5,910 481.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,832 74,832"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,832 1126,832"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M503,74 503,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M503,910 503,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,800.67 74,800.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,800.67 1126,800.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M524.5,74 524.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M524.5,910 524.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,769.33 74,769.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,769.33 1126,769.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M546,74 546,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M546,910 546,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,738 74,738"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,738 1126,738"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M567.5,74 567.5,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M567.5,910 567.5,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,706.67 80,706.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,706.67 1120,706.67"/><text transform="translate(98,706.67) rotate(0)" font-size="10" class="major">N47 05</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M589,74 589,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M589,910 589,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,675.33 74,675.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,675.33 1126,675.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M610.5,74 610.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M610.5,910 610.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,644 74,644"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,644 1126,644"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M632,74 632,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M632,910 632,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,612.67 74,612.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,612.67 1126,612.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M653.5,74 653.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M653.5,910 653.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,581.33 74,581.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,581.33 1126,581.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M675,74 675,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M675,910 675,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,550 80,550"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,550 1120,550"/><text transform="translate(98,550) rotate(0)" font-size="10" class="major">N47 10</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M696.5,74 696.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M696.5,910 696.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,518.67 74,518.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,518.67 1126,518.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M718,74 718,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M718,910 718,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,487.33 74,487.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,487.33 1126,487.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M739.5,74 739.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M739.5,910 739.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,456 74,456"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,456 1126,456"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M761,74 761,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M761,910 761,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,424.67 74,424.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,424.67 1126,424.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M782.5,74 782.5,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M782.5,910 782.5,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,393.33 80,393.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,393.33 1120,393.33"/><text transform="translate(98,393.33) rotate(0)" font-size="10" class="major">N47 15</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M804,74 804,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M804,910 804,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,362 74,362"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,362 1126,362"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M825.5,74 825.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M825.5,910 825.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,330.67 74,330.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,330.67 1126,330.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M847,74 847,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M847,910 847,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,299.33 74,299.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,299.33 1126,299.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M868.5,74 868.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M868.5,910 868.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,268 74,268"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,268 1126,268"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M890,74 890,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M890,910 890,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,236.67 80,236.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,236.67 1120,236.67"/><text transform="translate(98,236.67) rotate(0)" font-size="10" class="major">N47 20</text>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M911.5,74 911.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M911.5,910 911.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,205.33 74,205.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,205.33 1126,205.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M933,74 933,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M933,910 933,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,174 74,174"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,174 1126,174"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M954.5,74 954.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M954.5,910 954.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,142.67 74,142.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,142.67 1126,142.67"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M976,74 976,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M976,910 976,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,111.33 74,111.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,111.33 1126,111.33"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M997.5,74 997.5,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M997.5,910 997.5,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M67,80 80,80"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1133,80 1120,80"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1019,74 1019,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1019,910 1019,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1040.5,74 1040.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1040.5,910 1040.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1062,74 1062,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1062,910 1062,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1083.5,74 1083.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1083.5,910 1083.5,903"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1105,74 1105,87"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1105,910 1105,897"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1126.5,74 1126.5,81"/>
-<path stroke="#111" stroke-width="1.2" fill="none" d="M1126.5,910 1126.5,903"/><text transform="translate(167,59) rotate(0)" font-size="14" class="major">GSPRM    25 AUG 17</text><text transform="translate(953,59) rotate(0)" font-size="16" class="major">LFRS     19-1     NANTES/ATLANTIQUE, FRANCE</text>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="545" y="74" width="260" height="152"/><text transform="translate(675,93) rotate(0)" font-size="12" class="major">NANTES INFORMATION    120.125  122.800</text><text transform="translate(675,131) rotate(0)" font-size="12" class="major">NANTES APPROACH    124.425  124.250</text><text transform="translate(675,169) rotate(0)" font-size="12" class="major">NANTES TOWER    118.650*</text><text transform="translate(675,207) rotate(0)" font-size="12" class="major">GROUND    121.650</text>
-<rect stroke="#111" stroke-width="1.8" fill="white" x="805" y="74" width="328" height="152"/><text transform="translate(969,93) rotate(0)" font-size="14" class="major">Elev 90′ / 27 m (4 hPa)     4.3 NM SW Nantes</text><text transform="translate(969,131) rotate(0)" font-size="14" class="major">N47 09.4    W001 36.5</text><text transform="translate(969,169) rotate(0)" font-size="14" class="major">ATIS 126.925    VDF</text><text transform="translate(969,207) rotate(0)" font-size="14" class="major">RWY 03    ILS 109.90    NT 028°</text><text transform="translate(600,931) rotate(0)" font-size="13" class="major">LFRS   •   19-1   •   1:250 000    HISTORICAL TRAINING CHART    •    NOT FOR NAVIGATION</text>
+<path stroke="#111" stroke-width="3.8" fill="none" d="M112,124 112,1515 1888,1515 1888,379 1005,379 1005,124 112,124"/>
+<rect stroke="#111" stroke-width="3.7" fill="white" x="1005" y="124" width="430" height="255"/><text transform="translate(1023,139) rotate(0)" font-size="16" text-anchor="start" class="plain">(FIS) First contact:</text><text transform="translate(1419,139) rotate(0)" font-size="16" text-anchor="end" class="plain">VDF</text><text transform="translate(1031,163.6) rotate(0)" font-size="16.5" text-anchor="start" class="plain">NANTES INFORMATION</text><text transform="translate(1230,163.6) rotate(0)" font-size="21" text-anchor="start" class="display">120.125  122.800</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1005,184 1435,184"/><text transform="translate(1023,199) rotate(0)" font-size="16" text-anchor="start" class="plain">(APP)</text><text transform="translate(1419,199) rotate(0)" font-size="16" text-anchor="end" class="plain">VDF</text><text transform="translate(1031,220.96) rotate(0)" font-size="16.5" text-anchor="start" class="plain">NANTES APPROACH</text><text transform="translate(1230,220.96) rotate(0)" font-size="21" text-anchor="start" class="display">124.425  124.250</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1005,240 1435,240"/><text transform="translate(1023,255) rotate(0)" font-size="16" text-anchor="start" class="plain">(TWR)</text><text transform="translate(1419,255) rotate(0)" font-size="16" text-anchor="end" class="plain">*VDF</text><text transform="translate(1031,298) rotate(0)" font-size="16.5" text-anchor="start" class="plain">NANTES TOWER</text><text transform="translate(1230,298) rotate(0)" font-size="21" text-anchor="start" class="display">118.650*</text><text transform="translate(1031,360) rotate(0)" font-size="17" text-anchor="start" class="plain">GROUND (Sol)</text><text transform="translate(1198,360) rotate(0)" font-size="21" text-anchor="start" class="display">121.650</text><text transform="translate(1447,138) rotate(0)" font-size="25" text-anchor="start" class="display">LFRS</text><text transform="translate(1447,169) rotate(0)" font-size="23" text-anchor="start" class="plain">Elev 90′ / 27 m (4 hPa)</text><text transform="translate(1447,204) rotate(0)" font-size="20" text-anchor="start" class="plain">N47 09.4</text><text transform="translate(1447,225) rotate(0)" font-size="20" text-anchor="start" class="plain">W001 36.5</text><text transform="translate(1888,106) rotate(0)" font-size="25" text-anchor="end" class="display">NANTES/ATLANTIQUE</text><text transform="translate(1888,137) rotate(0)" font-size="22" text-anchor="end" class="plain">NANTES/ATLANTIQUE</text><text transform="translate(1888,168) rotate(0)" font-size="22" text-anchor="end" class="display">FRANCE</text><text transform="translate(1888,224) rotate(0)" font-size="19" text-anchor="end" class="plain">4.3 NM SW Nantes</text>
+<rect stroke="#111" stroke-width="3.5" fill="white" x="1435" y="238" width="453" height="141"/><text transform="translate(1451,256) rotate(0)" font-size="16" text-anchor="start" class="plain">ATIS</text><text transform="translate(1508,256) rotate(0)" font-size="22" text-anchor="start" class="display">126.925</text><text transform="translate(1451,290) rotate(0)" font-size="17" text-anchor="start" class="plain">*ILS/DME freq paired.</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1435,307 1888,307"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1435,328 1888,328"/>
+<path stroke="#111" stroke-width="2.4" fill="none" d="M1435,307 1435,379"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1487,307 1487,379"/><text transform="translate(1461,317) rotate(0)" font-size="16" text-anchor="middle" class="plain">RWY</text><text transform="translate(1574.25,317) rotate(0)" font-size="16" text-anchor="middle" class="plain">ILS</text>
+<path stroke="#111" stroke-width="2.4" fill="none" d="M1661.5,307 1661.5,379"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1713.5,307 1713.5,379"/><text transform="translate(1687.5,317) rotate(0)" font-size="16" text-anchor="middle" class="plain">RWY</text><text transform="translate(1800.75,317) rotate(0)" font-size="16" text-anchor="middle" class="plain">ILS</text><text transform="translate(1461,346) rotate(0)" font-size="17" text-anchor="middle" class="plain">03*</text><text transform="translate(1574.25,346) rotate(0)" font-size="17" text-anchor="middle" class="plain">109.90   NT   028°</text>
+<use href="#vfr-brand" transform="translate(115,102) rotate(0) scale(1)"/><text transform="translate(167,110) rotate(0)" font-size="21" text-anchor="start" class="display">JEPPESEN</text><text transform="translate(394,111) rotate(0)" font-size="17" text-anchor="middle" class="plain">25 AUG 17</text>
+<use href="#vfr-index" transform="translate(1535,108) rotate(0) scale(1)"/><text transform="translate(1538,108) rotate(0)" font-size="20" text-anchor="middle" class="fine">19-1</text><text transform="translate(1388,105) rotate(0)" font-size="22" text-anchor="middle" class="display">GSPRM</text><text transform="translate(1903,309) rotate(90)" font-size="16" text-anchor="middle" class="plain">SCALE 1:250 000</text><text transform="translate(112,1528) rotate(0)" font-size="14" text-anchor="start" class="major">NOT FOR NAVIGATIONAL USE.</text><text transform="translate(1888,1528) rotate(0)" font-size="14" text-anchor="end" class="major">© JEPPESEN, 2010, 2015. ALL RIGHTS RESERVED.</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,1038 112,1038"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,1009.74 112,1009.74"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,981.48 112,981.48"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,953.23 112,953.23"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,924.97 112,924.97"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,896.71 112,896.71"/><text transform="translate(98,885.71) rotate(0)" font-size="15" text-anchor="middle" class="plain">5</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,868.45 112,868.45"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,840.2 112,840.2"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,811.94 112,811.94"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,783.68 112,783.68"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,755.42 112,755.42"/><text transform="translate(98,744.42) rotate(0)" font-size="15" text-anchor="middle" class="plain">10</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,727.16 112,727.16"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,698.91 112,698.91"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,670.65 112,670.65"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,642.39 112,642.39"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,614.13 112,614.13"/><text transform="translate(98,603.13) rotate(0)" font-size="15" text-anchor="middle" class="plain">15</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,585.88 112,585.88"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,557.62 112,557.62"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,529.36 112,529.36"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,501.1 112,501.1"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,472.85 112,472.85"/><text transform="translate(98,461.85) rotate(0)" font-size="15" text-anchor="middle" class="plain">20</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,444.59 112,444.59"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,416.33 112,416.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,388.07 112,388.07"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,359.81 112,359.81"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,331.56 112,331.56"/><text transform="translate(98,320.56) rotate(0)" font-size="15" text-anchor="middle" class="plain">25</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,303.3 112,303.3"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,275.04 112,275.04"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,246.78 112,246.78"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M100,218.53 112,218.53"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M91,190.27 112,190.27"/><text transform="translate(98,179.27) rotate(0)" font-size="15" text-anchor="middle" class="plain">30</text><text transform="translate(98,1025) rotate(-90)" font-size="15" text-anchor="middle" class="plain">km</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,416 1900,416"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,468.33 1910,468.33"/><text transform="translate(1901,456.33) rotate(0)" font-size="15" text-anchor="middle" class="plain">20</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,520.67 1900,520.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,573 1910,573"/><text transform="translate(1901,561) rotate(0)" font-size="15" text-anchor="middle" class="plain">18</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,625.33 1900,625.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,677.67 1910,677.67"/><text transform="translate(1901,665.67) rotate(0)" font-size="15" text-anchor="middle" class="plain">16</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,730 1900,730"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,782.33 1910,782.33"/><text transform="translate(1901,770.33) rotate(0)" font-size="15" text-anchor="middle" class="plain">14</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,834.67 1900,834.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,887 1910,887"/><text transform="translate(1901,875) rotate(0)" font-size="15" text-anchor="middle" class="plain">12</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,939.33 1900,939.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,991.67 1910,991.67"/><text transform="translate(1901,979.67) rotate(0)" font-size="15" text-anchor="middle" class="plain">10</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1044 1900,1044"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1096.33 1910,1096.33"/><text transform="translate(1901,1084.33) rotate(0)" font-size="15" text-anchor="middle" class="plain">8</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1148.67 1900,1148.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1201 1910,1201"/><text transform="translate(1901,1189) rotate(0)" font-size="15" text-anchor="middle" class="plain">6</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1253.33 1900,1253.33"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1305.67 1910,1305.67"/><text transform="translate(1901,1293.67) rotate(0)" font-size="15" text-anchor="middle" class="plain">4</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1358 1900,1358"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1410.33 1910,1410.33"/><text transform="translate(1901,1398.33) rotate(0)" font-size="15" text-anchor="middle" class="plain">2</text>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1462.67 1900,1462.67"/>
+<path stroke="#111" stroke-width="1.6" fill="none" d="M1888,1515 1910,1515"/><text transform="translate(1900,1499) rotate(90)" font-size="14" text-anchor="middle" class="plain">NM</text><text transform="translate(96,1340) rotate(-90)" font-size="12" text-anchor="middle" class="plain">Historical training chart   •   Altitudes in ft   •   Distances in NM</text><text transform="translate(96,1629) rotate(0)" font-size="17" text-anchor="start" class="landmark">Historical study reproduction. NOT FOR NAVIGATIONAL USE.</text><text transform="translate(96,1651) rotate(0)" font-size="17" text-anchor="start" class="landmark">Source: Jeppesen Sanderson, Inc. 2018</text>
 </svg>
