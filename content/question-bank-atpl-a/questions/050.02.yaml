@@ -2120,6 +2120,37 @@
   annexes:
     - id: AQHXD
       annexId: chart-weather-significant-3
+    - id: AVDQS
+      annexId: chart-weather-significant-3
+      viewport: [3, 138, 627, 573]
+      annotations:
+        - type: path
+          points: [[150, 357], [157, 371], [166, 385], [176, 395], [184, 402], [193, 408], [207, 415], [218, 418], [235, 421], [248, 424], [267, 430]]
+          color: "#ffb00070"
+          width: 7
+        - type: line
+          from: [151, 479]
+          to: [182, 448]
+          color: "#0059bc"
+          width: 1.8
+        - type: line
+          from: [214, 416]
+          to: [309, 321]
+          color: "#0059bc"
+          width: 1.8
+        - type: path
+          points: [[197.7, 383.5], [202.2, 388.7], [206.7, 393.9], [211.4, 399], [216.2, 404], [221, 408.9], [225.9, 413.7], [230.9, 418.5], [236, 423.1], [241.2, 427.7], [246.4, 432.2]]
+          color: "#cd1646"
+          width: 1.8
+        - { type: circle, x: 221, y: 408.9, r: 3.2, fill: "#111827", stroke: "#ffffff", width: 1 }
+        - { type: rect, x: 124, y: 472, width: 41, height: 14, radius: 2, fill: "#ffffff" }
+        - { type: text, x: 144, y: 479, text: "090°W", size: 10, anchor: middle, weight: bold, color: "#0059bc" }
+        - { type: rect, x: 168, y: 363, width: 34, height: 14, radius: 2, fill: "#ffffff" }
+        - { type: text, x: 185, y: 370, text: "43°N", size: 10, anchor: middle, weight: bold, color: "#cd1646" }
+        - type: path
+          points: [[174, 403], [226, 424], [213, 455], [161, 434], [174, 403]]
+          color: "#d07500"
+          width: 1.7
   learningObjectiveIds:
     - 050.02.07.01.03
     - 050.10.02.01.01
@@ -2130,8 +2161,19 @@
 
         What is the extent of the vertical development of the jet stream located at 43°N, 090°W?
 
-        ![](annex:AQHXD:md)
-      explanation: ""
+        ![](annex:AQHXD:sm:editable)
+      explanation: &qgjvgExplanation |-
+        Follow the **090°W meridian** (blue) towards the pole. Estimate 43°N about three tenths of the way from 40°N to 50°N. The red arc follows the **43°N parallel** over 10° of longitude. The black dot marks their intersection.
+
+        ![](annex:AVDQS:lg:expandable)
+
+        The jet axis highlighted in amber passes just south of the point. **FL340** is the level of maximum wind. The figures **140/530** below it give the lower and upper limits of the layer where the wind speed is at least 80 kt.
+
+        Subtract the lower limit from the upper limit to find the vertical extent.
+
+        **53 000 ft − 14 000 ft = 39 000 ft.**
+
+        Source: WAFC SIGWX Interpretation Guide, version 2.01, 3.5.7.
       presets:
         - correctAnswers:
             - text: 39 000 ft
@@ -2149,8 +2191,8 @@
       question: |-
         (See Image) The extent of the vertical development of the jet stream located at 43°N, 090°W is...
 
-        ![](annex:AQHXD:md)
-      explanation: ""
+        ![](annex:AQHXD:sm:editable)
+      explanation: *qgjvgExplanation
       presets:
         - correctAnswers:
             - text: 39000 ft.
