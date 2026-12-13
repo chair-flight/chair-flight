@@ -3920,26 +3920,88 @@
   annexes:
     - id: AOCZU
       annexId: instrument-cdi-set-3
+    - id: AXVKL
+      annexId: diagram-vor-cdi-245
+    - id: ANRYZ
+      annexId: diagram-vor-cdi-235
+    - id: AYDXZ
+      annexId: diagram-vor-cdi-065
+    - id: AKVQL
+      annexId: diagram-vor-cdi-055
   learningObjectiveIds:
     - 062.02.03.02.04
   templates:
     - type: simple
       question: |-
-        (For this question use Annex 062-600181).   
-        An aircraft is flying on the 245° radial with a heading of 250° (M).
+        An aircraft is flying on the {{radial}}° radial with a heading of 250° (M).
         The course is set to 060°.
 
         Which CDI shows the correct indications?
 
         ![](annex:AOCZU:md)
-      explanation: ""
+      explanation: |-
+        You can ignore the **250° heading**. The CDI depends on your position relative to the VOR and the course you select.
+
+        1. Draw the **VOR** where the north–south and east–west lines cross. Draw the **{{radial}}° radial** from the VOR to a dot marking your position.
+        2. Draw the **060° course** through the VOR. Extend the line in both directions and add an arrow pointing towards 060°.
+        3. **Rotate the sheet of paper** until the 060° arrow points straight up. Centre the CDI on your dot. The green line becomes the needle.
+
+        ![](annex:{{diagram}}:lg:centered:expandable)
+
+        The VOR is **{{station}}** the dot, so the flag shows **{{flag}}**. The green line passes to the **{{needle}}** of the dot. This matches **Figure {{figure}}**.
       presets:
-        - correctAnswers:
+        - variables:
+            radial: "245"
+            diagram: AXVKL
+            station: above
+            flag: TO
+            needle: right
+            figure: D
+          correctAnswers:
             - text: Figure D
           wrongAnswers:
             - text: Figure B
             - text: Figure C
             - text: Figure A
+        - variables:
+            radial: "235"
+            diagram: ANRYZ
+            station: above
+            flag: TO
+            needle: left
+            figure: A
+          correctAnswers:
+            - text: Figure A
+          wrongAnswers:
+            - text: Figure B
+            - text: Figure C
+            - text: Figure D
+        - variables:
+            radial: "065"
+            diagram: AYDXZ
+            station: below
+            flag: FROM
+            needle: left
+            figure: B
+          correctAnswers:
+            - text: Figure B
+          wrongAnswers:
+            - text: Figure C
+            - text: Figure A
+            - text: Figure D
+        - variables:
+            radial: "055"
+            diagram: AKVQL
+            station: below
+            flag: FROM
+            needle: right
+            figure: C
+          correctAnswers:
+            - text: Figure C
+          wrongAnswers:
+            - text: Figure B
+            - text: Figure A
+            - text: Figure D
 - id: QRBGJ
   subjectId: "062"
   chapterId: "062.02"
