@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
   "buildCommand": "pnpm build && if [ \"$VERCEL_ENV\" = production ]; then pnpm drizzle-kit migrate --config src/database/drizzle.config.ts; fi"
 }
