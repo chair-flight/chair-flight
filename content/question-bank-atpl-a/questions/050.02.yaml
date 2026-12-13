@@ -2070,17 +2070,38 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Which of these figures correctly represents a jet stream in the {{hemisphere}} Hemisphere?
 
-        Which of these figures correctly represents a jet stream in the Northern Hemisphere?
+        ![](annex:AFPMW:lg)
+      explanation: |-
+        Read the curved line **towards the black dot**. The question assumes a typical mid-latitude jet flowing from west to east. That leaves **Figures 1 and 2**.
 
-        ![](annex:AFPMW:md)
-      explanation: ""
+        The **boxed numbers** give the height of the tropopause. **F350** on the line gives the flight level of the jet core.
+
+        The tropopause is lower over colder air. Looking downstream, the colder air is on your **left in the Northern Hemisphere** and on your **right in the Southern Hemisphere**.
+
+        In the **{{hemisphere}} Hemisphere**, look for **FL300 on the {{coldSide}}** and **FL370 on the {{warmSide}}**. This matches **Figure {{figure}}**.
       presets:
-        - correctAnswers:
+        - variables:
+            hemisphere: Northern
+            coldSide: left
+            warmSide: right
+            figure: "1"
+          correctAnswers:
             - text: "1"
           wrongAnswers:
             - text: "2"
+            - text: "3"
+            - text: "4"
+        - variables:
+            hemisphere: Southern
+            coldSide: right
+            warmSide: left
+            figure: "2"
+          correctAnswers:
+            - text: "2"
+          wrongAnswers:
+            - text: "1"
             - text: "3"
             - text: "4"
 - id: QCSID
