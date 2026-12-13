@@ -1144,40 +1144,65 @@
   annexes:
     - id: AUERK
       annexId: diagram-runway-lighting
+      viewport: [0, 0, 300, 325]
+    - id: ARHKS
+      annexId: diagram-runway-lighting
+      viewport: [300, 0, 300, 325]
+    - id: APVGT
+      annexId: diagram-runway-lighting
+      viewport: [600, 0, 300, 325]
     - id: ASLSK
       annexId: diagram-runway-lighting
-      viewport: [0, 655, 799, 474]
   learningObjectiveIds:
     - 010.09.04.03.03
+    - 010.09.04.03.04
+    - 010.09.04.03.05
+    - 010.09.04.03.06
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
-        This lighting system is made for the following approach...
+        This lighting system is appropriate for the following approach...
 
-        ![](annex:AUERK:md)
+        ![](annex:{{figure}}:md)
       explanation: |-
-        ### ICAO Annex 14, Volume I, 5.3.4
+        ### ICAO Annex 14, Volume I, 5.3.4.1 and 5.3.4.22, Note
 
-        > 5.3.4.1 B […] Where physically practicable, a simple approach lighting system […] shall be provided to serve a non-precision approach runway […]
-        >
-        > 5.3.4.2 A simple approach lighting system shall consist of a row of lights on the extended centre line of the runway extending, whenever possible, over a distance of not less than 420 m from the threshold with a row of lights forming a crossbar 18 m or 30 m in length at a distance of 300 m from the threshold.
+        > The length of 900 m is based on providing guidance for operations under **category I, II and III** conditions.
 
-        ![](annex:ASLSK:md)
+        ![Simple, CAT I and CAT II/III lighting, from left to right.](annex:ASLSK:md:centered)
 
-        The figure shows a centre line of single white lights with **one** crossbar: a simple approach lighting system. (1) is the 300 m from the threshold to the crossbar and (2) is the 18 m or 30 m crossbar.
+        - **Left** — The single white lights and one crossbar show a simple system. It supports visual and non-precision approaches.
+        - **Centre** — The short white bars extend to 900 m, with a crossbar at 300 m. This system also supports CAT I approaches.
+        - **Right** — The red side rows and the extra crossbar at 150 m provide guidance for CAT II and CAT III approaches. The full 900 m system still supports CAT I, non-precision and visual approaches.
 
-        - **Visual approach:** correct. A simple system is also used on non-instrument runways (5.3.4.1 A), and it is the only option that is not a precision approach.
-        - **CAT I:** the centre line is 900 m long, with a 30 m crossbar at 300 m.
-        - **CAT II and CAT III B:** 900 m as well, plus side rows extending from the threshold and two crossbars, at 150 m and 300 m.
+        The lights provide visual guidance. The published procedure, aircraft equipment, crew qualifications and applicable minima also determine which approach may be flown.
       presets:
-        - correctAnswers:
+        - variables:
+            figure: AUERK
+          correctAnswers:
             - text: Visual Approach
           wrongAnswers:
             - text: CAT I
             - text: CAT II
             - text: CAT III B
+        - variables:
+            figure: ARHKS
+          correctAnswers:
+            - text: CAT I, non-precision and visual approaches
+          wrongAnswers:
+            - text: Only CAT I approaches
+            - text: Only visual and non-precision approaches
+            - text: CAT I, CAT II and CAT III approaches
+        - variables:
+            figure: APVGT
+          correctAnswers:
+            - text: All
+          wrongAnswers:
+            - text: Only CAT I approaches
+            - text: Only instrument approaches
+            - text: Only CAT II and CAT III approaches
 - id: QYDNS
   subjectId: "010"
   chapterId: "010.09"
