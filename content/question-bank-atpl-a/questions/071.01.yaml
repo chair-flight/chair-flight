@@ -8262,7 +8262,15 @@
   templates:
     - type: simple
       question: An aircraft wishes to fly the PBCS routes in the NAT HLA. What are the requirements?
-      explanation: ""
+      explanation: |-
+        **NAT HLA** is the North Atlantic High Level Airspace, from FL 285 to FL 420 inclusive. On designated tracks, **performance-based communication and surveillance (PBCS)** lets ATC apply reduced separation when both communication and position reporting meet defined performance standards.
+
+        - **CPDLC** carries messages between the controller and pilot. The communication specification is **RCP 240**.
+        - **ADS-C** automatically sends reports under a contract agreed with the ground system. The surveillance specification is **RSP 180**.
+
+        Both functions are required. For designated PBCS tracks, the operator also needs RNP 4 approval and State authorisation to file RCP 240 and RSP 180.
+
+        Source — ICAO NAT Doc 007 (2026-1), §§ 1.1.1, 1.9.2 and 13.4.1.
       presets:
         - correctAnswers:
             - text: ADS-C and CPDLC.
