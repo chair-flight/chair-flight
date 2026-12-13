@@ -226,7 +226,29 @@
   annexes:
     - id: ALTXA
       annexId: chart-jeppesen-ed-4-danube
-      viewport: [312, 0, 1012, 634]
+      viewport: [2100, 1060, 2450, 1420]
+    - id: AVTJL
+      annexId: chart-jeppesen-ed-4-danube
+      viewport: [2540, 1700, 1640, 660]
+      annotations:
+        - { type: line, from: [3865, 2115], to: [3023, 2105], color: "#ffffff", width: 13 }
+        - { type: line, from: [3865, 2115], to: [3023, 2105], color: "#832099", width: 7 }
+        - { type: path, points: [[3500, 2092], [3460, 2110], [3500, 2128]], color: "#832099", width: 8 }
+        - { type: circle, x: 2982, y: 2104, r: 39, stroke: "#832099", width: 7 }
+        - { type: circle, x: 3904, y: 2115, r: 39, stroke: "#832099", width: 7 }
+        - { type: line, from: [2982, 2143], to: [2982, 2202], color: "#832099", width: 5 }
+        - { type: rect, x: 2902, y: 2202, width: 160, height: 62, radius: 10, fill: "#ffffff", stroke: "#832099", strokeWidth: 4 }
+        - { type: text, x: 2982, y: 2233, text: EDNP, size: 42, anchor: middle, weight: bold, color: "#832099" }
+        - { type: line, from: [3904, 2154], to: [3904, 2202], color: "#832099", width: 5 }
+        - { type: rect, x: 3824, y: 2202, width: 160, height: 62, radius: 10, fill: "#ffffff", stroke: "#832099", strokeWidth: 4 }
+        - { type: text, x: 3904, y: 2233, text: LOLS, size: 42, anchor: middle, weight: bold, color: "#832099" }
+        - { type: line, from: [3410, 1920], to: [3398, 2059], color: "#00669c", width: 5 }
+        - { type: rect, x: 3335, y: 1858, width: 150, height: 62, radius: 10, fill: "#ffffff", stroke: "#00669c", strokeWidth: 4 }
+        - { type: text, x: 3410, y: 1889, text: Rott, size: 42, anchor: middle, weight: bold, color: "#00669c" }
+        - { type: line, from: [3650, 1840], to: [3785, 1935], color: "#b03819", width: 5 }
+        - { type: rect, x: 3550, y: 1780, width: 120, height: 62, radius: 10, fill: "#ffffff", stroke: "#b03819", strokeWidth: 4 }
+        - { type: text, x: 3610, y: 1811, text: A3, size: 42, anchor: middle, weight: bold, color: "#b03819" }
+        - { type: path, points: [[2586, 2058], [2835, 2040], [2839, 2081], [2590, 2100], [2586, 2058]], color: "#00669c", width: 5 }
   learningObjectiveIds:
     - 033.01.01.01.01
     - 033.01.01.02.04
@@ -237,8 +259,14 @@
 
         You are planning a VFR flight from Schärding Süben (LOLS) (48°24'11"N, 013°26'53"E) to Pfarrkirchen (EDNP) (48°25'12"N, 012°51'53"E) aerodromes, which of the following statements are true?
 
-        ![](annex:ALTXA:md)
-      explanation: ""
+        ![](annex:ALTXA:md:editable)
+      explanation: |-
+        Join **LOLS** on the right to **EDNP** on the left. Your track runs **westwards** along the River Rott. The A3 turns north towards Passau.
+
+        ![](annex:AVTJL:lg:expandable:centered)
+
+        - **Cruise** — For a westbound magnetic track, the VFR cruising levels are even thousands of feet plus 500 ft. Of the two choices, **6 500 ft** fits the track. 5 500 ft is for an eastbound track.
+        - **Final approach** — On this edition of ED-4, the inner area around EDNP is labelled **F GND – 2500 AGL**. Class F extends from the surface to **2 500 ft above ground**.
       options:
         - text: The cruising altitude should be 5500 ft
           correct: false
