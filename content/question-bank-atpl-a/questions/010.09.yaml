@@ -1425,23 +1425,49 @@
   annexes:
     - id: AUZCH
       annexId: diagram-papi
+    - id: AJXVK
+      annexId: diagram-papi-2
+    - id: AXHGL
+      annexId: diagram-papi-approach
   learningObjectiveIds:
     - 010.09.04.03.07
   templates:
     - type: simple
       question: |-
-        Refer to figure.   
-        Which option below has the correct order to fit the PAPIs showing?
+        Refer to Figure.
 
-        ![](annex:AUZCH:md)
-      explanation: ""
+        What do PAPI indications (I) and (II) tell the pilot about the aircraft’s position relative to the approach slope?
+
+        ![](annex:{{figure}}:md)
+      explanation: |-
+        ### ICAO Annex 14, Volume I, 5.3.5.25
+
+        Each light of the precision approach path indicator (PAPI) appears white when viewed from above its transition angle and red when viewed from below it. The four lights are set at slightly different angles.
+
+        **Two red and two white** means the aircraft is on or close to the approach slope. The red lights are nearest the runway. Above the slope, the pilot sees three white lights, then four if the aircraft is higher still. Below the slope, the pilot sees three red lights, then four if the aircraft is lower still.
+
+        ![PAPI indications as seen by each pilot. Angles exaggerated for clarity.](annex:AXHGL:lg:centered)
+
+        {{interpretation}}
       presets:
-        - correctAnswers:
-            - text: (I.) On or close to the approach slope; (II.) above the approach slope.
+        - variables:
+            figure: AUZCH
+            interpretation: In (I), two red and two white lights show that the aircraft is **on profile**. In (II), one red and three white lights show that it is **above profile**.
+          correctAnswers:
+            - text: (I) On profile, (II) above profile
           wrongAnswers:
-            - text: (I.) Below the approach slope; (II.) on or close to the approach slope.
-            - text: (I.) On or close to the approach slope; (II.) below the approach slope.
-            - text: (I.) Above the approach slope; (II.) below the approach slope.
+            - text: (I) Below profile, (II) on profile
+            - text: (I) On profile, (II) below profile
+            - text: (I) Above profile, (II) below profile
+        - variables:
+            figure: AJXVK
+            interpretation: In (I), four white lights show that the aircraft is **too high**. In (II), two red and two white lights show that it is **on profile**.
+          correctAnswers:
+            - text: (I) Too high, (II) on profile
+          wrongAnswers:
+            - text: (I) Too low, (II) on profile
+            - text: (I) On profile, (II) too high
+            - text: (I) Too high, (II) too low
 - id: QTVYS
   subjectId: "010"
   chapterId: "010.09"
