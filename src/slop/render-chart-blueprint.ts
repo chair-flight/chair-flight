@@ -313,6 +313,41 @@ function projection({
   };
 }
 
+const arcSchema = z._default(
+  z.array(
+    z.strictObject({
+      edge: z.int().check(z.minimum(1)),
+      radius: positive,
+      clockwise: z.boolean(),
+      major: z.optional(z.boolean()),
+    }),
+  ),
+  [],
+);
+
+const arcPath = (
+  name: string,
+  points: Point[],
+  segments: z.infer<typeof arcSchema>,
+) => {
+  const arcs = new Map(segments.map((arc) => [arc.edge, arc]));
+  if (
+    arcs.size !== segments.length ||
+    segments.some((a) => a.edge >= points.length)
+  ) {
+    throw new Error(`Invalid arc edge on ${name}`);
+  }
+  const edges = points.slice(1).map((b, i) => {
+    const arc = arcs.get(i + 1);
+    if (!arc) return `L${pair(b)}`;
+    if (legGeometry(points[i], b).length > 2 * arc.radius + 0.01) {
+      throw new Error(`Radius too small on ${name} edge ${i + 1}`);
+    }
+    return `A${arc.radius} ${arc.radius} 0 ${arc.major ? 1 : 0} ${arc.clockwise ? 1 : 0} ${pair(b)}`;
+  });
+  return `M${pair(points[0])}${edges.join("")}`;
+};
+
 // Enroute charts
 
 function compileEnroute(input: unknown, metric: (key: string) => number) {
@@ -522,17 +557,7 @@ function compileEnroute(input: unknown, metric: (key: string) => number) {
                 "matz",
                 "controlled",
               ]),
-              arcs: z._default(
-                z.array(
-                  z.strictObject({
-                    edge: z.int().check(z.minimum(1)),
-                    radius: positive,
-                    clockwise: z.boolean(),
-                    major: z.optional(z.boolean()),
-                  }),
-                ),
-                [],
-              ),
+              arcs: arcSchema,
               perimeter: z.array(coordinate).check(z.minLength(3)),
               divisions: z._default(lines, []),
               maximums: z._default(
@@ -1052,27 +1077,8 @@ function compileEnroute(input: unknown, metric: (key: string) => number) {
   }
   function perimeter(name: string, area: Enroute["airspace"]["areas"][string]) {
     const points = area.perimeter.map(geo);
-    const arcs = new Map(area.arcs.map((arc) => [arc.edge, arc]));
-    if (
-      arcs.size !== area.arcs.length ||
-      area.arcs.some((a) => a.edge > points.length)
-    ) {
-      throw new Error(`Invalid arc edge on ${name}`);
-    }
-    if (!arcs.size) return `${line(points)}Z`;
-    let d = `M${pair(points[0])}`;
-    for (const [i, a] of points.entries()) {
-      const b = points[(i + 1) % points.length],
-        arc = arcs.get(i + 1);
-      if (arc && legGeometry(a, b).length > 2 * arc.radius + 0.01) {
-        throw new Error(`Radius too small on ${name} edge ${i + 1}`);
-      }
-      d +=
-        (arc
-          ? `A${arc.radius} ${arc.radius} 0 ${arc.major ? 1 : 0} ${arc.clockwise ? 1 : 0} `
-          : "L") + pair(b);
-    }
-    return `${d}Z`;
+    if (!area.arcs.length) return `${line(points)}Z`;
+    return `${arcPath(name, [...points, points[0]], area.arcs)}Z`;
   }
   for (const [name, area] of areas) {
     if (
@@ -3222,6 +3228,24 @@ function compileEnroute(input: unknown, metric: (key: string) => number) {
 
 // VFR area charts
 
+const smoothPath = (points: Point[]) => {
+  const last = points.length - 1;
+  const closed = pair(points[0]) === pair(points[last]);
+  const handle = (a: Point, b: Point, c: Point, direction: number): Point => {
+    const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+    const f = (direction * (direction === 1 ? l2 : l1)) / (3 * (l1 + l2 || 1));
+    return offset(b, [(c[0] - a[0]) * f, (c[1] - a[1]) * f]);
+  };
+  const curves = points.slice(1).map((b, i) => {
+    const a = points[i];
+    const prev = points[i - 1] ?? (closed ? points[last - 1] : a);
+    const next = points[i + 2] ?? (closed ? points[1] : b);
+    return `C${pair(handle(prev, a, b, 1))} ${pair(handle(a, b, next, -1))} ${pair(b)}`;
+  });
+  return `M${pair(points[0])}${curves.join("")}${closed ? "Z" : ""}`;
+};
+
 function compileVfr(input: unknown) {
   const str = z.string().check(z.minLength(1));
   const num = z.number();
@@ -3230,6 +3254,7 @@ function compileVfr(input: unknown) {
   const kinds = [
     "urban",
     "river",
+    "estuary",
     "lake",
     "coast",
     "stream",
@@ -3277,6 +3302,9 @@ function compileVfr(input: unknown) {
       }),
     ),
     terrain: z.partialRecord(z.enum(kinds), z.array(line)),
+    pylonSpacing: z.optional(positive),
+    smoothTerrain: z._default(z.array(z.enum(kinds)), []),
+    latitudeStep: z._default(z.int().check(z.minimum(1)), 10),
     landmarks: z.array(
       z.strictObject({
         at: coordinate,
@@ -3289,6 +3317,7 @@ function compileVfr(input: unknown) {
           "junction",
           "aerodrome",
           "parachute",
+          "glider",
         ]),
         angle: z.optional(num),
       }),
@@ -3308,6 +3337,7 @@ function compileVfr(input: unknown) {
           "ctr",
           "atz",
           "tma",
+          "hatched",
           "restricted",
           "corridor",
           "limit",
@@ -3316,12 +3346,15 @@ function compileVfr(input: unknown) {
           "wire",
         ]),
         via: line,
+        smooth: z.optional(z.boolean()),
+        arcs: arcSchema,
       }),
     ),
     airspace: z.array(
       z.strictObject({
         box,
         title: z.optional(str),
+        leader: z.optional(z.tuple([pointSchema, pointSchema])),
         limits: z.array(str),
         divide: z.int(),
         size: z.optional(num),
@@ -3344,6 +3377,7 @@ function compileVfr(input: unknown) {
         ident: z.optional(str),
         inset: z.optional(box),
         connection: z.optional(pointSchema),
+        symbolOffset: z.optional(pointSchema),
         at: coordinate,
         reporting: z.enum(["compulsory", "request", "hold"]),
         landmark: z.optional(str),
@@ -3367,6 +3401,7 @@ function compileVfr(input: unknown) {
       z.strictObject({
         via: z.array(str).check(z.minLength(2)),
         advisory: z.optional(z.boolean()),
+        smooth: z.optional(z.boolean()),
         failure: z.optional(z.boolean()),
         direction: z.enum(["inbound", "outbound", "both", "none"]),
         clearance: z.optional(pointSchema),
@@ -3437,8 +3472,13 @@ function compileVfr(input: unknown) {
   const map: ReturnType<typeof element>[] = [];
   const page: typeof map = [];
   let target = map;
-  const path = (type: string, points: Point[], weight?: number) => {
-    const d = `M${points.map(pair).join(" ")}`;
+  const path = (
+    type: string,
+    points: Point[],
+    weight?: number,
+    smooth = false,
+  ) => {
+    const d = smooth ? smoothPath(points) : `M${points.map(pair).join(" ")}`;
     target.push(
       element(`vfr-${type}`, weight ? { d, "stroke-width": weight } : { d }),
     );
@@ -3464,7 +3504,7 @@ function compileVfr(input: unknown) {
     );
   };
   const mark = (name: string, p: Point, angle = 0, scale = 1) => {
-    if (name === "vfr-model") defs.add("vfr-blue");
+    if (name === "vfr-model") defs.add("vfr-stipple");
     defs.add(name);
     target.push(
       element("symbol", {
@@ -3496,10 +3536,10 @@ function compileVfr(input: unknown) {
   };
   for (const kind of kinds) {
     const lines = (c.terrain[kind] ?? []).map((line) => line.map(geo));
-    for (const points of lines) path(kind, points);
-    if (kind === "road") {
-      for (const points of lines) path("median", points);
-      for (const points of lines) path("divider", points);
+    const strokes = kind === "road" ? [kind, "median", "divider"] : [kind];
+    const smooth = c.smoothTerrain.includes(kind);
+    for (const stroke of strokes) {
+      for (const points of lines) path(stroke, points, undefined, smooth);
     }
   }
   for (const a of c.boundaries) {
@@ -3507,7 +3547,33 @@ function compileVfr(input: unknown) {
     if (a.type === "corridor") defs.add("vfr-hatch");
     if (a.type === "reserve") defs.add("vfr-green");
     const points = a.via.map(geo);
-    path(a.type, points);
+    if (a.type === "hatched") defs.add("vfr-stripes");
+    if (a.arcs.length) {
+      if (a.smooth) throw new Error("Cannot smooth a circular boundary");
+      map.push(
+        element(`vfr-${a.type}`, { d: arcPath(a.type, points, a.arcs) }),
+      );
+    } else {
+      path(a.type, points, undefined, a.smooth);
+    }
+    if (a.type === "wire" && c.pylonSpacing) {
+      const legs = points.slice(1).map((p, i) => legGeometry(points[i], p));
+      const length = legs.reduce((total, leg) => total + leg.length, 0);
+      const count = Math.round(length / c.pylonSpacing);
+      if (!count) continue;
+      const step = length / count;
+      legs.reduce((start, leg) => {
+        const end = start + leg.length;
+        const first = Math.ceil(start / step - 0.5);
+        for (let i = first; i < count; i++) {
+          const at = step * (i + 0.5);
+          if (at >= end) break;
+          mark("vfr-pylon", leg.at(at - start), leg.upright);
+        }
+        return end;
+      }, 0);
+      continue;
+    }
     if (a.type === "wire") {
       for (const [i, p] of points.slice(1).entries()) {
         const leg = legGeometry(points[i], p);
@@ -3556,6 +3622,7 @@ function compileVfr(input: unknown) {
       return offset([f.inset[0], f.inset[1]], f.connection);
     }
     const p = positions.get(id);
+    if (p && f?.symbolOffset) return offset(p, f.symbolOffset);
     if (p) return p;
     if (!/^[NS]\d/.test(id)) throw new Error(`Unknown VFR point ${id}`);
     return geo(id);
@@ -3568,11 +3635,12 @@ function compileVfr(input: unknown) {
     const [start, end] = route.clearance ?? [0, 0];
     const startPoint = first.at(start);
     const endPoint = last.at(last.length - end);
-    path(route.failure ? "failure" : route.advisory ? "advisory" : "route", [
-      startPoint,
-      ...points.slice(1, -1),
-      endPoint,
-    ]);
+    path(
+      route.failure ? "failure" : route.advisory ? "advisory" : "route",
+      [startPoint, ...points.slice(1, -1), endPoint],
+      undefined,
+      route.smooth,
+    );
     const scale = route.advisory ? 0.9 : 1;
     if (["inbound", "both"].includes(route.direction)) {
       mark("vfr-direction", startPoint, first.angle + 180, scale);
@@ -3607,6 +3675,11 @@ function compileVfr(input: unknown) {
     const [x, y, w, h] = a.box;
     const step = h / a.limits.length;
     const size = a.size ?? 20;
+    if (a.leader) {
+      const [from, to] = a.leader;
+      path("leader", a.leader);
+      mark("vfr-pointer", to, legGeometry(from, to).angle);
+    }
     rect(a.box, 1.3, true);
     if (a.title) text([x + w / 2, y - 2], a.title, size, "airspace");
     rule(x, y + a.divide * step, x + w, y + a.divide * step, 1.25);
@@ -3694,19 +3767,33 @@ function compileVfr(input: unknown) {
         const label = minutes(lon + i / 60, false)
           .slice(2, -2)
           .replace(" ", "-");
-        text([x, edge + 30], label, 13, "major");
+        const covered = c.notes.some(({ box: [left, top, w, height] }) => {
+          return (
+            top <= edge + 30 &&
+            top + height >= edge &&
+            x >= left - 24 &&
+            x <= left + w + 24
+          );
+        });
+        if (!covered) text([x, edge + 30], label, 13, "major");
         text([x, b - 30], label, 13, "major");
       }
     }
     if (y > t && y < b) {
       rule(l, y, l + tick, y);
       if (y > h.bottom) rule(r, y, r - tick, y);
-      if (i % 10 === 0) {
+      if (i % c.latitudeStep === 0) {
         const label = minutes(lat + i / 60, true)
           .slice(1, -2)
           .replace(" ", "-");
         text([l + 38, y], label, 13, "major");
-        if (y > h.bottom) text([r - 38, y], label, 13, "major");
+        const covered = c.airspace.some(({ box: [x, top, w, height] }) => {
+          return x + w > r - 60 && y > top - 20 && y < top + height + 8;
+        });
+        if (y > h.bottom + 9 && !covered) {
+          const inset = i % 10 === 0 ? 38 : 46;
+          text([r - inset, y], label, 13, "major");
+        }
       }
     }
   }
@@ -3719,9 +3806,9 @@ function compileVfr(input: unknown) {
       const [x, y, w, h] = f.inset;
       const right = f.align === "end";
       const anchor = right ? "end" : "start";
-      const left = right ? x + w - 6 : x + 6;
+      const left = right ? x + w - 48 : x + 6;
       rect(f.inset, 3.8);
-      mark(`vfr-${f.reporting}`, [right ? x + 22 : x + w - 24, y + 21]);
+      mark(`vfr-${f.reporting}`, [x + w - 22, y + 24]);
       text([left, y + 13], id, 21, "rep", 0, anchor);
       const mid = left + (right ? -56 : 56);
       rect([mid - 56, y + 25, 112, 21]);
@@ -5040,6 +5127,29 @@ if (args.length === 1 && args[0] === "--test") {
     assert.match(output, /W001 27\.0/);
     assert.match(output, /016°\/17 NTS/);
     assert.match(output, /ARR 1500′ \/ DEP 1000′/);
+  });
+  test("Nantes keeps the curved airspace separate from the power lines", () => {
+    const c = chart("terminal-lfrs-19-1-vfr-area");
+    const group = compileVfr(c).drawing.find(
+      (item) => "draw" in item && item.draw === "group",
+    );
+    assert.ok(group && "children" in group && group.children);
+    const paths = group.children.flatMap((item) => {
+      if (!("draw" in item) || item.draw !== "vfr-tma") return [];
+      assert.ok("d" in item.geometry);
+      return item.geometry.d;
+    });
+    assert.equal(paths.length, 4);
+    assert.ok(paths.some((d) => d.includes("A381 381 0 1 1")));
+    assert.ok(paths.some((d) => d.includes("A40.5 40.5 0 1 1")));
+    assert.ok(
+      group.children.some((item) => "draw" in item && item.draw === "vfr-wire"),
+    );
+    const boundary = c.boundaries.find(
+      (item: { type: string }) => item.type === "tma" && "arcs" in item,
+    );
+    boundary.arcs[0].radius = 1;
+    assert.throws(() => compileVfr(c), /Radius too small/);
   });
   test("enroute rejects unresolved navigation points and stale offsets", () => {
     const c = {
