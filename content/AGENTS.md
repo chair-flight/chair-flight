@@ -181,15 +181,15 @@ Define a named point once under `fixes` or `stations` and give the ordered names
 Run from the root with Node 24 or newer. Supply one YAML and an output path to preview a sheet, or choose annex IDs or families (`elo`, `ehi`, `terminal`). With no arguments the script runs the full batch. Use `--check` to compare SVG bytes without updating the bank.
 
 ```sh
-node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/enr-ehi-3-odin-to-bottna.yaml .workdir/chart-jeppesen-ehi-3.svg
-node src/slop/render-chart-blueprint.ts chart-jeppesen-ehi-3 chart-jeppesen-lfrs-10-9
+node src/slop/render-chart-blueprint.ts content/question-bank-atpl-a/chart-blueprints/terminal-lfrs-10-9-airport.yaml .workdir/chart-jeppesen-lfrs-10-9.svg
+node src/slop/render-chart-blueprint.ts chart-jeppesen-lfrs-10-9 chart-jeppesen-lfrs-19-1
 node src/slop/render-chart-blueprint.ts --check
 node src/slop/render-chart-blueprint.ts --test
 ```
 
 ### Geographic blueprints
 
-The chart type selects the schema. See `chart-jeppesen-ehi-3` for `enr` and the Alicante and Nantes 19-1 plates for `vfr`. The compiler rejects untyped drawing and layer blueprints. Each geographic chart contains its own terrain. The renderer reads the shared definitions in `public/images/jeppesen/glossary.svg`.
+The chart type selects the schema. See the Alicante and Nantes 19-1 plates for `vfr`. The compiler rejects untyped drawing and layer blueprints. Each geographic chart contains its own terrain. The renderer reads the shared definitions in `public/images/jeppesen/glossary.svg`.
 
 Use unsigned decimal degrees with hemispheres, latitude first. Positions reconstructed from the historical grid are estimates. The projection maps its origin to `at`. The two vectors describe a degree of northing and equatorial easting in canvas units. The conic projection applies latitude scaling. Page dimensions, frame and deconfliction offsets use canvas units.
 

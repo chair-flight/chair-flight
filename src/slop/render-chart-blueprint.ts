@@ -4757,14 +4757,34 @@ if (args.length === 1 && args[0] === "--test") {
     assert.match(output, /ARR 1500′ \/ DEP 1000′/);
   });
   test("enroute rejects unresolved navigation points and stale offsets", () => {
-    const c = chart("enr-ehi-3-odin-to-bottna");
-    const render = () => compileEnroute(c, () => 8);
-    render();
-    c.deconfliction["MISSING.label"] = { offset: [0, 1] };
-    assert.throws(render, /Unknown deconfliction/);
-    delete c.deconfliction["MISSING.label"];
-    delete c.fixes.ABDEM;
-    assert.throws(render, /Unknown navigation point/);
+    const c = {
+      type: "enr",
+      id: "TEST",
+      title: "Test",
+      canvas: [240, 240],
+      frame: [0, 0, 240, 240],
+      projection: {
+        origin: "N0 E0",
+        at: [100, 100],
+        east: [10, 0],
+        north: [0, -10],
+      },
+      fixes: { A: "N0 W9", B: "N0 E10" },
+      connections: [["A", "B"]],
+    };
+    compileEnroute(c, () => 8);
+    assert.throws(
+      () =>
+        compileEnroute(
+          { ...c, deconfliction: { "MISSING.label": { offset: [0, 1] } } },
+          () => 8,
+        ),
+      /Unknown deconfliction/,
+    );
+    assert.throws(
+      () => compileEnroute({ ...c, fixes: { A: c.fixes.A } }, () => 8),
+      /Unknown navigation point/,
+    );
   });
 
   test("Radio panels cut crossing routes without shifting their endpoints", () => {
