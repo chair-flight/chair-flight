@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 import type { Element } from "@xmldom/xmldom";
+import type { QuestionBankRawQuestionAnnex } from "../../schemas/question-bank-raw/question-bank-raw-question-annex.ts";
 import type { QuestionBankRawQuestionAnnexAnnotation } from "../../schemas/question-bank-raw/question-bank-raw-question-annex-annotation.ts";
 
 type CroppedImage = {
@@ -488,14 +489,47 @@ export const generateAnnotatedSvg = async ({
   format: string;
   width: number;
   height: number;
-  annotations: QuestionBankRawQuestionAnnexAnnotation[];
+  annotations: QuestionBankRawQuestionAnnex["annotations"];
   viewport?: [number, number, number, number];
 }): Promise<string> => {
-  const isOriginal =
-    format === "svg" && annotations.length === 0 && viewport === undefined;
-  if (isOriginal) return file.toString("utf8");
+  const styles = annotations.filter((a) => a.type === "svg");
+  const overlays = annotations.filter((a) => a.type !== "svg");
+  const isSvg = format === "svg";
+  const hasStyles = styles.length > 0;
+  if (hasStyles && !isSvg) throw new Error("SVG styles require an SVG annex.");
 
-  const image = await cropImage(file, format, width, height, viewport);
+  const document = hasStyles
+    ? new DOMParser().parseFromString(file.toString("utf8"), "image/svg+xml")
+    : undefined;
+  if (document) {
+    for (const style of styles) {
+      const classes = Array.isArray(style.class) ? style.class : [style.class];
+      const properties = {
+        color: style.color,
+        fill: style.fill,
+        stroke: style.stroke,
+        "stroke-width": style.strokeWidth,
+        opacity: style.opacity,
+      };
+      for (const name of classes) {
+        const elements = Array.from(document.getElementsByClassName(name));
+        if (!elements.length) throw new Error(`Unknown SVG class "${name}".`);
+        for (const element of elements) {
+          for (const [key, value] of Object.entries(properties)) {
+            if (value !== undefined) element.setAttribute(key, String(value));
+          }
+        }
+      }
+    }
+  }
+
+  const source = document
+    ? Buffer.from(new XMLSerializer().serializeToString(document))
+    : file;
+  const standalone = isSvg && !overlays.length && !viewport;
+  if (standalone) return source.toString("utf8");
+
+  const image = await cropImage(source, format, width, height, viewport);
   const base64 = image.data.toString("base64");
   const href = `data:${IMAGE_TYPES[format]};base64,${base64}`;
   const arrowHead = createElement("path", {
@@ -547,7 +581,7 @@ export const generateAnnotatedSvg = async ({
         width: image.width,
         height: image.height,
       }),
-      annotations.map(renderAnnotation),
+      overlays.map(renderAnnotation),
     ),
   );
   if (!viewport) return markup;
