@@ -1123,24 +1123,64 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-215211
-    - AVEXAM-74799
   annexes:
     - id: AAAVQ
       annexId: diagram-electrical-system-1
+    - id: AQZLX
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [closed-left, closed-right], opacity: 1 }
+        - { type: svg, class: generators, color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one, emer-dc, dc-transfer, emergency-dc, inverter-input, inverter, ac-transfer, emergency-ac, emer-ac], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-switch, color: "#bd7500" }
+    - id: ABHGU
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [closed-left, closed-right], opacity: 1 }
+        - { type: svg, class: [generators, inverter], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one, emer-dc, dc-transfer, emergency-dc, inverter-input], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-switch, color: "#bd7500" }
+    - id: AWRZX
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: closed-right, opacity: 1 }
+        - { type: svg, class: [generators, bat-one, bat-left], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, emer-dc, dc-transfer, emergency-dc, inverter-input, inverter, ac-transfer, emergency-ac, emer-ac], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-right, color: "#bd7500" }
+    - id: AJVXH
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [generators, bat-switch], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one], color: "#007944", strokeWidth: 4 }
   learningObjectiveIds:
     - 021.09.02.01.08
     - 021.09.04.01.09
   templates:
     - type: multiple-correct
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
         Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
 
         After a failure of both engines, which of the following will still be available?
 
-        ![](annex:AAAVQ:md)
-      explanation: ""
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Both engines have stopped, so neither generator can supply **AC 1**, **AC 2** or **ESS AC**. The batteries still supply **BAT 1** and **BAT 2**. Follow the two green paths through the BAT contactors to **EMER DC**. The inverter (INV) converts this DC supply to AC for **EMER AC**. The transfer switch isolates ESS AC from the inverter.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AQZLX:md:expandable:centered)
       options:
         - text: BAT1 and BAT2
           correct: true
@@ -1151,11 +1191,79 @@
         - text: AC ESS bus
           correct: false
       variants:
-        - show:
-            - 0
-            - 1
-            - 2
-            - 3
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, the inverter also fails. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        The batteries still supply **BAT 1** and **BAT 2**. Both BAT contactors close, so **EMER DC** still has power. The failed inverter receives DC but cannot convert it to AC. With both engine generators lost, neither **ESS AC** nor **EMER AC** has an AC source.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:ABHGU:md:expandable:centered)
+      options:
+        - text: BAT 1 and BAT 2
+          correct: true
+        - text: EMER AC
+          correct: false
+        - text: EMER DC
+          correct: true
+        - text: ESS AC
+          correct: false
+      variants:
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, BAT 1 is isolated and only the BAT 2 contactor closes. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Trace the green path from **BAT 2** through the right-hand BAT contactor to **EMER DC**. The inverter converts DC to AC for **EMER AC**. The open left-hand contactor isolates BAT 1. The transfer switch connects EMER AC to the inverter, leaving **ESS AC** without power.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AWRZX:md:expandable:centered)
+      options:
+        - text: BAT 1
+          correct: false
+        - text: BAT 2
+          correct: true
+        - text: ESS AC
+          correct: false
+        - text: EMER DC and EMER AC
+          correct: true
+      variants:
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, both BAT contactors remain open. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Each battery still supplies its own bus, **BAT 1** or **BAT 2**. The two open BAT contactors interrupt both paths to **EMER DC**. Without DC input, the inverter cannot supply **EMER AC**. The engine generators are also unavailable, so there is no alternative AC supply.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AJVXH:md:expandable:centered)
+      options:
+        - text: BAT 1
+          correct: true
+        - text: EMER DC
+          correct: false
+        - text: EMER AC
+          correct: false
+        - text: BAT 2
+          correct: true
+      variants:
+        - show: [0, 1, 2, 3]
 - id: QJVUQ
   subjectId: "021"
   chapterId: "021.09"
