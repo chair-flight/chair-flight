@@ -8771,29 +8771,29 @@
 
         ![](annex:{{plan}}:md)
       explanation: |-
-        The aircraft needs to land at EIDW with the **target fuel** for the return flight to LFPG. This includes the extra fuel shown in the return flight plan.
+        The aircraft must arrive at the destination with the **target fuel** for the second sector, including the planned extra fuel.
 
         ![](annex:{{highlightedPlan}}:md:centered:expandable)
 
-        **1. Calculate the fuel remaining at EIDW.**
+        **1. Calculate the fuel remaining at the destination.**
 
-        Assume the outbound flight uses all its contingency fuel. The fuel for the alternate (EGAA) and the final reserve remain on board.
+        Assume all contingency fuel is used on the first sector. Add the fuel for the alternate to the final reserve fuel.
 
         $$
         {{alternate}} + {{reserve}} = {{remaining}}\ \text{kg}
         $$
 
-        **2. Calculate the shortfall.**
+        **2. Calculate how much fuel is missing for the second sector.**
 
-        Subtract the fuel remaining on arrival from the return flight’s target fuel.
+        Subtract the fuel remaining at the destination from the target fuel for the second sector.
 
         $$
         {{target}} - {{remaining}} = {{shortfall}}\ \text{kg}
         $$
 
-        **3. Allow for the extra weight.**
+        **3. Correct for the increased fuel consumption due to the extra weight.**
 
-        The LFPG–EIDW plan shows an increase of {{burn}} kg in fuel consumption for every {{weight}} kg of extra weight. To estimate the fuel to tanker, add {{percent}}% of the shortfall.
+        For every {{weight}} kg of extra fuel carried from departure, the aircraft burns an additional {{burn}} kg on the first sector. Increase the shortfall by {{percent}}% to estimate how much extra fuel to load at departure.
 
         $$
         {{shortfall}} \times {{factor}} \approx \mathbf{ {{answer}}\ \text{kg} }
