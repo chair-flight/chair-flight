@@ -73,6 +73,7 @@
 <circle cx="9" cy="-7" r="1.9"/>
 </g>
 <path id="vfr-direction" d="M0 0L-41 -6.5L-33 0L-41 6.5Z"/>
+<path id="vfr-curved-direction" d="M0 -2L0 2C-10 2 -16 7 -21 17L-22 10L-28 9C-20 0 -12 -3.2 0 -2Z"/>
 <path id="vfr-pointer" d="M0 0L-12 -4L-9 0L-12 4Z" fill="#003d7e"/>
 <g id="vfr-rose" stroke="#111" fill="white" stroke-width="2">
 <circle r="35"/>
@@ -427,8 +428,7 @@
 <use href="#vfr-lit" transform="translate(1510,626) rotate(0) scale(1)"/><text transform="translate(1537,601) rotate(0)" font-size="16" text-anchor="middle" class="height">413′</text>
 <use href="#vfr-lit" transform="translate(1265,840) rotate(0) scale(1)"/>
 <rect stroke="#111" stroke-width="2" fill="white" x="1277" y="807" width="74" height="28"/><text transform="translate(1314,821) rotate(0)" font-size="24" text-anchor="middle" class="display">912′</text>
-<use href="#vfr-lit" transform="translate(1728,928) rotate(0) scale(1)"/><text transform="translate(1753,903) rotate(0)" font-size="16" text-anchor="middle" class="height">548′</text>
-<use href="#vfr-lit" transform="translate(526,1115) rotate(0) scale(1)"/><text transform="translate(508,1089) rotate(0)" font-size="16" text-anchor="middle" class="height">312′</text>
+<use href="#vfr-lit" transform="translate(1728,928) rotate(0) scale(1)"/><text transform="translate(1753,903) rotate(0)" font-size="16" text-anchor="middle" class="height">548′</text><text transform="translate(508,1089) rotate(0)" font-size="16" text-anchor="middle" class="height">312′</text>
 <use href="#vfr-lit" transform="translate(1158,859) rotate(0) scale(1)"/><text transform="translate(1177,827) rotate(0)" font-size="16" text-anchor="middle" class="height">338′</text>
 <use href="#vfr-lit" transform="translate(810,907) rotate(0) scale(1)"/><text transform="translate(776,886) rotate(0)" font-size="16" text-anchor="middle" class="height">270′</text>
 <use href="#vfr-obstacle" transform="translate(927,872) rotate(0) scale(1)"/><text transform="translate(944,851) rotate(0)" font-size="16" text-anchor="middle" class="height">194′</text>
@@ -466,9 +466,9 @@
 <path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M848.54,907.11C835.69,890.74 820.12,876.04 810,858C789.61,821.67 773.4,782.53 757,744C742.97,711.04 731.48,677.01 718.71,643.51"/>
 <use href="#vfr-direction" transform="translate(848.54,907.11) rotate(51.87) scale(1)"/>
 <use href="#vfr-direction" transform="translate(718.71,643.51) rotate(-110.86) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M872,937C847.67,935.67 823.11,936.1 799,933C773.78,929.76 748.76,924.01 724,918C691.09,910.01 658.08,901.7 626,891C602.08,883.03 578.87,872.63 556,862C540.87,854.97 526.19,846.73 512,838C504.52,833.4 495.74,828.61 491,822C488.17,818.06 489.86,811.57 489.3,806.36"/>
-<use href="#vfr-direction" transform="translate(489.3,806.36) rotate(-96.22) scale(1)"/>
-<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M796.95,949.88C794.63,968.92 794.57,988.65 790,1007C787.59,1016.7 782.29,1026.35 776,1034C769.96,1041.35 761.36,1047.27 753,1052C746.03,1055.94 737.92,1058.28 730,1060C667.09,1073.68 603.66,1085.48 540.49,1098.23"/>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M872,937C847.67,935.67 823.11,936.1 799,933C773.78,929.76 748.76,924.01 724,918C691.09,910.01 658.08,901.7 626,891C602.08,883.03 579.17,872.05 556,862C541.5,855.71 526.76,849.59 513,842C507.43,838.93 502.84,834.18 498,830C495.51,827.85 492.95,825.61 491,823C489.47,820.94 488.08,818.48 487.56,816C486.93,812.96 487.56,809.63 487.56,806.45"/>
+<use href="#vfr-curved-direction" transform="translate(487.56,806.45) rotate(-90) scale(1)"/>
+<path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M796.95,949.88C794.63,968.92 794.57,988.65 790,1007C787.59,1016.7 782.29,1026.35 776,1034C769.96,1041.35 761.36,1047.27 753,1052C746.03,1055.94 737.93,1058.3 730,1060C647.49,1077.66 564.45,1093.39 481.68,1110.09"/>
 <use href="#vfr-direction" transform="translate(796.95,949.88) rotate(276.93) scale(1)"/><text transform="translate(632.67,1064.33) rotate(-11.4)" font-size="21" text-anchor="middle" class="major">ATC CLEARANCE</text>
 <path fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" d="M905.13,955.62 1041,1032 1222.44,1138.56"/>
 <use href="#vfr-direction" transform="translate(905.13,955.62) rotate(209.34) scale(1)"/>
@@ -485,6 +485,8 @@
 <path fill="none" stroke="#111" stroke-width="2.8" stroke-dasharray="35 6 8 6" d="M1646.48,1169.87 1828,853"/>
 <use href="#vfr-direction" transform="translate(1646.48,1169.87) rotate(119.81) scale(0.9)"/>
 <use href="#vfr-direction" transform="translate(1828,853) rotate(-60.19) scale(0.9)"/>
+<circle fill="#fff" cx="526" cy="1103" r="5.7"/>
+<use href="#vfr-lit" transform="translate(526,1115) rotate(0) scale(1)"/>
 <path fill="none" stroke="#003d7e" stroke-width="1.35" d="M285,269 182,315"/>
 <use href="#vfr-pointer" transform="translate(182,315) rotate(155.93) scale(1)"/>
 <rect stroke="#004781" stroke-width="1.3" fill="white" x="284" y="230" width="107" height="74"/><text transform="translate(337.5,228) rotate(0)" font-size="17" text-anchor="middle" class="airspace">CTR(D)</text>

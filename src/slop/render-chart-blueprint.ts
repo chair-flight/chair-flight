@@ -3327,6 +3327,7 @@ function compileVfr(input: unknown) {
         at: coordinate,
         feet: num,
         symbol: z.enum(["spot", "obstacle", "lit", "turbines", "mast"]),
+        routeGap: z.optional(z.tuple([num, num, positive])),
         offset: pointSchema,
         boxed: z.optional(z.boolean()),
       }),
@@ -3404,6 +3405,7 @@ function compileVfr(input: unknown) {
         smooth: z.optional(z.boolean()),
         failure: z.optional(z.boolean()),
         direction: z.enum(["inbound", "outbound", "both", "none"]),
+        curvedEndArrow: z.optional(z.boolean()),
         clearance: z.optional(pointSchema),
         name: z.optional(str),
         segment: z.optional(z.int()),
@@ -3593,7 +3595,7 @@ function compileVfr(input: unknown) {
   for (const m of c.landmarks) mark(`vfr-${m.symbol}`, geo(m.at), m.angle);
   for (const e of c.elevations) {
     const p = geo(e.at);
-    mark(`vfr-${e.symbol}`, p);
+    if (!e.routeGap) mark(`vfr-${e.symbol}`, p);
     const q = offset(p, e.offset);
     if (e.boxed) rect([q[0] - 37, q[1] - 14, 74, 28]);
     text(
@@ -3646,7 +3648,10 @@ function compileVfr(input: unknown) {
       mark("vfr-direction", startPoint, first.angle + 180, scale);
     }
     if (["outbound", "both"].includes(route.direction)) {
-      mark("vfr-direction", endPoint, last.angle, scale);
+      const arrow = route.curvedEndArrow
+        ? "vfr-curved-direction"
+        : "vfr-direction";
+      mark(arrow, endPoint, last.angle, scale);
     }
     const leg = legs[route.segment ?? 0];
     if (!leg) throw new Error("Missing route label segment");
@@ -3670,6 +3675,14 @@ function compileVfr(input: unknown) {
         track.upright,
       );
     }
+  }
+  for (const e of c.elevations) {
+    if (!e.routeGap) continue;
+    const [dx, dy, r] = e.routeGap;
+    const p = geo(e.at);
+    const [cx, cy] = offset(p, [dx, dy]);
+    map.push(element("circle-2", { cx, cy, r }));
+    mark(`vfr-${e.symbol}`, p);
   }
   for (const a of c.airspace) {
     const [x, y, w, h] = a.box;

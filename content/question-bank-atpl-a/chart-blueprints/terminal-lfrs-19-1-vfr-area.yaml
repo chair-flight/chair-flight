@@ -425,7 +425,7 @@ elevations:
   - {at: "N47.2571886 W1.3255201", feet: 413, symbol: "lit", offset: [27, -25]}
   - {at: "N47.1906364 W1.4360592", feet: 912, symbol: "lit", offset: [49, -19], boxed: true}
   - {at: "N47.1629173 W1.2277180", feet: 548, symbol: "lit", offset: [25, -25]}
-  - {at: "N47.1046707 W1.7683873", feet: 312, symbol: "lit", offset: [-18, -26]}
+  - {at: "N47.1046707 W1.7683873", feet: 312, symbol: "lit", offset: [-18, -26], routeGap: [0, -12, 5.7]}
   - {at: "N47.1847341 W1.4842417", feet: 338, symbol: "lit", offset: [19, -32]}
   - {at: "N47.1696956 W1.6408843", feet: 270, symbol: "lit", offset: [-34, -21]}
   - {at: "N47.1806515 W1.5882397", feet: 194, symbol: "obstacle", offset: [17, -21]}
@@ -685,10 +685,10 @@ runway: [N47.1395020 W1.6192113, N47.1641306 W1.6003639]
 
 routes:
   - {via: ["NTS", "N47.1849604 W1.6409248", "N47.2204426 W1.6648977", "NW"], direction: "both", clearance: [38, 17], smooth: true}
-  - {via: ["NTS", "HW", "N47.1662148 W1.6795820", "N47.1745486 W1.7237251", "N47.1835172 W1.7552789", "N47.1909481 W1.7751275",
-      "N47.1959094 W1.7846102", "W"], direction: "outbound", clearance: [0, 16], smooth: true}
+  - {via: ["NTS", "HW", "N47.1662148 W1.6795820", "N47.1745486 W1.7237251", "N47.1835172 W1.7552789", "N47.1897030 W1.7746708",
+      "N47.1934250 W1.7814447", "N47.1955979 W1.7846086", "N47.1977747 W1.7861694", "W"], direction: "outbound", clearance: [0, 16], smooth: true, curvedEndArrow: true}
   - {via: ["HW", "N47.1385316 W1.6497986", "N47.1301120 W1.6560718", "N47.1244900 W1.6663990", "N47.1219824 W1.6767344",
-      "SW"], direction: "inbound", clearance: [17, 60], name: "ATC CLEARANCE", segment: 4, nameAt: 0.38, smooth: true}
+      "SW"], direction: "inbound", clearance: [17, 0], name: "ATC CLEARANCE", segment: 4, nameAt: 0.38, smooth: true}
   - {via: ["NTS", "N47.1308352 W1.5368820", "E"], direction: "both", clearance: [38, 16], segment: 0, courses: [{course: 300, along: 0.61, side: -15}, {course: 120, along: 0.67, side: 29, segment: 1}]}
   - {via: ["W2", "W1"], direction: "both", clearance: [17, 2], advisory: true}
   - {via: ["W2", "W4"], direction: "both", clearance: [18, 4], advisory: true}
