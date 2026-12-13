@@ -363,13 +363,13 @@ const AdminQuestionReviewPage: FC = () => {
 
   useEffect(() => {
     setDrawingsByAnnex({});
-    setSeeds(initSeeds(questions));
-    setVariants(initVariants(questions));
-    setAnswers(initAnswers(questions));
-    setResults(initAnswers(questions));
-    setFlags(initFlags(questions));
+    setSeeds(initSeeds(loaderData.questions));
+    setVariants(initVariants(loaderData.questions));
+    setAnswers(initAnswers(loaderData.questions));
+    setResults(initAnswers(loaderData.questions));
+    setFlags(initFlags(loaderData.questions));
     setQuestionIndex(0);
-  }, [questions]);
+  }, [loaderData.questions]);
 
   const { close: closeAnnexModal } = annexModal;
 
