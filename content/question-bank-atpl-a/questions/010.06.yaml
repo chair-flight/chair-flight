@@ -705,6 +705,8 @@
   externalQuestionIds:
     - ATPLQ-101686
     - AVEXAM-98774
+    - ATPLQ-104764
+    - ATPLQ-106026
   annexes:
     - id: AGKTT
       annexId: diagram-obstacle-areas
@@ -726,7 +728,7 @@
         >
         > 1.3.2 On straight segments, the width of the primary area at any given point is equal to **one-half of the total width**. The width of each secondary area is equal to **one-quarter of the total width**.
 
-        Figure D shows one primary area of one-half the total width, centred on the track, with a secondary area of one-quarter on each side.
+        Figure D shows one primary area of one-half the total width, centred on the track, with a secondary area reducing to zero with a width of one-quarter on each side.
 
         ![Primary and secondary areas](annex:AFGDQ:md)
       presets:
@@ -736,19 +738,6 @@
             - text: Figure A
             - text: Figure C
             - text: Figure B
-- id: QOXUG
-  subjectId: "010"
-  chapterId: "010.06"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-104764
-    - ATPLQ-106026
-  annexes:
-    - id: ABRUV
-      annexId: diagram-obstacle-areas
-  learningObjectiveIds:
-    - 010.06.04.02.01
-  templates:
     - type: simple
       question: |-
         Refer to figure.
@@ -757,15 +746,24 @@
 
         These areas for a straight track segment are represented by the following figure:
 
-        ![](annex:ABRUV:md)
-      explanation: ""
+        ![Figure](annex:AGKTT:sm:expandable)
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 1, Chapter 1, 1.3
+
+        > 1.3.1 […] The vertical cross-section of each segment is divided into primary and secondary areas. Full obstacle clearances are applied over the primary areas reducing to zero at the outer edges of the secondary areas […]
+        >
+        > 1.3.2 On straight segments, the width of the primary area at any given point is equal to **one-half of the total width**. The width of each secondary area is equal to **one-quarter of the total width**.
+
+        Figure D shows one primary area of one-half the total width, centred on the track, with a secondary area reducing to zero with a width of one-quarter on each side.
+
+        ![Primary and secondary areas](annex:AFGDQ:md)
       presets:
         - correctAnswers:
-            - text: D
+            - text: Figure D
           wrongAnswers:
-            - text: B
-            - text: A
-            - text: C
+            - text: Figure B
+            - text: Figure A
+            - text: Figure C
 - id: QFOWC
   subjectId: "010"
   chapterId: "010.06"
