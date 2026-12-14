@@ -6,7 +6,7 @@ import { cacheUntilNextBuild } from "../-server/utils/http-responses";
 
 const paramsSchema = z.object({
   questionBank: questionBankNameSchema,
-  annexId: z.string().check(z.regex(/^A[A-Z]{4}\.svg$/)),
+  annexId: z.string().check(z.regex(/^A[A-Z]{4}\.(svg|webp)$/)),
 });
 
 export const Route = createFileRoute(
@@ -19,14 +19,13 @@ export const Route = createFileRoute(
         const parsed = paramsSchema.safeParse(params);
         if (!parsed.success) return notFound.clone();
 
-        const { questionBank } = parsed.data;
-        const [annexId] = parsed.data.annexId.split(".");
-        const svg = await QuestionBankAnnexFiles.get(questionBank, annexId);
-        if (!svg) return notFound.clone();
+        const { questionBank, annexId } = parsed.data;
+        const file = await QuestionBankAnnexFiles.get(questionBank, annexId);
+        if (!file) return notFound.clone();
 
         return cacheUntilNextBuild(
-          new Response(svg, {
-            headers: { "Content-Type": "image/svg+xml" },
+          new Response(file.data, {
+            headers: { "Content-Type": file.contentType },
           }),
         );
       },

@@ -3,6 +3,7 @@ import * as path from "node:path";
 import * as YAML from "yaml";
 import { z } from "zod/mini";
 import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
+import { generateAnnotatedWebp } from "../libs/core/question-bank-compilation/generate-annotated-webp.ts";
 import { getQuestionBankIndexQuestionFromRaw } from "../libs/core/question-bank-compilation/get-question-bank-index-question-from-raw.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
@@ -214,21 +215,19 @@ export const compileQuestionBank = async (
       ];
       const indexAnnex: QuestionBankIndexAnnex = {
         id,
-        href: `/content/annexes/${questionBank}/${id}.svg`,
-        format: "svg",
+        href: `/content/annexes/${questionBank}/${id}.${format}`,
+        format,
         width: viewportWidth,
         height: viewportHeight,
         description,
       };
-      const svg = await generateAnnotatedSvg({
-        file,
-        format,
-        width,
-        height,
-        annotations,
-        viewport,
-      });
-      return [{ indexAnnex, svg }];
+      const input = { file, width, height, annotations, viewport };
+      const generate = {
+        svg: generateAnnotatedSvg,
+        webp: generateAnnotatedWebp,
+      }[format];
+      const data = await generate(input);
+      return [{ indexAnnex, data }];
     });
   const annexResults = await Promise.all(annexPromises);
   const compiledAnnexes = annexResults.flat();
@@ -248,18 +247,21 @@ export const compileQuestionBank = async (
   };
 
   const outputs = [
-    { file: outputIndexFile, text: JSON.stringify(index) },
-    ...compiledAnnexes.map(({ indexAnnex, svg }) => ({
-      file: path.join(outputAnnexesFolder, `${indexAnnex.id}.svg`),
-      text: svg,
+    { file: outputIndexFile, data: Buffer.from(JSON.stringify(index)) },
+    ...compiledAnnexes.map(({ indexAnnex, data }) => ({
+      file: path.join(
+        outputAnnexesFolder,
+        `${indexAnnex.id}.${indexAnnex.format}`,
+      ),
+      data,
     })),
   ];
 
   await fs.mkdir(outputAnnexesFolder, { recursive: true });
   await Promise.all(
-    outputs.map(async ({ file, text }) => {
-      const current = await fs.readFile(file, "utf-8").catch(() => "");
-      if (current !== text) await fs.writeFile(file, text);
+    outputs.map(async ({ file, data }) => {
+      const current = await fs.readFile(file).catch(() => undefined);
+      if (!current?.equals(data)) await fs.writeFile(file, data);
     }),
   );
 
