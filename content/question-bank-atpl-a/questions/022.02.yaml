@@ -2042,37 +2042,42 @@
   annexes:
     - id: AEWBI
       annexId: instrument-pfd-hsi
+    - id: AOVMB
+      annexId: instrument-pfd-hsi
+      viewport: [155, 112, 414, 126]
+      annotations:
+        - { type: svg, class: attitude, opacity: 0 }
+        - { type: line, from: [262, 175], to: [232, 175], width: 3, color: "#ffffff", arrow: true }
+        - { type: line, from: [462, 175], to: [490, 175], width: 3, color: "#ffffff", arrow: true }
+        - { type: rect, x: 258, y: 145, width: 206, height: 60, radius: 5, fill: "#ffffff" }
+        - { type: line, from: [361, 154], to: [361, 196], color: "#cdd7e1", width: 1 }
+        - { type: text, x: 310, y: 165, text: Airspeed, size: 15, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 310, y: 186, text: Pitot − static, size: 13, anchor: middle, color: "#171a1c" }
+        - { type: text, x: 412, y: 165, text: Altitude, size: 15, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 412, y: 186, text: Static only, size: 13, anchor: middle, color: "#171a1c" }
   learningObjectiveIds:
     - 022.02.08.01.02
   templates:
     - type: simple
       question: |-
-        Refer to figure. 
-         
         Regarding the altimeter display shown in the annex, the input pressure source is...
 
-        ![](annex:AEWBI:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: static, and it is converted into a digital signal by a transducer.
-          wrongAnswers:
-            - text: calculated within the instrument, in analogue form, by subtracting static pressure from pitot pressure.
-            - text: static, and it is transmitted from the source to the instrument through a pipeline.
-            - text: calculated by the Air Data Computer by subtracting static pressure from pitot pressure.
-    - type: simple
-      question: |-
-        Concerning the altimeter read-out shown in the annex, the input pressure is...
+        ![](annex:AEWBI:md:expandable)
+      explanation: |-
+        The altitude tape on the right shows **4 800 ft**. Its only pressure input is **static pressure**, which decreases as you climb.
 
-        ![](annex:AEWBI:md)
-      explanation: ""
+        ![](annex:AOVMB:lg:centered)
+
+        The static line ends at a **transducer**, which converts the pressure into a **digital signal**. The air data computer uses that signal to calculate altitude and sends the result to the primary flight display.
+
+        The difference between pitot and static pressure is used to calculate **airspeed**. That gives you the **100 kt** reading on the left.
       presets:
         - correctAnswers:
             - text: static, and it is converted into a digital signal by a transducer.
           wrongAnswers:
-            - text: calculated by the Air Data Computer by subtracting static pressure from pitot pressure.
-            - text: static, and it is transmitted from the source to the instrument through a pipeline.
             - text: calculated within the instrument, in analogue form, by subtracting static pressure from pitot pressure.
+            - text: static, and it is transmitted from the source to the instrument through a pipeline.
+            - text: calculated by the Air Data Computer by subtracting static pressure from pitot pressure.
 - id: QAADA
   subjectId: "022"
   chapterId: "022.02"
