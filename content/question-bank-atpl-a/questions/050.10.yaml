@@ -1713,24 +1713,55 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-502949
+    - ATPLQ-503461
     - AVEXAM-74693
     - BGS-502484
   annexes:
     - id: APAND
       annexId: diagram-weather-routes-cb
+    - id: AVBGX
+      annexId: diagram-weather-routes-cb
+      annotations:
+        - &hideCbForecast { type: svg, class: cb-forecast, opacity: 0 }
+        - &showIcingForecast { type: svg, class: icing-forecast, opacity: 1 }
+    - id: AQKDO
+      annexId: diagram-weather-routes-cb
+      annotations:
+        - { type: svg, class: [cb-early, cb-east], fill: "#ecd0d0", stroke: "#c41c1c", strokeWidth: 4 }
+        - { type: svg, class: cb-late, fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 4 }
+        - { type: svg, class: route-4, color: "#1f7a1f", strokeWidth: 7 }
+    - id: AGVHG
+      annexId: diagram-weather-routes-cb
+      annotations:
+        - *hideCbForecast
+        - *showIcingForecast
+        - { type: svg, class: [munich, macedonia], fill: "#ecd0d0", stroke: "#c41c1c", strokeWidth: 4 }
+        - { type: svg, class: geneva, fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 4 }
+        - { type: svg, class: bosnia, fill: "#f3c46b", stroke: "#9a5b13", strokeWidth: 4 }
+        - { type: svg, class: route-2, color: "#0b6bcb", strokeWidth: 7 }
+    - id: AOAWF
+      annexId: diagram-weather-routes-cb
+      annotations:
+        - { type: svg, class: [cb-east, cb-late], fill: "#cddcec", stroke: "#0b6bcb", strokeWidth: 4 }
+        - { type: svg, class: route-3, color: "#0b6bcb", strokeWidth: 7 }
   learningObjectiveIds:
     - 050.10.02.01.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         You will fly at FL240 from Paris to Istanbul, your departure is at 3:00 am and your estimated time of arrival in Istanbul is at 7:00 am.
 
         Which route would be best to avoid moderate icing and turbulence?
 
-        ![](annex:APAND:md)
-      explanation: ""
+        ![](annex:APAND:lg)
+      explanation: |-
+        Cumulonimbus (CB) can bring both icing and turbulence. You fly from **03:00 to 07:00**. Trace each route and check whether the forecast applies when you cross each box.
+
+        ![](annex:AQKDO:md:centered)
+
+        - **Routes 1 and 2** cross the 03:00–07:00 area. Its forecast covers your entire flight.
+        - **Routes 2 and 3** cross the 04:00–12:00 area near Istanbul. It is already active by the time you reach it.
+        - **Route 4** crosses only the 09:00–14:00 area. You land two hours before that forecast starts, so this is the best route.
       presets:
         - correctAnswers:
             - text: Route 4
@@ -1740,14 +1771,20 @@
             - text: Route 3
     - type: simple
       question: |-
-        Please refer to the annex. 
         A pilot is flying at FL290 over Paris at 03:00 UTC, en route to Istanbul.
         The estimated time of arrival over Istanbul is 07:00 UTC.
 
         In order to avoid icing, which route should the pilot follow?
 
-        ![](annex:APAND:md)
-      explanation: ""
+        ![](annex:AVBGX:lg)
+      explanation: |-
+        The question asks specifically about **icing** between **03:00 and 07:00 UTC**.
+
+        ![](annex:AGVHG:md:centered)
+
+        Severe icing is forecast from 03:00 to 13:00 UTC over Munich (**Route 1**) and Macedonia (**Routes 3 and 4**). Both areas are active throughout the flight.
+
+        **Route 2** avoids the forecast icing. The icing over Geneva starts at 08:00 UTC, an hour after you land. The area over Bosnia and Herzegovina is active, but the hazard there is **severe turbulence**.
       presets:
         - correctAnswers:
             - text: Route 2
@@ -1755,6 +1792,31 @@
             - text: Route 4
             - text: Route 1
             - text: Route 3
+    - type: simple
+      question: |-
+        You will fly at FL240 from Paris to Istanbul. Which route would you experience the longest duration of precipitation?
+
+        ![](annex:APAND:lg)
+      explanation: |-
+        Compare the periods when cumulonimbus (CB) is forecast somewhere along each route. The figure gives forecast times only. You cannot tell how long the aircraft itself will spend in precipitation.
+
+        ![](annex:AOAWF:md:centered)
+
+        **Route 3** crosses two areas. The first is active from 09:00 to 14:00 and the second from 04:00 to 12:00. They overlap from 09:00 to 12:00, so count those hours only once.
+
+        | Route | Combined forecast period | Duration |
+        | --- | --- | --- |
+        | 1 | 03:00–07:00 | 4 h |
+        | 2 | 03:00–12:00 | 9 h |
+        | **3** | **04:00–14:00** | **10 h** |
+        | 4 | 09:00–14:00 | 5 h |
+      presets:
+        - correctAnswers:
+            - text: Route 3
+          wrongAnswers:
+            - text: Route 2
+            - text: Route 1
+            - text: Route 4
 - id: QEEJT
   subjectId: "050"
   chapterId: "050.10"

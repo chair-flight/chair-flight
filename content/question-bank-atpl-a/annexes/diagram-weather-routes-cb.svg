@@ -1,60 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="5325" height="2337" viewBox="0 0 5325 2337" font-family="Arial,sans-serif" text-anchor="middle"><title>Route diagram Paris to Istanbul, four numbered routes 1 2 3 4, CB areas with times 3 am-7 am, 9 am-2 pm, 4 am-12 pm</title><rect width="100%" height="100%" fill="white"/>
-<g transform="translate(0 0) rotate(0) scale(8.58871 8.591912)">
-<path d="M72 91 256 81 427 122 529 228 358 235 174 190ZM72 91 267 127 360 153 529 228 218 157 72 91" fill="none" stroke="#555" stroke-width="1.2"/>
-<g transform="translate(55 95) rotate(0) scale(0.7 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">Paris</text>
-</g>
-<g transform="translate(557 232) rotate(0) scale(0.7 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">Istanbul</text>
-</g>
-<circle cx="479" cy="171" r="12" fill="white" stroke="black" stroke-width="0.7"/>
-<g transform="translate(479 176) rotate(0) scale(0.88 1)">
-<text x="0" y="0" font-size="14" font-weight="bold">1</text>
-</g>
-<circle cx="477" cy="202" r="12" fill="white" stroke="black" stroke-width="0.7"/>
-<g transform="translate(477 207) rotate(0) scale(0.88 1)">
-<text x="0" y="0" font-size="14" font-weight="bold">2</text>
-</g>
-<circle cx="442" cy="208" r="12" fill="white" stroke="black" stroke-width="0.7"/>
-<g transform="translate(442 213) rotate(0) scale(0.88 1)">
-<text x="0" y="0" font-size="14" font-weight="bold">3</text>
-</g>
-<circle cx="464" cy="231" r="12" fill="white" stroke="black" stroke-width="0.7"/>
-<g transform="translate(464 236) rotate(0) scale(0.88 1)">
-<text x="0" y="0" font-size="14" font-weight="bold">4</text>
-</g>
-<path d="M213 69h32v58h-32Z" fill="none" stroke="black" stroke-width="1.5"/>
-<g transform="translate(259 105) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">CB</text>
-</g>
-<g transform="translate(289 105) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">3 am</text>
-</g>
-<g transform="translate(289 120) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">7 am</text>
-</g>
-<path d="M248 119h9l4 -6 4 6h7" fill="none" stroke="black" stroke-width="2"/>
-<path d="M160 129h33v72h-33Z" fill="none" stroke="black" stroke-width="1.5"/>
-<g transform="translate(207 165) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">CB</text>
-</g>
-<g transform="translate(237 165) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">9 am</text>
-</g>
-<g transform="translate(237 180) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">2 pm</text>
-</g>
-<path d="M196 179h9l4 -6 4 6h7" fill="none" stroke="black" stroke-width="2"/>
-<path d="M372 152h32v56h-32Z" fill="none" stroke="black" stroke-width="1.5"/>
-<g transform="translate(376 131) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">CB</text>
-</g>
-<g transform="translate(406 131) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">4 am</text>
-</g>
-<g transform="translate(406 146) rotate(0) scale(0.65 1)">
-<text x="0" y="0" font-size="15" font-weight="bold">12 pm</text>
-</g>
-<path d="M365 145h9l4 -6 4 6h7" fill="none" stroke="black" stroke-width="2"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="496" viewBox="0 0 1000 496" font-family="Helvetica, Arial, sans-serif" font-size="24" text-anchor="middle" fill="#171a1c">
+  <title>Paris to Istanbul — four routes and forecast areas</title>
+  <rect width="1000" height="496" fill="#ffffff"/>
+  <defs>
+    <g id="cb">
+      <text x="-33" y="0" font-weight="bold">CB</text>
+      <use href="#moderate-turbulence" x="33" y="-2"/>
+    </g>
+    <path id="severe-icing" d="M-26 -19A26 24 0 0 0 26 -19M-8 -10V19M0 -10V19M8 -10V19" stroke="#171a1c" stroke-width="4" fill="none"/>
+    <path id="moderate-turbulence" d="M-36 0H-9L0 -14L9 0H36" stroke="#171a1c" stroke-width="5.5" fill="none"/>
+    <path id="severe-turbulence" transform="translate(-50 -28) scale(.5)" d="M32 87h42l26-38 26 38h42M69 71l31-46 31 46" stroke="#171a1c" stroke-width="8" fill="none"/>
+  </defs>
+  <g class="cb-forecast" fill="#f0f4f8" stroke="#555e68" stroke-width="2.5">
+    <rect class="cb-early" x="397" y="47" width="172" height="162" rx="5"/>
+    <rect class="cb-east" x="594" y="167" width="172" height="162" rx="5"/>
+    <rect class="cb-late" x="200" y="287" width="172" height="162" rx="5"/>
+    <g fill="#171a1c" stroke="none">
+      <use href="#cb" x="483" y="119"/>
+      <text x="483" y="155">03:00–07:00</text>
+      <use href="#cb" x="680" y="239"/>
+      <text x="680" y="275">04:00–12:00</text>
+      <use href="#cb" x="286" y="359"/>
+      <text x="286" y="395">09:00–14:00</text>
+    </g>
+  </g>
+  <g class="icing-forecast" opacity="0" fill="#f0f4f8" stroke="#555e68" stroke-width="2.5">
+    <rect class="munich" x="350" y="10" width="208" height="110" rx="5"/>
+    <rect class="geneva" x="211" y="130" width="204" height="110" rx="5"/>
+    <rect class="bosnia" x="457" y="130" width="310" height="110" rx="5"/>
+    <rect class="macedonia" x="559" y="287" width="208" height="162" rx="5"/>
+    <g fill="#171a1c" stroke="none" font-size="22">
+      <text x="454" y="47" font-weight="bold">Munich</text>
+      <use href="#severe-icing" x="386" y="94"/>
+      <text x="485" y="102">03:00–13:00</text>
+      <text x="313" y="167" font-weight="bold">Geneva</text>
+      <use href="#severe-icing" x="247" y="214"/>
+      <text x="344" y="222">From 08:00</text>
+      <text x="612" y="167" font-weight="bold">Bosnia and Herzegovina</text>
+      <use href="#severe-turbulence" x="541" y="214"/>
+      <text x="655" y="222">03:00–13:00</text>
+      <text x="663" y="353" font-weight="bold">Macedonia</text>
+      <use href="#severe-icing" x="595" y="389"/>
+      <text x="694" y="397">03:00–13:00</text>
+      <text x="945" y="476" font-size="18" fill="#555e68">UTC</text>
+    </g>
+  </g>
+  <g color="#555e68" fill="#ffffff" font-size="26" font-weight="bold" stroke-width="3" stroke-linejoin="round">
+    <g class="route-1">
+      <path d="M60 188L216 68H844L940 308" fill="none" stroke="currentColor"/>
+      <circle cx="814" cy="68" r="21" stroke="currentColor"/>
+      <text x="814" y="77" fill="currentColor">1</text>
+    </g>
+    <g class="route-2">
+      <path d="M60 188H844L940 308" fill="none" stroke="currentColor"/>
+      <circle cx="814" cy="188" r="21" stroke="currentColor"/>
+      <text x="814" y="197" fill="currentColor">2</text>
+    </g>
+    <g class="route-3">
+      <path d="M60 188L186 308H940" fill="none" stroke="currentColor"/>
+      <circle cx="814" cy="308" r="21" stroke="currentColor"/>
+      <text x="814" y="317" fill="currentColor">3</text>
+    </g>
+    <g class="route-4">
+      <path d="M60 188L184 428H814L940 308" fill="none" stroke="currentColor"/>
+      <circle cx="814" cy="428" r="21" stroke="currentColor"/>
+      <text x="814" y="437" fill="currentColor">4</text>
+    </g>
+  </g>
+  <g font-weight="bold" font-size="25">
+    <circle cx="60" cy="188" r="7"/>
+    <text x="46" y="157">Paris</text>
+    <circle cx="940" cy="308" r="7"/>
+    <text x="937" y="393">Istanbul</text>
+  </g>
 </svg>
