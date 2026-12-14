@@ -1,25 +1,144 @@
 - id: QCXOS
   subjectId: "010"
   chapterId: "010.09"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QCFUF
+    - QMICZ
   externalQuestionIds:
     - ATPLQ-105029
     - AVEXAM-43669
     - AVEXAM-73646
+    - AIR-237009
   annexes: []
   learningObjectiveIds:
     - 010.09.01.01.01
   templates:
     - type: simple
-      question: What shall the code element 2 identify in the "Aerodrome Reference Code”?
-      explanation: ""
+      question: What shall the code element {{element}} identify in the “Aerodrome Reference Code”?
+      explanation: |-
+        ### What the code letter tells you
+
+        > […] selecting the code letter which corresponds to the **greatest wingspan** of the aeroplanes for which the facility is intended.
+
+        Element 2 is the letter. For example, **E** means a wingspan of at least 52 m but less than 65 m. Outer main gear wheel span no longer determines the letter.
+
+        **Note:** Knowing the dimensions associated with these elements is no longer part of the Learning Objectives.
+
+        _EASA CS ADR-DSN.A.005(d), Table A-1. ICAO Annex 14, Volume I, 1.6._
+      presets:
+        - variables:
+            element: 2
+          correctAnswers:
+            - text: The aircraft wingspan.
+          wrongAnswers:
+            - text: The reference field length.
+            - text: The aircraft outer main gear wheel span.
+            - text: The length of the aircraft fuselage.
+        - variables:
+            element: “E”
+          correctAnswers:
+            - text: The aircraft wingspan.
+          wrongAnswers:
+            - text: The reference field length.
+            - text: The aircraft outer main gear wheel span.
+            - text: The length of the aircraft fuselage.
+- id: QCFUF
+  subjectId: "010"
+  chapterId: "010.09"
+  relatedQuestionIds:
+    - QCXOS
+    - QMICZ
+  externalQuestionIds:
+    - ATPLQ-103462
+    - AIR-236807
+  annexes: []
+  learningObjectiveIds:
+    - 010.09.01.01.01
+  templates:
+    - type: simple
+      question: According to ICAO Annex 14, the intent of the aerodrome reference code is to provide a simple method for interrelating aerodrome characteristics, so as to provide aerodrome facilities suitable for the aeroplanes intended to operate at the aerodrome, in terms of the...
+      explanation: |-
+        ### What the aerodrome reference code is for
+
+        > […] the characteristics of the **aeroplane for which an aerodrome facility is intended**.
+
+        Planners start with the aeroplanes that will use the facility. The **reference field length** describes take-off performance and the **wingspan** describes size. Together they help planners select suitable design standards for runways and taxiways.
+
+        _EASA CS ADR-DSN.A.005(a), Table A-1 and GM1 ADR-DSN.A.005(a)–(b). ICAO Annex 14, Volume I, 1.6._
       presets:
         - correctAnswers:
-            - text: The aircraft wingspan and the outer main gear wheel span.
+            - text: Aeroplane reference field length and wingspan.
           wrongAnswers:
-            - text: The aircraft wingspan only.
-            - text: The length of the aircraft fuselage.
-            - text: The width of the aircraft wing.
+            - text: Number of runways and aeroplane reference field length.
+            - text: Runway width and maximum permitted wingspan.
+            - text: Runway length and minimum taxiway width.
+- id: QMICZ
+  subjectId: "010"
+  chapterId: "010.09"
+  relatedQuestionIds:
+    - QCXOS
+    - QCFUF
+  externalQuestionIds:
+    - ATPLQ-109996
+    - AVEXAM-10241
+    - AVEXAM-96898
+    - AIR-236222
+  annexes: []
+  learningObjectiveIds:
+    - 010.09.01.01.01
+  templates:
+    - type: simple
+      question: The aerodrome reference code {{code}} represents the...
+      explanation: |-
+        ### How to read {{code}}
+
+        > Element 1 is a number based on the **aeroplane reference field length**, and element 2 is a letter based on the **aeroplane wingspan**.
+
+        - **{{number}}** means a reference field length of {{length}}.
+        - **{{letter}}** means a wingspan of {{span}}.
+
+        The reference field length is a measure of aeroplane performance. The actual runway length may differ.
+
+        **Note:** Knowing the dimensions associated with these elements is no longer part of the Learning Objectives.
+
+        _EASA GM1 ADR-DSN.A.005(b) and CS ADR-DSN.A.005, Table A-1. ICAO Annex 14, Volume I, 1.6._
+      presets:
+        - variables:
+            code: 4E
+            number: "4"
+            letter: E
+            length: 1 800 m or more
+            span: at least 52 m but less than 65 m
+          correctAnswers:
+            - text: reference field length and wingspan.
+          wrongAnswers:
+            - text: wingspan and reference field length.
+            - text: wingspan.
+            - text: reference field length.
+        - variables:
+            code: 1B
+            number: "1"
+            letter: B
+            length: less than 800 m
+            span: at least 15 m but less than 24 m
+          correctAnswers:
+            - text: reference field length and wingspan.
+          wrongAnswers:
+            - text: wingspan and reference field length.
+            - text: wingspan.
+            - text: reference field length.
+        - variables:
+            code: 2A
+            number: "2"
+            letter: A
+            length: at least 800 m but less than 1 200 m
+            span: less than 15 m
+          correctAnswers:
+            - text: reference field length and wingspan.
+          wrongAnswers:
+            - text: wingspan and reference field length.
+            - text: wingspan.
+            - text: reference field length.
 - id: QIFBX
   subjectId: "010"
   chapterId: "010.09"
