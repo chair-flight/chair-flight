@@ -515,6 +515,11 @@ export const generateAnnotatedSvg = async ({
         const elements = Array.from(document.getElementsByClassName(name));
         if (!elements.length) throw new Error(`Unknown SVG class "${name}".`);
         for (const element of elements) {
+          if (style.rotation !== undefined) {
+            const transform = element.getAttribute("transform") ?? "";
+            const rotated = `${transform} rotate(${style.rotation})`.trim();
+            element.setAttribute("transform", rotated);
+          }
           for (const [key, value] of Object.entries(properties)) {
             if (value !== undefined) element.setAttribute(key, String(value));
           }

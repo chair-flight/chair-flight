@@ -14,13 +14,13 @@ export const questionBankRawQuestionAnnexAnnotationSvgSchema = z
     stroke: paint,
     strokeWidth: z.optional(z.number().check(z.gte(0))),
     opacity: z.optional(z.number().check(z.gte(0), z.lte(1))),
+    rotation: z.optional(z.number()),
   })
   .check(
     z.refine((style) => {
-      const { color, fill, stroke, strokeWidth, opacity } = style;
-      return [color, fill, stroke, strokeWidth, opacity].some(
-        (value) => value !== undefined,
-      );
+      const { color, fill, stroke, strokeWidth, opacity, rotation } = style;
+      const properties = [color, fill, stroke, strokeWidth, opacity, rotation];
+      return properties.some((value) => value !== undefined);
     }, "An SVG annotation needs a style property."),
   );
 
