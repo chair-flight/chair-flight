@@ -154,6 +154,18 @@ annexes:
     height: 650
     description: Wing cross-section with a horizon, velocity vector and three angle arcs showing pitch angle theta as flight-path angle gamma plus angle of attack alpha; wing chord and longitudinal axis are aligned in this schematic.
     source: ""
+  - id: diagram-static-margin
+    format: svg
+    width: 640
+    height: 274
+    description: Extra lift at the neutral point produces a nose-down moment about the centre of gravity.
+    source: ""
+  - id: diagram-transonic-lift
+    format: svg
+    width: 840
+    height: 1176
+    description: Upper and lower surface pressure coefficients and centres of pressure for a NACA 0008 section at 2° angle of attack. Computed with SU2 8.6.0 using the two-dimensional Euler equations at Mach 0.45, 0.82 and 1.40.
+    source: https://github.com/su2code/SU2/tree/v8.6.0/QuickStart
   - id: diagram-stream-tube
     format: svg
     width: 1000
@@ -525,6 +537,12 @@ annexes:
     width: 909
     height: 606
     description: Photo of a thunderstorm at night, purple sky, lightning bolt between dark clouds above a green landscape. Lightning, cloud to cloud discharge
+    source: ""
+  - id: diagram-approach-reference-levels
+    format: svg
+    width: 640
+    height: 360
+    description: Precision approach reference levels for OCA, OCH, DA and DH
     source: ""
   - id: diagram-approach-lighting
     format: svg
@@ -1044,9 +1062,9 @@ annexes:
     source: ""
   - id: diagram-weather-routes-cb
     format: svg
-    width: 5325
-    height: 2337
-    description: Route diagram Paris to Istanbul, four numbered routes 1 2 3 4, CB areas with times 3 am-7 am, 9 am-2 pm, 4 am-12 pm
+    width: 1000
+    height: 496
+    description: Four routes from Paris to Istanbul with forecast periods for cumulonimbus, icing and turbulence.
     source: ""
   - id: signal-marshalling-one-arm-swing
     format: webp
@@ -1066,6 +1084,18 @@ annexes:
     height: 230
     description: Marshaller with both arms raised, wands horizontal and moving towards each other
     source: https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/03830_4._MARSHALLING_SIGNALS.htm
+  - id: diagram-parallel-approach-zones
+    format: svg
+    width: 660
+    height: 330
+    description: Normal operating zones and the no transgression zone between parallel final approach tracks
+    source: ICAO Doc 4444, Figure 6-1
+  - id: diagram-aerodrome-restricted-areas
+    format: svg
+    width: 600
+    height: 600
+    description: Runway and taxiway closure crosses, taxi side stripes and pre-threshold chevrons
+    source: https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aerodromes-regulation-eu?erules-id=ERULES-1963177438-2538
   - id: diagram-runway-lighting
     format: svg
     width: 900
@@ -1523,11 +1553,11 @@ annexes:
     description: "CAP 698 Aeroplane Performance Manual, PDF page 19, Section 2 - SEP1 Page 5: Figure 2.2 Take-Off Distance Flaps Approach"
     source: ""
   - id: instrument-autopilot-panel
-    format: webp
-    width: 1530
-    height: 421
-    description: "Autopilot Mode Control Panel (MCP) with numbered callouts: 1 A/T ARM switch (autothrottle OFF), 2 A/P ENGAGE CMD A and CMD B, 3 F/D ON-OFF switch, 4 SPD INTV; displays COURSE 165, IAS/MACH A380, HEADING 130, ALTITUDE 31700, VERT SPEED +0000"
-    source: ""
+    format: svg
+    width: 1300
+    height: 360
+    description: Boeing 737-800 mode control panel with A/T armed, IAS/MACH A380, heading 130, altitude 31700, vertical speed +0000 and both courses set to 165.
+    source: Boeing 737-800 FCOM Rev 40, 4.10.1, Mode Control Panel (MCP)
   - id: document-cap-698-figure-3-8
     format: svg
     width: 595
@@ -1548,8 +1578,8 @@ annexes:
     source: https://regulatorylibrary.caa.co.uk/923-2012/Content/Regs/03830_4._MARSHALLING_SIGNALS.htm
   - id: chart-jeppesen-ed-4-lake-constance
     format: webp
-    width: 1024
-    height: 874
+    width: 4096
+    height: 3496
     description: "ED-4 / Swabian Jura and Lake Constance — historical VFR training chart"
     source: ""
   - id: document-cap-697-figure-4-5-4b
@@ -1955,10 +1985,10 @@ annexes:
     description: "Jeppesen Tromso ENTC/TOS Langnes (10-3F) RNAV SID chart: AMIMO 1A and GILGU 1A P-RNAV departures RWY 01, TC603, TC604, ROSKO, GILGU, AMIMO, max 230 KT, min climb gradient 7.0% (425'/NM) up to 5000', initial climb FL90, MSA 7100'"
     source: ""
   - id: diagram-aerofoils-drag
-    format: webp
-    width: 4491
-    height: 2328
-    description: Four aerofoil profiles a, b, c, d (different thickness and camber) beside graph of drag coefficient CD versus angle of attack with curves 1, 2, 3, 4; match aerofoil shape to CD curve
+    format: svg
+    width: 1020
+    height: 480
+    description: Four equal-chord aerofoils of different thickness and camber beside four numbered curves of drag coefficient against angle of attack
     source: ""
   - id: diagram-landing-gear
     format: webp
@@ -1980,10 +2010,10 @@ annexes:
     source: ""
   - id: document-cap-698-figure-3-7
     format: svg
-    width: 595
-    height: 842
+    width: 645
+    height: 457
     description: "CAP 698 Aeroplane Performance Manual, PDF page 39, Section 3 - MEP1 Page 15: Figure 3.7 Climb Performance – Gear Retracted Maximum Continuous Power"
-    source: ""
+    source: UK CAA CAP 698, Section 3, MEP1, Figure 3.7
   - id: table-sep-loading-blank
     format: svg
     width: 1137
@@ -2255,10 +2285,10 @@ annexes:
     description: Boeing 737-800 primary flight display in ATT mode after relevelling and before heading entry
     source: Boeing 737-800 FCOM Rev 40, 10.11.27–28, 11.10.21–22 and 11.20.5
   - id: instrument-pfd-1
-    format: webp
+    format: svg
     width: 700
     height: 700
-    description: "PFD during ILS autoland: FMA SPD, LOC ROLL OUT, G/S FLARE, LAND 2, radio altitude 5 ft, speed 130 kt, VREF 130, ILS DME 1.2, 1023 HPA (autopilot and flight director in landing mode)"
+    description: Primary flight display on an ILS approach showing SPD, LOC, G/S, ROLL OUT, FLARE and LAND 2, with a radio altitude of 500 ft and VREF of 130 kt
     source: ""
   - id: graph-drag-curve-set-1
     format: svg

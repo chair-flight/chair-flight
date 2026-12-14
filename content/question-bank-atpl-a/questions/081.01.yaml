@@ -2453,17 +2453,45 @@
   annexes:
     - id: AIAXW
       annexId: diagram-aerofoils-drag
+    - id: ARHUW
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: lowercase, opacity: 0 }
+        - { type: svg, class: uppercase, opacity: 1 }
+    - id: AKGTI
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: [measure, sample], opacity: 1 }
+        - { type: svg, class: pair-1, color: "#0b6bcb", fill: "#cddcec" }
+        - { type: svg, class: pair-2, color: "#9a5b13", fill: "#fae6c6" }
+        - { type: svg, class: pair-3, color: "#1f7a1f", fill: "#cde5cd" }
+        - { type: svg, class: pair-4, color: "#c41c1c", fill: "#ecd0d0" }
+    - id: AYCMM
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: lowercase, opacity: 0 }
+        - { type: svg, class: uppercase, opacity: 1 }
+        - { type: svg, class: [measure, sample], opacity: 1 }
+        - { type: svg, class: pair-1, color: "#0b6bcb", fill: "#cddcec" }
+        - { type: svg, class: pair-2, color: "#9a5b13", fill: "#fae6c6" }
+        - { type: svg, class: pair-3, color: "#1f7a1f", fill: "#cde5cd" }
+        - { type: svg, class: pair-4, color: "#c41c1c", fill: "#ecd0d0" }
   learningObjectiveIds:
     - 081.01.03.03.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        What is the correct combination of letters identifying the airfoils with the corresponding numbers from the C_D_ graphic?
 
-        What is the correct combination of letters identifying the airfoils with the corresponding numbers from the CD graphic?
+        ![](annex:AIAXW:md:expandable)
+      explanation: |-
+        Read down the dashed line to compare all four curves at the **same angle of attack**. Curve 1 has the highest drag coefficient (C_D_) and curve 4 the lowest.
 
-        ![](annex:AIAXW:md)
-      explanation: ""
+        ![](annex:AKGTI:lg:centered)
+
+        All four aerofoils have the same chord. In this example, the thicker sections produce more **form drag**. Aerofoil **d** is slightly thicker than **a** and has a blunter nose. Of the other two, **c** is thicker than **b**.
+
+        From highest to lowest drag coefficient, the order is **1 – d, 2 – a, 3 – c, 4 – b**.
       presets:
         - correctAnswers:
             - text: 1 – d, 2 – a, 3 – c, 4 – b
@@ -2473,12 +2501,17 @@
             - text: 1 – a, 2 – d, 3 – c, 4 – b
     - type: simple
       question: |-
-        Refer to figure 081-58.
+        Choose the correct combination of numbers and letters, identifying the aerofoils with the corresponding numbers from the C_D_ graphic?
 
-        Choose the correct combination of numbers and letters, identifying the aerofoils with the corresponding numbers from the CD graphic?
+        ![](annex:ARHUW:md:expandable)
+      explanation: |-
+        Read down the dashed line to compare all four curves at the **same angle of attack**. Curve 1 has the highest drag coefficient (C_D_) and curve 4 the lowest.
 
-        ![](annex:AIAXW:md)
-      explanation: ""
+        ![](annex:AYCMM:lg:centered)
+
+        All four aerofoils have the same chord. In this example, the thicker sections produce more **form drag**. Aerofoil **B** is slightly thicker than **D** and has a blunter nose. Of the other two, **C** is thicker than **A**.
+
+        From highest to lowest drag coefficient, the order is **1B, 2D, 3C, 4A**.
       presets:
         - correctAnswers:
             - text: 1B, 2D, 3C, 4A
@@ -2489,16 +2522,48 @@
 - id: QYEEA
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QOELR
+    - QQAQR
   externalQuestionIds:
+    - AIR-251813
+    - AIR-277156
+    - ATPLGS-625849
     - ATPLQ-815696
-  annexes: []
+    - AVEXAM-5867
+    - BGS-810176
+  annexes:
+    - id: AJWHN
+      annexId: diagram-climb-angles
+      annotations:
+        - type: line
+          from: [565, 290]
+          to: [1087, 30]
+          color: "#0b6bcb"
+          width: 6
+        - type: line
+          from: [560, 333]
+          to: [1079, 228]
+          color: "#0b6bcb"
+          width: 6
+          dash: 15 15
+        - { type: rect, x: 770, y: 223, width: 29, height: 36, fill: "#ffffff" }
+        - { type: rect, x: 734, y: 432, width: 31, height: 36, fill: "#ffffff" }
+        - { type: rect, x: 1148, y: 317, width: 31, height: 36, fill: "#ffffff" }
+        - { type: text, x: 774, y: 237, text: α, size: 52, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 743, y: 445, text: γ, size: 50, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 1158, y: 334, text: θ, size: 50, anchor: middle, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
     - 081.01.04.01.01
   templates:
     - type: simple
       question: "An aeroplane's angle of attack can be defined as the angle between its:"
-      explanation: ""
+      explanation: |-
+        The **longitudinal axis** shows where the nose points. The **speed vector** shows where the aeroplane is moving through the air. In straight flight without sideslip, the angle between them is the **angle of attack** (α).
+
+        ![The angle of attack (α) lies between the longitudinal axis (solid blue line) and the speed vector (dashed blue line).](annex:AJWHN:md:centered)
+
+        In the climb shown, the nose points above the flight path. Subtract the climb angle (γ) from the pitch angle (θ) to find the angle of attack **α = θ − γ**.
       presets:
         - correctAnswers:
             - text: speed vector and longitudinal axis.
@@ -5075,17 +5140,26 @@
   annexes:
     - id: AYPUR
       annexId: graph-lift-points
+    - id: ADASZ
+      annexId: graph-lift-points
+      annotations:
+        - { type: svg, class: speed-comparison, opacity: 1 }
   learningObjectiveIds:
     - 081.01.07.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         What will be the consequence on the speed of the aircraft while going from Point B to Point C and maintaining steady, straight and level flight?
 
         ![](annex:AYPUR:md)
-      explanation: ""
+      explanation: |-
+        From B to C, the angle of attack (α) increases. The **lift coefficient** (C_L_) rises to its maximum at C.
+
+        ![](annex:ADASZ:md:centered)
+
+        In steady, straight and level flight, lift must equal weight. With a higher C_L_, the wing produces the same lift at a **lower airspeed**.
+
+        At C, the wing is at its critical angle of attack. Increasing the angle any further would stall the wing.
       presets:
         - correctAnswers:
             - text: The aircraft will be flown at a slower speed.
@@ -5462,7 +5536,12 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - AIR-252742
+    - AIR-252942
+    - ATPLGS-628098
     - ATPLQ-811035
+    - ATPLQ-811870
+    - AVEXAM-1452
     - AVEXAM-21051
     - AVEXAM-43649
     - AVEXAM-61379
@@ -5477,8 +5556,13 @@
         In doing so, they forget to set the final stage of flaps.
         The aircraft system automatically adjusts the approach speed for the reduced flap setting, but does not notify the pilots, so they land with a lower flap setting (less flaps) than planned and computed.
 
-        The landing distance will (1) \_\_\_\_\_ due to (2) \_\_\_\_\_ and (3)\_\_\_\_\_ being generated by the lower flap setting, and therefore a (4) \_\_\_\_\_ touchdown speed.
-      explanation: ""
+        The landing distance will (1)______ due to (2)______ and (3)______ being generated by the lower flap setting, and therefore a (4)______ touchdown speed.
+      explanation: |-
+        With less flap, the wing produces **less lift and less drag** at the same airspeed and angle of attack. The maximum lift coefficient also falls, so the stall speed rises.
+
+        To maintain the same margin above the stall, you need a **higher approach speed**. You cross the threshold and touch down faster.
+
+        The aeroplane now has more kinetic energy to lose and less aerodynamic drag to slow it down. Both effects **increase the landing distance required (LDR)**.
       presets:
         - correctAnswers:
             - text: (1) increase; (2) less drag; (3) less lift; (4) higher
@@ -5486,28 +5570,40 @@
             - text: (1) decrease; (2) less drag; (3) less lift; (4) lower
             - text: (1) increase; (2) more drag; (3) more lift; (4) higher
             - text: (1) increase; (2) less drag; (3) more lift; (4) lower
-- id: QOMOH
-  subjectId: "081"
-  chapterId: "081.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-811870
-    - AVEXAM-1452
-  annexes: []
-  learningObjectiveIds:
-    - 081.01.09.01.09
-  templates:
+    - type: simple
+      question: |-
+        During the approach to landing, the crew inadvertently select a lower flap setting than planned. The reference speed for the approach is automatically adjusted for the actual flap setting.
+
+        The landing distance will (1)______ due to (2)______ being generated by the lower flap setting, which requires a (3)______ touchdown speed.
+      explanation: |-
+        With less flap, the wing produces **less lift and less drag** at the same airspeed and angle of attack. The maximum lift coefficient also falls, so the stall speed rises.
+
+        To maintain the same margin above the stall, you need a **higher approach speed**. You cross the threshold and touch down faster.
+
+        The aeroplane now has more kinetic energy to lose and less aerodynamic drag to slow it down. Both effects **increase the landing distance required (LDR)**.
+      presets:
+        - correctAnswers:
+            - text: (1) increase; (2) less lift; (3) higher
+          wrongAnswers:
+            - text: (1) increase; (2) more drag; (3) higher
+            - text: (1) decrease; (2) more lift; (3) lower
+            - text: (1) decrease; (2) less drag; (3) lower
     - type: simple
       question: |-
         When approaching to land, the pilot forgets to lower the flaps.
         What is going to happen to the LDR, drag and speed at threshold?
-      explanation: ""
+      explanation: |-
+        With less flap, the wing produces **less lift and less drag** at the same airspeed and angle of attack. The maximum lift coefficient also falls, so the stall speed rises.
+
+        To maintain the same margin above the stall, you need a **higher approach speed**. You cross the threshold and touch down faster.
+
+        The aeroplane now has more kinetic energy to lose and less aerodynamic drag to slow it down. Both effects **increase the landing distance required (LDR)**.
       presets:
         - correctAnswers:
             - text: Increases, decreases, increases (respectively).
           wrongAnswers:
             - text: Increases, decreases, decreases (respectively).
-            - text: Decrease, increases, increases (respectively).
+            - text: Decreases, increases, increases (respectively).
             - text: Decreases, increases, decreases (respectively).
 - id: QXSCG
   subjectId: "081"

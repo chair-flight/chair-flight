@@ -348,9 +348,18 @@
   externalQuestionIds:
     - ATPLQ-337688
   annexes:
-    - id: AMBJM
+    - id: AXFVT
       annexId: chart-jeppesen-ed-4-lake-constance
-      viewport: [44, 10, 940, 644]
+      viewport: [176, 40, 3760, 2576]
+    - id: AJNKB
+      annexId: chart-jeppesen-ed-4-lake-constance
+      viewport: [1520, 728, 1488, 1264]
+      annotations:
+        - { type: line, from: [1746, 1151], to: [1936, 1296], color: "#832099", width: 12 }
+        - { type: line, from: [2073, 1400], to: [2647, 1834], color: "#832099", width: 12 }
+        - { type: circle, x: 1704, y: 1120, r: 52, stroke: "#832099", width: 12 }
+        - { type: circle, x: 2689, y: 1866, r: 52, stroke: "#832099", width: 12 }
+        - { type: rect, x: 1896, y: 1308, width: 528, height: 80, radius: 12, stroke: "#d97706", strokeWidth: 8, fill: "#ffbf0033" }
   learningObjectiveIds:
     - 033.01.01.01.03
   templates:
@@ -362,8 +371,13 @@
 
         Which Flight Information Service frequency(ies) should you contact?
 
-        ![](annex:AMBJM:md)
-      explanation: ""
+        ![](annex:AXFVT:sm:editable)
+      explanation: |-
+        On the supplied ED-4 chart, the route from **Albstadt (EDSA)** to **Saulgau (EDTU)** stays west of the boundary between Langen and München. The entire route is in the **Langen Information** sector, so the only FIS frequency you need is **128.95 MHz**.
+
+        ![](annex:AJNKB:lg:centered:expandable)
+
+        **126.95 MHz** is the München Information frequency east of the boundary. The frequencies beside the aerodrome names, **125.10 MHz** and **123.60 MHz**, are for the local aerodrome stations.
       presets:
         - correctAnswers:
             - text: Only 128.95
@@ -578,7 +592,7 @@
   annexes:
     - id: ABLCZ
       annexId: chart-jeppesen-ed-4-lake-constance
-      viewport: [132, 22, 678, 489]
+      viewport: [528, 88, 2712, 1956]
   learningObjectiveIds:
     - 033.01.01.02.03
   templates:

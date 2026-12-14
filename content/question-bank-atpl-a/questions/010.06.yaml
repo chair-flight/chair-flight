@@ -507,11 +507,17 @@
 - id: QVCKV
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDFGL
+    - QHOPY
+    - QICSQ
+    - QVIEA
+    - QXEUI
   externalQuestionIds:
     - ATPLQ-109636
     - AVEXAM-90082
     - BGS-101736
+    - AIR-235603
   annexes: []
   learningObjectiveIds:
     - 010.06.04.01.08
@@ -520,8 +526,17 @@
       question: |-
         During a non-precision approach procedure, descending below the published Obstacle Clearance Height (OCH) is not allowed unless required visual reference has been established and can be maintained.
 
-        The OCH is the lowest height above (1) \_\_\_\_\_infringing the (2) \_\_\_\_\_.
-      explanation: ""
+        The OCH is the lowest height above (1) \_\_\_\_\_ infringing the (2) \_\_\_\_\_.
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(b) — Non-precision approaches
+
+        > b) in a non-precision approach procedure, the lowest altitude (OCA) or alternatively the lowest height above **aerodrome elevation or the elevation of the relevant runway threshold**, if the threshold elevation is more than 2 m (7 ft) below the aerodrome elevation (OCH), below which an aircraft cannot descend without infringing the **appropriate obstacle clearance criteria**; or
+
+        Use aerodrome elevation unless the threshold is **more than 7 ft lower**. In that case, use threshold elevation. The terrain beneath you can change during the approach, but the reference for OCH stays fixed.
+
+        OCH is used to establish the operating minimum. You must observe the applicable minimum even if it is higher than OCH.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
       presets:
         - correctAnswers:
             - text: (1) aerodrome elevation or the elevation of the relevant runway threshold; (2) appropriate obstacle clearance criteria.
@@ -529,6 +544,71 @@
             - text: (1) terrain elevation or the elevation of any relevant obstacles, at your current position; (2) published approach gradient.
             - text: (1) aerodrome elevation or the elevation of the relevant runway threshold; (2) threshold crossing height.
             - text: (1) terrain elevation or the elevation of any relevant obstacles, at your current position; (2) threshold crossing height.
+- id: QDFGL
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QVCKV
+    - QHOPY
+    - QICSQ
+    - QVIEA
+    - QXEUI
+  externalQuestionIds:
+    - ATPLQ-104456
+    - AIR-235970
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.04.01.08
+  templates:
+    - type: simple
+      question: What is meant by the OCH of a precision approach?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(a) — Precision approaches
+
+        > a) in a precision approach procedure, the lowest altitude (OCA) or alternatively the lowest height above the **elevation of the relevant runway threshold (OCH)**, at which a missed approach shall be initiated to ensure compliance with the appropriate obstacle clearance criteria; or
+
+        The reference is the threshold of the runway you are approaching. Operational factors can raise your decision height above the OCH.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
+      presets:
+        - correctAnswers:
+            - text: The lowest height above the elevation of the relevant runway threshold (OCH), at which a missed approach shall be initiated to ensure compliance with the appropriate obstacle clearance criteria.
+          wrongAnswers:
+            - text: The lowest altitude above the aerodrome elevation below which an aircraft cannot descend without infringing the appropriate obstacle clearance criteria.
+            - text: The lowest height or the elevation of the relevant runway threshold, if the threshold elevation is more than 2 m (7 ft) below the aerodrome elevation, below which an aircraft cannot descend without infringing the appropriate obstacle clearance criteria.
+            - text: The lowest height above the ground at which a missed approach must be initiated to ensure compliance with the appropriate obstacle clearance criteria.
+- id: QHOPY
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QVCKV
+    - QDFGL
+    - QICSQ
+    - QVIEA
+    - QXEUI
+  externalQuestionIds:
+    - ATPLQ-106474
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.04.01.08
+  templates:
+    - type: simple
+      question: In a visual (circling) procedure, the OCH (Obstacle Clearance Height) is the lowest height (1) \_\_\_\_\_ below which an aircraft cannot descend without infringing (2) \_\_\_\_\_.
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(c) — Visual manoeuvring (circling)
+
+        > c) in a visual (circling) procedure, the lowest altitude (OCA) or alternatively the lowest height above the **aerodrome elevation (OCH)** below which an aircraft cannot descend without infringing the appropriate obstacle clearance criteria.
+
+        You may circle to a different runway. Using **aerodrome elevation** gives you one fixed reference throughout the manoeuvre, even when the runway thresholds are at different elevations.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
+      presets:
+        - correctAnswers:
+            - text: (1) above the aerodrome; (2) the obstacle clearance criteria
+          wrongAnswers:
+            - text: (1) above the terrain below you; (2) the obstacle clearance criteria
+            - text: (1) above the terrain below you; (2) the threshold height minima
+            - text: (1) above the aerodrome; (2) the threshold height minima
 - id: QNRTY
   subjectId: "010"
   chapterId: "010.06"
@@ -590,6 +670,80 @@
             - text: Level off and continue until you find visual references.
             - text: Stick to your initial intention of flying a CAT I approach and continue.
             - text: Revert to CAT II minima if time allows for it.
+- id: QICSQ
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QVCKV
+    - QDFGL
+    - QHOPY
+    - QVIEA
+    - QXEUI
+  externalQuestionIds:
+    - ATPLQ-108967
+    - ATPLGS-621896
+    - AVEXAM-38365
+    - BGS-100174
+    - ATPLGS-104082
+    - AIR-236308
+  annexes:
+    - id: AXJZT
+      annexId: diagram-approach-reference-levels
+      annotations: []
+  learningObjectiveIds:
+    - 010.06.04.01.10
+    - 010.06.04.01.11
+  templates:
+    - type: simple
+      question: PANS-OPS – Definitions – {{term}} is referenced to...
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Definitions — Reference levels for OCA, OCH, DA and DH
+
+        > Obstacle clearance altitude is referenced to **mean sea level** and obstacle clearance height is referenced to **the threshold elevation** […]
+        >
+        > Decision altitude (DA) is referenced to **mean sea level** and decision height (DH) is referenced to **the threshold elevation**.
+
+        ![Precision approach](annex:AXJZT:md:centered)
+
+        - **OCA and DA** are altitudes above **mean sea level**.
+        - **OCH and DH** are heights above the **runway threshold** on a precision approach.
+
+        For circling, OCH is measured from aerodrome elevation. The same applies to non-precision approaches unless the threshold is more than 2 m (7 ft) lower, in which case use threshold elevation.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part I, Section 1, Chapter 1, Definitions, Note 1 to OCA/H and Note 1 to DA/H
+      presets:
+        - variables:
+            term: An OCA
+          correctAnswers:
+            - text: Mean Sea Level.
+          wrongAnswers:
+            - text: an Aerodrome Elevation.
+            - text: the relevant Runway Threshold.
+            - text: the Aerodrome Reference Point.
+        - variables:
+            term: The OCH for a precision approach
+          correctAnswers:
+            - text: the relevant Runway Threshold.
+          wrongAnswers:
+            - text: Mean Sea Level.
+            - text: an Aerodrome Elevation.
+            - text: the Aerodrome Reference Point.
+        - variables:
+            term: A DH
+          correctAnswers:
+            - text: the relevant Runway Threshold.
+          wrongAnswers:
+            - text: Mean Sea Level.
+            - text: an Aerodrome Elevation.
+            - text: the Aerodrome Reference Point.
+        - variables:
+            term: A DA
+          correctAnswers:
+            - text: Mean Sea Level.
+          wrongAnswers:
+            - text: an Aerodrome Elevation.
+            - text: the relevant Runway Threshold.
+            - text: the Aerodrome Reference Point.
 - id: QCLEI
   subjectId: "010"
   chapterId: "010.06"
@@ -632,11 +786,20 @@
 - id: QVIEA
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QVCKV
+    - QDFGL
+    - QHOPY
+    - QICSQ
+    - QXEUI
   externalQuestionIds:
     - ATPLQ-108420
     - AVEXAM-63267
     - BGS-101761
+    - AIR-236430
+    - ATPLQ-109977
+    - AVEXAM-93804
+    - AIR-235805
   annexes: []
   learningObjectiveIds:
     - 010.06.04.01.11
@@ -650,19 +813,18 @@
         - RWY 01 threshold elevation: {{t01}} ft
         - RWY 19 threshold elevation: {{t19}} ft
       explanation: |-
-        For a precision approach, OCA is referenced to the elevation of the threshold of the runway concerned. OCA = OCH + threshold elevation.
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(a) — Precision approaches
 
-        **Solution**
+        > a) in a precision approach procedure, the lowest altitude (OCA) or alternatively the lowest height above the **elevation of the relevant runway threshold (OCH)**, at which a missed approach shall be initiated to ensure compliance with the appropriate obstacle clearance criteria; or
+
+        OCA is measured above mean sea level. Add the **RWY 01 threshold elevation** to the OCH.
 
         $$
-        \text{OCH}+\text{RWY 01 threshold elevation} = {{och}}+{{t01}} = \mathbf{ {{answer}}\ \text{ft} }
+        \text{OCA} &= \text{OCH} + \text{RWY 01 threshold elevation} \\
+        &= {{och}} + {{t01}} = \mathbf{ {{answer}}\ \text{ft} }
         $$
 
-        ## Why the other answers are wrong
-        - **{{d1}} ft**: uses the aerodrome elevation instead of the RWY 01 threshold elevation.
-        - **{{d2}} ft**: uses the elevation of the opposite threshold (RWY 19).
-        - **{{d3}} ft**: gives the OCH, which is a height, not an altitude.
-        - **{{d4}} ft**: adds both the aerodrome and the threshold elevation.
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
       presets:
         - variables:
             och: 154
@@ -670,10 +832,6 @@
             t01: 40
             t19: 30
             answer: 194
-            d1: 189
-            d2: 184
-            d3: 154
-            d4: 229
           correctAnswers:
             - text: 194 ft
           wrongAnswers:
@@ -687,10 +845,6 @@
             t01: 56
             t19: 44
             answer: 236
-            d1: 230
-            d2: 224
-            d3: 180
-            d4: 286
           correctAnswers:
             - text: 236 ft
           wrongAnswers:
@@ -698,6 +852,143 @@
             - text: 180 ft
             - text: 286 ft
             - text: 224 ft
+    - type: simple
+      question: |-
+        For runway 01, the OCH of a precision approach is {{och}} ft.
+
+        The ARP elevation is {{arp}} ft, the RWY 01 threshold elevation is {{thr01}} ft and the RWY 19 threshold elevation is {{thr19}} ft.
+
+        What is the OCA for a precision approach to RWY 01?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(a) — Precision approaches
+
+        > a) in a precision approach procedure, the lowest altitude (OCA) or alternatively the lowest height above the **elevation of the relevant runway threshold (OCH)**, at which a missed approach shall be initiated to ensure compliance with the appropriate obstacle clearance criteria; or
+
+        OCA is measured above mean sea level. Add the **RWY 01 threshold elevation** to the OCH.
+
+        $$
+        \text{OCA} &= \text{OCH} + \text{RWY 01 threshold elevation} \\
+        &= {{och}} + {{thr01}} = \mathbf{ {{answer}}\ \text{ft} }
+        $$
+
+        The ARP and the opposite threshold are different reference points. Neither enters this calculation.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
+      presets:
+        - variables:
+            och: 200
+            arp: 35
+            thr01: 30
+            thr19: 40
+            answer: 230
+          correctAnswers:
+            - text: 230 ft
+          wrongAnswers:
+            - text: 245 ft
+            - text: 235 ft
+            - text: 240 ft
+        - variables:
+            och: 150
+            arp: 35
+            thr01: 39
+            thr19: 30
+            answer: 189
+          correctAnswers:
+            - text: 189 ft
+          wrongAnswers:
+            - text: 176 ft
+            - text: 185 ft
+            - text: 180 ft
+        - variables:
+            och: 120
+            arp: 40
+            thr01: 33
+            thr19: 45
+            answer: 153
+          correctAnswers:
+            - text: 153 ft
+          wrongAnswers:
+            - text: 172 ft
+            - text: 160 ft
+            - text: 165 ft
+- id: QXEUI
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QVCKV
+    - QDFGL
+    - QHOPY
+    - QICSQ
+    - QVIEA
+  externalQuestionIds:
+    - ATPLQ-106588
+    - ATPLGS-628612
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.04.01.11
+  templates:
+    - type: simple
+      question: |-
+        The OCH is {{och}} ft for a visual circling approach into an aerodrome, given the following heights:
+
+        - Aerodrome elevation: {{elev}} ft
+        - RWY 01 threshold elevation: {{t01}} ft
+        - RWY 19 threshold elevation: {{t19}} ft
+
+        What is the OCA for RWY 01 (in ft)?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 5, 1.6(c) — Circling approaches
+
+        > c) in a visual (circling) procedure, the lowest altitude (OCA) or alternatively the lowest height above the **aerodrome elevation (OCH)** below which an aircraft cannot descend without infringing the appropriate obstacle clearance criteria.
+
+        OCA is measured above mean sea level. Add the **aerodrome elevation** to the OCH.
+
+        $$
+        \text{OCA} &= \text{OCH} + \text{aerodrome elevation} \\
+        &= {{och}} + {{elev}} = \mathbf{ {{answer}}\ \text{ft} }
+        $$
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 5, Chapter 1, 1.6 and 1.7
+      presets:
+        - variables:
+            och: 150
+            elev: 35
+            t01: 39
+            t19: 30
+            answer: 185
+          correctAnswers:
+            - text: 185 ft
+          wrongAnswers:
+            - text: 189 ft
+            - text: 150 ft
+            - text: 224 ft
+            - text: 180 ft
+        - variables:
+            och: 160
+            elev: 42
+            t01: 46
+            t19: 38
+            answer: 202
+          correctAnswers:
+            - text: 202 ft
+          wrongAnswers:
+            - text: 206 ft
+            - text: 160 ft
+            - text: 248 ft
+            - text: 198 ft
+        - variables:
+            och: 480
+            elev: 126
+            t01: 116
+            t19: 122
+            answer: 606
+          correctAnswers:
+            - text: 606 ft
+          wrongAnswers:
+            - text: 596 ft
+            - text: 480 ft
+            - text: 722 ft
+            - text: 602 ft
 - id: QMOVX
   subjectId: "010"
   chapterId: "010.06"
@@ -3186,18 +3477,37 @@
 - id: QQSNK
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-108027
     - AVEXAM-50938
-  annexes: []
+    - AIR-236995
+  annexes:
+    - id: AZKFW
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.01
     - 010.06.07.01.03
   templates:
     - type: simple
       question: Which statement is correct regarding parallel approaches?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — Independent and dependent parallel approaches
+
+        > **Independent parallel approaches.** Simultaneous approaches to parallel or near-parallel instrument runways where ATS surveillance system separation minima between aircraft on adjacent extended runway centre lines **are not prescribed**.
+        >
+        > **Dependent parallel approaches.** Simultaneous approaches to parallel or near-parallel instrument runways where ATS surveillance system separation minima between aircraft on adjacent extended runway centre lines **are prescribed**.
+
+        ![](annex:AZKFW:lg:centered)
+
+        On **dependent** approaches, ATC staggers aircraft on adjacent finals to maintain separation. On **independent** approaches, aircraft may fly abeam each other. ATC still monitors both tracks and maintains separation between aircraft following each other on the same final.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and 6.7.3.2.1
       presets:
         - correctAnswers:
             - text: In independant parallel approaches radar separation is not applied. Instead there is a NTZ established between the localizer centre lines.
@@ -3321,12 +3631,21 @@
 - id: QGOTE
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QMBBU
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-105151
     - AVEXAM-79444
     - BGS-101685
-  annexes: []
+    - AIR-236863
+    - ATPLGS-628807
+  annexes:
+    - id: ANXWT
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.03
   templates:
@@ -3335,7 +3654,16 @@
         In the context of independent parallel approaches, what is being described below?
 
         "The corridor of airspace located centrally between the two extended runway centre lines, where a penetration by an aircraft requires a controller intervention to manoeuvre any threatened aircraft on the adjacent approach."
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — No transgression zone and normal operating zone
+
+        > **No transgression zone (NTZ).** In the context of independent parallel approaches, a corridor of airspace of defined dimensions located **centrally between the two extended runway centre lines**, where a penetration by an aircraft requires a controller intervention to manoeuvre any threatened aircraft on the adjacent approach.
+        >
+        > **Normal operating zone (NOZ).** Airspace of defined dimensions extending to **either side of a published instrument approach procedure final approach course or track**. […]
+
+        ![](annex:ANXWT:lg:centered)
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and Figure 6-1
       presets:
         - correctAnswers:
             - text: The no transgression zone.
@@ -3346,17 +3674,36 @@
 - id: QMBBU
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-108123
     - BGS-100992
-  annexes: []
+    - AIR-235548
+    - ATPLGS-119019
+    - AVEXAM-81518
+  annexes:
+    - id: AQHZX
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.03
   templates:
     - type: simple
       question: The purpose of the No-Transgression Zone (NTZ) is to...
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — No transgression zone (NTZ)
+
+        > **No transgression zone (NTZ).** In the context of independent parallel approaches, a corridor of airspace of defined dimensions located centrally between the two extended runway centre lines, where a penetration by an aircraft requires a controller intervention to **manoeuvre any threatened aircraft on the adjacent approach**.
+
+        ![](annex:AQHZX:lg:centered)
+
+        Two aircraft can fly side by side on independent parallel approaches. If one enters the NTZ, the controller directs the other aircraft away from the conflict. This is called a **break-out**.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and 6.7.3.2.10
       presets:
         - correctAnswers:
             - text: protect aircraft that are carrying out independent parallel approaches.
@@ -3364,6 +3711,62 @@
             - text: separate flights under VFR from flights under IFR on final.
             - text: give sufficient lateral separation for en-route traffic.
             - text: protect aircraft that are carrying out opposite direction approaches.
+- id: QAMJI
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QMVTW
+    - QTSFF
+  externalQuestionIds:
+    - ATPLQ-101873
+    - AVEXAM-26032
+    - BGS-100991
+    - ATPLGS-119017
+    - AIR-235689
+    - AVEXAM-28010
+  annexes:
+    - id: AVGJP
+      annexId: diagram-parallel-approach-zones
+  learningObjectiveIds:
+    - 010.06.07.01.03
+  templates:
+    - type: simple
+      question: What is the correct definition of the no transgression zone (NTZ) used
+        in the context of independent parallel approaches?
+      explanation: |-
+        ### ICAO Doc 4444, 6.7.3.2.1(g) — Independent parallel approaches
+
+        > Independent parallel approaches may be conducted to parallel runways provided that: […]
+        >
+        > g) a no transgression zone (NTZ) **at least 610 m (2 000 ft) wide** is established equidistant between extended runway centre lines and is depicted on the ATS surveillance system situation display; […]
+
+        ![](annex:AVGJP:lg:centered)
+
+        Measure the width **across** the approaches. Follow the red corridor **along** the approaches from the point where ATC reduces the 1 000 ft vertical separation to the nearer runway threshold.
+
+        Source: ICAO Doc 4444 (PANS-ATM), 6.7.3.2.1(g) and (i), Figure 6-1
+      presets:
+        - correctAnswers:
+            - text: A corridor of airspace at least 610 m wide located centrally between the
+                two extended runway centre lines. It extends from the nearer
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
+          wrongAnswers:
+            - text: A corridor of airspace at least 500 m wide located centrally between the
+                two extended runway centre lines. It extends from the farthest
+                runway threshold to the point where 1500 ft vertical separation
+                is reduced.
+            - text: A corridor of airspace at least 500 m wide located centrally between the
+                two extended runway centre lines. It extends from the farthest
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
+            - text: A corridor of airspace, maximum 610 m wide, located centrally between the
+                two extended runway centre lines. It extends from the nearer
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
 - id: QSRIS
   subjectId: "010"
   chapterId: "010.06"
@@ -3410,11 +3813,20 @@
 - id: QMVTW
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-105482
     - BGS-101462
-  annexes: []
+    - AIR-236554
+    - AVEXAM-730464
+  annexes:
+    - id: AUVJP
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.06
   templates:
@@ -3423,7 +3835,16 @@
         In specific weather conditions, the safety of independent parallel approaches to closely spaced parallel runways can be compromised, leading to their suspension.
 
         Why is safety more jeopardized in such approaches when compared to single runway approaches?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 6.7.3.3 — Suspension of independent parallel approaches to closely-spaced parallel runways
+
+        > Independent parallel approaches to parallel runways spaced by less than 1 525 m between their centre lines shall be suspended under certain meteorological conditions, as prescribed by the appropriate ATS authority, including wind shear, turbulence, downdrafts, crosswind and significant meteorological conditions such as thunderstorms, which might otherwise **increase deviations from the final approach course or track** to the extent that safety may be impaired.
+
+        ![](annex:AUVJP:lg:centered)
+
+        A gust can push you off track on any approach. On closely spaced independent approaches, another aircraft may be alongside you at the same height. A sideways deviation towards its track can quickly put both aircraft at risk.
+
+        Source: ICAO Doc 4444 (PANS-ATM), 6.7.3.3
       presets:
         - correctAnswers:
             - text: The conditions can lead to dangerous deviations from the final approach course or track.
@@ -3434,18 +3855,34 @@
 - id: QTSFF
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QMVTW
   externalQuestionIds:
     - ATPLQ-105081
     - AVEXAM-92473
     - BGS-101495
+    - AIR-235558
+    - ATPLGS-628663
   annexes: []
   learningObjectiveIds:
     - 010.06.07.01.06
   templates:
     - type: simple
       question: When independent parallel instrument approaches are carried out into an aerodrome, it is required that the approaches are...
-      explanation: ""
+      explanation: |-
+        ### AMC2 Part-ATS.TR.255 — Operations on parallel or near-parallel runways
+
+        > Independent parallel approaches should only be conducted to parallel runways when the following conditions are met: […]
+        >
+        > (l) the approaches to each runway are **monitored with an ATS surveillance system** […]
+
+        Monitoring lets ATC spot an aircraft drifting towards the adjacent approach. **Radar** is one way to provide that surveillance. **Vectoring** means giving headings to guide an aircraft. ATC can monitor an aircraft even when it follows a published approach without vectors.
+
+        Source: Commission Implementing Regulation (EU) 2017/373, Annex IV (Part-ATS), AMC2 ATS.TR.255(l)
       presets:
         - correctAnswers:
             - text: monitored by radar.

@@ -3301,6 +3301,11 @@
   annexes:
     - id: AIZTI
       annexId: chart-jeppesen-leal-10-2b
+    - id: AVHJK
+      annexId: chart-jeppesen-leal-10-2b
+      viewport: [33, 25, 326, 77]
+      annotations:
+        - { type: rect, x: 41.5, y: 66.5, width: 104.5, height: 30, fill: "#ffb00040", stroke: "#d97706", strokeWidth: 1.8 }
   learningObjectiveIds:
     - 033.02.01.06.01
   templates:
@@ -3310,8 +3315,13 @@
 
          The ATIS frequency is:
 
-        ![](annex:AIZTI:sm)
-      explanation: ""
+        ![](annex:AIZTI:sm:editable)
+      explanation: |-
+        On chart 10-2B, look directly below **ALICANTE-ELCHE** in the top left corner. The box labelled **ATIS** gives the frequency for the Automatic Terminal Information Service as **120.075 MHz**.
+
+        ![](annex:AVHJK:md:centered)
+
+        The other three frequencies belong to the navigation aids identified on the chart as CLS, ATE and ALT.
       presets:
         - correctAnswers:
             - text: 120.075 MHz

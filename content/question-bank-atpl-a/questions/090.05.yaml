@@ -702,25 +702,151 @@
             - 1
             - 2
             - 4
-- id: QEFZO
+- id: QOSLW
   subjectId: "090"
   chapterId: "090.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QTATR
   externalQuestionIds:
+    - AIR-253671
+    - AIR-253850
+    - AIR-253894
+    - AIR-253938
+    - AIR-254073
+    - AIR-254401
+    - ATPLGS-128815
+    - ATPLQ-902072
+    - ATPLQ-902117
     - ATPLQ-903764
+    - ATPLQ-906311
+    - ATPLQ-908369
+    - ATPLQ-909209
+    - ATPLQ-922659
     - AVEXAM-23237
+    - AVEXAM-37496
+    - AVEXAM-52486
+    - AVEXAM-56640
+    - AVEXAM-86249
+    - AVEXAM-9289
+    - BGS-900132
     - BGS-900215
+    - BGS-900250
   annexes: []
   learningObjectiveIds:
     - 090.05.01.01.07
+    - 090.05.01.02.06
   templates:
+    - type: simple
+      question: |-
+        An aircraft is approaching Girona airport (LEGE) passing the IAF BANOL, when the crew notices a warning regarding the extension of the landing gear.
+        The crew requests a low pass of the tower for a visual check of the landing gear extension.
+
+        What is the correct phraseology?
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > (ii) Urgency
+        >
+        > a condition concerning the safety of an aircraft or other vehicle, or of some person on board or within sight, but **which does not require immediate assistance**.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        For a distress or urgency call, give the station, your call sign, the problem and your intentions, then your position, level and heading as circumstances permit.
+
+        The crew suspect a gear malfunction. Ask for a **low pass** so the tower can check the gear visually. **Passing BANOL** gives your position. “Going around” describes a manoeuvre the crew have not started.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4) and Appendix 1 to AMC1 SERA.14001, 1.4.16(g)
+      presets:
+        - correctAnswers:
+            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, passing BANOL.
+          wrongAnswers:
+            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, going around.
+            - text: MAYDAY MAYDAY MAYDAY, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, passing BANOL.
+            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, cockpit anomaly, request low pass for visual check, going around.
+    - type: simple
+      question: |-
+        The flight crew of an aircraft executes the pre-landing checklist, and they realise that the landing gear may not be fully extended.
+        The crew decides to request a low pass near the tower to confirm the landing gear status.
+
+        What is the correct sequence for the elements of their report?
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > (ii) Urgency
+        >
+        > a condition concerning the safety of an aircraft or other vehicle, or of some person on board or within sight, but **which does not require immediate assistance**.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        For a distress or urgency call, give the station, your call sign, the problem and your intentions, then your position, level and heading as circumstances permit.
+
+        Address the tower and identify your aircraft. Give the **suspected gear malfunction** before requesting a **low pass** so the controller knows why you need a visual check.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4) and Appendix 1 to AMC1 SERA.14001, 1.4.16(g)
+      presets:
+        - correctAnswers:
+            - text: Pan pan (x3), station being called, aircraft callsign, reason, intentions.
+          wrongAnswers:
+            - text: Pan pan (x3), aircraft callsign, station being called, reason, intentions.
+            - text: Mayday (x3), station being called, reason, intentions, aircraft callsign.
+            - text: Mayday (x3), station being called, aircraft callsign, reason, intentions.
+    - type: simple
+      question: |-
+        An aircraft is cruising at its cruising altitude, when suddenly one of the passengers has a heart attack.
+        The pilots decide to land at an en-route aerodrome given the urgency of the situation.
+
+        Which of the following elements are included in your initial radio message, and in which sequence?
+
+        1\. PAN PAN MEDICAL (x3)
+
+        2\. PAN PAN (x3)
+
+        3\. Your call sign
+
+        4\. Nature of the urgency condition
+
+        5\. Stop transmitting
+
+        6\. Your intention
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > […] the message which follows concerns a **protected medical transport** pursuant to the 1949 Geneva Conventions and Additional Protocols.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        For a distress or urgency call, give the station, your call sign, the problem and your intentions, then your position, level and heading as circumstances permit.
+
+        For the items listed, transmit **PAN PAN (2)**, your call sign (3), the passenger’s condition (4) and your intention to divert (6). An ill passenger does not make the flight a protected medical transport.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4)
+      presets:
+        - correctAnswers:
+            - text: 2, 3, 4 and then 6.
+          wrongAnswers:
+            - text: 2, 3, 4, 5 and then 6.
+            - text: 1, 3, 5 and then 6.
+            - text: 1, 3, 4 and then 2.
     - type: simple
       question: |-
         Flight OAL 136 has just departed Bern aerodrome, flying the MOLUS 4A RNAV departure, when it experiences a total electrical failure.
         The flight crew is flying with reference to its standby instruments in IMC.
 
         Select the option which constitutes a correct DISTRESS message to Bern Departure:
-      explanation: ""
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > (i) Distress
+        >
+        > a condition of being threatened by **serious and/or imminent danger** and of requiring **immediate assistance**.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        For a distress or urgency call, give the station, your call sign, the problem and your intentions, then your position, level and heading as circumstances permit.
+
+        With only standby instruments in IMC, the crew need immediate assistance. The most informative MAYDAY call identifies Bern Departure and OAL 136, explains the electrical failure and gives the intended turn and climb. Saying MAYDAY three times is preferred, not compulsory.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4)
       presets:
         - correctAnswers:
             - text: MAYDAY, Bern Departure, OAL 136, unable RNAV due equipment, experiencing total electrical failure, turning left heading 100 climbing to 7 000 ft.
@@ -728,6 +854,50 @@
             - text: PAN PAN (x3), Bern Departure, OAL 136, unable RNAV due equipment, turning left heading 100 climbing to 7 000 ft.
             - text: MAYDAY, MAYDAY, MAYDAY, OAL 136, turning left heading 100 climbing to 7 000 ft.
             - text: PAN PAN, PAN PAN, PAN PAN, OAL 136, unable RNAV due equipment, experiencing total electrical failure, turning left heading 100 climbing to 7 000 ft.
+    - type: simple
+      question: |-
+        An aircraft with the call sign OAL 126 has just departed from Bern Airport. During the departure, the pilot notices smoke on the flight deck due to an electrical fire that continues to increase and cannot be stopped. What should the pilot report?
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > (i) Distress
+        >
+        > a condition of being threatened by **serious and/or imminent danger** and of requiring **immediate assistance**.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        For a distress or urgency call, give the station, your call sign, the problem and your intentions, then your position, level and heading as circumstances permit.
+
+        The electrical fire is spreading and cannot be stopped. The crew need immediate assistance. After identifying the tower and aircraft, report the **electrical fire** and request vectors to **land immediately**.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4)
+      presets:
+        - correctAnswers:
+            - text: MAYDAY (x3), Bern Tower OAL126, electrical fire, request vectors for downwind to land immediately.
+          wrongAnswers:
+            - text: PAN PAN (x3), Bern Tower OAL126, electrical fire, request vectors for downwind.
+            - text: MAYDAY (x3), Bern Tower OAL126, electrical fire, request climb to 5000 ft to address the issue.
+            - text: PAN PAN (x3), Bern Tower OAL126, electrical fire, request to land immediately.
+    - type: simple
+      question: |-
+        You have been contracted by the government to carry a cargo consisting solely of medical supplies and personnel to a conflict area. To ensure priority, what message should you pass when in contact with an ATS unit?
+      explanation: |-
+        ### Choosing the signal and wording the call
+
+        > […] the message which follows concerns a **protected medical transport** pursuant to the 1949 Geneva Conventions and Additional Protocols.
+
+        Use **MAYDAY** for grave danger requiring immediate help and **PAN PAN** for other urgent safety concerns. For a protected medical transport, say **PAN PAN** (preferably three times) followed by **MEDICAL** once.
+
+        This scenario assumes the flight qualifies as a protected medical transport. A government contract alone does not establish that status. Give your call sign, position, number and type of aircraft, intended route, relevant times and other useful details such as altitude.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a), (b)(1), (c)(1) and (c)(4)
+      presets:
+        - correctAnswers:
+            - text: After the prefix PAN PAN three times, followed by the word “MEDICAL”, state your call sign, your position, number and type of transports, intended route, estimated time of arrival at destination, and current altitude.
+          wrongAnswers:
+            - text: You are only entitled to priority if you are a registered ambulance aircraft, and as such it is sufficient to state the appropriate call sign.
+            - text: After the prefix PAN PAN three times, state your call sign, the fact you are carrying medical supplies and personnel, the pilot’s intentions, current position, and heading.
+            - text: After your call sign, current position, level, heading, frequencies guarded and secondary surveillance radar modes and codes, close the transmission with the words “PAN MEDICAL”.
 - id: QEEDA
   subjectId: "090"
   chapterId: "090.05"
@@ -901,8 +1071,12 @@
 - id: QIYJW
   subjectId: "090"
   chapterId: "090.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QHWJQ
   externalQuestionIds:
+    - AIR-253773
+    - AIR-277814
+    - ATPLGS-128856
     - ATPLQ-902492
     - ATPLQ-921501
     - AVEXAM-40807
@@ -915,7 +1089,14 @@
   templates:
     - type: simple
       question: Which category of message has priority over urgency messages?
-      explanation: ""
+      explanation: |-
+        ### Priority of distress and urgency messages
+
+        > The urgency communications have priority over all other communications **except distress communications** and all ATS units/aircraft shall take care not to interfere with the transmission of urgency traffic.
+
+        **MAYDAY** signals distress. Someone needs immediate assistance. **PAN PAN** signals a safety concern that does not require immediate assistance. This is why distress takes priority even over a medical urgency message.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(1)–(2) and (c)(3)
       presets:
         - correctAnswers:
             - text: Distress
@@ -923,6 +1104,23 @@
             - text: Meteorological
             - text: Direction-finding
             - text: Flight safety
+    - type: simple
+      question: Which of the following statements is correct regarding categories of messages?
+      explanation: |-
+        ### Priority of distress and urgency messages
+
+        > The urgency communications have priority over all other communications **except distress communications** and all ATS units/aircraft shall take care not to interfere with the transmission of urgency traffic.
+
+        **MAYDAY** signals distress. Someone needs immediate assistance. **PAN PAN** signals a safety concern that does not require immediate assistance. This is why distress takes priority even over a medical urgency message.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(1)–(2) and (c)(3)
+      presets:
+        - correctAnswers:
+            - text: Distress messages have priority over medical urgency messages.
+          wrongAnswers:
+            - text: Communications relating to direction finding have priority over urgency messages.
+            - text: Flight safety messages have priority over urgency messages.
+            - text: Urgency messages have priority over distress messages.
 - id: QDHEU
   subjectId: "090"
   chapterId: "090.05"
@@ -1278,38 +1476,13 @@
             - text: Immediately inform the controller of their position in order to provide assistance if necessary.
             - text: Write down the information being transmitted and re-transmit it on the emergency frequency 121.5 MHz.
             - text: Immediately stop all transmissions on the frequency being used by the urgency traffic.
-- id: QOSLW
-  subjectId: "090"
-  chapterId: "090.05"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-902117
-    - AVEXAM-86249
-    - AVEXAM-9289
-  annexes: []
-  learningObjectiveIds:
-    - 090.05.01.02.06
-  templates:
-    - type: simple
-      question: |-
-        An aircraft is approaching Girona airport (LEGE) passing the IAF BANOL, when the crew notices a warning regarding the extension of the landing gear.
-        The crew requests a low pass of the tower for a visual check of the landing gear extension.
-
-        What is the correct phraseology?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, passing BANOL.
-          wrongAnswers:
-            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, going around.
-            - text: MAYDAY MAYDAY MAYDAY, Girona tower, Globeair xxx, suspect undercarriage malfunction, request low pass for visual check, passing BANOL.
-            - text: PAN PAN, PAN PAN, PAN PAN, Girona tower, Globeair xxx, cockpit anomaly, request low pass for visual check, going around.
 - id: QTATR
   subjectId: "090"
   chapterId: "090.05"
   relatedQuestionIds:
     - QOUWZ
     - QSXPA
+    - QOSLW
   externalQuestionIds:
     - ATPLQ-917191
     - AVEXAM-42792
@@ -1330,39 +1503,6 @@
             - text: The order of the elements in this emergency message is correct.
             - text: The order of the elements in this urgency message is correct.
             - text: The order of the elements in this emergency message is incorrect, if possible, the present position shall follow the intentions of the person in command.
-- id: QTLDE
-  subjectId: "090"
-  chapterId: "090.05"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-909209
-    - AVEXAM-52486
-    - BGS-900250
-  annexes: []
-  learningObjectiveIds:
-    - 090.05.01.02.06
-  templates:
-    - type: simple
-      question: |-
-        An aircraft is cruising at its cruising altitude, when suddenly one of the passengers has a heart attack.
-        The pilots decide to land at an en-route aerodrome given the urgency of the situation.
-
-        Which of the following elements are included in your initial radio message, and in which sequence?
-
-        1\. PAN PAN MEDICAL (x3)   
-         2\. PAN PAN (x3)   
-         3\. Your call sign   
-         4\. Nature of the urgency condition   
-         5\. Stop transmitting   
-         6\. Your intention
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: 2, 3, 4 and then 6.
-          wrongAnswers:
-            - text: 2, 3, 4, 5 and then 6.
-            - text: 1, 3, 5 and then 6.
-            - text: 1, 3, 4 and then 2.
 - id: QVZVM
   subjectId: "090"
   chapterId: "090.05"
@@ -1399,8 +1539,10 @@
 - id: QHWJQ
   subjectId: "090"
   chapterId: "090.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QIYJW
   externalQuestionIds:
+    - AIR-253902
     - ATPLQ-904558
     - AVEXAM-18666
   annexes: []
@@ -1409,12 +1551,29 @@
   templates:
     - type: simple
       question: |-
-        You are performing a VFR flight and are about to transmit a compulsory report when you hear a PAN PAN message.
+        You are performing {{flight}} flight and are about to transmit a compulsory report when you hear a PAN PAN message.
 
-        Which of the following answers are correct?
-      explanation: ""
+        Which of the following answers is correct?
+      explanation: |-
+        ### Reporting during urgency traffic
+
+        > The urgency communications have priority over all other communications except distress communications and all ATS units/aircraft shall take care **not to interfere with the transmission of urgency traffic**.
+
+        **PAN PAN** signals urgency. A compulsory report is still required, but the urgency message takes priority. Whether you fly VFR or IFR, wait until you can transmit without interfering, then make your report.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(2) and (c)(3)
       presets:
-        - correctAnswers:
+        - variables:
+            flight: a VFR
+          correctAnswers:
+            - text: Urgency message has higher priority than your message.
+          wrongAnswers:
+            - text: Urgency message has higher priority than all messages.
+            - text: Urgency message has lower priority than your message.
+            - text: Urgency message has higher priority than a distress message.
+        - variables:
+            flight: an IFR
+          correctAnswers:
             - text: Urgency message has higher priority than your message.
           wrongAnswers:
             - text: Urgency message has higher priority than all messages.

@@ -335,8 +335,25 @@
     - AVEXAM-83021
     - BGS-222057
   annexes:
-    - id: AQPQJ
+    - id: AUKDX
       annexId: instrument-autopilot-panel
+      annotations:
+        - { type: rect, x: 179, y: 82, width: 72, height: 129, radius: 16, stroke: "#ffca45", strokeWidth: 4 }
+        - { type: rect, x: 961, y: 82, width: 148, height: 94, radius: 14, stroke: "#ffca45", strokeWidth: 4 }
+        - { type: rect, x: 113, y: 205, width: 65, height: 92, radius: 14, stroke: "#ffca45", strokeWidth: 4 }
+        - { type: rect, x: 392, y: 160, width: 63, height: 62, radius: 28, stroke: "#ffca45", strokeWidth: 4 }
+        - { type: line, from: [215, 27], to: [215, 82], color: "#ffca45", width: 5 }
+        - { type: circle, x: 215, y: 27, r: 23, fill: "#ffca45", stroke: "#182637", width: 2 }
+        - { type: text, x: 215, y: 27, text: "1", size: 33, color: "#182637", weight: bold, anchor: middle }
+        - { type: line, from: [1035, 27], to: [1035, 82], color: "#ffca45", width: 5 }
+        - { type: circle, x: 1035, y: 27, r: 23, fill: "#ffca45", stroke: "#182637", width: 2 }
+        - { type: text, x: 1035, y: 27, text: "2", size: 33, color: "#182637", weight: bold, anchor: middle }
+        - { type: line, from: [146, 333], to: [146, 297], color: "#ffca45", width: 5 }
+        - { type: circle, x: 146, y: 333, r: 23, fill: "#ffca45", stroke: "#182637", width: 2 }
+        - { type: text, x: 146, y: 333, text: "3", size: 33, color: "#182637", weight: bold, anchor: middle }
+        - { type: line, from: [360, 333], to: [414, 221], color: "#ffca45", width: 5 }
+        - { type: circle, x: 360, y: 333, r: 23, fill: "#ffca45", stroke: "#182637", width: 2 }
+        - { type: text, x: 360, y: 333, text: "4", size: 33, color: "#182637", weight: bold, anchor: middle }
   learningObjectiveIds:
     - 022.09.01.01.03
   templates:
@@ -346,7 +363,7 @@
 
         On this Mode Control Panel, which switch is used to select the Autothrottle OFF?
 
-        ![](annex:AQPQJ:lg)
+        ![](annex:AUKDX:lg:centered:expandable)
       explanation: ""
       presets:
         - correctAnswers:
@@ -363,19 +380,29 @@
     - ATPLQ-223329
     - AVEXAM-15066
   annexes:
-    - id: AFFDQ
+    - id: AFYEG
       annexId: instrument-autopilot-panel
+      viewport: [0, 50, 1300, 260]
+    - id: AQZEC
+      annexId: instrument-autopilot-panel
+      viewport: [177, 76, 306, 224]
+      annotations:
+        - { type: rect, x: 285, y: 108, width: 122, height: 41, radius: 8, stroke: "#ffda44", strokeWidth: 3 }
+        - { type: rect, x: 239, y: 230, width: 60, height: 60, radius: 7, stroke: "#ffda44", strokeWidth: 3 }
   learningObjectiveIds:
     - 022.09.01.01.03
   templates:
     - type: simple
       question: |-
-        Refer to figure. 
-         
-        If autothrust is armed what happens if the SPEED mode is selected on the Mode Contol Panel?
+        If autothrust is armed what happens if the SPEED mode is selected on the Mode Control Panel?
 
-        ![](annex:AFFDQ:md)
-      explanation: ""
+        ![](annex:AFYEG:lg:centered:expandable)
+      explanation: |-
+        With autothrust armed, pressing **SPEED** makes the autothrottle move the thrust levers to maintain the speed selected in the **IAS/MACH** window on the Mode Control Panel (MCP).
+
+        ![](annex:AQZEC:md:centered)
+
+        The window shows a selected speed of **380 kt**. If the aircraft slows below that speed, the autothrottle advances the thrust levers. If it accelerates above it, the autothrottle retards them.
       presets:
         - correctAnswers:
             - text: The thrust levers will move to maintain the speed selected on the MCP.
@@ -385,12 +412,15 @@
             - text: The thrust levers will move to maintain the programmed FMC speed.
     - type: simple
       question: |-
-        Refer to Figure.
+        If autothrottle is armed what happens if the SPEED mode is selected on the Mode Control Panel?
 
-        If autothrottle is armed what happens if the SPEED mode is selected on the Mode Contol Panel?
+        ![](annex:AFYEG:lg:centered:expandable)
+      explanation: |-
+        With autothrust armed, pressing **SPEED** makes the autothrottle move the thrust levers to maintain the speed selected in the **IAS/MACH** window on the Mode Control Panel (MCP).
 
-        ![](annex:AFFDQ:md)
-      explanation: ""
+        ![](annex:AQZEC:md:centered)
+
+        The window shows a selected speed of **380 kt**. If the aircraft slows below that speed, the autothrottle advances the thrust levers. If it accelerates above it, the autothrottle retards them.
       presets:
         - correctAnswers:
             - text: The thrust levers will move to maintain the speed selected on the MCP.

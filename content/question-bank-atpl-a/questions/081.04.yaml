@@ -395,18 +395,35 @@
 - id: QVPLD
   subjectId: "081"
   chapterId: "081.04"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QKVRU
   externalQuestionIds:
+    - AIR-252913
+    - AIR-280345
+    - ATPLGS-125794
+    - ATPLGS-129431
     - ATPLQ-818887
     - AVEXAM-85406
     - BGS-810594
-  annexes: []
+    - BGS-811222
+  annexes:
+    - id: AWHBN
+      annexId: diagram-transonic-lift
   learningObjectiveIds:
     - 081.04.03.04.01
   templates:
     - type: simple
       question: "The movement of the aerodynamic centre of the wing when an aeroplane accelerates through the transonic range causes:"
-      explanation: ""
+      explanation: |-
+        The wing’s **aerodynamic centre** moves aft from about a quarter of the chord in subsonic flow towards half the chord in supersonic flow.
+
+        Lower pressure is plotted higher. The further the blue curve lies above the dashed curve, the more lift that part of the wing produces.
+
+        ![Simulated pressure on a NACA 0008 section at 2° angle of attack. The green arrows mark the centre of pressure as a percentage of chord.](annex:AWHBN:lg:centered:expandable)
+
+        At Mach 0.45, suction peaks near the leading edge. At Mach 0.82, it extends aft to the shock. At Mach 1.40, the load is more evenly spread and the **centre of pressure** is near mid-chord.
+
+        Now imagine a gust increases the angle of attack. The **extra lift** acts at the aerodynamic centre. The further behind the CG it acts, the stronger the nose-down moment opposing the disturbance. This **increases static longitudinal stability**.
       presets:
         - correctAnswers:
             - text: an increase in static longitudinal stability.
@@ -414,6 +431,25 @@
             - text: a decrease in static longitudinal stability.
             - text: a decrease in static directional stability.
             - text: an increase in static directional stability.
+    - type: simple
+      question: "The aft movement of the centre of pressure during acceleration through the transonic flight regime will:"
+      explanation: |-
+        The **centre of pressure** is where the resultant aerodynamic force acts. As it moves aft, lift acts further behind the centre of gravity (CG) and tends to pitch the nose down.
+
+        Lower pressure is plotted higher. The further the blue curve lies above the dashed curve, the more lift that part of the wing produces.
+
+        ![Simulated pressure on a NACA 0008 section at 2° angle of attack. The green arrows mark the centre of pressure as a percentage of chord.](annex:AWHBN:lg:centered:expandable)
+
+        At Mach 0.45, suction peaks near the leading edge. At Mach 0.82, it extends aft to the shock. At Mach 1.40, the load is more evenly spread and the **centre of pressure** is near mid-chord.
+
+        For stability, consider the **extra lift** when a gust increases the angle of attack. It acts at the aerodynamic centre, which also moves aft. The longer lever arm about the CG gives a **stronger nose-down moment** opposing the disturbance. This increases static longitudinal stability.
+      presets:
+        - correctAnswers:
+            - text: increase the static longitudinal stability.
+          wrongAnswers:
+            - text: decrease the static lateral stability.
+            - text: increase the static lateral stability.
+            - text: decrease the static longitudinal stability.
 - id: QKIFN
   subjectId: "081"
   chapterId: "081.04"
@@ -447,21 +483,48 @@
 - id: QKVRU
   subjectId: "081"
   chapterId: "081.04"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QVPLD
   externalQuestionIds:
+    - AIR-251923
+    - AIR-252812
+    - AIR-253541
+    - AIR-277358
+    - AIR-277361
+    - ATPLGS-125596
+    - ATPLGS-125597
+    - ATPLGS-125802
+    - ATPLGS-126441
+    - ATPLGS-127894
     - ATPLQ-812231
+    - ATPLQ-816756
     - ATPLQ-817321
+    - ATPLQ-819078
+    - ATPLQ-819089
     - AVEXAM-29872
     - AVEXAM-32131
+    - AVEXAM-38815
+    - AVEXAM-59686
+    - AVEXAM-74306
     - BGS-810674
+    - BGS-810681
+    - BGS-810683
+    - BGS-810690
     - BGS-812578
-  annexes: []
+  annexes:
+    - id: ASWKV
+      annexId: diagram-static-margin
   learningObjectiveIds:
     - 081.04.03.05.01
   templates:
     - type: simple
       question: "Longitudinal static stability is created by the fact that the:"
-      explanation: ""
+      explanation: |-
+        Imagine a gust increases the angle of attack. The extra lift acts at the aeroplane’s neutral point (NP). With the **centre of gravity (CG) ahead of the NP**, the extra lift raises the tail and pitches the nose down, opposing the disturbance.
+
+        ![The blue line between the CG and NP shows the lever arm of the extra lift.](annex:ASWKV:md:centered)
+
+        If the CG coincides with the NP, there is no lever arm and the aeroplane is neutrally stable. With the CG behind the NP, the extra lift pitches the nose further up and the aeroplane is therefore unstable.
       presets:
         - correctAnswers:
             - text: centre of gravity is located in front of the neutral point of the aeroplane.
@@ -471,7 +534,12 @@
             - text: centre of gravity is located in front of the leading edge of the wing.
     - type: simple
       question: "An aeroplane has static longitudinal stability when the:"
-      explanation: ""
+      explanation: |-
+        Imagine a gust increases the angle of attack. The extra lift acts at the aeroplane’s neutral point (NP). With the **centre of gravity (CG) ahead of the NP**, the extra lift raises the tail and pitches the nose down, opposing the disturbance.
+
+        ![The blue line between the CG and NP shows the lever arm of the extra lift.](annex:ASWKV:md:centered)
+
+        If the CG coincides with the NP, there is no lever arm and the aeroplane is neutrally stable. With the CG behind the NP, the extra lift pitches the nose further up and the aeroplane is therefore unstable.
       presets:
         - correctAnswers:
             - text: Centre of gravity is in front of the neutral point.
@@ -479,6 +547,54 @@
             - text: Centre of pressure is in front of the neutral point.
             - text: Centre of pressure is in front of the aerodynamic centre.
             - text: Aerodynamic centre is in front of the neutral point.
+    - type: simple
+      question: Which CG position with respect to the neutral point ensures static
+        longitudinal stability?
+      explanation: |-
+        Imagine a gust increases the angle of attack. The extra lift acts at the aeroplane’s neutral point (NP). With the **centre of gravity (CG) ahead of the NP**, the extra lift raises the tail and pitches the nose down, opposing the disturbance.
+
+        ![The blue line between the CG and NP shows the lever arm of the extra lift.](annex:ASWKV:md:centered)
+
+        If the CG coincides with the NP, there is no lever arm and the aeroplane is neutrally stable. With the CG behind the NP, the extra lift pitches the nose further up and the aeroplane is therefore unstable.
+      presets:
+        - correctAnswers:
+            - text: CG ahead of the neutral point.
+          wrongAnswers:
+            - text: CG and neutral point at the same position.
+            - text: CG behind the neutral point.
+            - text: CG can be ahead of or behind the neutral point as long as the forward or
+                aft CG limits are not exceeded.
+    - type: simple
+      question: "For a normal stable aeroplane, the centre of gravity is located:"
+      explanation: |-
+        Imagine a gust increases the angle of attack. The extra lift acts at the aeroplane’s neutral point (NP). With the **centre of gravity (CG) ahead of the NP**, the extra lift raises the tail and pitches the nose down, opposing the disturbance.
+
+        ![The blue line between the CG and NP shows the lever arm of the extra lift.](annex:ASWKV:md:centered)
+
+        If the CG coincides with the NP, there is no lever arm and the aeroplane is neutrally stable. With the CG behind the NP, the extra lift pitches the nose further up and the aeroplane is therefore unstable.
+      presets:
+        - correctAnswers:
+            - text: with a sufficient minimum margin ahead of the neutral point of the
+                aeroplane.
+          wrongAnswers:
+            - text: between the aft limit and the neutral point of the aeroplane.
+            - text: aft of the neutral point of the aeroplane.
+            - text: at the neutral point of the aeroplane.
+    - type: simple
+      question: "For a statically stable aeroplane, the relationship between the neutral point and centre of gravity (CG) is such that the neutral point is located:"
+      explanation: |-
+        Imagine a gust increases the angle of attack. The extra lift acts at the aeroplane’s neutral point (NP). With the **centre of gravity (CG) ahead of the NP**, the extra lift raises the tail and pitches the nose down, opposing the disturbance.
+
+        ![The blue line between the CG and NP shows the lever arm of the extra lift.](annex:ASWKV:md:centered)
+
+        If the CG coincides with the NP, there is no lever arm and the aeroplane is neutrally stable. With the CG behind the NP, the extra lift pitches the nose further up and the aeroplane is therefore unstable.
+      presets:
+        - correctAnswers:
+            - text: aft of the CG.
+          wrongAnswers:
+            - text: ahead of the CG.
+            - text: at the CG.
+            - text: anywhere, provided it is between the CG’s forward and aft limits.
 - id: QYBKU
   subjectId: "081"
   chapterId: "081.04"

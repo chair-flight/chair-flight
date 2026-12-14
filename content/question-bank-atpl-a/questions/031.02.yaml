@@ -3969,7 +3969,6 @@
     - AVEXAM-41033
     - AVEXAM-42025
     - AVEXAM-48023
-    - AVEXAM-49317
     - AVEXAM-70135
     - AVEXAM-71347
     - AVEXAM-78180
@@ -4539,35 +4538,199 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-313146
-    - BGS-310643
+    - ATPLQ-319932
+    - AVEXAM-49317
   annexes: []
   learningObjectiveIds:
     - 031.02.03.02.01
   templates:
     - type: simple
       question: |-
-        If you want to depart with Maximum allowable take off fuel, determine the amount of extra fuel can you refuel, given:   
-          
-        Dry operating mass: 45 000 kg   
-        Maximum structural take off mass: 143 000 kg   
-        Maximum performace limited take off mass: 140 000 kg   
-        Maximum zero fuel mass: 92 000 kg   
-        Maximum structural landing mass: 95 000 kg   
-        Trip fuel: 12 600 kg   
-        Taxi fuel: 120 kg   
-        Contingency fuel: 1 400 kg   
-        Alternate fuel: 3 100 kg   
-        Final reserve fuel: 3 000 kg   
-        Captain's fuel   
-        Traffic load: 16 000 kg
-      explanation: ""
+        If you want to depart with the maximum allowable take-off fuel, how much discretionary fuel can you uplift?
+
+        - Dry operating mass: {{dom}} kg
+        - Traffic load: {{load}} kg
+        - Maximum structural take-off mass: {{structural}} kg
+        - Performance-limited take-off mass: {{limit}} kg
+        - Maximum zero fuel mass: {{mzfm}} kg
+        - Maximum landing mass: {{mlm}} kg
+        - Trip fuel: {{trip}} kg
+        - Taxi fuel: {{taxi}} kg
+        - Contingency fuel: {{cont}} kg
+        - Alternate fuel: {{alternate}} kg
+        - Final reserve fuel: {{reserve}} kg
+        - Planned extra fuel: {{extra}} kg
+      explanation: |-
+        Each extra kilogram you load adds a kilogram at both take-off and landing. Compare the spare mass at each point and use the smaller margin.
+
+        Taxi fuel is burnt before take-off. By landing, you also expect to have burnt the trip fuel. The remaining fuel includes the contingency, alternate and final reserve fuel plus the extra fuel already planned.
+
+        The performance limit of {{limit}} kg is lower than the structural limit of {{structural}} kg, so it sets the take-off limit.
+
+        $$
+        \text{Zero fuel mass} &= {{dom}}\ \text{kg} + {{load}}\ \text{kg} = {{zfm}}\ \text{kg} \\
+        \text{Fuel at landing} &= {{cont}}\ \text{kg} + {{alternate}}\ \text{kg} + {{reserve}}\ \text{kg} + {{extra}}\ \text{kg} = {{remaining}}\ \text{kg} \\
+        \text{Landing mass} &= {{zfm}}\ \text{kg} + {{remaining}}\ \text{kg} = {{lm}}\ \text{kg} \\
+        \text{Take-off mass} &= {{lm}}\ \text{kg} + {{trip}}\ \text{kg} = {{tom}}\ \text{kg} \\
+        \text{Take-off margin} &= {{limit}}\ \text{kg} - {{tom}}\ \text{kg} = {{departure}}\ \text{kg} \\
+        \text{Landing margin} &= {{mlm}}\ \text{kg} - {{lm}}\ \text{kg} = \mathbf{ {{answer}}\ \text{kg} }
+        $$
+
+        **Landing mass limits the uplift.** With {{answer}} kg more fuel, you would land at exactly {{mlm}} kg.
+
+        ## Why the other answers are wrong
+
+        - **{{d1}} kg**: This uses only the take-off margin. You would exceed the landing limit.
+        - **{{d2}} kg**: This leaves room for all the fuel at landing, including the {{remaining}} kg already planned.
+        - **{{d3}} kg**: This leaves unused capacity at landing.
       presets:
-        - correctAnswers:
+        - variables:
+            dom: "45 000"
+            load: "16 000"
+            structural: "143 000"
+            limit: "140 000"
+            mzfm: "92 000"
+            mlm: "95 000"
+            trip: "26 000"
+            taxi: "1 200"
+            cont: "1 400"
+            alternate: "3 100"
+            reserve: "3 000"
+            extra: "3 300"
+            d1: "42 200"
+            d2: "34 000"
+            d3: "19 000"
+            zfm: "61 000"
+            remaining: "10 800"
+            lm: "71 800"
+            tom: "97 800"
+            departure: "42 200"
+            answer: "23 200"
+          correctAnswers:
             - text: 23 200 kg
           wrongAnswers:
             - text: 42 200 kg
             - text: 34 000 kg
             - text: 19 000 kg
+    - type: simple
+      question: |-
+        The following data are provided for a flight by a twin-engine jet aircraft. Determine the maximum possible extra fuel that can be uplifted for this flight.
+
+        - Dry operating mass: {{dom}} kg
+        - Traffic load: {{load}} kg
+        - Maximum allowable take-off mass: {{limit}} kg
+        - Maximum landing mass: {{mlm}} kg
+        - Trip fuel: {{trip}} kg
+        - Taxi fuel: {{taxi}} kg
+        - Contingency fuel: {{cont}} kg
+        - Alternate fuel: {{alternate}} kg
+        - Final reserve fuel: {{reserve}} kg
+      explanation: |-
+        Each extra kilogram you load adds a kilogram at both take-off and landing. Compare the spare mass at each point and use the smaller margin.
+
+        Taxi fuel is burnt before take-off. By landing, you also expect to have burnt the trip fuel. The remaining fuel includes the contingency, alternate and final reserve fuel.
+
+        $$
+        \text{Zero fuel mass} &= {{dom}}\ \text{kg} + {{load}}\ \text{kg} = {{zfm}}\ \text{kg} \\
+        \text{Fuel at landing} &= {{cont}}\ \text{kg} + {{alternate}}\ \text{kg} + {{reserve}}\ \text{kg} = {{remaining}}\ \text{kg} \\
+        \text{Landing mass} &= {{zfm}}\ \text{kg} + {{remaining}}\ \text{kg} = {{lm}}\ \text{kg} \\
+        \text{Take-off mass} &= {{lm}}\ \text{kg} + {{trip}}\ \text{kg} = {{tom}}\ \text{kg} \\
+        \text{Take-off margin} &= {{limit}}\ \text{kg} - {{tom}}\ \text{kg} = {{departure}}\ \text{kg} \\
+        \text{Landing margin} &= {{mlm}}\ \text{kg} - {{lm}}\ \text{kg} = {{landing}}\ \text{kg}
+        $$
+
+        The smaller margin is at **{{phase}}**, so you can uplift **{{answer}} kg** before reaching the mass limit of {{maximum}} kg.
+
+        ## Why the other answers are wrong
+
+        - **{{d1}} kg**: This is the planned take-off fuel.
+        - **{{d2}} kg**: This counts taxi fuel as still on board at take-off.
+        - **{{d3}} kg**: This is the larger margin. Using it would put you over the mass limit at {{phase}}.
+      presets:
+        - variables:
+            dom: "29 100"
+            load: "11 700"
+            limit: "56 300"
+            mlm: "51 300"
+            trip: "3 000"
+            taxi: "200"
+            cont: "215"
+            alternate: "1 300"
+            reserve: "1 250"
+            d1: "5 765"
+            d2: "7 535"
+            d3: "9 735"
+            zfm: "40 800"
+            remaining: "2 765"
+            lm: "43 565"
+            tom: "46 565"
+            departure: "9 735"
+            landing: "7 735"
+            phase: "landing"
+            maximum: "51 300"
+            answer: "7 735"
+          correctAnswers:
+            - text: 7 735 kg
+          wrongAnswers:
+            - text: 5 765 kg
+            - text: 7 535 kg
+            - text: 9 735 kg
+        - variables:
+            dom: "41 400"
+            load: "14 900"
+            limit: "69 800"
+            mlm: "64 500"
+            trip: "8 200"
+            taxi: "300"
+            cont: "410"
+            alternate: "1 540"
+            reserve: "1 350"
+            d1: "11 500"
+            d2: "1 700"
+            d3: "4 900"
+            zfm: "56 300"
+            remaining: "3 300"
+            lm: "59 600"
+            tom: "67 800"
+            departure: "2 000"
+            landing: "4 900"
+            phase: "take-off"
+            maximum: "69 800"
+            answer: "2 000"
+          correctAnswers:
+            - text: 2 000 kg
+          wrongAnswers:
+            - text: 11 500 kg
+            - text: 1 700 kg
+            - text: 4 900 kg
+        - variables:
+            dom: "32 600"
+            load: "10 600"
+            limit: "58 500"
+            mlm: "52 300"
+            trip: "4 400"
+            taxi: "250"
+            cont: "220"
+            alternate: "1 180"
+            reserve: "1 200"
+            d1: "7 000"
+            d2: "6 250"
+            d3: "8 300"
+            zfm: "43 200"
+            remaining: "2 600"
+            lm: "45 800"
+            tom: "50 200"
+            departure: "8 300"
+            landing: "6 500"
+            phase: "landing"
+            maximum: "52 300"
+            answer: "6 500"
+          correctAnswers:
+            - text: 6 500 kg
+          wrongAnswers:
+            - text: 7 000 kg
+            - text: 6 250 kg
+            - text: 8 300 kg
 - id: QKPWD
   subjectId: "031"
   chapterId: "031.02"
@@ -5561,7 +5724,6 @@
     - QZEEW
   externalQuestionIds:
     - ATPLQ-319658
-    - ATPLQ-319932
     - AVEXAM-38436
     - AVEXAM-49831
     - AVEXAM-58978
@@ -5665,37 +5827,6 @@
             - text: 21100 kg
             - text: 20800 kg
             - text: 21300 kg
-    - type: simple
-      question: |-
-        The following data for a flight of a twin engine jet aircraft are provided for the calculation:
-
-        Maximum landing mass = 51 300 kg 
-         
-        Maximum allowable take off mass = 56 300 kg 
-         
-        Dry operating mass = 29 100 kg 
-         
-        Load = 11 700 kg 
-         
-        Trip fuel = 3000 kg 
-         
-        Cont. fuel = 215 kg 
-         
-        Final reserve fuel = 1250 kg 
-         
-        Alternate fuel = 1300 kg 
-         
-        Taxi fuel = 200 kg
-
-        Determine the maximum possible extra fuel that can be uplifted for this flight.
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: 7735 kg.
-          wrongAnswers:
-            - text: 5765 kg.
-            - text: 7535 kg.
-            - text: 9735 kg.
 - id: QXBMA
   subjectId: "031"
   chapterId: "031.02"

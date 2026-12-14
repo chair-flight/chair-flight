@@ -76,6 +76,8 @@
   chapterId: "090.03"
   relatedQuestionIds: []
   externalQuestionIds:
+    - AIR-254458
+    - ATPLGS-128629
     - ATPLQ-915778
     - ATPLQ-919619
     - AVEXAM-65421
@@ -88,7 +90,16 @@
       question: |-
         The aerodrome weather report includes data on the cloud ceiling (e.g. BKN040).
         The reference for this vertical distance is…
-      explanation: ""
+      explanation: |-
+        ### Cloud base in a METAR
+
+        > The height of cloud base shall be reported **above aerodrome elevation**.
+
+        In **BKN040** and **SCT040**, the letters describe cloud cover (broken or scattered). The digits give the height in hundreds of feet, so **040** means 4 000 ft above the aerodrome in both cases.
+
+        If the aerodrome is 600 ft above mean sea level, the cloud base is 4 600 ft above mean sea level.
+
+        Source: Commission Implementing Regulation (EU) 2017/373, Annex V, MET.TR.210(e)(4)(i)
       presets:
         - correctAnswers:
             - text: Aerodrome Elevation
@@ -98,7 +109,16 @@
             - text: Mean Sea Level
     - type: simple
       question: In aerodrome meteorological reports, cloud base information (e.g. SCT040) is measured above…
-      explanation: ""
+      explanation: |-
+        ### Cloud base in a METAR
+
+        > The height of cloud base shall be reported **above aerodrome elevation**.
+
+        In **BKN040** and **SCT040**, the letters describe cloud cover (broken or scattered). The digits give the height in hundreds of feet, so **040** means 4 000 ft above the aerodrome in both cases.
+
+        If the aerodrome is 600 ft above mean sea level, the cloud base is 4 600 ft above mean sea level.
+
+        Source: Commission Implementing Regulation (EU) 2017/373, Annex V, MET.TR.210(e)(4)(i)
       presets:
         - correctAnswers:
             - text: aerodrome elevation.
