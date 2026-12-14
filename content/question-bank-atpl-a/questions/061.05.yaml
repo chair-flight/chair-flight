@@ -894,45 +894,112 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-615670
+    - ATPLQ-619392
+    - ATPLQ-619985
+    - AVEXAM-18157
     - BGS-610094
   annexes:
     - id: AVEOA
       annexId: table-standard-times-east
     - id: ACEWT
       annexId: table-standard-times-west
+    - id: AXINJ
+      annexId: table-standard-times-east
+      viewport: [20, 525, 570, 84]
+      annotations:
+        - { type: rect, x: 29, y: 554, width: 552, height: 26, radius: 4, stroke: "#0b6bcb", strokeWidth: 2, fill: "#0b6bcb16" }
+        - { type: text, x: 305, y: 567, text: "UTC +10", size: 17, anchor: middle, weight: bold, color: "#0b6bcb" }
+    - id: APAEK
+      annexId: table-standard-times-west
+      viewport: [20, 1504, 570, 84]
+      annotations:
+        - { type: rect, x: 29, y: 1533, width: 552, height: 26, radius: 4, stroke: "#0b6bcb", strokeWidth: 2, fill: "#0b6bcb16" }
+        - { type: text, x: 305, y: 1546, text: "UTC −10", size: 17, anchor: middle, weight: bold, color: "#0b6bcb" }
   learningObjectiveIds:
     - 061.05.02.01.01
   templates:
     - type: simple
       question: |-
-        Refer to figures. 
-         
-        If the Standard Time (ST) in Queensland, Australia, is 06:00, what is the Standard Time in Hawaii, USA?
+        If the Standard Time (ST) in Queensland, Australia, is {{queensland}}{{date}}, what is the Standard Time in Hawaii, USA?
 
-        ![](annex:AVEOA:sm) ![](annex:ACEWT:sm)
-      explanation: ""
+        ![](annex:AVEOA:sm:editable) ![](annex:ACEWT:sm:editable)
+      explanation: |-
+        **Queensland** is in List I, {{offset}} hours **ahead of UTC**. Subtract {{offset}} hours from Queensland time to find UTC.
+
+        ![](annex:AXINJ:lg:centered:expandable)
+
+        **Hawaii** is in List III, {{offset}} hours **behind UTC**. Subtract another {{offset}} hours from UTC to find Hawaii time.
+
+        ![](annex:APAEK:lg:centered:expandable)
+
+        $$
+        \text{ {{queensland}} } - {{offset}}\ \text{h} &= \text{ {{utc}} UTC, {{utcDay}} } \\
+        \text{ {{utc}} } - {{offset}}\ \text{h} &= \mathbf{\text{ {{hawaii}} ST, {{hawaiiDay}} }}
+        $$
+
+        Hawaii is **{{difference}} hours behind Queensland**. {{dateNote}}
+
+        ## Why the other answers are wrong
+
+        {{wrong-answers-table}}
       presets:
-        - correctAnswers:
+        - variables:
+            queensland: "06:00"
+            date: ""
+            offset: 10
+            difference: 20
+            utc: "20:00"
+            utcDay: previous day
+            hawaii: "10:00"
+            hawaiiDay: previous day
+            dateNote: You cross midnight going back to UTC, so it is already the previous day when you subtract the second offset.
+          correctAnswers:
             - text: 10:00 ST on the previous day
           wrongAnswers:
             - text: 06:00 ST on the same day
+              mistake: This treats the two offsets as if they cancelled out.
             - text: 02:00 ST on the previous day
+              mistake: This puts Hawaii 28 hours behind Queensland.
             - text: 12:00 ST on the same day
-    - type: simple
-      question: |-
-        (Refer to images) 
-
-        When it is 0600 Standard Time in Queensland (Australia) the Standard Time in Hawaii (USA) is:
-
-        ![](annex:AVEOA:sm) ![](annex:ACEWT:sm)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: "1000"
+              mistake: This puts Hawaii 6 hours ahead of Queensland.
+        - variables:
+            queensland: "12:00"
+            date: " on the 10th of July"
+            offset: 10
+            difference: 20
+            utc: "02:00"
+            utcDay: 10 July
+            hawaii: "16:00"
+            hawaiiDay: 9 July
+            dateNote: It is still 10 July in UTC. You cross midnight in the second step, taking you back to 9 July in Hawaii.
+          correctAnswers:
+            - text: 16:00 ST 09 July.
           wrongAnswers:
-            - text: "1200"
-            - text: "0200"
-            - text: "0600"
+            - text: 12:00 ST 10 July.
+              mistake: This is the time in Queensland.
+            - text: 02:00 ST 10 July.
+              mistake: This is the intermediate result in UTC.
+            - text: 10:00 ST 10 July.
+              mistake: The 10 in the Hawaii row is the number of hours to subtract from UTC.
+        - variables:
+            queensland: "22:30"
+            date: ""
+            offset: 10
+            difference: 20
+            utc: "12:30"
+            utcDay: same day
+            hawaii: "02:30"
+            hawaiiDay: same day
+            dateNote: Neither subtraction takes you past midnight, so the date stays the same.
+          correctAnswers:
+            - text: 02:30 ST on the same day
+          wrongAnswers:
+            - text: 02:30 ST on the previous day
+              mistake: This changes the date even though neither step crosses midnight.
+            - text: 12:30 ST on the same day
+              mistake: This is the intermediate result in UTC.
+            - text: 22:30 ST on the same day
+              mistake: This treats the two offsets as if they cancelled out.
 - id: QSPJS
   subjectId: "061"
   chapterId: "061.05"
