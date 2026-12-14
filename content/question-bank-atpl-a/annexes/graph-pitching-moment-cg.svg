@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="336" viewBox="0 0 740 336" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#1e2328" role="img" aria-labelledby="title desc">
+  <title id="title">Effect of CG position on line Y</title>
+  <desc id="desc">The blue curve is the wing line in the question. Moving the CG aft increases the distance from the wing aerodynamic centre and steepens the curve near trim. A forward shift reduces that distance and flattens the curve.</desc>
+  <defs>
+    <g id="cessna" fill="white" stroke="#1e2328" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M56 228Q49 119 60 124L66 226M56 250Q49 361 61 355L66 248" fill="#555e68"/>
+      <path d="M158 316L149 348H164L173 316M347 332L356 299H372L362 332" fill="#cddcec"/>
+      <path d="M68 224Q115 206 197 197Q225 164 254 151L268 138L400 134L448 158L468 163L518 184H551L760 151L784 146L810 136L902 18H985L933 211L872 228L501 285L259 321H145Q115 314 91 294L72 260L66 254Z"/>
+      <path d="M771 169L901 18H985L947 157L916 166L935 83L840 163Z" fill="#0b6bcb" stroke="none"/>
+      <path d="M785 183L903 24H977L925 56Z" fill="#cddcec" stroke="none"/>
+      <path d="M68 251Q337 248 570 222L932 177L926 203L519 265Q323 288 95 290Z" fill="#0b6bcb" stroke="none"/>
+      <path d="M92 272Q399 272 854 197" fill="none" stroke="white" stroke-width="6"/>
+      <path d="M68 224L18 243L66 254Z" fill="#0b6bcb"/>
+      <path d="M199 197Q228 163 259 151L267 160L258 213L219 207ZM292 170H365Q375 170 375 180V211H281L285 179Q286 170 292 170ZM391 171H425Q443 172 454 179L477 199L427 210H387V177Q387 171 391 171Z" fill="#354a5c"/>
+      <path d="M85 222L93 290M188 201V263L177 283V319M277 164H367Q379 164 379 177V282L371 291L264 300M357 225H368M544 190V275M798 202V236M872 197V228M937 22L871 184" fill="none" stroke-width="3.5"/>
+      <path d="M795 184H931Q878 196 836 200Q810 202 785 197Q777 194 795 184Z" fill="#cddcec"/>
+      <path d="M274 144L248 301L259 304L286 144Z" fill="#cddcec"/>
+      <path d="M224 138Q224 124 283 125L452 133L452 141L285 149Q236 150 224 138Z" fill="#0b6bcb"/>
+      <path d="M137 362Q135 390 158 390Q180 390 181 361M330 346Q329 379 355 379Q381 379 381 346Z" fill="#1e2328"/>
+      <path d="M111 359Q115 346 151 342Q179 340 213 351L215 361Q192 373 150 373Q120 373 111 364ZM297 342Q304 326 345 322Q389 317 423 331L424 342Q382 358 333 357Q306 357 297 347Z" fill="#cddcec"/>
+    </g>
+    <g id="cg" fill="currentColor">
+      <circle r="17" fill="white"/>
+      <circle r="14" fill="white" stroke="currentColor" stroke-width="3"/>
+      <path d="M0 0V-14A14 14 0 0 1 14 0ZM0 0V14A14 14 0 0 1-14 0Z"/>
+    </g>
+    <g id="wing">
+      <use href="#cessna" transform="translate(239 27) scale(-.23 .23)"/>
+      <path d="M176 59L193 25H205" stroke="#1e2328" stroke-width="1.7" fill="none"/>
+      <circle cx="176" cy="59" r="4.3" stroke="white" stroke-width="1.3"/>
+      <text x="209" y="32" font-weight="bold">AC</text>
+      <path d="M176 67V130" stroke="white" stroke-width="4"/>
+      <path d="M176 67V130" stroke="#555e68" stroke-dasharray="4 3" stroke-width="1.6"/>
+    </g>
+    <path id="line-y" d="M49 262C158 235 337 191 374 223" fill="none"/>
+  </defs>
+  <rect width="740" height="336" fill="white"/>
+  <path d="M9 168H246M257 10V326" stroke="#d0d7de" stroke-width="1.5"/>
+  <use href="#wing"/>
+  <g fill="#c41c1c">
+    <text x="14" y="26" font-weight="bold">Aft CG</text>
+    <use href="#cg" color="#c41c1c" transform="translate(134 82) scale(.57)"/>
+    <path d="M134 92V130" stroke="#555e68" stroke-dasharray="4 3" stroke-width="1.6"/>
+    <path d="M134 121v13m0-7h42m0-6v13" stroke="#c41c1c" stroke-width="3"/>
+    <text x="155" y="157" text-anchor="middle" font-weight="bold">Longer arm</text>
+  </g>
+  <g transform="translate(0 168)">
+    <use href="#wing"/>
+    <g fill="#1f7a1f">
+      <text x="14" y="26" font-weight="bold">Forward CG</text>
+      <use href="#cg" color="#1f7a1f" transform="translate(162 82) scale(.57)"/>
+      <path d="M162 92V130" stroke="white" stroke-width="4"/>
+      <path d="M162 92V130" stroke="#555e68" stroke-dasharray="4 3" stroke-width="1.6"/>
+      <path d="M162 121v13m0-7h14m0-6v13" stroke="#1f7a1f" stroke-width="3"/>
+      <text x="168" y="157" text-anchor="middle" font-weight="bold">Shorter arm</text>
+    </g>
+  </g>
+  <g transform="translate(258 -44)">
+    <path d="M49 101H472V251H49Z" fill="#f3f8fd"/>
+    <path d="M49 251H472V357H49Z" fill="#f7f9fa"/>
+    <path d="M49 103V354M10 251H469" fill="none" stroke="#555e68" stroke-width="1.8"/>
+    <path d="M49 95l-4 10h8ZM49 362l-4-10h8ZM477 251l-10-4v8Z" fill="#555e68"/>
+    <text x="8" y="112" font-size="22">C<tspan dy="6" font-size="15">m</tspan></text>
+    <text x="19" y="239">0</text>
+    <text x="434" y="315" font-size="22">C<tspan dy="6" font-size="15">L</tspan></text>
+    <text x="254" y="80" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b6bcb">Line Y · Wing</text>
+    <g stroke-width="3.5" stroke-linecap="round">
+      <use href="#line-y" transform="matrix(1 -.13 0 1 0 6.37)" stroke="#c41c1c"/>
+      <use href="#line-y" stroke="#0b6bcb"/>
+      <use href="#line-y" transform="matrix(1 .13 0 1 0 -6.37)" stroke="#1f7a1f"/>
+    </g>
+    <g font-weight="bold">
+      <text x="385" y="187" fill="#c41c1c">Aft</text>
+      <text x="385" y="230" fill="#0b6bcb">Original</text>
+      <text x="385" y="276" fill="#1f7a1f">Forward</text>
+    </g>
+  </g>
+</svg>

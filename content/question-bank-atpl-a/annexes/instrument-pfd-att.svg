@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="578" viewBox="0 0 580 578" role="img" aria-labelledby="title desc" xml:lang="en-GB">
+  <title id="title">Boeing 737-800 PFD in IRS attitude mode</title>
+  <desc id="desc">The attitude display shows wings level. An amber HDG flag replaces the heading scale until a magnetic heading is entered.</desc>
+  <style>
+    text{font:17px monospace;fill:#f2f2f2}
+    .amber{fill:#ffbf23}
+    .green{fill:#00c672}
+    .magenta{fill:#ff00a0}
+    .larger{font-size:23px}
+    .smaller{font-size:13px}
+    .line{fill:none;stroke:#eee;stroke-width:1.5}
+  </style>
+  <defs>
+    <g id="selected-altitude-bug" fill="none" stroke="#ff00a0" stroke-width="1.8">
+      <path d="M-6-24H28V24H-6V7L0 0l-6-7z"/>
+    </g>
+    <g id="selected-speed-bug" fill="none" stroke="#ff00a0" stroke-width="1.8">
+      <path d="M0 0l14-7h18V7H14z"/>
+    </g>
+    <g id="fixed-aircraft-symbol" fill="#080808" stroke="#eee" stroke-width="1.5">
+      <path d="M-108-4h64v25h-8V4h-56zM108-4H44v25h8V4h56z"/>
+      <rect x="-4" y="-4" width="8" height="8"/>
+    </g>
+    <g id="fixed-roll-pointer" fill="#eee">
+      <path d="M-9 0H9L0 11z"/>
+    </g>
+    <g id="bank-and-slip-skid-pointer" fill="none" stroke="#eee" stroke-width="1.5">
+      <path d="M0 0l-11 14h22z"/>
+      <rect x="-11" y="14" width="22" height="5"/>
+    </g>
+    <clipPath id="attitude"><rect x="137" y="146" width="274" height="304" rx="35"/></clipPath>
+    <pattern id="speed-limit" patternUnits="userSpaceOnUse" width="9" height="23">
+      <path d="M0 0h9v11H0z" fill="#ec292c"/>
+    </pattern>
+  </defs>
+  <g>
+    <rect x=".5" y=".5" width="579" height="577" rx="3" fill="#080808" stroke="#707070"/>
+    <g text-anchor="middle">
+      <rect x="137" y="24" width="274" height="36" fill="#414141"/>
+      <path class="line" d="M228 24v36m92-36v36"/>
+    </g>
+    <g aria-label="Airspeed">
+      <rect x="25" y="135" width="81" height="350" fill="#414141"/>
+      <rect x="106" y="135" width="9" height="63" fill="url(#speed-limit)"/>
+      <rect x="106" y="443" width="9" height="42" fill="url(#speed-limit)"/>
+      <path class="line" d="M89 149H106M97 176H106M89 203H106M97 230H106M89 257H106M97 284H106M89 311H106M97 338H106M89 365H106M97 392H106M89 419H106M97 446H106"/>
+      <text x="85" y="155" text-anchor="end">280</text><text x="85" y="209" text-anchor="end">260</text><text x="85" y="263" text-anchor="end">240</text><text x="85" y="317" text-anchor="end">220</text><text x="85" y="371" text-anchor="end">200</text><text x="85" y="425" text-anchor="end">180</text>
+      <text class="magenta larger" x="102" y="120" text-anchor="end">220</text>
+      <use href="#selected-speed-bug" transform="translate(107 311) scale(.88)"/>
+      <path d="M23 289h64v10l14 12-14 12v10H23z" fill="#080808" stroke="#eee" stroke-width="1.6"/>
+      <text class="larger" x="48" y="319">220</text>
+    </g>
+    <g clip-path="url(#attitude)" aria-label="Attitude">
+      <rect x="137" y="146" width="274" height="163" fill="#326398"/>
+      <rect x="137" y="309" width="274" height="142" fill="#755d40"/>
+      <path class="line" d="M137 309h274M141 203l14 10m21-36 11 13m20-27 7 13m20-20 4 11m15-15 3 10m36-10-3 10m19-6-4 11m31-4-7 13m38 1-11 13m46 13-14 10"/>
+      <use href="#fixed-roll-pointer" x="274" y="146"/>
+      <use href="#bank-and-slip-skid-pointer" x="274" y="162"/>
+      <path class="line" d="M231 215h86M253 237h42M231 259h86M253 281h42M253 325h42M231 347h86M253 369h42M231 391h86"/>
+      <text class="smaller" x="213" y="265">10</text><text class="smaller" x="320" y="265">10</text>
+      <text class="smaller" x="213" y="353">10</text><text class="smaller" x="320" y="353">10</text>
+      <use href="#fixed-aircraft-symbol" x="274" y="309"/>
+    </g>
+    <g aria-label="Altitude">
+      <rect x="433" y="135" width="83" height="350" fill="#414141"/>
+      <path class="line" d="M433 149h19M433 176h11M433 203h19M433 230h11M433 257h19M433 284h11M433 311h19M433 338h11M433 365h19M433 392h11M433 419h19M433 446h11"/>
+      <text x="506" y="155" text-anchor="end">5400</text><text x="506" y="209" text-anchor="end">5200</text><text x="506" y="263" text-anchor="end">5000</text><text x="506" y="371" text-anchor="end">4600</text><text x="506" y="425" text-anchor="end">4400</text>
+      <text class="magenta larger" x="511" y="120" text-anchor="end">5000</text>
+      <use href="#selected-altitude-bug" x="433" y="257"/>
+      <path d="M520 209h16l30 59v83l-30 61h-16z" fill="#414141"/>
+      <path class="line" d="M523 222h9m-9 28h13m-13 27h9m-9 34h24m-24 35h9m-9 27h13m-13 27h9M523 311h39"/>
+      <path d="M449 285h91v52h-91v-17l-13-9 13-9z" fill="#080808" stroke="#eee" stroke-width="1.6"/>
+      <text class="smaller" x="533" y="299" text-anchor="end">20</text>
+      <text class="larger" x="533" y="319" text-anchor="end">4800</text>
+      <text class="smaller" x="533" y="333" text-anchor="end">80</text>
+    </g>
+    <text class="green" x="436" y="506">1011<tspan class="smaller" dx="5">HPA</tspan></text>
+    <g aria-label="Heading unavailable">
+      <rect x="253" y="540" width="42" height="20" stroke="#ffbf23" stroke-width="1.6" fill="none"/>
+      <text class="amber" x="274" y="556" text-anchor="middle">HDG</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1073" font-family="Arial, sans-serif" font-size="18" fill="#111">
+  <defs>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M0 0h3v3H0zm3 3h3v3H3z"/>
+    </pattern>
+    <g id="valve">
+      <circle r="21"/>
+      <path d="M-5-20h10v40H-5z" fill="white"/>
+    </g>
+    <g id="rotor" stroke="#111" fill="none">
+      <circle r="32" fill="white" stroke-width="2"/>
+      <circle r="9" fill="#111"/>
+      <path id="blade" d="M0-9Q3-21-5-32"/>
+      <g id="blades">
+        <use xlink:href="#blade" transform="rotate(30)"/>
+        <use xlink:href="#blade" transform="rotate(60)"/>
+        <use xlink:href="#blade" transform="rotate(90)"/>
+        <use xlink:href="#blade" transform="rotate(120)"/>
+        <use xlink:href="#blade" transform="rotate(150)"/>
+      </g>
+      <use xlink:href="#blade" transform="rotate(180)"/>
+      <use xlink:href="#blades" transform="rotate(180)"/>
+    </g>
+    <path id="pipes" d="M75 90V669H230V348H75M230 426H757V662H695V580H757M230 503H658V617H695M757 662H892V498"/>
+    <path id="filter-loop" d="M230 554H158V626H230M230 554H369V626H230"/>
+    <path id="tip" d="M0 0l11-6V6Z"/>
+    <g id="link" fill="none" stroke="#111" stroke-width="1.4">
+      <path d="M0 0H55M78 0H120" stroke-dasharray="12 7"/>
+      <path d="M50 0H61v-12L78 11V0"/>
+      <use xlink:href="#tip" fill="#111"/>
+    </g>
+  </defs>
+  <rect width="1200" height="1073" fill="white"/>
+  <g fill="#efefef" stroke="#111" stroke-dasharray="6 5">
+    <rect x="14" y="291" width="322" height="430"/>
+    <rect x="618" y="529" width="337" height="304"/>
+  </g>
+  <g stroke="#111" fill="white" stroke-width="1.4">
+    <path d="M69 13H82V54H91L75 85L60 54H69Z"/>
+    <g fill="none" stroke="#333">
+      <use xlink:href="#pipes" stroke-width="15"/>
+      <use xlink:href="#filter-loop" stroke-width="11"/>
+      <use xlink:href="#pipes" stroke="white" stroke-width="12"/>
+      <use xlink:href="#filter-loop" stroke="white" stroke-width="8"/>
+    </g>
+    <path d="M68 90H82"/>
+    <path d="M68 177H32V237H93V177H82"/>
+    <rect x="113" y="332" width="66" height="38"/>
+    <path d="M113 352H121L131 334L140 368L150 334L159 368L169 334L174 350H179" fill="none" stroke-width="2"/>
+    <path d="M262 418V375H317V418M317 434V478H262V434"/>
+    <rect x="263" y="416" width="53" height="20" stroke="none"/>
+    <rect x="147" y="569" width="23" height="42"/>
+    <path d="M158 569v4l-10 3 21 6-21 6 21 6-21 6 10 5v6" fill="none"/>
+    <rect x="214" y="567" width="32" height="45" fill="url(#mesh)"/>
+    <rect x="353" y="575" width="31" height="30"/>
+    <rect x="679" y="592" width="32" height="51"/>
+    <path d="M755 618l16-10v6h14v8h-14v6z"/>
+    <rect x="848" y="708" width="24" height="50"/>
+    <rect x="866" y="688" width="90" height="90"/>
+  </g>
+  <use xlink:href="#valve" x="75" y="136"/>
+  <use xlink:href="#rotor" x="75" y="451"/>
+  <use xlink:href="#rotor" transform="translate(289 401) scale(.61)"/>
+  <use xlink:href="#rotor" transform="translate(289 451) scale(.61)"/>
+  <use xlink:href="#valve" x="892" y="578"/>
+  <g stroke="#111" fill="white" stroke-width="1.5">
+    <rect x="867" y="447" width="51" height="51"/>
+    <rect class="metered-fuel" x="887" y="416" width="10" height="31"/>
+    <path d="M737 375h40v-10l32 15-32 16v-10h-40z"/>
+    <rect x="817" y="375" width="150" height="11"/>
+    <rect x="860" y="350" width="66" height="66"/>
+    <rect x="867" y="357" width="52" height="52" fill="url(#mesh)" stroke="none"/>
+    <path class="metered-fuel" d="M887 408v-27h-6l11-22 11 22h-6v27z" stroke="white" stroke-width="1"/>
+    <rect class="metered-fuel" x="887" y="315" width="10" height="35"/>
+    <rect x="867" y="264" width="51" height="51"/>
+    <path d="M884 264V211H872L892 171L912 211H900V264Z"/>
+    <path d="M887 264V166H879L892 140L905 166H897V264Z"/>
+  </g>
+  <g stroke="#111" stroke-width="1.3" stroke-dasharray="11 10" fill="none">
+    <path d="M925 581H1186V995M1134 875L1165 854V760H970M1124 700H999M1124 728H1021M1124 802H990M930 802H641V719M848 738H676V719M799 710V722H820V618H792"/>
+  </g>
+  <path d="M956 696h10v-6h21v21h-21v-7h-10zM956 724h53v8h-53zM932 798h46v8h-46z"/>
+  <g>
+    <circle cx="965" cy="728" r="11"/><circle cx="977" cy="728" r="11"/>
+    <circle cx="935" cy="802" r="11"/><circle cx="947" cy="802" r="11"/>
+    <use xlink:href="#tip" x="915" y="581"/>
+    <use xlink:href="#tip" x="992" y="700"/>
+    <use xlink:href="#tip" x="1016" y="728"/>
+    <use xlink:href="#tip" x="964" y="760"/>
+    <use xlink:href="#tip" x="984" y="802"/>
+    <use xlink:href="#tip" x="786" y="618"/>
+    <use xlink:href="#tip" transform="translate(641 714) rotate(90)"/>
+    <use xlink:href="#tip" transform="translate(676 714) rotate(90)"/>
+    <path d="M795 503L782 607M668 694h24" stroke="#111" stroke-width="1.4"/>
+    <use xlink:href="#tip" transform="translate(782 614) rotate(-83)"/>
+  </g>
+  <use xlink:href="#link" transform="translate(94 206)"/>
+  <use xlink:href="#link" transform="translate(386 591)"/>
+  <use xlink:href="#link" transform="translate(675 639) rotate(171)"/>
+  <use xlink:href="#link" transform="translate(920 469)"/>
+  <g stroke="#111" stroke-width="2.5" fill="white">
+    <circle cx="236" cy="206" r="22"/>
+    <circle cx="528" cy="591" r="22"/>
+    <circle cx="533" cy="662" r="22"/>
+    <circle cx="1062" cy="469" r="22"/>
+  </g>
+  <g text-anchor="middle" font-size="28" font-weight="bold">
+    <text x="236" y="216">1</text>
+    <text x="528" y="601">2</text>
+    <text x="533" y="672">3</text>
+    <text x="1062" y="479">4</text>
+  </g>
+  <text x="93" y="38">LP FUEL</text>
+  <text x="108" y="146">LP VALVE</text>
+  <text x="124" y="284" font-weight="bold">HP PUMP</text>
+  <text x="251" y="599">FILTER</text>
+  <text x="702" y="864" font-weight="bold">FUEL CONTROL UNIT</text>
+  <text x="702" y="703">= SIGNAL</text>
+  <text x="638" y="703">q =</text>
+  <text x="788" y="703">qs</text>
+  <text x="1130" y="706">N2</text>
+  <text x="1130" y="735">T2</text>
+  <text x="1130" y="809">P4</text>
+  <text x="913" y="166">SECONDARY</text>
+  <text x="911" y="248">PRIMARY</text>
+  <text x="744" y="370">OIL</text>
+  <g text-anchor="middle">
+    <text x="892" y="127">TO NOZZLES</text>
+    <text x="148" y="395">PRESSURE<tspan x="148" dy="20">RELIEF</tspan><tspan x="148" dy="20">VALVE</tspan></text>
+    <text x="125" y="483">1st<tspan x="125" dy="20">STAGE</tspan></text>
+    <text x="289" y="344">2nd<tspan x="289" dy="20">STAGE</tspan></text>
+    <text transform="translate(120 590) rotate(-90)">BYPASS<tspan x="0" dy="20">VALVE</tspan></text>
+    <text x="680" y="689">qs<tspan x="680" dy="22">q</tspan></text>
+    <text x="857" y="731">+<tspan x="857" dy="19">−</tspan></text>
+    <text x="911" y="731">METER<tspan x="911" dy="20">VALVE</tspan></text>
+    <text x="832" y="558">HP<tspan x="832" dy="20">VALVE</tspan></text>
+    <text x="814" y="459">FUEL<tspan x="814" dy="20">METERING</tspan><tspan x="814" dy="20">VALVE</tspan></text>
+    <text x="1016" y="350">OIL TO FUEL<tspan x="1016" dy="20">HEAT EXCHANGER</tspan></text>
+    <text x="785" y="286">DISTRIBUTOR<tspan x="785" dy="20">&amp; DUMP VALVE</tspan></text>
+  </g>
+  <g id="throttle-quadrant" transform="translate(998 949)" fill="white" stroke="#111" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 0l56-36c32-25 77-7 104 64q16-3 19 14l-56 36-111-23Z" fill="#f3f4f5"/>
+    <path d="M0 0C32-25 77-7 104 64Q120 61 123 78L12 55Z"/>
+    <path d="M104 64l56-36M83 22l56-36" fill="none"/>
+    <path id="track" d="M38-19C69-16 95 16 111 52" fill="none" stroke="#444" stroke-width="4"/>
+    <use xlink:href="#track" transform="translate(28 -18)"/>
+    <path d="M112 63l53-34" stroke-width="1"/>
+    <defs>
+      <g id="grip">
+        <path d="M-5-7l13-8a8.6 8.6 0 0 1 10 14L5 7Z" fill="#e1e4e6"/>
+        <circle r="8.6"/>
+      </g>
+      <g id="throttle">
+        <path d="M62 4l5-3 14-50-6 3Z" fill="#c6cbcf"/>
+        <path d="M51-5Q64-23 67-48L76-46Q69-17 62 4Z"/>
+        <path d="M36-61l8-5 53 13-8 5Z"/>
+        <path d="M36-61l53 13v8L36-53Z" fill="#e1e4e6"/>
+        <use xlink:href="#grip" x="33" y="-58"/>
+        <use xlink:href="#grip" x="88" y="-44"/>
+      </g>
+      <g id="lower-lever">
+        <path d="M104 64l6-4 23 5-6 4Z"/>
+        <path d="M104 64l23 5v5l-23-5Z" fill="#d4d8db"/>
+        <use xlink:href="#grip" transform="translate(128 72) scale(.8)"/>
+      </g>
+    </defs>
+    <use xlink:href="#throttle" transform="translate(36 -23)"/>
+    <use xlink:href="#throttle" transform="translate(8 -5)"/>
+    <use xlink:href="#lower-lever" transform="translate(36 -23)"/>
+    <use xlink:href="#lower-lever" transform="translate(8 -5)"/>
+  </g>
+</svg>

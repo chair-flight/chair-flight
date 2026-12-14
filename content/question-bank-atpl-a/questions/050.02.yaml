@@ -2070,17 +2070,38 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Which of these figures correctly represents a jet stream in the {{hemisphere}} Hemisphere?
 
-        Which of these figures correctly represents a jet stream in the Northern Hemisphere?
+        ![](annex:AFPMW:lg)
+      explanation: |-
+        Read the curved line **towards the black dot**. The question assumes a typical mid-latitude jet flowing from west to east. That leaves **Figures 1 and 2**.
 
-        ![](annex:AFPMW:md)
-      explanation: ""
+        The **boxed numbers** give the height of the tropopause. **F350** on the line gives the flight level of the jet core.
+
+        The tropopause is lower over colder air. Looking downstream, the colder air is on your **left in the Northern Hemisphere** and on your **right in the Southern Hemisphere**.
+
+        In the **{{hemisphere}} Hemisphere**, look for **FL300 on the {{coldSide}}** and **FL370 on the {{warmSide}}**. This matches **Figure {{figure}}**.
       presets:
-        - correctAnswers:
+        - variables:
+            hemisphere: Northern
+            coldSide: left
+            warmSide: right
+            figure: "1"
+          correctAnswers:
             - text: "1"
           wrongAnswers:
             - text: "2"
+            - text: "3"
+            - text: "4"
+        - variables:
+            hemisphere: Southern
+            coldSide: right
+            warmSide: left
+            figure: "2"
+          correctAnswers:
+            - text: "2"
+          wrongAnswers:
+            - text: "1"
             - text: "3"
             - text: "4"
 - id: QCSID
@@ -2120,6 +2141,37 @@
   annexes:
     - id: AQHXD
       annexId: chart-weather-significant-3
+    - id: AVDQS
+      annexId: chart-weather-significant-3
+      viewport: [3, 138, 627, 573]
+      annotations:
+        - type: path
+          points: [[150, 357], [157, 371], [166, 385], [176, 395], [184, 402], [193, 408], [207, 415], [218, 418], [235, 421], [248, 424], [267, 430]]
+          color: "#ffb00070"
+          width: 7
+        - type: line
+          from: [151, 479]
+          to: [182, 448]
+          color: "#0059bc"
+          width: 1.8
+        - type: line
+          from: [214, 416]
+          to: [309, 321]
+          color: "#0059bc"
+          width: 1.8
+        - type: path
+          points: [[197.7, 383.5], [202.2, 388.7], [206.7, 393.9], [211.4, 399], [216.2, 404], [221, 408.9], [225.9, 413.7], [230.9, 418.5], [236, 423.1], [241.2, 427.7], [246.4, 432.2]]
+          color: "#cd1646"
+          width: 1.8
+        - { type: circle, x: 221, y: 408.9, r: 3.2, fill: "#111827", stroke: "#ffffff", width: 1 }
+        - { type: rect, x: 124, y: 472, width: 41, height: 14, radius: 2, fill: "#ffffff" }
+        - { type: text, x: 144, y: 479, text: "090°W", size: 10, anchor: middle, weight: bold, color: "#0059bc" }
+        - { type: rect, x: 168, y: 363, width: 34, height: 14, radius: 2, fill: "#ffffff" }
+        - { type: text, x: 185, y: 370, text: "43°N", size: 10, anchor: middle, weight: bold, color: "#cd1646" }
+        - type: path
+          points: [[174, 403], [226, 424], [213, 455], [161, 434], [174, 403]]
+          color: "#d07500"
+          width: 1.7
   learningObjectiveIds:
     - 050.02.07.01.03
     - 050.10.02.01.01
@@ -2130,8 +2182,19 @@
 
         What is the extent of the vertical development of the jet stream located at 43°N, 090°W?
 
-        ![](annex:AQHXD:md)
-      explanation: ""
+        ![](annex:AQHXD:sm:editable)
+      explanation: &qgjvgExplanation |-
+        Follow the **090°W meridian** (blue) towards the pole. Estimate 43°N about three tenths of the way from 40°N to 50°N. The red arc follows the **43°N parallel** over 10° of longitude. The black dot marks their intersection.
+
+        ![](annex:AVDQS:lg:expandable)
+
+        The jet axis highlighted in amber passes just south of the point. **FL340** is the level of maximum wind. The figures **140/530** below it give the lower and upper limits of the layer where the wind speed is at least 80 kt.
+
+        Subtract the lower limit from the upper limit to find the vertical extent.
+
+        **53 000 ft − 14 000 ft = 39 000 ft.**
+
+        Source: WAFC SIGWX Interpretation Guide, version 2.01, 3.5.7.
       presets:
         - correctAnswers:
             - text: 39 000 ft
@@ -2149,8 +2212,8 @@
       question: |-
         (See Image) The extent of the vertical development of the jet stream located at 43°N, 090°W is...
 
-        ![](annex:AQHXD:md)
-      explanation: ""
+        ![](annex:AQHXD:sm:editable)
+      explanation: *qgjvgExplanation
       presets:
         - correctAnswers:
             - text: 39000 ft.
@@ -2191,9 +2254,17 @@
   subjectId: "050"
   chapterId: "050.02"
   relatedQuestionIds:
-    - QGTKZ
+    - QKJVN
   externalQuestionIds:
     - ATPLQ-502773
+    - ATPLQ-501017
+    - ATPLQ-503745
+    - BGS-500310
+    - BGS-500303
+    - BGS-500302
+    - AVEXAM-24742
+    - AVEXAM-7150
+    - AVEXAM-90564
   annexes:
     - id: AZXVU
       annexId: diagram-weather-globe-arrows
@@ -2204,51 +2275,36 @@
       question: |-
         Refer to figure.
 
-        What name is given to the jet stream lying across India (A)?
+        What name is given to the jet stream lying {{location}} ({{label}})?
 
         ![](annex:AZXVU:md)
-      explanation: ""
+      explanation: |-
+        - **A — Tropical easterly jet.** The arrow points west across India. This seasonal jet develops during the summer monsoon.
+        - **B — Subtropical jet.** This is the more southerly of the two eastward jets marked on the map. It crosses North Africa near the northern edge of the Hadley cell.
+        - **C — Polar front jet.** The eastward jet over Scandinavia follows the boundary between cold polar air and warmer air to the south.
       presets:
-        - correctAnswers:
+        - variables:
+            location: across India
+            label: A
+          correctAnswers:
             - text: Tropical jet stream.
           wrongAnswers:
             - text: Polar front jet stream.
             - text: Arctic jet stream.
             - text: Subtropical jet stream.
-- id: QGTKZ
-  subjectId: "050"
-  chapterId: "050.02"
-  relatedQuestionIds:
-    - QCEHV
-    - QKJVN
-  externalQuestionIds:
-    - ATPLQ-503745
-    - AVEXAM-24742
-    - AVEXAM-7150
-    - AVEXAM-90564
-    - AVEXAM-9903
-    - BGS-500299
-    - BGS-500302
-    - BGS-500303
-    - BGS-500308
-    - BGS-500310
-    - BGS-501284
-  annexes:
-    - id: AUZSL
-      annexId: diagram-weather-globe-arrows
-  learningObjectiveIds:
-    - 050.02.07.02.01
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        What name is given to the jet stream lying over Scandinavia (C)?
-
-        ![](annex:AUZSL:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
+        - variables:
+            location: over North Africa
+            label: B
+          correctAnswers:
+            - text: Subtropical jet stream.
+          wrongAnswers:
+            - text: Polar front jet stream.
+            - text: Equatorial jet stream.
+            - text: Arctic jet stream.
+        - variables:
+            location: over Scandinavia
+            label: C
+          correctAnswers:
             - text: Polar front jet stream.
           wrongAnswers:
             - text: Low level jet stream.
@@ -2258,12 +2314,15 @@
   subjectId: "050"
   chapterId: "050.02"
   relatedQuestionIds:
-    - QGTKZ
+    - QCEHV
   externalQuestionIds:
     - ATPLQ-504717
     - AVEXAM-18708
     - AVEXAM-66426
+    - AVEXAM-9903
+    - BGS-500299
     - BGS-500306
+    - BGS-500308
   annexes: []
   learningObjectiveIds:
     - 050.02.07.02.01
@@ -2351,6 +2410,7 @@
     - AVEXAM-41593
     - AVEXAM-69611
     - BGS-500325
+    - BGS-501284
   annexes: []
   learningObjectiveIds:
     - 050.02.07.03.01

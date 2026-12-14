@@ -619,6 +619,12 @@
   annexes:
     - id: ADWAU
       annexId: graph-pitching-moment-1
+    - id: AUMVS
+      annexId: graph-pitching-moment-trim
+    - id: AFBPL
+      annexId: diagram-pitching-moments
+    - id: AACUE
+      annexId: graph-pitching-moment-cg
   learningObjectiveIds:
     - 081.04.03.07.01
   templates:
@@ -630,7 +636,44 @@
         The slope will increase as the CG moves (2) \_\_\_\_\_.
 
         ![](annex:ADWAU:md)
-      explanation: ""
+      explanation: |-
+        ### Understanding the graph
+
+        A **pitching moment** tends to turn the aircraft about its centre of gravity (CG).
+
+        - **C_m_ (pitching moment coefficient)** is on the vertical axis. Above zero means nose-up. Below zero means nose-down.
+        - **C_L_ (lift coefficient)** is on the horizontal axis. Before the stall, a higher angle of attack moves you to the right.
+
+        Find where the dashed **aeroplane line** crosses the horizontal axis. Here C_m_ = 0 and the pitching moments balance. This is **trim**.
+
+        ![Pitch response on either side of trim.](annex:AUMVS:lg:centered)
+
+        - **At A**, the angle of attack is below the trimmed value. The nose tends to rise.
+        - **At B**, the angle of attack is above the trimmed value. The nose tends to fall.
+
+        In both cases, the moment tends to restore the original angle of attack. This **negative slope** through trim shows **positive static stability**.
+
+        ### Understanding the wing and tail lines
+
+        Suppose a gust increases the angle of attack. Read each curve from left to right near trim.
+
+        ![Wing (Y) and tailplane (Z) contributions.](annex:AFBPL:lg:centered)
+
+        - **Z falls steeply.** The gust tends to raise the **tailplane**, pitching the nose down. This is the **stabilising** contribution.
+        - **Y rises.** The **wing** adds a nose-up moment, reinforcing the disturbance. Its contribution here is **destabilising**.
+
+        The tailplane has the stronger effect, so the aeroplane line slopes downwards.
+
+        ### Understanding the effect of moving the CG
+
+        Treat the extra lift from the gust as acting at the wing’s **aerodynamic centre (AC)**. Here the AC lies ahead of the CG. The distance between them is the **lever arm**.
+
+        ![Effect of CG position on line Y.](annex:AACUE:lg:centered)
+
+        - Move the CG **aft** and the arm gets longer. The same extra lift produces a larger nose-up moment. **Line Y gets steeper**.
+        - Move the CG **forward** and the arm gets shorter. Line Y flattens and stability increases.
+
+        **Line Y** represents the wing. Its slope increases as the CG moves **aft**.
       presets:
         - correctAnswers:
             - text: (1) Y; (2) AFT.
@@ -645,15 +688,56 @@
         The line representing the effect of the tail on the longitudinal static stability of an aeroplane is line (1) \_\_\_\_\_, and it has a (2) \_\_\_\_\_ contribution.
 
         ![](annex:ADWAU:md)
-      explanation: ""
+      explanation: |-
+        ### Understanding the graph
+
+        A **pitching moment** tends to turn the aircraft about its centre of gravity (CG).
+
+        - **C_m_ (pitching moment coefficient)** is on the vertical axis. Above zero means nose-up. Below zero means nose-down.
+        - **C_L_ (lift coefficient)** is on the horizontal axis. Before the stall, a higher angle of attack moves you to the right.
+
+        Find where the dashed **aeroplane line** crosses the horizontal axis. Here C_m_ = 0 and the pitching moments balance. This is **trim**.
+
+        ![Pitch response on either side of trim.](annex:AUMVS:lg:centered)
+
+        - **At A**, the angle of attack is below the trimmed value. The nose tends to rise.
+        - **At B**, the angle of attack is above the trimmed value. The nose tends to fall.
+
+        In both cases, the moment tends to restore the original angle of attack. This **negative slope** through trim shows **positive static stability**.
+
+        ### Understanding the wing and tail lines
+
+        Suppose a gust increases the angle of attack. Read each curve from left to right near trim.
+
+        ![Wing (Y) and tailplane (Z) contributions.](annex:AFBPL:lg:centered)
+
+        - **Z falls steeply.** The gust tends to raise the **tailplane**, pitching the nose down. This is the **stabilising** contribution.
+        - **Y rises.** The **wing** adds a nose-up moment, reinforcing the disturbance. Its contribution here is **destabilising**.
+
+        The tailplane has the stronger effect, so the aeroplane line slopes downwards.
+
+        ### Understanding the effect of moving the CG
+
+        Treat the extra lift from the gust as acting at the wing’s **aerodynamic centre (AC)**. Here the AC lies ahead of the CG. The distance between them is the **lever arm**.
+
+        ![Effect of CG position on line Y.](annex:AACUE:lg:centered)
+
+        - Move the CG **aft** and the arm gets longer. The same extra lift produces a larger nose-up moment. **Line Y gets steeper**.
+        - Move the CG **forward** and the arm gets shorter. Line Y flattens and stability increases.
+
+        **Line Z** represents the tailplane. {{conclusion}}
       presets:
-        - correctAnswers:
+        - variables:
+            conclusion: Its contribution is **stabilising**.
+          correctAnswers:
             - text: (1) Z; (2) stabilising
           wrongAnswers:
             - text: (1) Y; (2) stabilising
             - text: (1) Y; (2) destabilising
             - text: (1) Z; (2) destabilising
-        - correctAnswers:
+        - variables:
+            conclusion: It increases stability, just like moving the CG **forward**.
+          correctAnswers:
             - text: (1) Z; (2) forward
           wrongAnswers:
             - text: (1) Z; (2) aft

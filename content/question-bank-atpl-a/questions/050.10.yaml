@@ -936,12 +936,13 @@
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         Which of the following weather phenomena do the clouds over Scandinavia indicate?
 
-        ![](annex:ASCVO:md)
-      explanation: ""
+        ![](annex:ASCVO:md:expandable)
+      explanation: |-
+        Follow the cloud band from Göteborg past Örebro towards Sundsvall. To the west, much of southern Norway is clear.
+
+        At a warm front, warm air rises gradually and often forms a broad sheet of cloud. Here, the long, narrow band is more typical of a **cold front**. Advancing cold air lifts the warmer air more abruptly, concentrating the cloud along the front.
       presets:
         - correctAnswers:
             - text: A cold front.
@@ -1509,6 +1510,9 @@
   externalQuestionIds:
     - ATPLQ-509962
     - BGS-501848
+    - ATPLQ-509932
+    - BGS-502523
+    - ATPLQ-503073
   annexes:
     - id: AYZOF
       annexId: chart-weather-low-level-forecast
@@ -1516,7 +1520,79 @@
         - { type: line, from: [188, 747], to: [545, 659], width: 5, color: "#000000" }
         - { type: text, x: 167, y: 766, text: "B", size: 23, anchor: middle, weight: bold, color: "#000000" }
         - { type: text, x: 562, y: 635, text: "H", size: 23, anchor: middle, weight: bold, color: "#000000" }
+    - id: AXWJM
+      annexId: chart-weather-low-level-forecast
+      viewport: [70, 548, 596, 247]
+      annotations:
+        - { type: line, from: [545, 659], to: [188, 747], width: 10, color: "#f7f9fa" }
+        - { type: line, from: [545, 659], to: [385, 698], width: 6, color: "#0b6bcb" }
+        - { type: line, from: [385, 698], to: [188, 747], width: 6, color: "#9a5b13" }
+        - { type: path, points: [[438, 677], [425, 689], [442, 693]], color: "#0b6bcb", width: 5 }
+        - { type: path, points: [[300, 710], [287, 723], [304, 727]], color: "#9a5b13", width: 5 }
+        - { type: circle, x: 545, y: 659, r: 6, stroke: "#f7f9fa", width: 2, fill: "#0b6bcb" }
+        - { type: circle, x: 188, y: 747, r: 6, stroke: "#f7f9fa", width: 2, fill: "#9a5b13" }
+        - { type: text, x: 551, y: 633, text: Hahn, size: 19, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 162, y: 771, text: Brest, size: 19, anchor: middle, weight: bold, color: "#9a5b13" }
+        - { type: circle, x: 302, y: 742, r: 14, stroke: "#9a5b13", width: 2, fill: "#f7f9fa" }
+        - { type: text, x: 302, y: 742, text: "B", size: 18, anchor: middle, weight: bold, color: "#9a5b13" }
+        - { type: circle, x: 165, y: 722, r: 14, stroke: "#9a5b13", width: 2, fill: "#f7f9fa" }
+        - { type: text, x: 165, y: 722, text: "A", size: 18, anchor: middle, weight: bold, color: "#9a5b13" }
+        - { type: rect, x: 558, y: 651, width: 78, height: 78, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+    - id: AKZTW
+      annexId: chart-weather-low-level-forecast
+      viewport: [742, 160, 1082, 837]
+      annotations:
+        - { type: rect, x: 754, y: 881, width: 80, height: 81, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 1257, y: 877, width: 398, height: 56, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 1689, y: 904, width: 117, height: 30, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 754, y: 425, width: 80, height: 80, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1257, y: 497, width: 333, height: 55, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1689, y: 422, width: 100, height: 30, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 754, y: 224, width: 80, height: 80, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1257, y: 218, width: 329, height: 56, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1689, y: 220, width: 85, height: 56, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+    - id: ACTWN
+      annexId: chart-weather-low-level-forecast
+      annotations:
+        - { type: line, from: [348, 687], to: [479, 615], width: 5, color: "#db1000" }
+        - { type: text, x: 499, y: 598, text: "B", size: 41, anchor: middle, weight: bold, color: "#db1000" }
+        - { type: text, x: 329, y: 690, text: "D", size: 41, anchor: middle, weight: bold, color: "#db1000" }
+    - id: AWRXQ
+      annexId: chart-weather-low-level-forecast
+      viewport: [246, 478, 408, 275]
+      annotations:
+        - { type: line, from: [479, 615], to: [348, 687], width: 9, color: "#f7f9fa" }
+        - { type: line, from: [479, 615], to: [383, 668], width: 5, color: "#0b6bcb" }
+        - { type: line, from: [383, 668], to: [348, 687], width: 5, color: "#9a5b13" }
+        - { type: path, points: [[460, 616], [452, 630], [468, 631]], color: "#0b6bcb", width: 4 }
+        - { type: circle, x: 479, y: 615, r: 5, stroke: "#f7f9fa", width: 2, fill: "#0b6bcb" }
+        - { type: circle, x: 348, y: 687, r: 5, stroke: "#f7f9fa", width: 2, fill: "#9a5b13" }
+        - { type: text, x: 527, y: 600, text: Brussels, size: 17, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: rect, x: 282, y: 697, width: 100, height: 27, radius: 5, fill: "#f7f9fa" }
+        - { type: text, x: 332, y: 711, text: Deauville, size: 17, anchor: middle, weight: bold, color: "#9a5b13" }
+        - { type: circle, x: 310, y: 591, r: 14, stroke: "#9a5b13", width: 2, fill: "#f7f9fa" }
+        - { type: text, x: 310, y: 591, text: "B", size: 18, anchor: middle, weight: bold, color: "#9a5b13" }
+        - { type: rect, x: 558, y: 651, width: 78, height: 78, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+    - id: AKZXG
+      annexId: chart-weather-low-level-forecast
+      viewport: [742, 412, 1082, 585]
+      annotations:
+        - { type: rect, x: 754, y: 881, width: 80, height: 81, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 1257, y: 877, width: 398, height: 56, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 1689, y: 904, width: 117, height: 30, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 754, y: 425, width: 80, height: 80, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1257, y: 497, width: 333, height: 55, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1689, y: 422, width: 100, height: 30, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+    - id: AVQZG
+      annexId: chart-weather-low-level-forecast
+      viewport: [742, 412, 1082, 585]
+      annotations:
+        - { type: rect, x: 754, y: 881, width: 80, height: 81, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 1257, y: 933, width: 336, height: 52, radius: 5, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb16" }
+        - { type: rect, x: 754, y: 425, width: 80, height: 80, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
+        - { type: rect, x: 1257, y: 551, width: 418, height: 54, radius: 5, stroke: "#9a5b13", strokeWidth: 3, fill: "#9a5b1316" }
   learningObjectiveIds:
+    - 050.09.01.03.05
     - 050.10.02.01.02
   templates:
     - type: simple
@@ -1528,7 +1604,20 @@
         What hazards could be expected along the route?
 
         ![](annex:AYZOF:md)
-      explanation: ""
+      explanation: |-
+        Read the chart from right to left, **Hahn to Brest**. You start in area **D**, cross the fronts in **B** and reach Brest just inside **A**.
+
+        ![](annex:AXWJM:lg:centered)
+
+        The chart gives heights in hundreds of feet, so **3 000 ft is 030**. The symbol shaped like a peak means moderate turbulence. The curved symbol with two vertical strokes means moderate icing.
+
+        - **D — Hahn.** **020–040/050** means cloud bases between 2 000 and 4 000 ft with tops at 5 000 ft. You may encounter moderate turbulence in cloud. The **E** beside the icing symbol limits it to the east of D. Your route is in the west.
+        - **B — Frontal crossing.** Cloud bases fall to 1 500–3 000 ft. The cloud layer is marked for moderate turbulence and moderate icing. The freezing level is 4 000–6 000 ft.
+        - **A — Brest.** The same two symbols appear here. The freezing level falls to 3 000 ft in the west of A and is 4 000 ft in the east.
+
+        ![](annex:AKZTW:lg:centered:expandable)
+
+        The cloud symbols give the expected answer of **moderate turbulence throughout, with moderate icing in the second half**. The icing forecast applies to the cloud layer. At 3 000 ft you are below the freezing level in B and eastern A, so icing at your altitude is less likely than the answer suggests.
       presets:
         - correctAnswers:
             - text: Moderate turbulence throughout the route, with moderate icing along the second half.
@@ -1536,6 +1625,88 @@
             - text: Moderate turbulence throughout the route, with no reportable icing forecast at the planned altitude.
             - text: Moderate icing and turbulence throughout the route, with severe icing along the second half.
             - text: Moderate turbulence throughout the route, with severe icing along the second half.
+    - type: simple
+      question: |-
+        Refer to figure.
+
+        You are in the process of planning a flight from Brussels (B) (50° 55'N, 004° 30'E) to Deauville (D) (49° 00'N, 000° 00'E) on 12th March 2017, departing at 20:00 UTC and with a flight time of approximately 3 hours.
+        The route will follow the red line from "B" to "D" on the chart, and the minimum altitude that can be flown is 3200 feet.
+
+        Which altitude would allow the flight to remain clear of forecast moderate or severe icing conditions along the whole route?
+
+        ![](annex:ACTWN:md)
+      explanation: |-
+        Follow the red line from **Brussels to Deauville**. Brussels is in the west of area **D**. You enter area **B** as you approach Deauville.
+
+        ![](annex:AWRXQ:md:centered)
+
+        - **D — Brussels.** The **E** beside the icing symbol limits the forecast icing to the east of the area.
+        - **B — Deauville.** The moderate icing symbol appears beside **015–030/050–080**. The cloud base varies from 1 500 to 3 000 ft and the tops from 5 000 to 8 000 ft.
+
+        ![](annex:AKZXG:lg:centered:expandable)
+
+        The minimum altitude of 3 200 ft rules out flying below the cloud layer. **5 500 ft and 7 500 ft** can both be in cloud above the freezing level. **3 500 ft** is below the forecast freezing level of 4 000–6 000 ft, so it carries less icing risk. The chart marks the whole layer for icing without giving a separate icing base. The expected answer is that **none of the offered altitudes guarantees clearance**.
+      presets:
+        - correctAnswers:
+            - text: Icing conditions cannot be avoided on this route.
+          wrongAnswers:
+            - text: 3 500 ft.
+            - text: 5 500 ft.
+            - text: 7 500 ft.
+    - type: simple
+      question: |-
+        Refer to figure.
+
+        You are in the process of planning a flight from Brussels (B) (50° 55'N, 004° 30'E) to Deauville (D) (49° 00'N, 000° 00'E) on 12th March 2017, departing at 20:00 UTC and with a flight time of approximately 3 hours.
+        The route follows the red line from "B" to "D" on the chart.
+
+        What would be the lowest cloud base en route?
+
+        ![](annex:ACTWN:md)
+      explanation: |-
+        From **Brussels to Deauville**, compare the stratus (**ST**) bases in areas **D** and **B**. Read the lowest number before the slash and multiply by 100 to get feet above mean sea level.
+
+        ![](annex:AWRXQ:md:centered)
+
+        - **D — Brussels.** From 20:00 UTC, **004–010/015** gives bases as low as **400 ft** over land.
+        - **B — Deauville.** **003–010/015** gives bases as low as **300 ft**. The **015** after the slash is the cloud top at 1 500 ft.
+
+        ![](annex:AVQZG:lg:centered:expandable)
+
+        The lowest forecast base outside fog is **300 ft**. The separate **BASE 000 FG** applies where fog reaches the surface.
+      presets:
+        - correctAnswers:
+            - text: 300 ft
+          wrongAnswers:
+            - text: 400 ft
+            - text: 1 500 ft
+            - text: 1 000 ft
+    - type: simple
+      question: |-
+        Refer to figure.
+
+        You plan a flight from Hahn (H) to Brest (B) on 12 March 2017, departing at 17:00 UTC.
+
+        How does the forecast freezing level change along the route, in feet above mean sea level?
+
+        ![](annex:AYZOF:md)
+      explanation: |-
+        Trace **Hahn to Brest** from right to left. Use the **0°C** column for each area. The letters **W** and **E** tell you which part of the area the value applies to.
+
+        ![](annex:AXWJM:lg:centered)
+
+        - **D — Hahn.** You are in the west of D, so read **060–080 W** as **6 000–8 000 ft**.
+        - **B — Frontal crossing.** **040–060** gives **4 000–6 000 ft**.
+        - **A — Brest.** You enter the eastern edge of A. Use **040 E**, or **4 000 ft**. The lower value of 3 000 ft applies farther west.
+
+        ![](annex:AKZTW:lg:centered:expandable)
+      presets:
+        - correctAnswers:
+            - text: 6 000–8 000 ft, then 4 000–6 000 ft, then 4 000 ft.
+          wrongAnswers:
+            - text: 2 000–3 000 ft, then 4 000–6 000 ft, then 4 000 ft.
+            - text: 6 000–8 000 ft, then 4 000–6 000 ft, then 3 000 ft.
+            - text: 2 000–3 000 ft, then 4 000–6 000 ft, then 3 000 ft.
 - id: QWLGQ
   subjectId: "050"
   chapterId: "050.10"
@@ -1637,6 +1808,29 @@
   annexes:
     - id: AWWZZ
       annexId: chart-weather-surface-europe-4
+    - id: APJTX
+      annexId: chart-weather-surface-europe-4
+      annotations:
+        - { type: line, from: [680, 242], to: [865, 197], color: "#79431c", width: 5 }
+        - { type: rect, x: 576, y: 208, width: 208, height: 68, radius: 11, fill: "#ffffff", stroke: "#79431c", strokeWidth: 4 }
+        - { type: text, x: 680, y: 242, text: "T · Trough", size: 36, anchor: middle, weight: bold, color: "#79431c" }
+        - { type: line, from: [185, 401], to: [342, 488], color: "#12684e", width: 5 }
+        - { type: rect, x: 90, y: 367, width: 190, height: 68, radius: 11, fill: "#ffffff", stroke: "#12684e", strokeWidth: 4 }
+        - { type: text, x: 185, y: 401, text: "U · Ridge", size: 36, anchor: middle, weight: bold, color: "#12684e" }
+        - { type: line, from: [1580, 253], to: [1274, 377], color: "#783c99", width: 5 }
+        - { type: rect, x: 1405, y: 219, width: 350, height: 68, radius: 11, fill: "#ffffff", stroke: "#783c99", strokeWidth: 4 }
+        - { type: text, x: 1580, y: 253, text: "V · Cold occlusion", size: 36, anchor: middle, weight: bold, color: "#783c99" }
+        - { type: line, from: [565, 1245], to: [782, 1198], color: "#b52b36", width: 5 }
+        - { type: rect, x: 417, y: 1211, width: 296, height: 68, radius: 11, fill: "#ffffff", stroke: "#b52b36", strokeWidth: 4 }
+        - { type: text, x: 565, y: 1245, text: "W · Warm front", size: 36, anchor: middle, weight: bold, color: "#b52b36" }
+        - { type: line, from: [1355, 1275], to: [1142, 1236], color: "#0b6bcb", width: 5 }
+        - { type: rect, x: 1223, y: 1241, width: 264, height: 68, radius: 11, fill: "#ffffff", stroke: "#0b6bcb", strokeWidth: 4 }
+        - { type: text, x: 1355, y: 1275, text: "Y · Cold front", size: 36, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: line, from: [1630, 922], to: [1420, 1064], color: "#12684e", width: 5 }
+        - { type: rect, x: 1480, y: 888, width: 300, height: 68, radius: 11, fill: "#ffffff", stroke: "#12684e", strokeWidth: 4 }
+        - { type: text, x: 1630, y: 922, text: "Z · Anticyclone", size: 36, anchor: middle, weight: bold, color: "#12684e" }
+    - id: ANFXR
+      annexId: diagram-weather-occlusions
   learningObjectiveIds:
     - 050.10.02.02.01
   templates:
@@ -1646,8 +1840,25 @@
 
         Which choice provides the most accurate description of the meteorological feature at coordinates V (57°N, 022°E)?
 
-        ![](annex:AWWZZ:md)
-      explanation: ""
+        ![](annex:AWWZZ:sm:expandable)
+      explanation: |-
+        ![The six marked locations on the surface chart.](annex:APJTX:lg:expandable:centered)
+
+        - **T — Trough.** The short, bold line beside T has no triangles or semicircles.
+        - **U — Ridge.** The isobars bulge towards U as higher pressure extends northwards along Greenland. The front to the right of U is a separate feature.
+        - **V — Cold occlusion.** Triangles and semicircles alternate on the same side of the line. At the junction just below V, the cold front curves smoothly into the occlusion and the warm front branches off.
+        - **W — Warm front.** The line just below W carries semicircles.
+        - **Y — Cold front.** The line just to the right of Y carries triangles.
+        - **Z — Anticyclone.** Z lies within a broad area of high pressure with widely spaced isobars. The nearby 1019 hPa value is a local pressure minimum within that area.
+
+        ### Cold or warm occlusion?
+
+        As the cold front catches up with the warm front, it lifts the warm sector off the ground. Both types of occlusion use the same chart symbol. To tell them apart, compare the two air masses that meet **at the surface**.
+
+        - **Cold occlusion** — the air behind is colder and denser. It slides under the air ahead and lifts the warm front off the ground.
+        - **Warm occlusion** — the air ahead is colder and denser. The approaching air rides up over it and the cold front lifts off the ground.
+
+        ![The dashed lines show where each vertical section is taken. Temperatures are illustrative.](annex:ANFXR:lg:centered)
       presets:
         - correctAnswers:
             - text: Cold occlusion.

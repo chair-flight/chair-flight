@@ -3694,9 +3694,22 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-813505
+    - ATPLQ-815065
+    - ATPLQ-818608
+    - BGS-812627
   annexes:
     - id: AROGC
       annexId: graph-drag-numbered-lines
+      annotations:
+        - { type: text, x: 316, y: 95, text: "Line 1", size: 16, anchor: middle, rotation: 60, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 265, y: 257, text: "Line 2", size: 16, anchor: middle, rotation: 51, weight: bold, color: "#1e2328" }
+        - { type: text, x: 270, y: 354, text: "Line 3", size: 16, anchor: middle, rotation: -9, weight: bold, color: "#1e2328" }
+    - id: AQPZM
+      annexId: graph-drag-numbered-lines
+      annotations:
+        - { type: text, x: 316, y: 95, text: "Total drag", size: 16, anchor: middle, rotation: 60, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 265, y: 257, text: "Parasite drag", size: 16, anchor: middle, rotation: 51, weight: bold, color: "#1e2328" }
+        - { type: text, x: 270, y: 354, text: "Induced drag", size: 16, anchor: middle, rotation: -9, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
     - 081.01.05.05.01
   templates:
@@ -3704,15 +3717,40 @@
       question: |-
         Refer to figure.
 
-        What does line 3 represent?
+        What does line {{line}} represent?
 
         ![](annex:AROGC:md)
-      explanation: ""
+      explanation: |-
+        Read the graph from left to right as airspeed increases in steady, level flight. Assume the same weight and configuration throughout.
+
+        ![](annex:AQPZM:md:centered)
+
+        - **Line 1 — Total drag.** The blue curve is the sum of lines 2 and 3. It falls at first as induced drag decreases, then rises as parasite drag takes over.
+        - **Line 2 — Parasite drag.** The solid black curve rises because dynamic pressure increases with the square of airspeed.
+        - **Line 3 — Induced drag.** The dashed curve falls because you need a lower angle of attack to produce the same lift at a higher airspeed. This reduces downwash and induced drag.
       presets:
-        - correctAnswers:
+        - variables:
+            line: "3"
+          correctAnswers:
             - text: Induced drag
           wrongAnswers:
             - text: Parasite drag
+            - text: Profile drag
+            - text: Total drag
+        - variables:
+            line: "1"
+          correctAnswers:
+            - text: Total drag
+          wrongAnswers:
+            - text: Induced drag
+            - text: Parasite drag
+            - text: Profile drag
+        - variables:
+            line: "2"
+          correctAnswers:
+            - text: Parasite drag
+          wrongAnswers:
+            - text: Induced drag
             - text: Profile drag
             - text: Total drag
 - id: QIZZA
@@ -5574,31 +5612,64 @@
   chapterId: "081.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - AIR-252431
     - ATPLQ-813860
     - ATPLQ-815854
     - BGS-812411
   annexes:
     - id: AMPTW
       annexId: diagram-aerofoils-lift-2
+    - id: AJPFX
+      annexId: diagram-aerofoils-lift-1
+      viewport: [0, 0, 1344, 700]
+    - id: AUMKF
+      annexId: diagram-aerofoils-lift-2
+      viewport: [1100, 0, 919, 1051]
+      annotations:
+        - { type: line, from: [1246, 834], to: [1536, 419], width: 9, dash: "24 27", color: "#1f7a1f" }
+        - { type: line, from: [1755, 177], to: [1755, 888], width: 4, dash: "12 12", color: "#1f7a1f" }
+        - { type: path, points: [[1245, 737], [1598, 201], [1613, 183], [1627, 169], [1644, 159], [1660, 153], [1675, 151], [1690, 153], [1706, 159], [1723, 171], [1739, 187], [1752, 205]], width: 11, color: "#0b6bcb" }
+        - { type: path, points: [[1536, 419], [1650, 256], [1675, 223], [1694, 202], [1712, 187], [1728, 179], [1741, 176], [1755, 176], [1767, 179], [1780, 186], [1793, 197], [1806, 213], [1819, 232], [1830, 252]], width: 11, color: "#1f7a1f" }
+        - { type: line, from: [1410, 596], to: [1410, 501], width: 7, arrow: true, color: "#0b6bcb" }
+        - { type: line, from: [1455, 210], to: [1537, 296], width: 4, color: "#0b6bcb" }
+        - { type: text, x: 1403, y: 173, text: "1 and 2", size: 46, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: line, from: [1607, 718], to: [1755, 718], width: 7, arrow: true, color: "#1f7a1f" }
+        - { type: line, from: [1800, 205], to: [1860, 115], width: 4, color: "#1f7a1f" }
+        - { type: text, x: 1887, y: 75, text: Slat (3), size: 46, anchor: middle, weight: bold, color: "#1f7a1f" }
+        - { type: line, from: [1475, 507], to: [1495, 708], width: 4, color: "#1e2328" }
+        - { type: text, x: 1476, y: 754, text: Clean wing, size: 42, anchor: middle, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
     - 081.01.09.02.05
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         Which of the three lift augmentation devices is/are represented by the graph in the annex?
 
-        ![](annex:AMPTW:md)
-      explanation: ""
+        ![](annex:{{figure}}:md)
+      explanation: |-
+        The **clean wing** follows the black curve. As the angle of attack increases, the lift coefficient (C_L_) rises until the wing stalls. The peak marks the maximum C_L_ and the stall angle.
+
+        ![](annex:AUMKF:md:centered)
+
+        **1 and 2 (blue).** The droop nose (1) tilts downwards. The Krueger flap (2) swings forwards from beneath the wing. Both increase camber, shifting the curve **upwards**. At the same angle of attack, you get a higher C_L_.
+
+        **3 (green).** The slat opens a slot that delays flow separation. At low angles of attack, the green and black curves coincide. As the clean wing stalls, the green curve **continues to rise** and reaches a higher peak at a greater angle of attack.
+
+        The dashed curve in the question {{observation}}
       presets:
-        - correctAnswers:
+        - variables:
+            figure: AMPTW
+            observation: sits above the clean-wing curve even at low angles of attack, so it represents **1 and 2**.
+          correctAnswers:
             - text: 1 and 2
           wrongAnswers:
             - text: 1 only
             - text: 1 and 3
             - text: 3 only
-        - correctAnswers:
+        - variables:
+            figure: AJPFX
+            observation: extends the clean-wing curve without shifting it upwards, so it represents **3 only**.
+          correctAnswers:
             - text: 3 only
           wrongAnswers:
             - text: 1 and 3

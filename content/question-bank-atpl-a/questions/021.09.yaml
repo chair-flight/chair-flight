@@ -1123,24 +1123,64 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-215211
-    - AVEXAM-74799
   annexes:
     - id: AAAVQ
       annexId: diagram-electrical-system-1
+    - id: AQZLX
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [closed-left, closed-right], opacity: 1 }
+        - { type: svg, class: generators, color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one, emer-dc, dc-transfer, emergency-dc, inverter-input, inverter, ac-transfer, emergency-ac, emer-ac], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-switch, color: "#bd7500" }
+    - id: ABHGU
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [closed-left, closed-right], opacity: 1 }
+        - { type: svg, class: [generators, inverter], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one, emer-dc, dc-transfer, emergency-dc, inverter-input], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-switch, color: "#bd7500" }
+    - id: AWRZX
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: closed-right, opacity: 1 }
+        - { type: svg, class: [generators, bat-one, bat-left], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, emer-dc, dc-transfer, emergency-dc, inverter-input, inverter, ac-transfer, emergency-ac, emer-ac], color: "#007944", strokeWidth: 4 }
+        - { type: svg, class: bat-right, color: "#bd7500" }
+    - id: AJVXH
+      annexId: diagram-electrical-system-1
+      annotations:
+        - { type: svg, class: system, color: "#909aa5" }
+        - { type: svg, class: normal-transfer, opacity: 0 }
+        - { type: svg, class: [emergency-dc, emergency-ac], opacity: 1 }
+        - { type: svg, class: [generators, bat-switch], color: "#ba3434" }
+        - { type: svg, class: [bat-two, battery-two, bat-one, battery-one], color: "#007944", strokeWidth: 4 }
   learningObjectiveIds:
     - 021.09.02.01.08
     - 021.09.04.01.09
   templates:
     - type: multiple-correct
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
         Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
 
         After a failure of both engines, which of the following will still be available?
 
-        ![](annex:AAAVQ:md)
-      explanation: ""
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Both engines have stopped, so neither generator can supply **AC 1**, **AC 2** or **ESS AC**. The batteries still supply **BAT 1** and **BAT 2**. Follow the two green paths through the BAT contactors to **EMER DC**. The inverter (INV) converts this DC supply to AC for **EMER AC**. The transfer switch isolates ESS AC from the inverter.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AQZLX:md:expandable:centered)
       options:
         - text: BAT1 and BAT2
           correct: true
@@ -1151,11 +1191,79 @@
         - text: AC ESS bus
           correct: false
       variants:
-        - show:
-            - 0
-            - 1
-            - 2
-            - 3
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, the inverter also fails. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        The batteries still supply **BAT 1** and **BAT 2**. Both BAT contactors close, so **EMER DC** still has power. The failed inverter receives DC but cannot convert it to AC. With both engine generators lost, neither **ESS AC** nor **EMER AC** has an AC source.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:ABHGU:md:expandable:centered)
+      options:
+        - text: BAT 1 and BAT 2
+          correct: true
+        - text: EMER AC
+          correct: false
+        - text: EMER DC
+          correct: true
+        - text: ESS AC
+          correct: false
+      variants:
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, BAT 1 is isolated and only the BAT 2 contactor closes. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Trace the green path from **BAT 2** through the right-hand BAT contactor to **EMER DC**. The inverter converts DC to AC for **EMER AC**. The open left-hand contactor isolates BAT 1. The transfer switch connects EMER AC to the inverter, leaving **ESS AC** without power.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AWRZX:md:expandable:centered)
+      options:
+        - text: BAT 1
+          correct: false
+        - text: BAT 2
+          correct: true
+        - text: ESS AC
+          correct: false
+        - text: EMER DC and EMER AC
+          correct: true
+      variants:
+        - show: [0, 1, 2, 3]
+    - type: multiple-correct
+      question: |-
+        Refer to Figure.
+
+        Consider the attached aircraft electrical system diagram, assuming that there is no RAT and the APU cannot be used in flight.
+
+        After a failure of both engines, both BAT contactors remain open. Which of the following will still be available?
+
+        ![](annex:AAAVQ:md:editable:centered)
+      explanation: |-
+        Each battery still supplies its own bus, **BAT 1** or **BAT 2**. The two open BAT contactors interrupt both paths to **EMER DC**. Without DC input, the inverter cannot supply **EMER AC**. The engine generators are also unavailable, so there is no alternative AC supply.
+
+        ![Green shows the live supply paths. Red marks unavailable components.](annex:AJVXH:md:expandable:centered)
+      options:
+        - text: BAT 1
+          correct: true
+        - text: EMER DC
+          correct: false
+        - text: EMER AC
+          correct: false
+        - text: BAT 2
+          correct: true
+      variants:
+        - show: [0, 1, 2, 3]
 - id: QJVUQ
   subjectId: "021"
   chapterId: "021.09"
@@ -1969,49 +2077,499 @@
             - text: automatically connected to the battery if generators have failed.
             - text: providing an alternative current.
             - text: kept in operating conditions by an electrical resistance in the case of energy failure.
-- id: QQQRA
+- id: QRMSA
   subjectId: "021"
   chapterId: "021.09"
   relatedQuestionIds:
-    - QIJIB
     - QXAUY
-    - QQYDS
-    - QRMSA
-    - QTTIN
   externalQuestionIds:
+    - ATPLQ-211270
+    - ATPLQ-211454
+    - ATPLQ-212349
+    - ATPLQ-212426
+    - ATPLQ-212455
+    - ATPLQ-213027
+    - ATPLQ-213240
+    - ATPLQ-213851
+    - ATPLQ-214212
+    - ATPLQ-214997
+    - ATPLQ-215184
+    - ATPLQ-215968
+    - ATPLQ-216197
+    - ATPLQ-216940
+    - ATPLQ-216982
+    - ATPLQ-216994
     - ATPLQ-217541
+    - ATPLQ-217725
+    - ATPLQ-218696
+    - ATPLQ-218738
+    - ATPLQ-219210
+    - ATPLQ-219298
+    - ATPLQ-219668
     - AVEXAM-12038
     - AVEXAM-18657
+    - AVEXAM-20128
     - AVEXAM-2058
+    - AVEXAM-25472
     - AVEXAM-29372
     - AVEXAM-30574
+    - AVEXAM-33324
     - AVEXAM-34457
+    - AVEXAM-53515
     - AVEXAM-65140
+    - AVEXAM-69335
     - AVEXAM-71099
+    - AVEXAM-8332
     - AVEXAM-89173
     - AVEXAM-91381
+    - BGS-211722
+    - BGS-212273
   annexes:
-    - id: AUNVF
+    - id: ANGLX
       annexId: diagram-electrical-system-3
+    - id: ATGOU
+      annexId: diagram-electrical-system-3
+      annotations:
+        - &dimCircuit { type: svg, class: circuit, color: "#9099a1" }
+        - { type: svg, class: [gen-1, ac-bus-1, ac-bus-1-feed, tru-2-feed, tru-2, dc-bus-2, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c3-1, c3-2, c5-3, c7-4], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ac-bus-2-feed, ac-bus-2, ess-tru-feed, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AXTYN
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1, ac-bus-1-feed, tru-1-feed, tru-1, dc-bus-1, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c5-1, c7-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AZVBG
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, ac-bus-2-feed, tru-1-feed, tru-1, dc-bus-1, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c3-2, c3-1, c5-1, c7-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ac-bus-1-feed, ac-bus-1, ess-tru-feed, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: APACT
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, ac-bus-2-feed, tru-2-feed, tru-2, dc-bus-2, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c5-3, c7-4], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: ATAZG
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1, ac-bus-1-feed, ess-tru-feed, ess-junction, ess-tru, dc-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c3-1, c5-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AQNWQ
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, ac-bus-2-feed, ess-tru-feed, ess-junction, ess-tru, dc-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c3-2, c5-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AUCMZ
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [ext-pwr, tie-centre, tie-right, ac-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-2, c2-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AHXES
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [ac-bus-1, ac-bus-1-feed, ess-tru-feed, ess-junction, ess-tru, dc-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c3-1, c5-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AMXSL
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AOOKJ
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1, tie-left, tie-centre, tie-right, ac-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c2-1, c2-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AXGZX
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, tie-left, tie-centre, tie-right, ac-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c2-2, c2-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AMEPI
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1, ac-bus-1-feed, tru-1-feed, tru-1, dc-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c5-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AXJRT
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, ac-bus-2-feed, tru-1-feed, tru-1, dc-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c3-2, c3-1, c5-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ac-bus-1-feed, ac-bus-1, ess-tru-feed, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AXBOD
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, ac-bus-2-feed, tru-2-feed, tru-2, dc-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c5-3], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: APJLL
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-1, ac-bus-1, ac-bus-1-feed, tru-2-feed, tru-2, dc-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-1, c3-1, c3-2, c5-3], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [ac-bus-2-feed, ac-bus-2, ess-tru-feed, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#37886b", strokeWidth: 2 }
+    - id: AMRZQ
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [ext-pwr, tie-left, ac-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-2, c2-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AKGSJ
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [ext-pwr, tie-left, tie-centre, tie-right, ac-bus-1, ac-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-2, c2-1, c2-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: ARUWA
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [apu-gen, tie-left, tie-centre, tie-right, ac-bus-1, ac-bus-2], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-3, c2-1, c2-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: ANARX
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [emer-gen, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c4-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+    - id: AVLHW
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [battery-1, battery-2, dc-ess-bus, inverter, ac-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c6-1, c6-2], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: [hot-bus-1, hot-bus-2], color: "#37886b", strokeWidth: 2 }
+        - { type: svg, class: selector-normal, opacity: 0 }
+        - { type: svg, class: selector-inverter, opacity: 1, color: "#007944", strokeWidth: 3.5 }
+    - id: AGPVG
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [tru-2, dc-bus-2, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c5-3, c7-4, c7-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: tru-1, color: "#ba2738" }
+    - id: ADFJT
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [tru-1, dc-bus-1, dc-bat-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c5-1, c7-1, c7-4], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: tru-2, color: "#ba2738" }
+    - id: ANZGP
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [emer-gen, ess-junction, ess-ac-feed, selector-normal, ac-ess-bus], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c4-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: inverter, color: "#ba2738" }
+    - id: AXUCN
+      annexId: diagram-electrical-system-3
+      annotations:
+        - *dimCircuit
+        - { type: svg, class: [gen-2, ac-bus-2, tie-left, tie-centre, tie-right, ac-bus-1], color: "#007944", strokeWidth: 3.5 }
+        - { type: svg, class: [c1-4, c2-2, c2-1], color: "#007944", fill: "#23b879", stroke: "#d88800", strokeWidth: 3.5 }
+        - { type: svg, class: c1-1, color: "#ba2738" }
   learningObjectiveIds:
     - 021.09.04.01.04
     - 021.09.04.01.09
+    - 021.09.04.02.03
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Refer to Figure.
 
-        On ground, external power (EXT PWR) can be used to feed the AC BUS 2, when: (NB: all contactors not mentioned are assumed to remain open)
+        {{stem}}
 
-        ![](annex:AUNVF:md)
-      explanation: ""
+        Note: {{note}}
+
+        ![](annex:ANGLX:md:editable:centered)
+      explanation: |-
+        {{reason}}
+
+        ![Green shows the supply path and energised buses. Amber outlines mark closed contactors.](annex:{{diagram}}:md:expandable:centered)
+
+        Trace the path from the source to the requested bus. A TRU converts AC to DC. The static inverter converts DC to AC. Read C 1-1 on the diagram as C1.1.
       presets:
-        - correctAnswers:
+        - variables:
+            stem: "GEN 1 can be used to feed the DC BAT BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** connects GEN 1 to AC BUS 1. **C3.1 and C3.2** carry AC across to TRU 2. Its DC output reaches DC BUS 2 through **C5.3**, then the DC BAT BUS through **C7.4**."
+            diagram: ATGOU
+          correctAnswers:
+            - text: via AC BUS 1 and DC BUS 2 when C1.1, C3.1, C3.2, C5.3 and C7.4 are closed.
+          wrongAnswers:
+            - text: via AC BUS 2 and DC BUS 1 when C1.1, C3.1, C3.2, C5.3 and C7.4 are closed.
+            - text: via AC BUS 2 and DC ESS BUS when C1.1, C3.1, C5.2 and C7.3 are closed.
+            - text: via AC BUS 1 and DC BUS 2 when C1.1, C3.1, C3.2, C5.1 and C7.1 are closed.
+        - variables:
+            stem: "GEN 1 can be used to feed the DC BAT BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** connects GEN 1 to AC BUS 1. TRU 1 converts AC to DC. **C5.1** connects its output to DC BUS 1 and **C7.1** connects that bus to the DC BAT BUS."
+            diagram: AXTYN
+          correctAnswers:
+            - text: via AC BUS 1 and DC BUS 1 when C1.1, C5.1 and C7.1 are closed.
+          wrongAnswers:
+            - text: via AC BUS 1 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
+            - text: via AC BUS 2 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
+            - text: via AC BUS 2 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the DC BAT BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** connects GEN 2 to AC BUS 2. **C3.2 and C3.1** carry AC across to TRU 1. Its DC output reaches DC BUS 1 through **C5.1**, then the DC BAT BUS through **C7.1**."
+            diagram: AZVBG
+          correctAnswers:
+            - text: via AC BUS 2 and DC BUS 1 when C1.4, C3.2, C3.1, C5.1 and C7.1 are closed.
+          wrongAnswers:
+            - text: via AC BUS 1 and DC ESS BUS when C1.4, C3.2, C5.2 and C7.3 are closed.
+            - text: via AC BUS 2 and DC BUS 1 when C1.4, C3.2, C3.1, C5.3 and C7.4 are closed.
+            - text: via AC BUS 1 and DC BUS 2 when C1-4, C3-2, C3-1, C5-1 and C7-1 are closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the DC BAT BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** connects GEN 2 to AC BUS 2. TRU 2 converts AC to DC. **C5.3** connects its output to DC BUS 2 and **C7.4** connects that bus to the DC BAT BUS."
+            diagram: APACT
+          correctAnswers:
+            - text: via AC BUS 2 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
+          wrongAnswers:
+            - text: via AC BUS 1 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
+            - text: via AC BUS 1 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
+            - text: via AC BUS 2 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
+        - variables:
+            stem: "GEN 1 can be used to feed the DC ESS BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** supplies AC BUS 1 from GEN 1. **C3.1** connects it to the ESS TRU, which converts AC to DC. **C5.2** supplies the DC ESS BUS. The AC ESS BUS is on a separate branch."
+            diagram: ATAZG
+          correctAnswers:
+            - text: via AC BUS 1, when C1.1, C3.1 and C5.2 are closed.
+          wrongAnswers:
+            - text: via AC BUS 1 and AC ESS BUS, when C1.1, C1.4, C3.1, C3.2 and C5.2 are closed.
+            - text: via AC BUS 1 and AC ESS BUS, when C1.1, C3.1 and C5.2 are closed.
+            - text: via AC BUS 1 when C1.4, C3.2 and C5.2 are closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the DC ESS BUS:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** supplies AC BUS 2 from GEN 2. **C3.2** connects it to the ESS TRU, which converts AC to DC. **C5.2** supplies the DC ESS BUS. The AC ESS BUS is on a separate branch."
+            diagram: AQNWQ
+          correctAnswers:
+            - text: via AC BUS 2, when C1.4, C3.2 and C5.2 are closed.
+          wrongAnswers:
+            - text: via AC BUS 2 and AC ESS BUS, when C1.4, C3.2 and C5.2 are closed.
+            - text: via AC BUS 2 when C1.1, C3.1 and C5.2 are closed.
+            - text: via AC BUS 2 and AC ESS BUS, when C1.1, C1.4, C3.1, C3.2 and C5.2 are closed.
+        - variables:
+            stem: "On ground, external power (EXT PWR) can be used to feed the AC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.2** connects external power to the common supply line. **C2.2** connects that line to AC BUS 2. C2.1 leads to AC BUS 1."
+            diagram: AUCMZ
+          correctAnswers:
             - text: C1.2 and C2.2 are closed.
           wrongAnswers:
             - text: C1.1 and C2.1 are closed.
             - text: C2.1 and C2.2 are closed.
             - text: C1.2 and C2.1 are closed.
+        - variables:
+            stem: "Which option is correct, as regards the electrical system illustrated in the annex?"
+            note: Consider all required contactors as closed.
+            reason: From **AC BUS 1**, follow **C3.1** to the ESS TRU and **C5.2** to the DC ESS BUS. A transformer rectifier unit (TRU) converts AC to DC. The static inverter converts DC to AC. HOT BUS 2 is connected directly to Battery 2 and is not a charger.
+            diagram: AHXES
+          correctAnswers:
+            - text: AC BUS 1 can feed DC ESS BUS via the ESS TRU.
+          wrongAnswers:
+            - text: AC ESS BUS can feed the DC ESS BUS via the Static Inverter.
+            - text: DC BUS 2 can feed AC BUS 2 via TRU 2.
+            - text: HOT BUS 2 can charge BATTERY 2.
+        - variables:
+            stem: "GEN 1 can be used to feed the AC BUS 1, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** connects GEN 1 directly to AC BUS 1. No bus tie is needed."
+            diagram: AMXSL
+          correctAnswers:
+            - text: C1.1 is closed.
+          wrongAnswers:
+            - text: C1.4, C3.2 and C3.1 are closed.
+            - text: C1.4, C2.1 and C2.2 are closed.
+            - text: C2.1 and C2.2 are closed.
+        - variables:
+            stem: "GEN 1 can be used to feed the AC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** supplies AC BUS 1. **C2.1** connects it to the tie line and **C2.2** connects the other end to AC BUS 2. The TRUs cannot feed AC back from the DC buses."
+            diagram: AOOKJ
+          correctAnswers:
+            - text: C1.1, C2.1 and C2.2 are closed.
+          wrongAnswers:
+            - text: C2.1 and C2.2 are closed.
+            - text: C1.1, C5.1, C7.1, C7.4 and C5.3 are closed.
+            - text: C1.1 is closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the AC BUS 1, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** supplies AC BUS 2. **C2.2** connects it to the tie line and **C2.1** connects the other end to AC BUS 1. The TRUs cannot feed AC back from the DC buses."
+            diagram: AXGZX
+          correctAnswers:
+            - text: C1.4, C2.2 and C2.1 are closed.
+          wrongAnswers:
+            - text: C1.4, C5.3, C7.4, C7.1 and C5.1 are closed.
+            - text: C2.1 and C2.2 are closed.
+            - text: C1.1 is closed.
+        - variables:
+            stem: "GEN 1 can be used to feed the DC BUS 1, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** supplies AC BUS 1 from GEN 1. TRU 1 converts the AC supply to DC and **C5.1** connects its output to DC BUS 1."
+            diagram: AMEPI
+          correctAnswers:
+            - text: C1.1 and C5.1 are closed.
+          wrongAnswers:
+            - text: C1.4 and C5.3 are closed.
+            - text: C1.1, C3.1, C3.2 and C5.3 are closed.
+            - text: C1.4, C3.2, C3.1 and C5.1 are closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the DC BUS 1, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** supplies AC BUS 2 from GEN 2. Close **C3.2 and C3.1** to reach TRU 1, then **C5.1** to supply DC BUS 1. Closing the AC bus ties alone would leave the DC output disconnected."
+            diagram: AXJRT
+          correctAnswers:
+            - text: C1.4, C3.2, C3.1 and C5.1 are closed.
+          wrongAnswers:
+            - text: C1.1, C3.1, C3.2 and C5.3 are closed.
+            - text: C1.4 and C5.3 are closed.
+            - text: C1-4, C2-2 and C2-1 are closed.
+        - variables:
+            stem: "GEN 2 can be used to feed the DC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.4** supplies AC BUS 2 from GEN 2. TRU 2 converts the AC supply to DC and **C5.3** connects its output to DC BUS 2."
+            diagram: AXBOD
+          correctAnswers:
+            - text: C1.4 and C5.3 are closed.
+          wrongAnswers:
+            - text: C1.1 and C5.1 are closed.
+            - text: C1.1, C3.1, C3.2 and C5.3 are closed.
+            - text: C1.4, C3.2, C3.1 and C5.1 are closed.
+        - variables:
+            stem: "GEN 1 can be used to feed the DC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.1** supplies AC BUS 1 from GEN 1. **C3.1 and C3.2** carry AC across to TRU 2. **C5.3** then connects its DC output to DC BUS 2."
+            diagram: APJLL
+          correctAnswers:
+            - text: C1.1, C3.1, C3.2 and C5.3 are closed.
+          wrongAnswers:
+            - text: C1.4, C3.2, C3.1 and C5.1 are closed.
+            - text: C1.4 and C5.3 are closed.
+            - text: C1.1 and C5.1 are closed.
+        - variables:
+            stem: "On ground, external power (EXT PWR) can be used to feed the AC BUS 1, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.2** connects external power to the common supply line. **C2.1** connects that line to AC BUS 1. C2.2 leads to AC BUS 2."
+            diagram: AMRZQ
+          correctAnswers:
+            - text: C1.2 and C2.1 are closed.
+          wrongAnswers:
+            - text: C1.1 and C2.1 are closed.
+            - text: C1.2 and C2.2 are closed.
+            - text: C2.1 and C2.2 are closed.
+        - variables:
+            stem: "On ground, external power (EXT PWR) can be used to feed both AC BUS 1 and AC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.2** connects external power to the common supply line. Both branches must be closed, **C2.1** for AC BUS 1 and **C2.2** for AC BUS 2. Both buses use the same source."
+            diagram: AKGSJ
+          correctAnswers:
+            - text: C1.2, C2.1 and C2.2 are closed.
+          wrongAnswers:
+            - text: C1.1, C2.1 and C2.2 are closed.
+            - text: C1.2 is closed.
+            - text: C2.1 and C2.2 are closed.
+        - variables:
+            stem: "On ground, APU GEN can be used to feed both AC BUS 1 and AC BUS 2, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C1.3** connects the APU generator to the common supply line. **C2.1 and C2.2** connect the two AC buses to that single generator. C1.2 selects external power instead."
+            diagram: ARUWA
+          correctAnswers:
+            - text: C1.3, C2.1 and C2.2 are closed.
+          wrongAnswers:
+            - text: C1.4, C2.1 and C2.2 are closed.
+            - text: C2.1 and C2.2 are closed.
+            - text: C1.1, C2.1 and C2.2 are closed.
+        - variables:
+            stem: "In flight, the AC ESS BUS can be fed by the EMER GEN, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C4.1** connects the emergency generator to the AC supply side of the selector. With the selector in the position shown, the AC ESS BUS receives AC directly. No conversion is needed."
+            diagram: ANARX
+          correctAnswers:
+            - text: C4.1 is closed.
+          wrongAnswers:
+            - text: C4.1 and C5.2 are closed, via the DC ESS BUS and the static inverter.
+            - text: C4.1 and C5.2 are closed, via the DC BAT BUS and the static inverter.
+            - text: C4.1 is closed, via the static inverter.
+        - variables:
+            stem: "When all AC generators are lost in flight and the EMER GEN is not available, the AC ESS BUS can be fed by the batteries, when:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: "**C6.1 and C6.2** connect both batteries to the DC ESS BUS. The static inverter converts DC to AC. Move the AC ESS BUS selector to the **inverter** contact to complete the path. C5.2 leads to a rectifier, which cannot convert DC to AC."
+            diagram: AVLHW
+          correctAnswers:
+            - text: C6.1 and C6.2 are closed and the bus is switched to the static inverter.
+          wrongAnswers:
+            - text: C7.3, C7.4, C5.3 and C3.2 are closed.
+            - text: C7.2, C7.1, C5.1 and C3.1 are closed via the static inverter.
+            - text: C6.1, C6.2 and C5.2 are closed.
+        - variables:
+            stem: "In case of failure of the TRU 1:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: With TRU 1 unavailable, start at the output of **TRU 2**. **C5.3** supplies DC BUS 2, **C7.4** connects it to the DC BAT BUS and **C7.1** feeds DC BUS 1 from there. The DC BAT BUS acts as a link without using either battery.
+            diagram: AGPVG
+          correctAnswers:
+            - text: DC BUS 1 can be fed by TRU 2 via DC BUS 2 and DC BAT BUS if C5.3, C7.4 and C7.1 are closed.
+          wrongAnswers:
+            - text: DC BUS 1 cannot be fed via DC BAT BUS.
+            - text: DC BUS 1 can be fed by TRU 2 if C3.1 and C3.2 are closed.
+            - text: DC BUS 1 can be fed via DC ESS BUS if C5.1, C3.1 and C5.2 are closed.
+        - variables:
+            stem: "In case of failure of the TRU 2:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: With TRU 2 unavailable, start at the output of **TRU 1**. **C5.1** supplies DC BUS 1, **C7.1** connects it to the DC BAT BUS and **C7.4** feeds DC BUS 2 from there. The DC BAT BUS acts as a link without using either battery.
+            diagram: ADFJT
+          correctAnswers:
+            - text: DC BUS 2 can be fed by TRU 1 via DC BUS 1 and DC BAT BUS if C5.1, C7.1 and C7.4 are closed.
+          wrongAnswers:
+            - text: DC BUS 2 cannot be fed via DC BAT BUS.
+            - text: DC BUS 2 can be fed by TRU 1 if C3.1 and C3.2 are closed.
+            - text: DC BUS 2 can be fed via DC ESS BUS if C5.3, C3.2 and C5.2 are closed.
+        - variables:
+            stem: "In case of failure of the static inverter:"
+            note: All contactors not mentioned are assumed to remain open.
+            reason: The static inverter is unavailable, but the emergency generator already produces AC. **C4.1** connects it to the AC ESS BUS through the selector as drawn. The ESS TRU can still supply DC when AC power is available.
+            diagram: ANZGP
+          correctAnswers:
+            - text: AC ESS BUS can be powered, if required, by the EMER GEN if C4.1 is closed.
+          wrongAnswers:
+            - text: DC ESS BUS will not be powered, even if GEN 1 and 2 are supplying AC and the appropriate contactors are closed.
+            - text: AC can be generated by the batteries using the ESS TRU, provided the appropriate contactors are closed.
+            - text: AC ESS BUS can be fed by DC ESS BUS.
+        - variables:
+            stem: "GEN 1 suffers from a voltage overload and as a result the internal exciter breaker opens. The flight crew are instructed to switch off the generator using the overhead push button. The new configuration will be…"
+            note: GEN 2 remains connected to AC BUS 2.
+            reason: Opening **C1.1** isolates GEN 1. With GEN 2 still supplying AC BUS 2 through C1.4, closing **C2.2 and C2.1** supplies AC BUS 1 from GEN 2. The two generators are never connected in parallel.
+            diagram: AXUCN
+          correctAnswers:
+            - text: Generator breaker 1 (C 1-1) opens and both bus-tie-breakers close.
+          wrongAnswers:
+            - text: GEN 1 is disconnected from the constant speed drive unit (CSDU).
+            - text: AC BUS 1 is now fed directly from the ESS AC.
+            - text: TRU 1 is automatically taken offline due to the increased load on GEN 2.
 - id: QBHRR
   subjectId: "021"
   chapterId: "021.09"
@@ -2066,6 +2624,52 @@
   annexes:
     - id: ADQOL
       annexId: diagram-electrical-system-2
+    - id: AXVHC
+      annexId: diagram-electrical-system-2
+      annotations:
+        - { type: rect, x: 590, y: 872, width: 43, height: 100, fill: "#ffffff" }
+        - { type: rect, x: 716, y: 959, width: 90, height: 43, fill: "#ffffff" }
+        - { type: rect, x: 946, y: 1098, width: 43, height: 80, fill: "#ffffff" }
+        - { type: rect, x: 1095, y: 576, width: 43, height: 78, fill: "#ffffff" }
+        - { type: rect, x: 584, y: 881, width: 123, height: 83, radius: 12, stroke: "#d68a00", strokeWidth: 4, fill: "#ffbf0038" }
+        - { type: rect, x: 706, y: 927, width: 109, height: 78, radius: 12, stroke: "#d68a00", strokeWidth: 4, fill: "#ffbf0038" }
+        - { type: rect, x: 940, y: 1096, width: 95, height: 84, radius: 12, stroke: "#d68a00", strokeWidth: 4, fill: "#ffbf0038" }
+        - { type: rect, x: 1088, y: 573, width: 106, height: 82, radius: 12, stroke: "#d68a00", strokeWidth: 4, fill: "#ffbf0038" }
+        - { type: line, from: [605, 1063], to: [605, 1105], color: "#49b787", width: 6 }
+        - { type: line, from: [961, 983], to: [961, 955], color: "#49b787", width: 6 }
+        - { type: path, points: [[961, 983], [1409, 983], [1409, 955]], color: "#49b787", width: 6 }
+        - { type: path, points: [[1139, 1353], [1639, 1353], [1639, 861]], color: "#49b787", width: 6 }
+        - { type: line, from: [1639, 951], to: [1578, 951], color: "#49b787", width: 6 }
+        - { type: line, from: [1639, 1263], to: [1552, 1263], color: "#49b787", width: 6 }
+        - { type: line, from: [1639, 1201], to: [810, 1201], color: "#49b787", width: 6 }
+        - { type: line, from: [1232, 535], to: [1331, 535], color: "#49b787", width: 6 }
+        - { type: path, points: [[605, 863], [605, 983], [961, 983], [961, 1017]], color: "#008348", width: 10 }
+        - { type: line, from: [605, 983], to: [605, 1017], color: "#008348", width: 10 }
+        - { type: line, from: [961, 1063], to: [961, 1330], color: "#008348", width: 10 }
+        - { type: line, from: [1091, 1196], to: [1091, 1206], color: "#ffffff", width: 20 }
+        - { type: line, from: [1091, 978], to: [1091, 988], color: "#ffffff", width: 20 }
+        - { type: line, from: [1091, 1329], to: [1091, 749], color: "#008348", width: 10 }
+        - { type: line, from: [1110, 671], to: [1110, 556], color: "#008348", width: 10 }
+        - { type: rect, x: 552, y: 786, width: 92, height: 77, stroke: "#008348", strokeWidth: 6, fill: "#00834815" }
+        - { type: rect, x: 514, y: 1017, width: 182, height: 45, stroke: "#008348", strokeWidth: 6 }
+        - { type: rect, x: 868, y: 1017, width: 182, height: 45, stroke: "#008348", strokeWidth: 6 }
+        - { type: rect, x: 895, y: 1330, width: 244, height: 46, stroke: "#008348", strokeWidth: 6 }
+        - { type: rect, x: 1064, y: 671, width: 92, height: 77, stroke: "#008348", strokeWidth: 6, fill: "#00834815" }
+        - { type: rect, x: 988, y: 510, width: 244, height: 46, stroke: "#008348", strokeWidth: 6 }
+        - { type: rect, x: 1309, y: 1239, width: 244, height: 45, stroke: "#49b787", strokeWidth: 4 }
+        - { type: circle, x: 1639, y: 953, r: 8, fill: "#49b787" }
+        - { type: circle, x: 1639, y: 1201, r: 8, fill: "#49b787" }
+        - { type: circle, x: 1639, y: 1263, r: 8, fill: "#49b787" }
+        - { type: circle, x: 605, y: 983, r: 8, fill: "#008348" }
+        - { type: circle, x: 961, y: 983, r: 8, fill: "#008348" }
+        - { type: circle, x: 605, y: 899, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 605, y: 946, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 734, y: 983, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 787, y: 983, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 961, y: 1114, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 961, y: 1162, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 1110, y: 638, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
+        - { type: circle, x: 1110, y: 590, r: 9, stroke: "#005c34", fill: "#ffffff", width: 5 }
   learningObjectiveIds:
     - 021.09.04.01.09
   templates:
@@ -2073,12 +2677,22 @@
       question: |-
         Refer to figure.
 
-        In the event of the failure of both generators during flight, which contactors need to be closed to feed the AC 2 EMER BUS? 
+        In the event of the failure of both generators during flight, which contactors need to be closed to feed the AC 2 EMER BUS?
 
         (Note: all contactors not mentioned are assumed to remain open).
 
-        ![](annex:ADQOL:md)
-      explanation: ""
+        ![](annex:ADQOL:sm:editable)
+      explanation: |-
+        With both generators offline, the AC 2 EMER BUS needs an AC supply from the inverter. Trace the **dark green** path from Battery 1. The four closed contactors are boxed in **amber**. Light green shows other energised branches.
+
+        ![](annex:AXVHC:lg:centered:expandable)
+
+        - **BAT1** connects Battery 1 to the BAT 1 BUS.
+        - **BAT TIE** connects the two battery buses, so Battery 1 also supplies the BAT 2 BUS.
+        - **B2** connects the BAT 2 BUS to the DC2 Essential Bus, which feeds the inverter.
+        - **INV** connects the inverter’s AC output to the AC 2 EMER BUS.
+
+        The inverter converts DC to AC. Its input comes from the **DC2 Essential Bus**, so closing B1 instead of B2 would feed the wrong side with DCTIE open.
       presets:
         - correctAnswers:
             - text: BAT1, BAT TIE, B2 and INV.
@@ -2086,174 +2700,6 @@
             - text: BAT1, DCTIE and INV.
             - text: BAT2, BAT TIE, B1 and INV.
             - text: BAT2, TRU and AC1.
-- id: QIJIB
-  subjectId: "021"
-  chapterId: "021.09"
-  relatedQuestionIds:
-    - QQYDS
-    - QRMSA
-    - QQQRA
-    - QXAUY
-    - QTTIN
-  externalQuestionIds:
-    - ATPLQ-212349
-    - ATPLQ-216197
-    - AVEXAM-8332
-  annexes:
-    - id: ADNVS
-      annexId: diagram-electrical-system-3
-  learningObjectiveIds:
-    - 021.09.04.01.09
-    - 021.09.04.02.03
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        GEN 2 can be used to feed the DC BAT BUS: (NB: all contactors not mentioned are assumed to remain open)
-
-        ![](annex:ADNVS:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: via AC BUS 2 and DC BUS 1 when C1.4, C3.2, C3.1, C5.1 and C7.1 are closed.
-          wrongAnswers:
-            - text: via AC BUS 1 and DC ESS BUS when C1.4, C3.2, C5.2 and C7.3 are closed.
-            - text: via AC BUS 2 and DC BUS 1 when C1.4, C3.2, C3.1, C5.3 and C7.4 are closed.
-            - text: via AC BUS 1 and DC BUS 2 when C1-4, C3-2, C3-1, C5-1 and C7-1 are closed.
-        - correctAnswers:
-            - text: via AC BUS 2 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
-          wrongAnswers:
-            - text: via AC BUS 1 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
-            - text: via AC BUS 1 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
-            - text: via AC BUS 2 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
-- id: QQYDS
-  subjectId: "021"
-  chapterId: "021.09"
-  relatedQuestionIds:
-    - QIJIB
-    - QRMSA
-    - QTTIN
-    - QQQRA
-    - QXAUY
-  externalQuestionIds:
-    - ATPLQ-212455
-    - AVEXAM-20128
-    - AVEXAM-25472
-    - AVEXAM-33324
-    - AVEXAM-53515
-    - AVEXAM-69335
-    - BGS-211722
-    - BGS-212273
-  annexes:
-    - id: AUBUB
-      annexId: diagram-electrical-system-3
-  learningObjectiveIds:
-    - 021.09.04.01.09
-    - 021.09.04.02.03
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        GEN 1 can be used to feed the DC ESS BUS: (NB: all contactors not mentioned are assumed to remain open)
-
-        ![](annex:AUBUB:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: via AC BUS 1, when C1.1, C3.1 and C5.2 are closed.
-          wrongAnswers:
-            - text: via AC BUS 1 and AC ESS BUS, when C1.1, C1.4, C3.1, C3.2 and C5.2 are closed.
-            - text: via AC BUS 1 and AC ESS BUS, when C1.1, C3.1 and C5.2 are closed.
-            - text: via AC BUS 1 when C1.4, C3.2 and C5.2 are closed.
-    - type: simple
-      question: |-
-        Which option is correct, as regards the electrical system illustrated in the annex?
-        Consider all required contactors as closed.
-
-        ![](annex:AUBUB:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: AC BUS 1 can feed DC ESS BUS via the ESS TRU.
-          wrongAnswers:
-            - text: AC ESS BUS can feed the DC ESS BUS via the Static Inverter.
-            - text: DC BUS 2 can feed AC BUS 2 via TRU 2.
-            - text: HOT BUS 2 can charge BATTERY 2.
-- id: QRMSA
-  subjectId: "021"
-  chapterId: "021.09"
-  relatedQuestionIds:
-    - QQYDS
-    - QIJIB
-    - QTTIN
-    - QQQRA
-    - QXAUY
-  externalQuestionIds:
-    - ATPLQ-215968
-    - ATPLQ-219210
-  annexes:
-    - id: ANGLX
-      annexId: diagram-electrical-system-3
-  learningObjectiveIds:
-    - 021.09.04.01.09
-    - 021.09.04.02.03
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        GEN 1 can be used to feed the DC BAT BUS: (NB: all contactors not mentioned are assumed to remain open)
-
-        ![](annex:ANGLX:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: via AC BUS 1 and DC BUS 2 when C1.1, C3.1, C3.2, C5.3 and C7.4 are closed.
-          wrongAnswers:
-            - text: via AC BUS 2 and DC BUS 1 when C1.1, C3.1, C3.2, C5.3 and C7.4 are closed.
-            - text: via AC BUS 2 and DC ESS BUS when C1.1, C3.1, C5.2 and C7.3 are closed.
-            - text: via AC BUS 1 and DC BUS 2 when C1.1, C3.1, C3.2, C5.1 and C7.1 are closed.
-        - correctAnswers:
-            - text: via AC BUS 1 and DC BUS 1 when C1.1, C5.1 and C7.1 are closed.
-          wrongAnswers:
-            - text: via AC BUS 1 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
-            - text: via AC BUS 2 and DC BUS 1 when C1.4, C5.3 and C7.4 are closed.
-            - text: via AC BUS 2 and DC BUS 2 when C1.4, C5.3 and C7.4 are closed.
-- id: QTTIN
-  subjectId: "021"
-  chapterId: "021.09"
-  relatedQuestionIds:
-    - QQYDS
-    - QRMSA
-    - QXAUY
-    - QIJIB
-    - QQQRA
-  externalQuestionIds:
-    - ATPLQ-214212
-  annexes:
-    - id: AOCQQ
-      annexId: diagram-electrical-system-3
-  learningObjectiveIds:
-    - 021.09.04.01.09
-    - 021.09.04.02.03
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        GEN 2 can be used to feed the DC ESS BUS: (NB: all contactors not mentioned are assumed to remain open)
-
-        ![](annex:AOCQQ:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: via AC BUS 2, when C1.4, C3.2 and C5.2 are closed.
-          wrongAnswers:
-            - text: via AC BUS 2 and AC ESS BUS, when C1.4, C3.2 and C5.2 are closed.
-            - text: via AC BUS 2 when C1.1, C3.1 and C5.2 are closed.
-            - text: via AC BUS 2 and AC ESS BUS, when C1.1, C1.4, C3.1, C3.2 and C5.2 are closed.
 - id: QNEGJ
   subjectId: "021"
   chapterId: "021.09"

@@ -1690,6 +1690,16 @@
   annexes:
     - id: AAATD
       annexId: document-cap-696-figure-4-12
+    - id: AMJUX
+      annexId: document-cap-696-figure-4-12
+      viewport: [6, 297.5, 314, 141]
+      annotations:
+        - { type: rect, x: 49, y: 349.5, width: 43, height: 9, fill: "#f59e0b40", stroke: "#b96800", strokeWidth: 0.8 }
+        - { type: rect, x: 49, y: 376, width: 43, height: 9, fill: "#f59e0b40", stroke: "#b96800", strokeWidth: 0.8 }
+        - { type: rect, x: 49, y: 402, width: 43, height: 9, fill: "#f59e0b40", stroke: "#b96800", strokeWidth: 0.8 }
+        - { type: rect, x: 105, y: 342, width: 78.5, height: 17.5, fill: "#00875630", stroke: "#007944", strokeWidth: 0.8 }
+        - { type: rect, x: 105, y: 368.5, width: 78.5, height: 17.5, fill: "#00875630", stroke: "#007944", strokeWidth: 0.8 }
+        - { type: rect, x: 105, y: 394.5, width: 78.5, height: 17.5, fill: "#00875630", stroke: "#007944", strokeWidth: 0.8 }
   learningObjectiveIds:
     - 031.05.02.03.03
   templates:
@@ -1699,8 +1709,17 @@
 
         What is correct concerning the limit masses in the section 3 of the attached load sheet?
 
-        ![](annex:AAATD:sm)
-      explanation: ""
+        ![](annex:AAATD:sm:editable)
+      explanation: |-
+        In section 3, compare each **actual mass** (green) with the **maximum mass** (amber) on the same row. The actual mass may equal its limit but must never exceed it.
+
+        ![Section 3 of the CAP 696 load and trim sheet, Figure 4.12.](annex:AMJUX:md:expandable:centered)
+
+        - **Zero fuel mass (ZFM)** = dry operating mass + total traffic load.
+        - **Take-off mass (TOM)** = ZFM + take-off fuel.
+        - **Landing mass (LM)** = TOM − trip fuel.
+
+        Enter the maximum landing mass in the **Max.** boxes on the landing mass row. Adding trip fuel to that limit gives the highest take-off mass permitted by the landing limit alone.
       presets:
         - correctAnswers:
             - text: The actual ZFM, TOM and LM must be lower or equal to the respective limit mass.

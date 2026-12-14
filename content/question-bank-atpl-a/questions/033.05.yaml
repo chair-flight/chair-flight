@@ -238,36 +238,109 @@
   chapterId: "033.05"
   relatedQuestionIds: []
   externalQuestionIds:
+    - AIR-243811
+    - AIR-275724
     - ATPLQ-333668
     - ATPLQ-336082
     - AVEXAM-24573
     - BGS-331515
   annexes:
-    - id: AOQHA
+    - id: AZRNU
       annexId: document-flight-plan-form
+      annotations:
+        - { type: text, x: 242.5, y: 371, text: "B", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 267.5, y: 371, text: "7", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 292.5, y: 371, text: "4", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 317.5, y: 371, text: "4", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 545, y: 371, text: "H", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+    - id: AVYSH
+      annexId: document-flight-plan-form
+      annotations:
+        - { type: text, x: 242.5, y: 371, text: "B", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 267.5, y: 371, text: "7", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 292.5, y: 371, text: "3", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 317.5, y: 371, text: "8", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 545, y: 371, text: "M", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+    - id: APXGR
+      annexId: document-flight-plan-form
+      annotations:
+        - { type: text, x: 242.5, y: 371, text: "C", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 267.5, y: 371, text: "1", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 292.5, y: 371, text: "7", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 317.5, y: 371, text: "2", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 545, y: 371, text: "L", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+    - id: AKWXU
+      annexId: document-flight-plan-form
+      annotations:
+        - { type: text, x: 242.5, y: 371, text: "A", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 267.5, y: 371, text: "3", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 292.5, y: 371, text: "8", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 317.5, y: 371, text: "8", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 545, y: 371, text: "J", size: 21, anchor: middle, weight: bold, color: "#0b6bcb" }
   learningObjectiveIds:
     - 033.05.01.01.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.  
-        In ITEM 9 of an ICAO ATS Flight Plan FPL, what does the letter H denote?
+        Refer to figure.
 
-        ![](annex:AOQHA:md)
-      explanation: ""
+        In Item 9 of an ICAO ATS flight plan, what does the letter **{{letter}}** in **{{aircraft}}/{{letter}}** denote?
+
+        ![](annex:{{form}}:sm:expandable)
+      explanation: |-
+        ### SERA, Appendix 6, Item 9 — Wake turbulence category
+
+        > INSERT an oblique stroke followed by one of the following letters to indicate the **wake turbulence category** of the aircraft:
+
+        | Letter | Wake turbulence category | Example |
+        | ------ | ------------------------ | ------- |
+        | **J**  | Super                    | A388/J  |
+        | **H**  | Heavy                    | B744/H  |
+        | **M**  | Medium                   | B738/M  |
+        | **L**  | Light                    | C172/L  |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex (SERA)
       presets:
-        - correctAnswers:
+        - variables:
+            aircraft: B744
+            letter: H
+            form: AZRNU
+          correctAnswers:
             - text: Heavy wake turbulence category.
           wrongAnswers:
             - text: HF radio equipped.
             - text: Helicopter Emergency Medical Service.
             - text: Helicopter traffic.
-        - correctAnswers:
+        - variables:
+            aircraft: B738
+            letter: M
+            form: AVYSH
+          correctAnswers:
             - text: Medium wake turbulence.
           wrongAnswers:
             - text: MLS equipped.
             - text: Military traffic.
             - text: More than one aircraft.
+        - variables:
+            aircraft: C172
+            letter: L
+            form: APXGR
+          correctAnswers:
+            - text: Light wake turbulence category.
+          wrongAnswers:
+            - text: ILS equipped.
+            - text: Local flight.
+            - text: Landplane.
+        - variables:
+            aircraft: A388
+            letter: J
+            form: AKWXU
+          correctAnswers:
+            - text: Super wake turbulence category.
+          wrongAnswers:
+            - text: Jet propulsion.
+            - text: Heavy wake turbulence category.
+            - text: Data link equipped.
 - id: QDWRG
   subjectId: "033"
   chapterId: "033.05"

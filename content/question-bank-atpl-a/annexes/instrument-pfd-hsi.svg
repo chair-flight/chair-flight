@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="560" viewBox="0 0 732 560" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff" role="img" aria-labelledby="title description">
+  <title id="title">Primary flight display and horizontal situation indicator</title>
+  <desc id="description">Wings level at 100 kt and 4 800 ft. Heading 005°, VOR 110.40, course 045°. Selected altitude 2 500 ft, barometric setting 1013 hPa.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#294abf"/>
+      <stop offset=".025" stop-color="#234cf5"/>
+      <stop offset=".18" stop-color="#215af6"/>
+      <stop offset=".5" stop-color="#3088fa"/>
+      <stop offset=".78" stop-color="#3fb3fc"/>
+      <stop offset=".96" stop-color="#42c6ff"/>
+      <stop offset="1" stop-color="#78bad2"/>
+    </linearGradient>
+    <linearGradient id="earth" x2="0" y2="1">
+      <stop stop-color="#d47248"/>
+      <stop offset=".03" stop-color="#fc5506"/>
+      <stop offset=".22" stop-color="#e15408"/>
+      <stop offset=".56" stop-color="#9d5005"/>
+      <stop offset=".71" stop-color="#904c06"/>
+      <stop offset="1" stop-color="#904c06"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="0" y2="1">
+      <stop stop-color="#050206"/>
+      <stop offset=".73" stop-color="#050206"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#13134d"/>
+      <stop offset=".17" stop-color="#8982b9"/>
+      <stop offset=".24" stop-color="#191653"/>
+      <stop offset=".45" stop-color="#a8a2c6"/>
+      <stop offset=".64" stop-color="#282365"/>
+      <stop offset="1" stop-color="#0e0e49"/>
+    </linearGradient>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#296cca"/>
+      <stop offset=".12" stop-color="#1b68e9"/>
+      <stop offset=".86" stop-color="#1e68df"/>
+      <stop offset="1" stop-color="#2466ce"/>
+    </linearGradient>
+    <linearGradient id="wing" x2="0" y2="1">
+      <stop stop-color="#fffc1a"/>
+      <stop offset=".46" stop-color="#fffc1a"/>
+      <stop offset=".5" stop-color="#afa307"/>
+      <stop offset="1" stop-color="#ffff01"/>
+    </linearGradient>
+    <path id="gauge-tick" d="M0-46V-41.8"/>
+    <g id="gauge-interval">
+      <path d="M0-46V-39.5" stroke-width="2.6"/>
+      <use href="#gauge-tick" transform="rotate(8)"/>
+      <use href="#gauge-tick" transform="rotate(16)"/>
+      <use href="#gauge-tick" transform="rotate(24)"/>
+      <use href="#gauge-tick" transform="rotate(32)"/>
+    </g>
+    <g id="dial">
+      <path d="M-43 32A53 53 0 1 1 43 32Z" fill="url(#rim)" stroke="#0a0a49" stroke-width="2"/>
+      <path d="M-40.2 27.1A48.5 48.5 0 1 1 40.2 27.1Z" fill="#050206" stroke="#1c1c46" stroke-width="1.5"/>
+      <rect x="-18.6" y="27.3" width="37.7" height="14.8" fill="#050206" stroke="#9894a8"/>
+    </g>
+    <g id="gauge-scale" stroke="#fdfcff" stroke-width="1.6">
+      <use href="#gauge-interval" transform="rotate(-110)"/>
+      <use href="#gauge-interval" transform="rotate(-70)"/>
+      <use href="#gauge-interval" transform="rotate(-30)"/>
+      <use href="#gauge-interval" transform="rotate(10)"/>
+      <use href="#gauge-interval" transform="rotate(50)"/>
+      <path d="M39.5 0H46" stroke-width="2.6"/>
+    </g>
+    <g id="needle">
+      <path d="M-2.4-3L-.8-46H.8L2.4-3Z" fill="#e1dfe3"/>
+      <circle r="5.6" fill="#4a474c" stroke="#151419" stroke-width=".8"/>
+    </g>
+    <g id="bank-side" fill="#fff" stroke="#10254d" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M375.8 75.6l1-6.2 4.2.7-1 6.1zM392.3 80.4l2-6 4 1.4-2 6zM408.7 87.6l4.7-8.3 3.9 2.2-4.9 8.3zM430 93.3l12 12.2-11.2-.8zM444.6 124.3l8-5.1 2.5 3.7-8 5z"/>
+    </g>
+    <path id="wingtip" d="M253.7 173.4H274l5.5 3-5.5 2.6h-20.3z" fill="url(#wing)" stroke="#4b4100" stroke-width=".9"/>
+    <g id="vsi-interval" stroke="#fff" fill="none">
+      <path d="M-145 0h8.8" stroke-width="1.35"/>
+      <path d="M-145-6.3l4.5.2m-4.1-6.6 4.5.4m-3.8-6.6 4.5.6m-3.5-6.8 4.5.8" stroke-width=".83"/>
+    </g>
+    <g id="vsi-half">
+      <use href="#vsi-interval"/>
+      <use href="#vsi-interval" transform="rotate(12.5)"/>
+      <path d="M-145 0h9" transform="rotate(25)" stroke="#fff" stroke-width="1.4"/>
+      <path d="M-145 0h5" transform="rotate(29.25)" stroke="#fff"/>
+      <path d="M-146 0h10" transform="rotate(33.5)" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g id="key">
+      <rect width="74" height="46.4" rx="12.2" fill="url(#button)" stroke="#153775" stroke-width=".8"/>
+      <rect x="9.3" y="21.4" width="55.5" height="19.3" rx="5.4" fill="#184483"/>
+    </g>
+    <g id="active-key">
+      <use href="#key"/>
+      <rect x="1" y="1" width="72" height="44.4" rx="11.4" fill="none" stroke="#28b058" stroke-width="2.1"/>
+    </g>
+    <g id="knob">
+      <path d="M6.4-4.4A6.6 6.6 0 1 0 6.4 4.4M-13 0h6M0 0h13" fill="none" stroke="#fff" stroke-width=".9"/>
+      <circle r="1.55"/>
+    </g>
+    <g id="compass-interval" stroke="#f7f6fa">
+      <path d="M0-90V-80.1" stroke-width="1.55"/>
+      <path d="M0-90V-85.2" stroke-width="1.18" transform="rotate(5)"/>
+    </g>
+    <g id="compass-sector">
+      <use href="#compass-interval"/>
+      <use href="#compass-interval" transform="rotate(10)"/>
+      <use href="#compass-interval" transform="rotate(20)"/>
+    </g>
+  </defs>
+  <rect width="732" height="560"/>
+  <rect x="29" y="47" width="660" height="507" fill="#191a1d"/>
+  <rect x="34" y="47" width="651" height="507" fill="#070913"/>
+  <rect x="36.2" y="49" width="647.3" height="127.7" fill="url(#sky)"/>
+  <rect x="36.2" y="176.7" width="647.3" height="132.3" fill="url(#earth)"/>
+  <path d="M36.2 176.5H683.5" stroke="#c1a8a0" stroke-width="1"/>
+  <rect x="36.2" y="309" width="647.3" height="245" fill="url(#panel)"/>
+  <path d="M29 528h660v26H29z" fill="#000" opacity=".82"/>
+  <g id="engine">
+    <g transform="translate(101 130)">
+      <use href="#dial"/>
+      <use href="#gauge-scale"/>
+      <g font-size="11.3">
+        <text x="-29.6" y="16.8">10</text>
+        <text x="-16.9" y="-25">20</text>
+        <text x="23.6" y="-18.5">30</text>
+        <text x="32.4" y="4.3">35</text>
+      </g>
+      <use href="#needle" transform="rotate(8)"/>
+      <g fill="#c6c1c6" font-weight="normal">
+        <text y="14.4" font-size="10">MAP</text>
+        <text y="21" font-size="7.5">In-Hg</text>
+        <text x="-.5" y="39.1" font-size="13.5" letter-spacing="2.1">29.5</text>
+      </g>
+    </g>
+    <g transform="translate(101 240.5)">
+      <use href="#dial"/>
+      <path d="M-43.9 10.1A45 45 0 0 1 40.8-19" fill="none" stroke="#15bb35" stroke-width="5.7"/>
+      <path d="M40.8-19A45 45 0 0 1 45 0" fill="none" stroke="#cf1527" stroke-width="5.7"/>
+      <use href="#gauge-scale"/>
+      <g font-size="11.3">
+        <text x="-33.3" y="16.9">5</text>
+        <text x="-30.3" y="-9.2">10</text>
+        <text x="-16.3" y="-25">15</text>
+        <text x="9.1" y="-29.5">20</text>
+        <text x="23.5" y="-18.5">25</text>
+        <text x="32.4" y="4.3">30</text>
+      </g>
+      <use href="#needle"/>
+      <g fill="#c6c1c6" font-weight="normal">
+        <text y="14.2" font-size="10">RPM</text>
+        <text y="22" font-size="7.4">X 100</text>
+        <text x="-.25" y="39" font-size="13.5" letter-spacing="1.6">1880</text>
+      </g>
+    </g>
+    <g font-weight="normal">
+      <rect x="82.5" y="286.3" width="37.5" height="15" fill="#050206" stroke="#ae9385"/>
+      <text x="64" y="298.2" font-size="11.5" fill="#ffe2b8">FF</text>
+      <text x="101.1" y="297.8" font-size="12.3" letter-spacing="1.1" fill="#e8e4e6">14.3</text>
+      <text x="136" y="297.9" font-size="9.3" fill="#ffe9cc">GPH</text>
+    </g>
+  </g>
+  <g id="airspeed">
+    <text x="186" y="70.9" fill="#47ee63" font-size="12.3">AP RDY</text>
+    <rect x="220.2" y="83.7" width="8.5" height="178.6" fill="#0af712" stroke="#149d45" stroke-width=".7"/>
+    <rect x="220" y="157.2" width="4.8" height="105" fill="#fff"/>
+    <path d="M219.7 84v178M207.8 89.2H220m-6.4 8.6h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4m-6.4 8.6h6.4M209.9 132H220m-6.4 8.5h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4M209.9 174.6H220m-6.4 8.5h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4M209.9 217.1H220m-6.4 8.5h6.4m-6.4 8.6h6.4m-6.4 8.5h6.4m-6.4 8.5h6.4M209.9 259.8H220" fill="none" stroke="#fff" stroke-width="1.65"/>
+    <path d="M202 152v-36h7v36" fill="#0396f2" stroke="#2579b5" stroke-width=".9"/>
+    <g text-anchor="end" font-size="14" fill="#f3fbff">
+      <text x="201.4" y="94">120</text>
+      <text x="201.4" y="137.1">110</text>
+      <text x="201.4" y="222.7">90</text>
+      <text x="201.4" y="265.1">80</text>
+    </g>
+    <path d="M161 165h29v-13h18.5v16.6l5.4 6-5.4 6v15.3H190v-12.4h-29Z" fill="#040406" stroke="#ddd" stroke-width="1.2"/>
+    <g font-size="13.8">
+      <text x="198.4" y="166.3">1</text>
+      <text x="190.2" y="179.7">100</text>
+      <text x="198.4" y="192.9">9</text>
+    </g>
+  </g>
+  <g class="attitude">
+    <use href="#bank-side"/>
+    <use href="#bank-side" transform="translate(721.5 0) scale(-1 1)"/>
+    <path d="M353.6 62.5h14l-6.8 11.6z" stroke="#10254d" stroke-width="1.65"/>
+    <path d="M348.6 90.7l12.5-14.9 13.9 14.9z" fill="#040405" stroke="#bce2fe" stroke-width=".85"/>
+    <path d="M353.4 84.9l7.8-9.2 8.4 9.2z"/>
+    <g fill="none" stroke="#fff">
+      <path d="M323.8 101.5v-5.4h76v5.4M323.8 140.9v-4.8h76v4.8M323.8 213.1v4.4h76v-4.4M323.8 250.5v4.6h76v-4.6" stroke-width="2.35"/>
+      <path d="M353.7 106.6h16M344.7 116.4h34M354.7 127.1H369M355.6 146.5h12.5M345.4 156.3h32.9M356.3 166.4h11.3M343.6 195.9h36.8M356.5 204.7h11M355.1 225.4h13.6M345 234.8h33.7M354.7 245.1H369" stroke-width=".9" opacity=".88"/>
+      <path d="M325.3 175.2h73.5" stroke-width="2.2"/>
+    </g>
+    <g font-size="13.4">
+      <text x="303.6" y="102.2">20</text><text x="417.8" y="102.2">20</text>
+      <text x="303.3" y="142.9">10</text><text x="417" y="142.9">10</text>
+      <text x="303.5" y="222.7">10</text><text x="418.6" y="222.7">10</text>
+      <text x="306.6" y="259">20</text><text x="420.1" y="259">20</text>
+    </g>
+    <use href="#wingtip"/>
+    <use href="#wingtip" transform="translate(720.6 0) scale(-1 1)"/>
+    <path d="M286 194v-9l75.8-10 76 10v9h-16.2l-60-17-59.8 17z" fill="#f215d9" stroke="#871167" stroke-width="1.1"/>
+    <path d="M287 185l14.8 9 59.8-18.4 60 18.4 15.8-9" stroke="#89104e" stroke-width="1" fill="none"/>
+    <path d="M306 193.9l55.6-17.5 55.8 17.5h-36.5l-1.6-6.2H344l-1.5 6.2z" fill="#fffa08" stroke="#9e6406" stroke-width=".85"/>
+  </g>
+  <g id="altitude">
+    <g stroke="#c1c0c5" fill="#030305" stroke-width=".85">
+      <rect x="483.7" y="64" width="65.2" height="15.3"/>
+      <rect x="508" y="278.8" width="53" height="14.8"/>
+    </g>
+    <text x="520.3" y="75" font-size="12.3">2500 FT</text>
+    <text x="539.6" y="290.8" font-size="12.4">1013</text>
+    <path d="M494.5 84.9v183.5" stroke="#fff" stroke-width="2.45"/>
+    <path d="M494.5 91.5H507m-12.5 9h6.6m-6.6 8.6h6.6m-6.6 8.8h6.6m-6.6 8.6h6.6M494.5 135.2H507m-12.5 8.6h6.6m-6.6 8.5h6.6m-6.6 8.5h6.6m-6.6 8.5h6.6M494.5 177.8H507m-12.5 8.4h6.6m-6.6 8.4h6.6m-6.6 8.5h6.6m-6.6 8.5h6.6M494.5 219.8H507m-12.5 8.6h6.6m-6.6 8.6h6.6m-6.6 8.6h6.6m-6.6 8.6h6.6M494.5 262.7H507" fill="none" stroke="#fff" stroke-width="1.7"/>
+    <g font-size="14" fill="#f3fbff">
+      <text x="538.8" y="96.7">5000</text>
+      <text x="538.8" y="140.3">4900</text>
+      <text x="538.8" y="225.5">4700</text>
+      <text x="538.8" y="269.4">4600</text>
+    </g>
+    <path d="M507.4 183.5h7v31.9h-7z" fill="#208bdf" stroke="#235484" stroke-width="1"/>
+    <path d="M504.2 165.8h36.1v-13h20.9v43.5h-20.9v-12.5h-36.1l-5.8-8.5z" fill="#030305" stroke="#dfdfdf" stroke-width="1.2"/>
+    <g font-size="12.3">
+      <text x="550.8" y="166.1">20</text>
+      <text x="529.6" y="179.7">48</text>
+      <text x="550.8" y="179.7">00</text>
+      <text x="550.8" y="192.3">80</text>
+    </g>
+  </g>
+  <g id="vertical-speed">
+    <path d="M631.3 96.6a145 145 0 0 0 0 160.1" fill="none" stroke="#fff" stroke-width=".95"/>
+    <use href="#vsi-half" transform="translate(752.2 176.65)"/>
+    <use href="#vsi-half" transform="translate(752.2 176.65) scale(1 -1)"/>
+    <g font-size="13.8">
+      <text x="610.6" y="100.2">20</text>
+      <text x="602.1" y="117.2">10</text>
+      <text x="598.8" y="149.8">5</text>
+      <text x="598.5" y="180.9">0</text>
+      <text x="601.1" y="215.8">-5</text>
+      <text x="603.4" y="247.1">-10</text>
+      <text x="612" y="267.3">-20</text>
+    </g>
+    <path d="M613.2 207.8l30.1-11.8" stroke="#fff" stroke-width="4.3"/>
+    <path d="M609.8 199.6l4.8 4.4-1.6 4.1 3.9 1.5-1.3 6.7-3.1-5.6.5-2.6-2.3-2.7z" fill="#891158" stroke="#fa20af" stroke-width="1.2"/>
+  </g>
+  <g id="left-keys" font-size="12">
+    <use href="#active-key" x="37.7" y="322"/>
+    <use href="#key" x="37.7" y="373.7"/>
+    <use href="#key" x="37.7" y="425.3"/>
+    <rect x="37.7" y="477" width="74" height="46.4" rx="12.2" fill="url(#button)" stroke="#153775" stroke-width=".8"/>
+    <g fill="#e1ffff">
+      <text x="74.7" y="337.2">Nav</text>
+      <text x="74.7" y="356.1" font-size="11.5">VLOC 1</text>
+      <text x="74.7" y="389">Bearing</text>
+      <text x="74.7" y="440.4">Aux</text>
+      <text x="74.7" y="492">Range</text>
+      <text x="74.7" y="515.1">View</text>
+    </g>
+    <path d="M45.7 499.5h57.4" stroke="#c4f6ff" stroke-width=".85"/>
+    <use href="#knob" x="103.7" y="534.8"/>
+    <text x="71" y="537.3" font-size="8.6">Crs Set</text>
+    <text x="128.5" y="537.3" font-size="8.6">Cntr</text>
+  </g>
+  <g id="right-keys" font-size="12">
+    <use href="#active-key" x="602" y="322"/>
+    <use href="#key" x="602" y="373.7"/>
+    <use href="#key" x="602" y="425.3"/>
+    <use href="#key" x="602" y="477"/>
+    <g fill="#e1ffff">
+      <text x="639" y="336.8">Hdg Bug</text>
+      <text x="639" y="357.4">005°</text>
+      <text x="639" y="389.2">Alt Bug</text>
+      <text x="639" y="409.2" font-size="11.5">2500 FT</text>
+      <text x="639" y="440.6">VSI Bug</text>
+      <text x="641" y="461.7">-500</text>
+      <text x="639" y="492.8">Baro Set</text>
+      <text x="641" y="513.8">1013</text>
+    </g>
+    <use href="#knob" x="641.3" y="534.8"/>
+    <text x="617" y="537.3" font-size="8.6">Hdg</text>
+    <text x="666.2" y="537.3" font-size="8.6">Sync</text>
+  </g>
+  <g id="navigation-data">
+    <g text-anchor="start" fill="#59d650" font-size="13.2">
+      <text x="136.7" y="344.7">VOR</text>
+      <text x="136.7" y="358.8">110.40</text>
+      <text x="136.7" y="372.8">CRS 045°</text>
+    </g>
+    <rect x="175.1" y="487.8" width="97.1" height="43.9" fill="#000" stroke="#8e8d92" stroke-width=".85"/>
+    <g font-size="9" fill="#70c3db">
+      <text x="209.4" y="501">TAS</text>
+      <text x="213.3" y="513.6">GS</text>
+      <text x="207.5" y="527.9" letter-spacing="2">OAT</text>
+      <text x="245.3" y="501.1">KTS</text>
+      <text x="245.3" y="513.6">KTS</text>
+      <text x="243.3" y="527.9">°C</text>
+    </g>
+    <g font-size="9.5">
+      <text x="227" y="501.1">102</text>
+      <text x="227" y="513.7">107</text>
+      <text x="230.6" y="527.9">11</text>
+    </g>
+    <text x="500.9" y="339" font-size="13.8">037 °/7</text>
+    <path d="M497.2 361.2l8.4-11.3" stroke="#fff" stroke-width="1"/>
+    <path d="M507.8 346.2l-.8 7.3-5.4-4.1z"/>
+  </g>
+  <g id="compass" transform="translate(361.9 438.35)">
+    <g transform="rotate(-5)" font-size="11.2" fill="#f7f6fa">
+      <g><use href="#compass-sector"/><text y="-69.4">N</text></g>
+      <g transform="rotate(30)"><use href="#compass-sector"/><text y="-69.4">3</text></g>
+      <g transform="rotate(60)"><use href="#compass-sector"/><text y="-69.4">6</text></g>
+      <g transform="rotate(90)"><use href="#compass-sector"/><text y="-69.4">E</text></g>
+      <g transform="rotate(120)"><use href="#compass-sector"/><text y="-69.4">12</text></g>
+      <g transform="rotate(150)"><use href="#compass-sector"/><text y="-69.4">15</text></g>
+      <g transform="rotate(180)"><use href="#compass-sector"/><text y="-69.4">S</text></g>
+      <g transform="rotate(210)"><use href="#compass-sector"/><text y="-69.4">21</text></g>
+      <g transform="rotate(240)"><use href="#compass-sector"/><text y="-69.4">24</text></g>
+      <g transform="rotate(270)"><use href="#compass-sector"/><text y="-69.4">W</text></g>
+      <g transform="rotate(300)"><use href="#compass-sector"/><text y="-69.4">30</text></g>
+      <g transform="rotate(330)"><use href="#compass-sector"/><text y="-69.4">33</text></g>
+    </g>
+    <path d="M-97 0h5m184 0h5M0 91v3M-68.6-68.6l3.3 3.3m130.6 0 3.3-3.3M-68.6 68.6l3.3-3.3m130.6 0 3.3 3.3" fill="none" stroke="#aaa9ae" stroke-width="1"/>
+    <path d="M-48.1-92l-4.9-8.2q52.4-28 104.1 0l-4.7 8.1m-78.7-16.7 1.8 5m61.3-4.6-1.6 5.2" fill="none" stroke="#e7e6ea" stroke-width="1.15"/>
+    <path d="M-20.6-122.4h40v15.4H10L-.8-97l-11.2-10h-8.6Z" fill="#030305" stroke="#fff" stroke-width="1.55"/>
+    <text y="-109.45" font-size="14.4" letter-spacing=".7">005</text>
+    <path d="M-12-93.1v-7.3h2.3l9 6.6 8-6.6h3v7.3z" fill="#561055" stroke="#c840c7" stroke-width="2.1" stroke-linejoin="round"/>
+    <g fill="none" stroke="#827d83" stroke-width=".85">
+      <path d="M-2.5-5L7.1-75" stroke-dasharray="1.3 3"/>
+      <path d="M6.8-75.2l-3.6-6.3 8.9.9z"/>
+      <path d="M-2.4-8.4l1.5 6.1 10.2.6 1.2 2H-.9l-1 6.5 4.6 1.5v1H-7v-.95l4.1-1.55L-4 .3h-11.2l1.4-2 9.8-.6z"/>
+    </g>
+    <g stroke="#397b48" stroke-width=".87" fill="none">
+      <circle cx="-38.5" cy="-31.4" r="4.7"/>
+      <circle cx="-19.1" cy="-13.6" r="4.7"/>
+      <circle cx="13.5" cy="15.3" r="4.7"/>
+      <circle cx="32.9" cy="34.5" r="4.7"/>
+    </g>
+    <path d="M26-30.5L47.6-55M-29.2 35.8L-50.5 60.2M41-17.8L-14 47.7" fill="none" stroke="#25bf24" stroke-width="2.25"/>
+    <path d="M50.1-59.7l-3.5 11.6-7.1-6.6zM-13 47.2l5.8-13.6 6.8 6.2z" fill="#20d318"/>
+  </g>
+</svg>

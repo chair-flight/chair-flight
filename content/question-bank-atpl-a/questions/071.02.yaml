@@ -11,9 +11,11 @@
     - type: simple
       question: "According to AIR OPS, the operator is required to provide an Operations Manual:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.100, Operations manual – general
+        ### Part-ORO.MLR.100 — Operations manual — General
 
         > (d) **All operations personnel shall have easy access to the portions of the OM that are relevant to their duties.**
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: For operations staff.
@@ -35,9 +37,11 @@
     - type: simple
       question: Which employees are supposed to have access to the portions of the Operations Manual that are relevant to their duties?
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.100, Operations manual – general
+        ### Part-ORO.MLR.100 — Operations manual — General
 
         > (d) **All operations personnel shall have easy access to the portions of the OM that are relevant to their duties.**
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: All operations personnel.
@@ -45,30 +49,290 @@
             - text: Flight crew and engineers.
             - text: The operations manager and flight crew.
             - text: All employees of the operator.
-- id: QFELW
+- id: QFSHR
   subjectId: "070"
   chapterId: "071.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QHCPR
+    - QXCMR
   externalQuestionIds:
+    - ATPLQ-322579
+    - ATPLQ-326584
+    - ATPLQ-327470
     - ATPLQ-701078
+    - ATPLQ-701205
+    - ATPLQ-701932
+    - ATPLQ-702207
+    - ATPLQ-703119
+    - ATPLQ-704234
+    - ATPLQ-705190
+    - ATPLQ-705248
+    - ATPLQ-706220
+    - ATPLQ-707211
+    - ATPLQ-707633
+    - ATPLQ-707977
+    - ATPLQ-708444
+    - ATPLQ-708761
+    - ATPLQ-709174
+    - ATPLQ-709469
+    - ATPLQ-713036
+    - ATPLQ-714650
+    - ATPLQ-716922
+    - AVEXAM-15882
+    - AVEXAM-19761
+    - AVEXAM-29428
+    - AVEXAM-64287
+    - AVEXAM-65242
+    - AVEXAM-85906
+    - AVEXAM-88104
+    - AVEXAM-92199
+    - AVEXAM-98112
+    - BGS-321137
+    - BGS-321209
+    - BGS-710021
+    - BGS-710418
+    - BGS-711247
+    - BGS-711248
     - BGS-711274
+    - BGS-711278
+    - BGS-711343
+    - BGS-711344
+    - BGS-711364
+    - BGS-711404
+    - BGS-711422
+    - BGS-711462
+    - BGS-711463
+    - BGS-711505
+    - BGS-711811
+    - BGS-711996
+    - BGS-712095
   annexes: []
   learningObjectiveIds:
     - 071.02.01.01.02
+    - 071.02.01.01.06
+    - 071.02.01.01.07
+    - 071.02.01.01.08
+    - 071.02.01.02.01
+    - 071.02.01.02.02
+    - 071.02.02.02.06
+    - 071.02.12.03.08
   templates:
     - type: simple
-      question: For Commercial Air Transport operators, which part of the OM (Operations Manual) normally contains instructions and information on routes, aerodromes and operating sites?
+      question: "{{stem}}"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.101, Operations manual – structure for CAT and IAM operations
+        ### AMC3 Part-ORO.MLR.100 — Operations manual contents
 
-        > (a) **Part A**: General/Basic, comprising all non-type-related operational policies, instructions and procedures; (b) **Part B**: Aircraft operating matters, comprising all type-related instructions and procedures […]; (c) **Part C**: CAT operations with aeroplanes and helicopters, comprising **route/role/area and aerodrome / operating site instructions and information** […]; (d) **Part D**: Training, comprising all training instructions for personnel required to ensure safe operations.
+        {{reason}}
+
+        | Part | Subject | What it covers |
+        | --- | --- | --- |
+        | **A** | General | Company policies and crew responsibilities, including fuel planning, ground de-icing, TCAS use, dangerous goods reporting and how to use the MEL and CDL. |
+        | **B** | Aircraft type | Limitations, procedures, performance data and evacuation instructions for each type, plus its minimum equipment list (MEL) and configuration deviation list (CDL). |
+        | **C** | Routes and aerodromes | Route altitudes, aerodrome minima and local procedures for the areas where you fly. |
+        | **D** | Training | Training syllabi and checking programmes for flight crew, cabin crew and other operations personnel. |
+
+        ### Cues in the questions
+
+        **Part A**
+
+        - How to determine the quantities of fuel needed for each stage of flight
+        - The commander’s responsibilities for handling and reporting dangerous goods accidents or incidents
+        - How to **use** the MEL and CDL
+        - General operating policies and procedures across the fleet
+        - Company policy and procedures for using TCAS/ACAS
+        - Ground de-icing and anti-icing procedures
+        - General procedures for flight in icing conditions
+
+        **Part B**
+
+        - The MEL and CDL **for your aircraft type**
+        - Type-specific instructions, procedures and performance data
+        - Emergency evacuation, crew coordination and emergency station assignments
+        - Aircraft limitations for flight in known icing conditions
+        - Wind limits, take-off and landing procedures and performance data for contaminated runways
+
+        **Part C**
+
+        - Routes, aerodromes and operating sites
+        - Authorised areas of operation and route structure
+
+        **Part D**
+
+        - Training syllabi and checking programmes for flight and cabin crew
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
-        - correctAnswers:
+        - variables:
+            stem: "In case of contaminated runways, wind limitations may apply. Where are those limitations found?"
+            reason: "Wind limits on contaminated runways depend on the aircraft type. Look under **Limitations in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
             - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Wind limitations may apply when the runways are contaminated. Where can you find these limitations?"
+            reason: "Wind limits on contaminated runways depend on the aircraft type. Look under **Limitations in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the training syllabi and checking programmes for flight and cabin crew?"
+            reason: "**Part D** sets out what crew members must learn and how the operator checks their competence."
+          correctAnswers:
+            - text: Part D
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part C
+        - variables:
+            stem: "An AOC holder operates a fleet of complex motor-powered aircraft.\nWhich Part of the Operations Manual should describe how the quantities of fuel needed for the various stages of flight are determined (the fuel policy)?"
+            reason: "The operator sets its fuel policy in **Part A**. The fuel consumption data for a particular aircraft type are in Part B."
+          correctAnswers:
+            - text: Part A
           wrongAnswers:
             - text: Part B
-            - text: Part A
+            - text: Part C
             - text: Part D
+        - variables:
+            stem: "An aircraft commander flies for an AOC holder operating complex motor-powered aircraft.\n\nIn which part of the Operations Manual would they find their responsibilities with respect to the handling and reporting of Dangerous Goods accidents or incidents?"
+            reason: "The commander’s responsibilities for handling and reporting dangerous goods accidents and incidents are company procedures in **Part A**."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find information about the use of the Minimum Equipment and Configuration Deviation Lists?"
+            reason: "**Part A** explains how to use the MEL and CDL when deciding whether to dispatch. The lists for each aircraft type are in Part B."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the minimum equipment list (MEL) and configuration deviation list (CDL) for your aircraft type?"
+            reason: "The lists themselves are specific to the aircraft type. **Part B** contains the CDL in Section 8 and the MEL in Section 9. Part A explains how to use them."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "For Commercial Air Transport operators, which part of the OM (Operations Manual) normally contains instructions and information on routes, aerodromes and operating sites?"
+            reason: "**Part C** contains the information you need to operate on a particular route or at a particular aerodrome."
+          correctAnswers:
+            - text: Part C
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the operator’s authorised areas of operation, aerodromes and route structure?"
+            reason: "The operating areas, aerodromes and routes describe where the operator flies. Look in **Part C**."
+          correctAnswers:
+            - text: Part C
+          wrongAnswers:
+            - text: Part A
+            - text: Part B
+            - text: Part D
+        - variables:
+            stem: "Which part of the Operations Manual contains the general operating policies, instructions and procedures that apply across the fleet?"
+            reason: "The operator’s general policies and procedures belong in **Part A**."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the company policy and procedures for the use of TCAS/ACAS?"
+            reason: "The operator’s policy for using TCAS/ACAS belongs in **Part A**. Part B covers the response to a warning on a particular aircraft type."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the company’s procedures for de-icing and anti-icing on the ground?"
+            reason: "The operator’s ground de-icing and anti-icing procedures are in **Part A**. Part B covers the effect of the fluids on aircraft performance."
+          correctAnswers:
+            - text: Part A
+          wrongAnswers:
+            - text: Part B
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find type-related instructions and procedures for the aircraft flown?"
+            reason: "Use **Part B** for instructions and procedures specific to the aircraft type you fly."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the performance data for your aircraft type?"
+            reason: "The performance data for each aircraft type are in **Part B**, Section 4."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A flight crew member in Commercial Air Transport operations is looking for the instructions on preparing for emergency evacuation, including crew coordination and emergency station assignment.\n\nIn which part of the Operations Manual would they find these instructions?"
+            reason: "**Part B** describes how the crew prepare to evacuate that aircraft, including who goes to each emergency station. Part D covers evacuation training."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "A pilot flies for an AOC holder operating complex motor-powered aircraft.\nIn which part of the Operations Manual will they find the applicable limitations for flight in known icing conditions?"
+            reason: "The limitations for flying a particular aircraft type in known icing conditions are in **Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Where are the procedures associated with take-off and landing on contaminated runways found?"
+            reason: "Take-off and landing procedures for a contaminated runway depend on the aircraft type. Look under **Normal procedures in Part B**."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "In which part of the Operations Manual would you find the performance data for operations on contaminated runways?"
+            reason: "Look under **Performance in Part B** for the data you need to calculate take-off and landing distances on a contaminated runway."
+          correctAnswers:
+            - text: Part B
+          wrongAnswers:
+            - text: Part A
+            - text: Part C
+            - text: Part D
+        - variables:
+            stem: "Which two parts of the Operations Manual cover the operator’s general procedures for flight in icing conditions and the aircraft-specific icing limitations?"
+            reason: "**Part A** covers the operator’s general procedures for adverse weather, including icing. **Part B** gives the aircraft’s icing limitations and performance data."
+          correctAnswers:
+            - text: Parts A and B
+          wrongAnswers:
+            - text: Parts A and C
+            - text: Parts B and D
+            - text: Parts C and D
 - id: QWFOR
   subjectId: "070"
   chapterId: "071.02"
@@ -87,9 +351,11 @@
     - type: simple
       question: "In accordance with OPS regulations, the operator must ensure that the mass and balance documentation of a flight is stored for a minimum period of:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.115, Record-keeping
+        ### Part-ORO.MLR.115 — Record-keeping
 
         > (b) The following information used for the preparation and execution of a flight, and associated reports, shall be stored for **three months**: (1) the operational flight plan, if applicable; (2) route-specific notice(s) to airmen (NOTAM) and aeronautical information services (AIS) briefing documentation, if edited by the operator; (3) **mass and balance documentation**; […]
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: 3 months
@@ -97,96 +363,6 @@
             - text: 6 months
             - text: 1 year
             - text: 1 month
-- id: QADFS
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-705190
-    - ATPLQ-705248
-    - BGS-711463
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.01.06
-    - 071.02.12.03.08
-  templates:
-    - type: simple
-      question: |-
-        An AOC holder operates a fleet of complex motor-powered aircraft.
-        Which Part of the Operations Manual should describe how the quantities of fuel needed for the various stages of flight are determined (the fuel policy)?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.1.7 **Determination of the quantities of fuel** or amount of energy, oil and water methanol carried. […]
-        >
-        > 9 **DANGEROUS GOODS AND WEAPONS** […] (c) special notification requirements in the event of an accident or occurrence when dangerous goods are involved; […]
-        >
-        > 11 **HANDLING, NOTIFYING AND REPORTING ACCIDENTS, INCIDENTS AND OCCURRENCES** […]
-
-        Fuel quantities and the handling and reporting of dangerous goods occurrences are both described in Part A of the operations manual.
-      presets:
-        - correctAnswers:
-            - text: Part A
-          wrongAnswers:
-            - text: Part D
-            - text: Part C
-            - text: Part B
-    - type: simple
-      question: |-
-        An aircraft commander flies for an AOC holder operating complex motor-powered aircraft.
-
-        In which part of the Operations Manual would he/she find his/her responsibilities with respect to the handling and reporting of Dangerous Goods accidents or incidents?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.1.7 **Determination of the quantities of fuel** or amount of energy, oil and water methanol carried. […]
-        >
-        > 9 **DANGEROUS GOODS AND WEAPONS** […] (c) special notification requirements in the event of an accident or occurrence when dangerous goods are involved; […]
-        >
-        > 11 **HANDLING, NOTIFYING AND REPORTING ACCIDENTS, INCIDENTS AND OCCURRENCES** […]
-
-        Fuel quantities and the handling and reporting of dangerous goods occurrences are both described in Part A of the operations manual.
-      presets:
-        - correctAnswers:
-            - text: Part A.
-          wrongAnswers:
-            - text: Part D.
-            - text: Part B.
-            - text: Part C.
-- id: QUIDD
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-704234
-    - ATPLQ-706220
-    - ATPLQ-707977
-    - ATPLQ-708761
-    - AVEXAM-64287
-    - BGS-710418
-    - BGS-711404
-    - BGS-711462
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.01.07
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which part of the Operations Manual will he/she find information about the use of the Minimum Equipment and Configuration Deviation Lists?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **A GENERAL/BASIC** […] 8 OPERATING PROCEDURES […] 8.6 **Use of the minimum equipment and configuration deviation list(s).**
-
-        The list itself, for each aircraft type, sits in Part B (item 9, MEL, and item 8, CDL). The instructions on how to use them are in Part A.
-      presets:
-        - correctAnswers:
-            - text: Part A
-          wrongAnswers:
-            - text: Part C
-            - text: Part D
-            - text: Part B
 - id: QGNLL
   subjectId: "070"
   chapterId: "071.02"
@@ -213,37 +389,11 @@
             - text: start looking outside the flight deck to identify the obstacle or terrain causing the alert, to visually avoid it.
             - text: continue the approach. The decision for corrective actions rests with the Commander of the aircraft.
             - text: change the lateral track of the aircraft by at least 15 degrees left or right, but maintain the vertical path.
-- id: QNFRB
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-707633
-    - BGS-712095
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.02.01
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which document will he/she find type-related instructions and procedures for the aircraft flown?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.101, Operations manual – structure for CAT and IAM operations
-
-        > (b) **Part B**: Aircraft operating matters, comprising **all type-related instructions and procedures**, taking into account differences between types/classes, variants or individual aircraft used by the operator;
-      presets:
-        - correctAnswers:
-            - text: Operations Manual Part B.
-          wrongAnswers:
-            - text: Aircraft Operating Manual Part A.
-            - text: Aircraft User Manual Part B.
-            - text: Aircraft Flight Manual Part A.
 - id: QHCPR
   subjectId: "070"
   chapterId: "071.02"
   relatedQuestionIds:
-    - QNLVB
+    - QFSHR
   externalQuestionIds:
     - ATPLQ-702638
     - BGS-710257
@@ -256,11 +406,16 @@
     - type: simple
       question: "According to OPS regulations, the Minimum Equipment List of an aircraft is found in the:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
+        ### AMC3 Part-ORO.MLR.100 — Operations manual contents
 
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 9 **MINIMUM EQUIPMENT LIST (MEL)**: The MEL for each aircraft type or variant operated and the type(s)/area(s) of operation. […]
+        The operator includes the minimum equipment list (MEL) for each aircraft type in **Part B of the operations manual**. Part A explains how to use it.
 
-        The MEL is part of the operations manual (Part B).
+        - **Part A — General.** How the operator runs flights, including crew responsibilities, fuel policy and dispatch rules.
+        - **Part B — Aircraft.** How to operate each aircraft type, including limitations, normal and emergency procedures, performance data, the MEL and the CDL.
+        - **Part C — Routes and aerodromes.** What you need for a particular route or location, including minimum altitudes, local procedures and aerodrome restrictions.
+        - **Part D — Training.** How crew members and other operational staff are trained and checked.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: operations manual.
@@ -268,35 +423,6 @@
             - text: repair manual.
             - text: maintenance manual.
             - text: aircraft flight manual.
-- id: QNLVB
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QHCPR
-  externalQuestionIds:
-    - ATPLQ-709469
-    - AVEXAM-65242
-    - BGS-710021
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.01.02.02
-  templates:
-    - type: simple
-      question: |-
-        A flight crew member in Commercial Air Transport operations is looking for the instructions on preparing for emergency evacuation, including crew coordination and emergency station assignment.
-
-        They would expect to find these instructions in..
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 11 **EMERGENCY EVACUATION PROCEDURES**: 11.1 Instructions for **preparation for emergency evacuation, including crew coordination and emergency station assignment**.
-      presets:
-        - correctAnswers:
-            - text: the Operations Manual Part B.
-          wrongAnswers:
-            - text: "the Ground-Handling Manual.  "
-            - text: Airline Crew Notices.
-            - text: the Operations Manual Part C.
 - id: QQDWQ
   subjectId: "070"
   chapterId: "071.02"
@@ -311,9 +437,11 @@
     - type: simple
       question: When can a CAT operator use the MMEL instead of MEL?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105, Minimum equipment for flight
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > A flight shall not be commenced when any of the aeroplane's instruments, items of equipment or functions required for the intended flight are inoperative or missing, unless: (a) the aeroplane is operated in accordance with the operator's **MEL**; or (b) **the operator is approved by the competent authority to operate the aeroplane within the constraints of the master minimum equipment list (MMEL)** in accordance with point ORO.MLR.105(j) of Annex III.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Yes, if this arrangement is approved by the competent authority.
@@ -335,11 +463,13 @@
     - type: simple
       question: The Minimum Equipment List (MEL) is based on the (1) _____, and (2) _____ be LESS restrictive than the (3) _____.
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.105, Minimum equipment list
+        ### Part-ORO.MLR.105 — Minimum equipment list
 
         > (a) A minimum equipment list (MEL) shall be established […] **based on the relevant master minimum equipment list (MMEL)** […]
         >
         > (e) The operator shall: (1) establish rectification intervals for each inoperative instrument, item of equipment or function listed in the MEL. The rectification interval in the MEL **shall not be less restrictive than the corresponding rectification interval in the MMEL**; […]
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: (1) MMEL, (2) CANNOT, (3) MMEL
@@ -367,15 +497,19 @@
     - type: simple
       question: "The Minimum Equipment List (MEL) shall be established by:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.105, Minimum equipment list
+        ### Part-ORO.MLR.105 — Minimum equipment list
 
         > (a) A minimum equipment list (MEL) shall be established […] based on the relevant master minimum equipment list (MMEL) […]
         >
         > (b) **The MEL and any amendment thereto shall be approved by the competent authority.**
 
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > […] (a) the aeroplane is operated in accordance with **the operator's MEL**; […]
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: the operator and approved by the Authority.
@@ -386,15 +520,19 @@
     - type: simple
       question: "The M.E.L. (Minimum Equipment List) shall be established by:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.105, Minimum equipment list
+        ### Part-ORO.MLR.105 — Minimum equipment list
 
         > (a) A minimum equipment list (MEL) shall be established […] based on the relevant master minimum equipment list (MMEL) […]
         >
         > (b) **The MEL and any amendment thereto shall be approved by the competent authority.**
 
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > […] (a) the aeroplane is operated in accordance with **the operator's MEL**; […]
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: the operator
@@ -441,11 +579,13 @@
     - type: simple
       question: May a flight still be conducted, if during the pre-flight check, one of the flight instruments in an aircraft is found to be inoperative?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105, Minimum equipment for flight
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > A flight shall not be commenced when any of the aeroplane's instruments, items of equipment or functions required for the intended flight are inoperative or missing, unless: (a) the aeroplane is **operated in accordance with the operator's MEL** […]
 
         The flight can go ahead if the MEL allows the instrument to be inoperative. The commander's acceptance of the risk, or a back-up instrument, is not the criterion.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Yes, if the MEL allows for the instrument in question to be inoperative.
@@ -471,11 +611,13 @@
 
         Can the flight still be made?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105, Minimum equipment for flight
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > A flight shall not be commenced when any of the aeroplane's instruments, items of equipment or functions **required for the intended flight** are inoperative or missing, unless: (a) the aeroplane is operated in accordance with the operator's MEL […]
 
         If the missing item is not required (not listed as required in the MEL), the flight can be made.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Yes, if the item is not required in the MEL.
@@ -505,15 +647,19 @@
         MMEL: May be inoperative provided it is NOT required for navigation.   
          MEL: May be inoperative for VFR-by-day only; or; positioning flights if NOT required for navigation.
       explanation: |-
-        ### Regulation (EU) No 965/2012, ORO.MLR.105, Minimum equipment list
+        ### Part-ORO.MLR.105 — Minimum equipment list
 
         > (e) The operator shall: (1) establish rectification intervals […] The rectification interval in the MEL **shall not be less restrictive than** the corresponding rectification interval in the MMEL; […]
 
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.105
+        ### Part-CAT.IDE.A.105 — Minimum equipment for flight
 
         > […] (a) the aeroplane is operated in accordance with **the operator's MEL** […]
 
         The operator's MEL is the document the pilot uses. It may be more restrictive than the MMEL, never less. Here it allows the GPS to be inoperative for VFR by day only, so the flight can go ahead only if it is daylight and planned under VFR.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: This flight may be conducted as planned if it is daylight and the flight is planned according to VFR only.
@@ -537,13 +683,15 @@
     - type: simple
       question: According to OPS regulations what does \`anti-icing\`, in the case of ground procedures, mean?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM1 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM1 Part-CAT.OP.MPA.250 — Ice and other contaminants — Terminology
 
         > ‘Anti-icing’: the process of **protecting the aircraft to prevent contamination** due to existing or expected weather, typically by applying anti-icing fluids on uncontaminated aircraft surfaces.
         >
         > ‘Holdover time (HOT)’: **the period of time during which an anti-icing fluid provides protection** against frozen contamination to the treated aircraft surfaces. […]
 
         Anti-icing protects for a limited time (the holdover time), not indefinitely.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: A procedure that provides protection against the formation of frost or ice and accumulation of snow on treated surfaces of the aircraft for a limited period of time.
@@ -568,11 +716,13 @@
     - type: simple
       question: According to OPS regulations what does \`de-icing\`, in the case of ground procedures, mean?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM1 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM1 Part-CAT.OP.MPA.250 — Ice and other contaminants — Terminology
 
         > ‘De-icing’: the process of **eliminating frozen contamination from aircraft surfaces**, typically by applying de-icing fluids.
         >
         > ‘Contamination’: all forms of frozen or semi-frozen deposits on an aircraft, such as frost, snow, slush or ice.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: A procedure by which frost, ice, snow or slush is removed from an aircraft in order to provide uncontaminated surfaces.
@@ -615,7 +765,20 @@
   templates:
     - type: simple
       question: Which of the following operational scenario indicates understanding of the "Clean Aircraft Concept" with respect to aircraft de / anti-icing operations as determined by ICAO?
-      explanation: ""
+      explanation: |-
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
+
+        > The commander shall only commence take-off if the aircraft is **clear of any deposit that might adversely affect the performance or controllability of the aircraft**, except as permitted under (a) and in accordance with the AFM.
+
+        The upper surface of the horizontal stabiliser is a critical surface. If you cannot see it from the ground, requesting a **close-up inspection** is how you establish that treatment was effective.
+
+        - **Type II or IV fluid** can leave residues in sheltered areas. Inspection and removal follow the maintenance programme. There is no blanket requirement to wash off every trace before the next flight.
+        - **Retracting flaps and slats** may limit contamination in some conditions. It cannot keep the whole wing clean or replace an inspection.
+        - **Powder snow** can disturb airflow before it blows away. A higher take-off speed cannot substitute for removing contamination.
+
+        See also ICAO Doc 9640, Manual of Aircraft Ground De-icing/Anti-icing Operations.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: After completion of ground de/anti-icing, the Pilot in Command requests a close-up visual inspection of the horizontal stabiliser upper surface, which is not visible from the ground.
@@ -642,11 +805,13 @@
 
         There is only a short time before the next departure, what shall the commander do?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         Clear ice under the wings is a deposit that affects performance. Time pressure on a turnaround does not change this: the whole aircraft is treated before take-off.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Order a complete de-ice, following the Clean Aircraft Concept.
@@ -661,11 +826,13 @@
 
         What consideration should the Commander make?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         Clear ice under the wings is a deposit that affects performance. Time pressure on a turnaround does not change this: the whole aircraft is treated before take-off.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: The aircraft must be de-iced and anti-iced prior to take-off to comply with the "clean aircraft concept".
@@ -688,9 +855,11 @@
     - type: simple
       question: "The types of de-icing/anti-icing fluids available are:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > (b) Fluids (1) **Type I fluid**: […] (2) **Type II and Type IV fluids** contain thickeners […] (3) **Type III fluid** is a thickened fluid especially intended for use on aircraft with low rotation speeds.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Type I, II, III and IV.
@@ -714,11 +883,13 @@
     - type: simple
       question: Which of the following de-/anti-icing fluids are available, according to ICAO Doc 9640?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > (b) Fluids (1) **Type I fluid**: […] (2) **Type II and Type IV fluids** contain thickeners […] (3) **Type III fluid** is a thickened fluid especially intended for use on aircraft with low rotation speeds.
 
         The guidance material points to the ICAO Manual of Aircraft Ground De-icing/Anti-icing Operations (Doc 9640).
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Types I, II, III, and IV.
@@ -773,9 +944,11 @@
     - type: simple
       question: A de-icing /anti-icing procedure is carried out in two-steps. When does the hold-over time start?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > (c) Hold-over protection (1) […] With an one-step de-icing/anti-icing procedure, **the HOT begins at the commencement of de-icing/anti-icing**. With a two-step procedure, **the HOT begins at the commencement of the second (anti-icing) step**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: At the beginning of the anti-icing step.
@@ -786,9 +959,11 @@
     - type: simple
       question: When does the holdover time (HOT) start in a one-step de-icing / anti-icing process?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > (c) Hold-over protection (1) […] With an one-step de-icing/anti-icing procedure, **the HOT begins at the commencement of de-icing/anti-icing**. With a two-step procedure, **the HOT begins at the commencement of the second (anti-icing) step**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: At the start of the de-icing / anti-icing application.
@@ -938,15 +1113,17 @@
     - type: simple
       question: "The application of a type II anti-icing fluid on an aeroplane on the ground will provide a:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM1 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM1 Part-CAT.OP.MPA.250 — Ice and other contaminants — Terminology
 
         > ‘Holdover time (HOT)’: the period of time during which an anti-icing fluid provides protection against frozen contamination to the treated aircraft surfaces. It **depends among other variables, on the type and intensity of the precipitation, OAT, wind, the particular fluid (or fluid Type)** and aircraft design and aircraft configuration during the treatment.
 
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > The hold-over protection runs out: (i) at the commencement of the take-off roll (due to aerodynamic shedding of fluid); or (ii) when frozen deposits start to form or accumulate on treated aircraft surfaces […]
 
         The protection is limited in time, and does not last for the flight.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: limited time of protection, dependent on the outside temperature, precipitations and fluid mixture.
@@ -957,15 +1134,17 @@
     - type: simple
       question: "The application of a type II anti-icing fluid on an aircraft on the ground will provide a:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM1 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM1 Part-CAT.OP.MPA.250 — Ice and other contaminants — Terminology
 
         > ‘Holdover time (HOT)’: the period of time during which an anti-icing fluid provides protection against frozen contamination to the treated aircraft surfaces. It **depends among other variables, on the type and intensity of the precipitation, OAT, wind, the particular fluid (or fluid Type)** and aircraft design and aircraft configuration during the treatment.
 
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > The hold-over protection runs out: (i) at the commencement of the take-off roll (due to aerodynamic shedding of fluid); or (ii) when frozen deposits start to form or accumulate on treated aircraft surfaces […]
 
         The protection is limited in time, and does not last for the flight.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: limited holdover time, dependent on the outside temperature, precipitations and fluid mixture.
@@ -1077,7 +1256,12 @@
         You make a descent from a cruising altitude of FL370 to land at an airport with high humidity.
 
         Which of the following can be expected?
-      explanation: ""
+      explanation: |-
+        At FL 370 the outside air can be around −50 °C. During a long cruise, the wing and the fuel in its tanks gradually lose heat. The large mass of fuel warms slowly, so the skin over the tanks can remain **below freezing** well into the descent.
+
+        When warm, humid air meets the cold wing, the air next to the skin cools to saturation. Moisture can condense and freeze on the surface, even with an **outside air temperature above 0 °C**. This is cold-soaked wing icing.
+
+        What matters is the **skin temperature and available moisture**. Crossing 0 °C outside or descending through 10 000 ft does not by itself cause icing. Pitot probes are normally heated, so the same cold-soaking mechanism does not ordinarily block them.
       presets:
         - correctAnswers:
             - text: Icing may appear on the wings if the wing temperature is below 0°C.
@@ -1086,18 +1270,13 @@
             - text: Icing will appear on the wings when the OAT is below 0°C.
             - text: Icing will appear on the wings when the fuel temperature is above 0°C.
     - type: simple
-      question: You were flying at FL370 and then you land in a humid airport.
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Icing will appear on the wing if OAT falls below 0 ºC.
-          wrongAnswers:
-            - text: Icing will appear on the wing if temperature is above 0 ºC.
-            - text: Icing will appear on the wing if the aircraft descends below 10 000 feet.
-            - text: Pitot tube block.
-    - type: simple
       question: After making a descent from a cruising altitude of FL370 you land at an airport with high humidity. What can you expect?
-      explanation: ""
+      explanation: |-
+        At FL 370 the outside air can be around −50 °C. During a long cruise, the wing and the fuel in its tanks gradually lose heat. The large mass of fuel warms slowly, so the skin over the tanks can remain **below freezing** well into the descent.
+
+        When warm, humid air meets the cold wing, the air next to the skin cools to saturation. Moisture can condense and freeze on the surface, even with an **outside air temperature above 0 °C**. This is cold-soaked wing icing.
+
+        What matters is the **skin temperature and available moisture**. Crossing 0 °C outside or descending through 10 000 ft does not by itself cause icing. Pitot probes are normally heated, so the same cold-soaking mechanism does not ordinarily block them.
       presets:
         - correctAnswers:
             - text: Icing may appear on the wings if the wing temperature is below 0 °C.
@@ -1124,15 +1303,17 @@
 
         Supposing the aircraft is Taking-Off and the situation is detected on time, who is to blame for this mistake?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
-        ### Regulation (EU) No 965/2012, GM2 CAT.OP.MPA.250
+        ### GM2 Part-CAT.OP.MPA.250 — De-icing/anti-icing procedures
 
         > The commander continually monitors the environmental situation after the performed treatment. Prior to take-off, he/she performs a **pre-take-off check** […]
 
         The responsibility for commencing take-off lies with the commander, not with the de-icing organisation.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Commander.
@@ -1158,11 +1339,13 @@
 
         Who is responsible for this?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         The commander decides to commence take-off, so the commander is responsible for the aircraft being clear of deposits, whoever performed the treatment.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: PIC
@@ -1186,9 +1369,11 @@
     - type: simple
       question: Why are proper procedures required for ground de-icing and anti-icing of an aeroplane?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > Procedures established by the operator for de-icing and/or anti-icing are intended to **ensure that the aircraft is clear of contamination** so that degradation of aerodynamic characteristics or mechanical interference will not occur and, following anti-icing, to maintain the airframe in that condition during the appropriate HOT.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: To ensure effective removal of the ice and snow deposits by following established methods.
@@ -1199,9 +1384,11 @@
     - type: simple
       question: What is the primary objective of the aircraft's de-icing and anti-icing process?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > Procedures established by the operator for de-icing and/or anti-icing are intended to **ensure that the aircraft is clear of contamination** so that degradation of aerodynamic characteristics or mechanical interference will not occur and, following anti-icing, to maintain the airframe in that condition during the appropriate HOT.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: To follow a methodical process for effective removal of ice and snow deposits.
@@ -1252,9 +1439,11 @@
 
         Which of the following pieces of equipment does the aircraft need?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.IDE.A.165, Additional equipment for operations in icing conditions at night
+        ### Part-CAT.IDE.A.165 — Additional equipment for operations in icing conditions at night
 
         > Aeroplanes operated in expected or actual icing conditions at night shall be equipped with **a means to illuminate or detect the formation of ice**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: A means to detect ice formation.
@@ -1282,11 +1471,13 @@
 
         What should the pilot-in-command consider?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         Light snow at −6 °C is a condition conducive to ground icing, so the aircraft must be de-iced and anti-iced before take-off, even if this causes a delay.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: The prevailing weather conditions are such that the aircraft must be de-iced and anti-iced before take-off, even if this results in a delay.
@@ -1314,15 +1505,17 @@
 
         What shall the pilots do?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
-        ### Regulation (EU) No 965/2012, GM2 CAT.OP.MPA.250
+        ### GM2 Part-CAT.OP.MPA.250 — De-icing/anti-icing procedures
 
         > During conditions conducive to aircraft icing on the ground or after de-icing and/or anti-icing, an aircraft is **not dispatched for departure unless it has been given a contamination check or a post-treatment check** by a trained and qualified person. […]
 
         Freezing fog is a condition conducive to ground icing. With the de-icing equipment unavailable the aircraft cannot be cleared, so the crew waits.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Remain at the airport until the equipment is available.
@@ -1411,9 +1604,11 @@
     - type: simple
       question: Which of the following aerodynamic consequences could occur during takeoff if the flight surfaces weren't properly cleared?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > Any deposit of frost, ice, snow or slush on the external surfaces of an aircraft may drastically affect its flying qualities because of **reduced aerodynamic lift, increased drag**, modified stability and control characteristics.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Increase in drag and reduction in lift.
@@ -1435,11 +1630,13 @@
     - type: simple
       question: "On an inspection of the aeroplane prior to take-off  a build-up of ice is visible on the wings. The commander should:"
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         Visible ice on the wings means take-off is not commenced. There is no permitted thickness or area of ice.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: not commence take-off when ice is visible on the flight surfaces
@@ -1450,11 +1647,13 @@
     - type: simple
       question: What action should a Pilot take when ice is spotted on the wings' surface during preparation for take-off ?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### Part-CAT.OP.MPA.250 — Ice and other contaminants — Ground procedures
 
         > (b) The commander shall **only commence take-off if the aircraft is clear of any deposit** that might adversely affect the performance or controllability of the aircraft, except as permitted under (a) and in accordance with the AFM.
 
         Visible ice on the wings means take-off is not commenced. There is no permitted thickness or area of ice.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Its unsafe to take-off, due to the possible damage on the engines blades intake.
@@ -1479,9 +1678,11 @@
     - type: simple
       question: Which of the following describes the most significant hazard associated with ice breaking off from the airframe turbojet aeroplane during take-off?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > […] engine operation may be seriously affected by **the ingestion of snow or ice, thereby causing engine stall or compressor damage**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Ingestion into an engine with subsequent damage to the fan and/or compressor blades.
@@ -1492,9 +1693,11 @@
     - type: simple
       question: What is the most significant hazard, during take-off, when ice is released from the airframe surface?
       explanation: |-
-        ### Regulation (EU) No 965/2012, GM3 CAT.OP.MPA.250, Ice and other contaminants — ground procedures
+        ### GM3 Part-CAT.OP.MPA.250 — De-icing/anti-icing background information
 
         > […] engine operation may be seriously affected by **the ingestion of snow or ice, thereby causing engine stall or compressor damage**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: The engine fan and compressor can be damaged.
@@ -1623,71 +1826,6 @@
             - text: It collects more on the leading edges of the lift-producing surfaces.
             - text: De-icing fluid tends to remain on critical flight surfaces when the aircraft is on the ground and may become a hazard.
             - text: Any rain coming down has more of a chance to turn into drizzle and therefore be more difficult to remove.
-- id: QFSHR
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QVZXC
-  externalQuestionIds:
-    - ATPLQ-713036
-    - AVEXAM-29428
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.02.02.06
-  templates:
-    - type: simple
-      question: In case of contaminated runways, wind limitations may apply. Where are those limitations found?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (h) **wind limits, including operations on contaminated runways**; […]
-      presets:
-        - correctAnswers:
-            - text: Part B of the Operations Manual.
-          wrongAnswers:
-            - text: Part A of the Operations Manual.
-            - text: Part C of the Operations Manual.
-            - text: Part D of the Operations Manual.
-    - type: simple
-      question: Wind limitations may apply when the runways are contaminated. Where can you find these limitations?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (h) **wind limits, including operations on contaminated runways**; […]
-      presets:
-        - correctAnswers:
-            - text: Part B of the Operations Manual.
-          wrongAnswers:
-            - text: Part C of the Operations Manual.
-            - text: Part A of the Operations Manual.
-            - text: Part D of the Operations Manual.
-- id: QVZXC
-  subjectId: "070"
-  chapterId: "071.02"
-  relatedQuestionIds:
-    - QFSHR
-  externalQuestionIds:
-    - ATPLQ-703119
-    - BGS-711344
-  annexes: []
-  learningObjectiveIds:
-    - 071.02.02.02.06
-  templates:
-    - type: simple
-      question: |-
-        A pilot flies for an AOC holder operating complex motor-powered aircraft.
-        In which document will he/she find the applicable limitations for flight in known icing conditions?
-      explanation: |-
-        ### Regulation (EU) No 965/2012, AMC3 ORO.MLR.100, Operations manual – general
-
-        > **B AIRCRAFT OPERATING MATTERS — TYPE RELATED** […] 1 LIMITATIONS […] (c) types of operation that are approved (e.g. VFR/IFR, CAT II/III, RNP, **flights in known icing conditions**, etc.); […]
-      presets:
-        - correctAnswers:
-            - text: Operations Manual Part B.
-          wrongAnswers:
-            - text: Operational Suitability Data (OSD).
-            - text: Operations Manual Part A.
-            - text: Minimum Equipment and Limitations List (MELL).
 - id: QLEMU
   subjectId: "070"
   chapterId: "071.02"
@@ -1939,9 +2077,11 @@
 
         What is the Commander of the flight required to do?
       explanation: |-
-        ### Regulation (EU) No 965/2012, CAT.GEN.MPA.105, Responsibilities of the commander
+        ### Part-CAT.GEN.MPA.105 — Responsibilities of the commander
 
         > (d) Bird hazards and strikes: (1) Whenever a potential bird hazard is observed, the commander shall inform the air traffic service (ATS) unit as soon as flight crew workload allows. […] Whenever an aircraft for which the commander is responsible suffers a bird strike that results in **significant damage to the aircraft or the loss or malfunction of any essential service**, the commander shall **submit a written bird strike report after landing to the competent authority**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: Submit a written bird strike report, after landing, to the Competent Authority.
@@ -2277,8 +2417,7 @@
 - id: QOYRW
   subjectId: "070"
   chapterId: "071.02"
-  relatedQuestionIds:
-    - QKROJ
+  relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-713714
     - AVEXAM-36581
@@ -3060,7 +3199,14 @@
   templates:
     - type: simple
       question: Which of the following statements regarding the cooling of hot brakes and wheel fires is correct?
-      explanation: ""
+      explanation: |-
+        Braking converts kinetic energy into heat. If one area of a hot wheel cools rapidly, the metal there contracts while the hotter metal around it resists that contraction. The resulting **thermal stress** can crack the wheel. Pressure in an inflated tyre can then cause an explosive failure.
+
+        - **Fusible plugs** release tyre pressure when they melt. They do not remove the heat stored in the brakes or make dry chemical the only suitable agent.
+        - **Carbon dioxide** can suppress flames but removes little of the heat stored in the brake assembly. Re-ignition remains possible.
+        - **Water fog** can cool hot brakes. The hazard is rapid, uneven cooling of the wheel, especially when concentrated on one spot.
+
+        Further reading: ICAO Doc 9137, Airport Services Manual, Part 1 — Rescue and firefighting, § 12.2.4
       presets:
         - correctAnswers:
             - text: Rapid cooling of a hot wheel may cause an explosive failure of the wheel.
@@ -4572,7 +4718,14 @@
         You try to inform ATC about the hijack, but during the breach, all radios were destroyed.
 
         How could you try to inform ATC?
-      explanation: ""
+      explanation: |-
+        ### ICAO Annex 2, 3.7.1, Unlawful interference
+
+        > An aircraft which is being subjected to unlawful interference shall endeavour to **notify the appropriate ATS unit** of this fact, any significant circumstances associated therewith and any deviation from the current flight plan necessitated by the circumstances […]
+
+        If voice communication is lost but a data link remains available, **CPDLC** lets you send a message directly to the controller. ADS-B broadcasts surveillance data and cannot carry that message. Code 7600 indicates a communication failure.
+
+        The scenario assumes that an independent data link survived. If every radio link was destroyed, CPDLC would also be unavailable.
       presets:
         - correctAnswers:
             - text: Try to contact ATC via CPDLC.
@@ -4586,7 +4739,14 @@
         The pilots try to inform ATC about the unlawful interference, but during this attempt, all radios were destroyed.
 
         What methods could be used to attempt to notify ATC?
-      explanation: ""
+      explanation: |-
+        ### ICAO Annex 2, 3.7.1, Unlawful interference
+
+        > An aircraft which is being subjected to unlawful interference shall endeavour to **notify the appropriate ATS unit** of this fact, any significant circumstances associated therewith and any deviation from the current flight plan necessitated by the circumstances […]
+
+        If voice communication is lost but a data link remains available, **CPDLC** lets you send a message directly to the controller. ADS-B broadcasts surveillance data and cannot carry that message. Code 7600 indicates a communication failure.
+
+        The scenario assumes that an independent data link survived. If every radio link was destroyed, CPDLC would also be unavailable.
       presets:
         - correctAnswers:
             - text: Try to contact ATC via CPDLC.
@@ -5001,7 +5161,12 @@
         Each Contracting State concerned with an act of unlawful interference shall provide all pertinent information concerning the security aspects of the act as soon as practicable after the act is resolved.
 
         To whom shall this report be provided?
-      explanation: ""
+      explanation: |-
+        ### ICAO Annex 17 § 5.3.1 — Exchange of information and reporting
+
+        > Each Contracting State concerned with an act of unlawful interference shall provide **ICAO** with all pertinent information concerning the security aspects of the act of unlawful interference as soon as practicable after the act is resolved.
+
+        Source: ICAO Annex 17, Aviation Security, Chapter 5
       presets:
         - correctAnswers:
             - text: ICAO
@@ -5550,7 +5715,14 @@
   templates:
     - type: simple
       question: Why are large aeroplane required to be equipped with a fuel jettisoning system?
-      explanation: ""
+      explanation: |-
+        ### CS 25.1001 — Fuel jettisoning system
+
+        > **(a) A fuel jettisoning system must be installed on each aeroplane unless it is shown that the aeroplane meets the climb requirements of CS 25.119 and 25.121(d) at maximum take-off weight**, less the actual or computed weight of fuel necessary for a 15-minute flight comprised of a take-off, go-around, and landing at the airport of departure with the aeroplane configuration, speed, power, and thrust the same as that used in meeting the applicable take-off, approach, and landing climb performance requirements of this CS-25.
+
+        The correct answer "to reduce aircraft mass after take-off in order to comply with climb gradients required under CS-25" can cause some confusion regarding to what climb gradients we are talking about. The climb gradients of CS 25.119 and 25.121(d) are climb gradient requirements for **go-around performance**. Not Departure climb gradients.
+
+        Source: EASA Certification Specifications for Large Aeroplanes (CS-25)
       presets:
         - correctAnswers:
             - text: To reduce aircraft mass after take-off in order to comply with the climb gradients required under CS 25.
@@ -5891,34 +6063,137 @@
 - id: QKROJ
   subjectId: "070"
   chapterId: "071.02"
-  relatedQuestionIds:
-    - QOYRW
+  relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLQ-704671
+    - ATPLQ-706427
+    - ATPLQ-707212
+    - ATPLQ-707399
     - ATPLQ-708184
+    - ATPLQ-709940
+    - ATPLQ-719079
+    - BGS-710522
+    - BGS-711494
+    - BGS-711804
+    - BGS-711805
+    - BGS-711806
     - BGS-711807
     - BGS-711808
+    - BGS-711809
     - BGS-711884
   annexes:
+    - id: ABCMO
+      annexId: label-dangerous-goods
+    - id: ACDTH
+      annexId: label-dangerous-goods
+      viewport: [40, 8, 240, 240]
+    - id: AHCIF
+      annexId: label-dangerous-goods
+      viewport: [360, 8, 240, 240]
+    - id: AWBZE
+      annexId: label-dangerous-goods
+      viewport: [680, 8, 240, 240]
+    - id: AMJLZ
+      annexId: label-dangerous-goods
+      viewport: [1000, 8, 240, 240]
+    - id: AFZFN
+      annexId: label-dangerous-goods
+      viewport: [40, 344, 240, 240]
+    - id: AKXII
+      annexId: label-dangerous-goods
+      viewport: [360, 344, 240, 240]
+    - id: AZUAM
+      annexId: label-dangerous-goods
+      viewport: [680, 344, 240, 240]
+    - id: AWWGF
+      annexId: label-dangerous-goods
+      viewport: [1000, 344, 240, 240]
     - id: ABAKN
-      annexId: label-hazard-5-1
+      annexId: label-dangerous-goods
+      viewport: [40, 680, 240, 240]
+    - id: APOBO
+      annexId: label-dangerous-goods
+      viewport: [360, 680, 240, 240]
+    - id: AFWJR
+      annexId: label-dangerous-goods
+      viewport: [680, 680, 240, 240]
+    - id: AHANW
+      annexId: label-dangerous-goods
+      viewport: [1000, 680, 240, 240]
+    - id: ACTLH
+      annexId: label-dangerous-goods
+      viewport: [40, 1016, 240, 240]
+    - id: AYUKB
+      annexId: label-dangerous-goods
+      viewport: [360, 1016, 240, 240]
+    - id: ADNQA
+      annexId: label-dangerous-goods
+      viewport: [680, 1016, 240, 240]
+    - id: APNFW
+      annexId: label-dangerous-goods
+      viewport: [1000, 1016, 240, 240]
   learningObjectiveIds:
     - 071.02.12.02.04
   templates:
-    - type: simple
+    - type: definition
       question: |-
         Refer to figure.
 
         What kind of dangerous goods is specified by the label?
 
-        ![](annex:ABAKN:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Oxidizing substances.
-          wrongAnswers:
-            - text: Flammable solids.
-            - text: Flammable gases.
-            - text: Corrosive substances.
+        ![](annex:{{term}}:md)
+      explanation: |-
+        ![](annex:ABCMO:lg:centered)
+      options:
+        - id: ODGL0001
+          term: ABAKN
+          definition: Oxidizing substances.
+        - id: ODGL0002
+          term: ACDTH
+          definition: Explosives.
+        - id: ODGL0003
+          term: AHCIF
+          definition: Flammable gases.
+        - id: ODGL0004
+          term: AWBZE
+          definition: Non-flammable, non-toxic gases.
+        - id: ODGL0005
+          term: AMJLZ
+          definition: Toxic gases.
+        - id: ODGL0006
+          term: AFZFN
+          definition: Flammable liquids.
+        - id: ODGL0007
+          term: AKXII
+          definition: Flammable solids.
+        - id: ODGL0008
+          term: AZUAM
+          definition: Spontaneously combustible substances.
+        - id: ODGL0009
+          term: AWWGF
+          definition: Substances dangerous when wet.
+        - id: ODGL0010
+          term: APOBO
+          definition: Organic peroxides.
+        - id: ODGL0011
+          term: AFWJR
+          definition: Toxic substances.
+        - id: ODGL0012
+          term: AHANW
+          definition: Infectious substances.
+        - id: ODGL0013
+          term: ACTLH
+          definition: Radioactive material.
+        - id: ODGL0014
+          term: AYUKB
+          definition: Corrosive substances.
+        - id: ODGL0015
+          term: ADNQA
+          definition: Other miscellaneous dangerous goods.
+        - id: ODGL0016
+          term: APNFW
+          definition: Lithium or sodium-ion batteries.
+      fakeOptions: []
 - id: QTUNT
   subjectId: "070"
   chapterId: "071.02"

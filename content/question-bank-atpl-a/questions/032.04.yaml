@@ -1039,7 +1039,11 @@
         The only difference between the data is the thrust setting, however, one result of the different calculations is that...
 
         ![](annex:ASSNQ:md)
-      explanation: ""
+      explanation: |-
+        - **Same TOD/ASD ratio — Incorrect.** A balanced runway gives you equal distances available to go and stop. The ratio of the distances required can change with thrust.
+        - **FLEX uses the highest possible V₁ — Incorrect.** The green GO line is near the end of the runway. The red STOP line shows that there is still room to spare.
+        - **Both take-offs are unbalanced — Incorrect.** The blue all-engines line is irrelevant to this comparison. You only compare the engine-out GO and STOP lines.
+        - **TOGA uses the balanced field principle — Correct.** The GO and STOP lines nearly coincide. Balancing these distances gives you the highest take-off mass permitted by the runway length in this case.
       presets:
         - correctAnswers:
             - text: the TOGA take-off uses the principle of a balanced field take-off, as this gives the best relationship between distances and weight.
@@ -1625,7 +1629,8 @@
 - id: QXCMR
   subjectId: "032"
   chapterId: "032.04"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFSHR
   externalQuestionIds:
     - ATPLQ-327946
     - AVEXAM-61264
@@ -1633,13 +1638,27 @@
   annexes: []
   learningObjectiveIds:
     - 032.04.01.07.07
+    - 032.04.01.07.08
+    - 032.04.01.07.09
   templates:
     - type: simple
       question: |-
         You are the pilot of a jet transport aeroplane and are doing performance calculations for your departure on a contaminated runway with a strong crosswind-component.
 
         Which of the following statements best describes guidance for calculating take-off performance?
-      explanation: ""
+      explanation: |-
+        ### AMC3 Part-ORO.MLR.100 — Operations manual contents
+
+        A contaminated runway can reduce directional control. Before calculating take-off performance, check the crosswind limit for your aircraft type and the reported runway condition in **Part B**.
+
+        Within Part B, use **Limitations** for wind limits, **Normal procedures** for take-off and landing techniques, and **Performance** for the data needed to calculate distances.
+
+        - **Part A — General.** How the operator runs flights, including crew responsibilities, fuel policy and dispatch rules.
+        - **Part B — Aircraft.** How to operate each aircraft type, including limitations, normal and emergency procedures, performance data, the MEL and the CDL.
+        - **Part C — Routes and aerodromes.** What you need for a particular route or location, including minimum altitudes, local procedures and aerodrome restrictions.
+        - **Part D — Training.** How crew members and other operational staff are trained and checked.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex III (Part-ORO)
       presets:
         - correctAnswers:
             - text: Special crosswind limitations may apply in case of contaminated runways. Aircraft-type-specific limitations are to be found in the Operations Manual Part B.
@@ -1647,72 +1666,6 @@
             - text: Crosswind limitations are only given for dry runway surface conditions. Aircraft-type-specific limitations are to be found in the Operations Manual Part C.
             - text: Crosswind limitations are only given for dry runway surface conditions. Aircraft-type-specific limitations are to be found in the Operations Manual Part A.
             - text: Special crosswind limitations may apply in case of contaminated runways. Aircraft-type-specific limitations are to be found in the Operations Manual Part D.
-- id: QNRBF
-  subjectId: "032"
-  chapterId: "032.04"
-  relatedQuestionIds:
-    - QVVUQ
-  externalQuestionIds:
-    - ATPLQ-322579
-    - AVEXAM-92199
-    - AVEXAM-98112
-  annexes: []
-  learningObjectiveIds:
-    - 032.04.01.07.08
-  templates:
-    - type: simple
-      question: Where are the procedures associated with take-off and landing on contaminated runways found?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Part B of the Operations Manual
-          wrongAnswers:
-            - text: Part D of the Operations Manual
-            - text: Part A of the Operations Manual
-            - text: Part C of the Operations Manual
-- id: QVVUQ
-  subjectId: "032"
-  chapterId: "032.04"
-  relatedQuestionIds:
-    - QNRBF
-  externalQuestionIds:
-    - ATPLQ-326584
-    - BGS-321209
-  annexes: []
-  learningObjectiveIds:
-    - 032.04.01.07.08
-  templates:
-    - type: simple
-      question: Aircraft-type-specific procedures for take-off and landing on contaminated runways can be found in the Operations Manual \_\_\_\_\_, under Normal procedures.
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Part B
-          wrongAnswers:
-            - text: Part C
-            - text: Part D
-            - text: Part A
-- id: QWLLE
-  subjectId: "032"
-  chapterId: "032.04"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-701205
-    - BGS-711811
-  annexes: []
-  learningObjectiveIds:
-    - 032.04.01.07.09
-  templates:
-    - type: simple
-      question: For Commercial Air Transport operations, the performance data associated with operations on contaminated runways is found In the Operations Manual..
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Part B
-          wrongAnswers:
-            - text: Part A
-            - text: Part C
-            - text: Part D
 - id: QAQMD
   subjectId: "032"
   chapterId: "032.04"

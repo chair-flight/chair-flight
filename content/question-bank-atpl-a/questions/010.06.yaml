@@ -705,9 +705,14 @@
   externalQuestionIds:
     - ATPLQ-101686
     - AVEXAM-98774
+    - ATPLQ-104764
+    - ATPLQ-106026
   annexes:
     - id: AGKTT
       annexId: diagram-obstacle-areas
+    - id: AFGDQ
+      annexId: diagram-obstacle-areas
+      viewport: [795, 665, 655, 266]
   learningObjectiveIds:
     - 010.06.04.02.01
   templates:
@@ -716,7 +721,16 @@
         Which one describes correctly the primary and secondary areas?
 
         ![](annex:AGKTT:sm:expandable)
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 1, Chapter 1, 1.3
+
+        > 1.3.1 […] The vertical cross-section of each segment is divided into primary and secondary areas. Full obstacle clearances are applied over the primary areas reducing to zero at the outer edges of the secondary areas […]
+        >
+        > 1.3.2 On straight segments, the width of the primary area at any given point is equal to **one-half of the total width**. The width of each secondary area is equal to **one-quarter of the total width**.
+
+        Figure D shows one primary area of one-half the total width, centred on the track, with a secondary area reducing to zero with a width of one-quarter on each side.
+
+        ![Primary and secondary areas](annex:AFGDQ:md)
       presets:
         - correctAnswers:
             - text: Figure D
@@ -724,19 +738,6 @@
             - text: Figure A
             - text: Figure C
             - text: Figure B
-- id: QOXUG
-  subjectId: "010"
-  chapterId: "010.06"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-104764
-    - ATPLQ-106026
-  annexes:
-    - id: ABRUV
-      annexId: diagram-obstacle-areas
-  learningObjectiveIds:
-    - 010.06.04.02.01
-  templates:
     - type: simple
       question: |-
         Refer to figure.
@@ -745,15 +746,24 @@
 
         These areas for a straight track segment are represented by the following figure:
 
-        ![](annex:ABRUV:md)
-      explanation: ""
+        ![](annex:AGKTT:sm:expandable)
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 1, Chapter 1, 1.3
+
+        > 1.3.1 […] The vertical cross-section of each segment is divided into primary and secondary areas. Full obstacle clearances are applied over the primary areas reducing to zero at the outer edges of the secondary areas […]
+        >
+        > 1.3.2 On straight segments, the width of the primary area at any given point is equal to **one-half of the total width**. The width of each secondary area is equal to **one-quarter of the total width**.
+
+        Figure D shows one primary area of one-half the total width, centred on the track, with a secondary area reducing to zero with a width of one-quarter on each side.
+
+        ![Primary and secondary areas](annex:AFGDQ:md)
       presets:
         - correctAnswers:
-            - text: D
+            - text: Figure D
           wrongAnswers:
-            - text: B
-            - text: A
-            - text: C
+            - text: Figure B
+            - text: Figure A
+            - text: Figure C
 - id: QFOWC
   subjectId: "010"
   chapterId: "010.06"
@@ -1876,6 +1886,11 @@
   annexes:
     - id: AOUMJ
       annexId: chart-enroute-bto-holding
+    - id: AHPNW
+      annexId: chart-enroute-bto-holding
+      viewport: [250, 125, 210, 240]
+      annotations:
+        - { type: line, from: [321.4, 293], to: [342, 187], color: "#db100066", width: 8 }
   learningObjectiveIds:
     - 010.06.05.01.03
   templates:
@@ -1883,10 +1898,13 @@
       question: |-
         Refer to figure.
 
-        The inbound leg of the holding pattern is on the track (1) \_\_\_\_\_ and the outbound end is located at the (2) \_\_\_\_\_ end of the holding pattern.
+        The inbound leg of the holding pattern is on the track ______ and the outbound end is located at the ______ end of the holding pattern.
 
         ![](annex:AOUMJ:md)
-      explanation: ""
+      explanation: |-
+        The inbound leg is the one flown towards the holding fix, BTO, on track **010°** (highlighted). The outbound leg is flown on 190° and ends at the **southern** end of the pattern.
+
+        ![Holding pattern with the inbound track highlighted](annex:AHPNW:md)
       presets:
         - correctAnswers:
             - text: (1) 010 degrees; (2) southern.

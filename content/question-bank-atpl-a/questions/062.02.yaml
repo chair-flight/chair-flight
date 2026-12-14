@@ -1294,6 +1294,7 @@
   subjectId: "062"
   chapterId: "062.02"
   relatedQuestionIds:
+    - QHUWA
     - QDFFK
   externalQuestionIds:
     - ATPLQ-627961
@@ -1302,27 +1303,351 @@
   annexes:
     - id: AGLPU
       annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 66 }
+        - { type: svg, class: heading-card, rotation: -225 }
+    - id: AGYJP
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: south-west, opacity: 1 }
+    - id: AKQXU
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 294 }
+        - { type: svg, class: heading-card, rotation: -135 }
+    - id: AKZEB
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: south-east, opacity: 1 }
+    - id: ASMRN
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 60 }
+        - { type: svg, class: heading-card, rotation: -45 }
+    - id: ATAOA
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: north-east, opacity: 1 }
+    - id: ASUYH
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 300 }
+        - { type: svg, class: heading-card, rotation: -315 }
+    - id: ABLPQ
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: north-west, opacity: 1 }
+    - id: ATFSV
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 55 }
+        - { type: svg, class: heading-card, rotation: -240 }
+    - id: ADNIG
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: west-south-west, opacity: 1 }
+    - id: ASILB
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 290 }
+        - { type: svg, class: heading-card, rotation: -120 }
+    - id: APLTF
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: east-south-east, opacity: 1 }
   learningObjectiveIds:
     - 062.02.02.02.03
     - 062.02.02.02.06
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         The ADF in the aircraft has been tuned to a nearby NDB, which has been identified.
         The annex shows the accompanying RBI and the direction indicator (DI) in the aircraft, which is correctly aligned with the on-board compass.
         Ignoring any effects of turn radius, and assuming an appropriate intercept, choose the correct statement from the below.
 
-        ![](annex:AGLPU:md)
-      explanation: ""
+        ![](annex:{{instruments}}:md:expandable)
+      explanation: |-
+        Your heading is **{{heading}}°**. With N at the top of the RBI, the needle shows the NDB about **{{angle}}° to your {{side}}**. That gives you a magnetic bearing to the NDB (QDM) of **{{heading}}° {{sign}} {{angle}}° = {{qdm}}°**.
+
+        ![Intercepting QDM {{inbound}}° in still air.](annex:{{plan}}:lg:centered:expandable)
+
+        As you continue on {{heading}}°, the needle moves {{sense}}. When it points to {{clock}} o’clock, the NDB is directly off your {{side}} wing. Your QDM is now **{{heading}}° {{sign}} 90° = {{inbound}}°**.
+
+        - Both **{{parallel}}°** options lie on the east–west line through the NDB. You’re already {{direction}} of it and flying further {{direction}}.
+        - You’d cross **QDR {{outbound}}°** later, but a {{opposite}} turn there would take you away from the beacon.
+
+        **Continue on {{heading}}° until the RBI reads {{abeam}}°, then turn {{side}} onto {{inbound}}° towards the NDB.**
       presets:
-        - correctAnswers:
+        - variables:
+            instruments: AGLPU
+            plan: AGYJP
+            heading: "225"
+            angle: 66
+            side: right
+            sign: "+"
+            qdm: "291"
+            inbound: "315"
+            sense: clockwise
+            clock: 3
+            parallel: "270"
+            direction: south
+            outbound: "180"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
             - text: To intercept QDM 315°, continue on the present heading and turn right towards the NDB.
           wrongAnswers:
             - text: To intercept QDR 180°, continue on the present heading and turn left towards the NDB.
             - text: To intercept QDM 270°, continue on the present heading and turn right towards the NDB.
             - text: To intercept QDR 270°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: AKQXU
+            plan: AKZEB
+            heading: "135"
+            angle: 66
+            side: left
+            sign: "−"
+            qdm: "069"
+            inbound: "045"
+            sense: anticlockwise
+            clock: 9
+            parallel: "090"
+            direction: south
+            outbound: "180"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 045°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn right away from the NDB.
+        - variables:
+            instruments: ASMRN
+            plan: ATAOA
+            heading: "045"
+            angle: 60
+            side: right
+            sign: "+"
+            qdm: "105"
+            inbound: "135"
+            sense: clockwise
+            clock: 3
+            parallel: "090"
+            direction: north
+            outbound: "360"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
+            - text: To intercept QDM 135°, continue on the present heading and turn right towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 360°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: ASUYH
+            plan: ABLPQ
+            heading: "315"
+            angle: 60
+            side: left
+            sign: "−"
+            qdm: "255"
+            inbound: "225"
+            sense: anticlockwise
+            clock: 9
+            parallel: "270"
+            direction: north
+            outbound: "360"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 225°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 360°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 270°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 270°, continue on the present heading and turn right away from the NDB.
+        - variables:
+            instruments: ATFSV
+            plan: ADNIG
+            heading: "240"
+            angle: 55
+            side: right
+            sign: "+"
+            qdm: "295"
+            inbound: "330"
+            sense: clockwise
+            clock: 3
+            parallel: "270"
+            direction: south
+            outbound: "180"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
+            - text: To intercept QDM 330°, continue on the present heading and turn right towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDM 270°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDR 270°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: ASILB
+            plan: APLTF
+            heading: "120"
+            angle: 70
+            side: left
+            sign: "−"
+            qdm: "050"
+            inbound: "030"
+            sense: anticlockwise
+            clock: 9
+            parallel: "090"
+            direction: south
+            outbound: "180"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 030°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn right away from the NDB.
+- id: QHUWA
+  subjectId: "062"
+  chapterId: "062.02"
+  relatedQuestionIds:
+    - QNEIB
+    - QDFFK
+  externalQuestionIds:
+    - BGS-621256
+  annexes:
+    - id: ASQSH
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -120 }
+        - { type: svg, class: adf-needle, rotation: -38 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: 60 }
+    - id: AVZAY
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdr-240, opacity: 1 }
+    - id: AZGEM
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -260 }
+        - { type: svg, class: adf-needle, rotation: 55 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: -20 }
+    - id: ALIQO
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdm-350, opacity: 1 }
+    - id: ANSOF
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -15 }
+        - { type: svg, class: adf-needle, rotation: -95 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: 145 }
+    - id: AJXBR
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdr-055, opacity: 1 }
+  learningObjectiveIds:
+    - 062.02.02.02.03
+    - 062.02.02.02.06
+  templates:
+    - type: simple
+      question: |-
+        The RMI shows a VOR and an NDB, both tuned and identified. Considering the yellow ADF needle, which statement is correct?
+
+        Assume still air and ignore the turn radius.
+
+        ![](annex:{{instrument}}:md:expandable)
+      explanation: |-
+        The **yellow needle** points to the **NDB**. The **green needle** points to the **VOR**.
+
+        1. Mark the NDB with north at the top. The yellow needle points to **QDM {{qdm}}°**. Its tail reads **{{qdr}}°**, so place a dot on that bearing from the NDB. This is your position.
+        2. Draw **QDR {{bearing}}°** from the NDB. Extend the line through the beacon. On the other side, {{bearing}}° points **towards** the NDB, so that half is **QDM {{bearing}}°**.
+        3. Place the aircraft on your dot. Draw a line on **{{heading}}°**, the heading at the top of the RMI. In still air, this is your track.
+
+        ![](annex:{{plan}}:lg:centered:expandable)
+
+        To put the NDB straight ahead now, you’d have to turn onto **{{qdm}}°**. That rules out both {{turnOne}}° and {{turnTwo}}°.
+
+        **On heading {{heading}}°, you cross {{answer}}°** at the blue dot. {{other}}° lies on the other side of the NDB.
+      presets:
+        - variables:
+            instrument: ASQSH
+            plan: AVZAY
+            heading: "120"
+            qdm: "082"
+            qdr: "262"
+            bearing: "240"
+            turnOne: "030"
+            turnTwo: "210"
+            answer: QDR 240
+            other: QDM 240
+          correctAnswers:
+            - text: On your present heading, you will cross QDR 240°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDM 240°.
+            - text: Turning onto 030° now will put the NDB straight ahead.
+            - text: Turning onto 210° now will put the NDB straight ahead.
+        - variables:
+            instrument: AZGEM
+            plan: ALIQO
+            heading: "260"
+            qdm: "315"
+            qdr: "135"
+            bearing: "350"
+            turnOne: "325"
+            turnTwo: "145"
+            answer: QDM 350
+            other: QDR 350
+          correctAnswers:
+            - text: On your present heading, you will cross QDM 350°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDR 350°.
+            - text: Turning onto 325° now will put the NDB straight ahead.
+            - text: Turning onto 145° now will put the NDB straight ahead.
+        - variables:
+            instrument: ANSOF
+            plan: AJXBR
+            heading: "015"
+            qdm: "280"
+            qdr: "100"
+            bearing: "055"
+            turnOne: "175"
+            turnTwo: "355"
+            answer: QDR 055
+            other: QDM 055
+          correctAnswers:
+            - text: On your present heading, you will cross QDR 055°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDM 055°.
+            - text: Turning onto 175° now will put the NDB straight ahead.
+            - text: Turning onto 355° now will put the NDB straight ahead.
 - id: QFYKW
   subjectId: "062"
   chapterId: "062.02"
@@ -2085,11 +2410,44 @@
   chapterId: "062.02"
   relatedQuestionIds:
     - QNEIB
+    - QHUWA
   externalQuestionIds:
     - ATPLQ-622201
+    - ATPLQ-623081
   annexes:
     - id: APJLH
-      annexId: instrument-hi-rmi
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 270 }
+        - { type: svg, class: heading-card, rotation: -120 }
+    - id: AGQHK
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 720]
+      annotations:
+        - { type: svg, class: turn-left-90, opacity: 1 }
+    - id: ATSWZ
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 320 }
+        - { type: svg, class: heading-card, rotation: -295 }
+    - id: APWEE
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 665]
+      annotations:
+        - { type: svg, class: turn-left-40, opacity: 1 }
+    - id: AODCL
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 100 }
+        - { type: svg, class: heading-card, rotation: -200 }
+    - id: ASSGU
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 730]
+      annotations:
+        - { type: svg, class: turn-right-100, opacity: 1 }
   learningObjectiveIds:
     - 062.02.02.02.06
   templates:
@@ -2102,15 +2460,69 @@
 
         Ignoring any applicable turn radius and wind effects, which statement is correct?
 
-        ![](annex:APJLH:md)
-      explanation: ""
+        ![](annex:{{instruments}}:md:expandable)
+      explanation: |-
+        With north at the top, sketch the aircraft on its present heading of **{{heading}}°**. Draw a line straight ahead from the nose.
+
+        The RBI measures the angle to the NDB **clockwise from the nose**. {{reading}} Draw a second line in that direction and mark the NDB on it.
+
+        ![Turning {{angle}}° {{side}} towards the NDB.](annex:{{plan}}:lg:centered:expandable)
+
+        Holding {{heading}}° takes you further from the dashed {{bearing}}° line through the NDB. That rules out both {{bearing}}° options. Heading {{reciprocal}}° takes you directly away from the beacon.
+
+        The bearing to the NDB (QDM) is **{{heading}}° {{sign}} {{angle}}° = {{qdm}}°**. In still air, **turn {{side}} onto {{qdm}}°** to fly straight to it.
       presets:
-        - correctAnswers:
+        - variables:
+            instruments: APJLH
+            plan: AGQHK
+            bearing: "240"
+            heading: "120"
+            reading: A reading of **270°** puts the NDB **90° to your left** (360° − 270°).
+            angle: 90
+            side: left
+            sign: "−"
+            qdm: "030"
+            reciprocal: "210"
+          correctAnswers:
             - text: Turning to a heading of 030° makes the aircraft track along QDM 030°.
           wrongAnswers:
             - text: Maintaining a heading of 120° makes the aircraft fly towards QDM 240°.
             - text: Maintaining a heading of 120° makes the aircraft fly towards QDR 240°.
             - text: Turning to a heading of 210° makes the aircraft track along QDM 210°.
+        - variables:
+            instruments: ATSWZ
+            plan: APWEE
+            bearing: "100"
+            heading: "295"
+            reading: A reading of **320°** puts the NDB **40° to your left** (360° − 320°).
+            angle: 40
+            side: left
+            sign: "−"
+            qdm: "255"
+            reciprocal: "075"
+          correctAnswers:
+            - text: Turning to a heading of 255° makes the aircraft track along QDM 255°.
+          wrongAnswers:
+            - text: Maintaining a heading of 295° makes the aircraft fly towards QDM 100°.
+            - text: Maintaining a heading of 295° makes the aircraft fly towards QDR 100°.
+            - text: Turning to a heading of 075° makes the aircraft track along QDM 075°.
+        - variables:
+            instruments: AODCL
+            plan: ASSGU
+            bearing: "090"
+            heading: "200"
+            reading: A reading of **100°** puts the NDB **100° to your right**.
+            angle: 100
+            side: right
+            sign: "+"
+            qdm: "300"
+            reciprocal: "120"
+          correctAnswers:
+            - text: Turning to a heading of 300° makes the aircraft track along QDM 300°.
+          wrongAnswers:
+            - text: Maintaining a heading of 200° makes the aircraft fly towards QDM 090°.
+            - text: Maintaining a heading of 200° makes the aircraft fly towards QDR 090°.
+            - text: Turning to a heading of 120° makes the aircraft track along QDM 120°.
 - id: QTENG
   subjectId: "062"
   chapterId: "062.02"
@@ -3042,7 +3454,7 @@
   templates:
     - type: simple
       question: |-
-        Refer to E(LO)5 chart from Jeppesen GSPRM 2017\.
+        Refer to GSPRM E(LO)5.
 
         Which of the following is the correct frequency and morse code identifier for the Pamplona VOR?
 
@@ -3920,26 +4332,88 @@
   annexes:
     - id: AOCZU
       annexId: instrument-cdi-set-3
+    - id: AXVKL
+      annexId: diagram-vor-cdi-245
+    - id: ANRYZ
+      annexId: diagram-vor-cdi-235
+    - id: AYDXZ
+      annexId: diagram-vor-cdi-065
+    - id: AKVQL
+      annexId: diagram-vor-cdi-055
   learningObjectiveIds:
     - 062.02.03.02.04
   templates:
     - type: simple
       question: |-
-        (For this question use Annex 062-600181).   
-        An aircraft is flying on the 245° radial with a heading of 250° (M).
+        An aircraft is flying on the {{radial}}° radial with a heading of 250° (M).
         The course is set to 060°.
 
         Which CDI shows the correct indications?
 
         ![](annex:AOCZU:md)
-      explanation: ""
+      explanation: |-
+        You can ignore the **250° heading**. The CDI depends on your position relative to the VOR and the course you select.
+
+        1. Draw the **VOR** where the north–south and east–west lines cross. Draw the **{{radial}}° radial** from the VOR to a dot marking your position.
+        2. Draw the **060° course** through the VOR. Extend the line in both directions and add an arrow pointing towards 060°.
+        3. **Rotate the sheet of paper** until the 060° arrow points straight up. Centre the CDI on your dot. The green line becomes the needle.
+
+        ![](annex:{{diagram}}:lg:centered:expandable)
+
+        The VOR is **{{station}}** the dot, so the flag shows **{{flag}}**. The green line passes to the **{{needle}}** of the dot. This matches **Figure {{figure}}**.
       presets:
-        - correctAnswers:
+        - variables:
+            radial: "245"
+            diagram: AXVKL
+            station: above
+            flag: TO
+            needle: right
+            figure: D
+          correctAnswers:
             - text: Figure D
           wrongAnswers:
             - text: Figure B
             - text: Figure C
             - text: Figure A
+        - variables:
+            radial: "235"
+            diagram: ANRYZ
+            station: above
+            flag: TO
+            needle: left
+            figure: A
+          correctAnswers:
+            - text: Figure A
+          wrongAnswers:
+            - text: Figure B
+            - text: Figure C
+            - text: Figure D
+        - variables:
+            radial: "065"
+            diagram: AYDXZ
+            station: below
+            flag: FROM
+            needle: left
+            figure: B
+          correctAnswers:
+            - text: Figure B
+          wrongAnswers:
+            - text: Figure C
+            - text: Figure A
+            - text: Figure D
+        - variables:
+            radial: "055"
+            diagram: AKVQL
+            station: below
+            flag: FROM
+            needle: right
+            figure: C
+          correctAnswers:
+            - text: Figure C
+          wrongAnswers:
+            - text: Figure B
+            - text: Figure A
+            - text: Figure D
 - id: QRBGJ
   subjectId: "062"
   chapterId: "062.02"
