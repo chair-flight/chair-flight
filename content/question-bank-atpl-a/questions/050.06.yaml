@@ -1198,26 +1198,59 @@
   annexes:
     - id: AMDVP
       annexId: diagram-weather-front-blocks
+    - id: AGXXS
+      annexId: diagram-weather-occlusions
+      viewport: [0, 284, 1120, 405]
+      annotations:
+        - { type: svg, class: warm-air, fill: "#e5484d" }
+        - { type: svg, class: cold-air, fill: "#cddcec" }
+        - { type: svg, class: coldest-air, fill: "#0b6bcb" }
+        - { type: svg, class: cold-boundary, stroke: "#0f2a45" }
+        - { type: svg, class: coldest-temperature, fill: "#ffffff" }
+        - { type: svg, class: coldest-arrow, color: "#ffffff" }
+        - { type: svg, class: section-headings, opacity: 0 }
+        - { type: text, x: 280, y: 311, text: Before the fronts meet, size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 840, y: 311, text: Before the fronts meet, size: 25, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 280, y: 505, text: Figure 3 · Cold occlusion, size: 29, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 840, y: 505, text: Figure 2 · Warm occlusion, size: 29, anchor: middle, weight: bold, color: "#c41c1c" }
   learningObjectiveIds:
     - 050.06.02.06.05
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        Which of the four figures represents the vertical cross section of a {{type}} occlusion?
 
-        Which of the four figures represents the vertical cross section of a warm occlusion?
         Warm air is rendered in red, cold air in light blue and the coldest air in dark blue.
         Black arrows point toward the direction of migration.
 
         ![](annex:AMDVP:md)
-      explanation: ""
+      explanation: |-
+        In an occlusion, the warm air (red) has lifted off the ground. The coldest air (dark blue) forms a wedge beneath the light blue air. That leaves Figures 2 and 3.
+
+        ![](annex:AGXXS:lg:centered)
+
+        The arrows point right. In **Figure {{figure}}**, {{movement}}. This is a **{{type}} occlusion**.
       presets:
-        - correctAnswers:
+        - variables:
+            type: warm
+            figure: 2
+            movement: the milder air on the left rises over the colder air ahead
+          correctAnswers:
             - text: "2"
           wrongAnswers:
             - text: "4"
             - text: "1"
             - text: "3"
+        - variables:
+            type: cold
+            figure: 3
+            movement: the colder air on the left slides under the milder air ahead
+          correctAnswers:
+            - text: "3"
+          wrongAnswers:
+            - text: "4"
+            - text: "1"
+            - text: "2"
 - id: QZHSN
   subjectId: "050"
   chapterId: "050.06"
