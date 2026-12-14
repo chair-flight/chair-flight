@@ -1016,18 +1016,33 @@
   annexes:
     - id: AUXBT
       annexId: instrument-pfd-1
+    - id: AEBHV
+      annexId: instrument-pfd-1
+      viewport: [160, 101, 320, 84]
+      annotations:
+        - { type: svg, class: [approach-data, radio-altitude], opacity: 0 }
+    - id: AKUOX
+      annexId: instrument-pfd-1
+      viewport: [200, 257, 240, 164]
   learningObjectiveIds:
     - 022.06.03.01.03
     - 022.06.05.01.04
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         What is correct regarding the autopilot and flight director?
 
-        ![](annex:AUXBT:md)
-      explanation: ""
+        ![](annex:AUXBT:md:expandable)
+      explanation: |-
+        **LAND 2** confirms that the autopilot is engaged for an automatic landing.
+
+        ![](annex:AEBHV:md:centered)
+
+        The active modes are green. **LOC** and **G/S** show that the autopilot is tracking the ILS localiser and glide slope. **ROLL OUT** and **FLARE** are white because they are armed.
+
+        ![](annex:AKUOX:md:centered)
+
+        The **flight director** provides backup guidance while the autopilot flies the approach. The horizontal magenta bar commands pitch and the vertical bar commands roll.
       presets:
         - correctAnswers:
             - text: The autopilot is engaged and is conducting an autoland. The flight director is giving flight guidance as a backup.
