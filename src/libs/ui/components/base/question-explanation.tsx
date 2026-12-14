@@ -14,7 +14,9 @@ export const QuestionExplanation: FC<{
   if (!explanation) {
     return <p className="m-0 text-sm text-muted">No explanation yet.</p>;
   }
-  const sources = explanation.match(/(?:\n\nSources?(?::| —) [^\n]+)+$/)?.[0];
+  const sources = explanation.match(
+    /(?:\n\n(?:Sources?(?::| —)|Further reading:) [^\n]+)+$/,
+  )?.[0];
   const body = sources ? explanation.slice(0, -sources.length) : explanation;
 
   return (

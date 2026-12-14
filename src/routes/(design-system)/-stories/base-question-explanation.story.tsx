@@ -20,6 +20,16 @@ export const BaseQuestionExplanationStory: Story = () => (
         />
       </div>
     </StoryBlock>
+    <StoryBlock title="With further reading">
+      <div className="w-96">
+        <QuestionExplanation
+          explanation={
+            "Braking converts kinetic energy into heat.\n\n" +
+            "Further reading: ICAO Doc 9137, Airport Services Manual, Part 1, § 12.2.4"
+          }
+        />
+      </div>
+    </StoryBlock>
     <StoryBlock title="Obscured until answered">
       <div className="w-96">
         <QuestionExplanation
