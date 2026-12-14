@@ -5282,7 +5282,22 @@
   templates:
     - type: simple
       question: "In the NAT HLA (NAT MNPS), the required setting for the altitude monitor / alert system is:"
-      explanation: ""
+      explanation: |-
+        ### Part-SPA.RVSM.115 — RVSM height-keeping errors
+
+        > The operator shall report recorded or communicated occurrences of height-keeping errors caused by malfunction of aircraft equipment or of operational nature, equal to or greater than:
+        >
+        > (1) a total vertical error (TVE) of ± 90 m (± 300 ft);
+        >
+        > (2) an **altimetry system error (ASE) of ± 75 m (± 245 ft)**; and
+        >
+        > (3) an assigned altitude deviation (AAD) of ± 90 m (± 300 ft).
+
+        The expected exam answer is **±245 ft**. Under Part-SPA.RVSM.115(a)(2), this is the threshold for reporting an altimetry system error (ASE). ASE is the difference between the indicated pressure altitude and the pressure altitude corresponding to the undisturbed ambient pressure.
+
+        **Note:** CS ACNS.E.RVSM.010(c) requires an alert when the displayed altitude differs from the selected altitude by **200 ft or more**. Although the question asks for the altitude alert setting, the expected answer refers to the RVSM reporting threshold.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex V (Part-SPA)
       presets:
         - correctAnswers:
             - text: ± 75 m (245 ft)
