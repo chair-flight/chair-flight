@@ -9,6 +9,17 @@ export const BaseQuestionExplanationStory: Story = () => (
         <QuestionExplanation explanation="Headwind **reduces** the ground speed, so the take-off run is shorter." />
       </div>
     </StoryBlock>
+    <StoryBlock title="With source">
+      <div className="w-96">
+        <QuestionExplanation
+          explanation={
+            "### Basic Regulation, Article 76(1) — Agency measures\n\n" +
+            "EASA assists the Commission in preparing proposals.\n\n" +
+            "Source: Regulation (EU) 2018/1139 of the European Parliament and of the Council"
+          }
+        />
+      </div>
+    </StoryBlock>
     <StoryBlock title="Obscured until answered">
       <div className="w-96">
         <QuestionExplanation
@@ -29,7 +40,7 @@ BaseQuestionExplanationStory.about =
   "The explanation markdown, or a placeholder when empty.";
 BaseQuestionExplanationStory.group = "Base";
 BaseQuestionExplanationStory.snippet = `<QuestionExplanation
-  explanation="Lift acts at right angles to the airflow."
+  explanation={"EASA assists the Commission in preparing proposals.\\n\\nSource: Regulation (EU) 2018/1139"}
   obscured={true}
   onReveal={() => {}}
   annexes={[]}
