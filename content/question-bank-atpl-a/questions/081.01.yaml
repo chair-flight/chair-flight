@@ -2453,17 +2453,45 @@
   annexes:
     - id: AIAXW
       annexId: diagram-aerofoils-drag
+    - id: ARHUW
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: lowercase, opacity: 0 }
+        - { type: svg, class: uppercase, opacity: 1 }
+    - id: AKGTI
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: [measure, sample], opacity: 1 }
+        - { type: svg, class: pair-1, color: "#0b6bcb", fill: "#cddcec" }
+        - { type: svg, class: pair-2, color: "#9a5b13", fill: "#fae6c6" }
+        - { type: svg, class: pair-3, color: "#1f7a1f", fill: "#cde5cd" }
+        - { type: svg, class: pair-4, color: "#c41c1c", fill: "#ecd0d0" }
+    - id: AYCMM
+      annexId: diagram-aerofoils-drag
+      annotations:
+        - { type: svg, class: lowercase, opacity: 0 }
+        - { type: svg, class: uppercase, opacity: 1 }
+        - { type: svg, class: [measure, sample], opacity: 1 }
+        - { type: svg, class: pair-1, color: "#0b6bcb", fill: "#cddcec" }
+        - { type: svg, class: pair-2, color: "#9a5b13", fill: "#fae6c6" }
+        - { type: svg, class: pair-3, color: "#1f7a1f", fill: "#cde5cd" }
+        - { type: svg, class: pair-4, color: "#c41c1c", fill: "#ecd0d0" }
   learningObjectiveIds:
     - 081.01.03.03.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        What is the correct combination of letters identifying the airfoils with the corresponding numbers from the C_D_ graphic?
 
-        What is the correct combination of letters identifying the airfoils with the corresponding numbers from the CD graphic?
+        ![](annex:AIAXW:md:expandable)
+      explanation: |-
+        Read down the dashed line to compare all four curves at the **same angle of attack**. Curve 1 has the highest drag coefficient (C_D_) and curve 4 the lowest.
 
-        ![](annex:AIAXW:md)
-      explanation: ""
+        ![](annex:AKGTI:lg:centered)
+
+        All four aerofoils have the same chord. In this example, the thicker sections produce more **form drag**. Aerofoil **d** is slightly thicker than **a** and has a blunter nose. Of the other two, **c** is thicker than **b**.
+
+        From highest to lowest drag coefficient, the order is **1 – d, 2 – a, 3 – c, 4 – b**.
       presets:
         - correctAnswers:
             - text: 1 – d, 2 – a, 3 – c, 4 – b
@@ -2473,12 +2501,17 @@
             - text: 1 – a, 2 – d, 3 – c, 4 – b
     - type: simple
       question: |-
-        Refer to figure 081-58.
+        Choose the correct combination of numbers and letters, identifying the aerofoils with the corresponding numbers from the C_D_ graphic?
 
-        Choose the correct combination of numbers and letters, identifying the aerofoils with the corresponding numbers from the CD graphic?
+        ![](annex:ARHUW:md:expandable)
+      explanation: |-
+        Read down the dashed line to compare all four curves at the **same angle of attack**. Curve 1 has the highest drag coefficient (C_D_) and curve 4 the lowest.
 
-        ![](annex:AIAXW:md)
-      explanation: ""
+        ![](annex:AYCMM:lg:centered)
+
+        All four aerofoils have the same chord. In this example, the thicker sections produce more **form drag**. Aerofoil **B** is slightly thicker than **D** and has a blunter nose. Of the other two, **C** is thicker than **A**.
+
+        From highest to lowest drag coefficient, the order is **1B, 2D, 3C, 4A**.
       presets:
         - correctAnswers:
             - text: 1B, 2D, 3C, 4A
