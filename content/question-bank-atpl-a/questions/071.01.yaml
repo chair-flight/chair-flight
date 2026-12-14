@@ -2495,10 +2495,19 @@
   chapterId: "071.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLGS-629013
     - ATPLQ-713552
     - AVEXAM-21018
     - BGS-712200
-  annexes: []
+  annexes:
+    - id: AMLZZ
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ non-ten ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AEHJF
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ non-all ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
   learningObjectiveIds:
     - 071.01.02.04.26
   templates:
@@ -2512,9 +2521,9 @@
       explanation: |-
         ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
 
-        > 4. 10 % of passengers: **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.**
+        ![](annex:AMLZZ:lg:expandable:centered)
 
-        10 % of 10 passengers is one passenger. Of the 35 minutes planned above FL100 (10 000 ft), the first 30 minutes are excluded, so the supply must last 35 − 30 = 5 minutes. The final level of FL130 does not exceed 13 000 ft, so the 100 % row does not apply.
+        FL130 is exactly 13 000 ft, so the 10% rule still applies. Of the 75 minutes in flight, only 35 are above FL100. Subtract the first 30 minutes. You need oxygen for 10% of 10 passengers, or **1 passenger for 5 minutes**.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
@@ -2524,17 +2533,90 @@
             - text: (1) ten; (2) forty-five
             - text: (1) one; (2) forty-five
             - text: (1) ten; (2) five
+    - type: simple
+      question: |-
+        A non-pressurised aeroplane carries 10 passengers. It cruises at FL135 for 35 minutes.
+
+        In accordance with OPS regulations, how much supplemental oxygen must be available for the passengers during this cruise segment?
+      explanation: |-
+        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
+
+        ![](annex:AEHJF:lg:expandable:centered)
+
+        At FL135 the cabin pressure altitude is 13 500 ft. Above 13 000 ft, every passenger needs a supply for the entire time. You need oxygen for **10 passengers for 35 minutes**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: For 10 passengers, 35 minutes.
+          wrongAnswers:
+            - text: For 1 passenger, 5 minutes.
+            - text: For 10 passengers, 5 minutes.
+            - text: For 1 passenger, 35 minutes.
 - id: QBYSS
   subjectId: "070"
   chapterId: "071.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QJVHW
   externalQuestionIds:
+    - ATPLGS-125218
+    - ATPLGS-125219
+    - ATPLGS-125249
+    - ATPLGS-125250
+    - ATPLGS-125288
+    - ATPLGS-626127
     - ATPLQ-702981
+    - ATPLQ-703580
+    - ATPLQ-704738
+    - ATPLQ-705336
     - ATPLQ-708349
+    - AVEXAM-25053
+    - AVEXAM-46429
+    - AVEXAM-66466
+    - AVEXAM-66723
     - BGS-710112
+    - BGS-710113
+    - BGS-710329
+    - BGS-710330
     - BGS-710561
     - BGS-711183
-  annexes: []
+  annexes:
+    - id: AIEEE
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [flight-low, flight-high, certified-low, certified-high], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AJMOP
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [certified-high], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AJRON
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [all], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ANTMK
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [flight-high], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AONDY
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [flight-low], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ACEUX
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [thirty], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ACHGD
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ten], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ANTNI
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [cabin-high], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ACLWN
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [certified-low], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
   learningObjectiveIds:
     - 071.01.02.04.26
   templates:
@@ -2543,7 +2625,9 @@
       explanation: |-
         ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
 
-        > Table 1, 1. Occupants of flight crew compartment seats on flight crew compartment duty: (a) **The entire flying time when the cabin pressure altitude exceeds 13 000 ft.** (b) The remainder of the flying time when the cabin pressure altitude exceeds 10 000 ft but does not exceed 13 000 ft, after the initial 30 minutes at these altitudes, but in no case less than: (1) **30 minutes’ supply for aeroplanes certified to fly at altitudes not exceeding 25 000 ft**; and (2) **2 hours’ supply for aeroplanes certified to fly at altitudes of more than 25 000 ft**.
+        ![](annex:AIEEE:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       options:
@@ -2566,7 +2650,9 @@
       explanation: |-
         ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
 
-        > Table 1, 1. Occupants of flight crew compartment seats on flight crew compartment duty: (a) **The entire flying time when the cabin pressure altitude exceeds 13 000 ft.** (b) The remainder of the flying time when the cabin pressure altitude exceeds 10 000 ft but does not exceed 13 000 ft, after the initial 30 minutes at these altitudes, but in no case less than: (1) **30 minutes’ supply for aeroplanes certified to fly at altitudes not exceeding 25 000 ft**; and (2) **2 hours’ supply for aeroplanes certified to fly at altitudes of more than 25 000 ft**.
+        ![](annex:AJMOP:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
@@ -2576,41 +2662,125 @@
             - text: 30 minutes
             - text: 10 minutes
             - text: 1 hour
-- id: QCYOV
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds:
-    - QJVHW
-  externalQuestionIds:
-    - ATPLQ-707377
-    - AVEXAM-15055
-    - AVEXAM-18586
-    - BGS-710115
-    - BGS-710559
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
     - type: simple
-      question: "In accordance with OPS regulations, for a non pressurised aircraft, all occupants of flight deck seats on flight deck duty shall be supplied with supplemental oxygen during:"
+      question: "In accordance with OPS regulations, for a pressurised aeroplane, the minimum requirement for supplemental oxygen needed to supply 100% of the passengers following a cabin pressurisation failure, is:"
       explanation: |-
-        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
 
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
+        ![](annex:AJRON:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
-            - text: the entire flight time at pressure altitudes above 10000 ft
+            - text: the entire flight time where the cabin pressure altitude exceeds 15000 ft, but in no case less than 10 minutes.
           wrongAnswers:
-            - text: the entire flight time after 30 minutes at pressure altitudes greater than 10000 ft but not exceeding 13000 ft
-            - text: the entire flight time at pressure altitudes above 13000 ft
-            - text: the entire flight time at pressure altitudes above 13000 ft and for any period exceeding 30 minutes at pressure altitudes above 10000 ft but not exceeding 13000 ft
+            - text: the entire flight time after 30 minutes at pressure altitude greater than 10000 ft but not exceeding 13000ft.
+            - text: the entire flight time when the cabin pressure altitude exceeds 13000 ft.
+            - text: 30 minutes.
+    - type: simple
+      question: "In accordance with OPS regulations, the minimum requirements for Supplemental Oxygen to be supplied in pressurised aeroplanes, during and following an emergency descent, are that for pilots supply shall be available for the entire flight time that the cabin pressure altitude exceeds a minimum. That minimum is:"
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ANTMK:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 13000 ft
+          wrongAnswers:
+            - text: 14000 ft
+            - text: 25000 ft
+            - text: 15000 ft
+    - type: simple
+      question: "In accordance with OPS regulations, for a pressurised aeroplane, following an emergency descent, the maximum pressure altitude at which each member of the flight crew on flight deck duty is not required to be supplied with supplemental oxygen, without flight time limitation is:"
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:AONDY:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 10000 ft
+          wrongAnswers:
+            - text: 13000 ft
+            - text: 8000 ft
+            - text: 15000 ft
+    - type: simple
+      question: In accordance with OPS regulations, what minimum percentage of passengers must be supplied with supplemental oxygen for the entire time if the cabin pressure altitude remains at 14 500 ft following a loss of pressurisation?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ACEUX:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 30%
+          wrongAnswers:
+            - text: 10%
+            - text: 50%
+            - text: 100%
+    - type: simple
+      question: In accordance with OPS regulations, what minimum percentage of passengers must be supplied with supplemental oxygen after the first 30 minutes if the cabin pressure altitude remains at 12 000 ft for more than 30 minutes following a loss of pressurisation?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ACHGD:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 10%
+          wrongAnswers:
+            - text: 30%
+            - text: 50%
+            - text: 100%
+    - type: simple
+      question: In accordance with OPS regulations, for a pressurised aeroplane certified to fly above 25 000 ft, what is the minimum duration of the supplemental oxygen supply for each required cabin crew member if the cabin pressure altitude exceeds 13 000 ft for 15 minutes?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ANTNI:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 30 minutes
+          wrongAnswers:
+            - text: 10 minutes
+            - text: 15 minutes
+            - text: 2 hours
+    - type: simple
+      question: In accordance with OPS regulations, for a pressurised aeroplane certified to fly at altitudes not exceeding 25 000 ft, what is the minimum duration of the supplemental oxygen supply for flight crew members on flight deck duty?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ACLWN:lg:expandable:centered)
+
+        Use the cabin pressure altitude during and after the emergency descent. The minimum flight crew supply depends on the aeroplane’s maximum certified altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 30 minutes
+          wrongAnswers:
+            - text: 10 minutes
+            - text: 1 hour
+            - text: 2 hours
 - id: QDLJX
   subjectId: "070"
   chapterId: "071.01"
@@ -2644,19 +2814,38 @@
   chapterId: "071.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLGS-628945
     - ATPLQ-713578
     - AVEXAM-72573
-  annexes: []
+  annexes:
+    - id: AESHB
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ ten ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ATIZV
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ thirty ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ADWIX
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ all ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
   learningObjectiveIds:
     - 071.01.02.04.26
   templates:
     - type: simple
       question: |-
-        A commercial flight commenced from Zurich to Linz will have a final altitude of FL135 will last 35 min.
-        On board there are 10 passengers.
+        A pressurised aeroplane carries 10 passengers from Zurich to Linz. After a loss of pressurisation, the cabin pressure altitude remains at 13 500 ft for 35 minutes. This is the only time the cabin pressure altitude exceeds 10 000 ft.
 
-        How much supplemental oxygen must be available?
-      explanation: ""
+        In accordance with OPS regulations, what minimum supplemental oxygen supply is required for the passengers during this period?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:AESHB:lg:expandable:centered)
+
+        At 13 500 ft, the cabin pressure altitude is still below the 14 000 ft limit for the 10% band. Allow for 10% of 10 passengers and subtract the first 30 minutes from 35 minutes. You need oxygen for **1 passenger for 5 minutes**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
             - text: For 1 passenger, 5 minutes.
@@ -2664,6 +2853,46 @@
             - text: For 10 passengers, 45 minutes.
             - text: For 1 passenger, 45 minutes.
             - text: For 10 passengers, 5 minutes.
+    - type: simple
+      question: |-
+        A pressurised aeroplane carries 100 passengers. After a loss of pressurisation, the cabin pressure altitude remains at 14 500 ft for 20 minutes.
+
+        In accordance with OPS regulations, what minimum supplemental oxygen supply is required for the passengers during this period?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ATIZV:lg:expandable:centered)
+
+        At 14 500 ft, 30% of the passengers must have a supply for the entire period. That is 30% of 100, or **30 passengers for 20 minutes**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: For 30 passengers, 20 minutes.
+          wrongAnswers:
+            - text: For 10 passengers, 20 minutes.
+            - text: For 100 passengers, 20 minutes.
+            - text: For 30 passengers, 10 minutes.
+    - type: simple
+      question: |-
+        A pressurised aeroplane carries 100 passengers. Following a loss of pressurisation, the cabin pressure altitude exceeds 15 000 ft for 6 minutes.
+
+        In accordance with OPS regulations, what minimum supplemental oxygen supply is required for the passengers for this part of the descent?
+      explanation: |-
+        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
+
+        ![](annex:ADWIX:lg:expandable:centered)
+
+        Above 15 000 ft, all passengers must have a supply for at least 10 minutes. Although the descent through this band takes only 6 minutes, you need oxygen for **100 passengers for 10 minutes**.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: For 100 passengers, 10 minutes.
+          wrongAnswers:
+            - text: For 100 passengers, 6 minutes.
+            - text: For 30 passengers, 10 minutes.
+            - text: For 30 passengers, 6 minutes.
 - id: QGERY
   subjectId: "070"
   chapterId: "071.01"
@@ -2697,34 +2926,70 @@
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds:
-    - QCYOV
-    - QSUYH
+    - QBYSS
   externalQuestionIds:
+    - ATPLGS-116655
+    - ATPLGS-116889
+    - ATPLGS-125151
+    - ATPLGS-125221
+    - ATPLGS-125286
+    - ATPLGS-125287
+    - ATPLQ-701097
     - ATPLQ-702600
+    - ATPLQ-702853
     - ATPLQ-704836
     - ATPLQ-706593
+    - ATPLQ-707377
+    - ATPLQ-708251
+    - AVEXAM-15055
     - AVEXAM-17262
+    - AVEXAM-18586
+    - AVEXAM-28890
+    - AVEXAM-40460
+    - AVEXAM-64021
     - AVEXAM-78861
     - AVEXAM-80195
     - AVEXAM-84872
+    - AVEXAM-85017
+    - BGS-710101
+    - BGS-710115
     - BGS-710116
+    - BGS-710117
     - BGS-710129
     - BGS-710130
-  annexes: []
+    - BGS-710559
+  annexes:
+    - id: AFIRW
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [non-all], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AYPBN
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [non-flight], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: AUBDP
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [non-cabin-low, non-cabin-high], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ALYYY
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [non-ten], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ALKVQ
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [non-cabin-high, non-all], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
   learningObjectiveIds:
     - 071.01.02.04.26
   templates:
     - type: simple
-      question: "According to OPS regulations, for a non-pressurised aircraft, 100% of passengers shall be supplied with supplemental oxygen during:"
+      question: "In accordance with OPS regulations, for a non-pressurised aircraft, 100% of passengers shall be supplied with supplemental oxygen during:"
       explanation: |-
         ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
 
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
+        ![](annex:AFIRW:lg:expandable:centered)
+
+        In a non-pressurised aeroplane, cabin pressure altitude follows the aircraft’s pressure altitude. At exactly 13 000 ft, the lower altitude band still applies.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
@@ -2735,25 +3000,73 @@
             - text: the entire flight time at pressure altitudes above 10000 ft
             - text: the entire flight time at pressure altitudes above 13000 ft and for any period exceeding 30 minutes at pressure altitudes above 10000 ft but not exceeding 13000 ft
     - type: simple
-      question: In accordance with OPS regulations, 100% of the passengers in a non-pressurised aircraft shall be supplied with supplemental oxygen for the entire flight time..
+      question: "In accordance with OPS regulations, for a non pressurised aircraft, all occupants of flight deck seats on flight deck duty shall be supplied with supplemental oxygen during:"
       explanation: |-
         ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
 
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
+        ![](annex:AYPBN:lg:expandable:centered)
+
+        In a non-pressurised aeroplane, cabin pressure altitude follows the aircraft’s pressure altitude. At exactly 13 000 ft, the lower altitude band still applies.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
-            - text: at pressure altitudes above 13000 ft.
+            - text: the entire flight time at pressure altitudes above 10000 ft
           wrongAnswers:
-            - text: after 30 minutes at pressure altitudes greater than 10 000 ft but not exceeding 13 000 ft.
-            - text: at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.
-            - text: at pressure altitudes above 10000 ft.
+            - text: the entire flight time after 30 minutes at pressure altitudes greater than 10000 ft but not exceeding 13000 ft
+            - text: the entire flight time at pressure altitudes above 13000 ft
+            - text: the entire flight time at pressure altitudes above 13000 ft and for any period exceeding 30 minutes at pressure altitudes above 10000 ft but not exceeding 13000 ft
+    - type: simple
+      question: "In accordance with OPS regulations, for a non pressurised aircraft, all required cabin crew members shall be supplied with supplemental oxygen during:"
+      explanation: |-
+        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
+
+        ![](annex:AUBDP:lg:expandable:centered)
+
+        In a non-pressurised aeroplane, cabin pressure altitude follows the aircraft’s pressure altitude. At exactly 13 000 ft, the lower altitude band still applies.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: the entire flight time at pressure altitudes above 13000 ft and for any period exceeding 30 minutes at pressure altitudes above 10000 ft but not exceeding 13000 ft
+          wrongAnswers:
+            - text: the entire flight time at pressure altitudes above 13000 ft
+            - text: the entire flight time at pressure altitudes above 10000 ft
+            - text: the entire flight time after 30 minutes at pressure altitudes greater than 10000 ft but not exceeding 13000 ft
+    - type: simple
+      question: "In accordance with OPS regulations, 10% of the passengers in a non-pressurised aircraft shall be supplied with supplemental oxygen for the entire flight time after 30 minutes at pressure altitudes greater than:"
+      explanation: |-
+        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
+
+        ![](annex:ALYYY:lg:expandable:centered)
+
+        In a non-pressurised aeroplane, cabin pressure altitude follows the aircraft’s pressure altitude. At exactly 13 000 ft, the lower altitude band still applies.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 10000 ft but not exceeding 13000 ft.
+          wrongAnswers:
+            - text: 14000 ft but not exceeding 15000 ft.
+            - text: 10000 ft but not exceeding 15000 ft.
+            - text: 10000 ft but not exceeding 14000 ft.
+    - type: simple
+      question: "In accordance with OPS regulations, the amount of oxygen on-board a non-pressurised aircraft must be enough to feed the cabin crew members and all the passengers for the entire flight time at pressure altitudes above:"
+      explanation: |-
+        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
+
+        ![](annex:ALKVQ:lg:expandable:centered)
+
+        In a non-pressurised aeroplane, cabin pressure altitude follows the aircraft’s pressure altitude. At exactly 13 000 ft, the lower altitude band still applies.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: 13 000 ft
+          wrongAnswers:
+            - text: 14 000 ft
+            - text: 10 000 ft
+            - text: 15 000 ft
 - id: QMULL
   subjectId: "070"
   chapterId: "071.01"
@@ -2786,144 +3099,27 @@
             - text: seats by 2%.
             - text: passengers by 10%.
             - text: passengers by 2%.
-- id: QPLPO
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds:
-    - QTOCC
-  externalQuestionIds:
-    - ATPLQ-701097
-    - AVEXAM-40460
-    - AVEXAM-85017
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
-    - type: simple
-      question: "In accordance with OPS regulations, the amount of oxygen on-board a non-pressurised aircraft must be enough to feed the cabin crew members and all the passengers for the entire flight time at pressure altitudes above:"
-      explanation: |-
-        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
-
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
-
-        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
-      presets:
-        - correctAnswers:
-            - text: 13 000 ft
-          wrongAnswers:
-            - text: 14 000 ft
-            - text: 10 000 ft
-            - text: 15 000 ft
-- id: QSUYH
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds:
-    - QTOCC
-    - QJVHW
-  externalQuestionIds:
-    - ATPLQ-708251
-    - BGS-710101
-    - BGS-710117
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
-    - type: simple
-      question: "In accordance with OPS regulations, 10% of the passengers in a non-pressurised aircraft shall be supplied with supplemental oxygen for the entire flight time after 30 minutes at pressure altitudes greater than:"
-      explanation: |-
-        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
-
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
-
-        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
-      presets:
-        - correctAnswers:
-            - text: 10000 ft but not exceeding 13000 ft.
-          wrongAnswers:
-            - text: 14000 ft but not exceeding 15000 ft.
-            - text: 10000 ft but not exceeding 15000 ft.
-            - text: 10000 ft but not exceeding 14000 ft.
-- id: QTKAW
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-704738
-    - AVEXAM-25053
-    - AVEXAM-46429
-    - BGS-710113
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
-    - type: simple
-      question: "In accordance with OPS regulations, for a pressurised aeroplane, the minimum requirement for supplemental oxygen needed to supply 100% of the passengers following a cabin pressurisation failure, is:"
-      explanation: |-
-        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
-
-        > Table 1, 3. 100 % of passengers: **The entire flying time when the cabin pressure altitude exceeds 15 000 ft, but in no case less than 10 minutes’ supply.**
-
-        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
-      presets:
-        - correctAnswers:
-            - text: the entire flight time where the cabin pressure altitude exceeds 15000 ft, but in no case less than 10 minutes.
-          wrongAnswers:
-            - text: the entire flight time after 30 minutes at pressure altitude greater than 10000 ft but not exceeding 13000ft.
-            - text: the entire flight time when the cabin pressure altitude exceeds 13000 ft.
-            - text: 30 minutes.
-- id: QTOCC
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds:
-    - QPLPO
-    - QSUYH
-  externalQuestionIds:
-    - ATPLQ-702853
-    - AVEXAM-28890
-    - AVEXAM-64021
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
-    - type: simple
-      question: "In accordance with OPS regulations, on board a non-pressurised aircraft, the amount of oxygen on-board a non-pressurised aircraft must be enough to feed 10% of the passengers for the entire flight time after 30 minutes at pressure altitudes greater than:"
-      explanation: |-
-        ### Part-CAT.IDE.A.240 — Supplemental oxygen — Non-pressurised aeroplanes
-
-        > | Supply for | Duration and pressure altitude |
-        > |---|---|
-        > | 1. Occupants of flight crew compartment seats on flight crew compartment duty and crew members assisting flight crew in their duties | **The entire flying time at pressure altitudes above 10 000 ft.** |
-        > | 2. Required cabin crew members | The entire flying time at pressure altitudes above 13 000 ft and for any period exceeding 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft. |
-        > | 3. Additional crew members and 100 % of passengers | **The entire flying time at pressure altitudes above 13 000 ft.** |
-        > | 4. 10 % of passengers | **The entire flying time after 30 minutes at pressure altitudes above 10 000 ft but not exceeding 13 000 ft.** |
-
-        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
-      presets:
-        - correctAnswers:
-            - text: 10 000 ft but not exceeding 13 000 ft
-          wrongAnswers:
-            - text: 10 000 ft but not exceeding 14 000 ft
-            - text: 11 000 ft but not exceeding 15 000 ft
-            - text: 13 000 ft but not exceeding 15 000 ft
 - id: QUSDU
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - ATPLGS-117001
+    - ATPLQ-706927
     - ATPLQ-717499
+    - ATPLQ-719706
     - AVEXAM-42422
     - AVEXAM-47699
-  annexes: []
+    - AVEXAM-53134
+  annexes:
+    - id: ADNAK
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ flight-high ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
+    - id: ARYZZ
+      annexId: table-supplemental-oxygen
+      annotations:
+        - { type: svg, class: [ flight-low ], fill: "#cde5cd", stroke: "#1f7a1f", strokeWidth: 2.5 }
   learningObjectiveIds:
     - 071.01.02.04.26
   templates:
@@ -2935,13 +3131,13 @@
 
         Does the flight crew need oxygen?
       explanation: |-
-        ### Part-CAT.IDE.A.235 — Supplemental oxygen — Pressurised aeroplanes
-
-        > Table 1, 1. Occupants of flight crew compartment seats on flight crew compartment duty: (a) **The entire flying time when the cabin pressure altitude exceeds 13 000 ft.**
-
         ### Part-CAT.OP.MPA.285 — Use of supplemental oxygen
 
         > The commander shall ensure that flight crew members engaged in performing duties essential to the safe operation of an aircraft in flight use supplemental oxygen continuously whenever the cabin altitude exceeds 10 000 ft for a period of more than 30 minutes and **whenever the cabin altitude exceeds 13 000 ft**.
+
+        ![](annex:ADNAK:lg:expandable:centered)
+
+        At a cabin altitude of 15 000 ft, both pilots must use oxygen throughout the 15-minute wait. The clearance to descend to 10 000 ft comes later.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
@@ -2951,17 +3147,6 @@
             - text: Yes, but just for 30 minutes.
             - text: The flight crew must don first-aid oxygen masks.
             - text: No, because it’s less than 30 minutes.
-- id: QXUSA
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-719706
-    - AVEXAM-53134
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.04.26
-  templates:
     - type: simple
       question: |-
         Due to an explosive decompression, an aircraft initiate a rapid descent to 15 000 feet and will be cleared for a further descent to 11 000 ft in 15 minutes time.
@@ -2972,7 +3157,9 @@
 
         > The commander shall ensure that flight crew members engaged in performing duties essential to the safe operation of an aircraft in flight use supplemental oxygen continuously whenever the cabin altitude exceeds 10 000 ft for a period of more than 30 minutes and **whenever the cabin altitude exceeds 13 000 ft**.
 
-        Above 13 000 ft there is no 30-minute allowance: the oxygen is used immediately and for as long as the cabin altitude stays above 13 000 ft.
+        ![](annex:ADNAK:lg:expandable:centered)
+
+        The crew must use oxygen immediately at 15 000 ft. The 30-minute allowance only applies once the cabin altitude is above 10 000 ft but no higher than 13 000 ft.
 
         Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
@@ -2982,6 +3169,25 @@
             - text: Supplementary oxygen is required after 15 minutes.
             - text: There is no need for supplementary oxygen since the aircraft is at or below 15 000 ft.
             - text: There is no need for supplementary oxygen since the aircraft is no longer in a rapid descent.
+    - type: simple
+      question: An aircraft with two flight crew members is flying at 11000 feet. The differential pressure of the cabin is zero. Which of the following statements is correct?
+      explanation: |-
+        ### Part-CAT.OP.MPA.285 — Use of supplemental oxygen
+
+        > The commander shall ensure that flight crew members engaged in performing duties essential to the safe operation of an aircraft in flight use supplemental oxygen continuously whenever the cabin altitude **exceeds 10 000 ft for a period of more than 30 minutes** and whenever the cabin altitude exceeds 13 000 ft.
+
+        ![](annex:ARYZZ:lg:expandable:centered)
+
+        With zero differential pressure, the cabin altitude is the same as the aircraft’s pressure altitude. At 11 000 ft, both pilots must use oxygen continuously after the first 30 minutes at that altitude.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: Both flight crew members should use supplemental oxygen, for any period exceeding 30 minutes at this altitude.
+          wrongAnswers:
+            - text: At least one flight crew member should use supplemental oxygen, for any period exceeding 30 minutes at this altitude.
+            - text: At least one flight crew member should continuously use supplemental oxygen until the aircraft descends below 10000 feet.
+            - text: Both flight crew members should use supplemental oxygen continuously, as the cabin altitude exceeds 10000 feet.
 - id: QCNWH
   subjectId: "070"
   chapterId: "071.01"
