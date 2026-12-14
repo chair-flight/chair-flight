@@ -3308,11 +3308,11 @@
     - type: simple
       question: For an operator approved under the EU Regulation on Air Operations, when conducting Low Visibility Operations (CAT II, OTS CAT II, or CAT III), all height call-outs shall be determined by a radio altimeter for heights below..
       explanation: |-
-        ### AMC3, AMC4 and AMC6 Part-SPA.LVO.105(c) — Operating procedures
+        ### AMC3 Part-SPA.LVO.105(c) — Operating procedures — CAT II
 
-        > All height call-outs **below 200 ft above the runway threshold elevation** should be determined by the use of a radio altimeter or other device capable of providing equivalent performance.
+        > (d) All height call-outs **below 200 ft above the runway threshold elevation** should be determined by the use of a radio altimeter or other device capable of providing equivalent performance.
 
-        For CAT II, CAT III and SA CAT II, the flight crew should include at least two pilots. The 200 ft rule specifies the height source for call-outs below that point. It does not prescribe a list of words or prohibit additional calls higher up. For example, some Boeing 737 installations call “TWENTY FIVE HUNDRED” at 2 500 ft radio height.
+        The same height requirement applies to CAT III and SA CAT II. The 200 ft rule specifies the height source for call-outs below that point. It does not prescribe a list of words or prohibit additional calls higher up. For example, some Boeing 737 installations call “TWENTY FIVE HUNDRED” at 2 500 ft radio height.
 
         Source: Commission Regulation (EU) No 965/2012, Annex V (Part-SPA)
       presets:
@@ -3325,21 +3325,25 @@
     - type: simple
       question: "The operator shall only conduct CAT II, SA CAT II or CAT III operations if:"
       explanation: |-
-        ### AMC3, AMC4 and AMC6 Part-SPA.LVO.105(c) — Operating procedures
+        ### AMC3 Part-SPA.LVO.105(c) — Operating procedures — CAT II
 
-        > All height call-outs **below 200 ft above the runway threshold elevation** should be determined by the use of a radio altimeter or other device capable of providing equivalent performance.
+        > (d) All height call-outs **below 200 ft above the runway threshold elevation** should be determined by the use of a radio altimeter or other device capable of providing equivalent performance.
 
-        For CAT II, CAT III and SA CAT II, the flight crew should include at least two pilots. The 200 ft rule specifies the height source for call-outs below that point. It does not prescribe a list of words or prohibit additional calls higher up. For example, some Boeing 737 installations call “TWENTY FIVE HUNDRED” at 2 500 ft radio height.
+        The same height requirement applies to CAT III and SA CAT II.{{crewRequirement}} The 200 ft rule specifies the height source for call-outs below that point. It does not prescribe a list of words or prohibit additional calls higher up. For example, some Boeing 737 installations call “TWENTY FIVE HUNDRED” at 2 500 ft radio height.
 
         Source: Commission Regulation (EU) No 965/2012, Annex V (Part-SPA)
       presets:
-        - correctAnswers:
+        - variables:
+            crewRequirement: ""
+          correctAnswers:
             - text: all height call-outs below 200 ft above the runway threshold elevation are determined by a radio altimeter.
           wrongAnswers:
             - text: all height call-outs below 500 ft above the aerodrome elevation are determined by a radio altimeter.
             - text: all height call-outs below 500 ft above the runway threshold elevation are determined by a radio altimeter.
             - text: all height call-outs below 200 ft above the aerodrome elevation are determined by a radio altimeter.
-        - correctAnswers:
+        - variables:
+            crewRequirement: " All three operations require at least two pilots."
+          correctAnswers:
             - text: all height call-outs below 200 ft above the runway threshold elevation are determined by a radio altimeter and the flight crew consists of at least 2 members.
           wrongAnswers:
             - text: all height call-outs below 200 ft above the runway threshold elevation are determined by a radio altimeter and the flight crew consists of at least 3 members, the 3rd one being a safety pilot.
