@@ -1302,27 +1302,225 @@
   annexes:
     - id: AGLPU
       annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 66 }
+        - { type: svg, class: heading-card, rotation: -225 }
+    - id: AGYJP
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: south-west, opacity: 1 }
+    - id: AKQXU
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 294 }
+        - { type: svg, class: heading-card, rotation: -135 }
+    - id: AKZEB
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: south-east, opacity: 1 }
+    - id: ASMRN
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 60 }
+        - { type: svg, class: heading-card, rotation: -45 }
+    - id: ATAOA
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: north-east, opacity: 1 }
+    - id: ASUYH
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 300 }
+        - { type: svg, class: heading-card, rotation: -315 }
+    - id: ABLPQ
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: north-west, opacity: 1 }
+    - id: ATFSV
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 55 }
+        - { type: svg, class: heading-card, rotation: -240 }
+    - id: ADNIG
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: west-south-west, opacity: 1 }
+    - id: ASILB
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 290 }
+        - { type: svg, class: heading-card, rotation: -120 }
+    - id: APLTF
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: east-south-east, opacity: 1 }
   learningObjectiveIds:
     - 062.02.02.02.03
     - 062.02.02.02.06
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         The ADF in the aircraft has been tuned to a nearby NDB, which has been identified.
         The annex shows the accompanying RBI and the direction indicator (DI) in the aircraft, which is correctly aligned with the on-board compass.
         Ignoring any effects of turn radius, and assuming an appropriate intercept, choose the correct statement from the below.
 
-        ![](annex:AGLPU:md)
-      explanation: ""
+        ![](annex:{{instruments}}:md:expandable)
+      explanation: |-
+        Your heading is **{{heading}}°**. With N at the top of the RBI, the needle shows the NDB about **{{angle}}° to your {{side}}**. That gives you a magnetic bearing to the NDB (QDM) of **{{heading}}° {{sign}} {{angle}}° = {{qdm}}°**.
+
+        ![Intercepting QDM {{inbound}}° in still air.](annex:{{plan}}:lg:centered:expandable)
+
+        As you continue on {{heading}}°, the needle moves {{sense}}. When it points to {{clock}} o’clock, the NDB is directly off your {{side}} wing. Your QDM is now **{{heading}}° {{sign}} 90° = {{inbound}}°**.
+
+        - Both **{{parallel}}°** options lie on the east–west line through the NDB. You’re already {{direction}} of it and flying further {{direction}}.
+        - You’d cross **QDR {{outbound}}°** later, but a {{opposite}} turn there would take you away from the beacon.
+
+        **Continue on {{heading}}° until the RBI reads {{abeam}}°, then turn {{side}} onto {{inbound}}° towards the NDB.**
       presets:
-        - correctAnswers:
+        - variables:
+            instruments: AGLPU
+            plan: AGYJP
+            heading: "225"
+            angle: 66
+            side: right
+            sign: "+"
+            qdm: "291"
+            inbound: "315"
+            sense: clockwise
+            clock: 3
+            parallel: "270"
+            direction: south
+            outbound: "180"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
             - text: To intercept QDM 315°, continue on the present heading and turn right towards the NDB.
           wrongAnswers:
             - text: To intercept QDR 180°, continue on the present heading and turn left towards the NDB.
             - text: To intercept QDM 270°, continue on the present heading and turn right towards the NDB.
             - text: To intercept QDR 270°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: AKQXU
+            plan: AKZEB
+            heading: "135"
+            angle: 66
+            side: left
+            sign: "−"
+            qdm: "069"
+            inbound: "045"
+            sense: anticlockwise
+            clock: 9
+            parallel: "090"
+            direction: south
+            outbound: "180"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 045°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn right away from the NDB.
+        - variables:
+            instruments: ASMRN
+            plan: ATAOA
+            heading: "045"
+            angle: 60
+            side: right
+            sign: "+"
+            qdm: "105"
+            inbound: "135"
+            sense: clockwise
+            clock: 3
+            parallel: "090"
+            direction: north
+            outbound: "360"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
+            - text: To intercept QDM 135°, continue on the present heading and turn right towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 360°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: ASUYH
+            plan: ABLPQ
+            heading: "315"
+            angle: 60
+            side: left
+            sign: "−"
+            qdm: "255"
+            inbound: "225"
+            sense: anticlockwise
+            clock: 9
+            parallel: "270"
+            direction: north
+            outbound: "360"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 225°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 360°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 270°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 270°, continue on the present heading and turn right away from the NDB.
+        - variables:
+            instruments: ATFSV
+            plan: ADNIG
+            heading: "240"
+            angle: 55
+            side: right
+            sign: "+"
+            qdm: "295"
+            inbound: "330"
+            sense: clockwise
+            clock: 3
+            parallel: "270"
+            direction: south
+            outbound: "180"
+            opposite: left
+            abeam: "090"
+          correctAnswers:
+            - text: To intercept QDM 330°, continue on the present heading and turn right towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDM 270°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDR 270°, continue on the present heading and turn left away from the NDB.
+        - variables:
+            instruments: ASILB
+            plan: APLTF
+            heading: "120"
+            angle: 70
+            side: left
+            sign: "−"
+            qdm: "050"
+            inbound: "030"
+            sense: anticlockwise
+            clock: 9
+            parallel: "090"
+            direction: south
+            outbound: "180"
+            opposite: right
+            abeam: "270"
+          correctAnswers:
+            - text: To intercept QDM 030°, continue on the present heading and turn left towards the NDB.
+          wrongAnswers:
+            - text: To intercept QDR 180°, continue on the present heading and turn right towards the NDB.
+            - text: To intercept QDM 090°, continue on the present heading and turn left towards the NDB.
+            - text: To intercept QDR 090°, continue on the present heading and turn right away from the NDB.
 - id: QFYKW
   subjectId: "062"
   chapterId: "062.02"
