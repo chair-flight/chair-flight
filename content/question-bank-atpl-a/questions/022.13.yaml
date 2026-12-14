@@ -418,26 +418,107 @@
   relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-227375
+    - ATPLQ-229733
+    - BGS-221884
+    - BGS-222645
+    - BGS-620521
   annexes:
     - id: AJJEV
       annexId: instrument-nd-ils-2
+    - id: AZMSD
+      annexId: instrument-nd-ils-2
+      viewport: [0, 0, 921, 327]
+      annotations:
+        - { type: svg, class: selected-heading, color: "#0b6bcb", fill: "#cddcec" }
+    - id: AJBXW
+      annexId: instrument-nd-ils-2
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-305, opacity: 1 }
+    - id: AGKVV
+      annexId: instrument-nd-ils-2
+      viewport: [0, 0, 921, 327]
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-305, opacity: 1 }
+        - { type: svg, class: selected-heading, color: "#0b6bcb", fill: "#cddcec" }
+    - id: APSDJ
+      annexId: instrument-nd-ils-2
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-265, opacity: 1 }
+    - id: AXAPU
+      annexId: instrument-nd-ils-2
+      viewport: [0, 0, 921, 327]
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-265, opacity: 1 }
+        - { type: svg, class: selected-heading, color: "#0b6bcb", fill: "#cddcec" }
+    - id: ADKLM
+      annexId: instrument-nd-ils-2
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-290, opacity: 1 }
+    - id: AJRDT
+      annexId: instrument-nd-ils-2
+      viewport: [0, 0, 921, 327]
+      annotations:
+        - { type: svg, class: heading-260, opacity: 0 }
+        - { type: svg, class: heading-290, opacity: 1 }
+        - { type: svg, class: selected-heading, color: "#0b6bcb", fill: "#cddcec" }
   learningObjectiveIds:
     - 022.13.03.02.06
+    - 022.13.03.03.04
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         What is the heading bug selected to?
 
-        ![](annex:AJJEV:md)
-      explanation: ""
+        ![](annex:{{display}}:md)
+      explanation: |-
+        ![](annex:{{detail}}:md:centered)
+
+        The **heading bug** on the compass arc shows the selected heading of **{{selected}}°**. The fixed **HDG 280 M** readout shows your current magnetic heading.
       presets:
-        - correctAnswers:
+        - variables:
+            display: AJJEV
+            detail: AZMSD
+            selected: 260
+          correctAnswers:
             - text: "260"
           wrongAnswers:
             - text: "292"
             - text: "272"
+            - text: "280"
+        - variables:
+            display: AJBXW
+            detail: AGKVV
+            selected: 305
+          correctAnswers:
+            - text: "305"
+          wrongAnswers:
+            - text: "300"
+            - text: "280"
+            - text: "295"
+        - variables:
+            display: APSDJ
+            detail: AXAPU
+            selected: 265
+          correctAnswers:
+            - text: "265"
+          wrongAnswers:
+            - text: "280"
+            - text: "270"
+            - text: "275"
+        - variables:
+            display: ADKLM
+            detail: AJRDT
+            selected: 290
+          correctAnswers:
+            - text: "290"
+          wrongAnswers:
+            - text: "270"
+            - text: "300"
             - text: "280"
 - id: QZSBI
   subjectId: "022"
