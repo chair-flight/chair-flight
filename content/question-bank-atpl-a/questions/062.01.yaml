@@ -952,6 +952,11 @@
   chapterId: "062.01"
   relatedQuestionIds: []
   externalQuestionIds:
+    - AIR-249954
+    - AIR-276748
+    - ATPLGS-116334
+    - ATPLGS-116335
+    - ATPLGS-124809
     - ATPLQ-621115
     - ATPLQ-622621
     - ATPLQ-628358
@@ -960,33 +965,44 @@
     - BGS-621032
     - BGS-621033
   annexes:
-    - id: AHNNO
-      annexId: diagram-carrier-wave-2
+    - id: AAGQM
+      annexId: diagram-carrier-wave
+      viewport: [0, 412, 564, 196]
+    - id: ASBSN
+      annexId: diagram-carrier-wave
+      viewport: [0, 208, 564, 196]
+    - id: ACQDC
+      annexId: diagram-carrier-wave
+      viewport: [0, 616, 564, 196]
+    - id: AYYRJ
+      annexId: diagram-carrier-wave
   learningObjectiveIds:
     - 062.01.01.06.01
     - 062.01.01.06.02
+    - 062.01.01.06.03
   templates:
-    - type: simple
+    - type: definition
       question: |-
-        Refer to figure.
-
         What type of modulation is shown in the figure below?
 
-        ![](annex:AHNNO:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Frequency modulation
-          wrongAnswers:
-            - text: no modulation
-            - text: Pulse modulation
-            - text: Amplitude modulation
-        - correctAnswers:
-            - text: Amplitude modulation
-          wrongAnswers:
-            - text: Frequency modulation
-            - text: No modulation
-            - text: Pulse modulation
+        ![](annex:{{term}}:md)
+      explanation: |-
+        Modulation changes a carrier wave to convey information. Compare the height and spacing of the peaks and look for gaps in transmission.
+
+        ![](annex:AYYRJ:lg:centered)
+      options:
+        - id: OT7H28G2L
+          term: AAGQM
+          definition: Frequency modulation
+        - id: OXKHOH2RW
+          term: ASBSN
+          definition: Amplitude modulation
+        - id: OAAKJG0VX
+          term: ACQDC
+          definition: Pulse modulation
+      fakeOptions:
+        - id: OYH4LE2S5
+          definition: No modulation
 - id: QDXVL
   subjectId: "062"
   chapterId: "062.01"
