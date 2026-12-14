@@ -6973,25 +6973,67 @@
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds:
-    - QMUST
+    - QFINE
   externalQuestionIds:
     - ATPLQ-701911
+    - ATPLQ-704668
+    - AVEXAM-43854
+    - AVEXAM-58037
+    - AVEXAM-97310
+    - BGS-710037
     - BGS-710038
     - BGS-711057
+    - BGS-711066
   annexes: []
   learningObjectiveIds:
     - 071.01.03.01.03
   templates:
     - type: simple
       question: "For three and four-engined aeroplanes, the take-off alternate, if required, shall be located (in still air conditions) within:"
-      explanation: ""
+      explanation: |-
+        ### AMC1 Part-CAT.OP.MPA.182 — Basic fuel scheme — Take-off alternate aerodrome
+
+        > The take-off alternate aerodrome should not be farther from the departure aerodrome than:
+        >
+        > (a) for two-engined aeroplanes:
+        >
+        > (1) **1-hour flight time** at an **one-engine-inoperative (OEI) cruising speed** according to the AFM in ISA and still-air conditions using the actual take-off mass; or […]
+        >
+        > (b) for three- or four-engined aeroplanes, **2-hour flight time at an all-engines-operating cruising speed** according to the AFM in ISA and still-air conditions using the actual take-off mass; […]
+
+        ETOPS approval allows twin-engined aeroplanes to use a take-off alternate up to **2 hours** away at one-engine-inoperative cruising speed.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
       presets:
         - correctAnswers:
-            - text: 2 hours flight time at one-engine-inoperative cruising speed.
-          wrongAnswers:
             - text: 2 hours flight time at cruising speed with all engines operating.
+          wrongAnswers:
+            - text: 2 hours flight time at one-engine-inoperative cruising speed.
             - text: 1 hour flight time at one-engine-inoperative cruising speed.
             - text: 1 hour flight time at cruising speed with all engines operating.
+    - type: simple
+      question: "For two-engined aeroplanes not approved for ETOPS, the take-off alternate, if required, shall be located (in still air conditions) within:"
+      explanation: |-
+        ### AMC1 Part-CAT.OP.MPA.182 — Basic fuel scheme — Take-off alternate aerodrome
+
+        > The take-off alternate aerodrome should not be farther from the departure aerodrome than:
+        >
+        > (a) for two-engined aeroplanes:
+        >
+        > (1) **1-hour flight time** at an **one-engine-inoperative (OEI) cruising speed** according to the AFM in ISA and still-air conditions using the actual take-off mass; or […]
+        >
+        > (b) for three- or four-engined aeroplanes, **2-hour flight time at an all-engines-operating cruising speed** according to the AFM in ISA and still-air conditions using the actual take-off mass; […]
+
+        ETOPS approval allows twin-engined aeroplanes to use a take-off alternate up to **2 hours** away at one-engine-inoperative cruising speed.
+
+        Source: Commission Regulation (EU) No 965/2012, Annex IV (Part-CAT)
+      presets:
+        - correctAnswers:
+            - text: one hour flight time at one engine inoperative cruising speed.
+          wrongAnswers:
+            - text: two hours flight time at one engine inoperative cruising speed.
+            - text: two hours flight time at cruising speed with all engines operating.
+            - text: one hour flight time at holding speed with one engine inoperative.
 - id: QBSSD
   subjectId: "070"
   chapterId: "071.01"
@@ -7052,7 +7094,7 @@
   subjectId: "070"
   chapterId: "071.01"
   relatedQuestionIds:
-    - QMUST
+    - QASVC
   externalQuestionIds:
     - ATPLQ-711105
     - AVEXAM-54266
@@ -7078,33 +7120,6 @@
             - text: One hour flying time, at best-range speed.
             - text: Two hours flying time, at best-range speed.
             - text: Two hours flying time, at OEl cruising speed.
-- id: QMUST
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds:
-    - QASVC
-    - QFINE
-  externalQuestionIds:
-    - ATPLQ-704668
-    - AVEXAM-43854
-    - AVEXAM-58037
-    - AVEXAM-97310
-    - BGS-710037
-    - BGS-711066
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.03.01.03
-  templates:
-    - type: simple
-      question: "For two-engined aeroplanes not approved for ETOPS, the take-off alternate, if required, shall be located (in still air conditions) within:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: one hour flight time at one engine inoperative cruising speed.
-          wrongAnswers:
-            - text: two hours flight time at one engine inoperative cruising speed.
-            - text: two hours flight time at cruising speed with all engines operating.
-            - text: one hour flight time at holding speed with one engine inoperative.
 - id: QBSLY
   subjectId: "070"
   chapterId: "071.01"
