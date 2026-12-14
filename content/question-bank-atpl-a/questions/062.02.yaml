@@ -6517,37 +6517,139 @@
             - text: It is used to indicate a requirement to initiate a configuration change.
             - text: It is to indicate aircraft's vertical position in relation to the glide path.
             - text: It is used to indicate a requirement to commence the final approach procedure.
-- id: QXDQW
+- id: QKFLD
   subjectId: "062"
   chapterId: "062.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QOYGD
+    - QRBHI
   externalQuestionIds:
+    - AIR-249192
+    - AIR-249857
+    - AIR-249896
+    - AIR-276806
     - ATPLQ-621977
+    - ATPLQ-622747
+    - ATPLQ-623079
+    - ATPLQ-624328
+    - ATPLQ-628083
+    - AVEXAM-80196
+    - BGS-621351
     - BGS-621405
+    - BGS-621406
     - BGS-621616
   annexes:
+    - id: AWGTN
+      annexId: diagram-ils-marker-profile
     - id: ANUPI
       annexId: diagram-ils-marker-profile
+      annotations:
+        - { type: rect, x: 254, y: 7, width: 196, height: 96, radius: 7, stroke: "#0b6bcb", strokeWidth: 3, fill: "#0b6bcb12" }
+        - { type: line, from: [202, 36], to: [254, 36], color: "#0b6bcb", width: 4 }
+        - { type: rect, x: 24, y: 7, width: 178, height: 58, radius: 7, fill: "#0b6bcb" }
+        - { type: text, x: 113, y: 25, text: 400 Hz, size: 25, weight: "700", color: "#ffffff", anchor: middle }
+        - { type: line, from: [43, 50], to: [183, 50], color: "#ffffff", width: 6, dash: "26 12" }
+        - { type: rect, x: 458, y: 72, width: 188, height: 66, radius: 7, stroke: "#9a5b13", strokeWidth: 3, fill: "#f3c46b33" }
+        - { type: line, from: [646, 105], to: [698, 105], color: "#9a5b13", width: 4 }
+        - { type: rect, x: 698, y: 76, width: 178, height: 58, radius: 7, fill: "#f3c46b" }
+        - { type: text, x: 787, y: 94, text: 1 300 Hz, size: 25, weight: "700", color: "#171a1c", anchor: middle }
+        - { type: line, from: [720, 119], to: [854, 119], color: "#171a1c", width: 6, dash: "0 12 22 16" }
   learningObjectiveIds:
     - 062.02.05.01.03
     - 062.02.05.01.12
   templates:
     - type: simple
       question: |-
-        Refer to Figure.
+        ![](annex:AWGTN:md)
 
+        An aircraft is on an ILS approach to runway 23 using an approach plate with the diagram above.
+
+        As the pilot is passing 1 500 ft, what lights and audio indications might the pilot see and hear?
+      explanation: &qkfldExplanation |-
+        The hatched columns show the two marker beams. **D4.5** and **D1.0** give the DME reading in nautical miles at each crossing.
+
+        ![](annex:ANUPI:lg:centered)
+
+        - **Outer marker (4.5 NM)** — The chart shows a glide path altitude of **1 517 ft** here, so expect this signal as you pass **1 500 ft**. A **blue light** flashes and you hear two low-pitched dashes per second (400 Hz).
+        - **Middle marker (1.0 NM)** — An **amber light** flashes and you hear alternating dots and dashes at a higher pitch (1 300 Hz).
+      presets:
+        - correctAnswers:
+            - text: A flashing blue light and a continuous series of low-frequency dashes.
+          wrongAnswers:
+            - text: A flashing white light and a continuous series of alternating dots and dashes.
+            - text: A steady blue light and a continuous series of alternating dots and dashes.
+            - text: A flashing white light and a continuous series of low-frequency dashes.
+    - type: simple
+      question: |-
+        ![](annex:AWGTN:md)
+
+        An aircraft is on an ILS approach to runway 23 using an approach plate with the diagram above.
+
+        When the DME reads 1.0 NM, what lights and audio indications might the pilot see and hear?
+      explanation: *qkfldExplanation
+      presets:
+        - correctAnswers:
+            - text: A flashing amber light and a continuous series of alternating dots and dashes.
+          wrongAnswers:
+            - text: A flashing blue light and a continuous series of low-frequency dashes.
+            - text: A flashing amber light and a continuous series of low-frequency dashes.
+            - text: A flashing white light and a continuous series of alternating dots and dashes.
+    - type: simple
+      question: |-
         An aircraft is on the ILS approach indicated by the diagram in the annex.
         What will be the approximate DME indication when the pilot sees a flashing amber light on the marker panel?
 
-        ![](annex:ANUPI:md)
-      explanation: ""
+        ![](annex:AWGTN:md)
+      explanation: *qkfldExplanation
       presets:
         - correctAnswers:
-            - text: "1.0"
+            - text: 1.0 NM
           wrongAnswers:
-            - text: "4.5"
-            - text: "5.0"
-            - text: "3.0"
+            - text: 4.5 NM
+            - text: 5.0 NM
+            - text: 3.0 NM
+    - type: simple
+      question: |-
+        An aircraft is on the ILS approach indicated by the diagram in the annex, with the marker beacons tuned in on the intercom.
+        What will be the approximate DME indication when the pilot hears continuous Morse code dash dot dash dot dash dot dash dot?
+
+        ![](annex:AWGTN:md)
+      explanation: *qkfldExplanation
+      presets:
+        - correctAnswers:
+            - text: 1.0 NM
+          wrongAnswers:
+            - text: 0.5 NM
+            - text: 3.5 NM
+            - text: 4.5 NM
+    - type: simple
+      question: |-
+        An aircraft is on the ILS approach indicated by the diagram in the annex.
+        What will be the approximate DME indication when the pilot sees a flashing blue light on the marker panel?
+
+        ![](annex:AWGTN:md)
+      explanation: *qkfldExplanation
+      presets:
+        - correctAnswers:
+            - text: 4.5 NM
+          wrongAnswers:
+            - text: 1.0 NM
+            - text: 5.0 NM
+            - text: 3.0 NM
+    - type: simple
+      question: |-
+        An aircraft is on the ILS approach indicated by the diagram in the annex, with the marker beacons tuned in on the intercom.
+        What will be the approximate DME indication when the pilot hears a continuous series of low-frequency dashes?
+
+        ![](annex:AWGTN:md)
+      explanation: *qkfldExplanation
+      presets:
+        - correctAnswers:
+            - text: 4.5 NM
+          wrongAnswers:
+            - text: 0.5 NM
+            - text: 1.0 NM
+            - text: 3.5 NM
 - id: QCIYN
   subjectId: "062"
   chapterId: "062.02"
@@ -7046,37 +7148,6 @@
             - text: 850 ft/min
             - text: 700 ft/min
             - text: 670 ft/min
-- id: QKFLD
-  subjectId: "062"
-  chapterId: "062.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-623079
-    - AVEXAM-80196
-    - BGS-621351
-  annexes:
-    - id: AWGTN
-      annexId: diagram-ils-marker-profile
-  learningObjectiveIds:
-    - 062.02.05.01.12
-  templates:
-    - type: simple
-      question: |-
-        Refer to Figure.
-
-        An aircraft is on an ILS approach to runway 23 using an approach plate with the diagram above.
-
-        As the pilot is passing 1 500 ft, what lights and audio indications might the pilot see and hear?
-
-        ![](annex:AWGTN:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: A flashing blue light and a continuous series of low-frequency dashes.
-          wrongAnswers:
-            - text: A flashing white light and a continuous series of alternating dots and dashes.
-            - text: A steady blue light and a continuous series of alternating dots and dashes.
-            - text: A flashing white light and a continuous series of low-frequency dashes.
 - id: QKMLW
   subjectId: "062"
   chapterId: "062.02"
@@ -7213,7 +7284,8 @@
 - id: QOYGD
   subjectId: "062"
   chapterId: "062.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QKFLD
   externalQuestionIds:
     - ATPLQ-621790
     - AVEXAM-3922
@@ -7259,6 +7331,7 @@
   subjectId: "062"
   chapterId: "062.02"
   relatedQuestionIds:
+    - QKFLD
     - QTLPP
     - QPATW
   externalQuestionIds:
