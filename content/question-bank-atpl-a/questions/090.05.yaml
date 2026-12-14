@@ -901,8 +901,12 @@
 - id: QIYJW
   subjectId: "090"
   chapterId: "090.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QHWJQ
   externalQuestionIds:
+    - AIR-253773
+    - AIR-277814
+    - ATPLGS-128856
     - ATPLQ-902492
     - ATPLQ-921501
     - AVEXAM-40807
@@ -915,7 +919,14 @@
   templates:
     - type: simple
       question: Which category of message has priority over urgency messages?
-      explanation: ""
+      explanation: |-
+        ### Priority of distress and urgency messages
+
+        > The urgency communications have priority over all other communications **except distress communications** and all ATS units/aircraft shall take care not to interfere with the transmission of urgency traffic.
+
+        **MAYDAY** signals distress. Someone needs immediate assistance. **PAN PAN** signals a safety concern that does not require immediate assistance. This is why distress takes priority even over a medical urgency message.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(1)–(2) and (c)(3)
       presets:
         - correctAnswers:
             - text: Distress
@@ -923,6 +934,23 @@
             - text: Meteorological
             - text: Direction-finding
             - text: Flight safety
+    - type: simple
+      question: Which of the following statements is correct regarding categories of messages?
+      explanation: |-
+        ### Priority of distress and urgency messages
+
+        > The urgency communications have priority over all other communications **except distress communications** and all ATS units/aircraft shall take care not to interfere with the transmission of urgency traffic.
+
+        **MAYDAY** signals distress. Someone needs immediate assistance. **PAN PAN** signals a safety concern that does not require immediate assistance. This is why distress takes priority even over a medical urgency message.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(1)–(2) and (c)(3)
+      presets:
+        - correctAnswers:
+            - text: Distress messages have priority over medical urgency messages.
+          wrongAnswers:
+            - text: Communications relating to direction finding have priority over urgency messages.
+            - text: Flight safety messages have priority over urgency messages.
+            - text: Urgency messages have priority over distress messages.
 - id: QDHEU
   subjectId: "090"
   chapterId: "090.05"
@@ -1399,8 +1427,10 @@
 - id: QHWJQ
   subjectId: "090"
   chapterId: "090.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QIYJW
   externalQuestionIds:
+    - AIR-253902
     - ATPLQ-904558
     - AVEXAM-18666
   annexes: []
@@ -1409,12 +1439,29 @@
   templates:
     - type: simple
       question: |-
-        You are performing a VFR flight and are about to transmit a compulsory report when you hear a PAN PAN message.
+        You are performing {{flight}} flight and are about to transmit a compulsory report when you hear a PAN PAN message.
 
-        Which of the following answers are correct?
-      explanation: ""
+        Which of the following answers is correct?
+      explanation: |-
+        ### Reporting during urgency traffic
+
+        > The urgency communications have priority over all other communications except distress communications and all ATS units/aircraft shall take care **not to interfere with the transmission of urgency traffic**.
+
+        **PAN PAN** signals urgency. A compulsory report is still required, but the urgency message takes priority. Whether you fly VFR or IFR, wait until you can transmit without interfering, then make your report.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.14095(a)(2) and (c)(3)
       presets:
-        - correctAnswers:
+        - variables:
+            flight: a VFR
+          correctAnswers:
+            - text: Urgency message has higher priority than your message.
+          wrongAnswers:
+            - text: Urgency message has higher priority than all messages.
+            - text: Urgency message has lower priority than your message.
+            - text: Urgency message has higher priority than a distress message.
+        - variables:
+            flight: an IFR
+          correctAnswers:
             - text: Urgency message has higher priority than your message.
           wrongAnswers:
             - text: Urgency message has higher priority than all messages.
