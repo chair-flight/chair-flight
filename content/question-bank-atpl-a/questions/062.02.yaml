@@ -1527,6 +1527,7 @@
   chapterId: "062.02"
   relatedQuestionIds:
     - QNEIB
+    - QDFFK
   externalQuestionIds:
     - BGS-621256
   annexes:
@@ -2409,11 +2410,44 @@
   chapterId: "062.02"
   relatedQuestionIds:
     - QNEIB
+    - QHUWA
   externalQuestionIds:
     - ATPLQ-622201
+    - ATPLQ-623081
   annexes:
     - id: APJLH
-      annexId: instrument-hi-rmi
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 270 }
+        - { type: svg, class: heading-card, rotation: -120 }
+    - id: AGQHK
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 720]
+      annotations:
+        - { type: svg, class: turn-left-90, opacity: 1 }
+    - id: ATSWZ
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 320 }
+        - { type: svg, class: heading-card, rotation: -295 }
+    - id: APWEE
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 665]
+      annotations:
+        - { type: svg, class: turn-left-40, opacity: 1 }
+    - id: AODCL
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 800, 390]
+      annotations:
+        - { type: svg, class: adf-needle, rotation: 100 }
+        - { type: svg, class: heading-card, rotation: -200 }
+    - id: ASSGU
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 730]
+      annotations:
+        - { type: svg, class: turn-right-100, opacity: 1 }
   learningObjectiveIds:
     - 062.02.02.02.06
   templates:
@@ -2426,15 +2460,69 @@
 
         Ignoring any applicable turn radius and wind effects, which statement is correct?
 
-        ![](annex:APJLH:md)
-      explanation: ""
+        ![](annex:{{instruments}}:md:expandable)
+      explanation: |-
+        With north at the top, sketch the aircraft on its present heading of **{{heading}}°**. Draw a line straight ahead from the nose.
+
+        The RBI measures the angle to the NDB **clockwise from the nose**. {{reading}} Draw a second line in that direction and mark the NDB on it.
+
+        ![Turning {{angle}}° {{side}} towards the NDB.](annex:{{plan}}:lg:centered:expandable)
+
+        Holding {{heading}}° takes you further from the dashed {{bearing}}° line through the NDB. That rules out both {{bearing}}° options. Heading {{reciprocal}}° takes you directly away from the beacon.
+
+        The bearing to the NDB (QDM) is **{{heading}}° {{sign}} {{angle}}° = {{qdm}}°**. In still air, **turn {{side}} onto {{qdm}}°** to fly straight to it.
       presets:
-        - correctAnswers:
+        - variables:
+            instruments: APJLH
+            plan: AGQHK
+            bearing: "240"
+            heading: "120"
+            reading: A reading of **270°** puts the NDB **90° to your left** (360° − 270°).
+            angle: 90
+            side: left
+            sign: "−"
+            qdm: "030"
+            reciprocal: "210"
+          correctAnswers:
             - text: Turning to a heading of 030° makes the aircraft track along QDM 030°.
           wrongAnswers:
             - text: Maintaining a heading of 120° makes the aircraft fly towards QDM 240°.
             - text: Maintaining a heading of 120° makes the aircraft fly towards QDR 240°.
             - text: Turning to a heading of 210° makes the aircraft track along QDM 210°.
+        - variables:
+            instruments: ATSWZ
+            plan: APWEE
+            bearing: "100"
+            heading: "295"
+            reading: A reading of **320°** puts the NDB **40° to your left** (360° − 320°).
+            angle: 40
+            side: left
+            sign: "−"
+            qdm: "255"
+            reciprocal: "075"
+          correctAnswers:
+            - text: Turning to a heading of 255° makes the aircraft track along QDM 255°.
+          wrongAnswers:
+            - text: Maintaining a heading of 295° makes the aircraft fly towards QDM 100°.
+            - text: Maintaining a heading of 295° makes the aircraft fly towards QDR 100°.
+            - text: Turning to a heading of 075° makes the aircraft track along QDM 075°.
+        - variables:
+            instruments: AODCL
+            plan: ASSGU
+            bearing: "090"
+            heading: "200"
+            reading: A reading of **100°** puts the NDB **100° to your right**.
+            angle: 100
+            side: right
+            sign: "+"
+            qdm: "300"
+            reciprocal: "120"
+          correctAnswers:
+            - text: Turning to a heading of 300° makes the aircraft track along QDM 300°.
+          wrongAnswers:
+            - text: Maintaining a heading of 200° makes the aircraft fly towards QDM 090°.
+            - text: Maintaining a heading of 200° makes the aircraft fly towards QDR 090°.
+            - text: Turning to a heading of 120° makes the aircraft track along QDM 120°.
 - id: QTENG
   subjectId: "062"
   chapterId: "062.02"
