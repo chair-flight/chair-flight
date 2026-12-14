@@ -1492,71 +1492,142 @@
   subjectId: "021"
   chapterId: "021.10"
   relatedQuestionIds:
-    - QGGHP
+    - QQJLP
+    - QXTFL
   externalQuestionIds:
     - ATPLQ-211467
+    - ATPLQ-214113
+    - ATPLQ-216953
+    - ATPLQ-217924
+    - ATPLQ-217953
+    - ATPLQ-218709
+    - AVEXAM-22337
+    - AVEXAM-36458
     - AVEXAM-49723
+    - AVEXAM-53268
     - AVEXAM-61191
     - AVEXAM-66869
     - AVEXAM-89063
+    - BGS-211492
+    - BGS-211493
     - BGS-211494
     - BGS-211495
+    - BGS-211496
   annexes:
     - id: AGUQU
       annexId: graph-mixture-power
+    - id: AJPCK
+      annexId: graph-mixture-power
+      viewport: [0, 170, 1224, 1054]
+      annotations:
+        - { type: svg, class: point-numbers, opacity: 0 }
+        - { type: line, from: [335, 531], to: [227, 473], color: "#0b6bcb", width: 5 }
+        - { type: line, from: [509, 399], to: [509, 329], color: "#0b6bcb", width: 5 }
+        - { type: line, from: [702, 481], to: [822, 339], color: "#0b6bcb", width: 5 }
+        - { type: line, from: [763, 537], to: [827, 510], color: "#0b6bcb", width: 5 }
+        - { type: line, from: [889, 759], to: [967, 717], color: "#0b6bcb", width: 5 }
+        - { type: circle, x: 335, y: 531, r: 31, fill: "#0b6bcb" }
+        - { type: circle, x: 509, y: 399, r: 31, fill: "#0b6bcb" }
+        - { type: circle, x: 702, y: 481, r: 31, fill: "#0b6bcb" }
+        - { type: circle, x: 763, y: 537, r: 31, fill: "#0b6bcb" }
+        - { type: circle, x: 889, y: 759, r: 31, fill: "#0b6bcb" }
+        - { type: text, x: 335, y: 531, text: "1", size: 41, anchor: middle, weight: bold, color: "#ffffff" }
+        - { type: text, x: 509, y: 399, text: "2", size: 41, anchor: middle, weight: bold, color: "#ffffff" }
+        - { type: text, x: 702, y: 481, text: "3", size: 41, anchor: middle, weight: bold, color: "#ffffff" }
+        - { type: text, x: 763, y: 537, text: "4", size: 41, anchor: middle, weight: bold, color: "#ffffff" }
+        - { type: text, x: 889, y: 759, text: "5", size: 41, anchor: middle, weight: bold, color: "#ffffff" }
+        - { type: text, x: 215, y: 391, text: Full rich, size: 45, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 215, y: 441, text: Take-off, size: 40, anchor: middle, color: "#1e2328" }
+        - { type: text, x: 509, y: 293, text: Best power, size: 45, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 904, y: 254, text: Best economy, size: 45, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 904, y: 304, text: Rich of peak EGT, size: 40, anchor: middle, color: "#1e2328" }
+        - { type: text, x: 1014, y: 488, text: Stoichiometric, size: 45, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 1014, y: 538, text: Near peak EGT, size: 40, anchor: middle, color: "#1e2328" }
+        - { type: text, x: 1041, y: 630, text: Best economy, size: 45, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 1041, y: 680, text: Lean of peak EGT, size: 39, anchor: middle, color: "#1e2328" }
+        - { type: text, x: 763, y: 1107, text: "≈15", size: 43, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: line, from: [406, 1167], to: [135, 1167], color: "#0b6bcb", width: 6, arrow: true }
+        - { type: text, x: 270, y: 1128, text: Richer, size: 42, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 612, y: 1167, text: Air/fuel by mass, size: 41, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: line, from: [818, 1167], to: [1089, 1167], color: "#0b6bcb", width: 6, arrow: true }
+        - { type: text, x: 954, y: 1128, text: Leaner, size: 42, anchor: middle, weight: bold, color: "#0b6bcb" }
   learningObjectiveIds:
     - 021.10.08.01.01
+    - 021.10.08.01.04
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
-        On the diagram showing the power output of a piston engine as a function of mixture ratio, the chemically correct ratio (stoichiometric) is shown at:
+        On the diagram showing the power output of a piston engine as a function of mixture ratio, {{setting}} is shown at:
 
         ![](annex:AGUQU:md)
-      explanation: ""
+      explanation: |-
+        The horizontal axis shows the mass of air per unit mass of fuel. As you move right, the mixture gets **leaner**.
+
+        ![](annex:AJPCK:lg:centered:expandable)
+
+        The curve peaks at **point 2** (best power). Peak exhaust gas temperature (EGT) is near **point 4**, the mixture this question calls *theoretical best economy*.
+
+        {{reading}}
       presets:
-        - correctAnswers:
+        - variables:
+            setting: the full-rich take-off setting at sea level
+            reading: "**Point 1** is the richest mixture shown, about **10:1**. The extra fuel helps cool the engine at take-off power."
+          correctAnswers:
+            - text: point 1.
+          wrongAnswers:
+            - text: point 4.
+            - text: point 2.
+            - text: point 5.
+        - variables:
+            setting: best power
+            reading: "From point 1 to **point 2**, leaning the mixture increases power. Beyond **12:1**, power starts to fall."
+          correctAnswers:
+            - text: point 2.
+          wrongAnswers:
+            - text: point 5.
+            - text: point 3.
+            - text: point 4.
+        - variables:
+            setting: best economy on the rich side of peak EGT
+            reading: "Look between best power and peak EGT. **Point 3**, at about **14:1**, is the economy mixture on the rich side of peak EGT."
+          correctAnswers:
+            - text: point 3.
+          wrongAnswers:
+            - text: point 2.
+            - text: point 5.
+            - text: point 4.
+        - variables:
+            setting: the chemically correct ratio (stoichiometric)
+            reading: "At **point 4**, about 15 parts of air provide just enough oxygen to burn one part of fuel. This is the **stoichiometric mixture**."
+          correctAnswers:
             - text: point 4.
           wrongAnswers:
             - text: point 2.
             - text: point 5.
             - text: point 3.
-- id: QGGHP
+        - variables:
+            setting: theoretical best economy
+            reading: "At **point 4**, about 15 parts of air supply just enough oxygen to burn one part of fuel. In practice, the mixture that uses the least fuel for a given power output can be leaner."
+          correctAnswers:
+            - text: point 4.
+          wrongAnswers:
+            - text: point 2.
+            - text: point 1.
+            - text: point 3.
+        - variables:
+            setting: best economy on lean side of the EGT top
+            reading: "Look to the right of point 4. **Point 5**, at about **16:1**, is the economy mixture on the lean side of peak EGT."
+          correctAnswers:
+            - text: point 5.
+          wrongAnswers:
+            - text: point 3.
+            - text: point 4.
+            - text: point 2.
+- id: QQJLP
   subjectId: "021"
   chapterId: "021.10"
   relatedQuestionIds:
     - QAUUV
-  externalQuestionIds:
-    - ATPLQ-217924
-    - AVEXAM-22337
-    - AVEXAM-36458
-    - BGS-211496
-  annexes:
-    - id: AMVWA
-      annexId: graph-mixture-power
-  learningObjectiveIds:
-    - 021.10.08.01.01
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        On the diagram showing the power output of a piston engine as a function of mixture ratio, best power is shown at:
-
-        ![](annex:AMVWA:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: point 2.
-          wrongAnswers:
-            - text: point 5.
-            - text: point 3.
-            - text: point 4.
-- id: QQJLP
-  subjectId: "021"
-  chapterId: "021.10"
-  relatedQuestionIds: []
   externalQuestionIds:
     - ATPLQ-211672
     - AVEXAM-65278
@@ -1600,7 +1671,8 @@
 - id: QXTFL
   subjectId: "021"
   chapterId: "021.10"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QAUUV
   externalQuestionIds:
     - ATPLQ-212357
     - BGS-211490
@@ -1625,65 +1697,6 @@
             - text: from point 3 to point 4.
             - text: from point 1 to point 4.
             - text: from point 2 to point 3.
-- id: QUPQQ
-  subjectId: "021"
-  chapterId: "021.10"
-  relatedQuestionIds:
-    - QXRDF
-  externalQuestionIds:
-    - ATPLQ-217953
-    - AVEXAM-53268
-    - BGS-211492
-    - BGS-211493
-  annexes:
-    - id: AIJXI
-      annexId: graph-mixture-power
-  learningObjectiveIds:
-    - 021.10.08.01.04
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        On the diagram showing the power output of a piston engine as a function of mixture ratio, best economy on lean side of the EGT top is shown at:
-
-        ![](annex:AIJXI:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: point 5.
-          wrongAnswers:
-            - text: point 3.
-            - text: point 4.
-            - text: point 2.
-- id: QXRDF
-  subjectId: "021"
-  chapterId: "021.10"
-  relatedQuestionIds:
-    - QUPQQ
-  externalQuestionIds:
-    - ATPLQ-216953
-  annexes:
-    - id: ACCDK
-      annexId: graph-mixture-power
-  learningObjectiveIds:
-    - 021.10.08.01.04
-  templates:
-    - type: simple
-      question: |-
-        Refer to figure.
-
-        On the diagram showing the power output of a piston engine as a function of mixture ratio, theoretical best economy is shown at:
-
-        ![](annex:ACCDK:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: point 4.
-          wrongAnswers:
-            - text: point 2.
-            - text: point 1.
-            - text: point 3.
 - id: QRVXC
   subjectId: "021"
   chapterId: "021.10"
