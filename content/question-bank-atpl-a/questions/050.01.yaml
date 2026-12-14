@@ -317,31 +317,142 @@
 - id: QTSVO
   subjectId: "050"
   chapterId: "050.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QIDEH
   externalQuestionIds:
+    - ATPLQ-506771
     - ATPLQ-508527
+    - AVEXAM-64823
     - AVEXAM-71056
     - BGS-500006
+    - BGS-500015
   annexes:
     - id: ABYRF
-      annexId: map-world-routes-2
+      annexId: map-world
+      annotations:
+        - &north60 { type: line, from: [100, 79], to: [972, 79], width: 1.6, dash: "6 7", color: "#9fa6ad" }
+        - &north30 { type: line, from: [100, 178], to: [1044, 178], width: 1.8, dash: "6 7", color: "#555e68" }
+        - &equator { type: line, from: [100, 280], to: [1067, 280], width: 1.8, dash: "6 7", color: "#555e68" }
+        - &south30 { type: line, from: [100, 382], to: [1044, 382], width: 1.6, dash: "6 7", color: "#9fa6ad" }
+        - &south60 { type: line, from: [100, 481], to: [972, 481], width: 1.6, dash: "6 7", color: "#9fa6ad" }
+        - &north60Label { type: text, x: 87, y: 79, text: 60°N, size: 20, anchor: end, color: "#555e68" }
+        - &north30Label { type: text, x: 87, y: 178, text: 30°N, size: 20, weight: bold, anchor: end, color: "#555e68" }
+        - &equatorLabel { type: text, x: 87, y: 280, text: Equator, size: 20, weight: bold, anchor: end, color: "#555e68" }
+        - &south30Label { type: text, x: 87, y: 382, text: 30°S, size: 20, anchor: end, color: "#555e68" }
+        - &south60Label { type: text, x: 87, y: 481, text: 60°S, size: 20, anchor: end, color: "#555e68" }
+        - &recifeDakar { type: line, from: [409, 307], to: [461, 230], width: 7, color: "#0b6bcb" }
+        - &recife { type: circle, x: 409, y: 307, r: 10, width: 2.5, stroke: "#ffffff", fill: "#0b6bcb" }
+        - &dakar { type: circle, x: 461, y: 230, r: 10, width: 2.5, stroke: "#ffffff", fill: "#0b6bcb" }
+        - &recifeLabel { type: text, x: 425, y: 314, text: Recife, size: 24, weight: bold, color: "#171a1c" }
+        - &dakarLabel { type: text, x: 480, y: 230, text: Dakar, size: 24, weight: bold, color: "#171a1c" }
+    - id: ADAMJ
+      annexId: map-world
+      annotations:
+        - *north60
+        - *north30
+        - *equator
+        - *south30
+        - *south60
+        - *north60Label
+        - *north30Label
+        - *equatorLabel
+        - *south30Label
+        - *south60Label
+        - &azoresBermuda { type: line, from: [439, 151], to: [332, 170], width: 7, color: "#9a5b13" }
+        - &azores { type: circle, x: 439, y: 151, r: 10, width: 2.5, stroke: "#ffffff", fill: "#9a5b13" }
+        - &bermuda { type: circle, x: 332, y: 170, r: 10, width: 2.5, stroke: "#ffffff", fill: "#9a5b13" }
+        - &azoresLabel { type: text, x: 458, y: 150, text: Azores, size: 24, weight: bold, color: "#171a1c" }
+        - &bermudaLabel { type: text, x: 315, y: 151, text: Bermuda, size: 24, weight: bold, anchor: end, color: "#171a1c" }
+    - id: AFVXU
+      annexId: map-world
+      annotations:
+        - *north60
+        - *north30
+        - *equator
+        - *south30
+        - *south60
+        - *north60Label
+        - *north30Label
+        - *equatorLabel
+        - *south30Label
+        - *south60Label
+        - *recifeDakar
+        - *recife
+        - *dakar
+        - *recifeLabel
+        - *dakarLabel
+        - *azoresBermuda
+        - *azores
+        - *bermuda
+        - *azoresLabel
+        - *bermudaLabel
+        - { type: line, from: [386, 160], to: [386, 132], width: 3, color: "#9a5b13" }
+        - { type: rect, x: 250, y: 87, width: 272, height: 46, radius: 7, fill: "#9a5b13" }
+        - { type: text, x: 386, y: 110, text: Summer · 47 000 ft, size: 26, weight: bold, anchor: middle, color: "#ffffff" }
+        - { type: line, from: [435, 268], to: [377, 233], width: 3, color: "#0b6bcb" }
+        - { type: rect, x: 112, y: 210, width: 272, height: 46, radius: 7, fill: "#0b6bcb" }
+        - { type: text, x: 248, y: 233, text: January · 56 000 ft, size: 26, weight: bold, anchor: middle, color: "#ffffff" }
   learningObjectiveIds:
     - 050.01.01.02.04
+    - 050.01.01.02.06
   templates:
     - type: simple
       question: |-
-        (For this question use annex 050-053).   
-         Considering the route indicated from Recife to Dakar the mean height of the tropopause during January is approximately..
+        Considering the route indicated from Recife to Dakar the mean height of the tropopause during January is approximately..
 
-        ![](annex:ABYRF:md)
-      explanation: ""
-      presets:
+        ![](annex:ABYRF:md:expandable)
+      explanation: &qtsvoExplanation |-
+        The **tropopause** marks the top of the troposphere. As you fly from the Equator towards either pole, its height drops in steps near 30° and 60° latitude.
+
+        | Reference | Height in feet | Height in kilometres |
+        | --- | --- | --- |
+        | Equator | **55 000 ft** | 17 km |
+        | Mid-latitude average | **36 000 ft** | 11 km |
+        | Poles | **25 000 ft** | 7.5 km |
+
+        Near the Equator, the tropopause stays high all year. In the middle latitudes, the troposphere expands as it warms in spring and contracts as it cools in autumn. The tropopause is therefore **highest in summer** and **lowest in winter**.
+
+        ![](annex:AFVXU:lg:centered:expandable)
+
+        **Recife ↔ Dakar in January.** You cross the Equator and stay between 8°S and 15°N throughout the flight. Use the equatorial reference of 55 000 ft. The closest option is **56 000 ft**.
+
+        **Azores ↔ Bermuda in summer.** The route lies between 32°N and 38°N, close to the step at 30°N. In summer the high tropical tropopause extends farther north over the Atlantic. Look for a height well above 36 000 ft but below 55 000 ft. The best match is **47 000 ft**.
+
+        Reversing the route leaves the mean height unchanged because you cover the same latitudes in the same season.
+      presets: &recifeDakarAnswers
         - correctAnswers:
             - text: 56000 ft.
           wrongAnswers:
             - text: 36000 ft.
             - text: 43000 ft.
             - text: 29000 ft.
+    - type: simple
+      question: |-
+        Considering the North Atlantic route from the Azores to Bermuda, the mean height of the tropical tropopause during summer is approximately..
+
+        ![](annex:ADAMJ:md:expandable)
+      explanation: *qtsvoExplanation
+      presets: &azoresBermudaAnswers
+        - correctAnswers:
+            - text: 47000 ft.
+          wrongAnswers:
+            - text: 60000 ft.
+            - text: 39000 ft.
+            - text: 33000 ft.
+    - type: simple
+      question: |-
+        Considering the North Atlantic route from Bermuda to the Azores, the mean height of the tropical tropopause during summer is approximately..
+
+        ![](annex:ADAMJ:md:expandable)
+      explanation: *qtsvoExplanation
+      presets: *azoresBermudaAnswers
+    - type: simple
+      question: |-
+        Considering the route indicated from Dakar to Recife, the mean height of the tropopause during January is approximately..
+
+        ![](annex:ABYRF:md:expandable)
+      explanation: *qtsvoExplanation
+      presets: *recifeDakarAnswers
 - id: QGRET
   subjectId: "050"
   chapterId: "050.01"
@@ -389,7 +500,8 @@
 - id: QIDEH
   subjectId: "050"
   chapterId: "050.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QTSVO
   externalQuestionIds:
     - ATPLQ-503471
     - AVEXAM-59884
@@ -408,34 +520,6 @@
             - text: 37 000 ft
             - text: 20 000 ft
             - text: 56 000 ft
-- id: QLDZT
-  subjectId: "050"
-  chapterId: "050.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-506771
-    - AVEXAM-64823
-    - BGS-500015
-  annexes:
-    - id: ADAMJ
-      annexId: map-world-routes-1
-  learningObjectiveIds:
-    - 050.01.01.02.06
-  templates:
-    - type: simple
-      question: |-
-        (For this question use annex 050-052).   
-         Considering the North Atlantic route from the Azores to Bermuda, the mean height of the tropical tropopause during summer is approximately..
-
-        ![](annex:ADAMJ:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: 47000 ft.
-          wrongAnswers:
-            - text: 60000 ft.
-            - text: 39000 ft.
-            - text: 33000 ft.
 - id: QIFKR
   subjectId: "050"
   chapterId: "050.01"
