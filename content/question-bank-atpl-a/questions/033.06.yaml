@@ -1201,62 +1201,92 @@
     - AVEXAM-3193
     - BGS-330526
   annexes:
-    - id: ATZWE
+    - id: AHTUV
       annexId: log-position-fuel
   learningObjectiveIds:
     - 033.06.01.02.03
   templates:
     - type: simple
       question: |-
-        Refer to Figure.
+        ![](annex:AHTUV:md)
 
-        True Air speed: 170 kt.
-        Wind in the area: 270°/40 kt.
-        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to re-route to ARD via TGJ.
-        The given wind conditions remaining constant.
-        The fuel consumption during the turn is 20 litres.
+        - True Air speed: {{tas}} kt.
+        - Wind in the area: {{wind}} kt.
+
+        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to re-route to ARD via TGJ. The given wind conditions remaining constant. The fuel consumption during the turn is {{turn}} litres.
 
         The total fuel consumption at position overhead ARD will be:
+      explanation: |-
+        The fuel figures are cumulative. At BULEN you have already used **869 litres**, including the 432 litres used before reaching ARD. The flight from ARD to BULEN therefore used **869 − 432 = 437 litres**.
 
-        ![](annex:ATZWE:md)
-      explanation: ""
+        To fly back, reverse the order of the legs and take the reciprocal of each true track. The {{outboundWind}} on the way out becomes a {{returnWind}} on the way back.
+
+        Use the wind triangle to find the ground speed for each track. For each leg, time in minutes = distance in NM × 60 ÷ ground speed in kt.
+
+        | Leg | True track | Distance | Ground speed | Time |
+        | --- | ---: | ---: | ---: | ---: |
+        | ARD → TGJ | 124° | 112 NM | {{gs1}} kt | {{t1}} min |
+        | TGJ → BULEN | 123° | 131 NM | {{gs2}} kt | {{t2}} min |
+        | BULEN → TGJ | 303° | 131 NM | {{gs3}} kt | {{t3}} min |
+        | TGJ → ARD | 304° | 112 NM | {{gs4}} kt | {{t4}} min |
+
+        At a constant fuel flow, fuel consumption is proportional to flight time. The outbound legs took {{outTime}} minutes and the return legs take {{backTime}} minutes.
+
+        - Return fuel ≈ 437 × {{backTime}} ÷ {{outTime}} ≈ **{{backFuel}} litres**.
+        - Total fuel used overhead ARD ≈ 869 + {{turn}} (turn) + {{backFuel}} = **{{total}} litres**.
+
+        {{conclusion}}
       presets:
-        - correctAnswers:
+        - variables:
+            tas: 170
+            wind: "270°/40"
+            turn: 20
+            outboundWind: tailwind
+            returnWind: headwind
+            gs1: 201.68
+            gs2: 202.15
+            gs3: 135.05
+            gs4: 135.36
+            t1: 33.32
+            t2: 38.88
+            t3: "58.20"
+            t4: 49.65
+            outTime: "72.20"
+            backTime: 107.85
+            backFuel: 653
+            total: "1 542"
+            conclusion: The closest answer is **1 545 litres**.
+          correctAnswers:
             - text: 1 545 litres
           wrongAnswers:
             - text: 1 182 litres
             - text: 1 326 litres
             - text: 1 600 litres
-    - type: simple
-      question: |-
-        Refer to Figure.
-
-        True Air speed:
-         170 kt
-
-
-         Wind in the area:
-         270°/40 kt
-
-
-
-
-
-        According to the attached the navigation log, an aircraft performs a turn overhead BULEN to reroute to ARD via TGJ.
-        The given wind conditions remaining constant.
-        The fuel consumption during the turn is 20 litres.
-
-        The total fuel consumption at position overhead ARD will be:
-
-        ![](annex:ATZWE:md)
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: 1 545 litres
+        - variables:
+            tas: 180
+            wind: "090°/35"
+            turn: 15
+            outboundWind: headwind
+            returnWind: tailwind
+            gs1: 149.92
+            gs2: 149.63
+            gs3: 208.34
+            gs4: 207.95
+            t1: 44.82
+            t2: 52.53
+            t3: 37.73
+            t4: 32.32
+            outTime: 97.35
+            backTime: 70.05
+            backFuel: 314
+            total: "1 198"
+            conclusion: The tailwind on the return legs reduces the fuel needed to cover the same distance.
+          correctAnswers:
+            - text: 1 198 litres
           wrongAnswers:
-            - text: 1 182 litres
-            - text: 1 326 litres
-            - text: 1 600 litres
+            - text: 1 183 litres
+            - text: 1 321 litres
+            - text: 1 491 litres
 - id: QUKYO
   subjectId: "033"
   chapterId: "033.06"
