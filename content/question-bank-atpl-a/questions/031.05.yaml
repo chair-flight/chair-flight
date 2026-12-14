@@ -718,17 +718,36 @@
 - id: QDHUM
   subjectId: "031"
   chapterId: "031.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDSUC
+    - QMEFE
+    - QONKH
+    - QQMNO
+    - QTTJE
   externalQuestionIds:
+    - AIR-240813
+    - AIR-240928
+    - AIR-241008
+    - ATPLGS-127327
     - ATPLQ-311561
+    - ATPLQ-312053
+    - ATPLQ-315823
+    - AVEXAM-16400
+    - AVEXAM-42581
+    - AVEXAM-98146
     - BGS-310722
+    - BGS-310810
   annexes: []
   learningObjectiveIds:
     - 031.05.01.03.01
+    - 031.05.01.03.02
   templates:
     - type: simple
       question: What is the principle of the Index method?
-      explanation: ""
+      explanation: |-
+        To obtain a moment index, **divide the moment by a fixed constant**. The moment is the mass multiplied by its arm. Scaling the moment keeps the numbers small enough to handle easily.
+
+        For example, if the loading sheet uses a divisor of 100, a moment of 24 000 kg·m gives an index of 240. You can add indices calculated on the same scale just as you would add the original moments.
       presets:
         - correctAnswers:
             - text: To divide high-magnitude moments by a constant and make them more user-friendly.
@@ -736,6 +755,84 @@
             - text: To determine the CG position by reference to the Mean Aerodynamic Chord.
             - text: To compute the CG position and stabiliser trim setting without completing a load sheet.
             - text: To refer every item of the aircraft to a position called the BA (Balance Arm).
+    - type: simple
+      question: For mass and balance calculations, an index is given which is determined by...
+      explanation: |-
+        To obtain a moment index, **divide the moment by a fixed constant**. The moment is the mass multiplied by its arm. Scaling the moment keeps the numbers small enough to handle easily.
+
+        For example, if the loading sheet uses a divisor of 100, a moment of 24 000 kg·m gives an index of 240. You can add indices calculated on the same scale just as you would add the original moments.
+      presets:
+        - correctAnswers:
+            - text: dividing the sum of the moments by a factor, to reduce its value.
+          wrongAnswers:
+            - text: dividing the balance arm of the centre of gravity by a constant.
+            - text: multiplying the sum of the moments by a constant, to increase its value.
+            - text: multiplying the mass by a factor.
+    - type: simple
+      question: Which one of the following options is an example of a moment index?
+      explanation: |-
+        To obtain a moment index, **divide the moment by a fixed constant**. The moment is the mass multiplied by its arm. Scaling the moment keeps the numbers small enough to handle easily.
+
+        For example, if the loading sheet uses a divisor of 100, a moment of 24 000 kg·m gives an index of 240. You can add indices calculated on the same scale just as you would add the original moments.
+      presets:
+        - correctAnswers:
+            - text: Moment divided by 100.
+          wrongAnswers:
+            - text: CG divided by 100.
+            - text: Weight divided by 100.
+            - text: Weight multiplied by CG.
+- id: QONKH
+  subjectId: "031"
+  chapterId: "031.05"
+  relatedQuestionIds:
+    - QDHUM
+    - QDSUC
+    - QMEFE
+    - QQMNO
+    - QTTJE
+  externalQuestionIds:
+    - AIR-240842
+    - AIR-240950
+    - ATPLGS-126727
+    - ATPLGS-127362
+    - ATPLGS-627464
+    - ATPLQ-317263
+    - ATPLQ-318431
+    - AVEXAM-27915
+    - AVEXAM-73307
+    - BGS-310277
+    - BGS-310728
+  annexes: []
+  learningObjectiveIds:
+    - 031.05.01.03.02
+  templates:
+    - type: simple
+      question: 'As for the Mass and Balance calculations, the "Index" is:'
+      explanation: |-
+        A loading index is a **number that represents a moment** on the scale used by the loading sheet. It is shown without a unit.
+
+        Imagine moving a bag twice as far from the datum on the same side. Its mass stays the same, but its moment doubles. On a simple scale, its contribution to the index doubles too.
+      presets:
+        - correctAnswers:
+            - text: a figure without unit of measurement which represents a moment.
+          wrongAnswers:
+            - text: a location in the aeroplane identified by a number.
+            - text: the range of moments the centre of gravity (cg) can have without making
+                the aeroplane unsafe to fly.
+            - text: an imaginary vertical plane or line from which all measurements are taken.
+    - type: simple
+      question: The loading index is a...
+      explanation: |-
+        A loading index is a **number that represents a moment** on the scale used by the loading sheet. It is shown without a unit.
+
+        Imagine moving a bag twice as far from the datum on the same side. Its mass stays the same, but its moment doubles. On a simple scale, its contribution to the index doubles too.
+      presets:
+        - correctAnswers:
+            - text: simplified, scaled-down value of a moment.
+          wrongAnswers:
+            - text: fuel-loading index used in fuel density calculations.
+            - text: wing-loading index used in ground handling.
+            - text: floor-loading index to simplify aircraft loading.
 - id: QQOBQ
   subjectId: "031"
   chapterId: "031.05"
@@ -815,7 +912,12 @@
 - id: QDSUC
   subjectId: "031"
   chapterId: "031.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDHUM
+    - QMEFE
+    - QONKH
+    - QQMNO
+    - QTTJE
   externalQuestionIds:
     - ATPLQ-319745
     - AVEXAM-77281
@@ -838,7 +940,11 @@
   subjectId: "031"
   chapterId: "031.05"
   relatedQuestionIds:
+    - QDHUM
+    - QDSUC
+    - QONKH
     - QQMNO
+    - QTTJE
   externalQuestionIds:
     - ATPLQ-316036
     - AVEXAM-33643
@@ -860,7 +966,11 @@
   subjectId: "031"
   chapterId: "031.05"
   relatedQuestionIds:
+    - QDHUM
+    - QDSUC
     - QMEFE
+    - QONKH
+    - QTTJE
   externalQuestionIds:
     - ATPLQ-311795
     - AVEXAM-80253
@@ -976,75 +1086,42 @@
             - text: "45.5"
             - text: "46.8"
             - text: "31.8"
-- id: QQTKL
-  subjectId: "031"
-  chapterId: "031.05"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-315823
-    - AVEXAM-16400
-    - BGS-310810
-  annexes: []
-  learningObjectiveIds:
-    - 031.05.01.03.03
-  templates:
-    - type: simple
-      question: For mass and balance calculations, an index is given which is determined by...
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: dividing the sum of the moments by a factor, to reduce its value.
-          wrongAnswers:
-            - text: dividing the balance arm of the centre of gravity by a constant.
-            - text: multiplying the sum of the moments by a constant, to increase its value.
-            - text: multiplying the mass by a factor.
-    - type: simple
-      question: For mass and balance charts, an index is obtained by...
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: dividing the sum of the moments by a factor, to reduce its value.
-          wrongAnswers:
-            - text: multiplying the mass by a factor.
-            - text: dividing the balance arm of the centre of gravity by a constant.
-            - text: multiplying the sum of the moments by a constant, to increase its value.
-- id: QNGHR
-  subjectId: "031"
-  chapterId: "031.05"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-317558
-    - AVEXAM-82096
-    - BGS-310655
-  annexes: []
-  learningObjectiveIds:
-    - 031.05.01.03.03
-  templates:
-    - type: simple
-      question: The Index method in mass and balance calculations is used for...
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: reducing the magnitude of the moment.
-          wrongAnswers:
-            - text: reducing the magnitude of the centre of gravity.
-            - text: increasing the magnitude of the useful load.
-            - text: increasing the magnitude of the moment.
 - id: QTTJE
   subjectId: "031"
   chapterId: "031.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDHUM
+    - QDSUC
+    - QMEFE
+    - QONKH
+    - QQMNO
   externalQuestionIds:
+    - AIR-240818
+    - AIR-241077
+    - AIR-241242
+    - ATPLGS-107112
+    - ATPLGS-107116
+    - ATPLGS-127326
+    - ATPLGS-625795
     - ATPLQ-314103
+    - ATPLQ-317001
+    - ATPLQ-317558
     - AVEXAM-32174
+    - AVEXAM-82096
+    - AVEXAM-8546
+    - BGS-310655
     - BGS-310721
+    - BGS-310750
   annexes: []
   learningObjectiveIds:
     - 031.05.01.03.03
   templates:
     - type: simple
-      question: What are the advantages of using the Index method to determine moments? It..
-      explanation: ""
+      question: What are the advantages of using the Index method to determine moments? It...
+      explanation: |-
+        A large mass multiplied by a long arm gives a large moment. Dividing each moment by the same constant gives you **smaller numbers to add**, which saves time and reduces the risk of copying a digit incorrectly.
+
+        For example, with a divisor of 1 000, you add 48 and 32 instead of 48 000 and 32 000. The total index of 80 represents the same moment of 80 000. The aircraft’s balance is unchanged.
       presets:
         - correctAnswers:
             - text: reduces the magnitude of moments, making it less time-consuming to compute.
@@ -1052,21 +1129,25 @@
             - text: is digitalised and can be automatically uploaded to the aircraft FMC to determine stabiliser trim.
             - text: regroups different loading zones in single indexes, reducing the complexity of the load and trim sheet.
             - text: directly produces the position of the CG and the stabiliser trim setting.
-- id: QYRMQ
-  subjectId: "031"
-  chapterId: "031.05"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-317001
-    - AVEXAM-8546
-    - BGS-310750
-  annexes: []
-  learningObjectiveIds:
-    - 031.05.01.03.03
-  templates:
+    - type: simple
+      question: The Index method in mass and balance calculations is used for...
+      explanation: |-
+        A large mass multiplied by a long arm gives a large moment. Dividing each moment by the same constant gives you **smaller numbers to add**, which saves time and reduces the risk of copying a digit incorrectly.
+
+        For example, with a divisor of 1 000, you add 48 and 32 instead of 48 000 and 32 000. The total index of 80 represents the same moment of 80 000. The aircraft’s balance is unchanged.
+      presets:
+        - correctAnswers:
+            - text: reducing the magnitude of the moment.
+          wrongAnswers:
+            - text: reducing the magnitude of the centre of gravity.
+            - text: increasing the magnitude of the useful load.
+            - text: increasing the magnitude of the moment.
     - type: simple
       question: To calculate the Centre of Gravity of a large aircraft, the practical use of the Index Method is to...
-      explanation: ""
+      explanation: |-
+        A large mass multiplied by a long arm gives a large moment. Dividing each moment by the same constant gives you **smaller numbers to add**, which saves time and reduces the risk of copying a digit incorrectly.
+
+        For example, with a divisor of 1 000, you add 48 and 32 instead of 48 000 and 32 000. The total index of 80 represents the same moment of 80 000. The aircraft’s balance is unchanged.
       presets:
         - correctAnswers:
             - text: reduce the size of the moment values and to simplify calculations.
