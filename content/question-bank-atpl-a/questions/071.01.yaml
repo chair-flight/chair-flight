@@ -7974,7 +7974,12 @@
         NAT operating procedures describe requirements for the submission of weather data when using datalink communications and Automatic Dependant Surveillance (ADS).
 
         Which meteorological phenomena should be reported by the pilot, either via Controller Pilot Data Link communications (CPDLC) free text or voice?
-      explanation: ""
+      explanation: |-
+        ### NAT Doc 007 § 5.5.2 — Meteorological reports
+
+        > When an ATS unit establishes an ADS–C contract, it may also request the MET group, which contains **wind and temperature data**, to satisfy the MET authorities’ requirements for the provision of MET data. However, it must be appreciated that any such automated MET Reports do not include information on any observations of special or non-routine significant meteorological phenomena, such as **moderate/severe turbulence or icing, volcanic ash, thunderstorms**, etc. Therefore, any flight crew providing position reports via data link, who encounters any such significant meteorological phenomena should report this information via voice or, if appropriate, via a CPDLC free text downlink message.
+
+        Source: ICAO NAT Doc 007, North Atlantic Operations and Airspace Manual (2026-1)
       options:
         - text: Wind speed and direction
           correct: false
@@ -7994,25 +7999,17 @@
             - 1
             - 2
             - 3
-        - show:
-            - 1
-            - 2
-            - 3
-            - 4
-        - show:
-            - 0
-            - 3
-            - 4
-            - 5
-        - show:
-            - 0
-            - 1
             - 4
             - 5
         - show:
             - 0
             - 1
             - 2
+            - 3
+        - show:
+            - 0
+            - 1
+            - 4
             - 5
 - id: QASNE
   subjectId: "070"
