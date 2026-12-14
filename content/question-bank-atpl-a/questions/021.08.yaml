@@ -584,18 +584,30 @@
   annexes:
     - id: AGVHC
       annexId: diagram-fuel-control-unit
+    - id: AHKQF
+      annexId: diagram-fuel-control-unit
+      viewport: [707, 94, 435, 520]
+      annotations:
+        - { type: svg, class: metered-fuel, fill: "#1f7a1f" }
+        - { type: line, from: [941, 431], to: [902, 431], color: "#1f7a1f", width: 3, arrow: true }
+        - { type: text, x: 951, y: 430, text: Measure here, size: 24, weight: bold, anchor: start, color: "#1f7a1f" }
   learningObjectiveIds:
     - 021.08.02.02.03
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         The diagram shown in annex represents a jet fuel system.
-        The fuel-flow measurement is carried out.
+        The fuel-flow measurement is carried out…
 
-        ![](annex:AGVHC:md)
-      explanation: ""
+        ![](annex:AGVHC:sm:expandable)
+      explanation: |-
+        The fuel-flow indicator should show how much fuel reaches the **burners**. The pump can deliver more fuel than the engine needs. Excess fuel is recirculated, so measuring the pump output would overstate the engine’s fuel consumption.
+
+        ![](annex:AHKQF:lg:centered)
+
+        The green line carries the fuel leaving the **metering valve (item 4)**. A single meter here measures the total flow before the distributor splits it between the primary and secondary nozzles.
+
+        The diagram labels the HP valve separately, just below item 4. The highlighted point is downstream of both valves.
       presets:
         - correctAnswers:
             - text: after the high pressure valve (item 4).
