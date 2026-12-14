@@ -5075,17 +5075,26 @@
   annexes:
     - id: AYPUR
       annexId: graph-lift-points
+    - id: ADASZ
+      annexId: graph-lift-points
+      annotations:
+        - { type: svg, class: speed-comparison, opacity: 1 }
   learningObjectiveIds:
     - 081.01.07.02.01
   templates:
     - type: simple
       question: |-
-        Refer to figure.
-
         What will be the consequence on the speed of the aircraft while going from Point B to Point C and maintaining steady, straight and level flight?
 
         ![](annex:AYPUR:md)
-      explanation: ""
+      explanation: |-
+        From B to C, the angle of attack (α) increases. The **lift coefficient** (C_L_) rises to its maximum at C.
+
+        ![](annex:ADASZ:md:centered)
+
+        In steady, straight and level flight, lift must equal weight. With a higher C_L_, the wing produces the same lift at a **lower airspeed**.
+
+        At C, the wing is at its critical angle of attack. Increasing the angle any further would stall the wing.
       presets:
         - correctAnswers:
             - text: The aircraft will be flown at a slower speed.
