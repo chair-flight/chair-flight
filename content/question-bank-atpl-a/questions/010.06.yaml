@@ -3186,18 +3186,37 @@
 - id: QQSNK
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-108027
     - AVEXAM-50938
-  annexes: []
+    - AIR-236995
+  annexes:
+    - id: AZKFW
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.01
     - 010.06.07.01.03
   templates:
     - type: simple
       question: Which statement is correct regarding parallel approaches?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — Independent and dependent parallel approaches
+
+        > **Independent parallel approaches.** Simultaneous approaches to parallel or near-parallel instrument runways where ATS surveillance system separation minima between aircraft on adjacent extended runway centre lines **are not prescribed**.
+        >
+        > **Dependent parallel approaches.** Simultaneous approaches to parallel or near-parallel instrument runways where ATS surveillance system separation minima between aircraft on adjacent extended runway centre lines **are prescribed**.
+
+        ![](annex:AZKFW:lg:centered)
+
+        On **dependent** approaches, ATC staggers aircraft on adjacent finals to maintain separation. On **independent** approaches, aircraft may fly abeam each other. ATC still monitors both tracks and maintains separation between aircraft following each other on the same final.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and 6.7.3.2.1
       presets:
         - correctAnswers:
             - text: In independant parallel approaches radar separation is not applied. Instead there is a NTZ established between the localizer centre lines.
@@ -3321,12 +3340,21 @@
 - id: QGOTE
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QMBBU
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-105151
     - AVEXAM-79444
     - BGS-101685
-  annexes: []
+    - AIR-236863
+    - ATPLGS-628807
+  annexes:
+    - id: ANXWT
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.03
   templates:
@@ -3335,7 +3363,16 @@
         In the context of independent parallel approaches, what is being described below?
 
         "The corridor of airspace located centrally between the two extended runway centre lines, where a penetration by an aircraft requires a controller intervention to manoeuvre any threatened aircraft on the adjacent approach."
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — No transgression zone and normal operating zone
+
+        > **No transgression zone (NTZ).** In the context of independent parallel approaches, a corridor of airspace of defined dimensions located **centrally between the two extended runway centre lines**, where a penetration by an aircraft requires a controller intervention to manoeuvre any threatened aircraft on the adjacent approach.
+        >
+        > **Normal operating zone (NOZ).** Airspace of defined dimensions extending to **either side of a published instrument approach procedure final approach course or track**. […]
+
+        ![](annex:ANXWT:lg:centered)
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and Figure 6-1
       presets:
         - correctAnswers:
             - text: The no transgression zone.
@@ -3346,17 +3383,36 @@
 - id: QMBBU
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QAMJI
+    - QMVTW
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-108123
     - BGS-100992
-  annexes: []
+    - AIR-235548
+    - ATPLGS-119019
+    - AVEXAM-81518
+  annexes:
+    - id: AQHZX
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.03
   templates:
     - type: simple
       question: The purpose of the No-Transgression Zone (NTZ) is to...
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, Chapter 1 — No transgression zone (NTZ)
+
+        > **No transgression zone (NTZ).** In the context of independent parallel approaches, a corridor of airspace of defined dimensions located centrally between the two extended runway centre lines, where a penetration by an aircraft requires a controller intervention to **manoeuvre any threatened aircraft on the adjacent approach**.
+
+        ![](annex:AQHZX:lg:centered)
+
+        Two aircraft can fly side by side on independent parallel approaches. If one enters the NTZ, the controller directs the other aircraft away from the conflict. This is called a **break-out**.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 1 and 6.7.3.2.10
       presets:
         - correctAnswers:
             - text: protect aircraft that are carrying out independent parallel approaches.
@@ -3364,6 +3420,62 @@
             - text: separate flights under VFR from flights under IFR on final.
             - text: give sufficient lateral separation for en-route traffic.
             - text: protect aircraft that are carrying out opposite direction approaches.
+- id: QAMJI
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QMVTW
+    - QTSFF
+  externalQuestionIds:
+    - ATPLQ-101873
+    - AVEXAM-26032
+    - BGS-100991
+    - ATPLGS-119017
+    - AIR-235689
+    - AVEXAM-28010
+  annexes:
+    - id: AVGJP
+      annexId: diagram-parallel-approach-zones
+  learningObjectiveIds:
+    - 010.06.07.01.03
+  templates:
+    - type: simple
+      question: What is the correct definition of the no transgression zone (NTZ) used
+        in the context of independent parallel approaches?
+      explanation: |-
+        ### ICAO Doc 4444, 6.7.3.2.1(g) — Independent parallel approaches
+
+        > Independent parallel approaches may be conducted to parallel runways provided that: […]
+        >
+        > g) a no transgression zone (NTZ) **at least 610 m (2 000 ft) wide** is established equidistant between extended runway centre lines and is depicted on the ATS surveillance system situation display; […]
+
+        ![](annex:AVGJP:lg:centered)
+
+        Measure the width **across** the approaches. Follow the red corridor **along** the approaches from the point where ATC reduces the 1 000 ft vertical separation to the nearer runway threshold.
+
+        Source: ICAO Doc 4444 (PANS-ATM), 6.7.3.2.1(g) and (i), Figure 6-1
+      presets:
+        - correctAnswers:
+            - text: A corridor of airspace at least 610 m wide located centrally between the
+                two extended runway centre lines. It extends from the nearer
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
+          wrongAnswers:
+            - text: A corridor of airspace at least 500 m wide located centrally between the
+                two extended runway centre lines. It extends from the farthest
+                runway threshold to the point where 1500 ft vertical separation
+                is reduced.
+            - text: A corridor of airspace at least 500 m wide located centrally between the
+                two extended runway centre lines. It extends from the farthest
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
+            - text: A corridor of airspace, maximum 610 m wide, located centrally between the
+                two extended runway centre lines. It extends from the nearer
+                runway threshold to the point where 1000 ft vertical separation
+                is reduced.
 - id: QSRIS
   subjectId: "010"
   chapterId: "010.06"
@@ -3410,11 +3522,20 @@
 - id: QMVTW
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QTSFF
   externalQuestionIds:
     - ATPLQ-105482
     - BGS-101462
-  annexes: []
+    - AIR-236554
+    - AVEXAM-730464
+  annexes:
+    - id: AUVJP
+      annexId: diagram-parallel-approach-zones
   learningObjectiveIds:
     - 010.06.07.01.06
   templates:
@@ -3423,7 +3544,16 @@
         In specific weather conditions, the safety of independent parallel approaches to closely spaced parallel runways can be compromised, leading to their suspension.
 
         Why is safety more jeopardized in such approaches when compared to single runway approaches?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 6.7.3.3 — Suspension of independent parallel approaches to closely-spaced parallel runways
+
+        > Independent parallel approaches to parallel runways spaced by less than 1 525 m between their centre lines shall be suspended under certain meteorological conditions, as prescribed by the appropriate ATS authority, including wind shear, turbulence, downdrafts, crosswind and significant meteorological conditions such as thunderstorms, which might otherwise **increase deviations from the final approach course or track** to the extent that safety may be impaired.
+
+        ![](annex:AUVJP:lg:centered)
+
+        A gust can push you off track on any approach. On closely spaced independent approaches, another aircraft may be alongside you at the same height. A sideways deviation towards its track can quickly put both aircraft at risk.
+
+        Source: ICAO Doc 4444 (PANS-ATM), 6.7.3.3
       presets:
         - correctAnswers:
             - text: The conditions can lead to dangerous deviations from the final approach course or track.
@@ -3434,18 +3564,34 @@
 - id: QTSFF
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQSNK
+    - QGOTE
+    - QMBBU
+    - QAMJI
+    - QMVTW
   externalQuestionIds:
     - ATPLQ-105081
     - AVEXAM-92473
     - BGS-101495
+    - AIR-235558
+    - ATPLGS-628663
   annexes: []
   learningObjectiveIds:
     - 010.06.07.01.06
   templates:
     - type: simple
       question: When independent parallel instrument approaches are carried out into an aerodrome, it is required that the approaches are...
-      explanation: ""
+      explanation: |-
+        ### AMC2 Part-ATS.TR.255 — Operations on parallel or near-parallel runways
+
+        > Independent parallel approaches should only be conducted to parallel runways when the following conditions are met: […]
+        >
+        > (l) the approaches to each runway are **monitored with an ATS surveillance system** […]
+
+        Monitoring lets ATC spot an aircraft drifting towards the adjacent approach. **Radar** is one way to provide that surveillance. **Vectoring** means giving headings to guide an aircraft. ATC can monitor an aircraft even when it follows a published approach without vectors.
+
+        Source: Commission Implementing Regulation (EU) 2017/373, Annex IV (Part-ATS), AMC2 ATS.TR.255(l)
       presets:
         - correctAnswers:
             - text: monitored by radar.
