@@ -477,6 +477,10 @@
   annexes:
     - id: ASSHN
       annexId: diagram-slots-airflow
+    - id: AYQTK
+      annexId: diagram-slots-airflow
+      annotations:
+        - { type: svg, class: rotation, opacity: 1 }
   learningObjectiveIds:
     - 022.02.03.01.02
   templates:
@@ -487,7 +491,15 @@
         The null-seeking (slotted) probe AOA sensor of (1) \_\_ will automatically rotate (2) \_\_ to automatically seek a balance point.
 
         ![](annex:ASSHN:md)
-      explanation: ""
+      explanation: |-
+        The probe turns until both slots sense **equal pressure**. The slot facing the airflow more directly senses higher pressure (shown in blue).
+
+        - In **A**, the pressures are already equal.
+        - In **B**, higher pressure at the lower slot turns the probe **anti-clockwise**, moving the slots down.
+        - In **C**, higher pressure at the upper slot turns the probe **clockwise**, moving the slots up.
+        - In **D**, the slots face away from the airflow.
+
+        ![](annex:AYQTK:lg:centered:expandable)
       presets:
         - correctAnswers:
             - text: (1) figure B, (2) anti-clockwise
@@ -495,6 +507,12 @@
             - text: (1) figure A, (2) anti-clock-wise
             - text: (1) figure C, (2) anti-clockwise
             - text: (1) figure D, (2) clockwise
+        - correctAnswers:
+            - text: (1) figure C, (2) clockwise
+          wrongAnswers:
+            - text: (1) figure A, (2) clockwise
+            - text: (1) figure B, (2) clockwise
+            - text: (1) figure D, (2) anti-clockwise
 - id: QYALI
   subjectId: "022"
   chapterId: "022.02"
