@@ -3709,61 +3709,159 @@
 - id: QBCWH
   subjectId: "070"
   chapterId: "071.01"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-705543
-    - ATPLQ-711358
-    - BGS-710070
-  annexes: []
-  learningObjectiveIds:
-    - 071.01.02.05.19
-  templates:
-    - type: simple
-      question: What is the lowest minima in terms of meteorological visibility to be used by an operator for circling with a category C airplane, according to EU regulation on Air Operations?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: 2400 m
-          wrongAnswers:
-            - text: 1500 m
-            - text: 1600 m
-            - text: 3600 m
-- id: QIZZS
-  subjectId: "070"
-  chapterId: "071.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QRCSR
   externalQuestionIds:
     - ATPLQ-703002
     - ATPLQ-703787
     - ATPLQ-704072
     - ATPLQ-704759
+    - ATPLQ-705543
+    - ATPLQ-711358
+    - ATPLQ-714385
     - AVEXAM-33048
     - AVEXAM-47132
     - AVEXAM-51486
     - AVEXAM-616
+    - AVEXAM-7523
     - AVEXAM-93926
     - BGS-710069
+    - BGS-710070
     - BGS-710073
   annexes: []
   learningObjectiveIds:
     - 071.01.02.05.19
   templates:
     - type: simple
-      question: "According to OPS regulations, the lowest minima to be used by an operator for circling with a category B aeroplane is a meteorological visibility of:"
-      explanation: ""
+      question: What is the lowest minima in terms of meteorological visibility to be used by an operator for circling with a category {{category}} airplane, according to EU regulation on Air Operations?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, AMC7 CAT.OP.MPA.110(a)(3), Table 15
+
+        > […] the minimum VIS for circling should be the **higher** of:
+        >
+        > (i) the circling VIS for the aeroplane category, if published; or
+        >
+        > (ii) the minimum VIS derived from Table 15.
+
+        | Aeroplane category | Minimum MDH | Minimum visibility |
+        | --- | ---: | ---: |
+        | A | 400 ft | 1 500 m |
+        | B | 500 ft | 1 600 m |
+        | C | 600 ft | 2 400 m |
+        | D | 700 ft | 3 600 m |
+
+        For category **{{category}}**, the visibility floor is **{{visibility}} m**. If the chart specifies a higher circling visibility, use the higher value.
       presets:
-        - correctAnswers:
+        - variables:
+            category: C
+            visibility: "2 400"
+          correctAnswers:
+            - text: 2400 m
+          wrongAnswers:
+            - text: 1500 m
+            - text: 1600 m
+            - text: 3600 m
+        - variables:
+            category: A
+            visibility: "1 500"
+          correctAnswers:
+            - text: 1500 m
+          wrongAnswers:
+            - text: 1600 m
+            - text: 2400 m
+            - text: 3600 m
+        - variables:
+            category: B
+            visibility: "1 600"
+          correctAnswers:
             - text: 1600 m
           wrongAnswers:
             - text: 1500 m
             - text: 2400 m
             - text: 3600 m
-        - correctAnswers:
+        - variables:
+            category: D
+            visibility: "3 600"
+          correctAnswers:
             - text: 3600 m
           wrongAnswers:
-            - text: 2400 m
             - text: 1500 m
             - text: 1600 m
+            - text: 2400 m
+- id: QRCSR
+  subjectId: "070"
+  chapterId: "071.01"
+  relatedQuestionIds:
+    - QBCWH
+  externalQuestionIds:
+    - ATPLQ-703875
+    - ATPLQ-704072
+    - ATPLQ-715841
+    - AVEXAM-33048
+    - BGS-710073
+    - BGS-711560
+  annexes: []
+  learningObjectiveIds:
+    - 071.01.02.05.19
+  templates:
+    - type: simple
+      question: According to EASA Air OPS, what is the lowest possible minimum descent height (MDH) for a category {{category}} aeroplane circling to land?
+      explanation: |-
+        ### Regulation (EU) No 965/2012, AMC7 CAT.OP.MPA.110(a)(1), Table 15
+
+        > […] the MDH for circling operation should not be lower than the **highest** of:
+        >
+        > (i) the published circling OCH for the aeroplane category;
+        >
+        > (ii) the minimum circling height derived from Table 15; or
+        >
+        > (iii) the DH/MDH of the preceding instrument approach procedure (IAP);
+
+        | Aeroplane category | Minimum MDH | Minimum visibility |
+        | --- | ---: | ---: |
+        | A | 400 ft | 1 500 m |
+        | B | 500 ft | 1 600 m |
+        | C | 600 ft | 2 400 m |
+        | D | 700 ft | 3 600 m |
+
+        For category **{{category}}**, the lowest possible circling MDH is **{{height}} ft**. If the published circling obstacle clearance height (OCH) or the preceding approach DH/MDH is higher, use the highest of the three values.
+      presets:
+        - variables:
+            category: A
+            height: 400
+          correctAnswers:
+            - text: 400 ft
+          wrongAnswers:
+            - text: 500 ft
+            - text: 600 ft
+            - text: 700 ft
+        - variables:
+            category: B
+            height: 500
+          correctAnswers:
+            - text: 500 ft
+          wrongAnswers:
+            - text: 400 ft
+            - text: 600 ft
+            - text: 700 ft
+        - variables:
+            category: C
+            height: 600
+          correctAnswers:
+            - text: 600 ft
+          wrongAnswers:
+            - text: 400 ft
+            - text: 500 ft
+            - text: 700 ft
+        - variables:
+            category: D
+            height: 700
+          correctAnswers:
+            - text: 700 ft
+          wrongAnswers:
+            - text: 400 ft
+            - text: 500 ft
+            - text: 600 ft
 - id: QAKUB
   subjectId: "070"
   chapterId: "071.01"
