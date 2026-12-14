@@ -395,18 +395,35 @@
 - id: QVPLD
   subjectId: "081"
   chapterId: "081.04"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QKVRU
   externalQuestionIds:
+    - AIR-252913
+    - AIR-280345
+    - ATPLGS-125794
+    - ATPLGS-129431
     - ATPLQ-818887
     - AVEXAM-85406
     - BGS-810594
-  annexes: []
+    - BGS-811222
+  annexes:
+    - id: AWHBN
+      annexId: diagram-transonic-lift
   learningObjectiveIds:
     - 081.04.03.04.01
   templates:
     - type: simple
       question: "The movement of the aerodynamic centre of the wing when an aeroplane accelerates through the transonic range causes:"
-      explanation: ""
+      explanation: |-
+        The wing’s **aerodynamic centre** moves aft from about a quarter of the chord in subsonic flow towards half the chord in supersonic flow.
+
+        Lower pressure is plotted higher. The further the blue curve lies above the dashed curve, the more lift that part of the wing produces.
+
+        ![Simulated pressure on a NACA 0008 section at 2° angle of attack. The green arrows mark the centre of pressure as a percentage of chord.](annex:AWHBN:lg:centered:expandable)
+
+        At Mach 0.45, suction peaks near the leading edge. At Mach 0.82, it extends aft to the shock. At Mach 1.40, the load is more evenly spread and the **centre of pressure** is near mid-chord.
+
+        Now imagine a gust increases the angle of attack. The **extra lift** acts at the aerodynamic centre. The further behind the CG it acts, the stronger the nose-down moment opposing the disturbance. This **increases static longitudinal stability**.
       presets:
         - correctAnswers:
             - text: an increase in static longitudinal stability.
@@ -414,6 +431,25 @@
             - text: a decrease in static longitudinal stability.
             - text: a decrease in static directional stability.
             - text: an increase in static directional stability.
+    - type: simple
+      question: "The aft movement of the centre of pressure during acceleration through the transonic flight regime will:"
+      explanation: |-
+        The **centre of pressure** is where the resultant aerodynamic force acts. As it moves aft, lift acts further behind the centre of gravity (CG) and tends to pitch the nose down.
+
+        Lower pressure is plotted higher. The further the blue curve lies above the dashed curve, the more lift that part of the wing produces.
+
+        ![Simulated pressure on a NACA 0008 section at 2° angle of attack. The green arrows mark the centre of pressure as a percentage of chord.](annex:AWHBN:lg:centered:expandable)
+
+        At Mach 0.45, suction peaks near the leading edge. At Mach 0.82, it extends aft to the shock. At Mach 1.40, the load is more evenly spread and the **centre of pressure** is near mid-chord.
+
+        For stability, consider the **extra lift** when a gust increases the angle of attack. It acts at the aerodynamic centre, which also moves aft. The longer lever arm about the CG gives a **stronger nose-down moment** opposing the disturbance. This increases static longitudinal stability.
+      presets:
+        - correctAnswers:
+            - text: increase the static longitudinal stability.
+          wrongAnswers:
+            - text: decrease the static lateral stability.
+            - text: increase the static lateral stability.
+            - text: decrease the static longitudinal stability.
 - id: QKIFN
   subjectId: "081"
   chapterId: "081.04"
@@ -447,7 +483,8 @@
 - id: QKVRU
   subjectId: "081"
   chapterId: "081.04"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QVPLD
   externalQuestionIds:
     - AIR-251923
     - AIR-252812
