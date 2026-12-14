@@ -2522,16 +2522,48 @@
 - id: QYEEA
   subjectId: "081"
   chapterId: "081.01"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QOELR
+    - QQAQR
   externalQuestionIds:
+    - AIR-251813
+    - AIR-277156
+    - ATPLGS-625849
     - ATPLQ-815696
-  annexes: []
+    - AVEXAM-5867
+    - BGS-810176
+  annexes:
+    - id: AJWHN
+      annexId: diagram-climb-angles
+      annotations:
+        - type: line
+          from: [565, 290]
+          to: [1087, 30]
+          color: "#0b6bcb"
+          width: 6
+        - type: line
+          from: [560, 333]
+          to: [1079, 228]
+          color: "#0b6bcb"
+          width: 6
+          dash: 15 15
+        - { type: rect, x: 770, y: 223, width: 29, height: 36, fill: "#ffffff" }
+        - { type: rect, x: 734, y: 432, width: 31, height: 36, fill: "#ffffff" }
+        - { type: rect, x: 1148, y: 317, width: 31, height: 36, fill: "#ffffff" }
+        - { type: text, x: 774, y: 237, text: α, size: 52, anchor: middle, weight: bold, color: "#0b6bcb" }
+        - { type: text, x: 743, y: 445, text: γ, size: 50, anchor: middle, weight: bold, color: "#1e2328" }
+        - { type: text, x: 1158, y: 334, text: θ, size: 50, anchor: middle, weight: bold, color: "#1e2328" }
   learningObjectiveIds:
     - 081.01.04.01.01
   templates:
     - type: simple
       question: "An aeroplane's angle of attack can be defined as the angle between its:"
-      explanation: ""
+      explanation: |-
+        The **longitudinal axis** shows where the nose points. The **speed vector** shows where the aeroplane is moving through the air. In straight flight without sideslip, the angle between them is the **angle of attack** (α).
+
+        ![The angle of attack (α) lies between the longitudinal axis (solid blue line) and the speed vector (dashed blue line).](annex:AJWHN:md:centered)
+
+        In the climb shown, the nose points above the flight path. Subtract the climb angle (γ) from the pitch angle (θ) to find the angle of attack **α = θ − γ**.
       presets:
         - correctAnswers:
             - text: speed vector and longitudinal axis.
