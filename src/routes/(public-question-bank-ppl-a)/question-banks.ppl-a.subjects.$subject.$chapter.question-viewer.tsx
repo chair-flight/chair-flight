@@ -242,12 +242,12 @@ const PplChapterQuestionViewerPage: FC = () => {
               learningObjectives={[
                 chapterData.id,
                 ...question.learningObjectiveIds,
-              ].map((id) => ({
-                id,
-                text: chapterData.learningObjectives.find(
+              ].map((id) => {
+                const objective = chapterData.learningObjectives.find(
                   (item) => item.id === id,
-                )?.text,
-              }))}
+                );
+                return { ...objective, id };
+              })}
             />
             {variantCount > 1 && (
               <>

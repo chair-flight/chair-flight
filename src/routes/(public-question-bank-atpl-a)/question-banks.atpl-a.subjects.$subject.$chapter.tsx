@@ -28,6 +28,8 @@ const getAtplChapterData = createServerFn({ method: "GET" })
     const learningObjectives = learningObjectiveIds.map((id) => ({
       id,
       text: index.learningObjectivesMap.get(id)?.text ?? "",
+      items: index.learningObjectivesMap.get(id)?.items ?? [],
+      source: index.learningObjectivesMap.get(id)?.source ?? "",
     }));
 
     return cacheUntilNextBuild({

@@ -50,6 +50,8 @@ const getQuestionPageData = createServerFn({ method: "GET" })
     ].map((id) => ({
       id,
       text: index.learningObjectivesMap.get(id)?.text ?? "",
+      items: index.learningObjectivesMap.get(id)?.items ?? [],
+      source: index.learningObjectivesMap.get(id)?.source ?? "",
     }));
 
     return {
