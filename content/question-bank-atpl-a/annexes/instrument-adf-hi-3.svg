@@ -7,6 +7,7 @@
 <circle cx="0" cy="0" r="178" fill="#3e3e3e"/>
 <circle cx="0" cy="0" r="166" fill="black"/>
 <text class="rbi" x="-155" y="-164" font-size="22" fill="#c6732f">ADF</text>
+<text class="rmi" x="-155" y="-164" font-size="22" fill="#c6732f" opacity="0">RMI</text>
 <g class="bearing-card">
 <path d="M0 -141v11" fill="none" stroke="#fff" stroke-width="2.5" transform="rotate(0)"/>
 <g transform="translate(0 0) rotate(0) scale(1)">
@@ -129,6 +130,9 @@
 </g>
 <g transform="translate(0 0) rotate(270) scale(1)">
 <path d="M0 -156V-144" fill="none" stroke="#fff" stroke-width="3"/>
+</g>
+<g class="vor-needle" opacity="0">
+<path d="M0 -98L-11 -79H-4V79L0 95 4 79V-79H11ZM0 -124V-139M0 124V139" fill="none" stroke="#00d892" stroke-width="2.7"/>
 </g>
 <g class="adf-needle">
 <path d="M0 98V-72" stroke="#fff72f" stroke-width="7"/>
@@ -304,7 +308,9 @@
     <path d="M-12 -30H-9M-12 30H-9" stroke="#0b6bcb" stroke-width="2"/>
     <path d="M-21 0H-35" stroke="#0b6bcb" stroke-width="2"/>
   </g>
-  <g id="ndb" transform="translate(235 96)">
+  <path id="track-arrow" d="M0 0L-14 35H14Z"/>
+  <path id="bearing-arrow" d="M0 0L-11 28H11Z"/>
+  <g id="ndb">
     <circle r="30" fill="white"/>
     <circle r="25" fill="none" stroke="#1e2328" stroke-width="5" stroke-dasharray="2 7.24" stroke-linecap="round"/>
     <circle r="15" fill="none" stroke="#1e2328" stroke-width="4"/>
@@ -329,7 +335,7 @@
       <path d="M544.13 405.13l23 -23 23 23" fill="none" stroke="#0b6bcb" stroke-width="4"/>
       <circle cx="567.13" cy="428.13" r="10"/>
     </g>
-    <use href="#ndb"/>
+    <use href="#ndb" x="235" y="96"/>
   </g>
   <g id="intercept-240">
     <use href="#bearing-lines"/>
@@ -346,7 +352,7 @@
       <path d="M489 535.94L516.71 519.94L532.71 547.65" fill="none" stroke="#0b6bcb" stroke-width="4"/>
       <circle cx="505" cy="563.65" r="10"/>
     </g>
-    <use href="#ndb"/>
+    <use href="#ndb" x="235" y="96"/>
   </g>
   <g id="bearing-66">
     <path d="M715 280.25L263 106.75" stroke="#9a5b13" stroke-width="5" stroke-dasharray="14 9"/>
@@ -365,6 +371,49 @@
     <path d="M0 27V94" stroke="#555e68" stroke-width="5"/>
     <path d="M0 12l-16 45 16 -9 16 9Z"/>
     <text font-weight="bold">N</text>
+  </g>
+  <g id="rmi-steps">
+    <rect width="920" height="865" fill="#f7f9fa"/>
+    <path d="M460 14V370M14 386H906" stroke="#d0d7de" stroke-width="2"/>
+  </g>
+  <g id="position-082" font-size="22">
+    <g font-size="19" fill="#555e68">
+      <path d="M36 202H84M219 202H424M288 89V343" stroke="#9fa6ad" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="288" y="79">N</text><text x="288" y="366">S</text>
+      <text x="18" y="209">W</text><text x="440" y="209">E</text>
+    </g>
+    <path d="M56.28 234.57L288 202" stroke="#555e68" stroke-width="3.5"/>
+    <use href="#bearing-arrow" transform="translate(259.28 206.04) rotate(82) scale(0.68)" fill="#555e68"/>
+    <text transform="translate(153.6 220.89) rotate(-8)" y="-10" fill="#555e68" font-weight="bold">QDM 082°</text>
+    <circle cx="56.28" cy="234.57" r="9" stroke="#f7f9fa" stroke-width="3" fill="#0b6bcb"/>
+    <use href="#ndb" transform="translate(288 202) scale(0.65)"/>
+    <text x="341" y="246" font-size="21">NDB</text>
+  </g>
+  <g id="position-315" font-size="22">
+    <g font-size="19" fill="#555e68">
+      <path d="M36 198H424M180 89V343" stroke="#9fa6ad" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="180" y="79">N</text><text x="180" y="366">S</text>
+      <text x="18" y="205">W</text><text x="440" y="205">E</text>
+    </g>
+    <path d="M316.47 334.47L180 198" stroke="#555e68" stroke-width="3.5"/>
+    <use href="#bearing-arrow" transform="translate(200.51 218.51) rotate(315) scale(0.68)" fill="#555e68"/>
+    <text transform="translate(253.69 271.69) rotate(45)" y="-10" fill="#555e68" font-weight="bold">QDM 315°</text>
+    <circle cx="316.47" cy="334.47" r="9" stroke="#f7f9fa" stroke-width="3" fill="#0b6bcb"/>
+    <use href="#ndb" transform="translate(180 198) scale(0.65)"/>
+    <text x="128" y="238" font-size="21">NDB</text>
+  </g>
+  <g id="position-280" font-size="22">
+    <g font-size="19" fill="#555e68">
+      <path d="M36 219H424M180 89V343" stroke="#9fa6ad" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="180" y="79">N</text><text x="180" y="366">S</text>
+      <text x="18" y="226">W</text><text x="440" y="226">E</text>
+    </g>
+    <path d="M393.7 256.68L180 219" stroke="#555e68" stroke-width="3.5"/>
+    <use href="#bearing-arrow" transform="translate(208.56 224.04) rotate(280) scale(0.68)" fill="#555e68"/>
+    <text transform="translate(295.4 239.35) rotate(10)" y="26" fill="#555e68" font-weight="bold">QDM 280°</text>
+    <circle cx="393.7" cy="256.68" r="9" stroke="#f7f9fa" stroke-width="3" fill="#0b6bcb"/>
+    <use href="#ndb" transform="translate(180 219) scale(0.65)"/>
+    <text x="124" y="196" font-size="21">NDB</text>
   </g>
 </defs>
 <g transform="translate(0 800)" font-size="33" fill="#1e2328">
@@ -521,6 +570,108 @@
       <text x="367" y="636" text-anchor="end">90° left</text>
       <text x="367" y="679" text-anchor="end" font-weight="normal">Towards the NDB</text>
     </g>
+  </g>
+  <g class="cross-qdr-240" opacity="0" font-size="27">
+    <use href="#rmi-steps"/>
+    <g font-size="27" font-weight="bold">
+      <text x="230" y="43">1. Plot QDM 082°</text>
+      <text x="690" y="43">2. Draw QDR 240°</text>
+      <text x="460" y="428">3. Draw your track on 120°</text>
+    </g>
+    <use href="#position-082"/>
+    <g transform="translate(460 0)" font-size="22">
+      <use href="#position-082"/>
+      <path d="M430.03 120L46.38 341.5" stroke="#1e2328" stroke-width="4"/>
+      <use href="#bearing-arrow" transform="translate(37.72 346.5) rotate(240) scale(0.74)" fill="#1e2328"/>
+      <use href="#bearing-arrow" transform="translate(315.71 186) rotate(240) scale(0.74)" fill="#1e2328"/>
+      <text transform="translate(152.85 280.03) rotate(-30)" y="26" fill="#1e2328" font-weight="bold">QDR 240°</text>
+      <text transform="translate(383.16 147.06) rotate(-30)" y="-10" fill="#1e2328" font-weight="bold">QDM 240°</text>
+      <use href="#ndb" transform="translate(288 202) scale(.65)"/>
+    </g>
+    <use href="#north" transform="translate(65 500) scale(.8)"/>
+    <path d="M160.97 644.78L565 588" stroke="#555e68" stroke-width="4" stroke-dasharray="12 8"/>
+    <use href="#bearing-arrow" transform="translate(527.37 593.29) rotate(82) scale(0.84)" fill="#555e68"/>
+    <text transform="translate(346.82 618.66) rotate(-8)" y="-12" fill="#555e68" font-weight="bold">QDM 082°</text>
+    <path d="M794.5 455.5L138.92 834" stroke="#1e2328" stroke-width="5"/>
+    <use href="#bearing-arrow" transform="translate(130.26 839) rotate(240) scale(1)" fill="#1e2328"/>
+    <use href="#bearing-arrow" transform="translate(601.37 567) rotate(240) scale(1)" fill="#1e2328"/>
+    <text transform="translate(238.94 776.25) rotate(-30)" y="33" fill="#1e2328" font-weight="bold">QDR 240°</text>
+    <text transform="translate(688.93 516.45) rotate(-30)" y="-12" fill="#1e2328" font-weight="bold">QDM 240°</text>
+    <path d="M160.97 644.78L490.06 834.78" stroke="#0b6bcb" stroke-width="6"/>
+    <use href="#track-arrow" transform="translate(501.32 841.28) rotate(120)" fill="#0b6bcb"/>
+    <text transform="translate(419.05 793.78) rotate(30)" y="-12" fill="#0b6bcb" font-weight="bold">HDG 120°</text>
+    <circle cx="313.81" cy="733.02" r="13" fill="#0b6bcb" stroke="white" stroke-width="4"/>
+    <use href="#ndb" transform="translate(565 588) scale(0.87)"/>
+    <text x="634" y="641" font-size="26">NDB</text>
+    <use href="#aircraft" transform="translate(160.97 644.78) rotate(-105) scale(.82)"/>
+  </g>
+  <g class="cross-qdm-350" opacity="0" font-size="27">
+    <use href="#rmi-steps"/>
+    <g font-size="27" font-weight="bold">
+      <text x="230" y="43">1. Plot QDM 315°</text>
+      <text x="690" y="43">2. Draw QDR 350°</text>
+      <text x="460" y="428">3. Draw your track on 260°</text>
+    </g>
+    <use href="#position-315"/>
+    <g transform="translate(460 0)" font-size="22">
+      <use href="#position-315"/>
+      <path d="M206.39 347.69L159.16 79.82" stroke="#1e2328" stroke-width="4"/>
+      <use href="#bearing-arrow" transform="translate(157.43 69.97) rotate(350) scale(0.74)" fill="#1e2328"/>
+      <use href="#bearing-arrow" transform="translate(185.56 229.51) rotate(350) scale(0.74)" fill="#1e2328"/>
+      <text x="100" y="130" font-weight="bold">QDR 350°</text>
+      <text x="121" y="304" font-weight="bold">QDM 350°</text>
+      <use href="#ndb" transform="translate(180 198) scale(.65)"/>
+    </g>
+    <use href="#north" transform="translate(65 500) scale(.8)"/>
+    <path d="M624.85 759.85L441 576" stroke="#555e68" stroke-width="4" stroke-dasharray="12 8"/>
+    <use href="#bearing-arrow" transform="translate(467.87 602.87) rotate(315) scale(0.84)" fill="#555e68"/>
+    <text transform="translate(540.28 675.28) rotate(45)" y="-12" fill="#555e68" font-weight="bold">QDM 315°</text>
+    <path d="M487.54 839.93L421.55 465.7" stroke="#1e2328" stroke-width="5"/>
+    <use href="#bearing-arrow" transform="translate(419.81 455.85) rotate(350) scale(1)" fill="#1e2328"/>
+    <use href="#bearing-arrow" transform="translate(448.29 617.36) rotate(350) scale(1)" fill="#1e2328"/>
+    <text x="346" y="517" font-weight="bold">QDR 350°</text>
+    <text x="384" y="708" font-weight="bold">QDM 350°</text>
+    <path d="M624.85 759.85L153.12 843.03" stroke="#0b6bcb" stroke-width="6"/>
+    <use href="#track-arrow" transform="translate(140.32 845.28) rotate(260)" fill="#0b6bcb"/>
+    <text transform="translate(278.2 820.97) rotate(-10)" y="-12" fill="#0b6bcb" font-weight="bold">HDG 260°</text>
+    <circle cx="477.98" cy="785.74" r="13" fill="#0b6bcb" stroke="white" stroke-width="4"/>
+    <use href="#ndb" transform="translate(441 576) scale(0.87)"/>
+    <text x="380" y="568" font-size="26">NDB</text>
+    <use href="#aircraft" transform="translate(624.85 759.85) rotate(35) scale(.82)"/>
+  </g>
+  <g class="cross-qdr-055" opacity="0" font-size="27">
+    <use href="#rmi-steps"/>
+    <g font-size="27" font-weight="bold">
+      <text x="230" y="43">1. Plot QDM 280°</text>
+      <text x="690" y="43">2. Draw QDR 055°</text>
+      <text x="460" y="428">3. Draw your track on 015°</text>
+    </g>
+    <use href="#position-280"/>
+    <g transform="translate(460 0)" font-size="22">
+      <use href="#position-280"/>
+      <path d="M39.93 317.08L331.54 112.89" stroke="#1e2328" stroke-width="4"/>
+      <use href="#bearing-arrow" transform="translate(339.73 107.15) rotate(55) scale(0.74)" fill="#1e2328"/>
+      <use href="#bearing-arrow" transform="translate(153.79 237.35) rotate(55) scale(0.74)" fill="#1e2328"/>
+      <text transform="translate(266.26 158.6) rotate(-35)" y="-10" fill="#1e2328" font-weight="bold">QDR 055°</text>
+      <text transform="translate(93.15 279.81) rotate(-35)" y="-10" fill="#1e2328" font-weight="bold">QDM 055°</text>
+      <use href="#ndb" transform="translate(180 219) scale(.65)"/>
+    </g>
+    <use href="#north" transform="translate(65 500) scale(.8)"/>
+    <path d="M555.73 753.33L344 716" stroke="#555e68" stroke-width="4" stroke-dasharray="12 8"/>
+    <use href="#bearing-arrow" transform="translate(381.42 722.6) rotate(280) scale(0.84)" fill="#555e68"/>
+    <text transform="translate(445.63 733.92) rotate(10)" y="33" fill="#555e68" font-weight="bold">QDM 280°</text>
+    <path d="M162.97 842.76L701.15 465.92" stroke="#1e2328" stroke-width="5"/>
+    <use href="#bearing-arrow" transform="translate(709.34 460.18) rotate(55) scale(1)" fill="#1e2328"/>
+    <use href="#bearing-arrow" transform="translate(309.6 740.09) rotate(55) scale(1)" fill="#1e2328"/>
+    <text transform="translate(541.28 577.86) rotate(-35)" y="-12" fill="#1e2328" font-weight="bold">QDR 055°</text>
+    <text transform="translate(231.76 794.59) rotate(-35)" y="-12" fill="#1e2328" font-weight="bold">QDM 055°</text>
+    <path d="M555.73 753.33L634.41 459.69" stroke="#0b6bcb" stroke-width="6"/>
+    <use href="#track-arrow" transform="translate(637.78 447.14) rotate(15)" fill="#0b6bcb"/>
+    <text transform="translate(593.78 611.34) rotate(-75)" y="33" fill="#0b6bcb" font-weight="bold">HDG 015°</text>
+    <circle cx="616.95" cy="524.88" r="13" fill="#0b6bcb" stroke="white" stroke-width="4"/>
+    <use href="#ndb" transform="translate(344 716) scale(0.87)"/>
+    <text x="273" y="695" font-size="26">NDB</text>
+    <use href="#aircraft" transform="translate(555.73 753.33) rotate(-210) scale(.82)"/>
   </g>
 </g>
 </svg>

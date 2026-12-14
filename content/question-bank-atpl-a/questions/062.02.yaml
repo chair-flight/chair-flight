@@ -1294,6 +1294,7 @@
   subjectId: "062"
   chapterId: "062.02"
   relatedQuestionIds:
+    - QHUWA
     - QDFFK
   externalQuestionIds:
     - ATPLQ-627961
@@ -1521,6 +1522,131 @@
             - text: To intercept QDR 180°, continue on the present heading and turn right towards the NDB.
             - text: To intercept QDM 090°, continue on the present heading and turn left towards the NDB.
             - text: To intercept QDR 090°, continue on the present heading and turn right away from the NDB.
+- id: QHUWA
+  subjectId: "062"
+  chapterId: "062.02"
+  relatedQuestionIds:
+    - QNEIB
+  externalQuestionIds:
+    - BGS-621256
+  annexes:
+    - id: ASQSH
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -120 }
+        - { type: svg, class: adf-needle, rotation: -38 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: 60 }
+    - id: AVZAY
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdr-240, opacity: 1 }
+    - id: AZGEM
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -260 }
+        - { type: svg, class: adf-needle, rotation: 55 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: -20 }
+    - id: ALIQO
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdm-350, opacity: 1 }
+    - id: ANSOF
+      annexId: instrument-adf-hi-3
+      viewport: [60, 30, 400, 390]
+      annotations:
+        - { type: svg, class: rbi, opacity: 0 }
+        - { type: svg, class: rmi, opacity: 1 }
+        - { type: svg, class: bearing-card, rotation: -15 }
+        - { type: svg, class: adf-needle, rotation: -95 }
+        - { type: svg, class: vor-needle, opacity: 1, rotation: 145 }
+    - id: AJXBR
+      annexId: instrument-adf-hi-3
+      viewport: [0, 800, 920, 865]
+      annotations:
+        - { type: svg, class: cross-qdr-055, opacity: 1 }
+  learningObjectiveIds:
+    - 062.02.02.02.03
+    - 062.02.02.02.06
+  templates:
+    - type: simple
+      question: |-
+        The RMI shows a VOR and an NDB, both tuned and identified. Considering the yellow ADF needle, which statement is correct?
+
+        Assume still air and ignore the turn radius.
+
+        ![](annex:{{instrument}}:md:expandable)
+      explanation: |-
+        The **yellow needle** points to the **NDB**. The **green needle** points to the **VOR**.
+
+        1. Mark the NDB with north at the top. The yellow needle points to **QDM {{qdm}}°**. Its tail reads **{{qdr}}°**, so place a dot on that bearing from the NDB. This is your position.
+        2. Draw **QDR {{bearing}}°** from the NDB. Extend the line through the beacon. On the other side, {{bearing}}° points **towards** the NDB, so that half is **QDM {{bearing}}°**.
+        3. Place the aircraft on your dot. Draw a line on **{{heading}}°**, the heading at the top of the RMI. In still air, this is your track.
+
+        ![](annex:{{plan}}:lg:centered:expandable)
+
+        To put the NDB straight ahead now, you’d have to turn onto **{{qdm}}°**. That rules out both {{turnOne}}° and {{turnTwo}}°.
+
+        **On heading {{heading}}°, you cross {{answer}}°** at the blue dot. {{other}}° lies on the other side of the NDB.
+      presets:
+        - variables:
+            instrument: ASQSH
+            plan: AVZAY
+            heading: "120"
+            qdm: "082"
+            qdr: "262"
+            bearing: "240"
+            turnOne: "030"
+            turnTwo: "210"
+            answer: QDR 240
+            other: QDM 240
+          correctAnswers:
+            - text: On your present heading, you will cross QDR 240°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDM 240°.
+            - text: Turning onto 030° now will put the NDB straight ahead.
+            - text: Turning onto 210° now will put the NDB straight ahead.
+        - variables:
+            instrument: AZGEM
+            plan: ALIQO
+            heading: "260"
+            qdm: "315"
+            qdr: "135"
+            bearing: "350"
+            turnOne: "325"
+            turnTwo: "145"
+            answer: QDM 350
+            other: QDR 350
+          correctAnswers:
+            - text: On your present heading, you will cross QDM 350°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDR 350°.
+            - text: Turning onto 325° now will put the NDB straight ahead.
+            - text: Turning onto 145° now will put the NDB straight ahead.
+        - variables:
+            instrument: ANSOF
+            plan: AJXBR
+            heading: "015"
+            qdm: "280"
+            qdr: "100"
+            bearing: "055"
+            turnOne: "175"
+            turnTwo: "355"
+            answer: QDR 055
+            other: QDM 055
+          correctAnswers:
+            - text: On your present heading, you will cross QDR 055°.
+          wrongAnswers:
+            - text: On your present heading, you will cross QDM 055°.
+            - text: Turning onto 175° now will put the NDB straight ahead.
+            - text: Turning onto 355° now will put the NDB straight ahead.
 - id: QFYKW
   subjectId: "062"
   chapterId: "062.02"
