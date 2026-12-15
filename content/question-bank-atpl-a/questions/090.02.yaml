@@ -1049,48 +1049,6 @@
             - text: Aborting take-off.
             - text: Cancelling take-off.
             - text: Abandoning take-off.
-- id: QBOLL
-  subjectId: "090"
-  chapterId: "090.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-906363
-    - AVEXAM-10567
-    - BGS-900456
-  annexes: []
-  learningObjectiveIds:
-    - 090.02.01.05.03
-  templates:
-    - type: simple
-      question: What is the correct way for a pilot of an aircraft registered as D-DENE, to report that there is a degradation of aircraft navigation performance which means that a GNSS approach CANNOT now be performed?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Unable RNAV due equipment.
-          wrongAnswers:
-            - text: D-NE... negative RNAV due equipment.
-            - text: RNAV not possible.
-            - text: We are not RNAV equipped.
-    - type: simple
-      question: "The correct way for a pilot of an aircraft with registration D-DENE to inform ATC that there is a degradation of aircraft navigation performance and that a GNSS approach CANNOT now be performed is:"
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: unable RNAV due equipment.
-          wrongAnswers:
-            - text: D-NE... negative RNAV due equipment.
-            - text: we are not RNAV equipped.
-            - text: RNAV not possible.
-    - type: simple
-      question: What is the appropriate phraseology for the pilot of aircraft D-DENE to use when reporting a degradation in navigation performance that prevents the execution of a GNSS approach?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: Unable RNAV due equipment.
-          wrongAnswers:
-            - text: D-NE... negative RNAV due equipment.
-            - text: RNAV not possible.
-            - text: We are not RNAV equipped.
 - id: QEEAG
   subjectId: "090"
   chapterId: "090.02"
@@ -1189,7 +1147,8 @@
 - id: QUTFF
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QXZCB
   externalQuestionIds:
     - ATPLQ-904107
     - AVEXAM-2103
@@ -1287,25 +1246,104 @@
 - id: QXZCB
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QUTFF
   externalQuestionIds:
+    - AIR-254112
+    - AIR-254445
+    - AIR-254567
+    - AIR-254585
+    - ATPLQ-904604
     - ATPLQ-905607
+    - ATPLQ-906363
+    - AVEXAM-10567
     - AVEXAM-74968
+    - BGS-900126
     - BGS-900139
+    - BGS-900456
   annexes: []
   learningObjectiveIds:
     - 090.02.01.05.03
   templates:
     - type: simple
-      question: How do you inform ATC of no RNAV capability?
-      explanation: ""
+      question: How do you inform ATC {{condition}} RNAV capability?
+      explanation: |-
+        ### Appendix 1 to AMC1 SERA.14001, 1.1.15 — RNAV capability
+
+        > (aircraft call sign) **NEGATIVE RNAV**;
+        >
+        > (aircraft call sign) **UNABLE RNAV DUE EQUIPMENT**;
+
+        | Situation | What you say |
+        | --- | --- |
+        | The aircraft has no RNAV capability. | NEGATIVE RNAV |
+        | The RNAV equipment has failed or its performance has degraded. | UNABLE RNAV DUE EQUIPMENT |
+
+        Source: EASA, Easy Access Rules for Standardised European Rules of the Air, Appendix 1 to AMC1 SERA.14001.
       presets:
-        - correctAnswers:
+        - variables:
+            condition: of no
+          correctAnswers:
             - text: Negative RNAV
           wrongAnswers:
             - text: Negative RNAV equipment
             - text: Unable RNAV
             - text: No RNAV
+        - variables:
+            condition: that you have lost
+          correctAnswers:
+            - text: Unable RNAV due equipment
+          wrongAnswers:
+            - text: Negative RNAV
+            - text: Negative RNAV due equipment
+            - text: RNAV not possible
+    - type: simple
+      question: What is the correct way for a pilot of an aircraft registered as D-DENE, to report that there is a degradation of aircraft navigation performance which means that a GNSS approach CANNOT now be performed?
+      explanation: |-
+        ### Appendix 1 to AMC1 SERA.14001, 1.1.15 — RNAV capability
+
+        > (aircraft call sign) **NEGATIVE RNAV**;
+        >
+        > (aircraft call sign) **UNABLE RNAV DUE EQUIPMENT**;
+
+        | Situation | What you say |
+        | --- | --- |
+        | The aircraft has no RNAV capability. | NEGATIVE RNAV |
+        | The RNAV equipment has failed or its performance has degraded. | UNABLE RNAV DUE EQUIPMENT |
+
+        Source: EASA, Easy Access Rules for Standardised European Rules of the Air, Appendix 1 to AMC1 SERA.14001.
+      presets:
+        - correctAnswers:
+            - text: Unable RNAV due equipment.
+          wrongAnswers:
+            - text: D-NE... negative RNAV due equipment.
+            - text: RNAV not possible.
+            - text: We are not RNAV equipped.
+    - type: simple
+      question: |-
+        An aircraft with no RNAV equipment receives clearance for the RNAV departure “ODEMI SIX VICTOR”. What is the correct response to ATC?
+      explanation: |-
+        ### Appendix 1 to AMC1 SERA.14001, 1.1.15 — RNAV capability
+
+        > (aircraft call sign) **NEGATIVE RNAV**;
+        >
+        > (aircraft call sign) **UNABLE RNAV DUE EQUIPMENT**;
+
+        | Situation | What you say |
+        | --- | --- |
+        | The aircraft has no RNAV capability. | NEGATIVE RNAV |
+        | The RNAV equipment has failed or its performance has degraded. | UNABLE RNAV DUE EQUIPMENT |
+
+        Naming the departure would suggest that the limitation applies only to that procedure.
+
+        Source: EASA, Easy Access Rules for Standardised European Rules of the Air, Appendix 1 to AMC1 SERA.14001.
+      presets:
+        - correctAnswers:
+            - text: Negative RNAV.
+          wrongAnswers:
+            - text: Negative ODEMI SIX VICTOR due to RNAV type.
+            - text: Unable RNAV.
+            - text: Unable ODEMI SIX VICTOR due to RNAV type.
 - id: QZEQU
   subjectId: "090"
   chapterId: "090.02"
