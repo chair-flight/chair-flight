@@ -2654,8 +2654,14 @@
 - id: QNWEX
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QSVAG
+    - QSRYR
   externalQuestionIds:
+    - AIR-253836
+    - AIR-254028
+    - AIR-254364
+    - ATPLQ-902700
     - ATPLQ-903972
     - ATPLQ-909427
     - AVEXAM-48813
@@ -2667,10 +2673,17 @@
   templates:
     - type: simple
       question: |-
-        An aircraft’s call sign is "ABC 312" and another aircraft comes on frequency with the call sign ECHO 312\.
+        An aircraft’s call sign is "ABC 312" and another aircraft comes on frequency with the call sign ECHO 312.
 
         What may the controller do?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+
+        For example, if you hear only “312” because the start of a transmission is clipped, you could mistake another aircraft’s clearance for yours. ATC can temporarily change one call sign to make the two easier to distinguish.
+
+        Source: ICAO Doc 4444, PANS-ATM, 15.7.6.1 and 15.7.6.1.1
       presets:
         - correctAnswers:
             - text: One of the aircraft may be instructed to change the type of call sign temporarily.
@@ -2678,19 +2691,52 @@
             - text: Both aircraft must start to use their registrations as their call signs.
             - text: No action is required as the first part of each call sign is different.
             - text: One of the aircraft may be asked to make up a new call sign.
+    - type: simple
+      question: When may an ATS unit ask you to temporarily change your call sign?
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+
+        For example, if you hear only “312” because the start of a transmission is clipped, you could mistake another aircraft’s clearance for yours. ATC can temporarily change one call sign to make the two easier to distinguish.
+
+        Source: ICAO Doc 4444, PANS-ATM, 15.7.6.1 and 15.7.6.1.1
+      presets:
+        - correctAnswers:
+            - text: When there is a risk of confusion.
+          wrongAnswers:
+            - text: ATS cannot request that.
+            - text: When requested by your company.
+            - text: When requested by you.
 - id: QSVAG
   subjectId: "090"
   chapterId: "090.02"
   relatedQuestionIds:
+    - QNWEX
     - QSRYR
   externalQuestionIds:
+    - AIR-253791
+    - AIR-253886
+    - AIR-254126
+    - AIR-254343
+    - AIR-254441
+    - AIR-277897
+    - ATPLGS-117661
+    - ATPLGS-128661
+    - ATPLGS-128732
+    - ATPLGS-625001
+    - ATPLQ-906643
     - ATPLQ-921746
     - ATPLQ-923718
     - ATPLQ-925259
+    - AVEXAM-43015
     - AVEXAM-54806
     - AVEXAM-62678
     - AVEXAM-66421
     - BGS-920120
+    - BGS-920190
+    - BGS-920209
+    - BGS-920210
     - BGS-920214
     - BGS-920442
     - BGS-920443
@@ -2703,7 +2749,14 @@
         Your aircraft registration is G-ACZG and you have been using the company call sign Skyfall FOUR SEVEN during your flight.
 
         When and how may your call sign be changed to the aircraft registration?
-      explanation: ""
+      explanation: |-
+        ### SERA.14055(a) — Changing call sign in flight
+
+        > An aircraft shall not change the type of its radiotelephony call sign during flight, except **temporarily on the instruction of an ATC unit in the interests of safety**. […]
+
+        If two call signs sound alike, ATC can tell you to use your registration instead of your company call sign, or vice versa. The controller says **CHANGE YOUR CALL SIGN TO** followed by the new call sign.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012 and Appendix 1 to AMC1 SERA.14001, 1.1.6(a)
       presets:
         - correctAnswers:
             - text: Only for safety reasons and when ATC instruct you to ”Change your call sign to GOLF ALFA CHARLIE ZULU GOLF”.
@@ -2716,8 +2769,15 @@
         Your flight plan has been filed with the call sign GOLF ALFA CHARLIE ZULU GOLF.
         Air Traffic Control has instructed you to "CHANGE YOUR CALLSIGN TO SKYFALL ZULU GOLF" (Skyfall is your company name).
 
-        Why would they have done so? 
-      explanation: ""
+        Why would they have done so?
+      explanation: |-
+        ### SERA.14055(a) — Changing call sign in flight
+
+        > An aircraft shall not change the type of its radiotelephony call sign during flight, except **temporarily on the instruction of an ATC unit in the interests of safety**. […]
+
+        If two call signs sound alike, ATC can tell you to use your registration instead of your company call sign, or vice versa. The controller says **CHANGE YOUR CALL SIGN TO** followed by the new call sign.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012 and Appendix 1 to AMC1 SERA.14001, 1.1.6(a)
       presets:
         - correctAnswers:
             - text: Only for safety reasons.
@@ -2729,7 +2789,14 @@
       question: |-
         Your flight plan has been filed with the call sign GOLF ALFA CHARLIE ZULU GOLF.
         What phraseology would ATC use to instruct you to stop using that call sign and start using your company call sign "SKYFALL ZULU GOLF"?
-      explanation: ""
+      explanation: |-
+        ### SERA.14055(a) — Changing call sign in flight
+
+        > An aircraft shall not change the type of its radiotelephony call sign during flight, except **temporarily on the instruction of an ATC unit in the interests of safety**. […]
+
+        If two call signs sound alike, ATC can tell you to use your registration instead of your company call sign, or vice versa. The controller says **CHANGE YOUR CALL SIGN TO** followed by the new call sign.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012 and Appendix 1 to AMC1 SERA.14001, 1.1.6(a)
       presets:
         - correctAnswers:
             - text: CHANGE YOUR CALL SIGN TO SKYFALL ZULU GOLF.
@@ -2763,16 +2830,26 @@
   subjectId: "090"
   chapterId: "090.02"
   relatedQuestionIds:
+    - QNWEX
     - QSVAG
   externalQuestionIds:
+    - AIR-254140
+    - AIR-254422
+    - AIR-254447
+    - AIR-254486
+    - AIR-277896
+    - ATPLGS-625000
     - ATPLQ-907139
     - ATPLQ-909817
     - ATPLQ-923502
     - AVEXAM-47455
     - AVEXAM-56632
     - AVEXAM-60024
+    - AVEXAM-61110
     - AVEXAM-91961
+    - BGS-900584
     - BGS-920119
+    - BGS-920466
   annexes: []
   learningObjectiveIds:
     - 090.02.01.07.06
@@ -2783,7 +2860,16 @@
         At 15:15, Air Traffic Control instructed you to "CHANGE YOUR CALL SIGN TO SKYFALL ZULU GOLF" with no additional information.
 
         When should you change back to using "GOLF ALFA CHARLIE ZULU GOLF"?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.4 — Returning to the flight plan call sign
+
+        > The appropriate ATC unit shall advise the aircraft concerned **when it is to revert** to the call sign indicated by the flight plan.
+
+        Keep using the temporary call sign until ATC tells you when to change back. A frequency change or the passage of time alone does not end the instruction.
+
+        ATC addresses you by your **current** call sign, then says **REVERT TO FLIGHT PLAN CALL SIGN** followed by the original call sign and, if applicable, the point where the change takes effect.
+
+        Source: ICAO Doc 4444, PANS-ATM, 15.7.6.3–4 and Appendix 1 to AMC1 SERA.14001, 1.1.6(b)
       presets:
         - correctAnswers:
             - text: Only when instructed to REVERT TO FLIGHT PLAN CALL SIGN GOLF ALFA CHARLIE ZULU GOLF.
@@ -2796,27 +2882,23 @@
         The ATC has instructed an aircraft to alter its RTF call sign from 'AIC515' to 'AIC999', and now wishes to instruct the aircraft to revert to its original call sign when it reaches next waypoint RODRI.
 
         What is the appropriate report by ATC?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: '"AIC999, revert to original flight plan callsign AIC515 at waypoint RODRI."'
-          wrongAnswers:
-            - text: '"AIC515, revert to original flight plan."'
-            - text: '"AIC515, revert to original flight plan callsign AIC999 at waypoint RODRI."'
-            - text: '"AIC999, change back to original callsign AIC515."'
-    - type: simple
-      question: |-
-        ATC instructed an aircraft to change its RTF call sign from 'AIC515' to 'AIC999' and now intends to direct the aircraft to revert to its original call sign once it reaches the next waypoint, RODRI.
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.4 — Returning to the flight plan call sign
 
-        What would be the proper ATC instruction?
-      explanation: ""
+        > The appropriate ATC unit shall advise the aircraft concerned **when it is to revert** to the call sign indicated by the flight plan.
+
+        Keep using the temporary call sign until ATC tells you when to change back. A frequency change or the passage of time alone does not end the instruction.
+
+        ATC addresses you by your **current** call sign, then says **REVERT TO FLIGHT PLAN CALL SIGN** followed by the original call sign and, if applicable, the point where the change takes effect.
+
+        Source: ICAO Doc 4444, PANS-ATM, 15.7.6.3–4 and Appendix 1 to AMC1 SERA.14001, 1.1.6(b)
       presets:
         - correctAnswers:
             - text: '"AIC999, revert to original flight plan callsign AIC515 at waypoint RODRI."'
           wrongAnswers:
-            - text: '"AIC999, change back to original callsign AIC515."'
             - text: '"AIC515, revert to original flight plan."'
             - text: '"AIC515, revert to original flight plan callsign AIC999 at waypoint RODRI."'
+            - text: '"AIC999, change back to original callsign AIC515."'
 - id: QFDMG
   subjectId: "090"
   chapterId: "090.02"
