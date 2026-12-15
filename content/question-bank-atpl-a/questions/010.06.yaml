@@ -2089,21 +2089,39 @@
 - id: QCLXD
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBWBU
+    - QRUTT
+    - QWQVC
   externalQuestionIds:
     - ATPLQ-106858
     - AVEXAM-71588
     - BGS-101425
+    - AIR-237155
+    - ATPLQ-106487
+    - AIR-235619
+    - ATPLQ-108878
+    - AIR-236781
+    - ATPLQ-105725
+    - AIR-235749
+    - AVEXAM-76003
   annexes: []
   learningObjectiveIds:
     - 010.06.05.01.01
   templates:
     - type: simple
       question: |-
-        When performing a holding procedure, a pilot must comply with specified parameters such as speed rate of turn, timing and distance.
+        When performing a holding procedure, a pilot must comply with specified parameters such as speed, rate of turn, timing and distance.
 
         If a pilot deviates from the holding procedure, they are at risk of:
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
       presets:
         - correctAnswers:
             - text: Losing the appropriate obstacle clearance.
@@ -2111,6 +2129,40 @@
             - text: Losing control of the aircraft.
             - text: Descending below the approach minima.
             - text: Losing radio contact with Air Traffic Control.
+    - type: simple
+      question: The maximum holding speed for your aeroplane category is 190 kt. What is the risk of flying at a higher speed?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
+      presets:
+        - correctAnswers:
+            - text: Obstacle clearance can be lost.
+          wrongAnswers:
+            - text: The turn radius decreases at the same bank angle.
+            - text: The risk of a stall increases.
+            - text: There is no risk if you maintain the assigned level.
+    - type: simple
+      question: A published holding procedure specifies right-hand turns. Why is it dangerous to make left-hand turns instead?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
+      presets:
+        - correctAnswers:
+            - text: Obstacle clearance is no longer guaranteed.
+          wrongAnswers:
+            - text: Flying left-hand turns requires manual control.
+            - text: It would be impossible to maintain the assigned altitude.
+            - text: The rate of descent must be increased.
 - id: QCUAT
   subjectId: "010"
   chapterId: "010.06"
@@ -2462,6 +2514,8 @@
   subjectId: "010"
   chapterId: "010.06"
   relatedQuestionIds:
+    - QBWBU
+    - QCLXD
     - QFDQJ
   externalQuestionIds:
     - ATPLQ-104737
@@ -2677,10 +2731,15 @@
 - id: QBWBU
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QCLXD
+    - QRUTT
+    - QWQVC
   externalQuestionIds:
     - ATPLQ-107471
     - AVEXAM-59703
+    - AIR-236993
+    - ATPLGS-626435
   annexes: []
   learningObjectiveIds:
     - 010.06.05.02.02
@@ -2689,11 +2748,18 @@
       question: |-
         You are flying in a holding pattern where you have to consider several criteria and maintain specific parameters like speed, altitude, time, distance and rate of turn.
 
-        If you are descending below such altitude, there is a risk of...
-      explanation: ""
+        If you descend below the minimum holding level, there is a risk of…
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3 — Minimum holding level
+
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft) above obstacles in the holding area** […]
+
+        Even if you fly the correct track, every foot you descend reduces the clearance by one foot. Below the minimum holding level, the required margin is no longer guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3
       presets:
         - correctAnswers:
-            - text: descending below the obstacle clearance.
+            - text: losing the required obstacle clearance.
           wrongAnswers:
             - text: descending below the approach minima.
             - text: losing control of the aircraft.
@@ -2701,7 +2767,9 @@
 - id: QWQVC
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBWBU
+    - QCLXD
   externalQuestionIds:
     - ATPLQ-108811
   annexes: []
