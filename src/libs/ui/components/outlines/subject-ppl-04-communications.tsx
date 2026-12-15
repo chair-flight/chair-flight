@@ -8,26 +8,24 @@ export const PplCommunications: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(0 22)">
-        <path
-          d="M42 63V50a38 38 0 1 1 76 0v13m-8-2V50a30 30 0 1 0-60 0v11"
-          strokeWidth="1.62"
-        />
-        <path
-          d="M57 59H45a10 10 0 0 0-10 10v8a10 10 0 0 0 10 10h12Zm46 0h12a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-12Z"
-          strokeWidth="1.63"
-        />
-        <path
-          d="M50 60v26m60-26v26M40 68v10m80-10v10m-5 9c-5 12-15 12-27 12"
-          strokeWidth="0.95"
-        />
-        <rect x="73" y="95" width="15" height="8" rx="3" strokeWidth="1.33" />
-      </g>
+      <path d="M42 83V72a38 38 0 0 1 76 0v11M50 81v-9a30 30 0 0 1 60 0v9" />
+      <path d="M59 40l4 7m38-7-4 7" strokeWidth="1.55" />
+      {[-1, 1].map((side) => {
+        return (
+          <g key={side} transform={`translate(80 0) scale(${side} 1)`}>
+            <path d="M31 79h4a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10h-4Z" />
+            <rect x="22" y="77" width="9" height="34" rx="3" />
+            <path d="M37 88v11M31 85h4m-4 18h4" strokeWidth="1.45" />
+          </g>
+        );
+      })}
+      <path d="M111 109q-4 12-20 12" strokeWidth="2.4" />
+      <rect x="73" y="117" width="18" height="8" rx="3" />
     </svg>
   );
 };

@@ -8,141 +8,102 @@ export const A320Communications: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="12"
-        y="44"
-        width="136"
-        height="72"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="18" cy="50" r="2" strokeWidth="0.8" />
-      <path d="M17 51l2-2" strokeWidth="0.7" />
-      <circle cx="18" cy="110" r="2" strokeWidth="0.8" />
-      <path d="M17 111l2-2" strokeWidth="0.7" />
-      <circle cx="142" cy="50" r="2" strokeWidth="0.8" />
-      <path d="M141 51l2-2" strokeWidth="0.7" />
-      <circle cx="142" cy="110" r="2" strokeWidth="0.8" />
-      <path d="M141 111l2-2" strokeWidth="0.7" />
-      <text
-        x="44"
-        y="55"
-        textAnchor="middle"
+      <rect x="12" y="44" width="136" height="72" rx="4" />
+      {[18, 142].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="50" r="1.65" />
+            <circle cx={x} cy="110" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
+        textAnchor="middle"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="7.5"
       >
-        ACTIVE
-      </text>
-      <text
-        x="116"
-        y="55"
-        textAnchor="middle"
+        <text x="45" y="55">
+          ACTIVE
+        </text>
+        <text x="115" y="55">
+          STBY/CRS
+        </text>
+      </g>
+      <g strokeWidth="1.65">
+        <rect x="19" y="59" width="51" height="18" rx="2" />
+        <rect x="90" y="59" width="51" height="18" rx="2" />
+        <path d="M75 65h10l-3-3m3 9H75l3 3" />
+      </g>
+      <g
         fill="currentColor"
         stroke="none"
+        textAnchor="middle"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="11.5"
       >
-        STBY/CRS
-      </text>
-      <rect x="20" y="59" width="48" height="14" rx="2" strokeWidth="1.5" />
-      <rect x="92" y="59" width="48" height="14" rx="2" strokeWidth="1.5" />
-      <text
-        x="44"
-        y="69"
-        textAnchor="middle"
+        <text x="44.5" y="72">
+          121.500
+        </text>
+        <text x="115.5" y="72">
+          124.850
+        </text>
+      </g>
+      {["VHF1", "VHF2", "VHF3"].map((radio, i) => {
+        return (
+          <g key={radio} transform={`translate(${32 + i * 26} 90)`}>
+            <rect
+              x="-11"
+              y="-6"
+              width="22"
+              height="12"
+              rx="1.5"
+              strokeWidth="1.4"
+            />
+            <text
+              y="2.4"
+              textAnchor="middle"
+              fontSize="6.7"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              fill="currentColor"
+              stroke="none"
+            >
+              {radio}
+            </text>
+          </g>
+        );
+      })}
+      <path d="M21 101h75M29 81h6" strokeWidth="1.5" />
+      <circle cx="121" cy="95" r="13.5" strokeWidth="1.5" />
+      <circle cx="121" cy="95" r="9.5" strokeWidth="1.8" />
+      <path d="M118 86v18m6-18v18M108 95h3m20 0h3" strokeWidth="1.45" />
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="10"
-      >
-        121.500
-      </text>
-      <text
-        x="116"
-        y="69"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="10"
+        fontSize="7"
       >
-        124.850
-      </text>
-      <rect x="72" y="59" width="16" height="14" rx="2" strokeWidth="1.5" />
-      <path d="M75 66h10m-3-3 3 3-3 3" strokeWidth="1" />
-      <rect x="21" y="82" width="16" height="10" rx="1" strokeWidth="1.5" />
-      <text
-        x="29"
-        y="89"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.6"
-      >
-        VHF1
-      </text>
-      <rect x="42" y="82" width="16" height="10" rx="1" strokeWidth="1.5" />
-      <text
-        x="50"
-        y="89"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.6"
-      >
-        VHF2
-      </text>
-      <rect x="63" y="82" width="16" height="10" rx="1" strokeWidth="1.5" />
-      <text
-        x="71"
-        y="89"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.6"
-      >
-        VHF3
-      </text>
-      <circle cx="118" cy="94" r="12" strokeWidth="1.3" />
-      <circle cx="118" cy="94" r="10" strokeWidth="0.65" />
-      <path
-        d="M116 83h4v15l-2 2-2-2Z"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <circle cx="118" cy="94" r="7" strokeWidth="1.3" />
-      <path d="M21 100h66" strokeWidth="0.8" />
-      <text
-        x="51"
-        y="109"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        NAV VOR ILS
-      </text>
+        <text x="35" y="110">
+          NAV
+        </text>
+        <text x="58" y="110">
+          VOR
+        </text>
+        <text x="81" y="110">
+          ILS
+        </text>
+      </g>
     </svg>
   );
 };

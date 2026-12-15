@@ -1,10 +1,9 @@
 import { ContentNavigationForPplA } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
-import type { PplAContentNavigationSubjectId } from "../../../libs/ui/components/elements/content-navigation-for-ppl-a";
-import type { ContentNavigationChapter } from "../../../libs/ui/components/elements/content-navigation-map";
+import type { ComponentProps } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 
-const chapters: ContentNavigationChapter<PplAContentNavigationSubjectId>[] = [
+const chapters: ComponentProps<typeof ContentNavigationForPplA>["chapters"] = [
   {
     id: "01",
     label: "Air Law and ATC Procedures",
@@ -47,14 +46,14 @@ const chapters: ContentNavigationChapter<PplAContentNavigationSubjectId>[] = [
 ];
 
 export const ElementsContentNavigationForPplAStory: Story = () => (
-  <StoryBlock title="Map">
+  <StoryBlock title="Airfield circuit">
     <ContentNavigationForPplA chapters={chapters} />
   </StoryBlock>
 );
 
 ElementsContentNavigationForPplAStory.title = "Content navigation for PPL(A)";
 ElementsContentNavigationForPplAStory.about =
-  "The 9 PPL(A) subjects around the flight scene. Hover a subject to see its line and feature. Shown from xl up; narrower screens get a plain list.";
+  "Hover or focus one of the 9 subject cards to trace the circuit, see how wind moves the windsock or follow airflow over the wing. The scene appears on extra-large screens.";
 ElementsContentNavigationForPplAStory.group = "Elements";
 ElementsContentNavigationForPplAStory.snippet = `<ContentNavigationForPplA
   chapters={[

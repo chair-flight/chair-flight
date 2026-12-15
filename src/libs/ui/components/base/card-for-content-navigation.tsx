@@ -45,7 +45,7 @@ export const CardForContentNavigation: FC<
       <span
         className={cn(
           "flex gap-[0.3em] text-sm leading-tight font-semibold",
-          "xl:text-[length:max(0.6875rem,1cqw)] xl:whitespace-nowrap",
+          "xl:text-[max(0.6875rem,1cqw)]",
         )}
       >
         <span
@@ -58,7 +58,7 @@ export const CardForContentNavigation: FC<
         </span>
         <span>{title}</span>
       </span>
-      <span className="text-xs text-muted xl:text-[length:max(0.6875rem,0.9cqw)]">
+      <span className="text-xs text-muted xl:text-[max(0.6875rem,0.9cqw)]">
         {label}
       </span>
     </span>

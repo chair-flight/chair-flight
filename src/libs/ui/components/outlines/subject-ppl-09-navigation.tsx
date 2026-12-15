@@ -8,23 +8,24 @@ export const PplNavigation: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(-12 12.15) scale(1.15)">
-        <circle cx="80" cy="59" r="40" strokeWidth="1.63" />
-        <circle cx="80" cy="59" r="35" strokeWidth="0.84" />
-        <path
-          d="M40 59h80M80 19v80M45 40q35 15 70 0M45 78q35-15 70 0M80 19c-26 14-26 66 0 80 26-14 26-66 0-80Z"
-          strokeWidth="0.88"
-        />
-        <path d="M48 75q20-33 61-37" strokeWidth="1.84" />
-        <circle cx="48" cy="75" r="3" strokeWidth="1.33" />
-        <circle cx="109" cy="38" r="3" strokeWidth="1.33" />
-        <path d="M77 46l9-1-5 7" strokeWidth="1.04" />
+      <circle cx="80" cy="80" r="46" strokeWidth="2.4" />
+      <g strokeWidth="1.55">
+        <path d="M80 34C50 50 50 110 80 126M80 34c30 16 30 76 0 92M80 34v21m0 22v49M34 80h92M40 57q14 6 29 7.5M104 62q8-2 16-5M40 103q40-17 80 0" />
       </g>
+      <path d="M50 90q9-12 21-19m27-12 10-4" strokeWidth="2.75" />
+      <circle cx="48" cy="93" r="3.5" />
+      <circle cx="111" cy="54" r="3.5" />
+      <path
+        d="M-10-2h6l-3-9h3l6 9h6q7 2 0 4H2l-6 9h-3l3-9h-6l-3 3h-2l1-5-1-5h2Z"
+        transform="translate(85 64) rotate(-23)"
+        stroke="none"
+        fill="currentColor"
+      />
     </svg>
   );
 };

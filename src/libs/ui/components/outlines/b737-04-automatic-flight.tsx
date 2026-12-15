@@ -8,216 +8,97 @@ export const B737AutomaticFlight: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="11"
-        y="51"
-        width="138"
-        height="58"
-        rx="3"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <rect
-        x="19"
-        y="62"
-        width="29"
-        height="10"
-        rx="1"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.11"
-      />
-      <rect
-        x="64"
-        y="62"
-        width="29"
-        height="10"
-        rx="1"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.11"
-      />
-      <rect
-        x="109"
-        y="62"
-        width="29"
-        height="10"
-        rx="1"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.11"
-      />
-      <text
-        x="34"
-        y="59"
-        textAnchor="middle"
+      <rect x="11" y="51" width="138" height="58" rx="3" />
+
+      {[35, 80, 125].map((x) => {
+        return (
+          <rect
+            key={x}
+            x={x - 17}
+            y="64"
+            width="34"
+            height="14"
+            rx="1.5"
+            strokeWidth="1.65"
+          />
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
-      >
-        IAS/MACH
-      </text>
-      <text
-        x="79"
-        y="59"
         textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="7.5"
+      >
+        <text x="35" y="61">
+          IAS/MACH
+        </text>
+        <text x="80" y="61">
+          HEADING
+        </text>
+        <text x="125" y="61">
+          ALTITUDE
+        </text>
+      </g>
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
-      >
-        HEADING
-      </text>
-      <text
-        x="124"
-        y="59"
         textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="10"
+      >
+        <text x="35" y="75">
+          250
+        </text>
+        <text x="80" y="75">
+          130
+        </text>
+        <text x="125" y="75">
+          37000
+        </text>
+      </g>
+      <circle cx="80" cy="88" r="8.2" strokeWidth="1.45" />
+      {[35, 80, 125].map((x) => {
+        return (
+          <g key={x} transform={`translate(${x} 88)`} strokeWidth="1.7">
+            <circle r="5.5" />
+            <path d="m-2.5 2.5 5-5" />
+            <rect
+              x="-14"
+              y="9.5"
+              width="28"
+              height="8"
+              rx="1.5"
+              strokeWidth="1.35"
+            />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
-      >
-        ALTITUDE
-      </text>
-      <text
-        x="34"
-        y="70"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="8"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="6"
       >
-        250
-      </text>
-      <text
-        x="79"
-        y="70"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="8"
-      >
-        130
-      </text>
-      <text
-        x="124"
-        y="70"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="8"
-      >
-        37000
-      </text>
-      <circle cx="79" cy="84" r="10" strokeWidth="1" />
-      <circle
-        cx="34"
-        cy="84"
-        r="6.7"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M30.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
-      <circle
-        cx="79"
-        cy="84"
-        r="6.7"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M75.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
-      <circle
-        cx="124"
-        cy="84"
-        r="6.7"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M120.65 87.685l6.7 -7.370000000000001" strokeWidth="2" />
-      <rect
-        x="23"
-        y="96"
-        width="23"
-        height="9"
-        rx="0.8"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.07"
-      />
-      <rect
-        x="68"
-        y="96"
-        width="23"
-        height="9"
-        rx="0.8"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.07"
-      />
-      <rect
-        x="113"
-        y="96"
-        width="23"
-        height="9"
-        rx="0.8"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.07"
-      />
-      <text
-        x="34"
-        y="102.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="4.8"
-      >
-        SPEED
-      </text>
-      <text
-        x="79"
-        y="102.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="4.8"
-      >
-        HDG SEL
-      </text>
-      <text
-        x="124"
-        y="102.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="4.8"
-      >
-        ALT HLD
-      </text>
+        <text x="35" y="103.6">
+          SPEED
+        </text>
+        <text x="80" y="103.6">
+          HDG SEL
+        </text>
+        <text x="125" y="103.6">
+          ALT HLD
+        </text>
+      </g>
     </svg>
   );
 };

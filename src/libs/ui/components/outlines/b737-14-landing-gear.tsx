@@ -8,150 +8,61 @@ export const B737LandingGear: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="51"
-        y="19"
-        width="58"
-        height="125"
-        rx="3"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.03"
-      />
-      <rect
-        x="73"
-        y="26"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="73"
-        y="33"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="58"
-        y="42"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="58"
-        y="49"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="88"
-        y="42"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="88"
-        y="49"
-        width="14"
-        height="5.5"
-        rx="0.6"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <rect
-        x="69"
-        y="60"
-        width="22"
-        height="76"
-        rx="10"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.08"
-      />
-      <path d="M80 65v63" strokeWidth="2.2" />
+      <rect x="51" y="19" width="58" height="125" rx="3" />
+      {[57, 103].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="25" r="1.65" />
+            <circle cx={x} cy="138" r="1.65" />
+          </g>
+        );
+      })}
+
+      {[
+        [80, 26],
+        [65, 42],
+        [95, 42],
+      ].map(([x, y]) => {
+        return (
+          <g key={x} transform={`translate(${x} ${y})`} strokeWidth="1.6">
+            <rect x="-7.5" width="15" height="5.5" rx="1" />
+            <rect x="-7.5" y="8" width="15" height="5.5" rx="1" />
+          </g>
+        );
+      })}
+      <rect x="70" y="61" width="22" height="75" rx="10" strokeWidth="1.85" />
+      <path d="M81 67v11m0 33v18" />
+      <path d="M78 99v12h6V99m-7 11h8" strokeWidth="1.65" />
+      <rect x="74" y="78" width="14" height="22" rx="5" strokeWidth="1.85" />
       <path
-        d="M78 83v25q2 2 4 0V83Z"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.16"
+        d="M78 79v20m6-20v20m-6-16h6m-6 4h6m-6 4h6m-6 4h6"
+        strokeWidth="1.35"
       />
-      <rect
-        x="73"
-        y="76"
-        width="14"
-        height="22"
-        rx="6"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.16"
-      />
-      <rect x="76" y="76" width="8" height="21" rx="3" strokeWidth="0.9" />
-      <path d="M78 80h4" strokeWidth="0.8" />
-      <path d="M78 83h4" strokeWidth="0.8" />
-      <path d="M78 86h4" strokeWidth="0.8" />
-      <path d="M78 89h4" strokeWidth="0.8" />
-      <path d="M78 92h4" strokeWidth="0.8" />
-      <text
-        x="61"
-        y="68"
-        textAnchor="middle"
+      <circle cx="81" cy="130" r="2.5" strokeWidth="1.45" />
+      <path d="M96 68h5m-5 21h5m-5 37h5" strokeWidth="1.8" />
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
-      >
-        UP
-      </text>
-      <text
-        x="61"
-        y="91"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="7"
       >
-        OFF
-      </text>
-      <text
-        x="61"
-        y="123"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="5"
-      >
-        DN
-      </text>
-      <circle cx="80" cy="130" r="2.2" strokeWidth="1" />
+        <text x="61" y="70">
+          UP
+        </text>
+        <text x="61" y="91">
+          OFF
+        </text>
+        <text x="61" y="128">
+          DN
+        </text>
+      </g>
     </svg>
   );
 };

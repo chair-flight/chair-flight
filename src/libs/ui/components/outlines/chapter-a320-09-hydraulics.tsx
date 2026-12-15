@@ -8,107 +8,56 @@ export const A320Hydraulics: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <text
-        x="80"
-        y="42"
-        textAnchor="middle"
+      <g
         fill="currentColor"
         stroke="none"
+        textAnchor="middle"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
         fontSize="10"
       >
-        HYD
-      </text>
-      <text
-        x="36"
-        y="60"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        GREEN
-      </text>
-      <rect x="21" y="65" width="30" height="18" rx="1" strokeWidth="1.5" />
-      <text
-        x="36"
-        y="78"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="9"
-      >
-        3000
-      </text>
-      <path d="M36 83v7m0 14v10m-8 0h16m-14 4h12m-10 4h8" strokeWidth="1.4" />
-      <circle cx="36" cy="97" r="7" strokeWidth="1.3" />
-      <path d="M32 100l4-7 4 7Z" strokeWidth="1" />
-      <text
-        x="80"
-        y="60"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        BLUE
-      </text>
-      <rect x="65" y="65" width="30" height="18" rx="1" strokeWidth="1.5" />
-      <text
-        x="80"
-        y="78"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="9"
-      >
-        3000
-      </text>
-      <path d="M80 83v7m0 14v10m-8 0h16m-14 4h12m-10 4h8" strokeWidth="1.4" />
-      <circle cx="80" cy="97" r="7" strokeWidth="1.3" />
-      <path d="M76 100l4-7 4 7Z" strokeWidth="1" />
-      <text
-        x="124"
-        y="60"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        YELLOW
-      </text>
-      <rect x="109" y="65" width="30" height="18" rx="1" strokeWidth="1.5" />
-      <text
-        x="124"
-        y="78"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="9"
-      >
-        3000
-      </text>
-      <path d="M124 83v7m0 14v10m-8 0h16m-14 4h12m-10 4h8" strokeWidth="1.4" />
-      <circle cx="124" cy="97" r="7" strokeWidth="1.3" />
-      <path d="M120 100l4-7 4 7Z" strokeWidth="1" />
-      <path d="M44 97h9m4 0h5m36 0h4m4 0h10" strokeWidth="1" />
+        <text x="80" y="42">
+          HYD
+        </text>
+      </g>
+      <path d="M22 39h40m36 0h40" strokeWidth="1.6" />
+
+      {["GREEN", "BLUE", "YELLOW"].map((name, i) => {
+        return (
+          <g key={name} transform={`translate(${36 + 44 * i} 74)`}>
+            <g
+              textAnchor="middle"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              stroke="none"
+              fill="currentColor"
+            >
+              <text fontSize="7.5" y="-15">
+                {name}
+              </text>
+              <text fontSize="11" y="4">
+                3000
+              </text>
+            </g>
+            <rect
+              x="-15"
+              y="-9"
+              width="30"
+              height="18"
+              rx="2"
+              strokeWidth="1.85"
+            />
+            <path d="M0 9v6M0 31v9m-9 0H9m-16 4H7m-11 4h8" strokeWidth="1.75" />
+            <circle cy="23" r="8" strokeWidth="1.7" />
+            <path d="M-4 26l4-7 4 7Z" strokeWidth="1.45" />
+          </g>
+        );
+      })}
     </svg>
   );
 };

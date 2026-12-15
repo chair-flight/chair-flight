@@ -8,93 +8,70 @@ export const A320Electrical: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="14"
-        y="47"
-        width="132"
-        height="66"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="20" cy="53" r="2" strokeWidth="0.8" />
-      <path d="M19 54l2-2" strokeWidth="0.7" />
-      <circle cx="20" cy="107" r="2" strokeWidth="0.8" />
-      <path d="M19 108l2-2" strokeWidth="0.7" />
-      <circle cx="140" cy="53" r="2" strokeWidth="0.8" />
-      <path d="M139 54l2-2" strokeWidth="0.7" />
-      <circle cx="140" cy="107" r="2" strokeWidth="0.8" />
-      <path d="M139 108l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="59"
-        textAnchor="middle"
+      <rect x="14" y="47" width="132" height="66" rx="4" />
+      {[20, 140].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="53" r="1.65" />
+            <circle cx={x} cy="107" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        ELEC
-      </text>
-      <rect x="29" y="68" width="36" height="16" rx="2" strokeWidth="1.5" />
-      <text
-        x="47"
-        y="80"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="10"
+        fontSize="9"
       >
-        26.8 V
-      </text>
-      <text
-        x="47"
-        y="95"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        BAT 1
-      </text>
-      <rect x="38" y="98" width="18" height="8" rx="1" strokeWidth="1.5" />
-      <rect x="95" y="68" width="36" height="16" rx="2" strokeWidth="1.5" />
-      <text
-        x="113"
-        y="80"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="10"
-      >
-        27.9 V
-      </text>
-      <text
-        x="113"
-        y="95"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        BAT 2
-      </text>
-      <rect x="104" y="98" width="18" height="8" rx="1" strokeWidth="1.5" />
-      <path d="M66 76h28m-14-4v8" strokeWidth="1" />
+        <text x="80" y="59">
+          ELEC
+        </text>
+      </g>
+      <path d="M28 56h32m40 0h32M68 73h24m-12-5v10" strokeWidth="1.55" />
+      {["26.8 V", "27.9 V"].map((voltage, i) => {
+        return (
+          <g key={voltage} transform={`translate(${46 + 68 * i} 73)`}>
+            <rect
+              x="-22"
+              y="-9"
+              width="44"
+              height="18"
+              rx="2"
+              strokeWidth="1.8"
+            />
+            <g
+              textAnchor="middle"
+              fill="currentColor"
+              stroke="none"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+            >
+              <text y="4.3" fontSize="12">
+                {voltage}
+              </text>
+              <text y="18" fontSize="8">
+                BAT {i + 1}
+              </text>
+            </g>
+            <rect
+              x="-11"
+              y="22"
+              width="22"
+              height="11"
+              rx="1.5"
+              strokeWidth="1.7"
+            />
+            <path d="M-6 28H6" strokeWidth="1.5" />
+          </g>
+        );
+      })}
     </svg>
   );
 };

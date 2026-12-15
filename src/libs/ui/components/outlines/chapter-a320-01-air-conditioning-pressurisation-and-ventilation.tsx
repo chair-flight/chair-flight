@@ -10,103 +10,65 @@ export const A320AirConditioningPressurisationAndVentilation: FC<
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="10"
-        y="48"
-        width="140"
-        height="64"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="16" cy="54" r="2" strokeWidth="0.8" />
-      <path d="M15 55l2-2" strokeWidth="0.7" />
-      <circle cx="16" cy="106" r="2" strokeWidth="0.8" />
-      <path d="M15 107l2-2" strokeWidth="0.7" />
-      <circle cx="144" cy="54" r="2" strokeWidth="0.8" />
-      <path d="M143 55l2-2" strokeWidth="0.7" />
-      <circle cx="144" cy="106" r="2" strokeWidth="0.8" />
-      <path d="M143 107l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="60"
-        textAnchor="middle"
+      <rect x="10" y="48" width="140" height="64" rx="4" />
+      {[16, 144].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="54" r="1.65" />
+            <circle cx={x} cy="106" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="8"
-      >
-        AIR COND
-      </text>
-      <text
-        x="38"
-        y="73"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="9"
       >
-        COCKPIT
-      </text>
-      <circle cx="38" cy="89" r="10" strokeWidth="1.3" />
-      <circle cx="38" cy="89" r="8" strokeWidth="0.65" />
-      <path
-        d="M36 80h4v13l-2 2-2-2Z"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <path d="M25 95a15 15 0 1 1 26 0" strokeWidth="0.85" />
-      <text
-        x="80"
-        y="73"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        FWD CABIN
-      </text>
-      <circle cx="80" cy="89" r="10" strokeWidth="1.3" />
-      <circle cx="80" cy="89" r="8" strokeWidth="0.65" />
-      <path
-        d="M78 80h4v13l-2 2-2-2Z"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <path d="M67 95a15 15 0 1 1 26 0" strokeWidth="0.85" />
-      <text
-        x="122"
-        y="73"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        AFT CABIN
-      </text>
-      <circle cx="122" cy="89" r="10" strokeWidth="1.3" />
-      <circle cx="122" cy="89" r="8" strokeWidth="0.65" />
-      <path
-        d="M120 80h4v13l-2 2-2-2Z"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <path d="M109 95a15 15 0 1 1 26 0" strokeWidth="0.85" />
+        <text x="80" y="60">
+          AIR COND
+        </text>
+      </g>
+      <path d="M25 57h25m60 0h25" strokeWidth="1.35" />
+      {["COCKPIT", "FWD CABIN", "AFT CABIN"].map((zone, i) => {
+        return (
+          <g key={zone} transform={`translate(${38 + i * 42} 91)`}>
+            <text
+              textAnchor="middle"
+              y="-19"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              fontSize="7"
+              stroke="none"
+              fill="currentColor"
+            >
+              {zone}
+            </text>
+            <path d="M-12 11a16 16 0 1 1 24 0" strokeWidth="1.45" />
+            <path
+              d="M-14 0h-2M14 0h2M-10-10l-2-2m24 0-2 2M0-16v3"
+              strokeWidth="1.65"
+            />
+            <circle r="10.5" strokeWidth="1.75" />
+            <rect
+              x="-3.2"
+              y="-10"
+              width="6.4"
+              height="19"
+              rx="3"
+              strokeWidth="1.65"
+            />
+            <path d="M0-9v5" strokeWidth="1.55" />
+          </g>
+        );
+      })}
     </svg>
   );
 };

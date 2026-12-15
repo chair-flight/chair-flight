@@ -8,31 +8,22 @@ export const A320Equipment: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
+      <path d="M65 53l-3-10q-1-4 4-6l17-6q5-1 7 3l4 14M62 81l-5-19q-1-5 4-7l27-8q6-2 8 5l5 23M102 85l1 7" />
       <path
-        d="M62 43q-1-4 3-6l18-6q5-1 7 3l4 15-26 8Z"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.06"
+        d="M62 58l5 21m2-18 17-5q4-1 5 5l5 26M71 69l14-4M72 74l14-4M76 84l12-3"
+        strokeWidth="1.5"
       />
+      <path d="M99 77l11-4q4-1 4 4l-1 4-13 5M52 84l19-5q4-1 5 4l-1 4-21 6ZM55 93v4m15-9v3m39-8v13" />
+      <path d="M54 97l38-9 17 10q5 4 1 7l-30 10-27-12q-4-4 1-6ZM54 104l2 7 24 11 31-10v-8M65 115v6l14 7 22-7v-5m-38 6-5 4 19 8 30-9-6-3" />
       <path
-        d="M60 55l29-8q5-1 6 5l7 36-9 10-28 3-8-38q-1-5 3-8Z"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.045"
+        d="M62 98l18 9 23-7M80 115v6M88 89l-6 9-7-6M74 98l6 3"
+        strokeWidth="1.55"
       />
-      <path
-        d="M65 61l20-6q4 0 5 5l4 22m-29-8 3 15m30-13 12-4q4 0 4 4l-1 5-15 5M52 84l19-5q4-1 5 4l-1 4-21 6Z"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M64 96l28-7 17 10q5 4 1 7l-30 9-27-12q-4-4 1-6l8-2m-7 9 2 7 24 11 30-10v-8M65 115v6l14 7 22-7v-5m-38 7-5 3 19 8 30-9-6-3"
-        strokeWidth="1.6"
-      />
-      <path d="m72 62 9-3m-9 7 10-3m-10 7 10-3" strokeWidth="0.8" />
     </svg>
   );
 };

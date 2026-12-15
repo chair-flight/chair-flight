@@ -10,27 +10,30 @@ export const PplFlightPerformanceAndPlanning: FC<SVGProps<SVGSVGElement>> = (
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(-.5 19)">
-        <rect x="39" y="19" width="83" height="84" rx="4" strokeWidth="1.63" />
-        <path
-          d="M49 25h63l4 5v66H45V30Zm0 50h63m-63 7h63m-63 7h63m-43-14v14m22-14v14"
-          strokeWidth="0.89"
-        />
-        <path
-          d="M52 36c8 2 12 4 17 4s13-9 25-7 10 8 16 9m-58 18c11 3 14 2 22-1s11-1 20 2 12 4 16 3m-57 3c12 3 23-4 30-1s17 6 25 4"
-          strokeWidth="0.77"
-        />
-        <path d="M56 54l19-9 15 7 15-13" strokeWidth="1.55" />
-        <path d="M56 51.2l2.8 2.8-2.8 2.8-2.8-2.8Z" strokeWidth="1.03" />
-        <path d="M75 42.2l2.8 2.8-2.8 2.8-2.8-2.8Z" strokeWidth="1.03" />
-        <path d="M90 49.2l2.8 2.8-2.8 2.8-2.8-2.8Z" strokeWidth="1.03" />
-        <path d="M105 36.2l2.8 2.8-2.8 2.8-2.8-2.8Z" strokeWidth="1.03" />
-      </g>
+      <rect x="38.5" y="38" width="83" height="84" rx="4" />
+      <path
+        d="M45 47h70v44H45zM45 100h70m-70 8h70m-70 7h70M65 91v24m29-24v24"
+        strokeWidth="1.45"
+      />
+      <path
+        d="M46 54q13 6 22 0t21-3m-43 29q9-4 18 2t20 3 20-1l10 2M91 66q10 10 23 9"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M58.6 70.5l9.8-6M73.4 64.7l11.2 7.6m4.5-.4L103 59"
+        strokeWidth="2.5"
+      />
+      <circle cx="56" cy="72" r="3" />
+      <path
+        d="M67 63l4-4 4 4-4 4ZM83 74l4-4 4 4-4 4ZM101 57l4-4 4 4-4 4Z"
+        strokeWidth="1.7"
+      />
+      <path d="M51 96h8m12 0h11m18 0h9" strokeWidth="1.4" />
     </svg>
   );
 };

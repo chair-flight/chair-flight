@@ -1,10 +1,9 @@
 import { ContentNavigationForA320 } from "../../../libs/ui/components/elements/content-navigation-for-a320";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
-import type { A320ContentNavigationChapterId } from "../../../libs/ui/components/elements/content-navigation-for-a320";
-import type { ContentNavigationChapter } from "../../../libs/ui/components/elements/content-navigation-map";
+import type { ComponentProps } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 
-const chapters: ContentNavigationChapter<A320ContentNavigationChapterId>[] = [
+const chapters: ComponentProps<typeof ContentNavigationForA320>["chapters"] = [
   {
     id: "01",
     label: "Air Cond/Press/Vent",
@@ -64,11 +63,11 @@ export const ElementsContentNavigationForA320Story: Story = () => (
 
 ElementsContentNavigationForA320Story.title = "Content navigation for A320";
 ElementsContentNavigationForA320Story.about =
-  "The 19 A320 chapters around the top-view aircraft. Hover a chapter to see the systems it covers. Shown from xl up; narrower screens get a plain list.";
+  "Explore 19 A320 chapters. Hover or focus a card to locate a system on the aircraft and follow its connections. The diagram appears on extra-large screens.";
 ElementsContentNavigationForA320Story.group = "Elements";
 ElementsContentNavigationForA320Story.snippet = `<ContentNavigationForA320
   chapters={[
-    { id: "24", label: "Electrical power", numberOfQuestions: 28, to: STORY_LINK },
+    { id: "04", label: "Electrical power", numberOfQuestions: 28, to: STORY_LINK },
   ]}
   className="max-w-6xl"
 />`;

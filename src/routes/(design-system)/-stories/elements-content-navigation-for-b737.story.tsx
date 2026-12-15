@@ -1,10 +1,9 @@
 import { ContentNavigationForB737 } from "../../../libs/ui/components/elements/content-navigation-for-b737";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
-import type { B737ContentNavigationChapterId } from "../../../libs/ui/components/elements/content-navigation-for-b737";
-import type { ContentNavigationChapter } from "../../../libs/ui/components/elements/content-navigation-map";
+import type { ComponentProps } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 
-const chapters: ContentNavigationChapter<B737ContentNavigationChapterId>[] = [
+const chapters: ComponentProps<typeof ContentNavigationForB737>["chapters"] = [
   {
     id: "01",
     label: "Airplane General",
@@ -90,7 +89,7 @@ export const ElementsContentNavigationForB737Story: Story = () => (
 
 ElementsContentNavigationForB737Story.title = "Content navigation for B737";
 ElementsContentNavigationForB737Story.about =
-  "The 15 737 chapters around the top-view aircraft. Hover a chapter to see the systems it covers. Shown from xl up; narrower screens get a plain list.";
+  "Explore 15 Boeing 737 chapters. Hover or focus a card to see the associated systems on the aircraft. The diagram appears on extra-large screens.";
 ElementsContentNavigationForB737Story.group = "Elements";
 ElementsContentNavigationForB737Story.snippet = `<ContentNavigationForB737
   chapters={[

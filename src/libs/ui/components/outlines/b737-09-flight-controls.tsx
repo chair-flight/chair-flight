@@ -8,33 +8,34 @@ export const B737FlightControls: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(80 76) scale(.279)">
-        <path d="m-24 109 1 64q20 6 46 0l1-64" strokeWidth="5" />
-        <path
-          d="m-50 96-69 9q-40 5-59-33c-19-39-29-86-27-134l-5-62q-2-19 15-23l29-1q18 2 19 18l5 51q2 13-9 22l6 19 17 4-1 14-17 5q-15 4-12 25 7 53 29 59l80-20m100 47 68 9q40 5 59-33c19-39 29-86 27-134l5-62q2-19-15-23l-29-1q-18 2-19 18l-5 51q-2 13 9 22l-6 19-17 4 1 14 17 5q15 4 12 25-7 53-29 59L50 49"
-          strokeWidth="5.6"
-          fill="currentColor"
-          fillOpacity=".055"
-        />
-        <path
-          d="M-48 99-55-110q1-23 21-28h68q20 5 21 28L48 99q-2 13-15 13h-66q-13 0-15-13Z"
-          strokeWidth="5"
-        />
-        <path d="M-38-85h76l-5 182h-66ZM-29-122h58v20h-58Z" strokeWidth="3.3" />
-        <path
-          d="M-20-122v9h40v-9m-45 47h48m-48 16h36m-36 26h46m-46 16h37m-37 27h45m-45 16h34m-34 25h42"
-          strokeWidth="2.8"
-        />
-        <path
-          d="M-198-132h37l4 44-37 3Zm19 2 3 42m-20-22 37-3M161-132h34l-2 35-33 4Z"
-          strokeWidth="3.6"
-        />
-        <path d="M-194-65q1 65 26 119m363-119q-1 65-26 119" strokeWidth="2.8" />
-      </g>
+      <path d="M73 107.5v16.8q7 1.8 14 0v-16.8" />
+      <path d="M66.5 103.5 64.8 46q-.2-8.5 7-8.5h16.4q7 0 7 8.5l-1.7 57.5q-.1 4-4.3 4H70.8q-4.2 0-4.3-4Z" />
+      <path
+        d="M69 53h22l-1.3 49H70.3Zm3-10h16v6H72Zm4 0v2h8v-2"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M74 58h12m-12 5h8m-8 7h12m-12 5h8m-8 7h12m-12 5h8m-8 7h12"
+        strokeWidth="1.4"
+      />
+      {[-1, 1].map((side) => {
+        return (
+          <g key={side} transform={`translate(80 0) scale(${side} 1)`}>
+            <path d="M13.5 103.5 33 105.3q11 1 16.4-10.2c5.2-11 7.5-23.9 7.8-36.5l1.2-18.2q.4-4.8-4.7-5.2l-8-.3q-5-.2-5.5 5.3L39 53.8q-.2 3.5 2.5 6l-1.4 5.1-5.1 1.3v4.7l5.8 1.5q4.7 1.1 3.6 7.4-2.7 16.3-9.2 15L14 89.7" />
+            <path
+              d="M53.8 58.5q-.4 19-7.5 33.2M44 39.5l10 .6-.7 12.3-10-.6Z"
+              strokeWidth="1.5"
+            />
+          </g>
+        );
+      })}
+      <path d="M31 40.3l.7 11.6m-5.5-5.4 10-.6" strokeWidth="1.45" />
+      <circle cx="128.6" cy="46" r="2.8" strokeWidth="1.6" />
     </svg>
   );
 };

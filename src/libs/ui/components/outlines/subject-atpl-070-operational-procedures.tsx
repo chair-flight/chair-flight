@@ -10,25 +10,22 @@ export const AtplOperationalProcedures: FC<SVGProps<SVGSVGElement>> = (
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(0 22)">
-        <rect x="43" y="21" width="74" height="82" rx="5" strokeWidth="1.63" />
-        <path
-          d="M50 30h60v64H50Zm17-4V16h8a5 5 0 0 1 10 0h8v10Z"
-          strokeWidth="1.14"
-        />
-        <rect x="58" y="37" width="10" height="10" rx="1" strokeWidth="0.9" />
-        <path d="M60 42l3 3 6-7m7 2h25m-25 4h19" strokeWidth="0.95" />
-        <rect x="58" y="53" width="10" height="10" rx="1" strokeWidth="0.9" />
-        <path d="M60 58l3 3 6-7m7 2h25m-25 4h19" strokeWidth="0.95" />
-        <rect x="58" y="69" width="10" height="10" rx="1" strokeWidth="0.9" />
-        <path d="M60 74l3 3 6-7m7 2h25m-25 4h19" strokeWidth="0.95" />
-        <path d="M59 87h42" strokeWidth="0.88" />
-      </g>
+      <path d="M66 43H48a5 5 0 0 0-5 5v72a5 5 0 0 0 5 5h64a5 5 0 0 0 5-5V48a5 5 0 0 0-5-5H94" />
+      <path d="M66 51v-13h9a5 5 0 0 1 10 0h9v13ZM75 44h10" />
+      <path d="M61 51H50v67h60V51H99" strokeWidth="1.5" />
+      {[59, 78, 97].map((y) => {
+        return (
+          <g key={y} transform={`translate(57 ${y})`}>
+            <path d="M11 0H0v12h12V8M20 3h25M20 10h17" strokeWidth="1.6" />
+            <path d="M3 5.5l3 3 8-9" strokeWidth="2.3" />
+          </g>
+        );
+      })}
     </svg>
   );
 };

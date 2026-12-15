@@ -8,276 +8,87 @@ export const A320Fuel: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="12"
-        y="49"
-        width="136"
-        height="62"
-        rx="4"
-        strokeWidth="1.8"
+      <rect x="12" y="49" width="136" height="62" rx="4" />
+      {[18, 142].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="55" r="1.65" />
+            <circle cx={x} cy="105" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
-        fillOpacity="0.035"
+        stroke="none"
+        textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="9"
+      >
+        <text x="80" y="60">
+          FUEL
+        </text>
+      </g>
+      <path
+        d="M28 66h35m34 0h35M28 66v5m104-5v5M58 66v5m44-5v5M28 55h32m40 0h32"
+        strokeWidth="1.4"
       />
-      <circle cx="18" cy="55" r="2" strokeWidth="0.8" />
-      <path d="M17 56l2-2" strokeWidth="0.7" />
-      <circle cx="18" cy="105" r="2" strokeWidth="0.8" />
-      <path d="M17 106l2-2" strokeWidth="0.7" />
-      <circle cx="142" cy="55" r="2" strokeWidth="0.8" />
-      <path d="M141 56l2-2" strokeWidth="0.7" />
-      <circle cx="142" cy="105" r="2" strokeWidth="0.8" />
-      <path d="M141 106l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="60"
-        textAnchor="middle"
+      {["L TK 1", "L TK 2", "R TK 1", "R TK 2"].map((tank, i) => {
+        return (
+          <g key={tank} transform={`translate(${[30, 55, 105, 130][i]} 81)`}>
+            <rect
+              x="-10"
+              y="1"
+              width="20"
+              height="20"
+              rx="1.4"
+              strokeWidth="1.6"
+            />
+            <path d="M-10 11h20" strokeWidth="1.25" />
+            <g
+              stroke="none"
+              fill="currentColor"
+              fontFamily="Arial, sans-serif"
+              fontSize="5.6"
+              fontWeight="bold"
+              textAnchor="middle"
+            >
+              <text y="-3" fontSize="7">
+                {tank}
+              </text>
+              <text y="8">FAULT</text>
+              <text y="18.5" fontSize="6.5">
+                OFF
+              </text>
+            </g>
+          </g>
+        );
+      })}
+      <rect x="69" y="73" width="22" height="22" rx="1.5" strokeWidth="1.7" />
+      <path d="M69 84h22" strokeWidth="1.25" />
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        FUEL
-      </text>
-      <path d="M29 70h38m26 0h38M48 70v7m64-7v7M51 97h58" strokeWidth="1.2" />
-      <text
-        x="32"
-        y="79"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="5.7"
+        fontSize="6.7"
       >
-        L TK 1
-      </text>
-      <rect
-        x="23.0"
-        y="83"
-        width="18"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M25.0 93h14" strokeWidth="0.85" />
-      <text
-        x="32"
-        y="90.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="32"
-        y="100.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        OFF
-      </text>
-      <text
-        x="55"
-        y="79"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.7"
-      >
-        L TK 2
-      </text>
-      <rect
-        x="46.0"
-        y="83"
-        width="18"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M48.0 93h14" strokeWidth="0.85" />
-      <text
-        x="55"
-        y="90.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="55"
-        y="100.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        OFF
-      </text>
-      <text
-        x="105"
-        y="79"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.7"
-      >
-        R TK 1
-      </text>
-      <rect
-        x="96.0"
-        y="83"
-        width="18"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M98.0 93h14" strokeWidth="0.85" />
-      <text
-        x="105"
-        y="90.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="105"
-        y="100.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        OFF
-      </text>
-      <text
-        x="128"
-        y="79"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.7"
-      >
-        R TK 2
-      </text>
-      <rect
-        x="119.0"
-        y="83"
-        width="18"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M121.0 93h14" strokeWidth="0.85" />
-      <text
-        x="128"
-        y="90.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="128"
-        y="100.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        OFF
-      </text>
-      <text
-        x="80"
-        y="68"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.5"
-      >
-        X FEED
-      </text>
-      <rect
-        x="71.0"
-        y="72"
-        width="18"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M73.0 82h14" strokeWidth="0.85" />
-      <text
-        x="80"
-        y="79.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        OPEN
-      </text>
-      <text
-        x="80"
-        y="89.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
+        <text x="80" y="69">
+          X FEED
+        </text>
+        <text x="80" y="81">
+          OPEN
+        </text>
+        <text x="80" y="92">
+          ON
+        </text>
+      </g>
     </svg>
   );
 };

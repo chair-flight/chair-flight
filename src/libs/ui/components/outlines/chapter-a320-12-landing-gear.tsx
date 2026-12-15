@@ -8,82 +8,53 @@ export const A320LandingGear: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="19"
-        y="48"
-        width="122"
-        height="64"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="25" cy="54" r="2" strokeWidth="0.8" />
-      <path d="M24 55l2-2" strokeWidth="0.7" />
-      <circle cx="25" cy="106" r="2" strokeWidth="0.8" />
-      <path d="M24 107l2-2" strokeWidth="0.7" />
-      <circle cx="135" cy="54" r="2" strokeWidth="0.8" />
-      <path d="M134 55l2-2" strokeWidth="0.7" />
-      <circle cx="135" cy="106" r="2" strokeWidth="0.8" />
-      <path d="M134 107l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="64"
-        textAnchor="middle"
+      <rect x="19" y="48" width="122" height="64" rx="4" />
+      {[25, 135].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="54" r="1.65" />
+            <circle cx={x} cy="106" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="9"
-      >
-        LDG GEAR
-      </text>
-      <rect x="32" y="70" width="30" height="34" rx="2" strokeWidth="1.5" />
-      <path d="M32 85h30m-24 5h18l-9 10Z" strokeWidth="1.3" />
-      <text
-        x="47"
-        y="81"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="7"
+        fontSize="9.5"
       >
-        UNLK
-      </text>
-      <rect x="65" y="70" width="30" height="34" rx="2" strokeWidth="1.5" />
-      <path d="M65 85h30m-24 5h18l-9 10Z" strokeWidth="1.3" />
-      <text
-        x="80"
-        y="81"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        UNLK
-      </text>
-      <rect x="98" y="70" width="30" height="34" rx="2" strokeWidth="1.5" />
-      <path d="M98 85h30m-24 5h18l-9 10Z" strokeWidth="1.3" />
-      <text
-        x="113"
-        y="81"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        UNLK
-      </text>
+        <text x="80" y="61">
+          LDG GEAR
+        </text>
+      </g>
+      <path d="M33 57h16m62 0h16" strokeWidth="1.4" />
+      {[46, 80, 114].map((x) => {
+        return (
+          <g key={x} transform={`translate(${x} 68)`}>
+            <rect x="-14" width="28" height="35" rx="2" strokeWidth="1.85" />
+            <path d="M-14 14h28" strokeWidth="1.6" />
+            <path d="M-9 19H9L0 30Z" strokeWidth="2.15" />
+            <text
+              textAnchor="middle"
+              y="10"
+              fontSize="8"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              fill="currentColor"
+              stroke="none"
+            >
+              UNLK
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 };

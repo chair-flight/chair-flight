@@ -8,134 +8,53 @@ export const A320Apu: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="55"
-        y="25"
-        width="50"
-        height="110"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="61" cy="31" r="2" strokeWidth="0.8" />
-      <path d="M60 32l2-2" strokeWidth="0.7" />
-      <circle cx="61" cy="129" r="2" strokeWidth="0.8" />
-      <path d="M60 130l2-2" strokeWidth="0.7" />
-      <circle cx="99" cy="31" r="2" strokeWidth="0.8" />
-      <path d="M98 32l2-2" strokeWidth="0.7" />
-      <circle cx="99" cy="129" r="2" strokeWidth="0.8" />
-      <path d="M98 130l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="40"
-        textAnchor="middle"
+      <rect x="55" y="25" width="50" height="110" rx="4" />
+      {[61, 99].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="31" r="1.65" />
+            <circle cx={x} cy="129" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="9"
-      >
-        APU
-      </text>
-      <text
-        x="80"
-        y="57"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="11"
       >
-        MASTER SW
-      </text>
-      <rect
-        x="67.0"
-        y="61"
-        width="26"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M69.0 71h22" strokeWidth="0.85" />
-      <text
-        x="80"
-        y="68.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="80"
-        y="78.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
-      <text
-        x="80"
-        y="99"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="7"
-      >
-        START
-      </text>
-      <rect
-        x="67.0"
-        y="103"
-        width="26"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M69.0 113h22" strokeWidth="0.85" />
-      <text
-        x="80"
-        y="110.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        AVAIL
-      </text>
-      <text
-        x="80"
-        y="120.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
+        <text x="80" y="39">
+          APU
+        </text>
+      </g>
+      <path d="M62 44h36M62 86h36" strokeWidth="1.4" />
+      {["MASTER SW", "START"].map((control, i) => {
+        return (
+          <g key={control} transform={`translate(80 ${58 + i * 42})`}>
+            <rect x="-13" width="26" height="23" rx="1.8" strokeWidth="1.85" />
+            <path d="M-13 11.5h26" strokeWidth="1.45" />
+            <g
+              textAnchor="middle"
+              fontSize="7"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              stroke="none"
+              fill="currentColor"
+            >
+              <text y="-4">{control}</text>
+              <text y="8.5">{i === 0 ? "FAULT" : "AVAIL"}</text>
+              <text y="20">ON</text>
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 };

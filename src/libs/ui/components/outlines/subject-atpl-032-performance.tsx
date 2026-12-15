@@ -8,24 +8,20 @@ export const AtplPerformance: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <g transform="translate(-3 23)">
-        <path
-          d="M29 19v76h108m-111-72 3-4 3 4m101 69 4 3-4 3"
-          strokeWidth="1.46"
-        />
-        <path d="M35 87c27-1 37-23 53-37s27-14 44-24" strokeWidth="1.68" />
-        <path d="M35 91c27-1 42-11 58-23s27-15 39-18" strokeWidth="0.98" />
-        <path
-          d="M26 82h3m-3-11h3m-3-11h3m-3-11h3m-3-11h3m11 60v-3m13 3v-3m13 3v-3m13 3v-3m13 3v-3m13 3v-3m13 3v-3"
-          strokeWidth="0.84"
-        />
-        <circle cx="105" cy="38" r="2.3" strokeWidth="0.98" />
-      </g>
+      <path d="M26 42v76h108M22.5 47l3.5-5 3.5 5M129 114.5l5 3.5-5 3.5" />
+      <path
+        d="M23 58h6M23 73h6M23 88h6M23 103h6M43 118v3m17-3v3m17-3v3m17-3v3m17-3v3"
+        strokeWidth="1.5"
+      />
+      <path d="M32 109C60 108 70 83 87 69M93 63.5Q98 60 102 59L129 48" />
+      <path d="M32 113C75 111 80 86 110 78l19-5" strokeWidth="1.6" />
+      <path d="M29 66H85M90 71v44" strokeDasharray="3 4" strokeWidth="1.5" />
+      <circle cx="90" cy="66" r="4" />
     </svg>
   );
 };

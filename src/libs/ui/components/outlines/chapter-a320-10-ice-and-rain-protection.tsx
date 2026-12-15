@@ -10,181 +10,58 @@ export const A320IceAndRainProtection: FC<SVGProps<SVGSVGElement>> = (
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="14"
-        y="51"
-        width="132"
-        height="58"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="20" cy="57" r="2" strokeWidth="0.8" />
-      <path d="M19 58l2-2" strokeWidth="0.7" />
-      <circle cx="20" cy="103" r="2" strokeWidth="0.8" />
-      <path d="M19 104l2-2" strokeWidth="0.7" />
-      <circle cx="140" cy="57" r="2" strokeWidth="0.8" />
-      <path d="M139 58l2-2" strokeWidth="0.7" />
-      <circle cx="140" cy="103" r="2" strokeWidth="0.8" />
-      <path d="M139 104l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="63"
-        textAnchor="middle"
+      <rect x="14" y="51" width="132" height="58" rx="4" />
+      {[20, 140].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="57" r="1.65" />
+            <circle cx={x} cy="103" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="8"
-      >
-        ANTI ICE
-      </text>
-      <text
-        x="40"
-        y="77"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="9"
       >
-        WING
-      </text>
-      <rect
-        x="29.0"
-        y="81"
-        width="22"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M31.0 91h18" strokeWidth="0.85" />
-      <text
-        x="40"
-        y="88.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="40"
-        y="98.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
-      <text
-        x="80"
-        y="77"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        ENG 1
-      </text>
-      <rect
-        x="69.0"
-        y="81"
-        width="22"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M71.0 91h18" strokeWidth="0.85" />
-      <text
-        x="80"
-        y="88.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="80"
-        y="98.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
-      <text
-        x="120"
-        y="77"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        ENG 2
-      </text>
-      <rect
-        x="109.0"
-        y="81"
-        width="22"
-        height="20"
-        rx="1.2"
-        strokeWidth="1.45"
-        fill="currentColor"
-        fillOpacity="0.06"
-      />
-      <path d="M111.0 91h18" strokeWidth="0.85" />
-      <text
-        x="120"
-        y="88.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="4.7"
-      >
-        FAULT
-      </text>
-      <text
-        x="120"
-        y="98.5"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.3"
-      >
-        ON
-      </text>
+        <text x="80" y="63">
+          ANTI ICE
+        </text>
+      </g>
+      <path d="M29 60h24m54 0h24M58 71v27" strokeWidth="1.4" />
+      {["WING", "ENG 1", "ENG 2"].map((unit, i) => {
+        return (
+          <g key={unit} transform={`translate(${[38, 81, 120][i]} 77)`}>
+            <rect x="-13" width="26" height="24" rx="1.7" strokeWidth="1.9" />
+            <path d="M-13 12h26" strokeWidth="1.35" />
+            <g
+              stroke="none"
+              fill="currentColor"
+              fontFamily="Arial, sans-serif"
+              fontWeight="bold"
+              textAnchor="middle"
+            >
+              <text fontSize="8" y="-4">
+                {unit}
+              </text>
+              <text fontSize="6.8" y="8.5">
+                FAULT
+              </text>
+              <text fontSize="7.5" y="21">
+                ON
+              </text>
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 };

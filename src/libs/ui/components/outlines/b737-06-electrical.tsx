@@ -8,208 +8,130 @@ export const B737Electrical: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="32"
-        y="23"
-        width="96"
-        height="115"
-        rx="3"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.03"
-      />
-      <rect
-        x="43"
-        y="33"
-        width="74"
-        height="36"
-        rx="3"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.05"
-      />
-      <rect
-        x="49"
-        y="39"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="49"
-        y="55"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="72"
-        y="39"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="72"
-        y="55"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="95"
-        y="39"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="95"
-        y="55"
-        width="16"
-        height="7"
-        rx="0"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <rect
-        x="45"
-        y="74"
-        width="18"
-        height="6"
-        rx="0.5"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.13"
-      />
-      <rect
-        x="66"
-        y="74"
-        width="18"
-        height="6"
-        rx="0.5"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.13"
-      />
-      <rect
-        x="87"
-        y="74"
-        width="18"
-        height="6"
-        rx="0.5"
-        strokeWidth="1"
-        fill="currentColor"
-        fillOpacity="0.13"
-      />
-      <path
-        d="M43.14 110.00l3.46 -2.00 M41.05 100.72l2.49 0.20 M44.59 91.90l3.10 2.53 M52.51 86.64l0.70 2.40 M62.02 86.81l-1.26 3.80 M69.75 92.34l-1.99 1.51 M72.98 101.28l-4.00 0.18 M70.57 110.48l-2.12 -1.32"
-        strokeWidth="1"
-      />
-      <circle
-        cx="57"
-        cy="102"
-        r="10"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M52.0 107.5l10 -11.0" strokeWidth="2" />
-      <path
-        d="M89.14 110.00l3.46 -2.00 M87.05 100.72l2.49 0.20 M90.59 91.90l3.10 2.53 M98.51 86.64l0.70 2.40 M108.02 86.81l-1.26 3.80 M115.75 92.34l-1.99 1.51 M118.98 101.28l-4.00 0.18 M116.57 110.48l-2.12 -1.32"
-        strokeWidth="1"
-      />
-      <circle
-        cx="103"
-        cy="102"
-        r="10"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M98.0 107.5l10 -11.0" strokeWidth="2" />
-      <rect
-        x="47"
-        y="120"
-        width="14"
-        height="12"
-        rx="1"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.15"
-      />
-      <circle
-        cx="91"
-        cy="127"
-        r="4.7"
-        strokeWidth="1.2"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <path
-        d="M88.4 127l.4-6q2.2-3 4.4 0l.4 6q-2.6 3-5.2 0Z"
-        strokeWidth="1.25"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <circle
-        cx="112"
-        cy="127"
-        r="4.7"
-        strokeWidth="1.2"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <path
-        d="M109.4 127l.4-6q2.2-3 4.4 0l.4 6q-2.6 3-5.2 0Z"
-        strokeWidth="1.25"
-        fill="currentColor"
-        fillOpacity="0.17"
-      />
-      <text
-        x="57"
-        y="92"
-        textAnchor="middle"
+      <rect x="32" y="23" width="96" height="115" rx="3" />
+      {[38, 122].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="29" r="1.65" />
+            <circle cx={x} cy="132" r="1.65" />
+          </g>
+        );
+      })}
+
+      <rect x="40" y="33" width="80" height="38" rx="2" strokeWidth="1.65" />
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="4.5"
-      >
-        DC
-      </text>
-      <text
-        x="103"
-        y="92"
         textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="7"
+      >
+        <text x="54" y="43">
+          AMPS
+        </text>
+        <text x="80" y="43">
+          CPS
+        </text>
+        <text x="106" y="43">
+          AMPS
+        </text>
+        <text x="54" y="61">
+          VOLTS
+        </text>
+        <text x="106" y="61">
+          VOLTS
+        </text>
+      </g>
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="4.5"
+        textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="9"
       >
-        AC
-      </text>
+        <text x="54" y="52">
+          02
+        </text>
+        <text x="80" y="52">
+          400
+        </text>
+        <text x="106" y="52">
+          31
+        </text>
+        <text x="54" y="69">
+          28
+        </text>
+        <text x="106" y="69">
+          115
+        </text>
+      </g>
+      <path d="M43 55h22m30 0h22M67 36v32m26-32v32" strokeWidth="1.3" />
+      <g
+        fill="currentColor"
+        stroke="none"
+        textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="8"
+      >
+        <text x="55" y="81">
+          DC
+        </text>
+        <text x="105" y="81">
+          AC
+        </text>
+      </g>
+      {[55, 105].map((x) => {
+        return (
+          <g key={x} transform={`translate(${x} 100)`}>
+            <path
+              d="M-14 8l-2 1m1-9h-3m4-8-2-1m9-4-1-2m15 2 1-2m6 7 2-1m-1 9h3m-4 8 2 1"
+              strokeWidth="1.6"
+            />
+            <circle r="11" strokeWidth="1.8" />
+            <rect
+              x="-3.5"
+              y="-11"
+              width="7"
+              height="22"
+              rx="3"
+              transform="rotate(39)"
+              strokeWidth="1.65"
+            />
+            <path d="m6-7-2 2" strokeWidth="1.4" />
+          </g>
+        );
+      })}
+      <rect x="46" y="117" width="18" height="14" rx="2" strokeWidth="1.7" />
+      <g
+        fill="currentColor"
+        stroke="none"
+        textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="7"
+      >
+        <text x="55" y="126">
+          BAT
+        </text>
+      </g>
+      {[91, 111].map((x) => {
+        return (
+          <path
+            key={x}
+            transform={`translate(${x} 125)`}
+            d="M-3-5a6 6 0 1 0 6 0m-6 4v-5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0Z"
+            strokeWidth="1.7"
+          />
+        );
+      })}
     </svg>
   );
 };

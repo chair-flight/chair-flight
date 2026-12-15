@@ -8,114 +8,81 @@ export const A320Lights: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="18"
-        y="45"
-        width="124"
-        height="70"
-        rx="4"
-        strokeWidth="1.8"
-        fill="currentColor"
-        fillOpacity="0.035"
-      />
-      <circle cx="24" cy="51" r="2" strokeWidth="0.8" />
-      <path d="M23 52l2-2" strokeWidth="0.7" />
-      <circle cx="24" cy="109" r="2" strokeWidth="0.8" />
-      <path d="M23 110l2-2" strokeWidth="0.7" />
-      <circle cx="136" cy="51" r="2" strokeWidth="0.8" />
-      <path d="M135 52l2-2" strokeWidth="0.7" />
-      <circle cx="136" cy="109" r="2" strokeWidth="0.8" />
-      <path d="M135 110l2-2" strokeWidth="0.7" />
-      <text
-        x="80"
-        y="58"
-        textAnchor="middle"
+      <rect x="18" y="45" width="124" height="70" rx="4" />
+      {[24, 136].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="51" r="1.65" />
+            <circle cx={x} cy="109" r="1.65" />
+          </g>
+        );
+      })}
+      <g
         fill="currentColor"
         stroke="none"
+        textAnchor="middle"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="8"
+        fontSize="9"
       >
-        EXT LT
-      </text>
-      <text
-        x="80"
-        y="71"
-        textAnchor="middle"
+        <text x="80" y="57">
+          EXT LT
+        </text>
+        <text x="80" y="71">
+          LAND
+        </text>
+      </g>
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="8"
-      >
-        LAND
-      </text>
-      <text
-        x="52"
-        y="83"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
         fontFamily="Arial, Helvetica, sans-serif"
         fontWeight="bold"
-        fontSize="6"
+        fontSize="7.5"
       >
-        L
-      </text>
-      <circle cx="52" cy="98" r="7" strokeWidth="1.3" />
+        <text x="45" y="73">
+          L
+        </text>
+        <text x="115" y="73">
+          R
+        </text>
+        <text x="80" y="83">
+          ON
+        </text>
+        <text x="80" y="94">
+          OFF
+        </text>
+        <text x="80" y="105">
+          RETRACT
+        </text>
+      </g>
+      <path d="M32 54h23m50 0h23M39 64H64m32 0h25" strokeWidth="1.45" />
       <path
-        d="M49 98l1-15q2-4 5 0l1 15q-3 4-7 0Z"
-        strokeWidth="1.5"
-        fill="currentColor"
-        fillOpacity="0.12"
+        d="M57 82h3m-3 11h3m-3 11h3m40-22h3m-3 11h3m-3 11h3"
+        strokeWidth="1.45"
       />
-      <text
-        x="108"
-        y="83"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="6"
-      >
-        R
-      </text>
-      <circle cx="108" cy="98" r="7" strokeWidth="1.3" />
-      <path
-        d="M105 98l1-15q2-4 5 0l1 15q-3 4-7 0Z"
-        strokeWidth="1.5"
-        fill="currentColor"
-        fillOpacity="0.12"
-      />
-      <text
-        x="80"
-        y="95"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.5"
-      >
-        OFF
-      </text>
-      <text
-        x="80"
-        y="106"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontWeight="bold"
-        fontSize="5.5"
-      >
-        RETRACT
-      </text>
+      {[45, 115].map((x) => {
+        return (
+          <g key={x} transform={`translate(${x} 95)`}>
+            <path d="M-6-7a9 9 0 1 0 12 0" strokeWidth="1.6" />
+            <path d="M-5-12h10l1 12q-6 6-12 0Z" strokeWidth="1.85" />
+            <rect
+              x="-6"
+              y="-16"
+              width="12"
+              height="6"
+              rx="2"
+              strokeWidth="1.7"
+            />
+            <path d="M-1 0h2" strokeWidth="1.45" />
+          </g>
+        );
+      })}
     </svg>
   );
 };

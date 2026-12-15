@@ -44,7 +44,7 @@ export const BaseCardForContentNavigationStory: Story = () => (
 
 BaseCardForContentNavigationStory.title = "Card for content navigation";
 BaseCardForContentNavigationStory.about =
-  "A content link with an icon, id, title and label.";
+  "A content link with an icon, id, wrapping title and question count.";
 BaseCardForContentNavigationStory.group = "Base";
 BaseCardForContentNavigationStory.snippet = `const CardForContentNavigationLink = createLink(CardForContentNavigation);
 

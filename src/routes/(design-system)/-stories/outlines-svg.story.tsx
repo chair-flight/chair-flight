@@ -7,9 +7,7 @@ import { GraphicAirplaneBoeing737Side } from "../../../libs/ui/components/outlin
 import { GraphicAirplaneBoeing737Top } from "../../../libs/ui/components/outlines/graphic-airplane-boeing-737-top";
 import { GraphicAirplaneCessna172Side } from "../../../libs/ui/components/outlines/graphic-airplane-cessna-172-side";
 import { GraphicAirplaneTecnamP2006tSide } from "../../../libs/ui/components/outlines/graphic-airplane-tecnam-p2006t-side";
-import { GraphicAtplFlightScene } from "../../../libs/ui/components/outlines/graphic-atpl-flight-scene";
 import { GraphicLostFlightChart } from "../../../libs/ui/components/outlines/graphic-lost-flight-chart";
-import { GraphicPplFlightScene } from "../../../libs/ui/components/outlines/graphic-ppl-flight-scene";
 import { GraphicPropeller } from "../../../libs/ui/components/outlines/graphic-propeller";
 import { GraphicTurbofan } from "../../../libs/ui/components/outlines/graphic-turbofan";
 import { GraphicWing } from "../../../libs/ui/components/outlines/graphic-wing";
@@ -75,17 +73,11 @@ export const OutlinesSvgStory: Story = () => (
         <StoryBlock title="Propeller">
           <GraphicPropeller className="w-full text-accent" />
         </StoryBlock>
-        <StoryBlock title="Wing">
+        <StoryBlock title="Swept wing · top view">
           <GraphicWing className="w-full text-accent" />
         </StoryBlock>
         <StoryBlock title="Yoke">
           <GraphicYoke className="w-full text-accent" />
-        </StoryBlock>
-        <StoryBlock title="ATPL flight scene">
-          <GraphicAtplFlightScene className="mx-auto block h-96 text-accent" />
-        </StoryBlock>
-        <StoryBlock title="PPL flight scene">
-          <GraphicPplFlightScene className="mx-auto block h-96 text-accent" />
         </StoryBlock>
         <StoryBlock title="Lost flight chart">
           <GraphicLostFlightChart className="w-full text-accent" />
@@ -116,3 +108,14 @@ OutlinesSvgStory.title = "SVG Outlines";
 OutlinesSvgStory.about =
   "Line drawings of aircraft and parts, and subject and chapter icons.";
 OutlinesSvgStory.group = "SVG";
+OutlinesSvgStory.snippet = `<GraphicAirplaneAirbus320Side className="w-full text-accent" />
+<GraphicAirplaneBoeing737Side className="w-full text-accent" />
+<GraphicAirplaneAirbus320Top className="w-full text-accent" />
+<GraphicAirplaneBoeing737Top className="w-full text-accent" />
+<GraphicAirplaneCessna172Side className="w-full text-accent" />
+<GraphicAirplaneTecnamP2006tSide className="w-full text-accent" />
+<GraphicWing className="w-full text-accent" />
+<PplNavigation className="size-20 text-accent" />
+<AtplInstruments className="size-20 text-accent" />
+<B737FlightControls className="size-20 text-accent" />
+<A320FlightControls className="size-20 text-accent" />`;

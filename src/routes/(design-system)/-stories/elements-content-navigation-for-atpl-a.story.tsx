@@ -1,10 +1,9 @@
 import { ContentNavigationForAtplA } from "../../../libs/ui/components/elements/content-navigation-for-atpl-a";
 import { STORY_LINK, StoryBlock } from "../-components/story-block";
-import type { AtplAContentNavigationSubjectId } from "../../../libs/ui/components/elements/content-navigation-for-atpl-a";
-import type { ContentNavigationChapter } from "../../../libs/ui/components/elements/content-navigation-map";
+import type { ComponentProps } from "react";
 import type { Story } from "../../../libs/ui/types/story";
 
-const chapters: ContentNavigationChapter<AtplAContentNavigationSubjectId>[] = [
+const chapters: ComponentProps<typeof ContentNavigationForAtplA>["chapters"] = [
   { id: "010", label: "Air Law", numberOfQuestions: 37, to: STORY_LINK },
   {
     id: "021",
@@ -61,18 +60,18 @@ const chapters: ContentNavigationChapter<AtplAContentNavigationSubjectId>[] = [
 ];
 
 export const ElementsContentNavigationForAtplAStory: Story = () => (
-  <StoryBlock title="Map">
+  <StoryBlock title="Jet departure">
     <ContentNavigationForAtplA chapters={chapters} />
   </StoryBlock>
 );
 
 ElementsContentNavigationForAtplAStory.title = "Content navigation for ATPL(A)";
 ElementsContentNavigationForAtplAStory.about =
-  "The 13 ATPL(A) subjects around the flight scene. Hover a subject to see its line and feature. Shown from xl up; narrower screens get a plain list.";
+  "Hover or focus Meteorology to see the storm light up the airfield, or Principles of Flight to follow the airflow over the wing. All 13 subjects have an illustration on extra-large screens.";
 ElementsContentNavigationForAtplAStory.group = "Elements";
 ElementsContentNavigationForAtplAStory.snippet = `<ContentNavigationForAtplA
   chapters={[
-    { id: "010", label: "Air law", numberOfQuestions: 28, to: STORY_LINK },
+    { id: "050", label: "Meteorology", numberOfQuestions: 114, to: STORY_LINK },
   ]}
   className="max-w-6xl"
 />`;

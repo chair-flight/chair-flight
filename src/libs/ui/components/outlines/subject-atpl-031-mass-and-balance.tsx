@@ -8,36 +8,36 @@ export const AtplMassAndBalance: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
+      <path d="M18 75q1-6 15-9l10-6h60l18-2 11-23h8l-1 27 7 4v5l-20 1q-14 12-44 12H86.5M73 84H43q-21 0-25-9" />
       <path
-        d="M18 74c3-5 10-8 18-9l9-5h58l19-2 10-23h8l-1 29 7 4v3l-18 1-12 7c-10 4-22 6-38 6H42c-12 0-24-4-24-11Z"
-        strokeWidth="1.79"
+        d="M33 66l6 5h10l-4-11M69 76h27L84 86H74ZM108 70l21-4h14M139 58h-6l1-17M47 84v6m34-4v4"
+        strokeWidth="1.65"
       />
-      <path d="M32 66l7 6h9l-3-10m50 9 26-4" strokeWidth="0.95" />
-      <path d="M68 75h27l-10 12H74Z" strokeWidth="1.14" />
-      <circle cx="80" cy="93" r="3" strokeWidth="1.25" />
+      {[57, 67, 77, 87, 97].map((x) => {
+        return (
+          <rect
+            key={x}
+            x={x}
+            y="66"
+            width="4.5"
+            height="4"
+            rx="1.5"
+            strokeWidth="1.45"
+          />
+        );
+      })}
+      <circle cx="47" cy="93" r="3" />
+      <circle cx="81" cy="94" r="4" />
+      <path d="M36 91v17l-4-5m4 5 4-5M123 82v26l-4-5m4 5 4-5M81 102v9l-4-5m4 5 4-5" />
       <path
-        d="M43 88v20m-4-5 4 5 4-5m70-15v20m-4-5 4 5 4-5"
-        strokeWidth="1.25"
+        d="M37 121h38m-33-4-5 4 5 4m28-8 5 4-5 4M87 121h36m-31-4-5 4 5 4m26-8 5 4-5 4"
+        strokeWidth="1.6"
       />
-      <path
-        d="M43 123h34m-30-3-4 3 4 3m26-6 4 3-4 3m10-3h34m-30-3-4 3 4 3m26-6 4 3-4 3"
-        strokeWidth="0.98"
-      />
-      <path
-        d="M67 103a14 14 0 0 0 9 11m-4-1 4 1-1-4m18-7a14 14 0 0 1-9 11m4-1-4 1 1-4"
-        strokeWidth="0.98"
-      />
-      <rect x="53" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
-      <rect x="63" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
-      <rect x="73" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
-      <rect x="83" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
-      <rect x="93" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
-      <rect x="103" y="66" width="4" height="2.7" rx=".7" strokeWidth="0.76" />
     </svg>
   );
 };

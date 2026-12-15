@@ -8,166 +8,67 @@ export const B737Communications: FC<SVGProps<SVGSVGElement>> = (props) => {
       viewBox="0 0 160 160"
       fill="none"
       stroke="currentColor"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
     >
-      <rect
-        x="17"
-        y="44"
-        width="126"
-        height="72"
-        rx="3"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.04"
-      />
-      <rect
-        x="23"
-        y="59"
-        width="45"
-        height="15"
-        rx="2"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="92"
-        y="59"
-        width="45"
-        height="15"
-        rx="2"
-        strokeWidth="1.3"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <text
-        x="45"
-        y="55"
-        textAnchor="middle"
+      <rect x="17" y="44" width="126" height="72" rx="3" />
+      {[23, 137].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.25">
+            <circle cx={x} cy="50" r="1.65" />
+            <circle cx={x} cy="110" r="1.65" />
+          </g>
+        );
+      })}
+
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="6"
-      >
-        ACTIVE
-      </text>
-      <text
-        x="114"
-        y="55"
         textAnchor="middle"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="8"
+      >
+        <text x="49" y="55">
+          ACTIVE
+        </text>
+        <text x="111" y="55">
+          STANDBY
+        </text>
+      </g>
+      <rect x="24" y="59" width="49" height="17" rx="2" strokeWidth="1.8" />
+      <rect x="87" y="59" width="49" height="17" rx="2" strokeWidth="1.8" />
+      <g
         fill="currentColor"
         stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="6"
-      >
-        STANDBY
-      </text>
-      <text
-        x="45"
-        y="70"
         textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="10"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontWeight="bold"
+        fontSize="11"
       >
-        120.000
-      </text>
-      <text
-        x="114"
-        y="70"
-        textAnchor="middle"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="Arial, sans-serif"
-        fontWeight="700"
-        fontSize="10"
-      >
-        121.150
-      </text>
-      <path
-        d="m73 65 4-3v2h9v3h-9v2Z"
-        strokeWidth="0.8"
-        fill="currentColor"
-        fillOpacity="0.45"
-      />
-      <rect x="29" y="82" width="70" height="26" rx="2" strokeWidth="1.3" />
-      <rect
-        x="34"
-        y="85"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="34"
-        y="97"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="55"
-        y="85"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="55"
-        y="97"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="76"
-        y="85"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <rect
-        x="76"
-        y="97"
-        width="14"
-        height="7"
-        rx="1"
-        strokeWidth="0.9"
-        fill="currentColor"
-        fillOpacity="0.1"
-      />
-      <circle cx="120" cy="94" r="12" strokeWidth="1" />
-      <circle
-        cx="120"
-        cy="94"
-        r="9"
-        strokeWidth="1.4"
-        fill="currentColor"
-        fillOpacity="0.09"
-      />
-      <path d="M115.5 98.95l9 -9.9" strokeWidth="2" />
-      <path d="M23 51h3m108 58h4" strokeWidth="1" />
+        <text x="48.5" y="71.5">
+          120.000
+        </text>
+        <text x="111.5" y="71.5">
+          121.150
+        </text>
+      </g>
+      <path d="M76 65h8l-3-3m3 8h-8l3 3" strokeWidth="1.6" />
+      <rect x="29" y="81" width="69" height="30" rx="2" strokeWidth="1.55" />
+      {[42.5, 63.5, 84.5].map((x) => {
+        return (
+          <g key={x} strokeWidth="1.5">
+            <rect x={x - 8.5} y="85" width="17" height="9" rx="1" />
+            <rect x={x - 8.5} y="98" width="17" height="9" rx="1" />
+          </g>
+        );
+      })}
+      <path d="M38.5 88h8" />
+      <circle cx="118" cy="95" r="13.5" strokeWidth="1.8" />
+      <circle cx="118" cy="95" r="9.5" strokeWidth="1.6" />
+      <path d="m113 100 10-10" />
     </svg>
   );
 };
