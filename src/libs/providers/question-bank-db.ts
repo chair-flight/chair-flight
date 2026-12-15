@@ -1,3 +1,4 @@
+import { createTestQuestion } from "../core/tests/create-test-question.ts";
 import type {
   QuestionBankFile,
   QuestionBankIndex,
@@ -36,6 +37,51 @@ class QuestionBankProvider {
     );
     this.questionBanks.set(questionBank, loaded);
     return loaded;
+  }
+
+  public async getBlogQuestion(questionBank: QuestionBankName, id: string) {
+    const index = await this.get(questionBank);
+    const question = index.questionsMap.get(id);
+    if (!question) {
+      throw new Error(`Unknown blog question: ${questionBank}/${id}`);
+    }
+
+    const subject = index.subjectsMap.get(question.subjectId);
+    const annexes = index.annexes.filter((a) =>
+      question.annexIds.includes(a.id),
+    );
+    const variants = question.variants.map((_, position) => {
+      const {
+        question: stem,
+        options,
+        correctOptionId,
+        explanation,
+      } = createTestQuestion({
+        question,
+        annexes,
+        forcedVariant: position + 1,
+        seed: `${id}-${position}`,
+      });
+      return { question: stem, options, correctOptionId, explanation };
+    });
+    const learningObjectives = question.learningObjectiveIds.map((id) => {
+      const objective = index.learningObjectivesMap.get(id);
+      return {
+        id,
+        text: objective?.text,
+        items: objective?.items,
+        source: objective?.source,
+      };
+    });
+
+    return {
+      id,
+      bank: index.shortTitle,
+      subject: subject?.longName,
+      variants,
+      annexes,
+      learningObjectives,
+    };
   }
 }
 
