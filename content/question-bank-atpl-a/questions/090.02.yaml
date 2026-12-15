@@ -3455,7 +3455,8 @@
 - id: QCCSF
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QNRKW
   externalQuestionIds:
     - ATPLQ-902928
     - AVEXAM-9957
@@ -3478,86 +3479,93 @@
             - text: FASTAIR 345 TAXI TO THE HOLDING POINT VIA BRAVO.
             - text: FASTAIR 345 TAXI HOLDING POINT RUNWAY 36L VIA TAXIWAY BRAVO.
             - text: TAXI RUNWAY 36L FASTAIR 345.
-- id: QNLDO
+- id: QNRKW
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QCCSF
+    - QNYEG
   externalQuestionIds:
+    - AIR-253691
+    - AIR-253864
+    - AIR-254033
+    - ATPLQ-902051
     - ATPLQ-902179
+    - ATPLQ-905115
+    - AVEXAM-37095
+    - AVEXAM-4860
     - AVEXAM-54079
+    - BGS-900235
+    - BGS-900415
     - BGS-920254
   annexes: []
   learningObjectiveIds:
     - 090.02.01.10.01
+    - 090.02.01.10.04
   templates:
     - type: simple
       question: |-
-        A pilot is planned to fly from Aberdeen Airport to London Heathrow. The pilot receives the following ATC clearance:   
-         'Globe Air 123 is cleared to London Heathrow flight plan route, FL210, squawk 4577'.
+        A flight crew is planning to fly from {{origin}} to {{destination}}. The pilots receive the following ATC departure clearance:
 
-        The correct response is:
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: “Cleared to London Heathrow flight plan route, FL210, squawk 4577, Globe Air 123”.
-          wrongAnswers:
-            - text: “Globe Air 123 is cleared to London Heathrow flight plan route, FL210, squawk 4577”.
-            - text: “Globe Air 123 is cleared flight plan route, FL210, squawk 4577”.
-            - text: “Cleared as filed, climb to FL210, squawk 4577', Globe Air 123”.
-- id: QNRKW
-  subjectId: "090"
-  chapterId: "090.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-905115
-    - AVEXAM-4860
-    - BGS-900415
-  annexes: []
-  learningObjectiveIds:
-    - 090.02.01.10.01
-  templates:
-    - type: simple
-      question: |-
-        The tower provides the following ATC clearance:
+        “Globe Air 321 is cleared to {{destination}}, {{route}}, cleared to {{level}}, squawk {{squawk}}”.
 
-        "JETAIR 136 CLEARED TO BURY, VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501"
+        The correct response is as follows:
+      explanation: |-
+        ### SERA.8015(e)(1) — Reading back a route clearance
 
-        What is the correct read back by the pilot?
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: CLEARED TO BURY, VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK5501 JETAIR 136.
-          wrongAnswers:
-            - text: VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501 JETAIR 136.
-            - text: CLEARED TO BURY, VIA ROUTE E40 FL280 BOLDEN 3DELTA STANDARD DEPARTURE JETAIR 136.
-            - text: CLEARED TO BURY, SQUAWK 5501 JETAIR 136.
-    - type: simple
-      question: |-
-        Tower has given you the following clearance: "JETAIR 136 CLEARED TO BURY, VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501".
+        > […] The following items shall always be read back:
+        >
+        > (i) **ATC route clearances**;
+        >
+        > […]
+        >
+        > (iii) […] **SSR codes**, newly assigned communication channels, **level instructions**, […]
 
-        What should you read back?
-      explanation: ""
+        Read back the clearance limit (**{{destination}}**), route ({{route}}), level (**{{level}}**) and squawk (**{{squawk}}**). Finish with **Globe Air 321**.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, SERA.8015(e) and SERA.14055(c)(2).
       presets:
-        - correctAnswers:
-            - text: CLEARED TO BURY, VIA E40 FL 280 BOLDEN 3 DELTA DEPARTURE, SQUAWK5501 JETAIR 136
+        - variables:
+            origin: Donlon
+            destination: Bury
+            route: via E40, BOLDEN 3 DELTA departure
+            level: FL280
+            squawk: "5501"
+          correctAnswers:
+            - text: CLEARED TO BURY, VIA E40, BOLDEN 3 DELTA DEPARTURE, FL280, SQUAWK 5501, GLOBE AIR 321.
           wrongAnswers:
-            - text: CLEARED TO BURY, VIA ROUTE E40 FL 280 BOLDEN 3DELTA STANDARD DEPARTURE JETAIR 136
-            - text: CLEARED TO BURY, SQUAWK 5501 JETAIR 136
-            - text: VIA E40 FL 280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501 JETAIR 136
-    - type: simple
-      question: 'The following clearance is given by the tower: "JETAIR 136 CLEARED TO BURY, VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501" Your read back will be:'
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: CLEARED TO BURY, VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501, JETAIR 136.
+            - text: CLEARED TO BURY, VIA E40, BOLDEN 3 DELTA DEPARTURE, FL280, SQUAWK 5510, GLOBE AIR 321.
+            - text: CLEARED TO BURY, VIA E40, BOLDEN 2 DELTA DEPARTURE, FL280, SQUAWK 5501, GLOBE AIR 321.
+            - text: CLEARED TO BURY, VIA E40, BOLDEN 2 DELTA DEPARTURE, FL280, SQUAWK 5510, GLOBE AIR 321.
+        - variables:
+            origin: Aberdeen
+            destination: London Heathrow
+            route: flight plan route
+            level: FL210
+            squawk: "4577"
+          correctAnswers:
+            - text: CLEARED TO LONDON HEATHROW, FLIGHT PLAN ROUTE, FL210, SQUAWK 4577, GLOBE AIR 321.
           wrongAnswers:
-            - text: VIA E40 FL280 BOLDEN 3 DELTA DEPARTURE, SQUAWK 5501 JETAIR 136.
-            - text: CLEARED TO BURY, SQUAWK 5501 JETAIR 136.
-            - text: CLEARED TO BURY, VIA ROUTE E40 FL280 BOLDEN 3DELTA STANDARD DEPARTURE JETAIR 136.
+            - text: CLEARED TO LONDON HEATHROW, FLIGHT PLAN ROUTE, FL210, SQUAWK 4757, GLOBE AIR 321.
+            - text: CLEARED TO LONDON HEATHROW, FLIGHT PLAN ROUTE, FL230, SQUAWK 4577, GLOBE AIR 321.
+            - text: CLEARED TO LONDON HEATHROW, FLIGHT PLAN ROUTE, FL230, SQUAWK 4757, GLOBE AIR 321.
+        - variables:
+            origin: Alicante
+            destination: Barcelona
+            route: flight plan route
+            level: FL280
+            squawk: "5233"
+          correctAnswers:
+            - text: CLEARED TO BARCELONA, FLIGHT PLAN ROUTE, FL280, SQUAWK 5233, GLOBE AIR 321.
+          wrongAnswers:
+            - text: CLEARED TO BARCELONA, FLIGHT PLAN ROUTE, FL280, SQUAWK 5323, GLOBE AIR 321.
+            - text: CLEARED TO BARCELONA, FLIGHT PLAN ROUTE, FL180, SQUAWK 5233, GLOBE AIR 321.
+            - text: CLEARED TO BARCELONA, FLIGHT PLAN ROUTE, FL180, SQUAWK 5323, GLOBE AIR 321.
 - id: QNYEG
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QNRKW
   externalQuestionIds:
     - ATPLQ-905323
     - AVEXAM-19921
@@ -3576,33 +3584,6 @@
             - text: Work in progress on the movement area.
             - text: TWY lights are unserviceable.
             - text: Radio checks.
-- id: QTNLQ
-  subjectId: "090"
-  chapterId: "090.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-902051
-    - AVEXAM-37095
-    - BGS-900235
-  annexes: []
-  learningObjectiveIds:
-    - 090.02.01.10.01
-    - 090.02.01.10.04
-  templates:
-    - type: simple
-      question: |-
-        A flight crew is planning to fly from Alicante Airport to Barcelona Airport.
-        The pilots receive the following ATC departure clearance: “Globe Air 321 is cleared to Barcelona, flight plan route, cleared to FL280, squawk 5233”.
-
-        The correct response is as follows:
-      explanation: ""
-      presets:
-        - correctAnswers:
-            - text: '"Cleared to Barcelona, flight plan route, FL280, squawk 5233, Globe Air 321".'
-          wrongAnswers:
-            - text: '"Cleared flight plan route to Barcelona, FL280, Globe Air 321".'
-            - text: '"Globe Air 321 is cleared to Barcelona as filed. Climb to and maintain FL280, squawk 5233".'
-            - text: '"Globe Air 321 is cleared flight plan route, cleared to FL280, squawk 5233".'
 - id: QCRVJ
   subjectId: "090"
   chapterId: "090.02"
