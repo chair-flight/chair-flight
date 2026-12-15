@@ -409,23 +409,18 @@
     - ATPLQ-812135
     - ATPLQ-813892
     - ATPLQ-814676
-    - ATPLQ-815194
     - ATPLQ-815648
     - ATPLQ-816601
     - ATPLQ-817118
     - ATPLQ-817451
     - AVEXAM-13707
-    - AVEXAM-15706
     - AVEXAM-22545
-    - AVEXAM-29482
-    - AVEXAM-33798
     - AVEXAM-35371
     - AVEXAM-43070
     - AVEXAM-47066
     - AVEXAM-48977
     - AVEXAM-5127
     - AVEXAM-54992
-    - AVEXAM-60116
     - AVEXAM-7316
     - AVEXAM-79673
     - AVEXAM-89132
@@ -433,16 +428,9 @@
     - AVEXAM-94873
     - AVEXAM-99274
     - BGS-210527
-    - BGS-811010
-    - BGS-811011
-    - BGS-811012
-    - BGS-811013
     - BGS-811014
     - BGS-811015
     - BGS-811022
-    - BGS-811027
-    - BGS-811028
-    - BGS-811029
     - BGS-811030
     - BGS-811031
     - BGS-811034
@@ -699,11 +687,9 @@
   externalQuestionIds:
     - ATPLQ-813330
     - AVEXAM-44410
-    - AVEXAM-45269
     - AVEXAM-46249
     - AVEXAM-96629
     - BGS-811059
-    - BGS-811060
     - BGS-811061
     - BGS-811062
   annexes: []
@@ -720,36 +706,187 @@
             - text: An unfeathered propeller causes less drag than a feathered propeller.
             - text: The blade angle of a feathered propeller is approximately 0 degrees.
             - text: A windmilling propeller causes less drag than a feathered propeller.
+- id: QLARF
+  subjectId: "081"
+  chapterId: "081.07"
+  relatedQuestionIds:
+    - QMGLW
+    - QEHBT
+  externalQuestionIds:
+    - AIR-277496
+    - AIR-277498
+    - AIR-277508
+    - ATPLQ-816517
+    - AVEXAM-15706
+    - AVEXAM-33798
+    - BGS-811010
+    - BGS-811013
+    - BGS-811027
+    - BGS-811029
+  annexes:
+    - id: AOEHY
+      annexId: diagram-propeller-glide
+  learningObjectiveIds:
+    - 081.07.01.04.05
+    - 081.07.01.04.06
+    - 081.07.02.01.01
+  templates:
+    - type: simple
+      question: "If the propeller pitch of a windmilling propeller is {{change}} during a glide at constant IAS, the {{quantity}} will:"
+      explanation: |-
+        A windmilling propeller takes energy from the airflow to turn the engine. **Finer pitch** lets it turn faster, increasing drag. **Coarser pitch** slows it down, reducing drag.
+
+        ![Height lost in the same time at the same airspeed. Glide angles exaggerated.](annex:AOEHY:md:centered:expandable)
+
+        With {{pitch}} pitch there is **{{drag}} drag**, so the aeroplane’s lift-to-drag ratio {{ratio}}. At the same airspeed a {{path}} glide means a **{{sink}} rate of descent**.
+      presets:
+        - variables:
+            change: decreased
+            quantity: propeller drag in the direction of flight
+            pitch: finer
+            drag: more
+            ratio: falls
+            path: steeper
+            sink: higher
+          correctAnswers:
+            - text: increase and the rate of descent will increase.
+          wrongAnswers:
+            - text: decrease and the rate of descent will decrease.
+            - text: decrease and the rate of descent will increase.
+            - text: increase and the rate of descent will decrease.
+        - variables:
+            change: increased
+            quantity: propeller drag in the direction of flight
+            pitch: coarser
+            drag: less
+            ratio: rises
+            path: shallower
+            sink: lower
+          correctAnswers:
+            - text: decrease and the rate of descent will decrease.
+          wrongAnswers:
+            - text: increase and the rate of descent will increase.
+            - text: decrease and the rate of descent will increase.
+            - text: increase and the rate of descent will decrease.
+        - variables:
+            change: decreased
+            quantity: aeroplane’s lift-to-drag ratio
+            pitch: finer
+            drag: more
+            ratio: falls
+            path: steeper
+            sink: higher
+          correctAnswers:
+            - text: decrease and the rate of descent will increase.
+          wrongAnswers:
+            - text: increase and the rate of descent will increase.
+            - text: decrease and the rate of descent will decrease.
+            - text: increase and the rate of descent will decrease.
+        - variables:
+            change: increased
+            quantity: aeroplane’s lift-to-drag ratio
+            pitch: coarser
+            drag: less
+            ratio: rises
+            path: shallower
+            sink: lower
+          correctAnswers:
+            - text: increase and the rate of descent will decrease.
+          wrongAnswers:
+            - text: decrease and the rate of descent will increase.
+            - text: increase and the rate of descent will increase.
+            - text: decrease and the rate of descent will decrease.
 - id: QMGLW
   subjectId: "081"
   chapterId: "081.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QLARF
+    - QEHBT
   externalQuestionIds:
+    - AIR-277497
+    - AIR-277507
+    - ATPLGS-125646
+    - ATPLGS-126177
     - ATPLQ-811649
-  annexes: []
+    - ATPLQ-815194
+    - ATPLQ-818892
+    - ATPLQ-819973
+    - AVEXAM-29482
+    - AVEXAM-54910
+    - AVEXAM-60116
+    - BGS-811011
+    - BGS-811012
+    - BGS-811028
+  annexes:
+    - id: APBYM
+      annexId: diagram-propeller-glide
   learningObjectiveIds:
     - 081.07.01.04.06
   templates:
     - type: simple
-      question: "If the RPM lever of a constant speed propeller is moved forward during a glide with idle power and whilst maintaining constant airspeed, the propeller pitch will:"
-      explanation: ""
+      question: "During a glide with idle power and constant IAS, if the RPM lever of a constant-speed propeller is {{movement}} from its normal cruise position, the propeller pitch will:"
+      explanation: |-
+        {{sequence}}
+
+        ![Glide angles at constant speed](annex:APBYM:md:centered:expandable)
+
+        {{action}} selects a **{{rpm}} RPM**. This is accomplished by {{change}} the blade angle, giving a **{{pitch}} pitch**.
+
+        At idle, the engine is not producing any significant amount of power, so you can think of the propeller as a drag device. The passing air is working to spin the propeller, not the other way around. Therefore, the {{speed}} your propeller is turning, the {{drag}} drag it is producing.
+
+        Finally, the {{drag}} drag you have, the {{sink}} your rate of descent will be.
       presets:
-        - correctAnswers:
+        - variables:
+            movement: pushed full forward
+            action: Pushing the lever forward
+            rpm: higher
+            change: decreasing
+            pitch: finer
+            drag: more
+            speed: faster
+            sink: higher
+            sequence: Finer pitch → Higher RPM → More drag → Higher rate of descent
+          correctAnswers:
             - text: decrease and the rate of descent will increase.
           wrongAnswers:
-            - text: increase and the rate of descent will increase.
             - text: decrease and the rate of descent will decrease.
+            - text: increase and the rate of descent will increase.
             - text: increase and the rate of descent will decrease.
+        - variables:
+            movement: pulled back
+            action: Pulling the lever back
+            rpm: lower
+            change: increasing
+            pitch: coarser
+            drag: less
+            speed: slower
+            sink: lower
+            sequence: Coarser pitch → Lower RPM → Less drag → Lower rate of descent
+          correctAnswers:
+            - text: increase and the rate of descent will decrease.
+          wrongAnswers:
+            - text: decrease and the rate of descent will decrease.
+            - text: increase and the rate of descent will increase.
+            - text: decrease and the rate of descent will increase.
     - type: simple
-      question: "During a glide with idle power and constant IAS, if the RPM lever of a constant speed propeller is pushed full forward from its normal cruise position, the propeller pitch will:"
-      explanation: ""
+      question: While flying an aircraft fitted with a constant-speed propeller, during a glide with idle power and whilst maintaining constant airspeed, pushing the propeller lever forward will...
+      explanation: |-
+        Finer pitch → Higher RPM → More drag → Higher rate of descent
+
+        ![Glide angles at constant speed](annex:APBYM:md:centered:expandable)
+
+        Pushing the lever forward selects a **higher RPM**. This is accomplished by decreasing the blade angle, giving a **finer pitch**.
+
+        At idle, the engine is not producing any significant amount of power, so you can think of the propeller as a drag device. The passing air is working to spin the propeller, not the other way around. Therefore, the faster your propeller is turning, the more drag it is producing.
+
+        Finally, the more drag you have, the higher your rate of descent will be.
       presets:
         - correctAnswers:
-            - text: decrease and the rate of descent will increase.
+            - text: decrease pitch angle and increase RPM.
           wrongAnswers:
-            - text: decrease and the rate of descent will decrease.
-            - text: increase and the rate of descent will increase.
-            - text: increase and the rate of descent will decrease.
+            - text: decrease pitch angle and decrease RPM.
+            - text: increase pitch angle and decrease RPM.
+            - text: increase pitch angle and increase RPM.
 - id: QLGMX
   subjectId: "081"
   chapterId: "081.07"
@@ -919,6 +1056,88 @@
             - text: increased weight due to the ice is likely to change the CG and cause control problems.
             - text: the extra stress on the engines could cause an engine failure.
             - text: ice forming close to the propeller tips reduces efficiency and so unbalances the thrust of the blades.
+- id: QEHBT
+  subjectId: "081"
+  chapterId: "081.07"
+  relatedQuestionIds:
+    - QLARF
+    - QMGLW
+  externalQuestionIds:
+    - AIR-252058
+    - AIR-277522
+    - ATPLGS-628110
+    - ATPLQ-811574
+    - ATPLQ-813548
+    - ATPLQ-817283
+    - ATPLQ-819863
+    - AVEXAM-45269
+    - AVEXAM-57331
+    - BGS-811056
+    - BGS-811057
+    - BGS-811060
+  annexes:
+    - id: AOMPI
+      annexId: diagram-propeller-glide
+      annotations:
+        - { type: svg, class: [pitch, turning], opacity: 0 }
+        - { type: svg, class: [failure, stopped], opacity: 1 }
+  learningObjectiveIds:
+    - 081.07.02.01.01
+    - 081.07.02.02.01
+  templates:
+    - type: simple
+      question: "A windmilling propeller:"
+      explanation: |-
+        After an engine failure the airflow can keep the propeller turning. This **windmilling** takes energy from the aeroplane and creates drag.
+
+        **Feathering** turns the blades nearly edge-on to the airflow. The propeller stops turning and its drag falls sharply.
+
+        ![Height lost in the same time at the same airspeed. Glide angles exaggerated.](annex:AOMPI:md:centered:expandable)
+
+        Less drag means a shallower glide. On a twin it also reduces the yaw towards the failed engine because there is less drag pulling that wing back.
+      presets:
+        - correctAnswers:
+            - text: produces drag instead of thrust.
+            - text: degrades the glide performance of an aeroplane.
+          wrongAnswers:
+            - text: has a greater blade angle than a feathered propeller.
+            - text: produces neither thrust nor drag.
+            - text: improves the glide performance of an aeroplane.
+            - text: produces more thrust than drag.
+    - type: simple
+      question: An engine failure can result in a windmilling (1) propeller and a feathered (2) propeller. Which statement about propeller drag is correct?
+      explanation: |-
+        After an engine failure the airflow can keep the propeller turning. This **windmilling** takes energy from the aeroplane and creates drag.
+
+        **Feathering** turns the blades nearly edge-on to the airflow. The propeller stops turning and its drag falls sharply.
+
+        ![Height lost in the same time at the same airspeed. Glide angles exaggerated.](annex:AOMPI:md:centered:expandable)
+
+        Less drag means a shallower glide. On a twin it also reduces the yaw towards the failed engine because there is less drag pulling that wing back.
+      presets:
+        - correctAnswers:
+            - text: (1) is larger than (2).
+          wrongAnswers:
+            - text: (2) is larger than (1).
+            - text: (1) is equal to (2).
+            - text: It is impossible to say which is larger.
+    - type: simple
+      question: Which statement is correct regarding a windmilling propeller on a multi-engine aeroplane?
+      explanation: |-
+        After an engine failure the airflow can keep the propeller turning. This **windmilling** takes energy from the aeroplane and creates drag.
+
+        **Feathering** turns the blades nearly edge-on to the airflow. The propeller stops turning and its drag falls sharply.
+
+        ![Height lost in the same time at the same airspeed. Glide angles exaggerated.](annex:AOMPI:md:centered:expandable)
+
+        Less drag means a shallower glide. On a twin it also reduces the yaw towards the failed engine because there is less drag pulling that wing back.
+      presets:
+        - correctAnswers:
+            - text: The windmilling drag is much higher than for a feathered propeller.
+          wrongAnswers:
+            - text: A windmilling propeller hardly affects low-speed controllability.
+            - text: The windmilling drag is only significant at negative blade angles.
+            - text: The drag of a windmilling and a feathered propeller is almost the same.
 - id: QEHON
   subjectId: "081"
   chapterId: "081.07"
@@ -1620,7 +1839,6 @@
     - BGS-811053
     - BGS-811054
     - BGS-811055
-    - BGS-811056
     - BGS-811068
     - BGS-811069
     - BGS-811070
