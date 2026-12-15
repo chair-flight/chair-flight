@@ -2820,7 +2820,8 @@
 - id: QFDMG
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QROVI
   externalQuestionIds:
     - ATPLQ-919968
     - AVEXAM-101
@@ -2846,7 +2847,8 @@
 - id: QGUTW
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QROVI
   externalQuestionIds:
     - ATPLQ-919967
     - AVEXAM-42227
@@ -2892,10 +2894,17 @@
 - id: QROVI
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFDMG
+    - QGUTW
   externalQuestionIds:
+    - AIR-253727
+    - AIR-254373
+    - ATPLGS-627444
+    - ATPLQ-908917
     - ATPLQ-922257
     - AVEXAM-47354
+    - AVEXAM-81673
   annexes: []
   learningObjectiveIds:
     - 090.02.01.08.01
@@ -2904,8 +2913,24 @@
       question: |-
         Which of the following instructions would you expect to hear if Mudpark Approach wants you to change frequency to Mudpark radar, establish communications and continue under its control?
 
-        GOLF ALFA BRAVO BRAVO GOLF.
-      explanation: ""
+        GOLF ALFA BRAVO BRAVO GOLF...
+      explanation: |-
+        ### SERA.14045(b), Table S14-4 — Transmitting technique
+
+        > CONTACT — ‘**Establish communications with**…’
+        >
+        > MONITOR — ‘**Listen out on** (frequency).’
+
+        Both instructions tell you to tune the new frequency. The difference is who speaks first.
+
+        | Instruction | What you do |
+        | --- | --- |
+        | CONTACT | Call the new unit. |
+        | MONITOR | Listen and wait for the unit to call you. |
+
+        Approach wants you to establish communication with Radar, so you make the first call.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012
       presets:
         - correctAnswers:
             - text: CONTACT MUDPARK RADAR ON 123.750.
@@ -2913,6 +2938,35 @@
             - text: MONITOR MUDPARK RADAR ON 123.750.
             - text: RECLEARED MUDPARK RADAR ON 123.750.
             - text: REPORT MUDPARK RADAR ON 123.750.
+    - type: simple
+      question: |-
+        You are taxiing to the holding point and already listening to Tower on 118.700 on your second radio. Ground wants you to obtain departure instructions directly from Tower without waiting for Tower to call you.
+
+        Which instruction would you expect from Ground?
+      explanation: |-
+        ### SERA.14045(b), Table S14-4 — Transmitting technique
+
+        > CONTACT — ‘**Establish communications with**…’
+        >
+        > MONITOR — ‘**Listen out on** (frequency).’
+
+        Both instructions tell you to tune the new frequency. The difference is who speaks first.
+
+        | Instruction | What you do |
+        | --- | --- |
+        | CONTACT | Call the new unit. |
+        | MONITOR | Listen and wait for the unit to call you. |
+
+        You are already listening to Tower. Ground now wants you to **make the first call**, so the instruction is **CONTACT**.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012
+      presets:
+        - correctAnswers:
+            - text: CONTACT TOWER 118.700.
+          wrongAnswers:
+            - text: MONITOR TOWER 118.700.
+            - text: STAND BY FOR TOWER 118.700.
+            - text: REPORT TOWER 118.700.
 - id: QTHMN
   subjectId: "090"
   chapterId: "090.02"
