@@ -2510,47 +2510,6 @@
             - text: 2 and 3.
             - text: 1, 2 and 3.
             - text: 1 and 2.
-- id: QRUTT
-  subjectId: "010"
-  chapterId: "010.06"
-  relatedQuestionIds:
-    - QBWBU
-    - QCLXD
-    - QFDQJ
-  externalQuestionIds:
-    - ATPLQ-104737
-    - AVEXAM-55734
-    - BGS-100195
-  annexes: []
-  learningObjectiveIds:
-    - 010.06.05.01.08
-  templates:
-    - type: simple
-      question: Holding Procedures – Buffer Area – The buffer area beyond the boundary of the holding area extends to..
-      explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1
-
-        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
-      presets:
-        - correctAnswers:
-            - text: 5 NM.
-          wrongAnswers:
-            - text: 5 km.
-            - text: 3 km.
-            - text: 3 NM.
-    - type: simple
-      question: How far beyond the boundary of the holding area does the buffer area extend to?
-      explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1
-
-        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
-      presets:
-        - correctAnswers:
-            - text: 5 NM
-          wrongAnswers:
-            - text: 5 km
-            - text: 3 km
-            - text: 3 NM
 - id: QRPZO
   subjectId: "010"
   chapterId: "010.06"
@@ -2728,6 +2687,41 @@
             - text: adjust the holding pattern within its limits in order to leave the holding point within +/- 1 minute from the time specified.
             - text: perform the holding pattern as it is designed, and using the aircraft performance, leave the holding point when specified.
             - text: perform the holding pattern until the holding fix, then adjust the speed in order to comply with the time specified.
+- id: QRUTT
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QBWBU
+    - QCLXD
+    - QWQVC
+    - QFDQJ
+  externalQuestionIds:
+    - ATPLQ-104737
+    - AVEXAM-55734
+    - BGS-100195
+    - AIR-235572
+    - ATPLGS-118993
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.05.02.01
+  templates:
+    - type: simple
+      question: Holding Procedures – Buffer Area – The buffer area beyond the boundary of the holding area extends to…
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1 — Holding buffer area
+
+        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
+
+        Measure the 5 NM from the boundary of the holding area. The minimum obstacle clearance decreases from 300 m at that boundary to 60 m at the outer edge of the buffer.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.2.1 and 2.4.3
+      presets:
+        - correctAnswers:
+            - text: 5 NM.
+          wrongAnswers:
+            - text: 5 km.
+            - text: 3 km.
+            - text: 3 NM.
 - id: QBWBU
   subjectId: "010"
   chapterId: "010.06"
@@ -2770,18 +2764,27 @@
   relatedQuestionIds:
     - QBWBU
     - QCLXD
+    - QRUTT
   externalQuestionIds:
     - ATPLQ-108811
+    - AIR-236125
+    - ATPLGS-628700
   annexes: []
   learningObjectiveIds:
     - 010.06.05.02.02
   templates:
     - type: simple
-      question: In a mountainous area, the minimum holding level provides how much separation with the highest terrain in the holding area?
+      question: In mountainous terrain, what is the maximum total obstacle clearance specified for the holding area?
       explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.4
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3–2.4.4 — Obstacle clearance in the holding area
 
-        > Over high terrain or in mountainous areas, **additional obstacle clearance up to a total of 600 m (1 969 ft)** is provided to accommodate the possible effects of turbulence, down drafts and other meteorological phenomena on the performance of altimeters.
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft)** above obstacles in the holding area […]
+        >
+        > Over high terrain or in mountainous areas, additional obstacle clearance **up to a total of 600 m (1 969 ft)** is provided […]
+
+        Over non-mountainous terrain, the minimum clearance is about **1 000 ft**. In the mountains, turbulence and downdraughts can justify a larger margin. The **2 000 ft** figure is the rounded total, including the usual 1 000 ft.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3 and 2.4.4
       presets:
         - correctAnswers:
             - text: 2 000 ft
@@ -2789,6 +2792,25 @@
             - text: 1 000 ft
             - text: 500 ft
             - text: 2 500 ft
+    - type: simple
+      question: Over non-mountainous terrain, what minimum obstacle clearance does the minimum holding level provide within the holding area?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3–2.4.4 — Obstacle clearance in the holding area
+
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft)** above obstacles in the holding area […]
+        >
+        > Over high terrain or in mountainous areas, additional obstacle clearance **up to a total of 600 m (1 969 ft)** is provided […]
+
+        Over non-mountainous terrain, the minimum clearance is about **1 000 ft**. In the mountains, turbulence and downdraughts can justify a larger margin. The **2 000 ft** figure is the rounded total, including the usual 1 000 ft.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3 and 2.4.4
+      presets:
+        - correctAnswers:
+            - text: 1 000 ft
+          wrongAnswers:
+            - text: 2 000 ft
+            - text: 500 ft
+            - text: 1 500 ft
 - id: QTPUZ
   subjectId: "010"
   chapterId: "010.06"
