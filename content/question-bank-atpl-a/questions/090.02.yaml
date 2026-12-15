@@ -3223,7 +3223,9 @@
 - id: QOEBV
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QKYBG
+    - QSNYC
   externalQuestionIds:
     - ATPLQ-901338
     - ATPLQ-922746
@@ -3269,26 +3271,61 @@
 - id: QSNYC
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QKYBG
+    - QOEBV
   externalQuestionIds:
+    - AIR-253709
+    - AIR-253824
+    - AIR-254042
+    - AIR-254219
+    - AIR-254227
+    - AIR-254366
+    - AIR-254452
+    - AIR-277813
+    - AIR-277821
+    - AIR-277837
+    - AIR-277910
+    - AIR-280373
+    - ATPLGS-117390
+    - ATPLGS-117392
+    - ATPLGS-128749
+    - ATPLGS-128849
+    - ATPLGS-128850
+    - ATPLGS-128851
+    - ATPLGS-128972
+    - ATPLGS-128973
+    - ATPLGS-129081
+    - ATPLGS-129138
     - ATPLQ-901412
+    - ATPLQ-902601
+    - ATPLQ-902675
+    - ATPLQ-903993
     - ATPLQ-906891
     - ATPLQ-907175
     - ATPLQ-908136
     - ATPLQ-919723
     - ATPLQ-921099
+    - ATPLQ-922855
+    - ATPLQ-924631
     - ATPLQ-928341
     - AVEXAM-11892
     - AVEXAM-12758
     - AVEXAM-14911
     - AVEXAM-17540
     - AVEXAM-26345
+    - AVEXAM-6752
     - AVEXAM-76576
+    - AVEXAM-90306
     - AVEXAM-9034
     - AVEXAM-90535
     - AVEXAM-93029
     - AVEXAM-957
+    - BGS-900104
     - BGS-900127
+    - BGS-900148
+    - BGS-900245
+    - BGS-900355
     - BGS-910234
     - BGS-920167
     - BGS-920257
@@ -3298,105 +3335,357 @@
     - 090.02.01.09.02
   templates:
     - type: simple
-      question: What is the number of the readability “readable but with difficulty”?
-      explanation: ""
+      question: In radiotelephony communication, what is meant by the phrase “Readability 1”?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: "3"
+            - text: "Unreadable."
           wrongAnswers:
-            - text: "2"
-            - text: "5"
-            - text: "4"
+            - text: "Readable now and then."
+            - text: "Readable but with difficulty."
+            - text: "Readable."
+            - text: "Perfectly readable."
     - type: simple
-      question: What is readability 3 on the readability scale?
-      explanation: ""
+      question: In radiotelephony communication, what is meant by the phrase “Readability 2”?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: Readable but with difficulty
+            - text: "Readable now and then."
           wrongAnswers:
-            - text: Readable now and then
-            - text: Readable
-            - text: Perfectly Readable
+            - text: "Readable but with difficulty."
+            - text: "Readable."
+            - text: "Perfectly readable."
+            - text: "Unreadable."
     - type: simple
-      question: On the readability scale what does "Readability 5?" mean?
-      explanation: ""
+      question: In radiotelephony communication, what is meant by the phrase “Readability 3”?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: Perfectly readable.
+            - text: "Readable but with difficulty."
           wrongAnswers:
-            - text: Readable but with difficulty.
-            - text: Unreadable.
-            - text: Problem to understand.
+            - text: "Readable."
+            - text: "Perfectly readable."
+            - text: "Unreadable."
+            - text: "Readable now and then."
     - type: simple
-      question: In radiotelephony communication, on the readability scale what does "Readability 1?" mean?
-      explanation: ""
+      question: In radiotelephony communication, what is meant by the phrase “Readability 4”?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: Unreadable.
+            - text: "Readable."
           wrongAnswers:
-            - text: Perfectly readable.
-            - text: Readable.
-            - text: Readable but with difficulty.
+            - text: "Perfectly readable."
+            - text: "Unreadable."
+            - text: "Readable now and then."
+            - text: "Readable but with difficulty."
     - type: simple
-      question: In radiotelephony communication, what is meant by the phrase "Readability 2?"?
-      explanation: ""
+      question: In radiotelephony communication, what is meant by the phrase “Readability 5”?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: Readable now and then.
+            - text: "Perfectly readable."
           wrongAnswers:
-            - text: Readable but with difficulty.
-            - text: Unreadable.
-            - text: Readable.
+            - text: "Unreadable."
+            - text: "Readable now and then."
+            - text: "Readable but with difficulty."
+            - text: "Readable."
     - type: simple
-      question: What is the number of the readability “readable now and then”?
-      explanation: ""
+      question: What number represents “unreadable” on the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: "2"
-          wrongAnswers:
-            - text: "4"
-            - text: "3"
             - text: "1"
-- id: QAAES
-  subjectId: "090"
-  chapterId: "090.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-914983
-    - BGS-920233
-  annexes: []
-  learningObjectiveIds:
-    - 090.02.01.09.02
-  templates:
+          wrongAnswers:
+            - text: "2"
+            - text: "3"
+            - text: "4"
+            - text: "5"
     - type: simple
-      question: Aircraft D-CURE is doing a test transmission with Hamburg Ground on 121.8\. How would ATC inform the pilot that the test transmission is perfectly readable?
-      explanation: ""
+      question: What number represents “readable now and then” on the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: D-CURE Hamburg Ground read you 5.
+            - text: "2"
           wrongAnswers:
-            - text: D-CURE Hamburg Ground on 121.8 read you 5.
-            - text: Hamburg Ground D-CURE read you 5.
-            - text: Hamburg Ground on 121.8 D-CURE read you perfectly.
-- id: QBVCC
-  subjectId: "090"
-  chapterId: "090.02"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-902675
-    - AVEXAM-90306
-    - BGS-900148
-  annexes: []
-  learningObjectiveIds:
-    - 090.02.01.09.02
-  templates:
+            - text: "3"
+            - text: "4"
+            - text: "5"
+            - text: "1"
+    - type: simple
+      question: What number represents “readable but with difficulty” on the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "3"
+          wrongAnswers:
+            - text: "4"
+            - text: "5"
+            - text: "1"
+            - text: "2"
+    - type: simple
+      question: What number represents “readable” on the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "4"
+          wrongAnswers:
+            - text: "5"
+            - text: "1"
+            - text: "2"
+            - text: "3"
+    - type: simple
+      question: What number represents “perfectly readable” on the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "5"
+          wrongAnswers:
+            - text: "1"
+            - text: "2"
+            - text: "3"
+            - text: "4"
+    - type: simple
+      question: What is the range of the readability scale?
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "1 to 5"
+          wrongAnswers:
+            - text: "1 to 10"
+            - text: "0 to 5"
+            - text: "0 to 10"
+    - type: simple
+      question: You request a radio check and ATC reply that they read you now and then, which is ______ on the readability scale. Later, you change your headset and call ATC again. They now report that you are perfectly readable, which is ______ on the readability scale.
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "2 and 5"
+          wrongAnswers:
+            - text: "3 and 4"
+            - text: "5 and 2"
+            - text: "3 and 5"
+    - type: simple
+      question: You request a radio check and ATC report that your transmission is readable but with difficulty, which is ______ on the readability scale. You adjust your boom microphone and request another radio check. ATC now report that your transmission is readable, which is ______ on the readability scale.
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "3 and 4"
+          wrongAnswers:
+            - text: "2 and 4"
+            - text: "3 and 5"
+            - text: "4 and 3"
+    - type: simple
+      question: You request a radio check and ATC report that your transmission is perfectly readable, which is ______ on the readability scale. You switch to the second radio and request another radio check. ATC now report that your transmission is readable now and then, which is ______ on the readability scale.
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "5 and 2"
+          wrongAnswers:
+            - text: "4 and 2"
+            - text: "5 and 3"
+            - text: "2 and 5"
     - type: simple
       question: |-
         When on the apron at Bucharest Otopeni, you ask TWR for a radio check.
         Otopeni TWR replies: “Quickjet 123 Tower reading you five”
 
         According to the readability scale, your transmission is:
-      explanation: ""
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
             - text: Perfectly readable.
@@ -3404,32 +3693,151 @@
             - text: Readable now and then.
             - text: Readable but with difficulty.
             - text: Readable.
+    - type: simple
+      question: |-
+        When on the apron at Bucharest Otopeni, you ask TWR for a radio check.
+        Otopeni TWR replies: “Quickjet 123 Tower reading you three”
+
+        According to the readability scale, your transmission is:
+      explanation: |-
+        ### SERA.14070(c) — Readability scale
+
+        > When the tests are made, the following **readability scale** shall be used:
+
+        | Readability | Meaning |
+        | --- | --- |
+        | 1 | Unreadable |
+        | 2 | Readable now and then |
+        | 3 | Readable but with difficulty |
+        | 4 | Readable |
+        | 5 | Perfectly readable |
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: "Readable but with difficulty."
+          wrongAnswers:
+            - text: "Readable now and then."
+            - text: "Readable."
+            - text: "Unreadable."
 - id: QKYBG
   subjectId: "090"
   chapterId: "090.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QOEBV
+    - QSNYC
   externalQuestionIds:
+    - AIR-254095
+    - AIR-254328
+    - AIR-254423
+    - AIR-254460
+    - ATPLGS-128634
+    - ATPLGS-129092
     - ATPLQ-904328
     - ATPLQ-907544
+    - ATPLQ-914983
+    - AVEXAM-13227
     - AVEXAM-88736
     - BGS-900383
+    - BGS-910138
+    - BGS-920233
   annexes: []
   learningObjectiveIds:
+    - 090.02.01.09.01
     - 090.02.01.09.02
   templates:
     - type: simple
-      question: |-
-        An aircraft with a callsign RUSHAIR 142 is tuned on Bern ground frequency and receives the report "RUSHAIR 142, How do you read?".
+      question: Bern Ground requests a radio check from Rushair 142. If the transmission is perfectly readable, how should the pilot reply?
+      explanation: |-
+        ### SERA.14070(b)–(c) — Replying to a radio check
 
-        If the transmission is perfectly readable, the pilot will reply...
-      explanation: ""
+        > The reply to a test transmission shall be as follows:
+        >
+        > (1) the identification of the **station requesting the test**;
+        >
+        > (2) the identification of the **station replying**;
+        >
+        > (3) information regarding the **readability** of the station requesting the test transmission.
+
+        **Five** means perfectly readable. The frequency belongs in the request only.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
       presets:
         - correctAnswers:
-            - text: Bern Ground, Rushair 142, read you five.
+            - text: BERN GROUND, RUSHAIR 142, READ YOU FIVE
           wrongAnswers:
-            - text: Bern Ground, Rushair 142, read you one.
-            - text: Bern Ground, Rushair 142, read you clear.
-            - text: Bern Ground, Rushair 142, read you good.
+            - text: RUSHAIR 142, BERN GROUND, READ YOU FIVE
+            - text: BERN GROUND, RUSHAIR 142, READ YOU FOUR
+            - text: RUSHAIR 142, BERN GROUND, READ YOU FOUR
+    - type: simple
+      question: D-CURE requests a radio check from Hamburg Ground on 121.8. If the transmission is perfectly readable, how should the controller reply?
+      explanation: |-
+        ### SERA.14070(b)–(c) — Replying to a radio check
+
+        > The reply to a test transmission shall be as follows:
+        >
+        > (1) the identification of the **station requesting the test**;
+        >
+        > (2) the identification of the **station replying**;
+        >
+        > (3) information regarding the **readability** of the station requesting the test transmission.
+
+        **Five** means perfectly readable. The frequency belongs in the request only.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: D-CURE, HAMBURG GROUND, READ YOU FIVE
+          wrongAnswers:
+            - text: HAMBURG GROUND, D-CURE, READ YOU FIVE
+            - text: D-CURE, HAMBURG GROUND, READ YOU FOUR
+            - text: D-CURE, HAMBURG GROUND, ON 121.8, READ YOU FIVE
+    - type: simple
+      question: Rushair 142 requests a radio check from Bern Ground. If the transmission is perfectly readable, how should the controller reply?
+      explanation: |-
+        ### SERA.14070(b)–(c) — Replying to a radio check
+
+        > The reply to a test transmission shall be as follows:
+        >
+        > (1) the identification of the **station requesting the test**;
+        >
+        > (2) the identification of the **station replying**;
+        >
+        > (3) information regarding the **readability** of the station requesting the test transmission.
+
+        **Five** means perfectly readable. The frequency belongs in the request only.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: RUSHAIR 142, BERN GROUND, READ YOU FIVE
+          wrongAnswers:
+            - text: BERN GROUND, RUSHAIR 142, READ YOU FIVE
+            - text: RUSHAIR 142, BERN GROUND, READ YOU FOUR
+            - text: RUSHAIR 142, BERN GROUND, READ YOU ONE
+    - type: simple
+      question: Hamburg Ground requests a radio check from D-CURE on 121.8. If the transmission is perfectly readable, how should the pilot reply?
+      explanation: |-
+        ### SERA.14070(b)–(c) — Replying to a radio check
+
+        > The reply to a test transmission shall be as follows:
+        >
+        > (1) the identification of the **station requesting the test**;
+        >
+        > (2) the identification of the **station replying**;
+        >
+        > (3) information regarding the **readability** of the station requesting the test transmission.
+
+        **Five** means perfectly readable. The frequency belongs in the request only.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012.
+      presets:
+        - correctAnswers:
+            - text: HAMBURG GROUND, D-CURE, READ YOU FIVE
+          wrongAnswers:
+            - text: D-CURE, HAMBURG GROUND, READ YOU FIVE
+            - text: HAMBURG GROUND, D-CURE, READ YOU FOUR
+            - text: HAMBURG GROUND, D-CURE, ON 121.8, READ YOU FIVE
 - id: QVMJB
   subjectId: "090"
   chapterId: "090.02"
