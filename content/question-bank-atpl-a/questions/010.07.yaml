@@ -2703,29 +2703,50 @@
 - id: QUKQU
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QWYIA
+    - QIIOP
+    - QEZGZ
   externalQuestionIds:
     - ATPLQ-107190
     - AVEXAM-15881
+    - AVEXAM-33784
+    - AIR-236911
   annexes: []
   learningObjectiveIds:
     - 010.07.02.09.06
   templates:
     - type: simple
-      question: When should the pilot express the aircraft's vertical position as flight level?
+      question: When should the pilot express the aircraft's vertical position as {{reference}}?
       explanation: |-
-        ### SERA.3110 — Cruising levels
+        ### SERA.3110 — Reporting cruising levels
 
-        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of: (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude; (b) altitudes, for flights below the lowest usable flight level or, where applicable, at or below the transition altitude.
+        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of:
+        >
+        > (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude;
+        >
+        > (b) **altitudes**, for flights **below the lowest usable flight level** or, where applicable, at or below the transition altitude.
 
-        Source: Commission Implementing Regulation (EU) No 923/2012, Annex (SERA)
+        Where no transition altitude applies, the distinction is **at** versus **below**. If the lowest usable flight level is FL 70, report FL 70 at that level. Below it, report an altitude in feet on QNH.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.3110 and ICAO Doc 4444 (PANS-ATM), 4.10.1.3
       presets:
-        - correctAnswers:
+        - variables:
+            reference: a flight level
+          correctAnswers:
             - text: At or above the lowest usable flight level.
           wrongAnswers:
             - text: At or above the transition altitude.
             - text: If the flight is below the transition altitude.
             - text: At or below the lowest usable flight level.
+        - variables:
+            reference: an altitude
+          correctAnswers:
+            - text: Below the lowest usable flight level.
+          wrongAnswers:
+            - text: At or below the lowest usable flight level.
+            - text: At or above the lowest usable flight level.
+            - text: Above the transition altitude.
 - id: QYQQJ
   subjectId: "010"
   chapterId: "010.07"
