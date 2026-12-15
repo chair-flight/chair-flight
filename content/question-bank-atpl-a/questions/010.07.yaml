@@ -5013,11 +5013,23 @@
 - id: QRQFQ
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBXEV
   externalQuestionIds:
     - ATPLQ-108310
     - AVEXAM-85872
     - BGS-101498
+    - AIR-236500
+    - ATPLQ-909281
+    - AIR-254160
+    - ATPLQ-106092
+    - ATPLQ-107435
+    - AVEXAM-47222
+    - BGS-100350
+    - AIR-236047
+    - ATPLQ-103130
+    - AVEXAM-37042
+    - AIR-237148
   annexes: []
   learningObjectiveIds:
     - 010.07.02.19.08
@@ -5027,7 +5039,16 @@
         Both an aeroplane (call sign AB139) and a helicopter (call sign AT139) are operating on the same approach frequency.
 
         Which of the following actions should the ATC controller take, in order to avoid the potential for call sign confusion?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
       presets:
         - correctAnswers:
             - text: Request a temporary change in one of the two call signs.
@@ -5035,6 +5056,77 @@
             - text: Instruct both the aeroplane and the helicopter to change their call signs permanently.
             - text: Continue using the existing call signs and exercise caution to avoid confusion.
             - text: Make use of the abbreviated call signs, for the helicopter and the aeroplane.
+    - type: simple
+      question: |-
+        An air traffic control unit…
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
+      presets:
+        - correctAnswers:
+            - text: may ask an aircraft to change its call sign temporarily in the interest of safety when there is a risk of confusion with two or more similar call signs.
+          wrongAnswers:
+            - text: may require an aircraft to change its call sign for safety reasons when there is a risk of confusion between two or more similar call signs, providing the aircraft is on a repetitive flight plan.
+            - text: may not ask an aircraft to change its call sign after having accepted the call sign with the flight plan.
+            - text: should not ask an aircraft to change its call sign.
+    - type: simple
+      question: |-
+        The pilot of an Airbus 350 with the radiotelephony call sign “Scandinavia 770” is asked to change radiotelephony call sign. Which of the following is correct?
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
+      presets:
+        - correctAnswers:
+            - text: Another aircraft in this area has a similar call sign.
+          wrongAnswers:
+            - text: The call sign sounds like the squawk 7700.
+            - text: The pilot should not be asked to use a different call sign.
+            - text: The call sign is difficult for the ATC to pronounce over the radio.
+- id: QBXEV
+  subjectId: "010"
+  chapterId: "010.07"
+  relatedQuestionIds:
+    - QRQFQ
+  externalQuestionIds:
+    - ATPLQ-108782
+    - AIR-235717
+    - AVEXAM-4560
+  annexes: []
+  learningObjectiveIds:
+    - 010.07.02.19.08
+  templates:
+    - type: simple
+      question: |-
+        ATC instructs you to change your call sign for safety reasons. When are you going to revert to your original call sign?
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.4 — Returning to the flight plan call sign
+
+        > The appropriate ATC unit shall advise the aircraft concerned **when it is to revert to the call sign indicated by the flight plan**.
+
+        Keep using the temporary call sign until ATC tells you to change back. This normally happens by the time you transfer to another unit, unless both units have agreed to continue using the temporary call sign.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.3 and 15.7.6.4
+      presets:
+        - correctAnswers:
+            - text: When ATC instructs you to do so once the risk of confusion has passed.
+          wrongAnswers:
+            - text: Your call sign will revert automatically after 24 hours.
+            - text: You should revert back to your original call sign as soon as you exit controlled airspace.
+            - text: ATC will revert you back only if you request it explicitly.
 - id: QAWMZ
   subjectId: "010"
   chapterId: "010.07"
