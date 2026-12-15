@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="380" viewBox="0 0 800 380" font-family="Arial, sans-serif">
+  <title>Glide paths at the same airspeed</title>
+  <desc>Two aeroplanes travel the same distance through the air in the same time. Downward arrows show how much more height the aeroplane with greater propeller drag loses.</desc>
+  <defs>
+    <g id="airframe" stroke="#1e2328" stroke-linejoin="round" stroke-width="2.5">
+      <path d="M-87 -4L-99 -37H-88Q-85 -37 -82 -33L-56 -5Z" fill="currentColor"/>
+      <path d="M-95 -5L-46 -10Q-27 -12 -15 -19Q-8 -24 7 -24H23Q30 -24 45 -9L69 -8Q79 -7 80 -2V7Q77 12 62 12L19 17Q-5 18 -33 10L-92 1Z" fill="#fff"/>
+      <path d="M-91 -3Q-27 -3 2 3Q36 11 79 4L78 9Q32 17 -6 7Z" fill="currentColor" stroke="none"/>
+      <path d="M-18 -10Q-5 -20 9 -20H13L16 -9ZM18 -20H23Q30 -19 39 -9H22Z" fill="#555e68" stroke-width="1.5"/>
+      <path d="M-99 -6H-66Q-62 -6 -61 -3L-99 -2Z" fill="#cddcec"/>
+      <path d="M-32 9L17 6Q30 6 30 11Q28 15 14 15L-28 13Z" fill="#e9edf0"/>
+      <path d="M80 -4Q93 -2 94 0Q93 3 80 5Z" fill="currentColor"/>
+    </g>
+    <g id="rotating">
+      <ellipse cx="82" cy="0" rx="6" ry="43" fill="#b6c4d2" fill-opacity=".4" stroke="#555e68" stroke-width="2"/>
+      <path d="M82 -42V42" stroke="#555e68" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="800" height="380" fill="#fff"/>
+  <path d="M36 90H786M620 172H742M587 301H783" stroke="#9fa6ad" stroke-width="2.5" stroke-dasharray="9 7" fill="none"/>
+  <text x="781" y="71" font-size="29" text-anchor="end" fill="#555e68">Height lost</text>
+  <g fill="none" stroke-width="6">
+    <path d="M36 90L620 172M730 91V156" stroke="#0b6bcb"/>
+    <path d="M36 90L587 301M772 91V285" stroke="#c41c1c"/>
+  </g>
+  <path d="M718 151H742L730 172Z" fill="#0b6bcb"/>
+  <path d="M760 280H784L772 301Z" fill="#c41c1c"/>
+  <circle cx="36" cy="90" r="9" fill="#1e2328"/>
+  <g transform="translate(620 172) rotate(4)" color="#0b6bcb">
+    <use xlink:href="#airframe"/>
+    <use xlink:href="#rotating" class="turning"/>
+    <path class="stopped" opacity="0" d="M79 -4C74 -13 74 -33 81 -42L86 -42Q91 -34 85 -4ZM85 4C90 13 90 33 83 42H78Q73 34 79 4Z" fill="#1e2328" stroke="#1e2328" stroke-width="2"/>
+  </g>
+  <g transform="translate(587 301) rotate(17)" color="#c41c1c">
+    <use xlink:href="#airframe"/>
+    <use xlink:href="#rotating"/>
+  </g>
+  <g text-anchor="middle" font-size="34" font-weight="700">
+    <g class="pitch">
+      <text x="262" y="39" fill="#0b6bcb">Coarser pitch</text>
+      <text x="244" y="283" fill="#c41c1c">Finer pitch</text>
+    </g>
+    <g class="failure" opacity="0">
+      <text x="262" y="39" fill="#0b6bcb">Feathered</text>
+      <text x="244" y="283" fill="#c41c1c">Windmilling</text>
+    </g>
+    <g font-size="30" fill="#1e2328" font-weight="400">
+      <text class="pitch" x="262" y="73">Lower RPM · Less drag</text>
+      <text class="pitch" x="244" y="319">Higher RPM · More drag</text>
+      <text class="failure" opacity="0" x="262" y="73">Less drag</text>
+      <text class="failure" opacity="0" x="244" y="319">More drag</text>
+    </g>
+  </g>
+</svg>

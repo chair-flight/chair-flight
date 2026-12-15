@@ -1319,18 +1319,35 @@
 - id: QWYIA
   subjectId: "010"
   chapterId: "010.05"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QIIOP
+    - QEZGZ
+    - QUKQU
   externalQuestionIds:
     - ATPLQ-106641
     - AVEXAM-13867
     - BGS-101794
+    - AIR-236018
+    - ATPLGS-118850
   annexes: []
   learningObjectiveIds:
     - 010.05.03.01.05
+    - 010.05.03.01.06
   templates:
     - type: simple
-      question: The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of
-      explanation: Cruising levels are expressed as flight levels at or above the lowest usable flight level, and as altitudes below it. Flight levels use the standard 1013.2 hPa setting, while altitudes use QNH.
+      question: The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of…
+      explanation: |-
+        ### SERA.3110 — Reporting cruising levels
+
+        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of:
+        >
+        > (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude;
+        >
+        > (b) **altitudes**, for flights **below the lowest usable flight level** or, where applicable, at or below the transition altitude.
+
+        Where no transition altitude applies, use **QNH** below the lowest usable flight level and report an altitude in feet. At the lowest usable flight level and above, use **1013.2 hPa** and report a flight level.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.3110 and ICAO Doc 4444 (PANS-ATM), 4.10.1.3
       presets:
         - correctAnswers:
             - text: flight levels, if the flight is at or above the lowest usable flight level.
@@ -1338,6 +1355,12 @@
             - text: heights, if the flight is below the transition altitude.
             - text: altitudes, if the flight is above the lowest usable flight level.
             - text: flight levels, for flights in and above the transition layer.
+        - correctAnswers:
+            - text: altitudes, if the flight is below the lowest usable flight level.
+          wrongAnswers:
+            - text: altitudes, if the flight is at or below the lowest usable flight level.
+            - text: flight levels, if the flight is at or below the transition altitude.
+            - text: heights, if the flight is above the transition altitude.
 - id: QGCZG
   subjectId: "010"
   chapterId: "010.05"
@@ -2064,7 +2087,6 @@
     - QSYCN
   externalQuestionIds:
     - ATPLQ-106140
-    - BGS-101453
     - BGS-101682
   annexes: []
   learningObjectiveIds:

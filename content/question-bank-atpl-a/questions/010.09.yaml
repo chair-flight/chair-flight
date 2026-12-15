@@ -1407,13 +1407,27 @@
   externalQuestionIds:
     - ATPLQ-109058
     - AVEXAM-82709
+    - ATPLGS-626379
+    - BGS-100848
+    - AIR-237060
   annexes: []
   learningObjectiveIds:
     - 010.09.04.03.02
   templates:
     - type: simple
       question: "Where operationally necessary, an aerodrome beacon shall be provided at an airfield:"
-      explanation: ""
+      explanation: |-
+        ### ICAO Annex 14, Volume I, 5.3.3.1 — When a beacon is required
+
+        > Where operationally necessary an aerodrome beacon or an identification beacon shall be provided at each aerodrome intended for use **at night**.
+
+        A beacon helps you locate the aerodrome from the air. At an aerodrome intended for night use, an aerodrome beacon is required if any of the following applies.
+
+        - Aircraft navigate mainly by visual means.
+        - Reduced visibility is frequent.
+        - Surrounding lights or terrain make the aerodrome hard to spot.
+
+        Source: ICAO Annex 14, Volume I, Chapter 5, 5.3.3.1–5.3.3.3
       presets:
         - correctAnswers:
             - text: when the airfield is used for night operations.
@@ -2673,18 +2687,30 @@
 - id: QFHNW
   subjectId: "010"
   chapterId: "010.09"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QTXHL
+    - QUAIY
+    - QZVJU
   externalQuestionIds:
     - ATPLQ-109547
     - AVEXAM-1909
     - BGS-100748
+    - ATPLGS-104642
+    - AIR-236782
   annexes: []
   learningObjectiveIds:
     - 010.09.07.01.01
   templates:
     - type: simple
-      question: The principal objective of a Rescue and Fire Fighting Service in the event of an aircraft accident or incident occurring at, or in the immediate vicinity of, an aerodrome, is to..
-      explanation: ""
+      question: The principal objective of a Rescue and Fire Fighting Service in the event of an aircraft accident or incident occurring at, or in the immediate vicinity of, an aerodrome, is to…
+      explanation: |-
+        ### GM1 ADR.OPS.B.010(a)(1) — Purpose of rescue and firefighting
+
+        > […] The principal objective of rescue and firefighting services is to **save lives** in the event of an aircraft accident or incident occurring at, or in the immediate surroundings of, the aerodrome. […]
+
+        Controlling the fire keeps escape routes open and gives rescuers time to reach people who cannot get out unaided.
+
+        Source: EASA, GM1 ADR.OPS.B.010(a)(1), ED Decision 2016/009/R
       presets:
         - correctAnswers:
             - text: save lives.
@@ -2692,36 +2718,13 @@
             - text: respond within 1 minute.
             - text: respond within 3 minutes.
             - text: preserve aircraft.
-- id: QJFJY
-  subjectId: "010"
-  chapterId: "010.09"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-109381
-    - AVEXAM-29932
-  annexes: []
-  learningObjectiveIds:
-    - 010.09.07.01.02
-  templates:
-    - type: simple
-      question: In accordance with ICAO Annex 14, the Rescue and Fire Fighting (RFF) service of an aerodrome should be able to facilitate the (1) _____ aircraft operating at the aerodrome, as well as the aircraft with the maximum fuselage (2) _____ operating at the aerodrome.
-      explanation: |-
-        ### AMC2 Part-ADR.OPS.B.010(a)(2) — RFFS level of protection
-
-        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. If, after selecting the category appropriate to the longest aeroplane’s overall length, that aeroplane’s fuselage width is greater than the maximum width in Table 1, column 3, for that category, then the category for that aeroplane should actually be one category higher.
-
-        Source: Commission Regulation (EU) No 139/2014, Annex IV (Part-ADR.OPS)
-      presets:
-        - correctAnswers:
-            - text: (1) longest, (2) width
-          wrongAnswers:
-            - text: (1) heaviest, (2) length
-            - text: (1) heaviest, (2) width
-            - text: (1) longest, (2) length
 - id: QTXHL
   subjectId: "010"
   chapterId: "010.09"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFHNW
+    - QUAIY
+    - QZVJU
   externalQuestionIds:
     - ATPLQ-101730
     - ATPLQ-104061
@@ -2729,6 +2732,11 @@
     - AVEXAM-74938
     - AVEXAM-83100
     - BGS-100444
+    - ATPLQ-109381
+    - AVEXAM-29932
+    - ATPLGS-622144
+    - AIR-235788
+    - AIR-236905
   annexes: []
   learningObjectiveIds:
     - 010.09.07.01.02
@@ -2736,11 +2744,13 @@
     - type: simple
       question: Rescue and fire fighting – The aerodrome category determining the rescue and fire fighting equipment is based on the...
       explanation: |-
-        ### AMC2 Part-ADR.OPS.B.010(a)(2) — RFFS level of protection
+        ### AMC2 ADR.OPS.B.010(a)(2) — Aerodrome rescue and firefighting category
 
-        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. If, after selecting the category appropriate to the longest aeroplane’s overall length, that aeroplane’s fuselage width is greater than the maximum width in Table 1, column 3, for that category, then the category for that aeroplane should actually be one category higher.
+        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. […]
 
-        Source: Commission Regulation (EU) No 139/2014, Annex IV (Part-ADR.OPS)
+        Use the aeroplane’s overall length to find its category. If its fuselage is wider than the maximum for that category, move up one category.
+
+        Source: EASA, AMC2 ADR.OPS.B.010(a)(2), point (a)(2) and Table 1, ED Decision 2016/009/R
       presets:
         - correctAnswers:
             - text: overall length of the longest aeroplane normally using the aerodrome and its maximum fuselage width.
@@ -2751,11 +2761,13 @@
     - type: simple
       question: Rescue and fire fighting – The aerodrome category determining the rescue and fire fighting equipment is based on the overall (1) _____ of the longest aeroplane normally using the aerodrome and its maximum fuselage (2) _____.
       explanation: |-
-        ### AMC2 Part-ADR.OPS.B.010(a)(2) — RFFS level of protection
+        ### AMC2 ADR.OPS.B.010(a)(2) — Aerodrome rescue and firefighting category
 
-        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. If, after selecting the category appropriate to the longest aeroplane’s overall length, that aeroplane’s fuselage width is greater than the maximum width in Table 1, column 3, for that category, then the category for that aeroplane should actually be one category higher.
+        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. […]
 
-        Source: Commission Regulation (EU) No 139/2014, Annex IV (Part-ADR.OPS)
+        Use the aeroplane’s overall length to find its category. If its fuselage is wider than the maximum for that category, move up one category.
+
+        Source: EASA, AMC2 ADR.OPS.B.010(a)(2), point (a)(2) and Table 1, ED Decision 2016/009/R
       presets:
         - correctAnswers:
             - text: (1) length; (2) width.
@@ -2763,21 +2775,50 @@
             - text: (1) mass; (2) length.
             - text: (1) width; (2) length.
             - text: (1) mass; (2) width.
+    - type: simple
+      question: In accordance with ICAO Annex 14, the Rescue and Fire Fighting (RFF) service of an aerodrome should be able to facilitate the (1) _____ aircraft operating at the aerodrome, as well as the aircraft with the maximum fuselage (2) _____ operating at the aerodrome.
+      explanation: |-
+        ### AMC2 ADR.OPS.B.010(a)(2) — Aerodrome rescue and firefighting category
+
+        > (2) the aerodrome category for rescue and firefighting is determined according to Table 1, based on the **longest aeroplanes** normally using the aerodrome and their **fuselage width**. […]
+
+        Use the aeroplane’s overall length to find its category. If its fuselage is wider than the maximum for that category, move up one category.
+
+        Source: EASA, AMC2 ADR.OPS.B.010(a)(2), point (a)(2) and Table 1, ED Decision 2016/009/R
+      presets:
+        - correctAnswers:
+            - text: (1) longest, (2) width
+          wrongAnswers:
+            - text: (1) heaviest, (2) length
+            - text: (1) heaviest, (2) width
+            - text: (1) longest, (2) length
 - id: QUAIY
   subjectId: "010"
   chapterId: "010.09"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFHNW
+    - QTXHL
+    - QZVJU
   externalQuestionIds:
     - ATPLQ-104617
     - AVEXAM-46208
     - BGS-101417
+    - ATPLGS-104647
+    - AIR-235837
   annexes: []
   learningObjectiveIds:
     - 010.09.07.01.03
   templates:
     - type: simple
       question: What is meant by the term "response time", regarding rescue and fire fighting (RFF) at an aerodrome?
-      explanation: ""
+      explanation: |-
+        ### AMC5 ADR.OPS.B.010(a)(2) — Runway response time
+
+        > […] rescue and firefighting service achieves a response time not exceeding three minutes with an operational objective of not exceeding two minutes from the time of the **initial call** to the rescue and firefighting services, to any point of each operational runway, in optimum visibility and surface conditions, and be **in a position to apply foam** at a rate of, at least, 50 % of the discharge rate specified in AMC4 ADR.OPS.B.010 Table 1; […]
+
+        Start the clock when the service receives the first alert. Stop it when the first vehicle or vehicles are ready to apply foam at the required rate. Simply arriving at the scene is not enough.
+
+        Source: EASA, AMC5 ADR.OPS.B.010(a)(2), point (a), ED Decision 2016/009/R
       presets:
         - correctAnswers:
             - text: The time between the initial call to the rescue and fire fighting service, and the time when the first responding vehicle is in position to apply foam.
@@ -2788,8 +2829,15 @@
     - type: simple
       question: |-
         Consider Rescue & Fire Fighting (RFF) services as required by ICAO Annex 14.
-        "Response time" is considered to be the time between the initial call to the RFF service and the time when the first responding vehicle.
-      explanation: ""
+        "Response time" is considered to be the time between the initial call to the RFF service and the time when the first responding vehicle…
+      explanation: |-
+        ### AMC5 ADR.OPS.B.010(a)(2) — Runway response time
+
+        > […] rescue and firefighting service achieves a response time not exceeding three minutes with an operational objective of not exceeding two minutes from the time of the **initial call** to the rescue and firefighting services, to any point of each operational runway, in optimum visibility and surface conditions, and be **in a position to apply foam** at a rate of, at least, 50 % of the discharge rate specified in AMC4 ADR.OPS.B.010 Table 1; […]
+
+        Start the clock when the service receives the first alert. Stop it when the first vehicle or vehicles are ready to apply foam at the required rate. Simply arriving at the scene is not enough.
+
+        Source: EASA, AMC5 ADR.OPS.B.010(a)(2), point (a), ED Decision 2016/009/R
       presets:
         - correctAnswers:
             - text: is in position to apply foam.
@@ -2797,6 +2845,39 @@
             - text: is completely manned and ready to respond.
             - text: is moving under its own power.
             - text: arrives at the scene of an accident or incident.
+- id: QZVJU
+  subjectId: "010"
+  chapterId: "010.09"
+  relatedQuestionIds:
+    - QFHNW
+    - QTXHL
+    - QUAIY
+  externalQuestionIds:
+    - ATPLQ-101683
+    - AVEXAM-77765
+    - ATPLGS-104648
+    - AIR-236869
+  annexes: []
+  learningObjectiveIds:
+    - 010.09.07.01.03
+  templates:
+    - type: simple
+      question: What are the response time limits of the first firefighting service vehicles to arrive at any point of each operational runway, in optimum visibility and surface conditions?
+      explanation: |-
+        ### AMC5 ADR.OPS.B.010(a)(2) — Runway response time
+
+        > […] rescue and firefighting service achieves a response time **not exceeding three minutes** with an operational objective of **not exceeding two minutes** from the time of the initial call to the rescue and firefighting services, to any point of each operational runway, in optimum visibility and surface conditions, and be in a position to apply foam at a rate of, at least, 50 % of the discharge rate specified in AMC4 ADR.OPS.B.010 Table 1; […]
+
+        Aim for **2 minutes**. The maximum is **3 minutes**. By then the first responding vehicle or vehicles must be ready to apply foam at half the specified discharge rate or more.
+
+        Source: EASA, AMC5 ADR.OPS.B.010(a)(2), point (a), ED Decision 2016/009/R
+      presets:
+        - correctAnswers:
+            - text: "Recommended limit: 2 minutes, maximum limit: 3 minutes."
+          wrongAnswers:
+            - text: "Recommended limit: 1 minute, maximum limit: 4 minutes."
+            - text: "Recommended limit: 3 minutes, maximum limit: 5 minutes."
+            - text: "Recommended limit: 4 minutes, maximum limit: 7 minutes."
 - id: QEYVU
   subjectId: "010"
   chapterId: "010.09"

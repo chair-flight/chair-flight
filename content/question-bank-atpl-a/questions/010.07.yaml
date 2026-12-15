@@ -2703,29 +2703,50 @@
 - id: QUKQU
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QWYIA
+    - QIIOP
+    - QEZGZ
   externalQuestionIds:
     - ATPLQ-107190
     - AVEXAM-15881
+    - AVEXAM-33784
+    - AIR-236911
   annexes: []
   learningObjectiveIds:
     - 010.07.02.09.06
   templates:
     - type: simple
-      question: When should the pilot express the aircraft's vertical position as flight level?
+      question: When should the pilot express the aircraft's vertical position as {{reference}}?
       explanation: |-
-        ### SERA.3110 — Cruising levels
+        ### SERA.3110 — Reporting cruising levels
 
-        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of: (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude; (b) altitudes, for flights below the lowest usable flight level or, where applicable, at or below the transition altitude.
+        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of:
+        >
+        > (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude;
+        >
+        > (b) **altitudes**, for flights **below the lowest usable flight level** or, where applicable, at or below the transition altitude.
 
-        Source: Commission Implementing Regulation (EU) No 923/2012, Annex (SERA)
+        Where no transition altitude applies, the distinction is **at** versus **below**. If the lowest usable flight level is FL 70, report FL 70 at that level. Below it, report an altitude in feet on QNH.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.3110 and ICAO Doc 4444 (PANS-ATM), 4.10.1.3
       presets:
-        - correctAnswers:
+        - variables:
+            reference: a flight level
+          correctAnswers:
             - text: At or above the lowest usable flight level.
           wrongAnswers:
             - text: At or above the transition altitude.
             - text: If the flight is below the transition altitude.
             - text: At or below the lowest usable flight level.
+        - variables:
+            reference: an altitude
+          correctAnswers:
+            - text: Below the lowest usable flight level.
+          wrongAnswers:
+            - text: At or below the lowest usable flight level.
+            - text: At or above the lowest usable flight level.
+            - text: Above the transition altitude.
 - id: QYQQJ
   subjectId: "010"
   chapterId: "010.07"
@@ -3621,9 +3642,16 @@
 - id: QDCCT
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QWKFP
+    - QRRWT
   externalQuestionIds:
     - ATPLQ-104869
+    - AIR-236163
+    - ATPLQ-101400
+    - BGS-101729
+    - AIR-236774
+    - AVEXAM-730403
   annexes: []
   learningObjectiveIds:
     - 010.07.02.13.02
@@ -3635,7 +3663,16 @@
         However, Runway 27 presents a slight 4 kt tailwind, while Runway 04 is slightly more advantageous.
 
         In light of this situation, what options are available to the pilots?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 6.3.3.1 — Choice of take-off direction
+
+        > Departing aircraft may be expedited by suggesting a take-off direction which is not into the wind. It is the responsibility of the pilot-in-command of an aircraft to decide between **making such a take-off or waiting for take-off in a preferred direction**.
+
+        If the runway is suitable and take-off performance allows, you can accept it. Otherwise, request the preferred runway. ATC may need to sequence other traffic first.
+
+        A taxi clearance only takes you to the holding point. You still need take-off clearance.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 6, 6.3.3.1
       presets:
         - correctAnswers:
             - text: Take-off RWY 27 or request RWY 04 and wait.
@@ -3643,24 +3680,22 @@
             - text: Request RWY 04 and file an incident report.
             - text: Take-off RWY 27 and file an incident report.
             - text: Request RWY 04 which will be granted immediately.
-- id: QHOAY
-  subjectId: "010"
-  chapterId: "010.07"
-  relatedQuestionIds: []
-  externalQuestionIds:
-    - ATPLQ-101400
-    - BGS-101729
-  annexes: []
-  learningObjectiveIds:
-    - 010.07.02.13.02
-  templates:
     - type: simple
       question: |-
         At Stuttgart airport, an aircraft requests taxi clearance.
         The current wind conditions favor runway 25, but the aircraft is cleared to taxi to the holding point of runway 07\.
 
         How can the pilot(s) respond in this situation?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 6.3.3.1 — Choice of take-off direction
+
+        > Departing aircraft may be expedited by suggesting a take-off direction which is not into the wind. It is the responsibility of the pilot-in-command of an aircraft to decide between **making such a take-off or waiting for take-off in a preferred direction**.
+
+        If the runway is suitable and take-off performance allows, you can accept it. Otherwise, request the preferred runway. ATC may need to sequence other traffic first.
+
+        A taxi clearance only takes you to the holding point. You still need take-off clearance.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 6, 6.3.3.1
       presets:
         - correctAnswers:
             - text: Take off from runway 07 or wait for take-off in a preferred direction.
@@ -3831,17 +3866,27 @@
 - id: QWKFP
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDCCT
+    - QRRWT
   externalQuestionIds:
     - ATPLQ-103643
     - AVEXAM-28560
+    - AIR-236698
   annexes: []
   learningObjectiveIds:
     - 010.07.02.13.10
   templates:
     - type: simple
       question: Under which circumstances may the pilot land with a tailwind?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 7.2.2 — Selecting the landing direction
+
+        > Normally, an aircraft will land and take off into wind unless **safety, the runway configuration, meteorological conditions and available instrument approach procedures or air traffic conditions** determine that a different direction is preferable. […]
+
+        For the same airspeed, a tailwind increases your groundspeed and usually your landing distance. Check both the tailwind limit and the landing distance available before accepting the runway.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 7, 7.2.2
       presets:
         - correctAnswers:
             - text: When the runway configuration, meteorological conditions and available instrument approach procedures, air traffic conditions or safety permits.
@@ -3878,10 +3923,13 @@
 - id: QRRWT
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QDCCT
+    - QWKFP
   externalQuestionIds:
     - ATPLQ-108071
     - BGS-101766
+    - AIR-236107
   annexes: []
   learningObjectiveIds:
     - 010.07.02.13.11
@@ -3893,10 +3941,17 @@
         Unsure what to do, the pilot asks ATC to depart from Runway 04 instead.
 
         Which of the following is most likely to occur?
-      explanation: ""
+      explanation: |-
+        ### SERA.8015(b)(4) — Requesting an amended clearance
+
+        > The pilot-in-command of an aircraft shall **inform the air traffic control unit** if an air traffic control clearance is not satisfactory. In such cases, the air traffic control unit will issue an amended clearance, **if practicable**.
+
+        ATC selects the runway in use. You decide whether you can use it safely. The tailwind exceeds your limits, so you cannot take off from runway 22. Request runway 04 and wait for clearance. ATC may need to delay your departure.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.8015(b)(4) and Commission Implementing Regulation (EU) 2017/373, Annex IV, ATS.TR.260
       presets:
         - correctAnswers:
-            - text: Departure from Runway 04 because the PIC has the final decision about runway-in-use.
+            - text: Departure from Runway 04 because the PIC has the final decision about which runway to use.
           wrongAnswers:
             - text: Departure from Runway 22, and ATC will advise the pilot to adopt a higher take-off speed.
             - text: Departure from Runway 04, but ATC must then file an incident report afterwards.
@@ -4979,11 +5034,23 @@
 - id: QRQFQ
   subjectId: "010"
   chapterId: "010.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBXEV
   externalQuestionIds:
     - ATPLQ-108310
     - AVEXAM-85872
     - BGS-101498
+    - AIR-236500
+    - ATPLQ-909281
+    - AIR-254160
+    - ATPLQ-106092
+    - ATPLQ-107435
+    - AVEXAM-47222
+    - BGS-100350
+    - AIR-236047
+    - ATPLQ-103130
+    - AVEXAM-37042
+    - AIR-237148
   annexes: []
   learningObjectiveIds:
     - 010.07.02.19.08
@@ -4993,7 +5060,16 @@
         Both an aeroplane (call sign AB139) and a helicopter (call sign AT139) are operating on the same approach frequency.
 
         Which of the following actions should the ATC controller take, in order to avoid the potential for call sign confusion?
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
       presets:
         - correctAnswers:
             - text: Request a temporary change in one of the two call signs.
@@ -5001,6 +5077,77 @@
             - text: Instruct both the aeroplane and the helicopter to change their call signs permanently.
             - text: Continue using the existing call signs and exercise caution to avoid confusion.
             - text: Make use of the abbreviated call signs, for the helicopter and the aeroplane.
+    - type: simple
+      question: |-
+        An air traffic control unit…
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
+      presets:
+        - correctAnswers:
+            - text: may ask an aircraft to change its call sign temporarily in the interest of safety when there is a risk of confusion with two or more similar call signs.
+          wrongAnswers:
+            - text: may require an aircraft to change its call sign for safety reasons when there is a risk of confusion between two or more similar call signs, providing the aircraft is on a repetitive flight plan.
+            - text: may not ask an aircraft to change its call sign after having accepted the call sign with the flight plan.
+            - text: should not ask an aircraft to change its call sign.
+    - type: simple
+      question: |-
+        The pilot of an Airbus 350 with the radiotelephony call sign “Scandinavia 770” is asked to change radiotelephony call sign. Which of the following is correct?
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.1 and 15.7.6.1.1 — Similar call signs
+
+        > An ATC unit may instruct an aircraft to change its type of RTF call sign, in the interests of safety, when similarity between two or more aircraft RTF call signs are such that **confusion is likely to occur**.
+        >
+        > Any such change to the type of call sign shall be **temporary** and shall be applicable only within the airspace(s) where the confusion is likely to occur.
+
+        If two call signs end in “139” and you hear only those digits, you could mistake another aircraft’s clearance for your own. Giving one aircraft a different call sign makes the two easier to distinguish.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.1 and 15.7.6.1.1
+      presets:
+        - correctAnswers:
+            - text: Another aircraft in this area has a similar call sign.
+          wrongAnswers:
+            - text: The call sign sounds like the squawk 7700.
+            - text: The pilot should not be asked to use a different call sign.
+            - text: The call sign is difficult for the ATC to pronounce over the radio.
+- id: QBXEV
+  subjectId: "010"
+  chapterId: "010.07"
+  relatedQuestionIds:
+    - QRQFQ
+  externalQuestionIds:
+    - ATPLQ-108782
+    - AIR-235717
+    - AVEXAM-4560
+  annexes: []
+  learningObjectiveIds:
+    - 010.07.02.19.08
+  templates:
+    - type: simple
+      question: |-
+        ATC instructs you to change your call sign for safety reasons. When are you going to revert to your original call sign?
+      explanation: |-
+        ### ICAO Doc 4444, 15.7.6.4 — Returning to the flight plan call sign
+
+        > The appropriate ATC unit shall advise the aircraft concerned **when it is to revert to the call sign indicated by the flight plan**.
+
+        Keep using the temporary call sign until ATC tells you to change back. This normally happens by the time you transfer to another unit, unless both units have agreed to continue using the temporary call sign.
+
+        Source: ICAO Doc 4444 (PANS-ATM), Chapter 15, 15.7.6.3 and 15.7.6.4
+      presets:
+        - correctAnswers:
+            - text: When ATC instructs you to do so once the risk of confusion has passed.
+          wrongAnswers:
+            - text: Your call sign will revert automatically after 24 hours.
+            - text: You should revert back to your original call sign as soon as you exit controlled airspace.
+            - text: ATC will revert you back only if you request it explicitly.
 - id: QAWMZ
   subjectId: "010"
   chapterId: "010.07"

@@ -2089,21 +2089,39 @@
 - id: QCLXD
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBWBU
+    - QRUTT
+    - QWQVC
   externalQuestionIds:
     - ATPLQ-106858
     - AVEXAM-71588
     - BGS-101425
+    - AIR-237155
+    - ATPLQ-106487
+    - AIR-235619
+    - ATPLQ-108878
+    - AIR-236781
+    - ATPLQ-105725
+    - AIR-235749
+    - AVEXAM-76003
   annexes: []
   learningObjectiveIds:
     - 010.06.05.01.01
   templates:
     - type: simple
       question: |-
-        When performing a holding procedure, a pilot must comply with specified parameters such as speed rate of turn, timing and distance.
+        When performing a holding procedure, a pilot must comply with specified parameters such as speed, rate of turn, timing and distance.
 
         If a pilot deviates from the holding procedure, they are at risk of:
-      explanation: ""
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
       presets:
         - correctAnswers:
             - text: Losing the appropriate obstacle clearance.
@@ -2111,6 +2129,40 @@
             - text: Losing control of the aircraft.
             - text: Descending below the approach minima.
             - text: Losing radio contact with Air Traffic Control.
+    - type: simple
+      question: The maximum holding speed for your aeroplane category is 190 kt. What is the risk of flying at a higher speed?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
+      presets:
+        - correctAnswers:
+            - text: Obstacle clearance can be lost.
+          wrongAnswers:
+            - text: The turn radius decreases at the same bank angle.
+            - text: The risk of a stall increases.
+            - text: There is no risk if you maintain the assigned level.
+    - type: simple
+      question: A published holding procedure specifies right-hand turns. Why is it dangerous to make left-hand turns instead?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.1 — Holding area
+
+        > […] The basic holding area is the airspace required for a holding pattern at a specific level, based on the allowances for **aircraft speed, wind effect, timing errors**, holding fix characteristics, etc. […]
+
+        At the same bank angle, a higher speed gives you a wider turn. Turning the wrong way puts the outbound leg on the opposite side of the inbound track. Either deviation can take you outside the area where the full obstacle clearance is guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.1–2.4.3
+      presets:
+        - correctAnswers:
+            - text: Obstacle clearance is no longer guaranteed.
+          wrongAnswers:
+            - text: Flying left-hand turns requires manual control.
+            - text: It would be impossible to maintain the assigned altitude.
+            - text: The rate of descent must be increased.
 - id: QCUAT
   subjectId: "010"
   chapterId: "010.06"
@@ -2458,45 +2510,6 @@
             - text: 2 and 3.
             - text: 1, 2 and 3.
             - text: 1 and 2.
-- id: QRUTT
-  subjectId: "010"
-  chapterId: "010.06"
-  relatedQuestionIds:
-    - QFDQJ
-  externalQuestionIds:
-    - ATPLQ-104737
-    - AVEXAM-55734
-    - BGS-100195
-  annexes: []
-  learningObjectiveIds:
-    - 010.06.05.01.08
-  templates:
-    - type: simple
-      question: Holding Procedures – Buffer Area – The buffer area beyond the boundary of the holding area extends to..
-      explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1
-
-        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
-      presets:
-        - correctAnswers:
-            - text: 5 NM.
-          wrongAnswers:
-            - text: 5 km.
-            - text: 3 km.
-            - text: 3 NM.
-    - type: simple
-      question: How far beyond the boundary of the holding area does the buffer area extend to?
-      explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1
-
-        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
-      presets:
-        - correctAnswers:
-            - text: 5 NM
-          wrongAnswers:
-            - text: 5 km
-            - text: 3 km
-            - text: 3 NM
 - id: QRPZO
   subjectId: "010"
   chapterId: "010.06"
@@ -2674,13 +2687,53 @@
             - text: adjust the holding pattern within its limits in order to leave the holding point within +/- 1 minute from the time specified.
             - text: perform the holding pattern as it is designed, and using the aircraft performance, leave the holding point when specified.
             - text: perform the holding pattern until the holding fix, then adjust the speed in order to comply with the time specified.
+- id: QRUTT
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QBWBU
+    - QCLXD
+    - QWQVC
+    - QFDQJ
+  externalQuestionIds:
+    - ATPLQ-104737
+    - AVEXAM-55734
+    - BGS-100195
+    - AIR-235572
+    - ATPLGS-118993
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.05.02.01
+  templates:
+    - type: simple
+      question: Holding Procedures – Buffer Area – The buffer area beyond the boundary of the holding area extends to…
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.2.1 — Holding buffer area
+
+        > An additional buffer area extends **9.3 km (5.0 NM)** beyond the boundary of the holding area. Significant obstacles in the buffer area are taken into consideration when determining the minimum holding level.
+
+        Measure the 5 NM from the boundary of the holding area. The minimum obstacle clearance decreases from 300 m at that boundary to 60 m at the outer edge of the buffer.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.2.1 and 2.4.3
+      presets:
+        - correctAnswers:
+            - text: 5 NM.
+          wrongAnswers:
+            - text: 5 km.
+            - text: 3 km.
+            - text: 3 NM.
 - id: QBWBU
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QCLXD
+    - QRUTT
+    - QWQVC
   externalQuestionIds:
     - ATPLQ-107471
     - AVEXAM-59703
+    - AIR-236993
+    - ATPLGS-626435
   annexes: []
   learningObjectiveIds:
     - 010.06.05.02.02
@@ -2689,11 +2742,18 @@
       question: |-
         You are flying in a holding pattern where you have to consider several criteria and maintain specific parameters like speed, altitude, time, distance and rate of turn.
 
-        If you are descending below such altitude, there is a risk of...
-      explanation: ""
+        If you descend below the minimum holding level, there is a risk of…
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3 — Minimum holding level
+
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft) above obstacles in the holding area** […]
+
+        Even if you fly the correct track, every foot you descend reduces the clearance by one foot. Below the minimum holding level, the required margin is no longer guaranteed.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3
       presets:
         - correctAnswers:
-            - text: descending below the obstacle clearance.
+            - text: losing the required obstacle clearance.
           wrongAnswers:
             - text: descending below the approach minima.
             - text: losing control of the aircraft.
@@ -2701,19 +2761,30 @@
 - id: QWQVC
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QBWBU
+    - QCLXD
+    - QRUTT
   externalQuestionIds:
     - ATPLQ-108811
+    - AIR-236125
+    - ATPLGS-628700
   annexes: []
   learningObjectiveIds:
     - 010.06.05.02.02
   templates:
     - type: simple
-      question: In a mountainous area, the minimum holding level provides how much separation with the highest terrain in the holding area?
+      question: In mountainous terrain, what is the maximum total obstacle clearance specified for the holding area?
       explanation: |-
-        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.4
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3–2.4.4 — Obstacle clearance in the holding area
 
-        > Over high terrain or in mountainous areas, **additional obstacle clearance up to a total of 600 m (1 969 ft)** is provided to accommodate the possible effects of turbulence, down drafts and other meteorological phenomena on the performance of altimeters.
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft)** above obstacles in the holding area […]
+        >
+        > Over high terrain or in mountainous areas, additional obstacle clearance **up to a total of 600 m (1 969 ft)** is provided […]
+
+        Over non-mountainous terrain, the minimum clearance is about **1 000 ft**. In the mountains, turbulence and downdraughts can justify a larger margin. The **2 000 ft** figure is the rounded total, including the usual 1 000 ft.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3 and 2.4.4
       presets:
         - correctAnswers:
             - text: 2 000 ft
@@ -2721,6 +2792,25 @@
             - text: 1 000 ft
             - text: 500 ft
             - text: 2 500 ft
+    - type: simple
+      question: Over non-mountainous terrain, what minimum obstacle clearance does the minimum holding level provide within the holding area?
+      explanation: |-
+        ### ICAO Doc 8168, Volume I, Part II, Section 6, 2.4.3–2.4.4 — Obstacle clearance in the holding area
+
+        > The minimum permissible holding level (see Figure II-6-2-3) provides a clearance of **at least 300 m (984 ft)** above obstacles in the holding area […]
+        >
+        > Over high terrain or in mountainous areas, additional obstacle clearance **up to a total of 600 m (1 969 ft)** is provided […]
+
+        Over non-mountainous terrain, the minimum clearance is about **1 000 ft**. In the mountains, turbulence and downdraughts can justify a larger margin. The **2 000 ft** figure is the rounded total, including the usual 1 000 ft.
+
+        Source: ICAO Doc 8168 (PANS-OPS), Volume I, Part II, Section 6, Chapter 2, 2.4.3 and 2.4.4
+      presets:
+        - correctAnswers:
+            - text: 1 000 ft
+          wrongAnswers:
+            - text: 2 000 ft
+            - text: 500 ft
+            - text: 1 500 ft
 - id: QTPUZ
   subjectId: "010"
   chapterId: "010.06"
@@ -3164,10 +3254,14 @@
 - id: QEZGZ
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QWYIA
+    - QIIOP
+    - QUKQU
   externalQuestionIds:
     - ATPLQ-107317
     - BGS-101713
+    - AIR-236086
   annexes: []
   learningObjectiveIds:
     - 010.06.06.01.19
@@ -3177,7 +3271,18 @@
       question: |-
         Aircraft A and aircraft B are flying en-route to their destinations.
         Considering the absence of specified regional air navigation agreements, how will the two aircraft report their vertical positions?
-      explanation: ""
+      explanation: |-
+        ### SERA.3110 — Reporting cruising levels
+
+        > The cruising levels at which a flight or a portion of a flight is to be conducted shall be in terms of:
+        >
+        > (a) **flight levels**, for flights **at or above the lowest usable flight level** or, where applicable, above the transition altitude;
+        >
+        > (b) **altitudes**, for flights **below the lowest usable flight level** or, where applicable, at or below the transition altitude.
+
+        No regional transition altitude applies here. Aircraft A reports a flight level if it is at or above the lowest usable flight level. Aircraft B reports an altitude if it is below that level.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.3110 and ICAO Doc 4444 (PANS-ATM), 4.10.1.3
       presets:
         - correctAnswers:
             - text: Aircraft A will report its vertical position as a flight level providing it is at or above the lowest usable flight level, and aircraft B will report its position as an altitude providing it is below the lowest usable flight level.
@@ -4178,17 +4283,34 @@
 - id: QFGKP
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQLTR
+    - QUOIM
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-109850
     - AVEXAM-73349
+    - ATPLGS-119030
+    - ATPLQ-106407
+    - ATPLGS-628722
+    - BGS-101513
+    - AIR-236933
+    - BGS-101453
+    - AIR-236324
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.06
   templates:
     - type: simple
-      question: In the case of a transponder failure after departure, ATC units shall attempt to provide for the continuation of the flight to the..
-      explanation: ""
+      question: In the case of a transponder failure after departure, ATC units shall attempt to provide for the continuation of the flight to the…
+      explanation: |-
+        ### SERA.13020(a) — Transponder failure after departure
+
+        > In case of a transponder failure after departure, ATC units shall **attempt to provide for continuation of the flight to the destination aerodrome** in accordance with the flight plan. Pilots may, however, be **expected to comply with specific restrictions**.
+
+        ATC will try to keep you on your planned flight. If traffic prevents this, ATC may require you to return or land at a suitable alternative aerodrome.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(a) and GM1 SERA.13020(a)
       presets:
         - correctAnswers:
             - text: destination aerodrome, with possible specific restrictions.
@@ -4196,43 +4318,93 @@
             - text: nearest suitable aerodrome, without any specific restrictions.
             - text: nearest suitable aerodrome, with possible specific restrictions.
             - text: destination aerodrome, without any specific restrictions.
+    - type: simple
+      question: |-
+        Shortly after reaching the cruising altitude at FL320, the pilot notices that the transponder has failed. However, a functioning transponder is required for the route.
+
+        According to ICAO Doc 8168 and the EU SERA Regulation, the pilot expects ATC to…
+      explanation: |-
+        ### SERA.13020(a) — Transponder failure after departure
+
+        > In case of a transponder failure after departure, ATC units shall **attempt to provide for continuation of the flight to the destination aerodrome** in accordance with the flight plan. Pilots may, however, be **expected to comply with specific restrictions**.
+
+        ATC will try to keep you on your planned flight. If traffic prevents this, ATC may require you to return or land at a suitable alternative aerodrome.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(a) and GM1 SERA.13020(a)
+      presets:
+        - correctAnswers:
+            - text: Attempt to provide for continuation of the flight to the destination.
+          wrongAnswers:
+            - text: Suggest limiting the flight to below FL285 and returning to the departure aerodrome.
+            - text: Recommend landing at the nearest suitable aerodrome.
+            - text: Recommend returning to the departure aerodrome.
 - id: QQLTR
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFGKP
+    - QUOIM
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-103882
     - AVEXAM-4257
     - BGS-101754
+    - AIR-236585
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.07
   templates:
     - type: simple
-      question: According to ICAO doc 8168, what is the primary action of the pilot in the case of an unserviceable transponder that CANNOT be restored before departure?
-      explanation: ""
+      question: According to ICAO Doc 8168, what is the primary action of the pilot in the case of an unserviceable transponder that CANNOT be restored before departure?
+      explanation: |-
+        ### SERA.13020(b)(1) — Reporting a transponder failure before departure
+
+        > (b) In the case of a transponder which has failed and cannot be restored before departure, pilots shall:
+        >
+        > (1) **inform ATS as soon as possible**, preferably before submission of a flight plan; […]
+
+        Air traffic control (ATC) is one of the air traffic services (ATS). Early notice gives the controller time to assess how the failure affects your departure.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(b)(1)
       presets:
         - correctAnswers:
             - text: Inform ATC as soon as possible.
           wrongAnswers:
-            - text: ​Inform RCC as soon as possible.
+            - text: Inform RCC as soon as possible.
             - text: Cancel the flight.
             - text: Inform AIS as soon as possible.
 - id: QUOIM
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFGKP
+    - QQLTR
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-104080
     - AVEXAM-34633
     - BGS-101388
+    - AIR-236119
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.07
   templates:
     - type: simple
-      question: When the transponder is unserviceable before departure, the..
-      explanation: ""
+      question: When the transponder is unserviceable before departure, the…
+      explanation: |-
+        ### SERA.13020(b) — Transponder failure before departure
+
+        > (b) In the case of a transponder which has failed and cannot be restored before departure, pilots shall:
+        >
+        > (1) **inform ATS as soon as possible**, preferably before submission of a flight plan;
+        >
+        > (2) insert in **Item 10** of the ICAO flight plan form under SSR the character **‘N’ for complete unserviceability** of the transponder or, in case of partial transponder failure, insert the character corresponding to the remaining transponder capability; and
+        >
+        > (3) comply with any published procedures for requesting an exemption from the requirements to carry a functioning SSR transponder.
+
+        If the route requires a working transponder, reporting the failure does not by itself authorise departure. Follow the published exemption procedure.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(b)
       presets:
         - correctAnswers:
             - text: pilot has to inform ATS and indicate the unserviceable equipment in the flight plan.
@@ -4240,6 +4412,41 @@
             - text: pilot will only be allowed to proceed to the nearest suitable airport where repair can be carried out if equipped with a CPDLC (controller Pilot Data Link Communications).
             - text: pilot will not be allowed to commence the flight.
             - text: flight will only be allowed to continue via a direct routing to the destination.
+- id: QKLVD
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QFGKP
+    - QQLTR
+    - QUOIM
+  externalQuestionIds:
+    - ATPLQ-108149
+    - AIR-235945
+    - ATPLQ-101296
+    - AVEXAM-594
+    - ATPLGS-621764
+    - ATPLGS-119031
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.08.01.07
+  templates:
+    - type: simple
+      question: The transponder is inoperative prior to departure and cannot be repaired at the departure aerodrome. Which of the following statements is correct?
+      explanation: |-
+        ### GM1 SERA.13020(b) — Flying to an aerodrome for repair
+
+        > In case of a transponder failure which is detected before departure from an aerodrome where it is not practicable to effect a repair, the aircraft concerned should be permitted to proceed, as directly as possible, to the **nearest suitable aerodrome where repair can be made**. […]
+
+        The nearest aerodrome may have no repair facilities. Request any required exemption and expect ATC to adjust the departure time, level or route if traffic requires it.
+
+        Source: EASA, GM1 SERA.13020(b), ED Decision 2016/023/R
+      presets:
+        - correctAnswers:
+            - text: A flight to the nearest suitable aerodrome where repair can be carried out may be permitted.
+          wrongAnswers:
+            - text: Reporting the failure in the flight plan is sufficient to continue to the planned destination.
+            - text: The flight may continue to the destination provided it follows a direct route.
+            - text: The aircraft must remain grounded until the transponder is repaired.
 - id: QWOMT
   subjectId: "010"
   chapterId: "010.06"
