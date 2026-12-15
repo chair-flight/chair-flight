@@ -4193,17 +4193,34 @@
 - id: QFGKP
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QQLTR
+    - QUOIM
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-109850
     - AVEXAM-73349
+    - ATPLGS-119030
+    - ATPLQ-106407
+    - ATPLGS-628722
+    - BGS-101513
+    - AIR-236933
+    - BGS-101453
+    - AIR-236324
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.06
   templates:
     - type: simple
-      question: In the case of a transponder failure after departure, ATC units shall attempt to provide for the continuation of the flight to the..
-      explanation: ""
+      question: In the case of a transponder failure after departure, ATC units shall attempt to provide for the continuation of the flight to the…
+      explanation: |-
+        ### SERA.13020(a) — Transponder failure after departure
+
+        > In case of a transponder failure after departure, ATC units shall **attempt to provide for continuation of the flight to the destination aerodrome** in accordance with the flight plan. Pilots may, however, be **expected to comply with specific restrictions**.
+
+        ATC will try to keep you on your planned flight. If traffic prevents this, ATC may require you to return or land at a suitable alternative aerodrome.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(a) and GM1 SERA.13020(a)
       presets:
         - correctAnswers:
             - text: destination aerodrome, with possible specific restrictions.
@@ -4211,43 +4228,93 @@
             - text: nearest suitable aerodrome, without any specific restrictions.
             - text: nearest suitable aerodrome, with possible specific restrictions.
             - text: destination aerodrome, without any specific restrictions.
+    - type: simple
+      question: |-
+        Shortly after reaching the cruising altitude at FL320, the pilot notices that the transponder has failed. However, a functioning transponder is required for the route.
+
+        According to ICAO Doc 8168 and the EU SERA Regulation, the pilot expects ATC to…
+      explanation: |-
+        ### SERA.13020(a) — Transponder failure after departure
+
+        > In case of a transponder failure after departure, ATC units shall **attempt to provide for continuation of the flight to the destination aerodrome** in accordance with the flight plan. Pilots may, however, be **expected to comply with specific restrictions**.
+
+        ATC will try to keep you on your planned flight. If traffic prevents this, ATC may require you to return or land at a suitable alternative aerodrome.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(a) and GM1 SERA.13020(a)
+      presets:
+        - correctAnswers:
+            - text: Attempt to provide for continuation of the flight to the destination.
+          wrongAnswers:
+            - text: Suggest limiting the flight to below FL285 and returning to the departure aerodrome.
+            - text: Recommend landing at the nearest suitable aerodrome.
+            - text: Recommend returning to the departure aerodrome.
 - id: QQLTR
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFGKP
+    - QUOIM
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-103882
     - AVEXAM-4257
     - BGS-101754
+    - AIR-236585
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.07
   templates:
     - type: simple
-      question: According to ICAO doc 8168, what is the primary action of the pilot in the case of an unserviceable transponder that CANNOT be restored before departure?
-      explanation: ""
+      question: According to ICAO Doc 8168, what is the primary action of the pilot in the case of an unserviceable transponder that CANNOT be restored before departure?
+      explanation: |-
+        ### SERA.13020(b)(1) — Reporting a transponder failure before departure
+
+        > (b) In the case of a transponder which has failed and cannot be restored before departure, pilots shall:
+        >
+        > (1) **inform ATS as soon as possible**, preferably before submission of a flight plan; […]
+
+        Air traffic control (ATC) is one of the air traffic services (ATS). Early notice gives the controller time to assess how the failure affects your departure.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(b)(1)
       presets:
         - correctAnswers:
             - text: Inform ATC as soon as possible.
           wrongAnswers:
-            - text: ​Inform RCC as soon as possible.
+            - text: Inform RCC as soon as possible.
             - text: Cancel the flight.
             - text: Inform AIS as soon as possible.
 - id: QUOIM
   subjectId: "010"
   chapterId: "010.06"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QFGKP
+    - QQLTR
+    - QKLVD
   externalQuestionIds:
     - ATPLQ-104080
     - AVEXAM-34633
     - BGS-101388
+    - AIR-236119
   annexes: []
   learningObjectiveIds:
     - 010.06.08.01.07
   templates:
     - type: simple
-      question: When the transponder is unserviceable before departure, the..
-      explanation: ""
+      question: When the transponder is unserviceable before departure, the…
+      explanation: |-
+        ### SERA.13020(b) — Transponder failure before departure
+
+        > (b) In the case of a transponder which has failed and cannot be restored before departure, pilots shall:
+        >
+        > (1) **inform ATS as soon as possible**, preferably before submission of a flight plan;
+        >
+        > (2) insert in **Item 10** of the ICAO flight plan form under SSR the character **‘N’ for complete unserviceability** of the transponder or, in case of partial transponder failure, insert the character corresponding to the remaining transponder capability; and
+        >
+        > (3) comply with any published procedures for requesting an exemption from the requirements to carry a functioning SSR transponder.
+
+        If the route requires a working transponder, reporting the failure does not by itself authorise departure. Follow the published exemption procedure.
+
+        Source: Commission Implementing Regulation (EU) No 923/2012, Annex, SERA.13020(b)
       presets:
         - correctAnswers:
             - text: pilot has to inform ATS and indicate the unserviceable equipment in the flight plan.
@@ -4255,6 +4322,41 @@
             - text: pilot will only be allowed to proceed to the nearest suitable airport where repair can be carried out if equipped with a CPDLC (controller Pilot Data Link Communications).
             - text: pilot will not be allowed to commence the flight.
             - text: flight will only be allowed to continue via a direct routing to the destination.
+- id: QKLVD
+  subjectId: "010"
+  chapterId: "010.06"
+  relatedQuestionIds:
+    - QFGKP
+    - QQLTR
+    - QUOIM
+  externalQuestionIds:
+    - ATPLQ-108149
+    - AIR-235945
+    - ATPLQ-101296
+    - AVEXAM-594
+    - ATPLGS-621764
+    - ATPLGS-119031
+  annexes: []
+  learningObjectiveIds:
+    - 010.06.08.01.07
+  templates:
+    - type: simple
+      question: The transponder is inoperative prior to departure and cannot be repaired at the departure aerodrome. Which of the following statements is correct?
+      explanation: |-
+        ### GM1 SERA.13020(b) — Flying to an aerodrome for repair
+
+        > In case of a transponder failure which is detected before departure from an aerodrome where it is not practicable to effect a repair, the aircraft concerned should be permitted to proceed, as directly as possible, to the **nearest suitable aerodrome where repair can be made**. […]
+
+        The nearest aerodrome may have no repair facilities. Request any required exemption and expect ATC to adjust the departure time, level or route if traffic requires it.
+
+        Source: EASA, GM1 SERA.13020(b), ED Decision 2016/023/R
+      presets:
+        - correctAnswers:
+            - text: A flight to the nearest suitable aerodrome where repair can be carried out may be permitted.
+          wrongAnswers:
+            - text: Reporting the failure in the flight plan is sufficient to continue to the planned destination.
+            - text: The flight may continue to the destination provided it follows a direct route.
+            - text: The aircraft must remain grounded until the transponder is repaired.
 - id: QWOMT
   subjectId: "010"
   chapterId: "010.06"
