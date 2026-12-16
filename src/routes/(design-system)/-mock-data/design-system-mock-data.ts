@@ -68,9 +68,14 @@ const createTest = (
     startedAtEpochMs: Date.UTC(2026, 9, 4, 9, 31),
     finishedAtEpochMs: null,
     timeSpentInMs: 4 * 60 * 1000,
-    durationInMs: 20 * 60 * 1000,
+    timeLimitInMs: 20 * 60 * 1000,
+    passingGrade: 75,
     currentQuestionIndex: 2,
     questions: QUESTIONS.map((item, index) => ({
+      index,
+      isFlagged: false,
+      isExplanationRevealed: false,
+      isResultRevealed: false,
       questionId: `Q${index + 1}`,
       templateId: `QDS${index + 1}`,
       selectedOptionId:
@@ -78,6 +83,7 @@ const createTest = (
       correctOptionId: "o0",
       seed: "story",
       variant: 1,
+      variantCount: 1,
       question: item.question,
       explanation: item.explanation,
       annexes: [],
