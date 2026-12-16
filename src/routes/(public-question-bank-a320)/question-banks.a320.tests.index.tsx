@@ -13,6 +13,7 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { Toaster } from "../../libs/ui/components/base/toaster";
 import { cn } from "../../libs/ui/utils/cn";
 import { readLocalStorageUserData } from "../../libs/ui/utils/local-storage-user-data";
+import { fetchUserTests } from "../-server/server-functions/fetch-user-tests";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 
@@ -67,7 +68,7 @@ const describeTest = (test: Test) => {
 };
 
 const TestsPage: FC = () => {
-  const { breadcrumbs: trail, tests } = Route.useLoaderData();
+  const { breadcrumbs: trail, tests, storage } = Route.useLoaderData();
   const breadcrumbs = trail.map((item, index) =>
     index === trail.length - 1 ? { ...item, link: undefined } : item,
   );
@@ -96,7 +97,9 @@ const TestsPage: FC = () => {
           </div>
           {bankTests.length === 0 ? (
             <p className="m-0 text-sm text-muted">
-              No tests yet. Your last 10 tests are kept in this browser.
+              {storage === "account"
+                ? "No tests yet."
+                : "No tests yet. Your last 10 tests are kept in this browser."}
             </p>
           ) : (
             <ul className="m-0 flex list-none flex-col p-0 md:gap-3">
@@ -150,11 +153,17 @@ export const Route = createFileRoute(
   ssr: false,
   loader: async () => {
     const pageData = await getTestsPageData();
+    const userTests = await fetchUserTests({
+      data: { questionBank: "a320" },
+    });
+    if (userTests) {
+      return { ...pageData, tests: userTests, storage: "account" as const };
+    }
     const { error, data } = readLocalStorageUserData();
     if (error) {
       Toaster.error("Due to an app update, we had to erase your local data.");
     }
-    return { ...pageData, tests: data.tests };
+    return { ...pageData, tests: data.tests, storage: "browser" as const };
   },
   head: () => ({ meta: [{ title: "Tests · Chair Flight" }] }),
 });

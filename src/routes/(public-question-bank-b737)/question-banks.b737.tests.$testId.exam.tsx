@@ -9,9 +9,11 @@ import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-m
 import { QuestionNavigation } from "../../libs/ui/components/base/question-navigation";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { StudySessionHeader } from "../../libs/ui/components/base/study-session-header";
+import { Toaster } from "../../libs/ui/components/base/toaster";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { writeLocalStorageUserData } from "../../libs/ui/utils/local-storage-user-data";
 import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
+import { saveUserTest } from "../-server/server-functions/save-user-test";
 import { useTestExamSession } from "../-ui/hooks/use-test-exam-session";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
@@ -20,10 +22,17 @@ const TestExamPage: FC = () => {
   const params = Route.useParams();
   const context = Route.useRouteContext();
   const navigate = useNavigate();
+  const isAccountTest = context.storage === "account";
 
   const exam = useTestExamSession(context.initialTestState, {
     advanceQuestionOnAnswer: false,
     saveTest: (test: Test): void => {
+      if (isAccountTest) {
+        saveUserTest(test).catch((error) => {
+          console.error("Failed to save test", error);
+        });
+        return;
+      }
       writeLocalStorageUserData((data) => ({
         ...data,
         tests: data.tests.with(
@@ -32,7 +41,13 @@ const TestExamPage: FC = () => {
         ),
       }));
     },
-    finishTest: (test: Test) => {
+    finishTest: async (test: Test) => {
+      try {
+        if (isAccountTest) await saveUserTest(test);
+      } catch {
+        Toaster.error("Could not save your test. Please try again.");
+        return;
+      }
       recordAnalyticsEvent({
         name: "finished-test",
         payload: { testId: test.id, score: getTestScore(test).score },

@@ -4,6 +4,7 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useState } from "react";
 import { z } from "zod/mini";
 import { startExam } from "../../libs/core/tests/start-exam";
+import { insertUserTest } from "../../libs/data/user-tests/insert-user-test";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
@@ -16,6 +17,7 @@ import {
   readLocalStorageUserData,
   writeLocalStorageUserData,
 } from "../../libs/ui/utils/local-storage-user-data";
+import { authMiddleware } from "../-server/middleware/auth-middleware";
 import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
 import { buildQuestionBankTest } from "../-server/utils/build-question-bank-test";
 import type { FC, ReactNode } from "react";
@@ -29,6 +31,7 @@ const EXAM_QUESTIONS = 40;
 const MAX_STORED_TESTS = 10;
 
 const startTypeRatingTest = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
   .validator(
     z.object({
       questionBank: z.enum(["a320", "b737"]),
@@ -37,9 +40,9 @@ const startTypeRatingTest = createServerFn({ method: "POST" })
       numberOfQuestions: z.int().check(z.minimum(1), z.maximum(200)),
     }),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ context, data }) => {
     const index = await QuestionBanks.get("b737");
-    return buildQuestionBankTest({
+    const builtTest = await buildQuestionBankTest({
       questionBank: data.questionBank,
       mode: data.mode,
       title: `${data.questionBank === "a320" ? "A320" : "B737"} ${data.mode === "study" ? "study session" : "exam"}`,
@@ -49,6 +52,9 @@ const startTypeRatingTest = createServerFn({ method: "POST" })
         .filter((question) => data.chapterIds.includes(question.chapterId))
         .map((question) => question.id),
     });
+    if (!context.user) return { test: builtTest, storage: "browser" as const };
+    await insertUserTest(context.user.id, builtTest);
+    return { test: builtTest, storage: "account" as const };
   });
 
 const TypeRatingTestBuilderStep: FC<{
@@ -134,7 +140,7 @@ const TypeRatingTestBuilder: FC<{
     setSubmitting(true);
     setError("");
     try {
-      const test = await startTypeRatingTest({
+      const { test, storage } = await startTypeRatingTest({
         data: {
           questionBank,
           mode,
@@ -142,7 +148,7 @@ const TypeRatingTestBuilder: FC<{
           numberOfQuestions,
         },
       });
-      addNewTest(startExam(test));
+      if (storage === "browser") addNewTest(startExam(test));
       recordAnalyticsEvent({
         name: "created-test",
         payload: {
