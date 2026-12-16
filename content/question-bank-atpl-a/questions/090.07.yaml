@@ -300,30 +300,62 @@
 - id: QZKZD
   subjectId: "090"
   chapterId: "090.07"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QUJUY
   externalQuestionIds:
+    - ATPLQ-903361
     - ATPLQ-906547
     - BGS-900145
     - BGS-900146
   annexes:
-    - id: ARBWE
+    - id: AFEAW
       annexId: chart-jeppesen-elo-04
-      viewport: [393, 308, 665, 496]
+    - id: APRJT
+      annexId: chart-jeppesen-elo-04
+      viewport: [400, 440, 355, 165]
+      annotations:
+        - { type: rect, x: 472, y: 545, width: 126, height: 19, stroke: "#0b6bcb", strokeWidth: 2, radius: 3, fill: "#f3c46b33" }
+    - id: ASLEW
+      annexId: chart-jeppesen-elo-04
+      viewport: [220, 925, 388, 177]
+      annotations:
+        - { type: rect, x: 431, y: 1019, width: 105, height: 23, stroke: "#0b6bcb", strokeWidth: 2, radius: 3, fill: "#f3c46b33" }
   learningObjectiveIds:
     - 090.07.01.02.02
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        What is the Morse code identifier for the Passeiry (PAS) VOR?
 
-        What is the morse code identifier for the PAS VOR (PASSEIRY) (46º16'N, 006º00'E), radio navigation aid?
+        ![](annex:AFEAW:sm:expandable)
+      explanation: |-
+        Read the groups beneath the VOR frequency from left to right. Each group represents one letter. A dot is a short tone and a dash is a long tone.
 
-        ![](annex:ARBWE:sm:expandable)
-      explanation: ""
+        **P** (· – – ·) **A** (· –) **S** (· · ·)
+
+        ![](annex:APRJT:lg:centered:expandable)
       presets:
         - correctAnswers:
-            - text: .--. and .- and ...
+            - text: · – – · / · – / · · ·
           wrongAnswers:
-            - text: --. and …- and .-
-            - text: .--. and .- and ..-
-            - text: .-.. and - and …
+            - text: – – · / · · · – / · –
+            - text: · – – · / · – / · · –
+            - text: · – · · / – / · · ·
+    - type: simple
+      question: |-
+        What is the Morse code identifier for the Saint Exupéry (LSE) VOR?
+
+        ![](annex:AFEAW:sm:expandable)
+      explanation: |-
+        Read the groups beneath the VOR frequency from left to right. Each group represents one letter. A dot is a short tone and a dash is a long tone.
+
+        **L** (· – · ·) **S** (· · ·) **E** (·)
+
+        ![](annex:ASLEW:lg:centered:expandable)
+      presets:
+        - correctAnswers:
+            - text: · – · · / · · · / ·
+          wrongAnswers:
+            - text: · – · · / · · – / ·
+            - text: · – – · / · · · / ·
+            - text: · – · · / · · · / –
