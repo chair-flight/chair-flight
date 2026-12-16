@@ -972,6 +972,77 @@
             - text: a beam rotating at 30 Hertz
             - text: unidirectional
             - text: frequency modulated at 30 Hertz
+- id: QUJUY
+  subjectId: "062"
+  chapterId: "062.02"
+  relatedQuestionIds:
+    - QYDSQ
+    - QZKZD
+  externalQuestionIds:
+    - AIR-243091
+    - AIR-250005
+    - ATPLGS-622493
+    - ATPLQ-335975
+    - ATPLQ-622533
+    - AVEXAM-42188
+    - BGS-330954
+    - BGS-621529
+  annexes:
+    - id: AUXPE
+      annexId: chart-jeppesen-elo-14
+    - id: ASOSL
+      annexId: chart-jeppesen-elo-14
+      viewport: [155, 617, 486, 211]
+      annotations:
+        - { type: path, points: [[255, 683.5], [221, 686], [217, 687], [214, 690], [213, 694], [216, 740], [217, 744], [220, 747], [224, 748.5], [378, 737.5], [382, 736.5], [385, 733.5], [386, 729.5], [382.5, 684], [381, 680], [378, 676.5], [374, 675], [339, 677.5]], color: "#0b6bcb", width: 2 }
+    - id: AJSIW
+      annexId: chart-jeppesen-elo-01
+    - id: AEIRC
+      annexId: chart-jeppesen-elo-01
+      viewport: [1195, 674, 460, 331]
+      annotations:
+        - { type: path, points: [[1346, 789], [1447, 798], [1449, 800], [1447, 821], [1445, 823], [1344, 814], [1342, 812], [1344, 791], [1346, 789]], color: "#0b6bcb", width: 2 }
+  learningObjectiveIds:
+    - 062.02.02.01.10
+    - 062.02.03.01.02
+    - 062.02.03.01.07
+  templates:
+    - type: simple
+      question: |-
+        For Alghero VOR (40°38′N, 008°15′E), what are the correct identification, frequency and Morse code?
+
+        ![](annex:AUXPE:sm:editable)
+      explanation: |-
+        The VOR and the NDB share the identifier **ALG**. Read the black VOR box for **113.8 MHz**. The green **382 kHz** entry below it belongs to the NDB.
+
+        ![](annex:ASOSL:lg:centered:expandable)
+      presets:
+        - correctAnswers:
+            - text: ALG, 113.8 MHz, · – / · – · · / – – ·
+          wrongAnswers:
+            - text: AEA, 111.65 MHz, · – / · / · –
+            - text: ALG, 382 kHz, · – / · – · · / – – ·
+            - text: AJO, 114.8 MHz, · – / · – – – / – – –
+    - type: simple
+      question: |-
+        Refer to GSPRM E(LO)1.
+
+        Which option gives the correct identifier and frequency for a navaid from which you can obtain a bearing at Kirkwall (EGPA, 58°58′N, 002°54′W)?
+
+        ![](annex:AJSIW:sm:editable)
+      explanation: |-
+        Tune the ADF to **395 kHz** to obtain a bearing to Kirkwall’s NDB, **KW**. The chart shows this in green as **395 KW**.
+
+        **108.6 MHz** belongs to the VOR/DME **KWL**. **118.3 MHz** is the AFIS frequency.
+
+        ![](annex:AEIRC:lg:centered:expandable)
+      presets:
+        - correctAnswers:
+            - text: NDB KW, 395 kHz
+          wrongAnswers:
+            - text: VOR/DME KWL, 118.3 MHz
+            - text: VOR channel 58 - 47
+            - text: VOR KW, 108.6 MHz
 - id: QVVNC
   subjectId: "062"
   chapterId: "062.02"
@@ -3410,43 +3481,6 @@
             - text: 118 to 135.95 MHz
             - text: 108 to 111.95 MHz
             - text: 108 to 135.95 MHz
-- id: QUJUY
-  subjectId: "062"
-  chapterId: "062.02"
-  relatedQuestionIds:
-    - QZKZD
-  externalQuestionIds:
-    - AIR-250005
-    - ATPLQ-622533
-    - BGS-621529
-  annexes:
-    - id: AUXPE
-      annexId: chart-jeppesen-elo-14
-    - id: ASOSL
-      annexId: chart-jeppesen-elo-14
-      viewport: [155, 617, 486, 211]
-      annotations:
-        - { type: path, points: [[255, 683.5], [221, 686], [217, 687], [214, 690], [213, 694], [216, 740], [217, 744], [220, 747], [224, 748.5], [378, 737.5], [382, 736.5], [385, 733.5], [386, 729.5], [382.5, 684], [381, 680], [378, 676.5], [374, 675], [339, 677.5]], color: "#0b6bcb", width: 2 }
-  learningObjectiveIds:
-    - 062.02.03.01.02
-    - 062.02.03.01.07
-  templates:
-    - type: simple
-      question: |-
-        For Alghero VOR (40°38′N, 008°15′E), what are the correct identification, frequency and Morse code?
-
-        ![](annex:AUXPE:sm:expandable)
-      explanation: |-
-        The VOR and the NDB share the identifier **ALG**. Read the black VOR box for **113.8 MHz**. The green **382 kHz** entry below it belongs to the NDB.
-
-        ![](annex:ASOSL:lg:centered:expandable)
-      presets:
-        - correctAnswers:
-            - text: ALG, 113.8 MHz, · – / · – · · / – – ·
-          wrongAnswers:
-            - text: AEA, 111.65 MHz, · – / · / · –
-            - text: ALG, 382 kHz, · – / · – · · / – – ·
-            - text: AJO, 114.8 MHz, · – / · – – – / – – –
 - id: QZRCU
   subjectId: "062"
   chapterId: "062.02"
