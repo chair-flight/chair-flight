@@ -3413,33 +3413,40 @@
 - id: QUJUY
   subjectId: "062"
   chapterId: "062.02"
-  relatedQuestionIds: []
+  relatedQuestionIds:
+    - QZKZD
   externalQuestionIds:
+    - AIR-250005
     - ATPLQ-622533
     - BGS-621529
   annexes:
-    - id: AKXQP
+    - id: AUXPE
       annexId: chart-jeppesen-elo-14
-      viewport: [148, 515, 564, 408]
+    - id: ASOSL
+      annexId: chart-jeppesen-elo-14
+      viewport: [155, 617, 486, 211]
+      annotations:
+        - { type: path, points: [[255, 683.5], [221, 686], [217, 687], [214, 690], [213, 694], [216, 740], [217, 744], [220, 747], [224, 748.5], [378, 737.5], [382, 736.5], [385, 733.5], [386, 729.5], [382.5, 684], [381, 680], [378, 676.5], [374, 675], [339, 677.5]], color: "#0b6bcb", width: 2 }
   learningObjectiveIds:
     - 062.02.03.01.02
     - 062.02.03.01.07
   templates:
     - type: simple
       question: |-
-        Refer to figure.
+        For Alghero VOR (40°38′N, 008°15′E), what are the correct identification, frequency and Morse code?
 
-        For Alghero VOR with coordinates 40°038'N, 008°015'E the correct identification, frequency, and Morse code are...
+        ![](annex:AUXPE:sm:expandable)
+      explanation: |-
+        The VOR and the NDB share the identifier **ALG**. Read the black VOR box for **113.8 MHz**. The green **382 kHz** entry below it belongs to the NDB.
 
-        ![](annex:AKXQP:sm:expandable)
-      explanation: ""
+        ![](annex:ASOSL:lg:centered:expandable)
       presets:
         - correctAnswers:
-            - text: ALG, 113.8 MHz, .\_ .\_.. \_\_.
+            - text: ALG, 113.8 MHz, · – / · – · · / – – ·
           wrongAnswers:
-            - text: AEA, 111.65 MHz, .\_ . .\_
-            - text: ALG, 382 kHz, .\_ .\_.. \_\_
-            - text: AJO, 114.8 MHz, .\_ .\_\_\_ \_\_\_
+            - text: AEA, 111.65 MHz, · – / · / · –
+            - text: ALG, 382 kHz, · – / · – · · / – – ·
+            - text: AJO, 114.8 MHz, · – / · – – – / – – –
 - id: QZRCU
   subjectId: "062"
   chapterId: "062.02"
