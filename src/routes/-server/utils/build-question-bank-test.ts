@@ -37,7 +37,7 @@ export const buildQuestionBankTest = async ({
     title,
     seed,
     durationInMinutes,
-    templates: questions.map((question) => ({
+    questions: questions.map((question) => ({
       question,
       annexes: index.annexes.filter((annex) =>
         question.annexIds.includes(annex.id),

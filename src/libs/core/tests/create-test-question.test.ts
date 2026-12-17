@@ -78,6 +78,21 @@ test("questions reserve deleted IDs and reject incomplete or duplicate variants"
   assert.throws(() =>
     questionBankRawQuestionSchema.parse({ ...source, externalQuestionIds: [] }),
   );
+  assert.throws(() =>
+    questionBankRawQuestionSchema.parse({
+      id: source.id,
+      subjectId: source.subjectId,
+      chapterId: source.chapterId,
+      templates: [
+        {
+          type: "simple",
+          question: binary.question,
+          explanation: "",
+          presets: [],
+        },
+      ],
+    }),
+  );
   const removed = { id: source.id, status: "deleted" };
   assert.deepEqual(questionBankRawQuestionSchema.parse(removed), removed);
 });

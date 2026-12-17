@@ -2,12 +2,10 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import * as YAML from "yaml";
 import { z } from "zod/mini";
-import { compileLegacyQuestion } from "../libs/core/question-bank-compilation/compile-legacy-question.ts";
 import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
 import { generateAnnotatedWebp } from "../libs/core/question-bank-compilation/generate-annotated-webp.ts";
 import { getQuestionBankIndexQuestionFromRaw } from "../libs/core/question-bank-compilation/get-question-bank-index-question-from-raw.ts";
 import { renderQuestionExplanation } from "../libs/core/tests/render-question-explanation.ts";
-import { legacyQuestionSchema } from "../libs/schemas/question-bank-raw/legacy-question.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
 import { questionBankRawQuestionSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-question.ts";
@@ -50,15 +48,10 @@ export const compileQuestionBank = async (questionBank: QuestionBankName) => {
 
   const questionTexts = await Promise.all(questionTextPromises);
   const questionsYamls = questionTexts.flatMap((t) => YAML.parse(t));
-  const entries = z
-    .array(z.union([questionBankRawQuestionSchema, legacyQuestionSchema]))
-    .parse(questionsYamls);
-  const rawQuestions = entries.filter((q) => "subjectId" in q);
-  const questions = rawQuestions.map((q) =>
-    "templates" in q
-      ? compileLegacyQuestion(q)
-      : getQuestionBankIndexQuestionFromRaw(q),
-  );
+  const entries = z.array(questionBankRawQuestionSchema).parse(questionsYamls);
+  const rawQuestions = entries.filter((q) => q.status === "active");
+  const questions = rawQuestions.map(getQuestionBankIndexQuestionFromRaw);
+  const byId = new Map(questions.map((question) => [question.id, question]));
 
   const annexFileNames = await fs.readdir(annexesFolder).catch(() => []);
   const annexFilePromises = annexFileNames.map((f) =>
@@ -102,7 +95,6 @@ export const compileQuestionBank = async (questionBank: QuestionBankName) => {
   });
   const objectiveIds = new Set(rawObjectives.map(({ id }) => id));
 
-  const allQuestionIds = new Set(rawQuestions.map(({ id }) => id));
   const seenQuestionIds = new Set<string>();
   const annexEntryIds = new Set<string>();
   for (const { id } of entries) {
@@ -124,7 +116,7 @@ export const compileQuestionBank = async (questionBank: QuestionBankName) => {
     }
 
     for (const relatedId of question.relatedQuestionIds) {
-      if (!allQuestionIds.has(relatedId)) {
+      if (!byId.has(relatedId)) {
         errors.push(`${id} relates to missing question ${relatedId}.`);
       }
     }
@@ -282,9 +274,8 @@ export const compileQuestionBank = async (questionBank: QuestionBankName) => {
       .filter((file) => !writtenFiles.has(file))
       .map((file) => fs.rm(file)),
   );
-  const versioned = entries.filter((q) => "status" in q);
-  const byId = new Map(questions.map((q) => [q.id, q]));
-  return versioned.map((entry) => ({
+
+  return entries.map((entry) => ({
     bank: questionBank,
     id: entry.id,
     deleted: entry.status === "deleted",

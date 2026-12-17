@@ -11,14 +11,14 @@ export const createTest = ({
   title,
   seed,
   durationInMinutes,
-  templates,
+  questions,
 }: {
   questionBank: QuestionBankName;
   mode: Test["mode"];
   title: string;
   seed: string;
   durationInMinutes: number;
-  templates: {
+  questions: {
     question: QuestionBankIndexQuestion;
     annexes: QuestionBankIndexAnnex[];
   }[];
@@ -37,8 +37,8 @@ export const createTest = ({
     createdAtEpochMs: Date.now(),
     startedAtEpochMs: null,
     finishedAtEpochMs: null,
-    questions: templates.map((template, index) =>
-      createTestQuestion({ ...template, index, seed: getRandomId(random) }),
+    questions: questions.map((item, index) =>
+      createTestQuestion({ ...item, index, seed: getRandomId(random) }),
     ),
   };
 };
