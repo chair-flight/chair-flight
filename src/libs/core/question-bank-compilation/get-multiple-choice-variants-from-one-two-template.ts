@@ -1,4 +1,4 @@
-import type { QuestionBankVariantMultipleChoice } from "../../schemas/question-bank-index/question-bank-index-question-variant-multiple-choice.ts";
+import type { LegacyVariant } from "../../schemas/question-bank-raw/legacy-question.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 const ONE_TWO_OPTIONS = [
@@ -10,7 +10,7 @@ const ONE_TWO_OPTIONS = [
 
 export const getMultipleChoiceVariantsFromOneTwoTemplate = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "one-two" }>,
-): Omit<QuestionBankVariantMultipleChoice, "variantId">[] => {
+): LegacyVariant[] => {
   const sentencesByPair = template.pairs.map((pair) => [
     ...pair.right.map((text) => ({ text, correct: true })),
     ...pair.wrong.map((text) => ({ text, correct: false })),

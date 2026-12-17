@@ -4,6 +4,7 @@ import * as path from "node:path";
 import { questionBankNameSchema } from "../libs/schemas/question-bank-raw/question-bank-name.ts";
 import { compileBlog } from "./compile-blog.ts";
 import { compileQuestionBank } from "./compile-question-bank.ts";
+import { publishQuestionVariants } from "./publish-question-variants.ts";
 import type { Plugin } from "vite";
 
 const IMAGE_TYPES: Record<string, string> = {
@@ -114,10 +115,15 @@ export const contentAssetsPlugin = (): Plugin => {
         );
       }
 
-      await Promise.all([
-        ...questionBankNameSchema.options.map(compileQuestionBank),
+      const [banks] = await Promise.all([
+        Promise.all(questionBankNameSchema.options.map(compileQuestionBank)),
         compileBlog(),
       ]);
+      const publish =
+        building &&
+        (process.env.VERCEL_ENV === "production" ||
+          process.env.SYNC_QUESTION_VARIANTS === "true");
+      if (publish) await publishQuestionVariants(banks.flat());
     },
   };
 };

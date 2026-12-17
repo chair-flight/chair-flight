@@ -50,7 +50,7 @@ class QuestionBankProvider {
     const annexes = index.annexes.filter((a) =>
       question.annexIds.includes(a.id),
     );
-    const variants = question.variants.map((_, position) => {
+    const variants = question.variants.map(({ variantId }) => {
       const {
         question: stem,
         options,
@@ -59,10 +59,16 @@ class QuestionBankProvider {
       } = createTestQuestion({
         question,
         annexes,
-        forcedVariant: position + 1,
-        seed: `${id}-${position}`,
+        forcedVariant: variantId,
+        seed: `${id}-V${variantId}`,
       });
-      return { question: stem, options, correctOptionId, explanation };
+      return {
+        variantId,
+        question: stem,
+        options,
+        correctOptionId,
+        explanation,
+      };
     });
     const learningObjectives = question.learningObjectiveIds.map((id) => {
       const objective = index.learningObjectivesMap.get(id);

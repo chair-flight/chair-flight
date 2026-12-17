@@ -17,6 +17,7 @@ type TestQuestion = {
   correctOptionId: string;
   seed: string;
   variant: number;
+  revision?: number;
   variantCount: number;
   question: string;
   explanation: string;

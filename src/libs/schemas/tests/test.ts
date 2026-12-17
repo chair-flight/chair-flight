@@ -30,6 +30,7 @@ export type Test = {
     correctOptionId: string;
     seed: string;
     variant: number;
+    revision?: number;
     variantCount: number;
     question: string;
     explanation: string;
@@ -74,6 +75,7 @@ export const testSchema = z.object({
       correctOptionId: z.string(),
       seed: z.string(),
       variant: z.number(),
+      revision: z.optional(z.int().check(z.positive())),
       variantCount: z.number(),
       question: z.string(),
       explanation: z.string(),

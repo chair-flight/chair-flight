@@ -1,9 +1,9 @@
-import type { QuestionBankVariantMultipleChoice } from "../../schemas/question-bank-index/question-bank-index-question-variant-multiple-choice.ts";
+import type { LegacyVariant } from "../../schemas/question-bank-raw/legacy-question.ts";
 import type { QuestionBankRawQuestionTemplateMultipleCorrect } from "../../schemas/question-bank-raw/question-bank-raw-question-template-multiple-correct.ts";
 
 export const getMultipleChoiceVariantsFromMultipleCorrectTemplate = (
   template: QuestionBankRawQuestionTemplateMultipleCorrect,
-): Omit<QuestionBankVariantMultipleChoice, "variantId">[] => {
+): LegacyVariant[] => {
   const formatNumbers = (numbers: number[]) => {
     if (numbers.length === 0) return "None";
     if (numbers.length === 1) return String(numbers[0]);

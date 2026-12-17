@@ -1,3 +1,4 @@
+import { renderQuestionExplanation } from "../tests/render-question-explanation";
 import type { BlogPost } from "../../schemas/blog/blog-post";
 import type { QuestionBankIndex } from "../../schemas/question-bank-index/question-bank-index";
 import type { ContentSearchIndex } from "../../schemas/search/content-search-index";
@@ -137,11 +138,9 @@ export const createContentIndex = (
           text: [
             variant.question,
             ...variant.options.filter((o) => o.correct).map((o) => o.text),
-            variant.explanation,
+            renderQuestionExplanation(question.explanation, variant.variables),
           ].join(" "),
-          href:
-            `/question-banks/${bank.id}/questions/${question.id}` +
-            (variant.variantId > 1 ? `?variant=${variant.variantId}` : ""),
+          href: `/question-banks/${bank.id}/questions/${question.id}?variant=${variant.variantId}`,
         })),
       ),
       ...bank.learningObjectives

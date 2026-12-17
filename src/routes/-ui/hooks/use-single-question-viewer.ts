@@ -21,7 +21,9 @@ export const useSingleQuestionViewer = (
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const [currentTab, setCurrentTab] = useState<"info">();
   const [seed, setSeed] = useState(config.initialSeed ?? "K");
-  const [variant, setVariant] = useState(config.initialVariant ?? 1);
+  const [variant, setVariant] = useState(
+    config.initialVariant ?? question.variants[0].variantId,
+  );
   const [selectedOptionId, setSelectedOptionId] = useState<string>();
   const [focusedOptionIndex, setFocusedOptionIndex] = useState<number>();
   const [shakes, setShakes] = useState(0);
@@ -33,7 +35,8 @@ export const useSingleQuestionViewer = (
     Record<string, Annotation[]>
   >({});
 
-  const variantCount = question.variants.length;
+  const variantIds = question.variants.map((v) => v.variantId);
+  const variantCount = variantIds.length;
   const isAnswered = Boolean(selectedOptionId);
   const generatedQuestion = createTestQuestion({
     question,
@@ -69,7 +72,7 @@ export const useSingleQuestionViewer = (
   };
 
   const shuffleRandomly = () => {
-    shuffle(1 + Math.floor(Math.random() * variantCount));
+    shuffle(variantIds[Math.floor(Math.random() * variantCount)]);
   };
 
   const selectOption = (optionIndex: number) => {
@@ -96,7 +99,8 @@ export const useSingleQuestionViewer = (
 
   useKeyboardShortcuts({
     r: () => shuffleRandomly(),
-    v: () => shuffle((variant % variantCount) + 1),
+    v: () =>
+      shuffle(variantIds[(variantIds.indexOf(variant) + 1) % variantCount]),
     i: () => toggleExplanation(),
     e: () => toggleExplanation(),
     a: () => selectOption(0),
@@ -164,8 +168,8 @@ export const useSingleQuestionViewer = (
       variantCount > 1
         ? {
             selectedVariant: variant,
-            variants: question.variants.map((item, index) => ({
-              variant: index + 1,
+            variants: question.variants.map((item) => ({
+              variant: item.variantId,
               question: item.question,
               answer: item.options.find((o) => o.correct)?.text ?? "",
             })),

@@ -72,7 +72,9 @@ const getBlogPostPageData = createServerFn({ method: "GET" })
           return { key, type: "question-viewer" as const, id, data: question };
         }
 
-        const variant = question.variants[Number(version ?? 1) - 1];
+        const variant = version
+          ? question.variants.find((v) => v.variantId === Number(version))
+          : question.variants[0];
         if (!variant) throw new Error(`Unknown blog question variant: ${part}`);
         const { explanation, ...choice } = variant;
         const text = type === "question-only" ? choice.question : explanation;

@@ -1,4 +1,4 @@
-import type { QuestionBankVariantMultipleChoice } from "../../schemas/question-bank-index/question-bank-index-question-variant-multiple-choice.ts";
+import type { LegacyVariant } from "../../schemas/question-bank-raw/legacy-question.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 const MACRO_MATCH = /\{\{\s*([^{}]+?)\s*\}\}/g;
@@ -24,7 +24,7 @@ const fillTemplate = (
 
 export const getMultipleChoiceVariantsFromSimpleTemplate = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "simple" }>,
-): Omit<QuestionBankVariantMultipleChoice, "variantId">[] => {
+): LegacyVariant[] => {
   return template.presets.map((preset) => {
     const mistakes = preset.wrongAnswers.filter((answer) => answer.mistake);
     const wrongAnswersTable = mistakes.length

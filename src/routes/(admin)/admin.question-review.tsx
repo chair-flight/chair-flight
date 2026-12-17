@@ -34,7 +34,8 @@ const GRID_ROW_SIZE = 10;
 
 const initAnswers = (a: unknown[]) => Array.from(a, () => null);
 const initSeeds = (a: unknown[]) => Array.from(a, () => "K");
-const initVariants = (a: unknown[]) => Array.from(a, () => 1);
+const initVariants = (questions: { variants: { variantId: number }[] }[]) =>
+  questions.map((q) => q.variants[0].variantId);
 const initFlags = (a: unknown[]) => Array.from(a, () => false);
 const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
 
@@ -132,7 +133,8 @@ const AdminQuestionReviewPage: FC = () => {
 
   const bankQuestion = questions[questionIndex];
   const seed = seeds[questionIndex] ?? "K";
-  const variant = variants[questionIndex] ?? 1;
+  const variant =
+    variants[questionIndex] ?? bankQuestion?.variants[0].variantId;
   const selectedOptionId = answers[questionIndex] ?? null;
   const variantCount = bankQuestion?.variants.length ?? 0;
 
@@ -211,12 +213,17 @@ const AdminQuestionReviewPage: FC = () => {
   };
 
   const shuffleQuestion = () => {
-    const randomVariant = 1 + Math.floor(Math.random() * variantCount);
-    reshuffle(variantCount > 0 ? randomVariant : 1);
+    if (!bankQuestion) return;
+    const position = Math.floor(Math.random() * variantCount);
+    reshuffle(bankQuestion.variants[position].variantId);
   };
 
   const shuffleNextVariant = () => {
-    reshuffle(variantCount > 0 ? (variant % variantCount) + 1 : 1);
+    if (!bankQuestion) return;
+    const position = bankQuestion.variants.findIndex(
+      (v) => v.variantId === variant,
+    );
+    reshuffle(bankQuestion.variants[(position + 1) % variantCount].variantId);
   };
 
   const toggleFlag = () => {
@@ -364,7 +371,9 @@ const AdminQuestionReviewPage: FC = () => {
   useEffect(() => {
     setDrawingsByAnnex({});
     setSeeds(initSeeds(loaderData.questions));
-    setVariants(initVariants(loaderData.questions));
+    setVariants(
+      initVariants(loaderData.questions.map((item) => item.question)),
+    );
     setAnswers(initAnswers(loaderData.questions));
     setResults(initAnswers(loaderData.questions));
     setFlags(initFlags(loaderData.questions));
@@ -443,8 +452,8 @@ const AdminQuestionReviewPage: FC = () => {
       onSelect: selectQuestion,
     },
     variants: {
-      variants: (bankQuestion?.variants ?? []).map((item, index) => ({
-        variant: index + 1,
+      variants: (bankQuestion?.variants ?? []).map((item) => ({
+        variant: item.variantId,
         question: item.question,
         answer: item.options.find((option) => option.correct)?.text ?? "",
       })),

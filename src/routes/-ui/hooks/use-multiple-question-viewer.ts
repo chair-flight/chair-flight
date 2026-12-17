@@ -47,8 +47,9 @@ export const useMultipleQuestionViewer = (
   >({});
 
   const question = items[questionIndex].question;
-  const variant = variants[questionIndex] ?? 1;
-  const variantCount = question.variants.length;
+  const variant = variants[questionIndex] ?? question.variants[0].variantId;
+  const variantIds = question.variants.map((v) => v.variantId);
+  const variantCount = variantIds.length;
   const selectedOptionId = answers[questionIndex]?.optionId;
   const isAnswered = Boolean(selectedOptionId);
   const generatedQuestion = createTestQuestion({
@@ -115,7 +116,7 @@ export const useMultipleQuestionViewer = (
   };
 
   const shuffleRandomly = () => {
-    shuffle(1 + Math.floor(Math.random() * variantCount));
+    shuffle(variantIds[Math.floor(Math.random() * variantCount)]);
   };
 
   const selectOption = (optionIndex: number) => {
@@ -146,7 +147,8 @@ export const useMultipleQuestionViewer = (
 
   useKeyboardShortcuts({
     r: () => shuffleRandomly(),
-    v: () => shuffle((variant % variantCount) + 1),
+    v: () =>
+      shuffle(variantIds[(variantIds.indexOf(variant) + 1) % variantCount]),
     i: () => toggleTab("info"),
     e: () => toggleTab("info"),
     n: () => toggleTab("navigation"),
@@ -252,8 +254,8 @@ export const useMultipleQuestionViewer = (
       variantCount > 1
         ? {
             selectedVariant: variant,
-            variants: question.variants.map((item, index) => ({
-              variant: index + 1,
+            variants: question.variants.map((item) => ({
+              variant: item.variantId,
               question: item.question,
               answer: item.options.find((o) => o.correct)?.text ?? "",
             })),

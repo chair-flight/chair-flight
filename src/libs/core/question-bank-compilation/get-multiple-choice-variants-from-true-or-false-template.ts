@@ -1,9 +1,9 @@
-import type { QuestionBankVariantMultipleChoice } from "../../schemas/question-bank-index/question-bank-index-question-variant-multiple-choice.ts";
+import type { LegacyVariant } from "../../schemas/question-bank-raw/legacy-question.ts";
 import type { QuestionBankRawQuestionTemplate } from "../../schemas/question-bank-raw/question-bank-raw-question-template.ts";
 
 export const getMultipleChoiceVariantsFromTrueOrFalseTemplate = (
   template: Extract<QuestionBankRawQuestionTemplate, { type: "true-or-false" }>,
-): Omit<QuestionBankVariantMultipleChoice, "variantId">[] => {
+): LegacyVariant[] => {
   return template.statements.map((statement) => {
     return {
       type: "multiple-choice" as const,

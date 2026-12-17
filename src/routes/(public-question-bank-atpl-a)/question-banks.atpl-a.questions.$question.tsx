@@ -87,10 +87,13 @@ const QuestionPage: FC = () => {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const annexDisclose = useDisclose();
   const { question, annexes, learningObjectives } = data;
-  const variantCount = question.variants.length;
+  const variantIds = question.variants.map((v) => v.variantId);
+  const variantCount = variantIds.length;
   const [currentTab, setCurrentTab] = useState<"info">();
   const [seed, setSeed] = useState(search.seed ?? "K");
-  const [variant, setVariant] = useState(search.variant ?? 1);
+  const [variant, setVariant] = useState(
+    search.variant ?? question.variants[0].variantId,
+  );
   const [selectedOptionId, setSelectedOptionId] = useState<string>();
   const [focusedOptionIndex, setFocusedOptionIndex] = useState<number>();
   const [shakes, setShakes] = useState(0);
@@ -157,8 +160,9 @@ const QuestionPage: FC = () => {
   };
 
   useKeyboardShortcuts({
-    r: () => shuffle(1 + Math.floor(Math.random() * variantCount)),
-    v: () => shuffle((variant % variantCount) + 1),
+    r: () => shuffle(variantIds[Math.floor(Math.random() * variantCount)]),
+    v: () =>
+      shuffle(variantIds[(variantIds.indexOf(variant) + 1) % variantCount]),
     i: toggleExplanation,
     e: toggleExplanation,
     a: () => selectOption(0),
@@ -214,7 +218,7 @@ const QuestionPage: FC = () => {
               shuffleButton={{
                 count: shakes,
                 onClick: () =>
-                  shuffle(1 + Math.floor(Math.random() * variantCount)),
+                  shuffle(variantIds[Math.floor(Math.random() * variantCount)]),
               }}
               question={generatedQuestion.question}
               options={generatedQuestion.options}
@@ -252,8 +256,8 @@ const QuestionPage: FC = () => {
                   Variants
                 </h3>
                 <QuestionVariantCards
-                  variants={question.variants.map((item, index) => ({
-                    variant: index + 1,
+                  variants={question.variants.map((item) => ({
+                    variant: item.variantId,
                     question: item.question,
                     answer: item.options.find((o) => o.correct)?.text ?? "",
                   }))}
@@ -312,11 +316,19 @@ export const Route = createFileRoute(
     ),
   }),
   staleTime: Infinity,
-  remountDeps: ({ params }) => params,
-  loader: async ({ params, location }) => {
+  loaderDeps: ({ search }) => ({ variant: search.variant }),
+  remountDeps: ({ params, loaderDeps }) => ({ params, loaderDeps }),
+  loader: async ({ params, location, deps }) => {
     const data = await getQuestionPageData({
       data: params as ParamsType,
     });
+    const { variant } = deps;
+    if (
+      variant !== undefined &&
+      !data.question.variants.some((v) => v.variantId === variant)
+    ) {
+      throw notFound();
+    }
     const { breadcrumbs: incoming } = location.search as {
       breadcrumbs?: { label: string; mono?: boolean }[];
     };

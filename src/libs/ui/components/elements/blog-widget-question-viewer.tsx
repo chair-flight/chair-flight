@@ -16,6 +16,7 @@ import type { ComponentProps, FC } from "react";
 import type { Annex } from "../../types/annex";
 
 type Variant = {
+  variantId: number;
   question: string;
   options: {
     id: string;
@@ -35,8 +36,8 @@ const VariantList: FC<{
   onVariantChange: (variant: number) => void;
 }> = ({ variants, answers, selectedVariant, onVariantChange }) => {
   const [showAll, setShowAll] = useState(false);
-  const previews = variants.map((item, index) => {
-    const variant = index + 1;
+  const previews = variants.map((item) => {
+    const variant = item.variantId;
     const correct = item.options.find((o) => o.id === item.correctOptionId);
     const reveal = showAll || answers[variant];
     return {
@@ -88,12 +89,13 @@ export const BlogWidgetQuestionViewer: FC<{
   learningObjectives,
   onAnnexClick,
 }) => {
-  const [variant, setVariant] = useState(1);
+  const [variant, setVariant] = useState(variants[0].variantId);
   const [answers, setAnswers] = useState<Answers>({});
   const [panel, setPanel] = useState<Panel>();
   const card = useRef<HTMLDivElement>(null);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
-  const current = variants[variant - 1];
+  const position = variants.findIndex((v) => v.variantId === variant);
+  const current = variants[position];
   if (!current) return null;
 
   const selected = answers[variant];
@@ -133,7 +135,7 @@ export const BlogWidgetQuestionViewer: FC<{
         label="Previous variant"
         className="max-lg:size-10"
         onClick={() =>
-          changeVariant(variant === 1 ? variants.length : variant - 1, -1)
+          changeVariant(variants.at(position - 1)?.variantId ?? variant, -1)
         }
       >
         <ChevronLeftIcon />
@@ -144,12 +146,14 @@ export const BlogWidgetQuestionViewer: FC<{
         className="text-xs font-semibold tabular-nums"
       >
         <span className="sr-only">Variant </span>
-        {variant} / {variants.length}
+        {position + 1} / {variants.length}
       </span>
       <ButtonIcon
         label="Next variant"
         className="max-lg:size-10"
-        onClick={() => changeVariant((variant % variants.length) + 1, 1)}
+        onClick={() =>
+          changeVariant(variants[(position + 1) % variants.length].variantId, 1)
+        }
       >
         <ChevronRightIcon />
       </ButtonIcon>

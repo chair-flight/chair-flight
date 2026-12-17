@@ -57,8 +57,9 @@ const Boeing737ChapterQuestionViewerPage: FC = () => {
   >({});
 
   const question = questions[questionIndex];
-  const variant = variants[questionIndex] ?? 1;
-  const variantCount = question.variants.length;
+  const variant = variants[questionIndex] ?? question.variants[0].variantId;
+  const variantIds = question.variants.map((v) => v.variantId);
+  const variantCount = variantIds.length;
   const selectedOptionId = answers[questionIndex]?.optionId;
   const generatedQuestion = createTestQuestion({
     question,
@@ -154,8 +155,9 @@ const Boeing737ChapterQuestionViewerPage: FC = () => {
   };
 
   useKeyboardShortcuts({
-    r: () => shuffle(1 + Math.floor(Math.random() * variantCount)),
-    v: () => shuffle((variant % variantCount) + 1),
+    r: () => shuffle(variantIds[Math.floor(Math.random() * variantCount)]),
+    v: () =>
+      shuffle(variantIds[(variantIds.indexOf(variant) + 1) % variantCount]),
     i: () => toggleTab("info"),
     e: () => toggleTab("info"),
     n: () => toggleTab("navigation"),
@@ -214,7 +216,7 @@ const Boeing737ChapterQuestionViewerPage: FC = () => {
               shuffleButton={{
                 count: shakes,
                 onClick: () =>
-                  shuffle(1 + Math.floor(Math.random() * variantCount)),
+                  shuffle(variantIds[Math.floor(Math.random() * variantCount)]),
               }}
               question={generatedQuestion.question}
               options={generatedQuestion.options}
@@ -255,8 +257,8 @@ const Boeing737ChapterQuestionViewerPage: FC = () => {
                   Variants
                 </h3>
                 <QuestionVariantCards
-                  variants={question.variants.map((item, index) => ({
-                    variant: index + 1,
+                  variants={question.variants.map((item) => ({
+                    variant: item.variantId,
                     question: item.question,
                     answer: item.options.find((o) => o.correct)?.text ?? "",
                   }))}

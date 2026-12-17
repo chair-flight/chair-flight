@@ -3,6 +3,7 @@ import {
   getRandomId,
   getRandomShuffler,
 } from "../../base/random.ts";
+import { renderQuestionExplanation } from "./render-question-explanation.ts";
 import type { QuestionBankIndexAnnex } from "../../schemas/question-bank-index/question-bank-index-annex.ts";
 import type { QuestionBankIndexQuestion } from "../../schemas/question-bank-index/question-bank-index-question.ts";
 import type { Test } from "../../schemas/tests/test.ts";
@@ -23,9 +24,17 @@ export const createTestQuestion = ({
   const random = getRandomGenerator(`${seed}-variant`);
   const shuffle = getRandomShuffler(seed);
   const variantCount = question.variants.length;
-  const variantNumber =
-    forcedVariant ?? Math.floor(random() * variantCount) + 1;
-  const variant = question.variants[variantNumber - 1] ?? question.variants[0];
+  const variant =
+    forcedVariant === undefined
+      ? question.variants[Math.floor(random() * variantCount)]
+      : question.variants.find((v) => v.variantId === forcedVariant);
+  if (!variant) {
+    throw new Error(`Unknown variant ${question.id}-V${forcedVariant}`);
+  }
+  const explanation = renderQuestionExplanation(
+    question.explanation,
+    variant.variables,
+  );
 
   const shuffledOptions = shuffle(variant.options);
   const correctOption = shuffledOptions.filter((option) => option.correct)[0];
@@ -36,7 +45,7 @@ export const createTestQuestion = ({
     ({ id, text }) => ({ id, text }),
   );
 
-  const markdown = `${variant.question}\n${variant.explanation}`;
+  const markdown = `${variant.question}\n${explanation}`;
 
   return {
     index,
@@ -45,11 +54,12 @@ export const createTestQuestion = ({
     isResultRevealed: false,
     questionId: getRandomId(getRandomGenerator(`${seed}-id`)),
     templateId: question.id,
-    variant: variantNumber,
+    variant: variant.variantId,
+    revision: variant.revision,
     variantCount,
     seed,
     question: variant.question,
-    explanation: variant.explanation,
+    explanation,
     correctOptionId: correctOption.id,
     options,
     annexes: annexes.map(({ id, href, width, height }) => {

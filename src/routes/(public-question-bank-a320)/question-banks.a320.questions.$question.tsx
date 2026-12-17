@@ -170,11 +170,19 @@ export const Route = createFileRoute(
     ),
   }),
   staleTime: Infinity,
-  remountDeps: ({ params }) => params,
-  loader: async ({ params, location }) => {
+  loaderDeps: ({ search }) => ({ variant: search.variant }),
+  remountDeps: ({ params, loaderDeps }) => ({ params, loaderDeps }),
+  loader: async ({ params, location, deps }) => {
     const data = await getQuestionPageData({
       data: params as ParamsType,
     });
+    const { variant } = deps;
+    if (
+      variant !== undefined &&
+      !data.question.variants.some((v) => v.variantId === variant)
+    ) {
+      throw notFound();
+    }
     const { breadcrumbs: incoming } = location.search as {
       breadcrumbs?: { label: string; mono?: boolean }[];
     };

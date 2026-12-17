@@ -38,18 +38,16 @@ export const Route = createFileRoute(
     const isStudyPage = matchedPath?.endsWith("/study");
     const isExamPage = matchedPath?.endsWith("/exam");
 
-    const userTest = await fetchUserTest({ data: { testId: params.testId } });
-    const isAccountTest = userTest !== null;
-    const localData = isAccountTest ? null : readLocalStorageUserData();
-    if (localData?.error) {
+    const localData = readLocalStorageUserData();
+    const localTest = localData.data.tests.find((t) => t.id === params.testId);
+    const result = await fetchUserTest(params.testId, localTest);
+    if (!result && localData.error) {
       Toaster.error("Due to an app update, we had to erase your local data.");
       throw redirect({ to: "/question-banks/atpl-a/tests" });
     }
 
-    const test = isAccountTest
-      ? userTest.test
-      : localData?.data.tests.find((t) => t.id === params.testId);
-    if (!test) throw notFound();
+    if (!result) throw notFound();
+    const { test, storage } = result;
 
     if (test.questionBank !== "atpl-a") {
       throw redirect({
@@ -79,7 +77,7 @@ export const Route = createFileRoute(
 
     return {
       initialTestState: test,
-      storage: isAccountTest ? ("account" as const) : ("browser" as const),
+      storage,
       breadcrumbs: ["ATPL", test.title],
     };
   },
