@@ -34,7 +34,9 @@ export const Route = createFileRoute(
   head: () => ({ meta: [{ title: "Test · Chair Flight" }] }),
   beforeLoad: async ({ params, matches }) => {
     const matchedPath = matches.at(-1)?.fullPath;
-    const isReviewPage = matchedPath?.endsWith("/review");
+    const isReviewPage =
+      matchedPath?.endsWith("/review") ||
+      matchedPath?.endsWith("/review/question-viewer");
     const isStudyPage = matchedPath?.endsWith("/study");
     const isExamPage = matchedPath?.endsWith("/exam");
 

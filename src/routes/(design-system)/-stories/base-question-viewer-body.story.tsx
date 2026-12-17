@@ -70,6 +70,7 @@ BaseQuestionViewerBodyStory.snippet = `<QuestionViewerBody
   currentTab="info"
   onTabChange={(tab) => {}}
   shakes={0}
+  framed={false}
 >
   <QuestionViewerBody.Main>Question</QuestionViewerBody.Main>
   <QuestionViewerBody.Aside tab="info" title="Explanation" compact={false}>

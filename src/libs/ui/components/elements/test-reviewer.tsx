@@ -6,9 +6,11 @@ import {
 } from "../../../base/format-values";
 import { cn } from "../../utils/cn";
 import { Markdown } from "../base/markdown";
+import { QuestionExplanation } from "../base/question-explanation";
 import { CheckIcon } from "../icons/check-icon";
 import { ChevronLeftIcon } from "../icons/chevron-left-icon";
 import { CloseIcon } from "../icons/close-icon";
+import { ExternalLinkIcon } from "../icons/external-link-icon";
 import { FlagIcon } from "../icons/flag-icon";
 import type { LinkProps } from "@tanstack/react-router";
 import type { FC } from "react";
@@ -59,24 +61,47 @@ const ScoreCircle: FC<{ score: number; passed: boolean }> = ({
   );
 };
 
-const AnswerBox: FC<{ kind: "correct" | "wrong"; text: string }> = ({
-  kind,
-  text,
-}) => (
+const AnswerBox: FC<{
+  kind: "correct" | "wrong" | "other";
+  text: string;
+  label?: string;
+  single: boolean;
+}> = ({ kind, text, label, single }) => (
   <div
     className={cn(
-      "flex items-center gap-3 rounded-md border-2 p-3 text-sm",
-      kind === "correct"
-        ? "border-success bg-success-soft"
-        : "border-danger bg-danger-soft",
+      "flex min-h-11 items-center gap-2.5 rounded-md px-3 py-2",
+      "text-sm leading-5 sm:min-h-12",
+      single ? "border bg-paper" : "border-2",
+      kind === "correct" && "border-success",
+      kind === "wrong" && "border-danger",
+      kind === "other" && "border-ink/20 text-muted",
+      !single && kind === "correct" && "bg-success-soft",
+      !single && kind === "wrong" && "bg-danger-soft",
     )}
   >
-    {kind === "correct" ? (
-      <CheckIcon size={18} className="flex-none text-success" />
-    ) : (
-      <CloseIcon size={18} className="flex-none text-danger" />
-    )}
-    <span>{text}</span>
+    <span
+      className={cn(
+        "grid size-4.5 shrink-0 place-items-center",
+        single && "rounded-full text-white",
+        kind === "correct" && (single ? "bg-success" : "text-success"),
+        kind === "wrong" && (single ? "bg-danger" : "text-danger"),
+        kind === "other" && "border-2 border-ink/40",
+      )}
+    >
+      {kind === "correct" && <CheckIcon size={single ? 11 : 18} />}
+      {kind === "wrong" && <CloseIcon size={single ? 10 : 18} />}
+    </span>
+    <div
+      className={cn(
+        "flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3",
+        "gap-y-0.5 sm:flex-nowrap",
+      )}
+    >
+      <span className={cn("wrap-anywhere", kind !== "other" && "font-medium")}>
+        {text}
+      </span>
+      {label && <span className="shrink-0 text-xs text-muted">{label}</span>}
+    </div>
   </div>
 );
 
@@ -127,6 +152,9 @@ export const TestReviewer: FC<{
   chapters?: { id: string; text: string }[];
   questionLearningObjectives?: Record<string, string[]>;
   onAnnexClick?: (annex: Annex, editable: boolean) => void;
+  visibleIndexes?: number[];
+  showExplanations?: boolean;
+  showAllOptions?: boolean;
   questionLink: (index: number) => LinkProps;
 }> = ({
   test,
@@ -134,6 +162,9 @@ export const TestReviewer: FC<{
   chapters,
   questionLearningObjectives,
   onAnnexClick,
+  visibleIndexes,
+  showExplanations = true,
+  showAllOptions = false,
   questionLink,
 }) => {
   const { correctAnswers, score, passed } = result;
@@ -167,74 +198,89 @@ export const TestReviewer: FC<{
   const chapterQuestions = openChapter
     ? getChapterQuestions(openChapter.id)
     : [];
+  const indexes = visibleIndexes ?? test.questions.map((_, i) => i);
   const visibleViews = VIEWS.filter(
     (item) => item.value !== "statistics" || statistics.length > 0,
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col px-4 sm:px-8">
-      <div
-        className={cn(
-          "mt-4 flex items-center gap-3 rounded-xl border border-rule",
-          "bg-paper p-3 sm:gap-5 sm:p-5",
-        )}
-      >
-        <ScoreCircle score={score} passed={passed} />
-        <div className="flex min-w-0 flex-col gap-1">
-          <h1
+    <div
+      className={cn(
+        "mx-auto flex w-full max-w-3xl flex-col",
+        !visibleIndexes && "px-4 sm:px-8",
+      )}
+    >
+      {!visibleIndexes && (
+        <>
+          <div
             className={cn(
-              "m-0 text-3xl font-bold",
-              passed ? "text-success" : "text-danger",
+              "mt-4 flex items-center gap-3 rounded-xl border border-rule",
+              "bg-paper p-3 sm:gap-5 sm:p-5",
             )}
           >
-            {passed ? "Passed" : "Failed"}
-          </h1>
-          <span className="text-base font-semibold">
-            {correctAnswers} of {test.questions.length} correct
-          </span>
-          <span className="text-xs text-muted">
-            {formatEpochAsDate(test.finishedAtEpochMs ?? 0)} ·{" "}
-            {formatMillisecondsAsClock(test.timeSpentInMs)}
-          </span>
-        </div>
-      </div>
-      <div className="sticky -top-px z-10 pt-[calc(0.5rem+1px)] pb-2">
-        <div
-          className={cn(
-            "grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-rule",
-            "bg-paper",
-            "p-1",
-          )}
-        >
-          {visibleViews.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={view === item.value}
-              onClick={() => {
-                setView(item.value);
-                setOpenChapterId(undefined);
-              }}
+            <ScoreCircle score={score} passed={passed} />
+            <div className="flex min-w-0 flex-col gap-1">
+              <h1
+                className={cn(
+                  "m-0 text-3xl font-bold",
+                  passed ? "text-success" : "text-danger",
+                )}
+              >
+                {passed ? "Passed" : "Failed"}
+              </h1>
+              <span className="text-base font-semibold">
+                {correctAnswers} of {test.questions.length} correct
+              </span>
+              <span className="text-xs text-muted">
+                {formatEpochAsDate(test.finishedAtEpochMs ?? 0)} ·{" "}
+                {formatMillisecondsAsClock(test.timeSpentInMs)}
+              </span>
+            </div>
+          </div>
+          <div className="sticky -top-px z-10 pt-[calc(0.5rem+1px)] pb-2">
+            <div
               className={cn(
-                "flex h-10 min-w-0 cursor-pointer flex-col items-center",
-                "justify-center rounded-lg border-0 text-xs leading-tight",
-                "font-semibold",
-                view === item.value
-                  ? ACTIVE_CLASS_NAMES[item.value]
-                  : "bg-transparent text-muted hover:text-ink",
+                "grid grid-flow-col auto-cols-fr gap-1 rounded-xl border border-rule",
+                "bg-paper",
+                "p-1",
               )}
             >
-              <span>{item.label}</span>
-              {item.value !== "statistics" && (
-                <span className="text-sm tabular-nums">
-                  {counts[item.value]}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-col gap-4 py-4">
+              {visibleViews.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={view === item.value}
+                  onClick={() => {
+                    setView(item.value);
+                    setOpenChapterId(undefined);
+                  }}
+                  className={cn(
+                    "flex h-10 min-w-0 cursor-pointer flex-col items-center",
+                    "justify-center rounded-lg border-0 text-xs leading-tight",
+                    "font-semibold",
+                    view === item.value
+                      ? ACTIVE_CLASS_NAMES[item.value]
+                      : "bg-transparent text-muted hover:text-ink",
+                  )}
+                >
+                  <span>{item.label}</span>
+                  {item.value !== "statistics" && (
+                    <span className="text-sm tabular-nums">
+                      {counts[item.value]}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+      <div
+        className={cn(
+          "flex flex-col gap-2 sm:gap-4",
+          !visibleIndexes && "py-4",
+        )}
+      >
         {view === "statistics" && !openChapter && (
           <ul className="m-0 flex list-none flex-col gap-3 p-0">
             {statistics.map((chapter) => (
@@ -300,7 +346,8 @@ export const TestReviewer: FC<{
           </p>
         )}
         {(view !== "statistics" || openChapter) &&
-          test.questions.map((question, index) => {
+          indexes.map((index) => {
+            const question = test.questions[index];
             const correct = isCorrect(question);
             if (openChapter && !chapterQuestions.includes(question)) {
               return null;
@@ -308,77 +355,125 @@ export const TestReviewer: FC<{
             if (view === "wrong" && correct) return null;
             if (view === "correct" && !correct) return null;
             if (view === "flagged" && !question.flagged) return null;
+            const answered = !!question.selectedOptionId;
             const correctOption = question.options.find(
               (option) => option.id === question.correctOptionId,
             );
             const selectedOption = question.options.find(
               (option) => option.id === question.selectedOptionId,
             );
+            const options = showAllOptions
+              ? question.options
+              : [correctOption, correct ? undefined : selectedOption].filter(
+                  (option) => option !== undefined,
+                );
             return (
               <section
                 key={question.questionId}
+                data-question-index={index}
                 className={cn(
-                  "relative flex flex-col gap-3 rounded-lg border border-l-10",
-                  "border-rule hover:border-y-accent hover:border-r-accent",
-                  "[&_a]:relative [&_a]:z-10 [&_button[aria-label='Open annex']]:relative",
-                  "[&_button[aria-label='Open annex']]:z-10",
-                  "bg-paper p-4",
-                  correct ? "border-l-success" : "border-l-danger",
+                  "flex flex-col gap-3 rounded-lg border border-rule bg-paper",
+                  "p-3 sm:gap-4 sm:p-4",
+                  !showAllOptions && "border-l-4",
+                  !showAllOptions &&
+                    (correct ? "border-l-success" : "border-l-danger"),
                 )}
               >
-                <div className="flex items-center gap-3 text-xs text-muted">
-                  <span className="font-semibold">{index + 1}</span>
-                  <Link
-                    {...questionLink(index)}
-                    target="_blank"
-                    aria-label={`Open question ${index + 1} in a new page`}
+                <div className="flex items-center gap-2 max-[360px]:gap-1.5">
+                  <h2 className="m-0 text-sm font-bold tabular-nums">
+                    Question {index + 1}
+                  </h2>
+                  <span
                     className={cn(
-                      "text-xs text-accent no-underline hover:underline",
-                      "after:absolute after:inset-0 after:rounded-lg",
-                      "focus-visible:after:ring-2 focus-visible:after:ring-accent",
+                      "text-xs font-semibold",
+                      !answered && "text-muted",
+                      correct && "text-success",
+                      answered && !correct && "text-danger",
                     )}
                   >
-                    {question.templateId}
-                  </Link>
+                    {correct
+                      ? "Correct"
+                      : answered
+                        ? "Incorrect"
+                        : "Unanswered"}
+                  </span>
                   {question.flagged && (
                     <span
                       aria-label="Flagged"
                       role="img"
                       className="text-accent"
                     >
-                      <FlagIcon />
+                      <FlagIcon size={15} />
                     </span>
                   )}
+                  <Link
+                    {...questionLink(index)}
+                    target="_blank"
+                    aria-label={`Open question ${index + 1} in a new page`}
+                    className={cn(
+                      "ml-auto inline-flex items-center gap-1 font-mono",
+                      "text-xs text-accent no-underline hover:underline",
+                    )}
+                  >
+                    {question.templateId}
+                    <ExternalLinkIcon
+                      size={12}
+                      className="max-[360px]:hidden"
+                    />
+                  </Link>
                 </div>
                 <Markdown
+                  question
+                  className={cn(
+                    "text-sm leading-5.5 text-ink! sm:text-[15px] sm:leading-6",
+                    "[&_p]:my-2! [&_p:first-child]:mt-0! [&_p:last-child]:mb-0!",
+                  )}
                   renderAnnexes
                   annexes={question.annexes}
                   onAnnexClick={onAnnexClick}
                 >
                   {question.question}
                 </Markdown>
-                <AnswerBox kind="correct" text={correctOption?.text ?? ""} />
-                {!correct && (
-                  <AnswerBox
-                    kind="wrong"
-                    text={selectedOption?.text ?? "No option selected"}
-                  />
-                )}
-                <div className="border-t border-rule pt-3">
-                  {question.explanation ? (
-                    <Markdown
-                      renderAnnexes
+                <div className="flex flex-col gap-2">
+                  {options.map((option) => {
+                    const isCorrectAnswer =
+                      option.id === question.correctOptionId;
+                    const selected = option.id === question.selectedOptionId;
+                    const kind = isCorrectAnswer
+                      ? "correct"
+                      : selected
+                        ? "wrong"
+                        : "other";
+                    const label = selected
+                      ? "Your answer"
+                      : isCorrectAnswer
+                        ? "Correct answer"
+                        : undefined;
+                    return (
+                      <AnswerBox
+                        key={option.id}
+                        single={showAllOptions}
+                        kind={kind}
+                        text={option.text}
+                        label={label}
+                      />
+                    );
+                  })}
+                </div>
+                {showExplanations && (
+                  <div className="border-t border-rule pt-3 sm:pt-4">
+                    {question.explanation && (
+                      <h3 className="mt-0 mb-2 text-sm font-semibold">
+                        Explanation
+                      </h3>
+                    )}
+                    <QuestionExplanation
+                      explanation={question.explanation}
                       annexes={question.annexes}
                       onAnnexClick={onAnnexClick}
-                    >
-                      {question.explanation}
-                    </Markdown>
-                  ) : (
-                    <p className="m-0 text-sm text-muted">
-                      No explanation available.
-                    </p>
-                  )}
-                </div>
+                    />
+                  </div>
+                )}
               </section>
             );
           })}

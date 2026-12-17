@@ -50,6 +50,7 @@ BaseQuestionNavigationStory.snippet = `<QuestionNavigation
       flagged: true,
     },
   ]}
+  review={false}
   currentIndex={0}
   onSelect={(index) => {}}
 />`;
