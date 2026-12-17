@@ -1,6 +1,8 @@
+import {
+  LOCAL_STORAGE_USER_DATA_KEY,
+  LOCAL_STORAGE_USER_DATA_VERSION,
+} from "../../schemas/user/local-storage-user-data";
 import { GLOBAL_EVENTS } from "./global-events";
-
-const THEME_KEY = "chair-flight-theme";
 
 export const THEME_SCRIPT = `
   (() => {
@@ -8,8 +10,8 @@ export const THEME_SCRIPT = `
     const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     root.dataset.theme = systemTheme;
     try {
-      const stored = localStorage.getItem('${THEME_KEY}');
-      if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+      const stored = JSON.parse(localStorage.getItem('${LOCAL_STORAGE_USER_DATA_KEY}') ?? 'null');
+      if (stored?.theme === 'light' || stored?.theme === 'dark') root.dataset.theme = stored.theme;
     } catch {}
 
     window.addEventListener('${GLOBAL_EVENTS.themeToggle}', () => {
@@ -21,7 +23,9 @@ export const THEME_SCRIPT = `
       getComputedStyle(root).color;
       requestAnimationFrame(() => style.remove());
       try {
-        localStorage.setItem('${THEME_KEY}', nextTheme);
+        const stored = JSON.parse(localStorage.getItem('${LOCAL_STORAGE_USER_DATA_KEY}') ?? 'null');
+        const next = { version: ${LOCAL_STORAGE_USER_DATA_VERSION}, tests: [], ...stored, theme: nextTheme };
+        localStorage.setItem('${LOCAL_STORAGE_USER_DATA_KEY}', JSON.stringify(next));
       } catch {}
     });
   })();

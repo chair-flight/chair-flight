@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Modal } from "../../libs/ui/components/base/modal";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
@@ -7,26 +6,14 @@ import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { PageMain } from "../../libs/ui/components/base/page-main";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
 import { TestReviewer } from "../../libs/ui/components/elements/test-reviewer";
-import { useDisclose } from "../../libs/ui/hooks/use-disclose";
-import { useUserState } from "../../libs/ui/hooks/use-user-state";
-import { selectTestReview } from "../../libs/ui/user-state/select-test-review";
+import { useTestReview } from "../-ui/hooks/use-test-review";
 import { getTestsPageData } from "./question-banks.ppl-a.tests.index";
 import type { FC } from "react";
-import type { Annex } from "../../libs/ui/types/annex";
 
 const TestReviewPage: FC = () => {
-  const params = Route.useParams();
+  const context = Route.useRouteContext();
   const { breadcrumbs } = Route.useLoaderData();
-  const test = useUserState((state) => selectTestReview(state, params.testId));
-  const annexDisclose = useDisclose();
-  const [selectedAnnex, setSelectedAnnex] = useState<Annex>();
-  const [annexEditable, setAnnexEditable] = useState(false);
-
-  const onAnnexClick = (annex: Annex, editable: boolean): void => {
-    setSelectedAnnex(annex);
-    setAnnexEditable(editable);
-    annexDisclose.open();
-  };
+  const review = useTestReview(context.initialTestState);
 
   return (
     <PageContainer type="fixed-height">
@@ -38,30 +25,24 @@ const TestReviewPage: FC = () => {
       />
       <PageMain>
         <TestReviewer
-          test={test}
-          result={{
-            correctAnswers: test.correctCount,
-            score: test.score,
-            passed: test.isPassed,
+          {...review.reviewer}
+          questionLink={(index) => {
+            const question = context.initialTestState.questions[index];
+            return {
+              to: "/question-banks/ppl-a/questions/$question",
+              params: { question: question?.templateId ?? "" },
+              search: { seed: question?.seed, variant: question?.variant },
+            };
           }}
-          questionLink={(index) => ({
-            to: "/question-banks/ppl-a/questions/$question",
-            params: { question: test.questions[index]?.templateId ?? "" },
-            search: {
-              seed: test.questions[index]?.seed,
-              variant: test.questions[index]?.variant,
-            },
-          })}
-          onAnnexClick={onAnnexClick}
         />
       </PageMain>
-      <Modal open={annexDisclose.isOpen} onClose={annexDisclose.close}>
+      <Modal
+        open={review.annexDialog.isOpen}
+        onClose={review.annexDialog.close}
+      >
         <QuestionAnnexViewer
-          href={selectedAnnex?.href ?? ""}
-          width={selectedAnnex?.width}
-          height={selectedAnnex?.height}
-          editable={annexEditable}
-          onClose={annexDisclose.close}
+          {...review.annexDialog.viewer}
+          onClose={review.annexDialog.close}
         />
       </Modal>
     </PageContainer>

@@ -9,6 +9,8 @@ import {
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "../../hooks/use-media-query";
 import { cn } from "../../utils/cn";
+import { CloseIcon } from "../icons/close-icon";
+import { ButtonIcon } from "./button-icon";
 import type { ReactElement, ReactNode } from "react";
 
 const PANEL_MS = 250;
@@ -34,11 +36,13 @@ const QuestionViewerBodyRoot = <T extends string>({
   currentTab,
   onTabChange,
   shakes = 0,
+  framed = false,
   children,
 }: {
   currentTab: T | undefined;
   onTabChange: (tab: T | undefined) => void;
   shakes?: number;
+  framed?: boolean;
   children: ReactNode;
 }) => {
   const onDesktop = useMediaQuery("(min-width: 1024px)");
@@ -48,9 +52,10 @@ const QuestionViewerBodyRoot = <T extends string>({
     () => false,
   );
   const sheetTouch = useRef<{ y: number; atTop: boolean }>(undefined);
-  const [renderedTab, setRenderedTab] = useState<T | undefined>(undefined);
-  const [open, setOpen] = useState(false);
-  const [contentIn, setContentIn] = useState(false);
+  const initialTab = framed && onDesktop ? currentTab : undefined;
+  const [renderedTab, setRenderedTab] = useState(initialTab);
+  const [open, setOpen] = useState(initialTab !== undefined);
+  const [contentIn, setContentIn] = useState(initialTab !== undefined);
 
   useEffect(() => {
     if (onDesktop || !open) {
@@ -113,15 +118,38 @@ const QuestionViewerBodyRoot = <T extends string>({
   const panel = aside && (
     <div
       className={cn(
-        "flex flex-col gap-4 text-left transition-[opacity,transform]",
-        aside.props.compact && "lg:max-w-98.75",
+        "flex flex-col text-left transition-[opacity,transform]",
+        aside.props.compact && (framed ? "lg:max-h-full" : "lg:max-w-98.75"),
+        framed
+          ? "gap-3 lg:gap-4 lg:rounded-xl lg:border lg:border-rule lg:bg-paper lg:p-4"
+          : "gap-4",
         "duration-125 ease-out motion-reduce:transition-none",
         contentIn ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0",
       )}
     >
-      <h2 className="m-0 text-xs font-semibold tracking-wider text-muted uppercase">
-        {aside.props.title}
-      </h2>
+      <div
+        className={cn(
+          framed && "flex items-center justify-between",
+          framed && !onDesktop && "sticky top-0 z-10 -my-1 bg-paper py-1",
+        )}
+      >
+        <h2
+          className={cn(
+            "m-0 font-semibold",
+            framed ? "text-sm" : "text-xs tracking-wider text-muted uppercase",
+          )}
+        >
+          {aside.props.title}
+        </h2>
+        {framed && !onDesktop && (
+          <ButtonIcon
+            label="Dismiss panel"
+            onClick={() => onTabChange(undefined)}
+          >
+            <CloseIcon />
+          </ButtonIcon>
+        )}
+      </div>
       {aside.props.children}
     </div>
   );
@@ -129,8 +157,10 @@ const QuestionViewerBodyRoot = <T extends string>({
   return (
     <div
       className={cn(
-        "[--aside-width:clamp(24rem,40vw,32rem)]",
-        "h-full lg:mx-auto lg:grid lg:max-w-7xl lg:transition-[grid-template-columns]",
+        framed
+          ? "lg:max-w-296 [--aside-width:clamp(23rem,38vw,28rem)]"
+          : "lg:max-w-7xl [--aside-width:clamp(24rem,40vw,32rem)]",
+        "h-full lg:mx-auto lg:grid lg:transition-[grid-template-columns]",
         "lg:duration-250 lg:ease-out motion-reduce:transition-none",
         "lg:grid-rows-[minmax(0,1fr)]",
         open
@@ -140,7 +170,9 @@ const QuestionViewerBodyRoot = <T extends string>({
     >
       <div
         className={cn(
-          "min-w-0 p-2 min-[1280px]:p-4 max-lg:h-full lg:col-start-2",
+          "min-w-0 p-2 max-lg:h-full lg:col-start-2",
+          framed ? "lg:p-4" : "min-[1280px]:p-4",
+          framed && open && "lg:pr-2",
           "min-h-0 overflow-y-auto overscroll-contain",
         )}
       >
@@ -157,14 +189,17 @@ const QuestionViewerBodyRoot = <T extends string>({
           aria-label={aside.props.title}
           className="relative col-start-3 min-h-0 overflow-hidden bg-transparent"
         >
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-4 left-0 w-px bg-rule"
-          />
+          {!framed && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-4 left-0 w-px bg-rule"
+            />
+          )}
           <div
+            key={framed ? renderedTab : undefined}
             className={cn(
               "h-full w-(--aside-width) overflow-y-auto overscroll-contain p-2",
-              "min-[1280px]:p-4",
+              framed ? "lg:p-4 lg:pl-2" : "min-[1280px]:p-4",
             )}
           >
             {panel}
@@ -208,7 +243,10 @@ const QuestionViewerBodyRoot = <T extends string>({
                 inert={!open}
                 aria-label={aside.props.title}
                 className={cn(
-                  "relative z-50 mt-[50lvh] min-h-[50lvh] rounded-t-xl bg-paper p-2",
+                  "relative z-50 rounded-t-xl bg-paper",
+                  framed
+                    ? "mt-[40lvh] min-h-[60lvh] px-3 py-2"
+                    : "mt-[50lvh] min-h-[50lvh] p-2",
                   "shadow-[0_-8px_24px_rgb(0_0_0/0.25),0_20lvh_0_0_var(--color-paper)] transition-transform duration-250 ease-out",
                   open ? "translate-y-0" : "translate-y-full",
                 )}

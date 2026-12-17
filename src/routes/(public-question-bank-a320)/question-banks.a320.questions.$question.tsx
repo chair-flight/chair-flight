@@ -1,9 +1,7 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { z } from "zod/mini";
-import { getRandomId } from "../../libs/base/random";
-import { createTestQuestion } from "../../libs/core/tests/create-test-question";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Modal } from "../../libs/ui/components/base/modal";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
@@ -16,13 +14,9 @@ import { QuestionMultipleChoice } from "../../libs/ui/components/base/question-m
 import { QuestionVariantCards } from "../../libs/ui/components/base/question-variant-cards";
 import { QuestionViewerBody } from "../../libs/ui/components/base/question-viewer-body";
 import { QuestionAnnexViewer } from "../../libs/ui/components/elements/question-annex-viewer";
-import { useDisclose } from "../../libs/ui/hooks/use-disclose";
-import { useKeyboardShortcuts } from "../../libs/ui/hooks/use-keyboard-shortcuts";
-import { useMediaQuery } from "../../libs/ui/hooks/use-media-query";
 import { cn } from "../../libs/ui/utils/cn";
+import { useSingleQuestionViewer } from "../-ui/hooks/use-single-question-viewer";
 import type { FC } from "react";
-import type { QuestionBankRawQuestionAnnexAnnotation as Annotation } from "../../libs/schemas/question-bank-raw/question-bank-raw-question-annex-annotation";
-import type { Annex } from "../../libs/ui/types/annex";
 
 const paramsSchema = z.object({
   question: z.string(),
@@ -82,97 +76,11 @@ const QuestionPage: FC = () => {
   const data = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const isDesktop = useMediaQuery("(min-width: 1024px)");
-  const annexDisclose = useDisclose();
-  const { question, annexes, learningObjectives } = data;
-  const variantCount = question.variants.length;
-  const [currentTab, setCurrentTab] = useState<"info">();
-  const [seed, setSeed] = useState(search.seed ?? "K");
-  const [variant, setVariant] = useState(search.variant ?? 1);
-  const [selectedOptionId, setSelectedOptionId] = useState<string>();
-  const [focusedOptionIndex, setFocusedOptionIndex] = useState<number>();
-  const [shakes, setShakes] = useState(0);
-  const [selectedAnnex, setSelectedAnnex] = useState<Annex>();
-  const [annexEditable, setAnnexEditable] = useState(false);
-  const [drawingsByAnnex, setDrawingsByAnnex] = useState<
-    Record<string, Annotation[]>
-  >({});
 
-  const generatedQuestion = createTestQuestion({
-    question,
-    annexes,
-    seed,
-    forcedVariant: variant,
-  });
-  const optionCount = generatedQuestion.options.length;
-  const isOptionNavigationEnabled = !selectedOptionId && optionCount > 0;
-
-  const toggleExplanation = (): void => {
-    setCurrentTab(currentTab ? undefined : "info");
-  };
-
-  const resetAnswer = (): void => {
-    setShakes(shakes + 1);
-    setSelectedOptionId(undefined);
-    setFocusedOptionIndex(undefined);
-    if (!isDesktop) setCurrentTab(undefined);
-  };
-
-  const changeVariant = (nextVariant: number): void => {
-    setVariant(nextVariant);
-    resetAnswer();
-  };
-
-  const shuffle = (nextVariant: number): void => {
-    setSeed(getRandomId());
-    setVariant(nextVariant);
-    setDrawingsByAnnex({});
-    resetAnswer();
-  };
-
-  const selectOption = (optionIndex: number): void => {
-    const option = generatedQuestion.options[optionIndex];
-    if (selectedOptionId || !option) return;
-    setSelectedOptionId(option.id);
-  };
-
-  const cycleOptionFocus = (offset: number): boolean => {
-    if (!isOptionNavigationEnabled) return false;
-    const base = focusedOptionIndex ?? (offset > 0 ? -1 : 0);
-    setFocusedOptionIndex((base + offset + optionCount) % optionCount);
-    return true;
-  };
-
-  const selectFocusedOption = (): void => {
-    if (!isOptionNavigationEnabled || focusedOptionIndex === undefined) return;
-    selectOption(focusedOptionIndex);
-  };
-
-  const onAnnexClick = (annex: Annex, editable: boolean): void => {
-    setSelectedAnnex(annex);
-    setAnnexEditable(editable);
-    annexDisclose.open();
-  };
-
-  useKeyboardShortcuts({
-    r: () => shuffle(1 + Math.floor(Math.random() * variantCount)),
-    v: () => shuffle((variant % variantCount) + 1),
-    i: toggleExplanation,
-    e: toggleExplanation,
-    a: () => selectOption(0),
-    b: () => selectOption(1),
-    c: () => selectOption(2),
-    d: () => selectOption(3),
-    "1": () => selectOption(0),
-    "2": () => selectOption(1),
-    "3": () => selectOption(2),
-    "4": () => selectOption(3),
-    tab: () => cycleOptionFocus(1),
-    "shift+tab": () => cycleOptionFocus(-1),
-    arrowup: () => cycleOptionFocus(-1),
-    arrowdown: () => cycleOptionFocus(1),
-    enter: selectFocusedOption,
-    " ": selectFocusedOption,
+  const viewer = useSingleQuestionViewer(data.question, {
+    annexes: data.annexes,
+    initialSeed: search.seed,
+    initialVariant: search.variant,
   });
 
   useEffect(() => {
@@ -197,49 +105,16 @@ const QuestionPage: FC = () => {
         )}
       />
       <PageMain className="overflow-hidden">
-        <QuestionViewerBody
-          currentTab={currentTab}
-          shakes={shakes}
-          onTabChange={setCurrentTab}
-        >
+        <QuestionViewerBody {...viewer.tabs}>
           <QuestionViewerBody.Main>
-            <QuestionMultipleChoice
-              title={question.id}
-              explanationButton={{
-                active: currentTab === "info",
-                onClick: toggleExplanation,
-              }}
-              shuffleButton={{
-                count: shakes,
-                onClick: () =>
-                  shuffle(1 + Math.floor(Math.random() * variantCount)),
-              }}
-              question={generatedQuestion.question}
-              options={generatedQuestion.options}
-              annexes={generatedQuestion.annexes}
-              selectedOptionId={selectedOptionId}
-              focusedOptionIndex={focusedOptionIndex}
-              correctOptionId={generatedQuestion.correctOptionId}
-              showResult={Boolean(selectedOptionId)}
-              disabled={Boolean(selectedOptionId)}
-              onOptionClick={(optionId) =>
-                selectOption(
-                  generatedQuestion.options.findIndex((o) => o.id === optionId),
-                )
-              }
-              onAnnexClick={onAnnexClick}
-            />
+            <QuestionMultipleChoice {...viewer.currentQuestion} />
           </QuestionViewerBody.Main>
           <QuestionViewerBody.Aside tab="info" title="Explanation">
-            <QuestionExplanation
-              explanation={generatedQuestion.explanation}
-              annexes={generatedQuestion.annexes}
-              onAnnexClick={onAnnexClick}
-            />
+            <QuestionExplanation {...viewer.explanation} />
             <QuestionLearningObjectivesTable
-              learningObjectives={learningObjectives}
+              learningObjectives={data.learningObjectives}
             />
-            {variantCount > 1 && (
+            {viewer.variantCards && (
               <>
                 <h3
                   className={cn(
@@ -249,34 +124,19 @@ const QuestionPage: FC = () => {
                 >
                   Variants
                 </h3>
-                <QuestionVariantCards
-                  variants={question.variants.map((item, index) => ({
-                    variant: index + 1,
-                    question: item.question,
-                    answer: item.options.find((o) => o.correct)?.text ?? "",
-                  }))}
-                  selectedVariant={variant}
-                  onVariantChange={changeVariant}
-                />
+                <QuestionVariantCards {...viewer.variantCards} />
               </>
             )}
           </QuestionViewerBody.Aside>
         </QuestionViewerBody>
       </PageMain>
-      <Modal open={annexDisclose.isOpen} onClose={annexDisclose.close}>
+      <Modal
+        open={viewer.annexDialog.isOpen}
+        onClose={viewer.annexDialog.close}
+      >
         <QuestionAnnexViewer
-          href={selectedAnnex?.href ?? ""}
-          width={selectedAnnex?.width}
-          height={selectedAnnex?.height}
-          editable={annexEditable}
-          drawings={drawingsByAnnex[selectedAnnex?.id ?? ""]}
-          onDrawingsChange={(drawings) =>
-            setDrawingsByAnnex({
-              ...drawingsByAnnex,
-              [selectedAnnex?.id ?? ""]: drawings,
-            })
-          }
-          onClose={annexDisclose.close}
+          {...viewer.annexDialog.viewer}
+          onClose={viewer.annexDialog.close}
         />
       </Modal>
     </PageContainer>

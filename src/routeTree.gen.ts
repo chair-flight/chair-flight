@@ -9,11 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as publicSignInRouteImport } from './routes/(public)/sign-in'
+import { Route as adminAdminRouteImport } from './routes/(admin)/admin'
+import { Route as apiSignOutRouteImport } from './routes/(api)/sign-out'
+import { Route as adminAdminSplatRouteImport } from './routes/(admin)/admin.$'
 import { Route as adminAdminAnalyticsRouteImport } from './routes/(admin)/admin.analytics'
 import { Route as adminAdminQuestionReviewRouteImport } from './routes/(admin)/admin.question-review'
 import { Route as apiAuthCallbackRouteImport } from './routes/(api)/auth.callback'
+import { Route as apiAuthConfirmRouteImport } from './routes/(api)/auth.confirm'
 import { Route as designSystemDesignSystemChar123StoryChar125RouteImport } from './routes/(design-system)/design-system.{-$story}'
+import { Route as publicAuthForgotPasswordRouteImport } from './routes/(public)/_auth.forgot-password'
+import { Route as publicAuthResetPasswordRouteImport } from './routes/(public)/_auth.reset-password'
+import { Route as publicAuthSignInRouteImport } from './routes/(public)/_auth.sign-in'
+import { Route as publicAuthSignUpRouteImport } from './routes/(public)/_auth.sign-up'
 import { Route as publicLandingIndexRouteImport } from './routes/(public)/_landing.index'
 import { Route as publicMarketingAboutRouteImport } from './routes/(public)/_marketing.about'
 import { Route as publicMarketingAnalyticsRouteImport } from './routes/(public)/_marketing.analytics'
@@ -81,28 +88,44 @@ import { Route as publicQuestionBankPplAQuestionBanksPplATestsTestIdReviewRouteI
 import { Route as publicQuestionBankPplAQuestionBanksPplATestsTestIdStudyRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.tests.$testId.study'
 import { Route as publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterIndexRouteImport } from './routes/(public-question-bank-atpl-a)/question-banks.atpl-a.subjects.$subject.$chapter.index'
 import { Route as publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionViewerRouteImport } from './routes/(public-question-bank-atpl-a)/question-banks.atpl-a.subjects.$subject.$chapter.question-viewer'
+import { Route as publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRouteImport } from './routes/(public-question-bank-atpl-a)/question-banks.atpl-a.tests.$testId.review.question-viewer'
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.index'
 import { Route as publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRouteImport } from './routes/(public-question-bank-ppl-a)/question-banks.ppl-a.subjects.$subject.$chapter.question-viewer'
 
-const publicSignInRoute = publicSignInRouteImport.update({
-  id: '/(public)/sign-in',
-  path: '/sign-in',
+const adminAdminRoute = adminAdminRouteImport.update({
+  id: '/(admin)/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
-  id: '/(admin)/admin/analytics',
-  path: '/admin/analytics',
+const apiSignOutRoute = apiSignOutRouteImport.update({
+  id: '/(api)/sign-out',
+  path: '/sign-out',
   getParentRoute: () => rootRouteImport,
+} as any)
+const adminAdminSplatRoute = adminAdminSplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => adminAdminRoute,
+} as any)
+const adminAdminAnalyticsRoute = adminAdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => adminAdminRoute,
 } as any)
 const adminAdminQuestionReviewRoute =
   adminAdminQuestionReviewRouteImport.update({
-    id: '/(admin)/admin/question-review',
-    path: '/admin/question-review',
-    getParentRoute: () => rootRouteImport,
+    id: '/question-review',
+    path: '/question-review',
+    getParentRoute: () => adminAdminRoute,
   } as any)
 const apiAuthCallbackRoute = apiAuthCallbackRouteImport.update({
   id: '/(api)/auth/callback',
   path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const apiAuthConfirmRoute = apiAuthConfirmRouteImport.update({
+  id: '/(api)/auth/confirm',
+  path: '/auth/confirm',
   getParentRoute: () => rootRouteImport,
 } as any)
 const designSystemDesignSystemChar123StoryChar125Route =
@@ -111,6 +134,27 @@ const designSystemDesignSystemChar123StoryChar125Route =
     path: '/design-system/{-$story}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const publicAuthForgotPasswordRoute =
+  publicAuthForgotPasswordRouteImport.update({
+    id: '/(public)/_auth/forgot-password',
+    path: '/forgot-password',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const publicAuthResetPasswordRoute = publicAuthResetPasswordRouteImport.update({
+  id: '/(public)/_auth/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const publicAuthSignInRoute = publicAuthSignInRouteImport.update({
+  id: '/(public)/_auth/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const publicAuthSignUpRoute = publicAuthSignUpRouteImport.update({
+  id: '/(public)/_auth/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const publicLandingIndexRoute = publicLandingIndexRouteImport.update({
   id: '/(public)/_landing/',
   path: '/',
@@ -549,6 +593,15 @@ const publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionVie
         publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterRoute,
     } as any,
   )
+const publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute =
+  publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRouteImport.update(
+    {
+      id: '/question-viewer',
+      path: '/question-viewer',
+      getParentRoute: () =>
+        publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute,
+    } as any,
+  )
 const publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute =
   publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRouteImport.update(
     {
@@ -569,11 +622,18 @@ const publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewe
   )
 
 export interface FileRoutesByFullPath {
-  '/sign-in': typeof publicSignInRoute
+  '/admin': typeof adminAdminRouteWithChildren
+  '/sign-out': typeof apiSignOutRoute
+  '/admin/$': typeof adminAdminSplatRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/auth/callback': typeof apiAuthCallbackRoute
+  '/auth/confirm': typeof apiAuthConfirmRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
+  '/forgot-password': typeof publicAuthForgotPasswordRoute
+  '/reset-password': typeof publicAuthResetPasswordRoute
+  '/sign-in': typeof publicAuthSignInRoute
+  '/sign-up': typeof publicAuthSignUpRoute
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
@@ -625,7 +685,7 @@ export interface FileRoutesByFullPath {
   '/question-banks/a320/tests/$testId/study': typeof publicQuestionBankA320QuestionBanksA320TestsTestIdStudyRoute
   '/question-banks/atpl-a/subjects/$subject/$chapter': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterRouteWithChildren
   '/question-banks/atpl-a/tests/$testId/exam': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute
-  '/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute
+  '/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren
   '/question-banks/atpl-a/tests/$testId/study': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute
   '/question-banks/b737/chapters/$chapter/question-viewer': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterQuestionViewerRoute
   '/question-banks/b737/tests/$testId/exam': typeof publicQuestionBankB737QuestionBanksB737TestsTestIdExamRoute
@@ -640,16 +700,24 @@ export interface FileRoutesByFullPath {
   '/question-banks/b737/chapters/$chapter/': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterIndexRoute
   '/question-banks/ppl-a/subjects/$subject/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectIndexRoute
   '/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionViewerRoute
+  '/question-banks/atpl-a/tests/$testId/review/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute
   '/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRoute
   '/question-banks/atpl-a/subjects/$subject/$chapter/': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterIndexRoute
   '/question-banks/ppl-a/subjects/$subject/$chapter/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute
 }
 export interface FileRoutesByTo {
-  '/sign-in': typeof publicSignInRoute
+  '/admin': typeof adminAdminRouteWithChildren
+  '/sign-out': typeof apiSignOutRoute
+  '/admin/$': typeof adminAdminSplatRoute
   '/admin/analytics': typeof adminAdminAnalyticsRoute
   '/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/auth/callback': typeof apiAuthCallbackRoute
+  '/auth/confirm': typeof apiAuthConfirmRoute
   '/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
+  '/forgot-password': typeof publicAuthForgotPasswordRoute
+  '/reset-password': typeof publicAuthResetPasswordRoute
+  '/sign-in': typeof publicAuthSignInRoute
+  '/sign-up': typeof publicAuthSignUpRoute
   '/about': typeof publicMarketingAboutRoute
   '/analytics': typeof publicMarketingAnalyticsRoute
   '/privacy': typeof publicMarketingPrivacyRoute
@@ -694,7 +762,7 @@ export interface FileRoutesByTo {
   '/question-banks/a320/tests/$testId/review': typeof publicQuestionBankA320QuestionBanksA320TestsTestIdReviewRoute
   '/question-banks/a320/tests/$testId/study': typeof publicQuestionBankA320QuestionBanksA320TestsTestIdStudyRoute
   '/question-banks/atpl-a/tests/$testId/exam': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute
-  '/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute
+  '/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren
   '/question-banks/atpl-a/tests/$testId/study': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute
   '/question-banks/b737/chapters/$chapter/question-viewer': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterQuestionViewerRoute
   '/question-banks/b737/tests/$testId/exam': typeof publicQuestionBankB737QuestionBanksB737TestsTestIdExamRoute
@@ -708,17 +776,25 @@ export interface FileRoutesByTo {
   '/question-banks/b737/chapters/$chapter': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterIndexRoute
   '/question-banks/ppl-a/subjects/$subject': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectIndexRoute
   '/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionViewerRoute
+  '/question-banks/atpl-a/tests/$testId/review/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute
   '/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRoute
   '/question-banks/atpl-a/subjects/$subject/$chapter': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterIndexRoute
   '/question-banks/ppl-a/subjects/$subject/$chapter': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/(public)/sign-in': typeof publicSignInRoute
+  '/(admin)/admin': typeof adminAdminRouteWithChildren
+  '/(api)/sign-out': typeof apiSignOutRoute
+  '/(admin)/admin/$': typeof adminAdminSplatRoute
   '/(admin)/admin/analytics': typeof adminAdminAnalyticsRoute
   '/(admin)/admin/question-review': typeof adminAdminQuestionReviewRoute
   '/(api)/auth/callback': typeof apiAuthCallbackRoute
+  '/(api)/auth/confirm': typeof apiAuthConfirmRoute
   '/(design-system)/design-system/{-$story}': typeof designSystemDesignSystemChar123StoryChar125Route
+  '/(public)/_auth/forgot-password': typeof publicAuthForgotPasswordRoute
+  '/(public)/_auth/reset-password': typeof publicAuthResetPasswordRoute
+  '/(public)/_auth/sign-in': typeof publicAuthSignInRoute
+  '/(public)/_auth/sign-up': typeof publicAuthSignUpRoute
   '/(public)/_marketing/about': typeof publicMarketingAboutRoute
   '/(public)/_marketing/analytics': typeof publicMarketingAnalyticsRoute
   '/(public)/_marketing/privacy': typeof publicMarketingPrivacyRoute
@@ -770,7 +846,7 @@ export interface FileRoutesById {
   '/(public-question-bank-a320)/question-banks/a320/tests/$testId/study': typeof publicQuestionBankA320QuestionBanksA320TestsTestIdStudyRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterRouteWithChildren
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/exam': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute
-  '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute
+  '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/study': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute
   '/(public-question-bank-b737)/question-banks/b737/chapters/$chapter/question-viewer': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterQuestionViewerRoute
   '/(public-question-bank-b737)/question-banks/b737/tests/$testId/exam': typeof publicQuestionBankB737QuestionBanksB737TestsTestIdExamRoute
@@ -785,6 +861,7 @@ export interface FileRoutesById {
   '/(public-question-bank-b737)/question-banks/b737/chapters/$chapter/': typeof publicQuestionBankB737QuestionBanksB737ChaptersChapterIndexRoute
   '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectIndexRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionViewerRoute
+  '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review/question-viewer': typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute
   '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterQuestionViewerRoute
   '/(public-question-bank-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/': typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterIndexRoute
   '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/': typeof publicQuestionBankPplAQuestionBanksPplASubjectsSubjectChapterIndexRoute
@@ -792,11 +869,18 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/sign-in'
+    | '/admin'
+    | '/sign-out'
+    | '/admin/$'
     | '/admin/analytics'
     | '/admin/question-review'
     | '/auth/callback'
+    | '/auth/confirm'
     | '/design-system/{-$story}'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
     | '/about'
     | '/analytics'
     | '/privacy'
@@ -863,16 +947,24 @@ export interface FileRouteTypes {
     | '/question-banks/b737/chapters/$chapter/'
     | '/question-banks/ppl-a/subjects/$subject/'
     | '/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer'
+    | '/question-banks/atpl-a/tests/$testId/review/question-viewer'
     | '/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer'
     | '/question-banks/atpl-a/subjects/$subject/$chapter/'
     | '/question-banks/ppl-a/subjects/$subject/$chapter/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/sign-in'
+    | '/admin'
+    | '/sign-out'
+    | '/admin/$'
     | '/admin/analytics'
     | '/admin/question-review'
     | '/auth/callback'
+    | '/auth/confirm'
     | '/design-system/{-$story}'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
     | '/about'
     | '/analytics'
     | '/privacy'
@@ -931,16 +1023,24 @@ export interface FileRouteTypes {
     | '/question-banks/b737/chapters/$chapter'
     | '/question-banks/ppl-a/subjects/$subject'
     | '/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer'
+    | '/question-banks/atpl-a/tests/$testId/review/question-viewer'
     | '/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer'
     | '/question-banks/atpl-a/subjects/$subject/$chapter'
     | '/question-banks/ppl-a/subjects/$subject/$chapter'
   id:
     | '__root__'
-    | '/(public)/sign-in'
+    | '/(admin)/admin'
+    | '/(api)/sign-out'
+    | '/(admin)/admin/$'
     | '/(admin)/admin/analytics'
     | '/(admin)/admin/question-review'
     | '/(api)/auth/callback'
+    | '/(api)/auth/confirm'
     | '/(design-system)/design-system/{-$story}'
+    | '/(public)/_auth/forgot-password'
+    | '/(public)/_auth/reset-password'
+    | '/(public)/_auth/sign-in'
+    | '/(public)/_auth/sign-up'
     | '/(public)/_marketing/about'
     | '/(public)/_marketing/analytics'
     | '/(public)/_marketing/privacy'
@@ -1007,17 +1107,22 @@ export interface FileRouteTypes {
     | '/(public-question-bank-b737)/question-banks/b737/chapters/$chapter/'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/question-viewer'
+    | '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review/question-viewer'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/question-viewer'
     | '/(public-question-bank-atpl-a)/question-banks/atpl-a/subjects/$subject/$chapter/'
     | '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  publicSignInRoute: typeof publicSignInRoute
-  adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
-  adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
+  adminAdminRoute: typeof adminAdminRouteWithChildren
+  apiSignOutRoute: typeof apiSignOutRoute
   apiAuthCallbackRoute: typeof apiAuthCallbackRoute
+  apiAuthConfirmRoute: typeof apiAuthConfirmRoute
   designSystemDesignSystemChar123StoryChar125Route: typeof designSystemDesignSystemChar123StoryChar125Route
+  publicAuthForgotPasswordRoute: typeof publicAuthForgotPasswordRoute
+  publicAuthResetPasswordRoute: typeof publicAuthResetPasswordRoute
+  publicAuthSignInRoute: typeof publicAuthSignInRoute
+  publicAuthSignUpRoute: typeof publicAuthSignUpRoute
   publicMarketingAboutRoute: typeof publicMarketingAboutRoute
   publicMarketingAnalyticsRoute: typeof publicMarketingAnalyticsRoute
   publicMarketingPrivacyRoute: typeof publicMarketingPrivacyRoute
@@ -1035,26 +1140,40 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(public)/sign-in': {
-      id: '/(public)/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof publicSignInRouteImport
+    '/(admin)/admin': {
+      id: '/(admin)/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof adminAdminRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/(api)/sign-out': {
+      id: '/(api)/sign-out'
+      path: '/sign-out'
+      fullPath: '/sign-out'
+      preLoaderRoute: typeof apiSignOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(admin)/admin/$': {
+      id: '/(admin)/admin/$'
+      path: '/$'
+      fullPath: '/admin/$'
+      preLoaderRoute: typeof adminAdminSplatRouteImport
+      parentRoute: typeof adminAdminRoute
     }
     '/(admin)/admin/analytics': {
       id: '/(admin)/admin/analytics'
-      path: '/admin/analytics'
+      path: '/analytics'
       fullPath: '/admin/analytics'
       preLoaderRoute: typeof adminAdminAnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof adminAdminRoute
     }
     '/(admin)/admin/question-review': {
       id: '/(admin)/admin/question-review'
-      path: '/admin/question-review'
+      path: '/question-review'
       fullPath: '/admin/question-review'
       preLoaderRoute: typeof adminAdminQuestionReviewRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof adminAdminRoute
     }
     '/(api)/auth/callback': {
       id: '/(api)/auth/callback'
@@ -1063,11 +1182,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof apiAuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(api)/auth/confirm': {
+      id: '/(api)/auth/confirm'
+      path: '/auth/confirm'
+      fullPath: '/auth/confirm'
+      preLoaderRoute: typeof apiAuthConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(design-system)/design-system/{-$story}': {
       id: '/(design-system)/design-system/{-$story}'
       path: '/design-system/{-$story}'
       fullPath: '/design-system/{-$story}'
       preLoaderRoute: typeof designSystemDesignSystemChar123StoryChar125RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/_auth/forgot-password': {
+      id: '/(public)/_auth/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof publicAuthForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/_auth/reset-password': {
+      id: '/(public)/_auth/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof publicAuthResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/_auth/sign-in': {
+      id: '/(public)/_auth/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof publicAuthSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(public)/_auth/sign-up': {
+      id: '/(public)/_auth/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof publicAuthSignUpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(public)/_landing/': {
@@ -1539,6 +1693,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterQuestionViewerRouteImport
       parentRoute: typeof publicQuestionBankAtplAQuestionBanksAtplASubjectsSubjectChapterRoute
     }
+    '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review/question-viewer': {
+      id: '/(public-question-bank-atpl-a)/question-banks/atpl-a/tests/$testId/review/question-viewer'
+      path: '/question-viewer'
+      fullPath: '/question-banks/atpl-a/tests/$testId/review/question-viewer'
+      preLoaderRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRouteImport
+      parentRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute
+    }
     '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/': {
       id: '/(public-question-bank-ppl-a)/question-banks/ppl-a/subjects/$subject/$chapter/'
       path: '/'
@@ -1555,6 +1716,22 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface adminAdminRouteChildren {
+  adminAdminSplatRoute: typeof adminAdminSplatRoute
+  adminAdminAnalyticsRoute: typeof adminAdminAnalyticsRoute
+  adminAdminQuestionReviewRoute: typeof adminAdminQuestionReviewRoute
+}
+
+const adminAdminRouteChildren: adminAdminRouteChildren = {
+  adminAdminSplatRoute: adminAdminSplatRoute,
+  adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
+  adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
+}
+
+const adminAdminRouteWithChildren = adminAdminRoute._addFileChildren(
+  adminAdminRouteChildren,
+)
 
 interface publicQuestionBankA320QuestionBanksA320ChaptersChapterRouteChildren {
   publicQuestionBankA320QuestionBanksA320ChaptersChapterQuestionViewerRoute: typeof publicQuestionBankA320QuestionBanksA320ChaptersChapterQuestionViewerRoute
@@ -1631,9 +1808,24 @@ const publicQuestionBankA320QuestionBanksA320RouteWithChildren =
     publicQuestionBankA320QuestionBanksA320RouteChildren,
   )
 
+interface publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteChildren {
+  publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute
+}
+
+const publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteChildren: publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteChildren =
+  {
+    publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute:
+      publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewQuestionViewerRoute,
+  }
+
+const publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren =
+  publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute._addFileChildren(
+    publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteChildren,
+  )
+
 interface publicQuestionBankAtplAQuestionBanksAtplATestsTestIdRouteChildren {
   publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute
-  publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute
+  publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren
   publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute: typeof publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute
 }
 
@@ -1642,7 +1834,7 @@ const publicQuestionBankAtplAQuestionBanksAtplATestsTestIdRouteChildren: publicQ
     publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute:
       publicQuestionBankAtplAQuestionBanksAtplATestsTestIdExamRoute,
     publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute:
-      publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRoute,
+      publicQuestionBankAtplAQuestionBanksAtplATestsTestIdReviewRouteWithChildren,
     publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute:
       publicQuestionBankAtplAQuestionBanksAtplATestsTestIdStudyRoute,
   }
@@ -1869,12 +2061,16 @@ const publicQuestionBankPplAQuestionBanksPplARouteWithChildren =
   )
 
 const rootRouteChildren: RootRouteChildren = {
-  publicSignInRoute: publicSignInRoute,
-  adminAdminAnalyticsRoute: adminAdminAnalyticsRoute,
-  adminAdminQuestionReviewRoute: adminAdminQuestionReviewRoute,
+  adminAdminRoute: adminAdminRouteWithChildren,
+  apiSignOutRoute: apiSignOutRoute,
   apiAuthCallbackRoute: apiAuthCallbackRoute,
+  apiAuthConfirmRoute: apiAuthConfirmRoute,
   designSystemDesignSystemChar123StoryChar125Route:
     designSystemDesignSystemChar123StoryChar125Route,
+  publicAuthForgotPasswordRoute: publicAuthForgotPasswordRoute,
+  publicAuthResetPasswordRoute: publicAuthResetPasswordRoute,
+  publicAuthSignInRoute: publicAuthSignInRoute,
+  publicAuthSignUpRoute: publicAuthSignUpRoute,
   publicMarketingAboutRoute: publicMarketingAboutRoute,
   publicMarketingAnalyticsRoute: publicMarketingAnalyticsRoute,
   publicMarketingPrivacyRoute: publicMarketingPrivacyRoute,

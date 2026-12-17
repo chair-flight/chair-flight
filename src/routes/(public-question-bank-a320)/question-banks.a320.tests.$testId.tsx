@@ -4,15 +4,12 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router";
-import { z } from "zod/mini";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
-import { userState } from "../../libs/ui/user-state/user-state";
-
-const paramsSchema = z.object({
-  testId: z.string().check(z.minLength(1)),
-});
+import { Toaster } from "../../libs/ui/components/base/toaster";
+import { readLocalStorageUserData } from "../../libs/ui/utils/local-storage-user-data";
+import { fetchUserTest } from "../-server/server-functions/fetch-user-test";
 
 export const Route = createFileRoute(
   "/(public-question-bank-a320)/question-banks/a320/tests/$testId",
@@ -36,39 +33,44 @@ export const Route = createFileRoute(
   preload: false,
   head: () => ({ meta: [{ title: "Test · Chair Flight" }] }),
   beforeLoad: async ({ params, matches }) => {
-    if (paramsSchema.safeParse(params).error) throw notFound();
-
-    const { tests } = userState.get();
-    const test = tests.find((t) => t.id === params.testId);
     const matchedPath = matches.at(-1)?.fullPath;
+    const isReviewPage = matchedPath?.endsWith("/review");
+    const isStudyPage = matchedPath?.endsWith("/study");
+    const isExamPage = matchedPath?.endsWith("/exam");
 
-    if (!test) {
-      throw notFound();
+    const userTest = await fetchUserTest({ data: { testId: params.testId } });
+    const isAccountTest = userTest !== null;
+    const localData = isAccountTest ? null : readLocalStorageUserData();
+    if (localData?.error) {
+      Toaster.error("Due to an app update, we had to erase your local data.");
+      throw redirect({ to: "/question-banks/a320/tests" });
     }
+
+    const test = isAccountTest
+      ? userTest.test
+      : localData?.data.tests.find((t) => t.id === params.testId);
+    if (!test) throw notFound();
+
     if (test.questionBank !== "a320") {
       throw redirect({
-        to: `/question-banks/${test.questionBank}/tests/$testId` as const,
-        params: { testId: test.id },
+        to: `/question-banks/${test.questionBank}/tests/$testId`,
+        params,
       });
     }
-    if (test.status === "finished" && !matchedPath?.endsWith("/review")) {
+    const isFinished = test.status === "finished";
+    if (isFinished && !isReviewPage) {
       throw redirect({
         to: "/question-banks/a320/tests/$testId/review",
         params,
       });
     }
-    const isRunning = test.status !== "finished";
-    if (
-      isRunning &&
-      test.mode === "study" &&
-      !matchedPath?.endsWith("/study")
-    ) {
+    if (!isFinished && test.mode === "study" && !isStudyPage) {
       throw redirect({
         to: "/question-banks/a320/tests/$testId/study",
         params,
       });
     }
-    if (isRunning && test.mode === "exam" && !matchedPath?.endsWith("/exam")) {
+    if (!isFinished && test.mode === "exam" && !isExamPage) {
       throw redirect({
         to: "/question-banks/a320/tests/$testId/exam",
         params,
@@ -76,7 +78,8 @@ export const Route = createFileRoute(
     }
 
     return {
-      test,
+      initialTestState: test,
+      storage: isAccountTest ? ("account" as const) : ("browser" as const),
       breadcrumbs: ["A320", test.title],
     };
   },

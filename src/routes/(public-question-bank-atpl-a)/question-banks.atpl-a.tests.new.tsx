@@ -5,19 +5,28 @@ import { useState } from "react";
 import { z } from "zod/mini";
 import { getEasaModuleOverview } from "../../libs/core/question-bank/get-easa-module-overview";
 import { startExam } from "../../libs/core/tests/start-exam";
+import { insertUserTest } from "../../libs/data/user-tests/insert-user-test";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
+import { Toaster } from "../../libs/ui/components/base/toaster";
 import { TestMaker } from "../../libs/ui/components/elements/test-maker";
-import { useUserState } from "../../libs/ui/hooks/use-user-state";
+import {
+  readLocalStorageUserData,
+  writeLocalStorageUserData,
+} from "../../libs/ui/utils/local-storage-user-data";
+import { authMiddleware } from "../-server/middleware/auth-middleware";
 import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
 import { buildQuestionBankTest } from "../-server/utils/build-question-bank-test";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 import type { TestMakerConfig } from "../../libs/ui/components/elements/test-maker";
 
+const MAX_STORED_TESTS = 10;
+
 const startEasaTest = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
   .validator(
     z.object({
       questionBank: z.enum(["atpl-a", "ppl-a"]),
@@ -29,7 +38,7 @@ const startEasaTest = createServerFn({ method: "POST" })
       numberOfQuestions: z.int().check(z.minimum(1), z.maximum(200)),
     }),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ context, data }) => {
     const index = await QuestionBanks.get("atpl-a");
     const { learningObjectives } = index;
     const subject = index.subjectsMap.get(data.subject);
@@ -37,7 +46,7 @@ const startEasaTest = createServerFn({ method: "POST" })
     const subjects = new Map(
       learningObjectives.map((item) => [item.id, item.subject]),
     );
-    return buildQuestionBankTest({
+    const builtTest = await buildQuestionBankTest({
       questionBank: data.questionBank,
       mode: data.mode,
       title: `${subject.shortName} ${data.mode === "study" ? "study session" : "exam"}`,
@@ -53,6 +62,9 @@ const startEasaTest = createServerFn({ method: "POST" })
         )
         .map((question) => question.id),
     });
+    if (!context.user) return { test: builtTest, storage: "browser" as const };
+    await insertUserTest(context.user.id, builtTest);
+    return { test: builtTest, storage: "account" as const };
   });
 
 const getNewTestPageData = createServerFn({ method: "GET" })
@@ -96,8 +108,10 @@ const EasaCreateTestPage: FC<{
     setSubmitting(true);
     setError("");
     try {
-      const test = await startEasaTest({ data: { questionBank, ...config } });
-      addNewTest(startExam(test));
+      const { test, storage } = await startEasaTest({
+        data: { questionBank, ...config },
+      });
+      if (storage === "browser") addNewTest(startExam(test));
       recordAnalyticsEvent({
         name: "created-test",
         payload: {
@@ -108,7 +122,7 @@ const EasaCreateTestPage: FC<{
           subject: config.subject,
           learningObjectiveIds: config.learningObjectiveIds,
           numberOfQuestions: test.questions.length,
-          durationInMs: test.durationInMs,
+          durationInMs: test.timeLimitInMs ?? 0,
         },
       });
       await navigate({
@@ -138,12 +152,21 @@ const EasaCreateTestPage: FC<{
 };
 
 const CreateTestPage: FC = () => {
-  const addNewTest = useUserState((api) => api.addTest);
   const data = Route.useLoaderData();
   const trail = data.breadcrumbs;
   const breadcrumbs = trail.map((item, index) =>
     index === trail.length - 1 ? { ...item, link: undefined } : item,
   );
+  const addNewTest = (test: Test): void => {
+    const { error } = readLocalStorageUserData();
+    if (error) {
+      Toaster.error("Due to an app update, we had to erase your local data.");
+    }
+    writeLocalStorageUserData((userData) => ({
+      ...userData,
+      tests: [...userData.tests, test].slice(-MAX_STORED_TESTS),
+    }));
+  };
 
   return (
     <PageContainer type="fixed-height">

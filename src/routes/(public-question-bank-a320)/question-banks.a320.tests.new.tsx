@@ -4,14 +4,20 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useState } from "react";
 import { z } from "zod/mini";
 import { startExam } from "../../libs/core/tests/start-exam";
+import { insertUserTest } from "../../libs/data/user-tests/insert-user-test";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
 import { SliderWithInput } from "../../libs/ui/components/base/slider-with-input";
-import { useUserState } from "../../libs/ui/hooks/use-user-state";
+import { Toaster } from "../../libs/ui/components/base/toaster";
 import { cn } from "../../libs/ui/utils/cn";
+import {
+  readLocalStorageUserData,
+  writeLocalStorageUserData,
+} from "../../libs/ui/utils/local-storage-user-data";
+import { authMiddleware } from "../-server/middleware/auth-middleware";
 import { recordAnalyticsEvent } from "../-server/server-functions/record-analytics-event";
 import { buildQuestionBankTest } from "../-server/utils/build-question-bank-test";
 import type { FC, ReactNode } from "react";
@@ -22,8 +28,10 @@ type Scope = "all" | "pick";
 
 const MAX_QUESTIONS = 200;
 const EXAM_QUESTIONS = 40;
+const MAX_STORED_TESTS = 10;
 
 const startTypeRatingTest = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
   .validator(
     z.object({
       questionBank: z.enum(["a320", "b737"]),
@@ -32,9 +40,9 @@ const startTypeRatingTest = createServerFn({ method: "POST" })
       numberOfQuestions: z.int().check(z.minimum(1), z.maximum(200)),
     }),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ context, data }) => {
     const index = await QuestionBanks.get("a320");
-    return buildQuestionBankTest({
+    const builtTest = await buildQuestionBankTest({
       questionBank: data.questionBank,
       mode: data.mode,
       title: `${data.questionBank === "a320" ? "A320" : "B737"} ${data.mode === "study" ? "study session" : "exam"}`,
@@ -44,6 +52,9 @@ const startTypeRatingTest = createServerFn({ method: "POST" })
         .filter((question) => data.chapterIds.includes(question.chapterId))
         .map((question) => question.id),
     });
+    if (!context.user) return { test: builtTest, storage: "browser" as const };
+    await insertUserTest(context.user.id, builtTest);
+    return { test: builtTest, storage: "account" as const };
   });
 
 const TypeRatingTestBuilderStep: FC<{
@@ -129,7 +140,7 @@ const TypeRatingTestBuilder: FC<{
     setSubmitting(true);
     setError("");
     try {
-      const test = await startTypeRatingTest({
+      const { test, storage } = await startTypeRatingTest({
         data: {
           questionBank,
           mode,
@@ -137,7 +148,7 @@ const TypeRatingTestBuilder: FC<{
           numberOfQuestions,
         },
       });
-      addNewTest(startExam(test));
+      if (storage === "browser") addNewTest(startExam(test));
       recordAnalyticsEvent({
         name: "created-test",
         payload: {
@@ -148,7 +159,7 @@ const TypeRatingTestBuilder: FC<{
           subject: effectiveScope === "all" ? null : chapterId,
           learningObjectiveIds: [],
           numberOfQuestions: test.questions.length,
-          durationInMs: test.durationInMs,
+          durationInMs: test.timeLimitInMs ?? 0,
         },
       });
       await navigate({
@@ -385,12 +396,21 @@ const TypeRatingCreateTestPage: FC<{
 };
 
 const CreateTestPage: FC = () => {
-  const addNewTest = useUserState((api) => api.addTest);
   const data = Route.useLoaderData();
   const trail = data.breadcrumbs;
   const breadcrumbs = trail.map((item, index) =>
     index === trail.length - 1 ? { ...item, link: undefined } : item,
   );
+  const addNewTest = (test: Test): void => {
+    const { error } = readLocalStorageUserData();
+    if (error) {
+      Toaster.error("Due to an app update, we had to erase your local data.");
+    }
+    writeLocalStorageUserData((userData) => ({
+      ...userData,
+      tests: [...userData.tests, test].slice(-MAX_STORED_TESTS),
+    }));
+  };
 
   return (
     <PageContainer type="fixed-height">

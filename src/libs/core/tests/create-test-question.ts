@@ -10,11 +10,13 @@ import type { Test } from "../../schemas/tests/test.ts";
 export const createTestQuestion = ({
   question,
   annexes,
+  index = 0,
   seed = getRandomId(),
   forcedVariant,
 }: {
   question: QuestionBankIndexQuestion;
   annexes: QuestionBankIndexAnnex[];
+  index?: number;
   seed?: string;
   forcedVariant?: number;
 }): Test["questions"][number] => {
@@ -34,7 +36,13 @@ export const createTestQuestion = ({
     ({ id, text }) => ({ id, text }),
   );
 
+  const markdown = `${variant.question}\n${variant.explanation}`;
+
   return {
+    index,
+    isFlagged: false,
+    isExplanationRevealed: false,
+    isResultRevealed: false,
     questionId: getRandomId(getRandomGenerator(`${seed}-id`)),
     templateId: question.id,
     variant: variantNumber,
@@ -44,11 +52,20 @@ export const createTestQuestion = ({
     explanation: variant.explanation,
     correctOptionId: correctOption.id,
     options,
-    annexes: annexes.map(({ id, href, width, height }) => ({
-      id,
-      href,
-      width,
-      height,
-    })),
+    annexes: annexes.map(({ id, href, width, height }) => {
+      const editable = new RegExp(`annex:${id}(:[a-z]+)*:editable\\b`);
+      const expandable = new RegExp(`annex:${id}(:[a-z]+)*:expandable\\b`);
+      const isEditable = editable.test(markdown);
+      const isExpandable = isEditable || expandable.test(markdown);
+      return {
+        id,
+        href,
+        width,
+        height,
+        isExpandable,
+        isEditable,
+        annotations: [],
+      };
+    }),
   };
 };

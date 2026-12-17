@@ -32,12 +32,13 @@ export const createTest = ({
     status: "created",
     currentQuestionIndex: 0,
     timeSpentInMs: 0,
-    durationInMs: durationInMinutes * 60 * 1000,
+    timeLimitInMs: mode === "exam" ? durationInMinutes * 60 * 1000 : null,
+    passingGrade: 75,
     createdAtEpochMs: Date.now(),
     startedAtEpochMs: null,
     finishedAtEpochMs: null,
-    questions: templates.map((template) =>
-      createTestQuestion({ ...template, seed: getRandomId(random) }),
+    questions: templates.map((template, index) =>
+      createTestQuestion({ ...template, index, seed: getRandomId(random) }),
     ),
   };
 };
