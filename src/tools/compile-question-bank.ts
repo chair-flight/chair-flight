@@ -5,6 +5,7 @@ import { z } from "zod/mini";
 import { generateAnnotatedSvg } from "../libs/core/question-bank-compilation/generate-annotated-svg.ts";
 import { generateAnnotatedWebp } from "../libs/core/question-bank-compilation/generate-annotated-webp.ts";
 import { getQuestionBankIndexQuestionFromRaw } from "../libs/core/question-bank-compilation/get-question-bank-index-question-from-raw.ts";
+import { renderQuestionExplanation } from "../libs/core/tests/render-question-explanation.ts";
 import { questionBankRawLearningObjectiveSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-learning-objective.ts";
 import { questionBankRawMetadataSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-metadata.ts";
 import { questionBankRawQuestionSchema } from "../libs/schemas/question-bank-raw/question-bank-raw-question.ts";
@@ -13,9 +14,7 @@ import type { QuestionBankIndexAnnex } from "../libs/schemas/question-bank-index
 import type { QuestionBankIndexLearningObjective } from "../libs/schemas/question-bank-index/question-bank-index-learning-objective.ts";
 import type { QuestionBankName } from "../libs/schemas/question-bank-raw/question-bank-name.ts";
 
-export const compileQuestionBank = async (
-  questionBank: QuestionBankName,
-): Promise<void> => {
+export const compileQuestionBank = async (questionBank: QuestionBankName) => {
   const sourceFolder = path.join("content", `question-bank-${questionBank}`);
   const metadataFile = path.join(sourceFolder, "metadata.yaml");
   const questionsFolder = path.join(sourceFolder, "questions");
@@ -49,8 +48,10 @@ export const compileQuestionBank = async (
 
   const questionTexts = await Promise.all(questionTextPromises);
   const questionsYamls = questionTexts.flatMap((t) => YAML.parse(t));
-  const rawQuestionsSchema = z.array(questionBankRawQuestionSchema);
-  const rawQuestions = rawQuestionsSchema.parse(questionsYamls);
+  const entries = z.array(questionBankRawQuestionSchema).parse(questionsYamls);
+  const rawQuestions = entries.filter((q) => q.status === "active");
+  const questions = rawQuestions.map(getQuestionBankIndexQuestionFromRaw);
+  const byId = new Map(questions.map((question) => [question.id, question]));
 
   const annexFileNames = await fs.readdir(annexesFolder).catch(() => []);
   const annexFilePromises = annexFileNames.map((f) =>
@@ -94,13 +95,14 @@ export const compileQuestionBank = async (
   });
   const objectiveIds = new Set(rawObjectives.map(({ id }) => id));
 
-  const allQuestionIds = new Set(rawQuestions.map(({ id }) => id));
   const seenQuestionIds = new Set<string>();
   const annexEntryIds = new Set<string>();
-  for (const question of rawQuestions) {
-    const { id, subjectId, chapterId } = question;
+  for (const { id } of entries) {
     if (seenQuestionIds.has(id)) errors.push(`Duplicate question ${id}.`);
     seenQuestionIds.add(id);
+  }
+  for (const [position, question] of rawQuestions.entries()) {
+    const { id, subjectId, chapterId } = question;
 
     const chapter = chapters.find((chapter) => chapter.id === chapterId);
     if (!subjectIds.has(subjectId)) {
@@ -114,7 +116,7 @@ export const compileQuestionBank = async (
     }
 
     for (const relatedId of question.relatedQuestionIds) {
-      if (!allQuestionIds.has(relatedId)) {
+      if (!byId.has(relatedId)) {
         errors.push(`${id} relates to missing question ${relatedId}.`);
       }
     }
@@ -141,22 +143,23 @@ export const compileQuestionBank = async (
       }
     }
 
-    const definitionAnnexIds = question.templates.flatMap((template) =>
-      template.type === "definition" &&
-      template.question.includes("annex:{{term}}")
-        ? template.options.map(({ term }) => term)
-        : [],
-    );
-    const referencedAnnexIds = Array.from(
-      JSON.stringify(question.templates).matchAll(
-        /\]\(annex:(?!\{\{)([^)?}\s:]*)/g,
-      ),
-      ([, annexId]) => annexId,
-    );
-    for (const annexId of new Set([
-      ...definitionAnnexIds,
-      ...referencedAnnexIds,
-    ])) {
+    const compiled = questions[position];
+    const references = compiled.variants.flatMap((v) => {
+      const explanation = renderQuestionExplanation(
+        compiled.explanation,
+        v.variables,
+      );
+      const markdown = [
+        v.question,
+        explanation,
+        ...v.options.map((o) => o.text),
+      ].join("\n");
+      return Array.from(
+        markdown.matchAll(/\]\(annex:([^)?}\s:]*)/g),
+        (match) => match[1],
+      );
+    });
+    for (const annexId of new Set(references)) {
       if (!questionAnnexIds.has(annexId)) {
         errors.push(`${id} uses annex ${annexId} missing from annexes.`);
       }
@@ -166,8 +169,6 @@ export const compileQuestionBank = async (
   if (errors.length > 0) {
     throw new Error(`Invalid ${questionBank} content:\n${errors.join("\n")}`);
   }
-
-  const questions = rawQuestions.map(getQuestionBankIndexQuestionFromRaw);
 
   const parentIds = new Map(
     rawObjectives.map(({ id, parentId }) => [id, parentId]),
@@ -273,4 +274,15 @@ export const compileQuestionBank = async (
       .filter((file) => !writtenFiles.has(file))
       .map((file) => fs.rm(file)),
   );
+
+  return entries.map((entry) => ({
+    bank: questionBank,
+    id: entry.id,
+    deleted: entry.status === "deleted",
+    retired:
+      entry.status === "deleted"
+        ? []
+        : entry.variants.filter((v) => v.status === "deleted").map((v) => v.id),
+    variants: byId.get(entry.id)?.variants ?? [],
+  }));
 };

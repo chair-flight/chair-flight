@@ -191,10 +191,13 @@ const Airbus320ChapterPage: FC = () => {
             <QuestionsTable
               items={data.visibleQuestions.map(({ question, variant }) => ({
                 id: question.id,
-                question: question.variants[variant - 1]?.question ?? "",
+                question:
+                  question.variants.find((v) => v.variantId === variant)
+                    ?.question ?? "",
                 answer:
-                  question.variants[variant - 1]?.options
-                    .filter((o) => o.correct)
+                  question.variants
+                    .find((v) => v.variantId === variant)
+                    ?.options.filter((o) => o.correct)
                     .map((o) => o.text)
                     .join(" / ") ?? "",
                 numberOfVariants: question.variants.length,

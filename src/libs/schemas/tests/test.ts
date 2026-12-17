@@ -1,8 +1,10 @@
 import { z } from "zod/mini";
-import { questionAnnexSchema } from "../app/question-annex.ts";
 import { questionBankNameSchema } from "../question-bank-raw/question-bank-name.ts";
-import type { QuestionAnnex } from "../app/question-annex.ts";
+import { questionBankRawQuestionAnnexAnnotationSchema } from "../question-bank-raw/question-bank-raw-question-annex-annotation.ts";
 import type { QuestionBankName } from "../question-bank-raw/question-bank-name.ts";
+import type { QuestionBankRawQuestionAnnexAnnotation } from "../question-bank-raw/question-bank-raw-question-annex-annotation.ts";
+
+export type TestQuestionAnnex = QuestionBankRawQuestionAnnexAnnotation;
 
 export type Test = {
   id: string;
@@ -14,20 +16,33 @@ export type Test = {
   startedAtEpochMs: number | null;
   finishedAtEpochMs: number | null;
   timeSpentInMs: number;
-  durationInMs: number;
+  timeLimitInMs: number | null;
+  passingGrade: number;
   currentQuestionIndex: number;
   questions: {
+    index: number;
     questionId: string;
     templateId: string;
     selectedOptionId?: string;
-    flagged?: boolean;
+    isFlagged: boolean;
+    isExplanationRevealed: boolean;
+    isResultRevealed: boolean;
     correctOptionId: string;
     seed: string;
     variant: number;
-    variantCount?: number;
+    revision?: number;
+    variantCount: number;
     question: string;
     explanation: string;
-    annexes: QuestionAnnex[];
+    annexes: {
+      id: string;
+      href: string;
+      width: number;
+      height: number;
+      isExpandable: boolean;
+      isEditable: boolean;
+      annotations: TestQuestionAnnex[];
+    }[];
     options: {
       id: string;
       text: string;
@@ -45,21 +60,36 @@ export const testSchema = z.object({
   startedAtEpochMs: z.nullable(z.number()),
   finishedAtEpochMs: z.nullable(z.number()),
   timeSpentInMs: z.number(),
-  durationInMs: z.number(),
+  timeLimitInMs: z.nullable(z.number()),
+  passingGrade: z.number(),
   currentQuestionIndex: z.int().check(z.nonnegative()),
   questions: z.array(
     z.object({
+      index: z.int().check(z.nonnegative()),
       questionId: z.string(),
       templateId: z.string(),
       selectedOptionId: z.optional(z.string()),
-      flagged: z.optional(z.boolean()),
+      isFlagged: z.boolean(),
+      isExplanationRevealed: z.boolean(),
+      isResultRevealed: z.boolean(),
       correctOptionId: z.string(),
       seed: z.string(),
       variant: z.number(),
-      variantCount: z.optional(z.number()),
+      revision: z.optional(z.int().check(z.positive())),
+      variantCount: z.number(),
       question: z.string(),
       explanation: z.string(),
-      annexes: z.array(questionAnnexSchema),
+      annexes: z.array(
+        z.object({
+          id: z.string(),
+          href: z.string(),
+          width: z.number(),
+          height: z.number(),
+          isExpandable: z.boolean(),
+          isEditable: z.boolean(),
+          annotations: z.array(questionBankRawQuestionAnnexAnnotationSchema),
+        }),
+      ),
       options: z.array(z.object({ id: z.string(), text: z.string() })),
     }),
   ),

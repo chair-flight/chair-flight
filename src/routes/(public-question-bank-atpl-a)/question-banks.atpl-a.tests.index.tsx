@@ -4,15 +4,16 @@ import {
   formatEpochAsDate,
   formatMillisecondsAsClock,
 } from "../../libs/base/format-values";
-import { getExamDeadline } from "../../libs/core/tests/get-exam-deadline";
 import { getTestScore } from "../../libs/core/tests/get-test-score";
 import { QuestionBanks } from "../../libs/providers/question-bank-db";
 import { Button } from "../../libs/ui/components/base/button";
 import { PageBackground } from "../../libs/ui/components/base/page-background";
 import { PageContainer } from "../../libs/ui/components/base/page-container";
 import { PageHeader } from "../../libs/ui/components/base/page-header";
-import { userState } from "../../libs/ui/user-state/user-state";
+import { Toaster } from "../../libs/ui/components/base/toaster";
 import { cn } from "../../libs/ui/utils/cn";
+import { readLocalStorageUserData } from "../../libs/ui/utils/local-storage-user-data";
+import { fetchUserTests } from "../-server/server-functions/fetch-user-tests";
 import type { FC } from "react";
 import type { Test } from "../../libs/schemas/tests/test";
 
@@ -51,20 +52,23 @@ const describeTest = (test: Test) => {
     const { score, passed } = getTestScore(test);
     return `${mode} · ${score}% ${passed ? "passed" : "failed"} · ${date}`;
   }
-  const remaining =
-    test.mode === "exam"
-      ? ` · ${formatMillisecondsAsClock(
-          Math.max(0, Math.ceil((getExamDeadline(test) - Date.now()) / 1000)) *
-            1000,
-          test.durationInMs >= 60 * 60 * 1000,
-        )} left`
-      : "";
+  const { startedAtEpochMs, timeLimitInMs } = test;
+  const isTimed =
+    test.mode === "exam" && startedAtEpochMs !== null && timeLimitInMs !== null;
+  const remaining = isTimed
+    ? ` · ${formatMillisecondsAsClock(
+        Math.max(
+          0,
+          Math.ceil((startedAtEpochMs + timeLimitInMs - Date.now()) / 1000),
+        ) * 1000,
+        timeLimitInMs >= 60 * 60 * 1000,
+      )} left`
+    : "";
   return `${mode} · ${answered}/${test.questions.length} answered${remaining} · ${date}`;
 };
 
 const TestsPage: FC = () => {
-  const { breadcrumbs: trail } = Route.useLoaderData();
-  const tests = userState.use((state) => state.tests);
+  const { breadcrumbs: trail, tests, storage } = Route.useLoaderData();
   const breadcrumbs = trail.map((item, index) =>
     index === trail.length - 1 ? { ...item, link: undefined } : item,
   );
@@ -93,7 +97,9 @@ const TestsPage: FC = () => {
           </div>
           {bankTests.length === 0 ? (
             <p className="m-0 text-sm text-muted">
-              No tests yet. Your last 10 tests are kept in this browser.
+              {storage === "account"
+                ? "No tests yet."
+                : "No tests yet. Your last 10 tests are kept in this browser."}
             </p>
           ) : (
             <ul className="m-0 flex list-none flex-col p-0 md:gap-3">
@@ -145,6 +151,19 @@ export const Route = createFileRoute(
 )({
   component: TestsPage,
   ssr: false,
-  loader: () => getTestsPageData(),
+  loader: async () => {
+    const pageData = await getTestsPageData();
+    const userTests = await fetchUserTests({
+      data: { questionBank: "atpl-a" },
+    });
+    if (userTests) {
+      return { ...pageData, tests: userTests, storage: "account" as const };
+    }
+    const { error, data } = readLocalStorageUserData();
+    if (error) {
+      Toaster.error("Due to an app update, we had to erase your local data.");
+    }
+    return { ...pageData, tests: data.tests, storage: "browser" as const };
+  },
   head: () => ({ meta: [{ title: "Tests · Chair Flight" }] }),
 });

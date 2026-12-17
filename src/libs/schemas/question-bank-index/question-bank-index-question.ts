@@ -8,7 +8,7 @@ export type QuestionBankIndexQuestion = {
   chapterId: string;
   learningObjectiveIds: string[];
   relatedQuestionIds: string[];
-  externalQuestionIds: string[];
+  explanation: string;
   annexIds: string[];
   tags: (QuestionBankIndexImplicitTags | QuestionBankRawQuestionExplicitTags)[];
   variants: QuestionBankVariantMultipleChoice[];

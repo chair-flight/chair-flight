@@ -11,14 +11,14 @@ export const createTest = ({
   title,
   seed,
   durationInMinutes,
-  templates,
+  questions,
 }: {
   questionBank: QuestionBankName;
   mode: Test["mode"];
   title: string;
   seed: string;
   durationInMinutes: number;
-  templates: {
+  questions: {
     question: QuestionBankIndexQuestion;
     annexes: QuestionBankIndexAnnex[];
   }[];
@@ -32,12 +32,13 @@ export const createTest = ({
     status: "created",
     currentQuestionIndex: 0,
     timeSpentInMs: 0,
-    durationInMs: durationInMinutes * 60 * 1000,
+    timeLimitInMs: mode === "exam" ? durationInMinutes * 60 * 1000 : null,
+    passingGrade: 75,
     createdAtEpochMs: Date.now(),
     startedAtEpochMs: null,
     finishedAtEpochMs: null,
-    questions: templates.map((template) =>
-      createTestQuestion({ ...template, seed: getRandomId(random) }),
+    questions: questions.map((item, index) =>
+      createTestQuestion({ ...item, index, seed: getRandomId(random) }),
     ),
   };
 };

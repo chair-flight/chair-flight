@@ -4,6 +4,7 @@ import type { Story } from "../../../libs/ui/types/story";
 
 const VARIANTS = [
   {
+    variantId: 1,
     question: "At a ground speed of 120 kt, how far do you fly in 30 minutes?",
     options: [
       { id: "a", text: "60 NM" },
@@ -14,6 +15,7 @@ const VARIANTS = [
     explanation: "In half an hour you cover **120 × 0.5 = 60 NM**.",
   },
   {
+    variantId: 3,
     question: "At a ground speed of 120 kt, how far do you fly in 45 minutes?",
     options: [
       { id: "a", text: "45 NM" },
